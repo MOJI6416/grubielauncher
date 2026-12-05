@@ -235,7 +235,7 @@ export function WorldMenuItems({
         }
       >
         <MonitorDown />
-        <span>{t("worlds.createShortcut")}</span>
+        <span>{t("common.desktopShortcut")}</span>
       </Item>
 
       <Item

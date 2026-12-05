@@ -46,7 +46,8 @@
     "undo": "Geri al",
     "sort": "Sıralama",
     "sortBy": "Sıralama: {{value}}",
-    "clearSearch": "Aramayı temizle"
+    "clearSearch": "Aramayı temizle",
+    "desktopShortcut": "Masaüstü kısayolu"
   },
   "accounts": {
     "added": "Hesap eklendi",
@@ -306,7 +307,7 @@
     "runErrorJavaUnavailable": "Başlatıcı bu sunucu için bir Java ortamı bulamadı. Bağlantınızı kontrol edin ve sunucu dosyalarını yeniden kurun.",
     "runErrorNotManaged": "Bu sunucu başlatıcının dışında başlatıldı. Java işlemini görev yöneticisinden kapatın.",
     "syncFailed": "Dosyalar sunucuya kopyalanamadı",
-    "syncAfterRestart": "Sunucu çalışıyor: kopyalanan dosyalar sunucuyu yeniden başlattıktan sonra etkinleşir",
+    "syncAfterRestart": "Sunucu yeniden başlayınca uygulanır",
     "runErrorMissing": "Sunucu başlatma betiği eksik. Sunucuyu yeniden kurun.",
     "runErrorNotRunning": "Sunucu çalışmıyor.",
     "runErrorUnreadable": "Başlatıcı sunucu başlatma betiğini okuyamıyor. Sunucu dosyalarını yeniden kurun.",
@@ -350,7 +351,7 @@
     "partRecord": "sunucu kaydı",
     "settingsUnreadable": "server.properties okunamadı",
     "settingsUnreadableHint": "Başlatıcı sunucu ayarları dosyasını okuyamıyor. Dosya başka bir program tarafından kilitlenmiş ya da sunucu klasörü erişilemez olabilir.",
-    "closeHint": "Başlatıcı stop komutunu gönderip dünyanın kaydedilmesini bekleyecek. Oyuncuların bağlantısı kesilecek.",
+    "closeHint": "Dünya kaydedilir, oyuncuların bağlantısı kesilir.",
     "closeStopAndQuit": "Durdur ve kapat",
     "applyAfterRestart": "sunucu yeniden başlayınca geçerli olur",
     "runErrorChosenJava": "Bu sunucu için seçilen Java kullanılamıyor — sunucu ayarlarından başka bir Java seçin.",
@@ -817,8 +818,8 @@
     "dependenciesFailed": "Bağımlılıklar yüklenemedi",
     "dependenciesUnresolved": "Kaynak bağımlılıkları bildirmedi. Kendiniz kontrol edin veya sonra tekrar deneyin.",
     "dependenciesMissing": "Oyun sürümünüz ve yükleyiciniz için {{names}} sürümü yok — “{{title}}” başlamayabilir.",
-    "quarantinedTitle": "Artık bu kurulumda olmayan {{count}} dosya karantinaya taşındı",
-    "quarantinedHint": "Geri yüklemek için içerik yöneticisini açın",
+    "quarantinedTitle": "Artık kurulumda yok: {{count}}",
+    "quarantinedHint": "İçerik sekmesindeki Son silinenler bölümünden geri yükleyin",
     "trashCount": "Son silinenler: {{count}}",
     "trashHint": "Dosyalar {{days}} gün saklanır, sonra kalıcı olarak silinir",
     "trashRestore": "Geri yükle",
@@ -1193,11 +1194,11 @@
       "loaderVersionNotFound": "Yükleyici sürümü mod paketi manifestinden çözümlenemedi. Başlatıcı onu en son sürümle değiştirmeyecek.",
       "errorUnsupported": "Dosya bir mod paketi olarak tanınmadı. Desteklenenler: .mrpack, CurseForge zip paketleri ve Grubie, Prism ya da MultiMC dışa aktarımları."
     },
-    "dropTitle": "Kurulumu içe aktarmak için bırakın",
-    "dropDescription": ".mrpack ve .zip desteklenir (GrubieLauncher, CurseForge, Modrinth, Prism)",
-    "dropUnsupported": "Bu dosya bir mod paketine benzemiyor — .mrpack veya .zip bekleniyor",
-    "dropNoAccount": "Önce bir hesap seçin, sonra kurulumu yeniden bırakın",
-    "dropNoPath": "Başlatıcı bu dosyayı sürüklendiği yerden okuyamıyor — diskte bir klasöre kaydedip yeniden bırakın",
+    "dropTitle": "Dosyayı bırakın",
+    "dropDescription": ".mrpack veya .zip kurulum ya da tema dosyası",
+    "dropUnsupported": ".mrpack veya .zip dosyası gerekli",
+    "dropNoAccount": "Önce bir hesap seçin",
+    "dropNoPath": "Dosya okunamıyor, önce diske kaydedin",
     "preview": {
       "title": "Oluşturulacak",
       "content": "İçerik",
@@ -1223,11 +1224,8 @@
     "name": "Ad",
     "address": "Adres",
     "resources": "Kaynak paketleri",
-    "add": "Ekle",
     "noServers": "Sunucu yok",
-    "quickConnect": "Hızlı bağlan",
-    "quickConnectOn": "başlatınca",
-    "quickConnectOff": "kapalı",
+    "quickConnect": "Açılışta katıl",
     "added": "Sunucu eklendi",
     "deleted": "Sunucu silindi",
     "adding": "Yeni sunucu",
@@ -1241,17 +1239,17 @@
     "statusOnline": "Çevrim içi",
     "statusOffline": "Çevrim dışı",
     "ms": "ms",
-    "noServersHint": "Buraya eklediğiniz sunucular bu kurulumun oyun içi listesinde görünür.",
-    "join": "Burada oyna",
+    "noServersHint": "Oyundaki sunucu listesinde görünürler",
+    "join": "Katıl",
     "checking": "Sunucu kontrol ediliyor",
     "recheck": "Yeniden kontrol et",
     "checkedAt": "Kontrol: {{time}}",
     "pingError": {
-      "timeout": "Sunucu zamanında yanıt vermedi — kapalı olabilir veya port kapalı olabilir.",
-      "refused": "Bağlantı reddedildi: bu portu dinleyen bir şey yok.",
-      "dns": "Adres çözümlenemedi. Ana bilgisayar adının yazımını kontrol edin.",
-      "badResponse": "Sunucu, başlatıcının anlamadığı bir yanıt verdi.",
-      "unknown": "Sunucu son kontrole yanıt vermedi."
+      "timeout": "Sunucu yanıt vermedi: kapalı ya da bağlantı noktası kapalı",
+      "refused": "Bağlantı reddedildi: bu bağlantı noktasında sunucu yok",
+      "dns": "Adres bulunamadı: yazım hatası olup olmadığını denetleyin",
+      "badResponse": "Sunucunun yanıtı tanınmadı",
+      "unknown": "Sunucu denetime yanıt vermedi"
     },
     "players": "Oyuncular",
     "playersOnline": "Çevrim içi oyuncular",
@@ -1260,21 +1258,20 @@
     "modded": "Modlu",
     "unsignedChat": "Sohbet imzalı değil",
     "onlineOf": "{{online}} / {{total}} çevrim içi",
-    "selectHint": "Ayrıntılarını görmek için bir sunucu seçin.",
+    "selectHint": "Bir sunucu seçin",
     "incompatible": "Sunucu {{server}}, kurulum {{instance}} kullanıyor.",
     "incompatibleShort": "Sürüm kurulumdan farklı",
     "nameRequired": "Sunucuya bir ad verin",
     "nameTooLong": "En fazla {{max}} karakter",
-    "nameUnsupported": "Minecraft’ın sunucu listesi şu karakterleri saklamaz: {{characters}}",
-    "duplicateName": "Bu adda bir sunucu listede zaten var",
+    "nameUnsupported": "Oyun şu karakterleri saklamaz: {{characters}}",
+    "duplicateName": "Bu ad zaten var",
     "duplicateAddress": "Bu adres listede zaten var",
-    "addressHint": "host veya host:port, varsayılan port 25565",
     "addressProblem": {
       "spaces": "Adres boşluk içeremez",
       "port": "Port 1 ile 65535 arasında bir sayı olmalı",
       "host": "Ana bilgisayar adı izin verilmeyen karakterler içeriyor"
     },
-    "test": "Bağlantıyı kontrol et",
+    "test": "Denetle",
     "testFailed": "Sunucu yanıt vermedi",
     "sort": {
       "manual": "Oyundaki sıra",
@@ -1282,7 +1279,7 @@
       "players": "Oyunculara göre",
       "ping": "Gecikmeye göre"
     },
-    "import": "İçe aktar",
+    "import": "Diğer kurulumlardan",
     "importTitle": "Diğer kurulumlardaki sunucular",
     "importEmpty": "Diğer kurulumlarda bu kurulumda eksik olan sunucu yok.",
     "importAction": "İçe aktar",
@@ -1309,15 +1306,12 @@
       },
       "emptyTitle": "Sunucu bulunamadı",
       "emptyHint": "Aramayı değiştirin veya filtreleri temizleyin.",
-      "compatibleEmptyHint": "Şu anda {{version}} için uygun sunucu yok. Tüm sunuculara göz atın: herhangi biri için kurulum oluşturabilirsiniz.",
-      "showAll": "Tüm sunucuları göster",
+      "compatibleEmptyHint": "{{version}} için sunucu yok: başka bir sunucu için kurulum oluşturabilirsiniz",
       "failedTitle": "Modrinth yanıt vermedi",
-      "pickHint": "Ayrıntılarını görmek için bir sunucu seçin.",
       "modpack": "Mod paketi",
       "vanilla": "Modsuz",
       "packOf": "Sunucu mod paketi",
       "online": "Çevrim içi",
-      "ping": "Ping",
       "pingOffline": "Yanıt yok",
       "plays": "2 haftada oynanma",
       "follows": "Takipçiler",
@@ -1325,8 +1319,8 @@
       "languages": "Diller",
       "openModrinth": "Modrinth’te aç",
       "fit": {
-        "packVersion": "Sunucu mod paketinin başka bir sürümünü kullanıyor. Mod paketi sekmesinden güncelleyin.",
-        "otherVersion": "Sunucu {{version}} sürümünü desteklemiyor. Gereken: {{versions}}.",
+        "packVersion": "Farklı mod paketi sürümü: Mod paketi sekmesinden güncelleyin",
+        "otherVersion": "Sunucu {{version}} sürümünü desteklemiyor, gereken: {{versions}}",
         "needsPack": "Katılmak için “{{title}}” mod paketi gerekiyor."
       },
       "fitShort": {
@@ -1402,13 +1396,14 @@
         "technical": "Teknik"
       },
       "sourceLabel": "Sunucular nerede aransın",
-      "failedHintSource": "Modrinth sunucu kataloğu şu anda yanıt vermiyor — bir dakika sonra yeniden deneyin."
+      "failedHintSource": "Bir dakika sonra yeniden deneyin",
+      "typeLabel": "Sunucu türü"
     },
-    "createShortcut": "Masaüstü kısayolu",
     "statusNotFound": "Bulunamadı",
-    "readOnlyHint": "Yalnızca görüntüleme: bu kurulumun sunucu listesini yazarı yönetir.",
+    "readOnlyHint": "Listeyi kurulumun yazarı yönetir",
     "importNothing": "İçe aktarılacak bir şey yok",
-    "importPick": "Eklemek istediğiniz sunucuları işaretleyin"
+    "importPick": "Eklemek istediğiniz sunucuları işaretleyin",
+    "addWays": "Diğer yollar"
   },
   "voice": {
     "title": "Sesli sohbet",
@@ -1607,8 +1602,8 @@
     "busy": "Hat meşgul — zaten etkin bir arama var",
     "offline": "Bu oyuncu çevrim dışı",
     "error": "Arama başarısız",
-    "tooSoon": "Bu oyuncuyu tekrar aramadan önce lütfen biraz bekleyin",
-    "rateLimited": "Çok fazla arama — biraz bekleyin.",
+    "tooSoon": "Biraz sonra yeniden arayın",
+    "rateLimited": "Çok fazla arama, lütfen bekleyin",
     "notificationTitle": "Gelen arama",
     "notificationBody": "{{nickname}} sizi arıyor",
     "peerPlaying": "{{version}} oynuyor",
@@ -1619,7 +1614,7 @@
     "body": "{{nickname}} sizi “{{group}}” grubuna davet ediyor",
     "accept": "Kabul et",
     "joined": "“{{group}}” grubuna katıldınız",
-    "gone": "Bu davet artık geçerli değil — süresi doldu veya grup kaldırıldı",
+    "gone": "Davetin süresi doldu",
     "acceptFailed": "Davet kabul edilemedi"
   },
   "settings": {
@@ -2356,7 +2351,6 @@
     "added": "Kurulum eklendi",
     "published": "Kurulum yayımlandı",
     "noVersions": "Henüz kurulum yok",
-    "createShortcut": "Kısayol oluştur",
     "duplicate": "Kurulumu çoğalt",
     "port": "Başka bir sürüme taşı…",
     "copyName": "{{name}} kopyası",
@@ -2365,7 +2359,6 @@
     "duplicatedHint": "Kopya yayına bağlı değildir: güncelleme almaz ve ayrıca yayımlanabilir.",
     "duplicateError": "Kurulum kopyalanamadı",
     "duplicateErrorHint": "Diskteki boş alanı kontrol edip tekrar deneyin.",
-    "shortcutHint": "Kurulumu başlatıcı olmadan masaüstünden başlatır",
     "shortcutCreated": "Masaüstünde kısayol oluşturuldu",
     "shortcutFailed": "Kısayol oluşturulamadı",
     "launchNotFound": "Başlatılacak kurulum bulunamadı",
@@ -2409,7 +2402,7 @@
     "updateAheadHint": "Muhtemelen başka bir cihazdan yayımlandı: buradan yayımlamak sunucudaki kopyayı bu kurulumla değiştirir.",
     "hostChanged": "Sahibi kurulumu değiştirdi",
     "runWithoutUpdating": "Güncellemeden başlat",
-    "updateCheckFailedHint": "Başlatıcı sunucudan yanıt alamadı, bu yüzden sahibinin bu kurulumu güncelleyip güncellemediği bilinmiyor. Tekrar deneyin veya elinizdeki sürümü başlatın.",
+    "updateCheckFailedHint": "Sahibinin kurulumu değiştirip değiştirmediği bilinmiyor.",
     "publicUpdate": "Bu kurulumu paylaştınız, herkes için güncellemek istiyor musunuz?",
     "notSavedHint": "Kurulumdaki değişiklikler kaydedilmedi. Kapatırsanız kaybolurlar.",
     "updateError": "Kurulum güncellenemedi",
@@ -2672,7 +2665,7 @@
     "configNotSavedAsk": "Dosya kaydedilmeden çıkılsın mı?",
     "closeUnsavedQuestion": "Başlatıcı kaydetmeden kapatılsın mı?",
     "updateBeforeLaunchQuestion": "Kurulum başlatmadan önce güncellensin mi?",
-    "updateCheckFailedQuestion": "Kurulum güncellemesi denetlenemedi. Yeniden denensin mi?",
+    "updateCheckFailedQuestion": "Güncelleme yeniden denetlensin mi?",
     "playAsk": {
       "title": "Değişiklikler kaydedilip oynansın mı?",
       "body": "Kaydedilmedi: {{kinds}}. Oyun bu değişikliklerle başlar.",
@@ -2828,11 +2821,11 @@
       "ok": "Tüm hizmetler kullanılabilir",
       "backend": "Grubie hizmetleri geçici olarak kullanılamıyor."
     },
-    "updateFailed": "Başlatıcı güncellenemedi — eski bir sürümdesiniz",
-    "updateLoopTitle": "Güncellemeden sonra eski bir sürüm başladı",
-    "updateLoopHint": "{{version}} sürümüne güncelleme denendikten sonra bu dosya hâlâ eski sürümü başlatıyor: {{path}}. Kurulu başlatıcıyı kısayolundan açın veya yeniden kurun. Tekrarlanan kurulumu önlemek için otomatik güncelleme geçici olarak duraklatıldı.",
+    "updateFailed": "Başlatıcı güncellenmedi",
+    "updateLoopTitle": "Eski sürüm açılıyor",
+    "updateLoopHint": "{{path}} eski sürümü açıyor — başlatıcıyı kısayolundan açın veya yeniden kurun.",
     "updateSignatureTitle": "Güncelleme kurulmadı",
-    "updateSignatureHint": "{{version}} sürümü Grubie Launcher ekibi tarafından imzalanmamış, bu yüzden indirilen dosya silindi. Mevcut sürümde oynamaya devam edebilirsiniz. Bu tekrar olursa başlatıcıyı grubielauncher.com adresinden indirin.",
+    "updateSignatureHint": "{{version}} sürümü Grubie imzası taşımadığı için silindi — tekrar olursa başlatıcıyı grubielauncher.com'dan indirin.",
     "startupNoVersion": "Başlatmak için kurulum seçilmedi",
     "startupNoVersionHint": "Soldaki listeden bir kurulum seçin veya yenisini kurun.",
     "startupNoAccount": "Etkin hesap yok",
@@ -2853,22 +2846,21 @@
     "download": "İndir"
   },
   "worldStats": {
-    "noData": "Bu dünya için henüz istatistik yok",
-    "noDataHint": "Minecraft bunları, bu dünyayı seçili hesapla oynadıktan sonra yazar.",
+    "noData": "Henüz istatistik yok",
+    "noDataHint": "Bu dünyada seçili hesapla oynadıktan sonra görünür.",
     "playerKills": "Öldürülen oyuncular",
     "itemsCrafted": "Üretilen eşyalar",
     "timesSlept": "Uyunan geceler",
     "damageDealt": "Verilen hasar",
     "damageTaken": "Alınan hasar",
-    "topMined": "En çok kazılan bloklar",
-    "topKilled": "En çok yenilen canlılar",
-    "topEmpty": "Henüz boş — önce bu dünyada oynayın"
+    "topMined": "En çok kazılan",
+    "topKilled": "En çok yenilen",
+    "topEmpty": "Henüz boş"
   },
   "worldAdvancements": {
     "title": "Gelişimler",
     "progress": "{{done}}/{{total}} · %{{percent}}",
-    "notStarted": "Henüz başlanmadı",
-    "notStartedHint": "Bu dünyada seçili hesapla oynadığınızda ilerleme görünür."
+    "notStarted": "Henüz başlanmadı"
   },
   "worldCatalog": {
     "worldsTitle": "Katalogdan dünyalar",
@@ -2895,8 +2887,7 @@
     "search": "Şema ara",
     "notFound": "Hiçbir şey bulunamadı",
     "empty": "Henüz şema yok",
-    "emptyTitle": "Şemalar burada görünür",
-    "emptyHint": "Litematica, WorldEdit ve Create bunları bu kurulumun schematics klasöründe tutar.",
+    "emptyHint": "Litematica, WorldEdit ve Create bunları schematics klasörüne kaydeder.",
     "openFolder": "schematics klasörü",
     "openFolderError": "Şema klasörü açılamadı",
     "showInFolder": "Klasörde göster",
@@ -2942,15 +2933,15 @@
     },
     "viewer": {
       "title": "Şemanın 3B görünümü",
-      "controls": "Sol fare tuşu döndürür, sağ tuş kaydırır, tekerlek yakınlaştırır. Malzemelerde bulmak için bir bloğa tıklayın.",
+      "controls": "Sol tuş döndürür, sağ kaydırır, tekerlek yakınlaştırır. Bir bloğa tıklayınca malzemelerde bulunur.",
       "loading": "Şema okunuyor…",
       "building": "3B oluşturuluyor · %{{percent}}",
       "limited": "Büyük şema: {{total}} katmandan {{from}}–{{to}} arası",
       "limitedHint": "Tamamı ekran kartı belleğine sığmaz. Kalanını görmek için katman kaydırıcısını oynatın.",
-      "noTextures": "Oyun dokuları yok — bloklar renklerle gösteriliyor",
+      "noTextures": "Oyun dokuları yok",
       "noTexturesHint": "1.13 veya daha yeni herhangi bir Minecraft sürümünü kurun, başlatıcı dokuları oradan alır.",
       "otherTextures": "Dokular başka bir sürümden",
-      "otherTexturesHint": "Bu kurulum 1.13'ten eski bir sürüm kullanıyor, bu yüzden başlatıcı blok modellerini kurulu en yeni sürümden alır.",
+      "otherTexturesHint": "Kurulum 1.13'ten eski, bu yüzden blok modelleri yüklü en yeni sürümden alınır.",
       "noWebgl": "3B görünüm kullanılamıyor",
       "noWebglHint": "Ekran kartı veya sürücüsü WebGL 2 desteklemiyor. Malzeme listesi onsuz da çalışır.",
       "failed": "3B görünüm oluşturulamadı",
@@ -3795,9 +3786,8 @@
   },
   "whatsNew": {
     "fallbackTitle": "Başlatıcı {{version}} sürümüne güncellendi",
-    "fallbackSubtitle": "Bu sürümün değişiklik listesi henüz mevcut değil.",
     "milestone": "Dönüm noktası",
-    "offlineDescription": "Tam değişiklik listesi internet bağlantısı olunca veya sürüm yayımlanınca görünecek.",
+    "offlineDescription": "Değişiklik listesi henüz yok.",
     "highlights": "Öne çıkanlar",
     "fixes": "Düzeltildi",
     "open": "Aç",
@@ -3885,7 +3875,7 @@
     "export": ".zip olarak dışa aktar",
     "exported": "Dünya dışa aktarıldı",
     "exportError": "Dünya dışa aktarılamadı",
-    "import": ".zip içe aktar",
+    "import": "İçe aktar",
     "imported": "{{name}} dünyası içe aktarıldı",
     "importError": "Dünya içe aktarılamadı",
     "transferErrors": {
@@ -3899,11 +3889,9 @@
     "deleted": "Dünya silindi",
     "deletedError": "Dünya silme hatası",
     "deletedErrorHint": "Dünya klasörü geri dönüşüm kutusuna taşınamadı. Oyunu kapatıp tekrar deneyin.",
-    "datapacksInWorld": "Dünyaya bağlı",
     "noDatapacks": "Kurulu veri paketi yok",
-    "noDatapacksHint": "Katalogda bir veri paketi bulun ya da arşivini bu dünyanın datapacks klasörüne koyun.",
+    "noDatapacksHint": "Katalogda bulun veya bir .zip dosyasını datapack klasörüne koyun.",
     "datapackPick": "Veri paketi seçin",
-    "datapackNoSource": "Bu kurulumda veri paketi yok",
     "datapackAdd": "Ekle",
     "datapackAdded": "Veri paketi eklendi",
     "datapackState": {
@@ -3931,20 +3919,16 @@
     "datapackPendingHint": "Dosya dünya klasöründe. Minecraft onu dünya bir sonraki yüklenişinde bağlayacak.",
     "nameEmpty": "Bir dünya adı girin",
     "nameTaken": "Bu kurulumda o adda bir dünya zaten var",
-    "createShortcut": "Masaüstü kısayolu",
-    "filterLabel": "Dünya filtresi",
+    "filterLabel": "Oyun modu",
     "openSavesError": "saves klasörü açılamadı",
-    "statsLater": "Oyun süresi, ölümler, öldürmeler ve kat edilen mesafe bu dünyada oynadıktan sonra görünür.",
     "datapackRemoved": "Veri paketi kaldırıldı",
     "seedMap": "Chunkbase haritası",
-    "seedMapHint": "Dünyayı Chunkbase haritasında açın",
     "viewLabel": "Dünyalar veya şemalar"
   },
   "worldChunks": {
     "title": "Yığın düzenleyici",
-    "tabTitle": "Yığınlar ve bölgeler",
-    "tabHint": "Dünyanın oluşturduğu tüm yığınların haritası. Hasarlı veya hiç ziyaret edilmemiş olanları bulun ve oyunun yeniden oluşturması için silin.",
-    "open": "Yığın düzenleyiciyi aç",
+    "tabHint": "Bozuk veya gereksiz chunk'ları bulun ve silin: oyun onları yeniden oluşturur.",
+    "open": "Düzenleyiciyi aç",
     "openReadOnly": "Harita salt okunur açılır: yığınlar şu anda değiştirilemez",
     "readOnly": "Salt okunur: {{reason}}",
     "loadError": "Bölge dosyaları okunamadı",
@@ -3952,7 +3936,7 @@
     "noRegions": "Henüz oluşturulmuş yığın yok",
     "noRegionsHint": "Bölge dosyaları dünya oyunda açıldıktan sonra görünür.",
     "summary": "{{regions}} bölge · {{chunks}} yığın · {{size}}",
-    "dimensionFacts": "{{regions}} bölge · {{chunks}} yığın · {{size}}",
+    "dimensionFacts": "Chunk: {{chunks}} · {{size}}",
     "dimension": "Boyut",
     "dimensions": {
       "overworld": "Dünya",
@@ -4004,28 +3988,28 @@
       "label": "Araç"
     },
     "hover": "yığın {{x}} {{z}} · blok {{block}}",
-    "rendering_one": "{{count}} bölge çiziliyor…",
-    "rendering_other": "{{count}} bölge çiziliyor…",
-    "problemsCount_one": "{{count}} hasarlı yığın",
-    "problemsCount_other": "{{count}} hasarlı yığın",
-    "minutes_one": "{{count}} dk",
-    "minutes_other": "{{count}} dk",
+    "rendering_one": "{{count, number}} bölge çiziliyor…",
+    "rendering_other": "{{count, number}} bölge çiziliyor…",
+    "problemsCount_one": "{{count, number}} hasarlı yığın",
+    "problemsCount_other": "{{count, number}} hasarlı yığın",
+    "minutes_one": "{{count, number}} dk",
+    "minutes_other": "{{count, number}} dk",
     "selection": {
       "title": "Seçim",
-      "count_one": "{{count}} yığın",
-      "count_other": "{{count}} yığın",
-      "empty": "Yığın seçmek için harita üzerinde sürükleyin. Shift ekler, Alt çıkarır, Ctrl değiştirir. Kaydırmak için Boşluk tuşunu veya sağ fare düğmesini basılı tutun.",
+      "count_one": "{{count, number}} yığın",
+      "count_other": "{{count, number}} yığın",
+      "empty": "Seçmek için harita üzerinde sürükleyin. Shift ekler, Alt çıkarır, Ctrl değiştirir.",
       "regions": "Bölgeler",
       "size": "Diskte",
       "inhabited": "Yakında geçen süre",
       "problems": "Hasarlı",
-      "unscanned_one": "Seçili {{count}} yığın henüz taranmamış bir bölgede, bu yüzden verileri bilinmiyor.",
-      "unscanned_other": "Seçili {{count}} yığın henüz taranmamış bölgelerde, bu yüzden verileri bilinmiyor."
+      "unscanned_one": "Seçili {{count, number}} yığın henüz taranmadı",
+      "unscanned_other": "Seçili {{count, number}} yığın henüz taranmadı"
     },
     "actions": {
       "delete": "Yığınları sil",
       "reset": "Yakında geçen süreyi sıfırla",
-      "resetHint": "Seçili yığınlarda geçirilen süreyi sıfırlar, böylece yerel zorluk baştan başlar."
+      "resetHint": "Seçili yığınlarda yerel zorluk baştan başlar."
     },
     "chunk": {
       "title": "Yığın",
@@ -4049,8 +4033,8 @@
       "biomes": "Biyomlar",
       "entities": "Varlıklar",
       "blockEntities": "Blok varlıkları",
-      "moreRows_one": "ve {{count}} tane daha",
-      "moreRows_other": "ve {{count}} tane daha",
+      "moreRows_one": "ve {{count, number}} tane daha",
+      "moreRows_other": "ve {{count, number}} tane daha",
       "copyCoords": "Koordinatları kopyala",
       "selectRegion": "Tüm bölgeyi seç",
       "detailsError": "Yığın ayrıntıları okunamadı."
@@ -4072,7 +4056,7 @@
       "compression": "Yığın verileri açılamıyor: hasarlı.",
       "nbt": "Yığın verileri geçerli NBT değil: hasarlı.",
       "position": "Yığın, yuvasından farklı koordinatlar bildiriyor. Oyun onu atacak.",
-      "unsupported": "Bu yığın, başlatıcının okuyamadığı LZ4 veya özel bir sıkıştırma kullanıyor. Yine de silinebilir."
+      "unsupported": "Chunk LZ4 veya özel biçimde sıkıştırılmış, okunamıyor. Yine de silinebilir."
     },
     "filter": {
       "title": "Koşula göre seç",
@@ -4087,12 +4071,12 @@
         "fartherThan": "Bir noktadan uzak"
       },
       "hints": {
-        "unvisited": "Oyuncuların en fazla belirtilen süreyi geçirdiği yığınlar. Onları silmek, yapıları kaybetmeden dünyayı küçültür.",
+        "unvisited": "Oyuncuların belirtilen süreden uzun kalmadığı chunk'lar.",
         "incomplete": "Oyunun komşularını yüklerken yalnızca kısmen oluşturduğu yığınlar.",
         "problems": "Verileri okunamayan yığınlar. Oyun onları zaten yeniden oluşturur.",
         "olderThan": "Belirtilen gün sayısından önce son kez kaydedilen yığınlar.",
         "dataVersionBelow": "Belirtilen veri sürümünden daha eski bir oyun sürümüyle kaydedilen yığınlar.",
-        "fartherThan": "Merkezi noktadan yığın cinsinden belirtilen mesafeden daha uzak olan yığınlar. Nokta varsayılan olarak başlangıç noktasıdır."
+        "fartherThan": "Noktadan belirtilen mesafeden daha uzak yığınlar. Nokta varsayılan olarak başlangıç noktasıdır."
       },
       "values": {
         "maxMinutes": "En fazla, dakika",
@@ -4109,30 +4093,30 @@
         "subtract": "Çıkar"
       },
       "scannedOnly": "Yalnızca taranmış bölgeler denetlenir",
-      "matched_one": "{{count}} yığın seçildi",
-      "matched_other": "{{count}} yığın seçildi",
+      "matched_one": "{{count, number}} yığın seçildi",
+      "matched_other": "{{count, number}} yığın seçildi",
       "apply": "Uygula"
     },
     "confirm": {
       "deleteTitle": "Yığınlar siliniyor",
-      "delete": "{{regions}} bölgedeki {{count}} yığın ({{size}}) bölge dosyalarından kaldırılacak.",
-      "deleteHint": "Minecraft onları bir sonraki yüklenişlerinde yeniden oluşturur. Orada inşa edilen her şey, varlıklar ve köyler dahil kaybolur.",
+      "delete": "{{regions}} bölgedeki {{count, number}} yığın ({{size}}) bölge dosyalarından kaldırılacak.",
+      "deleteHint": "Minecraft onları yeniden oluşturur. Oradaki tüm yapılar, varlıklar ve köyler dahil kaybolur.",
       "resetTitle": "Yakında geçen süre sıfırlanıyor",
-      "reset": "{{regions}} bölgedeki {{count}} yığında geçirilen süre sıfırlanacak.",
+      "reset": "{{regions}} bölgedeki {{count, number}} yığında geçirilen süre sıfırlanacak.",
       "backup": "Önce yedek oluştur",
       "backupHint": "Herhangi bir şey değişmeden önce tüm dünya arşivlenir. Büyük dünyalar biraz zaman alır.",
       "deleteQuestion": "Seçili yığınlar silinsin mi?",
       "resetQuestion": "Seçili yığınlarda yakında geçen süre sıfırlansın mı?"
     },
     "done": {
-      "delete_one": "{{count}} yığın silindi",
-      "delete_other": "{{count}} yığın silindi",
-      "reset_one": "{{count}} yığın için süre sıfırlandı",
-      "reset_other": "{{count}} yığın için süre sıfırlandı",
+      "delete_one": "{{count, number}} yığın silindi",
+      "delete_other": "{{count, number}} yığın silindi",
+      "reset_one": "{{count, number}} yığın için süre sıfırlandı",
+      "reset_other": "{{count, number}} yığın için süre sıfırlandı",
       "freed": "{{size}} boşaltıldı",
       "backup": "Yedek oluşturuldu",
-      "skipped_one": "{{count}} yığın atlandı",
-      "skipped_other": "{{count}} yığın atlandı"
+      "skipped_one": "{{count, number}} yığın atlandı",
+      "skipped_other": "{{count, number}} yığın atlandı"
     },
     "errors": {
       "deleteTitle": "Yığınlar silinemedi",
@@ -4147,10 +4131,9 @@
       "failed": "Diskteki boş alanı kontrol edip tekrar deneyin."
     },
     "worldMissing": "Dünya bulunamadı",
-    "missingHint": "Klasör yeniden adlandırılmış veya silinmiş olabilir. Geri dönüp yığın düzenleyiciyi yeniden açın."
+    "missingHint": "Dünya klasörü yeniden adlandırıldı veya silindi."
   },
   "worldBackups": {
-    "title": "Yedekler",
     "create": "Oluştur",
     "created": "Yedek oluşturuldu",
     "createError": "Yedek oluşturulamadı",
@@ -4158,16 +4141,15 @@
     "restored": "Dünya geri yüklendi",
     "restoredSafety": "Önceki durum ayrı bir yedek olarak kaydedildi — ona geri dönebilirsiniz.",
     "restoredNoSafety": "Dünya geri yüklendi, ancak güvenlik kopyası olmadan",
-    "restoredNoSafetyHint": "Önceki dosyalar arşivlenemedi, bu yüzden silinmek yerine .grubie-restore klasöründe tutuldu.",
+    "restoredNoSafetyHint": "Önceki dosyalar arşivlenemedi, .grubie-restore klasöründe tutuldu.",
     "restoreError": "Dünya geri yüklenemedi",
     "restoreConfirmSafety": "Başlatıcı, geri yüklemeden önce mevcut durumu ayrı bir yedek olarak kaydeder.",
     "deleted": "Yedek silindi",
     "deleteError": "Yedek silinemedi",
     "empty": "Henüz yedek yok",
-    "emptyHint": "Elle bir yedek oluşturun veya oynamayı bitirdikten sonra başlatıcının dünyayı otomatik kaydetmesine izin verin.",
-    "autoOn": "Otomatik yedekler açık · en fazla {{keep}} otomatik yedek saklanır",
+    "emptyHint": "Elle oluşturun veya ayarlardan otomatik yedeklemeyi açın.",
+    "autoOn": "Otomatik yedekler açık, son {{keep}} tanesi saklanır",
     "autoOff": "Otomatik yedekler kapalı",
-    "stored": "Bu dünyanın yedekleri",
     "triggers": {
       "manual": "Elle",
       "auto": "Otomatik",
@@ -4176,13 +4158,13 @@
     },
     "errors": {
       "worldMissing": "Dünya klasörü eksik veya level.dat içermiyor.",
-      "worldUnreadable": "Dünya klasörünün bir kısmı okunamadı, bu yüzden yedek eksik olurdu. Bu dosyaları tutan programları kapatın ve klasör izinlerini kontrol edin.",
+      "worldUnreadable": "Bazı dünya dosyaları okunamıyor. Onları tutan programları kapatın ve klasör izinlerini kontrol edin.",
       "worldTooLarge": "Dünya çok büyük, bu yüzden onun için yedek oluşturulmuyor. Dünya klasörünü elle kopyalayın.",
-      "backupTooLarge": "Bu yedek otomatik geri yüklemek için çok büyük. Arşivi saves klasörüne elle açın.",
+      "backupTooLarge": "Yedek geri yüklemek için çok büyük. Arşivi saves klasörüne elle çıkarın.",
       "versionRunning": "Bir dünyayı geri yüklemeden önce oyunu kapatın.",
       "backupMissing": "Bu yedek artık diskte yok.",
       "archiveInvalid": "Yedek arşivi hasarlı.",
-      "autoTooLarge": "Dünya 4 GB’tan büyük, bu yüzden diskin her oturumdan sonra dolmaması için otomatik yedekler atlanıyor. Yedekleri elle oluşturun.",
+      "autoTooLarge": "Dünya 4 GB'tan büyük, otomatik yedekler kapalı. Yedekleri elle oluşturun.",
       "notEnoughSpace": "Bunun için diskte yeterli boş alan yok. Biraz yer açıp tekrar deneyin.",
       "failed": "Diskteki boş alanı kontrol edip tekrar deneyin."
     },
@@ -4193,8 +4175,8 @@
     "longOperation": "Büyük dünyaların arşivlenmesi birkaç dakika sürer — lütfen bu pencereyi açık tutun.",
     "unknownDate": "Tarih bilinmiyor",
     "preservedTitle": "Saklanan dünya dosyaları",
-    "preservedHint": "Güvenlik kopyası alınamayan bir geri yüklemeden sonra saklandı. Artık gerekmediğinden emin olunca silin.",
-    "preservedDeleteConfirm": "Bu dünya dosyaları silinecek. Hâlâ ihtiyaç duyduğunuz bir ilerleme içeriyorsa önce klasörü açıp kopyalayın.",
+    "preservedHint": "Güvenlik yedeği olmadan yapılan geri yüklemeden kaldı. Gerekmediğinde silin.",
+    "preservedDeleteConfirm": "Bu dünya dosyaları silinecek. Gereken ilerlemeyi önce klasörden kopyalayın.",
     "preservedDeleted": "Saklanan dosyalar silindi",
     "restoreConfirmDated": "Dünya, {{date}} tarihli yedekle değiştirilecek.",
     "coversLastSession": "Son oturumunuzdan daha yeni — hiçbir şey kaybolmaz",
@@ -4627,7 +4609,7 @@
   "downloadFailures": {
     "title": "Bazı dosyalar indirilmedi",
     "notRetryable": "Yeniden denemek bu hatalarda işe yaramaz",
-    "retryNoInstance": "Buradan yeniden denenemez: kurulum listede yok. Kurulumu kendi ekranından başlatın.",
+    "retryNoInstance": "Kurulum listede yok — yeniden denenemez",
     "summary_one": "{{count}} dosyadan {{completed}} tanesi indirildi",
     "summary_other": "{{count}} dosyadan {{completed}} tanesi indirildi"
   },
@@ -4683,7 +4665,6 @@
     "resume": "Sürdür",
     "paused": "Duraklatıldı",
     "pausing": "Duraklatılıyor — mevcut adım bekleniyor",
-    "overallLabel": "Toplam",
     "loaderTitle": "Yükleyici sürümü değiştiriliyor",
     "checkingFiles": "Dosyalar denetleniyor… {{done}}/{{total}}"
   },
@@ -4810,7 +4791,7 @@
   },
   "closeChoice": {
     "title": "Tepsiye küçültülsün mü, çıkılsın mı?",
-    "description": "Tepside başlatıcı çalışmaya devam eder: aramalar bağlı kalır, arkadaşlarınız sizi çevrim içi görür, indirmeler sürer. İstediğiniz zaman tepsi simgesinden çıkabilirsiniz.",
+    "description": "Tepside aramalar ve indirmeler sürer.",
     "remember": "Seçimimi hatırla",
     "rememberHint": "Bunu “{{path}}” bölümünden değiştirebilirsiniz",
     "tray": "Tepsiye küçült",
@@ -4824,7 +4805,7 @@
     "partTitle": "Arayüzün bir bölümü çöktü"
   },
   "ipcError": {
-    "fileOperation": "Dosya işlemi başarısız. Diskteki boş alanı ve izinleri kontrol edin."
+    "fileOperation": "Dosya işlemi başarısız"
   },
   "news": {
     "loadFailed": "Haberler yüklenemedi",
@@ -5620,24 +5601,23 @@
     }
   },
   "configs": {
-    "emptyTitle": "Yapılandırma dosyası yok",
-    "emptyHint": "Bu kurulumda henüz config klasörü yok — modlarla ilk başlatmadan sonra belirir.",
-    "runToCreate": "Yapılandırmaları oluşturmak için oyunu başlat",
-    "pickFile": "Düzenlemek için soldan bir dosya seçin",
+    "emptyTitle": "Henüz yapılandırma yok",
+    "emptyHint": "Oyunun ilk açılışından sonra görünürler",
+    "runToCreate": "Oyunu başlat",
+    "pickFile": "Bir dosya seçin",
     "saved": "Dosya kaydedildi",
-    "savedOverExternal": "Dosya siz açtıktan sonra diskte değişmişti — o içerik artık Dosya kopyaları altındaki en yeni kayıt.",
+    "savedOverExternal": "Diskteki sürüm “Dosya kopyaları”nda saklandı",
     "saveFailed": "Dosya kaydedilemedi",
-    "saveFailedHint": "Dosya yazılmadı. Değişiklikleriniz hâlâ düzenleyicide — dosyayı tutan oyunu veya düzenleyiciyi kapatıp yeniden Kaydet’e basın.",
-    "backupFailedHint": "Mevcut dosyanın kopyası alınamadı, bu yüzden hiçbir şeyin üzerine yazılmadı. Değişiklikleriniz hâlâ düzenleyicide.",
+    "saveFailedHint": "Değişiklikler hâlâ düzenleyicide. Oyunu veya bu dosyayı kullanan programı kapatıp yeniden kaydedin.",
+    "backupFailedHint": "Kopya oluşturulamadı, dosya değişmedi. Değişiklikler hâlâ düzenleyicide.",
     "readFailed": "Dosya okunamadı",
-    "readFailedHint": "Dosya diskten okunamadı. Dosyayı tutan oyunu veya düzenleyiciyi kapatıp tekrar deneyin.",
-    "tooLarge": "Dosya burada düzenlemek için çok büyük",
-    "saveFile": "Dosyayı kaydet",
+    "readFailedHint": "Oyunu veya bu dosyayı kullanan programı kapatıp yeniden deneyin",
+    "tooLarge": "Dosya düzenleyici için çok büyük",
     "unsaved": "Kaydedilmemiş değişiklikler",
-    "unsavedHint": "Yapılandırma dosyasındaki düzenlemeler kaydedilmedi. Ayrılırsanız kaybolacaklar.",
+    "unsavedHint": "Yapılandırmadaki düzenlemeler kaydedilmedi ve kaybolacak",
     "backupBaseline": "Orijinal dosya",
     "backupPrevious": "Önceki kopya",
-    "backupRestored": "Kopya düzenleyiciye yüklendi — uygulamak için kaydedin",
+    "backupRestored": "Kopya yüklendi: dosyayı kaydedin",
     "backupMissing": "Kayıtlı kopya dosyası yok",
     "completion": {
       "literal": "değer",
@@ -5645,7 +5625,6 @@
       "keyword": "anahtar kelime"
     },
     "notFound": "Aramayla eşleşen dosya yok",
-    "clearSearch": "Aramayı temizle",
     "otherGroup": "Diğer dosyalar",
     "editorLabel": "Yapılandırma dosyası metni",
     "findPlaceholder": "Dosyada bul",
@@ -5653,7 +5632,6 @@
     "findPrevious": "Önceki (Shift+Enter)",
     "findNext": "Sonraki (Enter)",
     "findHint": "Dosyada bul ({{mod}}+F)",
-    "backupsHint": "Geri yüklemeden önce mevcut dosyayla karşılaştırmak için bir kopyaya tıklayın.",
     "showInFolder": "Klasörde göster",
     "discard": "At",
     "modeLabel": "Düzenleyici görünümü",
@@ -5678,7 +5656,7 @@
     "groupOff": "Düz liste olarak göster",
     "contentSearch": {
       "placeholder": "Tüm dosyalarda ara",
-      "hint": "En az 2 karakter yazın, örneğin bir seçenek adı",
+      "hint": "En az 2 karakter yazın",
       "none": "Hiçbir şey bulunamadı",
       "more_one": "ve {{count}} tane daha",
       "more_few": "ve {{count}} tane daha",
@@ -5690,27 +5668,27 @@
       "on": "Yorumları çevir",
       "off": "Yorum çevirisini kapat",
       "progress": "Yorumlar çevriliyor… {{done}}/{{total}}",
-      "noComments": "Bu dosyada çevrilecek yorum yok",
+      "noComments": "Dosyada yorum yok",
       "banner": "Yorumlar çevrildi · dosya değişmeden kalır",
       "showOriginal": "Orijinali göster",
       "failed": "Yorumlar çevrilemedi",
       "partial": "Bazı yorumlar çevrilmedi"
     },
     "translateFailed": "Yorumlar çevrilemedi",
-    "translateFailedHint": "Çeviri hizmeti yanıt vermedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "translateFailedHint": "Çeviri hizmeti yanıt vermedi: bağlantınızı denetleyin",
     "translatePartial": "Bazı yorumlar çevrilemedi",
     "reset": {
       "action": "Varsayılana sıfırla",
-      "undoHint": "Dosyanın bir kopyası saklandı. Mod onu oyunun bir sonraki başlatılışında yeniden oluşturur."
+      "undoHint": "Mod, oyun açılırken onu yeniden oluşturur"
     },
-    "resetDone": "Dosya kaldırıldı — mod onu başlatmada yeniden oluşturacak",
+    "resetDone": "Dosya sıfırlandı",
     "resetFailed": "Dosya sıfırlanamadı",
-    "resetFailedHint": "Dosya kaldırılamadı. Dosyayı tutan oyunu veya düzenleyiciyi kapatıp tekrar deneyin.",
-    "restoredFile": "Dosya geçmişten geri yüklendi",
+    "resetFailedHint": "Oyunu veya bu dosyayı kullanan programı kapatıp yeniden deneyin",
+    "restoredFile": "Dosya geri yüklendi",
     "missing": {
       "title": "Dosya yok",
-      "hint": "Mod, oyun bir sonraki açılışında onu yeniden oluşturacak. Eski ayarlarınızı geri getirmek için kayıtlı bir kopyayı geri yükleyin.",
-      "restore": "Karşılaştır ve geri yükle"
+      "hint": "Mod, oyunun bir sonraki açılışında onu oluşturur",
+      "restore": "Kopyayı geri yükle"
     },
     "diff": {
       "show": "Değişiklikleri göster",
@@ -5747,9 +5725,8 @@
     },
     "saveWithIssue": {
       "title": "Dosya hatayla kaydedilsin mi?",
-      "hint": "Mod bu dosyayı okuyamayabilir ve ayarlarını varsayılana sıfırlayabilir.",
-      "fix": "Düzelt",
-      "confirm": "Yine de kaydet"
+      "hint": "Mod dosyayı okuyamayıp ayarlarını sıfırlayabilir",
+      "fix": "Düzelt"
     },
     "form": {
       "search": "Seçenek bul",
@@ -5763,16 +5740,16 @@
       "items_other": "{{count}} öğe",
       "emptyList": "boş liste",
       "editInText": "Metinde düzenle",
-      "empty": "Bu dosyada forma uyan seçenek yok",
+      "empty": "Form için seçenek yok",
       "notFound": "Seçenek bulunamadı",
       "range": "aralık {{min}} – {{max}}",
       "default": "varsayılan: {{value}}",
       "resetField": "Varsayılan değeri geri yükle",
-      "partial": "Dosyada sözdizimi hatası var, bu yüzden form bazı seçenekleri kaçırabilir. Hataya gitmek için tıklayın."
+      "partial": "Dosyada hata var, form tüm seçenekleri göstermiyor"
     },
     "searchModeLabel": "Şurada ara",
     "fileCopies": "Dosya kopyaları",
-    "noCopies": "Henüz kopya yok — ilki bu dosyayı kaydettikten sonra belirir."
+    "noCopies": "Kopya ilk kayıttan sonra oluşur"
   },
   "modpackDiff": {
     "updated": "Güncellenecek",
@@ -5912,7 +5889,6 @@
     "title": "Görev merkezi",
     "open": "Görev merkezi",
     "empty": "Çalışan bir şey yok",
-    "emptyHint": "Kurulumlar, güncellemeler ve dosya denetimleri burada görünür.",
     "stages": "Aşamalar",
     "queued": "Sırada",
     "recent": "Son işlemler",
@@ -5928,13 +5904,13 @@
     "notifyDoneBody": "{{name}} oynamaya hazır",
     "notifyPartialTitle": "Hatalarla kuruldu",
     "notifyPartialBody": "{{name}}: {{count}} dosya indirilmedi",
-    "closeHint": "Başlatıcıyı kapatmak kurulumu yarıda keser — indirilen dosyalar tamamlanmamış kalır ve kurulumun yeniden yapılması gerekir.",
-    "closeHintNamed": "Başlatıcıyı kapatmak «{{name}}» kurulumunu yarıda keser — indirilen dosyalar tamamlanmamış kalır ve kurulumun yeniden yapılması gerekir.",
+    "closeHint": "Kurulum durur ve baştan yapılması gerekir.",
+    "closeHintNamed": "«{{name}}» kurulumu durur ve baştan yapılması gerekir.",
     "closeStopAndQuit": "Yarıda kes ve kapat",
     "closeQuestion": "Kurulum durdurulup başlatıcı kapatılsın mı?",
     "cancelInstallTitle": "“{{name}}” kurulumu iptal edilsin mi?",
     "cancelTaskTitle": "“{{name}}” görevi durdurulsun mu?",
-    "cancelTaskBody": "Görev şu anki adımda durur. Bitirmek için yeniden başlatın.",
+    "cancelTaskBody": "Görev şu anki adımda durur, yeniden başlatılabilir.",
     "cancelKeep": "Devam et",
     "cancelTask": "Durdur"
   },
@@ -6390,13 +6366,13 @@
     "quit": "Çıkış",
     "playing": "Oynuyor",
     "hintTitle": "Grubie Launcher çalışmaya devam ediyor",
-    "hintBody": "Aramalar, arkadaşlar ve oyunlar sürüyor. Tepsi simgesinden çıkış yapın.",
+    "hintBody": "Aramalar ve oyunlar sürer; tepsi simgesinden çıkabilirsiniz.",
     "installUpdate": "{{version}} sürümüne güncelle"
   },
   "appUpdate": {
     "pill": "Güncelleme {{version}}",
     "title": "{{version}} sürümü hazır",
-    "description": "Güncelleme zaten indirildi. Başlatıcı yeniden başlayıp onu kurar — bir dakikadan kısa sürer.",
+    "description": "Başlatıcı bir dakikadan kısa sürede yeniden başlar.",
     "install": "Güncelle",
     "failed": "Güncelleme kurulamadı",
     "callWarning": "Başlatıcı yeniden başlarken mevcut aramanız kesilir.",
@@ -6407,15 +6383,15 @@
     "check": {
       "action": "Güncellemeleri denetle",
       "upToDate": "En son sürümü kullanıyorsunuz",
-      "downloading": "{{version}} sürümü indiriliyor — bitince burada “Güncelle” görünecek",
-      "unsupported": "Bu başlatıcı derlemesi kendini güncellemez — yeni sürümü grubielauncher.com’dan indirin",
+      "downloading": "{{version}} sürümü indiriliyor",
+      "unsupported": "Bu kopya kendini güncellemez — yeni sürüm grubielauncher.com'da",
       "rejected": "{{version}} sürümü imza denetimini geçemedi ve kurulmadı"
     },
     "whatsNew": "{{version}} sürümünde neler yeni",
     "notesUnavailable": "Değişiklik listesi kullanılamıyor",
-    "notesUnavailableHint": "Bu sürümün notları henüz yayımlanmadı ya da Grubie sunucusu yanıt vermedi. Güncellemeyi yine de kurabilirsiniz.",
+    "notesUnavailableHint": "Notlar henüz yayımlanmadı — güncelleme onlarsız da olur.",
     "errors": {
-      "unknown": "Güncelleme indirilemedi. Başlatıcı mevcut sürümle çalışmaya devam ediyor ve daha sonra yeniden deneyecek.",
+      "unknown": "Güncelleme indirilemedi — başlatıcı daha sonra yeniden deneyecek.",
       "target": "Güncelleme sunucusu",
       "later": "Başlatıcı daha sonra yeniden deneyecek.",
       "startAnyway": "Başlatıcı mevcut sürümle açılacak."
@@ -6431,7 +6407,7 @@
     "playing": "{{name}} oynanıyor",
     "idle": "Arka planda çalışıyor",
     "running": "Oynuyor",
-    "noInstances": "Henüz kurulum yok — başlatıcıda bir tane oluşturun.",
+    "noInstances": "Henüz kurulum yok",
     "updateReady": "{{version}} güncellemesi hazır",
     "unmute": "Mikrofonu aç",
     "undeafen": "Sesi aç"
@@ -6482,7 +6458,7 @@
     },
     "dedupeOffer": {
       "title": "Veriler başka bir sürücüye taşındı",
-      "description": "Kurulumlarınızdaki aynı modlar, kaynak paketleri ve gölgelendiriciler ayrı kopyalara dönüştü. Yeri geri kazanmak için onları yeniden birleştirin.",
+      "description": "Kurulumların aynı dosyaları kopyaya dönüştü — yer açmak için birleştirin.",
       "action": "Birleştir",
       "running": "Aynı dosyalar birleştiriliyor…"
     },
@@ -7101,9 +7077,9 @@
     "preLaunchTimedOut": "2 dakika içinde bitmedi."
   },
   "launchMemory": {
-    "title": "Boş bellek az. Yine de başlatılsın mı?",
-    "text": "{{free}} GB boş, ancak oyuna {{allocated}} GB ayrıldı. Gerisi sayfa dosyasına gider ve oyun donar.",
-    "hint": "Tarayıcıyı ve diğer programları kapatın ya da kurulum ayarlarından belleği azaltın.",
+    "title": "Düşük bellekle başlatılsın mı?",
+    "text": "{{free}} GB boş, oyuna {{allocated}} GB ayrıldı — oyun donacak.",
+    "hint": "Diğer programları kapatın veya kurulumun belleğini azaltın.",
     "playAnyway": "Başlat"
   },
   "playAs": {
@@ -7117,7 +7093,7 @@
   "deepLinkLaunch": {
     "title": "Bağlantıdan bir sunucuya katılınsın mı?",
     "body": "Bir bağlantı “{{instance}}” kurulumunu başlatıp {{server}} sunucusuna bağlanmak istiyor.",
-    "hint": "Başlatıcının oluşturduğu kısayollar bu soru olmadan açılır. Yalnızca bağlantının kaynağına güveniyorsanız devam edin.",
+    "hint": "Yalnızca bağlantının kaynağına güveniyorsanız devam edin.",
     "confirm": "Başlat ve katıl"
   },
   "packContent": {
@@ -7690,14 +7666,14 @@
     "title": "Yardımcı mod",
     "toggle": "Yardımcı modu ekle",
     "hintOff": "Arkadaşlar, davetler, Birlikte oyna ve sesli sohbet doğrudan oyunda",
-    "hintOn": "{{version}} sürümü her başlatmada kurulur. Oyunda: G tuşu veya duraklatma menüsündeki Grubie düğmesi",
+    "hintOn": "Sürüm {{version}}; oyunda G tuşu veya duraklatma menüsündeki Grubie düğmesi",
     "toggleFailed": "Yardımcı mod değiştirilemedi",
     "joining": "{{nickname}} adlı oyuncunun dünyasına oyunda bağlanılıyor",
     "hangTitle": "Oyun {{seconds}} sn'dir yanıt vermiyor",
     "hangMods": "Görünüşe göre şu mod: {{mods}}",
     "hangUnknown": "Mod belirlenemedi — ayrıntılar başlatıcı günlüğünde",
     "servers": {
-      "none": "Sunuculardaki ilerleme yalnızca yardımcı modla sayılır. Onu örnek ayarlarından açın",
+      "none": "Sunucu ilerlemesi yalnızca yardımcı modla sayılır — kurulum ayarlarından açın",
       "counted_one": "{{count}} sunucudaki ilerleme yardımcı mod üzerinden sayıldı",
       "counted_other": "{{count}} sunucudaki ilerleme yardımcı mod üzerinden sayıldı"
     },
@@ -7705,14 +7681,13 @@
   },
   "gamepad": {
     "connected": "Oyun kumandası bağlandı",
-    "connectedDescription": "Yön tuşları odağı taşır, A basar, B geri döner. Televizyon ve Steam Deck için büyük mod var: ⧉ düğmesi."
+    "connectedDescription": "Yön tuşları odağı taşır, A seçer, B geri döner."
   },
   "bigMode": {
     "name": "Büyük mod",
     "open": "Aç",
     "inGame": "Şu an oyunda",
     "emptyTitle": "Henüz kurulum yok",
-    "emptyDescription": "İlk kurulumunuzu oluşturun, burada büyük bir kutucuk olarak görünecek.",
     "exit": "Büyük moddan çık"
   }
 }

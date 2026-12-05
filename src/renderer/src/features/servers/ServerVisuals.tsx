@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Globe } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
+import { formatNumber } from "@renderer/utilities/numbers";
 import { MotdSpan, motdColorVariable, motdLines } from "./motd";
 import { latencyBars, latencyTone } from "./ping";
 import { serverIconDataUrl } from "./serverIcon";
@@ -33,7 +34,7 @@ export function ServerFavicon({
     <span
       style={{ width: size, height: size }}
       className={cn(
-        "flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface-3 text-faint",
+        "flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-3 text-faint",
         className,
       )}
     >
@@ -51,6 +52,10 @@ export function ServerFavicon({
       )}
     </span>
   );
+}
+
+export function formatPlayers(players: { online: number; max: number }) {
+  return `${formatNumber(players.online)} / ${formatNumber(players.max)}`;
 }
 
 export function MotdText({

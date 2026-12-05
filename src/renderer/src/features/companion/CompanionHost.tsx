@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -23,9 +23,6 @@ import {
 import { getApiBase } from "@renderer/utilities/apiBase";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { voiceSetDeafened, voiceSetMicMuted } from "@renderer/utilities/voiceClient";
-import { evaluateAchievements } from "@renderer/utilities/achievements";
-import { fetchMergedAchievementStats } from "@renderer/utilities/achievementStats";
-import { playAchievementSound } from "@renderer/utilities/sounds";
 import { dismissOverlayToast } from "@renderer/features/overlay/overlayToasts";
 import { friendPresence } from "@renderer/features/friends/presence";
 import {
@@ -39,7 +36,6 @@ import { buildFriendsSnapshot, buildVoiceSnapshot } from "./companionSnapshots";
 
 const api = window.api;
 const INVITE_TIMEOUT_MS = 15_000;
-const LIVE_CHECK_MS = 30_000;
 const FRIENDS_REFRESH_MS = 60_000;
 const ERROR_CODE = /^[a-z_]{1,40}$/;
 
@@ -185,8 +181,6 @@ export function CompanionHost() {
   const friendSocket = useAtomValue(friendSocketAtom);
   const voice = useAtomValue(voiceSessionAtom);
   const pttBind = useAtomValue(settingsAtom).voicePttBind;
-  const lastLiveCheck = useRef(0);
-  const liveCheckRunning = useRef(false);
 
   useEffect(() => {
     const self = authData?.sub ? { id: authData.sub, name: authData.nickname ?? "" } : null;
@@ -243,60 +237,5 @@ export function CompanionHost() {
     });
   }, [t]);
 
-  useEffect(() => {
-    return api.companion.onStats(({ session }) => {
-      const now = Date.now();
-      if (liveCheckRunning.current || now - lastLiveCheck.current < LIVE_CHECK_MS) return;
-      lastLiveCheck.current = now;
-      liveCheckRunning.current = true;
-      void checkLiveAchievements(session, (id) => t(`achievements.items.${id}.name`), (name) =>
-        t("achievements.unlockedToast", { name }),
-      )
-        .catch((error) => console.warn("[companion] live achievements failed", error))
-        .finally(() => {
-          liveCheckRunning.current = false;
-        });
-    });
-  }, [t]);
-
   return null;
-}
-
-async function checkLiveAchievements(
-  session: CompanionSession,
-  nameOf: (id: string) => string,
-  unlockedText: (name: string) => string,
-): Promise<void> {
-  const store = getDefaultStore();
-  const auth = store.get(authDataAtom);
-  const account = store.get(accountAtom);
-  if (!auth?.sub || !account?.accessToken) return;
-  const user = await api.backend.getUser(account.accessToken, auth.sub);
-  if (!user) return;
-  const { stats } = await fetchMergedAchievementStats(account);
-  const unlocked = evaluateAchievements(stats, user.playTime, user.achievements)
-    .filter((progress) => progress.unlocked)
-    .map((progress) => progress.def);
-  const fresh = unlocked.filter((def) => !user.achievements.includes(def.id));
-  if (fresh.length === 0) return;
-  const saved = await api.backend.updateUser(account.accessToken, user._id, {
-    achievements: unlocked.map((def) => def.id),
-  });
-  if (!saved) return;
-  for (const def of fresh) {
-    const name = nameOf(def.id);
-    toast.success(unlockedText(name));
-    await api.companion
-      .pushToast(session.versionName, session.instance, {
-        id: `achievement:${def.id}`,
-        kind: "achievement",
-        title: name,
-        body: unlockedText(name),
-        count: 1,
-        actionable: false,
-        meta: `+${def.points}`,
-      })
-      .catch(ignoreFailure);
-  }
-  playAchievementSound();
 }

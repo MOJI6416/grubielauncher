@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Boxes, Globe, Map as MapIcon, TriangleAlert } from "@/components/icons";
+import { Map as MapIcon } from "@/components/icons";
 import { IWorld } from "@/types/World";
 import {
   END_ID,
@@ -14,9 +14,10 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { HelpHint } from "@renderer/components/layout/HelpHint";
+import { KeyValue } from "@renderer/components/layout/KeyValue";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Hint } from "@renderer/components/Hint";
 import { formatBytes } from "@renderer/utilities/file";
@@ -86,15 +87,10 @@ export function WorldChunksTab({
     t("sizes.4"),
   ];
 
-  const totalChunks = dimensions.reduce(
-    (sum, entry) => sum + entry.chunkCount,
-    0,
-  );
   const totalRegions = dimensions.reduce(
     (sum, entry) => sum + entry.regionCount,
     0,
   );
-  const totalSize = dimensions.reduce((sum, entry) => sum + entry.sizeBytes, 0);
 
   const dimensionLabel = (id: string) => {
     const key = DIMENSION_LABELS[id];
@@ -116,11 +112,8 @@ export function WorldChunksTab({
 
   if (status === "error") {
     return (
-      <Empty className="h-full border border-dashed border-border bg-surface-1">
+      <Empty className="h-full">
         <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <TriangleAlert />
-          </EmptyMedia>
           <EmptyTitle>{t("worldChunks.loadError")}</EmptyTitle>
           <EmptyDescription>{t("worldChunks.loadErrorHint")}</EmptyDescription>
         </EmptyHeader>
@@ -131,41 +124,36 @@ export function WorldChunksTab({
     );
   }
 
+  const openEditor = () => {
+    if (!version) return;
+    navigate({
+      name: "chunks",
+      id: instanceKey(version),
+      world: world.folderName,
+    });
+  };
+
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
-      <div className="flex shrink-0 items-start justify-between gap-3">
-        <div className="flex min-w-0 flex-col gap-0.5">
-          <p className="text-xs font-medium">{t("worldChunks.tabTitle")}</p>
-          <p className="text-2xs leading-4 text-muted-foreground">
-            {t("worldChunks.tabHint")}
-          </p>
-        </div>
+      <div className="flex shrink-0 items-center gap-2">
         <Hint content={locked ? t("worldChunks.openReadOnly") : undefined}>
           <Button
-            variant="secondary"
+            variant="outline"
             size="sm"
-            className="h-8 shrink-0"
-            onClick={() => {
-              if (!version) return;
-              navigate({
-                name: "chunks",
-                id: instanceKey(version),
-                world: world.folderName,
-              });
-            }}
+            className="shrink-0"
+            disabled={totalRegions === 0}
+            onClick={openEditor}
           >
-            <MapIcon className="size-3.5" />
+            <MapIcon />
             {t("worldChunks.open")}
           </Button>
         </Hint>
+        <HelpHint content={t("worldChunks.tabHint")} />
       </div>
 
       {totalRegions === 0 ? (
-        <Empty className="flex-1 border border-dashed border-border bg-surface-1">
+        <Empty className="flex-1">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Boxes />
-            </EmptyMedia>
             <EmptyTitle>{t("worldChunks.noRegions")}</EmptyTitle>
             <EmptyDescription>
               {t("worldChunks.noRegionsHint")}
@@ -173,62 +161,17 @@ export function WorldChunksTab({
           </EmptyHeader>
         </Empty>
       ) : (
-        <div className="flex flex-col gap-2">
-          <p className="text-3xs text-faint">
-            {t("worldChunks.summary", {
-              regions: nf(totalRegions),
-              chunks: nf(totalChunks),
-              size: formatBytes(totalSize, sizeLabels, 1),
-            })}
-          </p>
-
-          <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">
-            {dimensions.map((entry) => (
-              <li
-                key={entry.id}
-                className="flex items-center gap-2.5 rounded-xl border bg-surface-1 px-3 py-2"
-              >
-                <Globe className="size-4 shrink-0 text-faint" />
-                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <Hint content={entry.id} variant="text" truncatedOnly>
-                    <span className="truncate text-xs font-medium">
-                      {dimensionLabel(entry.id)}
-                    </span>
-                  </Hint>
-                  <Hint
-                    content={t("worldChunks.dimensionFacts", {
-                      regions: nf(entry.regionCount),
-                      chunks: nf(entry.chunkCount),
-                      size: formatBytes(entry.sizeBytes, sizeLabels, 1),
-                    })}
-                    variant="text"
-                    truncatedOnly
-                  >
-                    <span className="truncate font-mono text-3xs text-faint">
-                      {t("worldChunks.dimensionFacts", {
-                        regions: nf(entry.regionCount),
-                        chunks: nf(entry.chunkCount),
-                        size: formatBytes(entry.sizeBytes, sizeLabels, 1),
-                      })}
-                    </span>
-                  </Hint>
-                </div>
-                <div className="flex shrink-0 items-center gap-1">
-                  {entry.hasEntities && (
-                    <span className="rounded bg-surface-3 px-1.5 py-0.5 text-3xs text-muted-foreground">
-                      {t("worldChunks.chunk.entitiesFile")}
-                    </span>
-                  )}
-                  {entry.hasPoi && (
-                    <span className="rounded bg-surface-3 px-1.5 py-0.5 text-3xs text-muted-foreground">
-                      {t("worldChunks.chunk.poiFile")}
-                    </span>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <KeyValue
+          className="max-w-xl"
+          items={dimensions.map((entry) => ({
+            id: entry.id,
+            label: dimensionLabel(entry.id),
+            value: t("worldChunks.dimensionFacts", {
+              chunks: nf(entry.chunkCount),
+              size: formatBytes(entry.sizeBytes, sizeLabels, 1),
+            }),
+          }))}
+        />
       )}
     </div>
   );

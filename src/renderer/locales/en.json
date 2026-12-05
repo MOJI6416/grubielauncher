@@ -46,7 +46,8 @@
     "undo": "Undo",
     "sort": "Sort",
     "sortBy": "Sort: {{value}}",
-    "clearSearch": "Clear search"
+    "clearSearch": "Clear search",
+    "desktopShortcut": "Desktop shortcut"
   },
   "accounts": {
     "added": "Account added",
@@ -306,7 +307,7 @@
     "runErrorJavaUnavailable": "The launcher could not find a Java runtime for this server. Check your connection and reinstall the server files.",
     "runErrorNotManaged": "This server was started outside the launcher. Close its Java process in the task manager.",
     "syncFailed": "Could not copy files to the server",
-    "syncAfterRestart": "The server is running: the copied files will take effect after you restart it",
+    "syncAfterRestart": "Applies after the server restarts",
     "runErrorMissing": "The server start script is missing. Reinstall the server.",
     "runErrorNotRunning": "The server is not running.",
     "runErrorUnreadable": "The launcher cannot read the server start script. Reinstall the server files.",
@@ -350,7 +351,7 @@
     "partRecord": "server record",
     "settingsUnreadable": "Could not read server.properties",
     "settingsUnreadableHint": "The launcher cannot read the server settings file. It may be locked by another program or the server folder may be unavailable.",
-    "closeHint": "The launcher will send stop and wait for the world to save. Players will be disconnected.",
+    "closeHint": "The world is saved and players are disconnected.",
     "closeStopAndQuit": "Stop and close",
     "applyAfterRestart": "takes effect after the server restarts",
     "runErrorChosenJava": "The Java chosen for this server is unavailable — pick another one in the server settings.",
@@ -817,8 +818,8 @@
     "dependenciesFailed": "Could not load dependencies",
     "dependenciesUnresolved": "The source didn't answer about dependencies. Check them yourself or try again later.",
     "dependenciesMissing": "No version of {{names}} fits your game version and loader — “{{title}}” may not start.",
-    "quarantinedTitle": "{{count}} file(s) no longer in this instance were moved to quarantine",
-    "quarantinedHint": "Open the content manager to restore them",
+    "quarantinedTitle": "No longer in this instance: {{count}}",
+    "quarantinedHint": "Restore them from Recently deleted on the Content tab",
     "trashCount": "Recently deleted: {{count}}",
     "trashHint": "Files are kept for {{days}} days, then removed for good",
     "trashRestore": "Restore",
@@ -1193,11 +1194,11 @@
       "loaderVersionNotFound": "Could not resolve the loader version from the modpack manifest. The launcher will not replace it with the latest version.",
       "errorUnsupported": "The file was not recognized as a modpack. Supported: .mrpack, CurseForge zip packs and exports from Grubie, Prism or MultiMC."
     },
-    "dropTitle": "Drop to import the instance",
-    "dropDescription": "Supports .mrpack and .zip (GrubieLauncher, CurseForge, Modrinth, Prism)",
-    "dropUnsupported": "This file does not look like a modpack — .mrpack or .zip expected",
-    "dropNoAccount": "Select an account first, then drop the instance again",
-    "dropNoPath": "The launcher cannot read this file from where it was dragged — save it to a folder on disk and drop it again",
+    "dropTitle": "Drop the file",
+    "dropDescription": "An .mrpack or .zip instance, or a theme file",
+    "dropUnsupported": "An .mrpack or .zip file is needed",
+    "dropNoAccount": "Choose an account first",
+    "dropNoPath": "File unreadable — save it to disk",
     "preview": {
       "title": "Will be created",
       "content": "Content",
@@ -1223,11 +1224,8 @@
     "name": "Name",
     "address": "Address",
     "resources": "Resource packs",
-    "add": "Add",
     "noServers": "No servers",
-    "quickConnect": "Quick connect",
-    "quickConnectOn": "on launch",
-    "quickConnectOff": "off",
+    "quickConnect": "Join on launch",
     "added": "Server added",
     "deleted": "Server deleted",
     "adding": "New server",
@@ -1241,17 +1239,17 @@
     "statusOnline": "Online",
     "statusOffline": "Offline",
     "ms": "ms",
-    "noServersHint": "Servers you add here appear in the in-game list of this instance.",
-    "join": "Play here",
+    "noServersHint": "They show up in the in-game server list",
+    "join": "Join",
     "checking": "Checking the server",
     "recheck": "Check again",
     "checkedAt": "Checked at {{time}}",
     "pingError": {
-      "timeout": "The server did not answer in time — it may be down or the port may be closed.",
-      "refused": "The connection was refused: nothing is listening on this port.",
-      "dns": "The address could not be resolved. Check the host spelling.",
-      "badResponse": "The server answered with something this launcher does not understand.",
-      "unknown": "The server did not answer the last check."
+      "timeout": "The server did not answer: it is down or the port is closed",
+      "refused": "Connection refused: no server on this port",
+      "dns": "Address not found: check it for typos",
+      "badResponse": "The server's answer was not recognized",
+      "unknown": "The server did not answer the check"
     },
     "players": "Players",
     "playersOnline": "Players online",
@@ -1260,21 +1258,20 @@
     "modded": "Modded",
     "unsignedChat": "Chat is not signed",
     "onlineOf": "{{online}} of {{total}} online",
-    "selectHint": "Pick a server to see its details.",
+    "selectHint": "Pick a server",
     "incompatible": "The server runs {{server}}, the instance runs {{instance}}.",
     "incompatibleShort": "Version differs from the instance",
     "nameRequired": "Give the server a name",
     "nameTooLong": "No longer than {{max}} characters",
-    "nameUnsupported": "Minecraft's server list will not keep these characters: {{characters}}",
-    "duplicateName": "A server with this name is already in the list",
+    "nameUnsupported": "The game will not keep these characters: {{characters}}",
+    "duplicateName": "This name is already taken",
     "duplicateAddress": "This address is already in the list",
-    "addressHint": "host or host:port, port 25565 by default",
     "addressProblem": {
       "spaces": "The address cannot contain spaces",
       "port": "The port must be a number from 1 to 65535",
       "host": "The host contains characters that are not allowed"
     },
-    "test": "Check the connection",
+    "test": "Check",
     "testFailed": "The server did not answer",
     "sort": {
       "manual": "Game order",
@@ -1282,7 +1279,7 @@
       "players": "By players",
       "ping": "By latency"
     },
-    "import": "Import",
+    "import": "From other instances",
     "importTitle": "Servers from other instances",
     "importEmpty": "Other instances have no servers this one is missing.",
     "importAction": "Import",
@@ -1309,15 +1306,12 @@
       },
       "emptyTitle": "No servers found",
       "emptyHint": "Change the search or clear the filters.",
-      "compatibleEmptyHint": "No servers fit {{version}} right now. Browse all servers: you can create an instance for any of them.",
-      "showAll": "Show all servers",
+      "compatibleEmptyHint": "None for {{version}}: you can create an instance for another server",
       "failedTitle": "Modrinth did not respond",
-      "pickHint": "Pick a server to see its details.",
       "modpack": "Modpack",
       "vanilla": "No mods",
       "packOf": "Server modpack",
       "online": "Online",
-      "ping": "Ping",
       "pingOffline": "No answer",
       "plays": "Plays in 2 weeks",
       "follows": "Followers",
@@ -1325,8 +1319,8 @@
       "languages": "Languages",
       "openModrinth": "Open on Modrinth",
       "fit": {
-        "packVersion": "The server runs another version of the modpack. Update it on the Modpack tab.",
-        "otherVersion": "The server does not support {{version}}. It needs {{versions}}.",
+        "packVersion": "Another modpack version: update it on the Modpack tab",
+        "otherVersion": "The server does not support {{version}}, it needs {{versions}}",
         "needsPack": "Joining requires the “{{title}}” modpack."
       },
       "fitShort": {
@@ -1402,13 +1396,14 @@
         "technical": "Technical"
       },
       "sourceLabel": "Where to look for servers",
-      "failedHintSource": "The Modrinth server catalog is not responding right now — try again in a minute."
+      "failedHintSource": "Try again in a minute",
+      "typeLabel": "Server type"
     },
-    "createShortcut": "Desktop shortcut",
     "statusNotFound": "Not found",
-    "readOnlyHint": "Read-only: this instance's author manages its server list.",
+    "readOnlyHint": "The instance author manages this list",
     "importNothing": "Nothing to import",
-    "importPick": "Tick the servers you want to add"
+    "importPick": "Tick the servers you want to add",
+    "addWays": "More ways"
   },
   "voice": {
     "title": "Voice chat",
@@ -1607,8 +1602,8 @@
     "busy": "Line is busy — there is already an active call",
     "offline": "This player is offline",
     "error": "Call failed",
-    "tooSoon": "Please wait a moment before calling this player again",
-    "rateLimited": "Too many calls — wait a moment.",
+    "tooSoon": "Call again a bit later",
+    "rateLimited": "Too many calls, please wait",
     "notificationTitle": "Incoming call",
     "notificationBody": "{{nickname}} is calling you",
     "peerPlaying": "Playing {{version}}",
@@ -1619,7 +1614,7 @@
     "body": "{{nickname}} invites you to the group \"{{group}}\"",
     "accept": "Accept",
     "joined": "You joined the group \"{{group}}\"",
-    "gone": "This invitation is no longer valid — it expired or the group was removed",
+    "gone": "The invite has expired",
     "acceptFailed": "Could not accept the invitation"
   },
   "settings": {
@@ -2356,7 +2351,6 @@
     "added": "Instance added",
     "published": "Instance published",
     "noVersions": "No instances yet",
-    "createShortcut": "Create shortcut",
     "duplicate": "Duplicate instance",
     "port": "Move to another version…",
     "copyName": "{{name}} copy",
@@ -2365,7 +2359,6 @@
     "duplicatedHint": "The copy is not tied to the publication: it receives no updates and can be published on its own.",
     "duplicateError": "Couldn't copy the instance",
     "duplicateErrorHint": "Check the free space on the disk and try again.",
-    "shortcutHint": "Launch the instance from the desktop without the launcher",
     "shortcutCreated": "Shortcut created on the desktop",
     "shortcutFailed": "Couldn't create the shortcut",
     "launchNotFound": "Instance to launch not found",
@@ -2409,7 +2402,7 @@
     "updateAheadHint": "Likely published from another device: publishing from here replaces the server copy with this instance.",
     "hostChanged": "Host changed the instance",
     "runWithoutUpdating": "Run without updating",
-    "updateCheckFailedHint": "The launcher got no answer from the server, so it's unknown whether the host updated this instance. Try again or run the version you already have.",
+    "updateCheckFailedHint": "It's unknown whether the host changed the instance.",
     "publicUpdate": "You shared this instance, do you want to update it for everyone?",
     "notSavedHint": "The instance changes are not saved. Closing drops them.",
     "updateError": "Failed to update the instance",
@@ -2672,7 +2665,7 @@
     "configNotSavedAsk": "Leave without saving the file?",
     "closeUnsavedQuestion": "Close the launcher without saving?",
     "updateBeforeLaunchQuestion": "Update the instance before launching?",
-    "updateCheckFailedQuestion": "The instance update check failed. Try again?",
+    "updateCheckFailedQuestion": "Check for the update again?",
     "playAsk": {
       "title": "Save changes and play?",
       "body": "Not saved: {{kinds}}. The game will start with them.",
@@ -2828,11 +2821,11 @@
       "ok": "All services are available",
       "backend": "Grubie services are temporarily unavailable."
     },
-    "updateFailed": "Launcher update failed — you are on an old version",
-    "updateLoopTitle": "An older version started after the update",
-    "updateLoopHint": "After attempting to update to {{version}}, this file still starts the older version: {{path}}. Open the installed launcher from its shortcut or reinstall it. Auto-update is temporarily paused to avoid repeated installation.",
+    "updateFailed": "The launcher didn't update",
+    "updateLoopTitle": "The old version keeps starting",
+    "updateLoopHint": "{{path}} opens the old version — start the launcher from its shortcut or reinstall it.",
     "updateSignatureTitle": "The update was not installed",
-    "updateSignatureHint": "Version {{version}} is not signed by the Grubie Launcher team, so the downloaded file was deleted. You can keep playing on the current version. If this happens again, download the launcher from grubielauncher.com.",
+    "updateSignatureHint": "Version {{version}} wasn't signed by Grubie and was deleted — if this happens again, download the launcher from grubielauncher.com.",
     "startupNoVersion": "No instance selected to launch",
     "startupNoVersionHint": "Pick an instance in the list on the left or install a new one.",
     "startupNoAccount": "No active account",
@@ -2853,22 +2846,21 @@
     "download": "Download"
   },
   "worldStats": {
-    "noData": "No stats for this world yet",
-    "noDataHint": "Minecraft writes them once you have played this world with the selected account.",
+    "noData": "No statistics yet",
+    "noDataHint": "Appears after you play this world with the selected account.",
     "playerKills": "Player kills",
     "itemsCrafted": "Items crafted",
     "timesSlept": "Nights slept",
     "damageDealt": "Damage dealt",
     "damageTaken": "Damage taken",
-    "topMined": "Top mined blocks",
-    "topKilled": "Top defeated mobs",
-    "topEmpty": "Nothing yet — play this world first"
+    "topMined": "Most mined",
+    "topKilled": "Most defeated",
+    "topEmpty": "Nothing yet"
   },
   "worldAdvancements": {
     "title": "Advancements",
     "progress": "{{done}} of {{total}} · {{percent}}%",
-    "notStarted": "Not started yet",
-    "notStartedHint": "Progress shows up once you play this world with the selected account."
+    "notStarted": "Not started yet"
   },
   "worldCatalog": {
     "worldsTitle": "Worlds from the catalog",
@@ -2895,8 +2887,7 @@
     "search": "Search schematics",
     "notFound": "Nothing found",
     "empty": "No schematics yet",
-    "emptyTitle": "Schematics show up here",
-    "emptyHint": "Litematica, WorldEdit and Create keep them in this instance’s schematics folder.",
+    "emptyHint": "Litematica, WorldEdit and Create save them to the schematics folder.",
     "openFolder": "Schematics folder",
     "openFolderError": "Couldn't open the schematics folder",
     "showInFolder": "Show in folder",
@@ -2942,15 +2933,15 @@
     },
     "viewer": {
       "title": "3D view of the schematic",
-      "controls": "Left mouse button rotates, right button pans, the wheel zooms. Click a block to find it in the materials.",
+      "controls": "Left button rotates, right pans, wheel zooms. Click a block to find it in materials.",
       "loading": "Reading the schematic…",
       "building": "Building 3D · {{percent}}%",
       "limited": "Large schematic: layers {{from}}–{{to}} of {{total}}",
       "limitedHint": "All of it would not fit into video memory. Move the layer slider to see the rest.",
-      "noTextures": "No game textures — blocks are shown as colours",
+      "noTextures": "No game textures",
       "noTexturesHint": "Install any Minecraft version from 1.13 up, and the launcher will take the textures from it.",
       "otherTextures": "Textures come from another version",
-      "otherTexturesHint": "This instance runs a version older than 1.13, so the launcher takes block models from the newest installed version.",
+      "otherTexturesHint": "The instance is older than 1.13, so block models come from the newest installed version.",
       "noWebgl": "3D view is not available",
       "noWebglHint": "The graphics card or its driver does not support WebGL 2. The materials list works without it.",
       "failed": "Couldn't build the 3D view",
@@ -3795,9 +3786,8 @@
   },
   "whatsNew": {
     "fallbackTitle": "Launcher updated to {{version}}",
-    "fallbackSubtitle": "The change list for this version is not available yet.",
     "milestone": "Milestone",
-    "offlineDescription": "The full change list will appear when internet is available or the release is published.",
+    "offlineDescription": "The list of changes isn't available yet.",
     "highlights": "Highlights",
     "fixes": "Fixed",
     "open": "Open",
@@ -3885,7 +3875,7 @@
     "export": "Export to .zip",
     "exported": "World exported",
     "exportError": "Couldn't export the world",
-    "import": "Import .zip",
+    "import": "Import",
     "imported": "World {{name}} imported",
     "importError": "Couldn't import the world",
     "transferErrors": {
@@ -3899,11 +3889,9 @@
     "deleted": "World deleted",
     "deletedError": "Error deleting world",
     "deletedErrorHint": "The world folder could not be moved to the recycle bin. Close the game and try again.",
-    "datapacksInWorld": "Attached to the world",
     "noDatapacks": "No datapacks installed",
-    "noDatapacksHint": "Find a datapack in the catalog, or put its archive into this world’s datapacks folder.",
+    "noDatapacksHint": "Find one in the catalog or drop a .zip into the datapacks folder.",
     "datapackPick": "Pick a datapack",
-    "datapackNoSource": "This instance has no datapacks",
     "datapackAdd": "Add",
     "datapackAdded": "Datapack added",
     "datapackState": {
@@ -3931,20 +3919,16 @@
     "datapackPendingHint": "The file is in the world folder. Minecraft will attach it the next time the world loads.",
     "nameEmpty": "Enter a world name",
     "nameTaken": "This instance already has a world with that name",
-    "createShortcut": "Desktop shortcut",
-    "filterLabel": "World filter",
+    "filterLabel": "Game mode",
     "openSavesError": "Couldn't open the saves folder",
-    "statsLater": "Play time, deaths, kills and distance appear after you play this world.",
     "datapackRemoved": "Datapack removed",
     "seedMap": "Seed map",
-    "seedMapHint": "Open the seed map on Chunkbase",
     "viewLabel": "Worlds or schematics"
   },
   "worldChunks": {
     "title": "Chunk editor",
-    "tabTitle": "Chunks and regions",
-    "tabHint": "A map of every chunk the world has generated. Find the damaged or never-visited ones and delete them so the game regenerates them.",
-    "open": "Open chunk editor",
+    "tabHint": "Find damaged or unneeded chunks and delete them: the game will generate them again.",
+    "open": "Open editor",
     "openReadOnly": "The map opens read-only: chunks cannot be changed right now",
     "readOnly": "Read-only: {{reason}}",
     "loadError": "Couldn't read the region files",
@@ -3952,7 +3936,7 @@
     "noRegions": "No generated chunks yet",
     "noRegionsHint": "Region files appear after the world has been opened in the game.",
     "summary": "{{regions}} regions · {{chunks}} chunks · {{size}}",
-    "dimensionFacts": "{{regions}} regions · {{chunks}} chunks · {{size}}",
+    "dimensionFacts": "Chunks: {{chunks}} · {{size}}",
     "dimension": "Dimension",
     "dimensions": {
       "overworld": "Overworld",
@@ -4004,28 +3988,28 @@
       "label": "Tool"
     },
     "hover": "chunk {{x}} {{z}} · block {{block}}",
-    "rendering_one": "Drawing {{count}} region…",
-    "rendering_other": "Drawing {{count}} regions…",
-    "problemsCount_one": "{{count}} damaged chunk",
-    "problemsCount_other": "{{count}} damaged chunks",
-    "minutes_one": "{{count}} min",
-    "minutes_other": "{{count}} min",
+    "rendering_one": "Drawing {{count, number}} region…",
+    "rendering_other": "Drawing {{count, number}} regions…",
+    "problemsCount_one": "{{count, number}} damaged chunk",
+    "problemsCount_other": "{{count, number}} damaged chunks",
+    "minutes_one": "{{count, number}} min",
+    "minutes_other": "{{count, number}} min",
     "selection": {
       "title": "Selection",
-      "count_one": "{{count}} chunk",
-      "count_other": "{{count}} chunks",
-      "empty": "Drag on the map to select chunks. Shift adds, Alt removes, Ctrl toggles. Hold Space or the right mouse button to pan.",
+      "count_one": "{{count, number}} chunk",
+      "count_other": "{{count, number}} chunks",
+      "empty": "Drag on the map to select. Shift adds, Alt removes, Ctrl toggles.",
       "regions": "Regions",
       "size": "On disk",
       "inhabited": "Time nearby",
       "problems": "Damaged",
-      "unscanned_one": "{{count}} selected chunk is in a region that has not been scanned yet, so its data is unknown.",
-      "unscanned_other": "{{count}} selected chunks are in regions that have not been scanned yet, so their data is unknown."
+      "unscanned_one": "{{count, number}} selected chunk is not scanned yet",
+      "unscanned_other": "{{count, number}} selected chunks are not scanned yet"
     },
     "actions": {
       "delete": "Delete chunks",
       "reset": "Reset time nearby",
-      "resetHint": "Sets the inhabited time of the selected chunks to zero, so the local difficulty starts over."
+      "resetHint": "Local difficulty in the selected chunks starts over."
     },
     "chunk": {
       "title": "Chunk",
@@ -4049,8 +4033,8 @@
       "biomes": "Biomes",
       "entities": "Entities",
       "blockEntities": "Block entities",
-      "moreRows_one": "and {{count}} more",
-      "moreRows_other": "and {{count}} more",
+      "moreRows_one": "and {{count, number}} more",
+      "moreRows_other": "and {{count, number}} more",
       "copyCoords": "Copy coordinates",
       "selectRegion": "Select the whole region",
       "detailsError": "Couldn't read the chunk details."
@@ -4072,7 +4056,7 @@
       "compression": "The chunk data does not decompress: it is damaged.",
       "nbt": "The chunk data is not valid NBT: it is damaged.",
       "position": "The chunk claims different coordinates than its slot. The game will discard it.",
-      "unsupported": "This chunk uses LZ4 or a custom compression the launcher cannot read. It can still be deleted."
+      "unsupported": "The chunk uses LZ4 or custom compression, so it can’t be read. It can still be deleted."
     },
     "filter": {
       "title": "Select by condition",
@@ -4087,12 +4071,12 @@
         "fartherThan": "Far from a point"
       },
       "hints": {
-        "unvisited": "Chunks where players spent at most the given time. Deleting them shrinks the world without losing builds.",
+        "unvisited": "Chunks where players spent no longer than the given time.",
         "incomplete": "Chunks the game generated only partly while loading their neighbours.",
         "problems": "Chunks whose data cannot be read. The game regenerates them anyway.",
         "olderThan": "Chunks last saved before the given number of days.",
         "dataVersionBelow": "Chunks saved by an older game version than the given data version.",
-        "fartherThan": "Chunks whose centre is further than the given distance in chunks from the point. The point defaults to the spawn."
+        "fartherThan": "Chunks further from the point than the given distance. The point defaults to the spawn."
       },
       "values": {
         "maxMinutes": "At most, minutes",
@@ -4109,30 +4093,30 @@
         "subtract": "Remove"
       },
       "scannedOnly": "Only scanned regions are checked",
-      "matched_one": "{{count}} chunk selected",
-      "matched_other": "{{count}} chunks selected",
+      "matched_one": "{{count, number}} chunk selected",
+      "matched_other": "{{count, number}} chunks selected",
       "apply": "Apply"
     },
     "confirm": {
       "deleteTitle": "Deleting chunks",
-      "delete": "{{count}} chunks in {{regions}} regions ({{size}}) will be removed from the region files.",
-      "deleteHint": "Minecraft regenerates them the next time they are loaded. Anything built there is lost, entities and villages included.",
+      "delete": "{{count, number}} chunks in {{regions}} regions ({{size}}) will be removed from the region files.",
+      "deleteHint": "Minecraft will generate them again. Everything built there is lost, including entities and villages.",
       "resetTitle": "Resetting time nearby",
-      "reset": "The inhabited time of {{count}} chunks in {{regions}} regions will be set to zero.",
+      "reset": "The inhabited time of {{count, number}} chunks in {{regions}} regions will be set to zero.",
       "backup": "Create a backup first",
       "backupHint": "The whole world is archived before anything changes. Large worlds take a while.",
       "deleteQuestion": "Delete the selected chunks?",
       "resetQuestion": "Reset the time nearby for the selected chunks?"
     },
     "done": {
-      "delete_one": "{{count}} chunk deleted",
-      "delete_other": "{{count}} chunks deleted",
-      "reset_one": "Time reset for {{count}} chunk",
-      "reset_other": "Time reset for {{count}} chunks",
+      "delete_one": "{{count, number}} chunk deleted",
+      "delete_other": "{{count, number}} chunks deleted",
+      "reset_one": "Time reset for {{count, number}} chunk",
+      "reset_other": "Time reset for {{count, number}} chunks",
       "freed": "{{size}} freed",
       "backup": "Backup created",
-      "skipped_one": "{{count}} chunk skipped",
-      "skipped_other": "{{count}} chunks skipped"
+      "skipped_one": "{{count, number}} chunk skipped",
+      "skipped_other": "{{count, number}} chunks skipped"
     },
     "errors": {
       "deleteTitle": "Couldn't delete the chunks",
@@ -4147,10 +4131,9 @@
       "failed": "Check free disk space and try again."
     },
     "worldMissing": "World not found",
-    "missingHint": "Its folder may have been renamed or deleted. Go back and open the chunk editor again."
+    "missingHint": "The world folder was renamed or deleted."
   },
   "worldBackups": {
-    "title": "Backups",
     "create": "Create",
     "created": "Backup created",
     "createError": "Couldn't create the backup",
@@ -4158,16 +4141,15 @@
     "restored": "World restored",
     "restoredSafety": "The previous state was saved as a separate backup — you can roll it back.",
     "restoredNoSafety": "World restored, but without a safety copy",
-    "restoredNoSafetyHint": "The previous files could not be archived, so they were kept in the .grubie-restore folder instead of being deleted.",
+    "restoredNoSafetyHint": "The previous files couldn’t be archived and were kept in the .grubie-restore folder.",
     "restoreError": "Couldn't restore the world",
     "restoreConfirmSafety": "Before restoring, the launcher saves the current state as a separate backup.",
     "deleted": "Backup deleted",
     "deleteError": "Couldn't delete the backup",
     "empty": "No backups yet",
-    "emptyHint": "Create one manually, or let the launcher save the world automatically after you finish playing.",
-    "autoOn": "Automatic backups are on · up to {{keep}} automatic ones kept",
-    "autoOff": "Automatic backups are off",
-    "stored": "Backups of this world",
+    "emptyHint": "Create one manually or turn on auto backups in settings.",
+    "autoOn": "Auto backups on, last {{keep}} kept",
+    "autoOff": "Auto backups off",
     "triggers": {
       "manual": "Manual",
       "auto": "Automatic",
@@ -4176,13 +4158,13 @@
     },
     "errors": {
       "worldMissing": "The world folder is missing or has no level.dat.",
-      "worldUnreadable": "Part of the world folder could not be read, so the backup would be incomplete. Close the programs that hold these files and check the folder permissions.",
+      "worldUnreadable": "Some world files can’t be read. Close programs that hold them and check folder permissions.",
       "worldTooLarge": "The world is too large, so backups are not created for it. Copy the world folder manually.",
-      "backupTooLarge": "This backup is too large to restore automatically. Unpack the archive into the saves folder manually.",
+      "backupTooLarge": "This backup is too large to restore. Extract the archive into the saves folder manually.",
       "versionRunning": "Close the game before restoring a world.",
       "backupMissing": "This backup no longer exists on disk.",
       "archiveInvalid": "The backup archive is damaged.",
-      "autoTooLarge": "The world is larger than 4 GB, so automatic backups are skipped to keep the disk from filling up after every session. Create backups manually.",
+      "autoTooLarge": "The world is over 4 GB, so auto backups are off for it. Create backups manually.",
       "notEnoughSpace": "There is not enough free disk space for this. Free up some space and try again.",
       "failed": "Check free disk space and try again."
     },
@@ -4193,8 +4175,8 @@
     "longOperation": "Large worlds take a few minutes to archive — please keep this window open.",
     "unknownDate": "Date unknown",
     "preservedTitle": "Saved world files",
-    "preservedHint": "Kept after a restore that could not make a safety copy. Delete them once you are sure they are no longer needed.",
-    "preservedDeleteConfirm": "These world files will be deleted. If they hold progress you still need, open the folder and copy it out first.",
+    "preservedHint": "Left over from a restore without a safety backup. Delete them once you no longer need them.",
+    "preservedDeleteConfirm": "These world files will be deleted. Copy any progress you need from the folder first.",
     "preservedDeleted": "Saved files deleted",
     "restoreConfirmDated": "The world will be replaced by the backup from {{date}}.",
     "coversLastSession": "Newer than your last session — nothing is lost",
@@ -4627,7 +4609,7 @@
   "downloadFailures": {
     "title": "Some files were not downloaded",
     "notRetryable": "Retrying will not help with these errors",
-    "retryNoInstance": "Can't retry from here: the instance is not in the list. Start the install from its own screen.",
+    "retryNoInstance": "The instance isn't in the list — can't retry",
     "summary_one": "Downloaded {{completed}} of {{count}} file",
     "summary_other": "Downloaded {{completed}} of {{count}} files"
   },
@@ -4683,7 +4665,6 @@
     "resume": "Resume",
     "paused": "Paused",
     "pausing": "Pausing — waiting for the current step",
-    "overallLabel": "Total",
     "loaderTitle": "Changing loader version",
     "checkingFiles": "Checking files… {{done}} of {{total}}"
   },
@@ -4810,7 +4791,7 @@
   },
   "closeChoice": {
     "title": "Minimize to tray or quit?",
-    "description": "In the tray the launcher keeps running: calls stay connected, friends see you online, downloads carry on. Quit any time from the tray icon.",
+    "description": "In the tray, calls and downloads keep going.",
     "remember": "Remember my choice",
     "rememberHint": "You can change it in {{path}}",
     "tray": "Minimize to tray",
@@ -4824,7 +4805,7 @@
     "partTitle": "Part of the interface crashed"
   },
   "ipcError": {
-    "fileOperation": "File operation failed. Check available disk space and permissions."
+    "fileOperation": "File operation failed"
   },
   "news": {
     "loadFailed": "Could not load the news",
@@ -5620,24 +5601,23 @@
     }
   },
   "configs": {
-    "emptyTitle": "No configuration files",
-    "emptyHint": "This instance has no config folder yet — it appears after the first launch with mods.",
-    "runToCreate": "Launch the game to create configs",
-    "pickFile": "Pick a file on the left to edit it",
+    "emptyTitle": "No configs yet",
+    "emptyHint": "They appear after the first game launch",
+    "runToCreate": "Launch the game",
+    "pickFile": "Pick a file",
     "saved": "File saved",
-    "savedOverExternal": "The file had changed on disk since you opened it — that content is now the newest entry under File copies.",
+    "savedOverExternal": "The version from disk is kept in File copies",
     "saveFailed": "Failed to save the file",
-    "saveFailedHint": "The file was not written. Your changes are still in the editor — close the game or any editor that holds the file and press Save again.",
-    "backupFailedHint": "A copy of the current file could not be made, so nothing was overwritten. Your changes are still in the editor.",
+    "saveFailedHint": "Your changes are still in the editor. Close the game or the program using this file and save again.",
+    "backupFailedHint": "Could not make a copy, so the file is unchanged. Your changes are still in the editor.",
     "readFailed": "Failed to read the file",
-    "readFailedHint": "The file could not be read from disk. Close the game or any editor that holds it and try again.",
-    "tooLarge": "The file is too large to edit here",
-    "saveFile": "Save file",
+    "readFailedHint": "Close the game or the program using this file and try again",
+    "tooLarge": "The file is too large for the editor",
     "unsaved": "Unsaved changes",
-    "unsavedHint": "Config file edits are not saved. They will be lost if you leave.",
+    "unsavedHint": "Config edits are not saved and will be lost",
     "backupBaseline": "Original file",
     "backupPrevious": "Previous copy",
-    "backupRestored": "Copy loaded into the editor — save to apply it",
+    "backupRestored": "Copy loaded: save the file to apply it",
     "backupMissing": "The saved copy is gone",
     "completion": {
       "literal": "value",
@@ -5645,7 +5625,6 @@
       "keyword": "keyword"
     },
     "notFound": "No files match the search",
-    "clearSearch": "Clear search",
     "otherGroup": "Other files",
     "editorLabel": "Config file text",
     "findPlaceholder": "Find in file",
@@ -5653,7 +5632,6 @@
     "findPrevious": "Previous (Shift+Enter)",
     "findNext": "Next (Enter)",
     "findHint": "Find in file ({{mod}}+F)",
-    "backupsHint": "Click a copy to compare it with the current file before restoring.",
     "showInFolder": "Show in folder",
     "discard": "Discard",
     "modeLabel": "Editor view",
@@ -5678,7 +5656,7 @@
     "groupOff": "Show as a flat list",
     "contentSearch": {
       "placeholder": "Search all files",
-      "hint": "Type at least 2 characters, for example an option name",
+      "hint": "Type at least 2 characters",
       "none": "Nothing found",
       "more_one": "and {{count}} more",
       "more_few": "and {{count}} more",
@@ -5690,27 +5668,27 @@
       "on": "Translate comments",
       "off": "Turn off comment translation",
       "progress": "Translating comments… {{done}}/{{total}}",
-      "noComments": "This file has no comments to translate",
+      "noComments": "The file has no comments",
       "banner": "Comments translated · the file stays unchanged",
       "showOriginal": "Show original",
       "failed": "Could not translate the comments",
       "partial": "Some comments are not translated"
     },
     "translateFailed": "Could not translate the comments",
-    "translateFailedHint": "The translation service did not answer. Check your connection and try again.",
+    "translateFailedHint": "The translation service did not answer: check your connection",
     "translatePartial": "Some comments could not be translated",
     "reset": {
       "action": "Reset to default",
-      "undoHint": "A copy of the file is kept. The mod creates it again the next time the game starts."
+      "undoHint": "The mod creates it again when the game starts"
     },
-    "resetDone": "File removed — the mod will create it again on launch",
+    "resetDone": "File reset",
     "resetFailed": "Could not reset the file",
-    "resetFailedHint": "The file could not be removed. Close the game or the editor that holds it and try again.",
-    "restoredFile": "File restored from history",
+    "resetFailedHint": "Close the game or the program using this file and try again",
+    "restoredFile": "File restored",
     "missing": {
       "title": "The file is gone",
-      "hint": "The mod will create it again the next time the game starts. To bring your old settings back, restore a saved copy.",
-      "restore": "Compare and restore"
+      "hint": "The mod creates it on the next game launch",
+      "restore": "Restore a copy"
     },
     "diff": {
       "show": "Show changes",
@@ -5747,9 +5725,8 @@
     },
     "saveWithIssue": {
       "title": "Save the file with an error?",
-      "hint": "The mod may fail to read this file and reset its settings to the defaults.",
-      "fix": "Fix it",
-      "confirm": "Save anyway"
+      "hint": "The mod may fail to read the file and reset its settings",
+      "fix": "Fix it"
     },
     "form": {
       "search": "Find an option",
@@ -5763,16 +5740,16 @@
       "items_other": "{{count}} items",
       "emptyList": "empty list",
       "editInText": "Edit in text",
-      "empty": "This file has no options that fit a form",
+      "empty": "No options for the form",
       "notFound": "No options found",
       "range": "range {{min}} – {{max}}",
       "default": "default: {{value}}",
       "resetField": "Restore the default value",
-      "partial": "The file has a syntax error, so the form may miss some options. Click to jump to the error."
+      "partial": "The file has an error, so the form misses some options"
     },
     "searchModeLabel": "Search in",
     "fileCopies": "File copies",
-    "noCopies": "No copies yet — the first one appears after you save this file."
+    "noCopies": "A copy appears after the first save"
   },
   "modpackDiff": {
     "updated": "Will be updated",
@@ -5912,7 +5889,6 @@
     "title": "Task center",
     "open": "Task center",
     "empty": "Nothing is running",
-    "emptyHint": "Installs, updates and file checks show up here.",
     "stages": "Stages",
     "queued": "Queued",
     "recent": "Recent",
@@ -5928,13 +5904,13 @@
     "notifyDoneBody": "{{name}} is ready to play",
     "notifyPartialTitle": "Installed with errors",
     "notifyPartialBody": "{{name}}: {{count}} files were not downloaded",
-    "closeHint": "Closing the launcher will interrupt the installation — already downloaded files stay unfinished and the build will need to be installed again.",
-    "closeHintNamed": "Closing the launcher will interrupt the installation of «{{name}}» — already downloaded files stay unfinished and the build will need to be installed again.",
+    "closeHint": "The install stops and the instance has to be installed again.",
+    "closeHintNamed": "Installing «{{name}}» stops and it has to be installed again.",
     "closeStopAndQuit": "Interrupt and close",
     "closeQuestion": "Stop the installation and close the launcher?",
     "cancelInstallTitle": "Cancel installing “{{name}}”?",
     "cancelTaskTitle": "Stop the task for “{{name}}”?",
-    "cancelTaskBody": "The task stops at its current step. Run it again to finish.",
+    "cancelTaskBody": "The task stops at its current step and can be run again.",
     "cancelKeep": "Keep going",
     "cancelTask": "Stop"
   },
@@ -6390,13 +6366,13 @@
     "quit": "Quit",
     "playing": "Playing",
     "hintTitle": "Grubie Launcher keeps running",
-    "hintBody": "Calls, friends and games carry on. Quit from the tray icon.",
+    "hintBody": "Calls and games carry on; quit from the tray icon.",
     "installUpdate": "Update to {{version}}"
   },
   "appUpdate": {
     "pill": "Update {{version}}",
     "title": "Version {{version}} is ready",
-    "description": "The update is already downloaded. The launcher restarts and installs it — it takes less than a minute.",
+    "description": "The launcher restarts in under a minute.",
     "install": "Update",
     "failed": "Couldn't install the update",
     "callWarning": "Your current call drops while the launcher restarts.",
@@ -6407,15 +6383,15 @@
     "check": {
       "action": "Check for updates",
       "upToDate": "You have the latest version",
-      "downloading": "Downloading version {{version}} — “Update” will appear here when it is done",
-      "unsupported": "This launcher build does not update itself — get the new version at grubielauncher.com",
+      "downloading": "Downloading version {{version}}",
+      "unsupported": "This copy doesn't update itself — get the new version at grubielauncher.com",
       "rejected": "Version {{version}} failed the signature check and was not installed"
     },
     "whatsNew": "What's new in {{version}}",
     "notesUnavailable": "Release notes are unavailable",
-    "notesUnavailableHint": "The notes for this version are not published yet or the Grubie server did not answer. You can still install the update.",
+    "notesUnavailableHint": "The notes aren't published yet — the update works without them.",
     "errors": {
-      "unknown": "The update could not be downloaded. The launcher keeps running on the current version and will try again later.",
+      "unknown": "The update didn't download — the launcher will try again later.",
       "target": "Update server",
       "later": "The launcher will try again later.",
       "startAnyway": "The launcher will start on the current version."
@@ -6431,7 +6407,7 @@
     "playing": "Playing {{name}}",
     "idle": "Running in the background",
     "running": "Playing",
-    "noInstances": "No instances yet — create one in the launcher.",
+    "noInstances": "No instances yet",
     "updateReady": "Update {{version}} is ready",
     "unmute": "Unmute microphone",
     "undeafen": "Unmute sound"
@@ -6482,7 +6458,7 @@
     },
     "dedupeOffer": {
       "title": "Data moved to another drive",
-      "description": "Identical mods, resource packs and shaders of your instances became separate copies. Merge them again to win the space back.",
+      "description": "Identical instance files became copies — merge them to free up space.",
       "action": "Merge",
       "running": "Merging identical files…"
     },
@@ -7101,9 +7077,9 @@
     "preLaunchTimedOut": "It did not finish within 2 minutes."
   },
   "launchMemory": {
-    "title": "Not enough free memory. Launch anyway?",
-    "text": "{{free}} GB is free, but the game is given {{allocated}} GB. The rest goes to the page file, and the game will freeze.",
-    "hint": "Close the browser and other programs, or lower the memory in the instance settings.",
+    "title": "Launch with low memory?",
+    "text": "{{free}} GB is free but the game is given {{allocated}} GB — it will freeze.",
+    "hint": "Close other programs or lower the instance memory.",
     "playAnyway": "Launch"
   },
   "playAs": {
@@ -7117,7 +7093,7 @@
   "deepLinkLaunch": {
     "title": "Join a server from a link?",
     "body": "A link asks to launch “{{instance}}” and connect to {{server}}.",
-    "hint": "Shortcuts made by the launcher open without this question. Continue only if you trust where the link came from.",
+    "hint": "Continue only if you trust where the link came from.",
     "confirm": "Launch and join"
   },
   "packContent": {
@@ -7690,14 +7666,14 @@
     "title": "Companion mod",
     "toggle": "Add the companion mod",
     "hintOff": "Friends, invites, Play together and voice chat right in the game",
-    "hintOn": "Version {{version}} is installed at every launch. In the game: the G key or the Grubie button in the pause menu",
+    "hintOn": "Version {{version}}; in game press G or the Grubie button in the pause menu",
     "toggleFailed": "Could not switch the companion mod",
     "joining": "Joining {{nickname}}'s world right in the game",
     "hangTitle": "The game has not responded for {{seconds}} s",
     "hangMods": "It looks like this mod: {{mods}}",
     "hangUnknown": "Could not tell which mod — details are in the launcher log",
     "servers": {
-      "none": "Progress on servers counts only with the companion mod. Turn it on in the instance settings",
+      "none": "Server progress counts only with the companion mod — turn it on in the instance settings",
       "counted_one": "Progress from {{count}} server is counted through the companion mod",
       "counted_other": "Progress from {{count}} servers is counted through the companion mod"
     },
@@ -7705,14 +7681,13 @@
   },
   "gamepad": {
     "connected": "Gamepad connected",
-    "connectedDescription": "The D-pad moves the focus, A presses, B goes back. For a TV or a Steam Deck there is big mode — the ⧉ button."
+    "connectedDescription": "D-pad moves focus, A selects, B goes back."
   },
   "bigMode": {
     "name": "Big mode",
     "open": "Open",
     "inGame": "In game now",
     "emptyTitle": "No instances yet",
-    "emptyDescription": "Create your first instance and it will show up here as a big tile.",
     "exit": "Leave big mode"
   }
 }

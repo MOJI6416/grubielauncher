@@ -1,14 +1,12 @@
 import { useEffect, useState } from "react";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Earth } from "@/components/icons";
 import { IWorld } from "@/types/World";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -23,7 +21,6 @@ import { isOwnInstance } from "@renderer/utilities/versionPure";
 import { goBack, navigate } from "@renderer/navigation/navigate";
 import { canGoBackAtom } from "@renderer/navigation/store";
 import { ChunkEditor } from "@renderer/features/worlds/chunks/ChunkEditor";
-import { chunkEditorWorldAtom } from "@renderer/features/worlds/chunks/chunkEditorWorld";
 
 const api = window.api;
 
@@ -39,7 +36,6 @@ export function ChunkEditorScreen({
   const account = useAtomValue(accountAtom);
   const consoleMetas = useAtomValue(consolesMetaAtom);
   const canBack = useAtomValue(canGoBackAtom);
-  const setEditorWorld = useSetAtom(chunkEditorWorldAtom);
   const [loaded, setLoaded] = useState<{
     path: string;
     world: IWorld | null;
@@ -78,10 +74,6 @@ export function ChunkEditorScreen({
         ? loaded.world
         : undefined;
 
-  useEffect(() => {
-    if (world) setEditorWorld({ instanceId, folder, name: world.name });
-  }, [folder, instanceId, setEditorWorld, world]);
-
   const leave = () => {
     if (canBack) {
       goBack();
@@ -99,9 +91,9 @@ export function ChunkEditorScreen({
     return (
       <div
         aria-busy
-        className="flex h-full min-h-0 flex-col gap-3 rounded-xl border bg-card p-3"
+        className="flex h-full min-h-0 flex-col gap-3"
       >
-        <Skeleton className="h-9 w-72 rounded-lg" />
+        <Skeleton className="h-10 w-72 rounded-lg" />
         <Skeleton className="min-h-0 flex-1 rounded-xl" />
       </div>
     );
@@ -109,11 +101,8 @@ export function ChunkEditorScreen({
 
   if (!instance || !world) {
     return (
-      <Empty className="h-full border border-dashed border-border bg-card">
+      <Empty className="h-full rounded-xl bg-surface-2">
         <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <Earth />
-          </EmptyMedia>
           <EmptyTitle>
             {instance ? t("worldChunks.worldMissing") : t("versions.notFound")}
           </EmptyTitle>
@@ -146,6 +135,7 @@ export function ChunkEditorScreen({
       lockReason={lockReason}
       locale={i18n.resolvedLanguage || i18n.language}
       onChanged={bumpInstanceDataRevision}
+      onBack={leave}
     />
   );
 }

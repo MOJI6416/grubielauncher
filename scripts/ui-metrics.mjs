@@ -51,6 +51,7 @@ export const GLASS_LAYERS = [
   "src/components/ui/sonner.tsx",
   "src/components/ui/tooltip.tsx",
   "src/renderer/src/assets/main.css",
+  "src/renderer/src/features/configs/ConfigTextEditor.tsx",
   "src/renderer/src/features/editMenu/EditContextMenu.tsx",
   "src/renderer/src/features/friends/ChatSurface.tsx",
   "src/renderer/src/features/launcherImport/LauncherImportOffer.tsx",

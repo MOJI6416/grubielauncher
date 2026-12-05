@@ -6,7 +6,6 @@ import {
   ExternalLink,
   Loader2,
   Search,
-  TriangleAlert,
   X,
 } from "@/components/icons";
 import { IProject, ProjectType, Provider } from "@/types/ModManager";
@@ -17,7 +16,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
@@ -112,7 +110,7 @@ export function WorldCatalog({
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
       <div className="flex shrink-0 items-center gap-2">
-        <span className="shrink-0 text-xs font-semibold">{title}</span>
+        <span className="shrink-0 text-sm font-semibold">{title}</span>
 
         {providers.length > 1 ? (
           <SegmentedControl
@@ -126,18 +124,18 @@ export function WorldCatalog({
             onChange={setProvider}
           />
         ) : (
-          <span className="flex shrink-0 items-center gap-1 text-2xs text-faint">
+          <span className="flex shrink-0 items-center gap-1 text-xs text-faint">
             <ContentProviderIcon provider={provider} />
             {SOURCE_NAMES[provider]}
           </span>
         )}
 
         <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-faint" />
+          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
           <Input
             autoFocus
             value={rawQuery}
-            className="h-8 pl-7 text-xs"
+            className="h-8 pl-8 text-body"
             placeholder={t("worldCatalog.search")}
             onChange={(event) => setRawQuery(event.target.value)}
             onKeyDown={(event) => {
@@ -160,7 +158,7 @@ export function WorldCatalog({
           <Button
             variant="ghost"
             size="icon-sm"
-            className="size-8 shrink-0 text-muted-foreground"
+            className="shrink-0 text-muted-foreground"
             aria-label={t("common.close")}
             onClick={onClose}
           >
@@ -170,18 +168,15 @@ export function WorldCatalog({
       </div>
 
       {blockedReason && (
-        <p className="shrink-0 text-2xs text-warning">{blockedReason}</p>
+        <p className="shrink-0 text-xs text-warning">{blockedReason}</p>
       )}
 
       <div ref={setScroller} className="min-h-0 flex-1 overflow-y-auto">
         {catalog.isLoading || !meta.isReady ? (
-          <ListSkeleton rows={6} rowClassName="h-14" />
+          <ListSkeleton rows={6} rowClassName="h-13" />
         ) : catalog.error && catalog.items.length === 0 ? (
-          <Empty className="h-full border border-dashed border-border bg-surface-1">
+          <Empty className="h-full rounded-xl bg-surface-1">
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <TriangleAlert />
-              </EmptyMedia>
               <EmptyTitle>
                 {t("modManager.searchFailedSource", {
                   source: SOURCE_NAMES[provider],
@@ -193,11 +188,8 @@ export function WorldCatalog({
             </Button>
           </Empty>
         ) : catalog.items.length === 0 ? (
-          <Empty className="h-full border border-dashed border-border bg-surface-1">
+          <Empty className="h-full rounded-xl bg-surface-1">
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <Search />
-              </EmptyMedia>
               <EmptyTitle>{t("worldCatalog.nothing")}</EmptyTitle>
               <EmptyDescription>
                 {query.trim()
@@ -269,27 +261,27 @@ function CatalogRow({
     <div
       data-wave-row
       style={{ "--wave-index": index } as CSSProperties}
-      className="flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-row-hover"
+      className="flex h-13 min-w-0 shrink-0 items-center gap-3 rounded-lg px-2 transition-colors hover:bg-row-hover"
     >
-      <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md border bg-surface-3">
-        <ProjectIcon src={project.iconUrl} size={40} />
+      <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface-3">
+        <ProjectIcon src={project.iconUrl} size={36} />
       </span>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="flex min-w-0 items-baseline gap-1.5">
           <Hint content={title} variant="text" truncatedOnly>
-            <span className="truncate text-xs font-medium">{title}</span>
+            <span className="truncate text-body font-medium">{title}</span>
           </Hint>
           {meta && (
             <Hint content={meta} variant="text" truncatedOnly>
-              <span className="min-w-0 shrink truncate text-3xs text-faint">
+              <span className="min-w-0 shrink truncate text-xs text-faint">
                 {meta}
               </span>
             </Hint>
           )}
         </span>
         <Hint content={project.description} variant="text" truncatedOnly>
-          <span className="truncate text-2xs text-muted-foreground">
+          <span className="truncate text-xs text-muted-foreground">
             {project.description}
           </span>
         </Hint>
@@ -300,7 +292,7 @@ function CatalogRow({
           <Button
             variant="ghost"
             size="icon-sm"
-            className="size-7 shrink-0 text-muted-foreground"
+            className="shrink-0 text-muted-foreground"
             aria-label={t("worldCatalog.openPage")}
             onClick={() =>
               void api.shell.openExternal(project.url).catch((error) =>
@@ -310,24 +302,24 @@ function CatalogRow({
               )
             }
           >
-            <ExternalLink className="size-3.5" />
+            <ExternalLink />
           </Button>
         </Hint>
       )}
 
       <Button
         variant="outline"
-        size="sm"
-        className="h-7 shrink-0 px-2.5 text-xs"
+        size="xs"
+        className="shrink-0"
         disabled={disabled || installed}
         onClick={onInstall}
       >
         {busy ? (
-          <Loader2 className="size-3.5 animate-spin" />
+          <Loader2 className="animate-spin" />
         ) : installed ? (
-          <Check className="size-3.5 text-success" />
+          <Check className="text-success" />
         ) : (
-          <Download className="size-3.5" />
+          <Download />
         )}
         {installed ? t("worldCatalog.installed") : t("worldCatalog.install")}
       </Button>

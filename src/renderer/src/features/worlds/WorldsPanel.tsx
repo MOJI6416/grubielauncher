@@ -12,15 +12,12 @@ import { forwardRoute } from "@renderer/navigation/history";
 import { instanceKey } from "@renderer/features/instances/selectors";
 import { useTranslation } from "react-i18next";
 import {
-  Archive,
   Download,
-  Earth,
   FolderOpen,
   Import,
   Loader2,
   Search,
   Skull,
-  TriangleAlert,
 } from "@/components/icons";
 import { IWorld } from "@/types/World";
 import { ILocalProject, IProject, ProjectType } from "@/types/ModManager";
@@ -35,6 +32,12 @@ import {
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
 import { SortMenu } from "@renderer/components/SortMenu";
+import {
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { useEntranceWave } from "@renderer/utilities/useEntranceWave";
 import { cn } from "@/lib/utils";
@@ -42,7 +45,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import type { RunGameParams } from "@renderer/features/launch/types";
@@ -109,7 +111,9 @@ export function Worlds({
   const [sort, setSort] = useState<WorldSort>("recent");
   const [chunksReturn] = useState(() => {
     const next = forwardRoute(getDefaultStore().get(historyAtom));
-    return next?.name === "chunks" && version && next.id === instanceKey(version)
+    return next?.name === "chunks" &&
+      version &&
+      next.id === instanceKey(version)
       ? next.world
       : null;
   });
@@ -323,7 +327,11 @@ export function Worlds({
         }
       } catch (error) {
         showFailureToast(t("worlds.importError"), error, {
-          channels: ["file:download", "worlds:import", "modManager:getVersions"],
+          channels: [
+            "file:download",
+            "worlds:import",
+            "modManager:getVersions",
+          ],
         });
       } finally {
         setCatalogBusy(null);
@@ -385,11 +393,8 @@ export function Worlds({
 
   if (status === "error") {
     return (
-      <Empty className="h-full border border-dashed border-border bg-card">
+      <Empty className="h-full rounded-xl bg-surface-2">
         <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <TriangleAlert />
-          </EmptyMedia>
           <EmptyTitle>{t("worlds.loadError")}</EmptyTitle>
           <EmptyDescription>{t("worlds.loadErrorHint")}</EmptyDescription>
         </EmptyHeader>
@@ -446,7 +451,7 @@ export function Worlds({
 
   if (!worlds.length && !hasSchematics && catalogOpen) {
     return (
-      <div className="h-full min-h-0 rounded-xl border bg-card p-3">
+      <div className="h-full min-h-0 rounded-xl bg-surface-2 p-3">
         {catalogNode}
       </div>
     );
@@ -454,12 +459,9 @@ export function Worlds({
 
   if (!worlds.length && !hasSchematics) {
     return (
-      <Empty className="h-full border border-dashed border-border bg-card">
+      <Empty className="h-full rounded-xl bg-surface-2">
         <div className="w-64">{viewSwitch}</div>
         <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <Earth />
-          </EmptyMedia>
           <EmptyTitle>{t("worlds.noWorlds")}</EmptyTitle>
           <EmptyDescription>{t("worlds.noWorldsHint")}</EmptyDescription>
         </EmptyHeader>
@@ -471,11 +473,7 @@ export function Worlds({
             disabled={isImporting || Boolean(importBlockedReason)}
             onClick={() => void handleImport()}
           >
-            {isImporting ? (
-              <Loader2 className="animate-spin" />
-            ) : (
-              <Import className="size-3.5" />
-            )}
+            {isImporting ? <Loader2 className="animate-spin" /> : <Import />}
             {t("worlds.import")}
           </Button>
 
@@ -485,7 +483,7 @@ export function Worlds({
             disabled={Boolean(importBlockedReason)}
             onClick={() => setCatalogOpen(true)}
           >
-            <Download className="size-3.5" />
+            <Download />
             {t("worldCatalog.openWorlds")}
           </Button>
 
@@ -495,29 +493,29 @@ export function Worlds({
             className="text-muted-foreground"
             onClick={() => void openSaves()}
           >
-            <FolderOpen className="size-3.5" />
+            <FolderOpen />
             {t("worlds.openSaves")}
           </Button>
         </div>
 
         {importBlockedReason && (
-          <p className="text-2xs text-faint">{importBlockedReason}</p>
+          <p className="text-xs text-faint">{importBlockedReason}</p>
         )}
       </Empty>
     );
   }
 
   return (
-    <div className="grid h-full min-h-0 grid-cols-[16.5rem_minmax(0,1fr)] gap-3">
-      <div className="flex min-h-0 flex-col gap-2 rounded-xl border bg-card p-2">
+    <div className="grid h-full min-h-0 grid-cols-[17rem_minmax(0,1fr)] gap-3">
+      <div className="flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
         {viewSwitch}
 
         <div className="flex items-center gap-1.5">
           <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-faint" />
+            <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
             <Input
               value={query}
-              className="h-8 pl-7 text-xs"
+              className="h-8 pl-8 text-body"
               placeholder={t("worlds.search")}
               onChange={(event) => setQuery(event.target.value)}
             />
@@ -525,27 +523,38 @@ export function Worlds({
 
           <SortMenu
             value={sort}
+            className={cn(filter !== "all" && "text-info")}
             options={WORLD_SORTS.map((option) => ({
               value: option,
               label: t(`worlds.sortBy.${option}`),
             }))}
             onChange={setSort}
-          />
+          >
+            {filters.length > 1 && (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel className="text-xs text-faint">
+                  {t("worlds.filterLabel")}
+                </DropdownMenuLabel>
+                <DropdownMenuRadioGroup
+                  value={filter}
+                  onValueChange={(next) => setFilter(next as WorldFilter)}
+                >
+                  {filters.map((option) => (
+                    <DropdownMenuRadioItem key={option} value={option}>
+                      <span className="flex-1">
+                        {t(`worlds.filters.${option}`)}
+                      </span>
+                      <span className="text-xs text-faint tabular-nums">
+                        {filterCounts[option]}
+                      </span>
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </>
+            )}
+          </SortMenu>
         </div>
-
-        {filters.length > 1 && (
-          <SegmentedControl
-            value={filter}
-            ariaLabel={t("worlds.filterLabel")}
-            className="flex-wrap"
-            options={filters.map((option) => ({
-              value: option,
-              label: t(`worlds.filters.${option}`),
-              count: filterCounts[option],
-            }))}
-            onChange={setFilter}
-          />
-        )}
 
         <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
           <div
@@ -560,7 +569,7 @@ export function Worlds({
             )}
           >
             {items.length === 0 && !worlds.length && (
-              <p className="px-1.5 py-3 text-xs text-muted-foreground">
+              <p className="px-2 py-3 text-body text-muted-foreground">
                 {t("worlds.noWorlds")}
               </p>
             )}
@@ -568,9 +577,6 @@ export function Worlds({
             {items.length === 0 && worlds.length > 0 && (
               <Empty className="gap-3 p-4">
                 <EmptyHeader>
-                  <EmptyMedia variant="icon">
-                    <Search />
-                  </EmptyMedia>
                   <EmptyTitle>{t("worlds.notFound")}</EmptyTitle>
                 </EmptyHeader>
                 <Button
@@ -606,7 +612,7 @@ export function Worlds({
                             setSelected(world.folderName);
                           }}
                           onContextMenu={() => setSelected(world.folderName)}
-                          className="flex w-full min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-left transition-colors hover:bg-row-hover aria-selected:bg-row-selected"
+                          className="flex h-13 w-full min-w-0 shrink-0 items-center gap-3 rounded-lg px-2 text-left transition-colors hover:bg-row-hover aria-selected:bg-row-selected"
                         >
                           <WorldIcon
                             icon={world.icon}
@@ -618,14 +624,14 @@ export function Worlds({
                           <span className="flex min-w-0 flex-1 flex-col">
                             <span className="flex min-w-0 items-center gap-1">
                               {world.hardcore && (
-                                <Skull className="size-3 shrink-0 text-destructive" />
+                                <Skull className="size-3.5 shrink-0 text-destructive" />
                               )}
                               <Hint
                                 content={world.name}
                                 variant="text"
                                 truncatedOnly
                               >
-                                <span className="truncate text-xs font-medium">
+                                <span className="truncate text-body font-medium">
                                   {world.name}
                                 </span>
                               </Hint>
@@ -636,14 +642,14 @@ export function Worlds({
                                     variant="text"
                                     truncatedOnly
                                   >
-                                    <span className="max-w-20 shrink-0 truncate font-mono text-3xs text-faint">
+                                    <span className="max-w-20 shrink-0 truncate font-mono text-xs text-faint">
                                       {world.folderName}
                                     </span>
                                   </Hint>
                                 )}
                             </span>
 
-                            <span className="flex min-w-0 items-center gap-1 font-mono text-3xs text-faint">
+                            <span className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
                               <Hint
                                 content={
                                   world.lastPlayed
@@ -662,22 +668,13 @@ export function Worlds({
                               {item.sizeBytes !== null && (
                                 <>
                                   <span aria-hidden>·</span>
-                                  <span className="shrink-0">
+                                  <span className="shrink-0 tabular-nums">
                                     {formatBytes(item.sizeBytes, sizeLabels, 1)}
                                   </span>
                                 </>
                               )}
                             </span>
                           </span>
-
-                          {item.backups > 0 && (
-                            <Hint content={t("worldBackups.title")}>
-                              <span className="flex shrink-0 items-center gap-0.5 font-mono text-3xs text-faint">
-                                <Archive className="size-3" />
-                                {item.backups}
-                              </span>
-                            </Hint>
-                          )}
                         </button>
                       </ContextMenuTrigger>
                       <ContextMenuContent
@@ -708,25 +705,21 @@ export function Worlds({
 
         {importBlockedReason && (
           <Hint content={importBlockedReason} variant="text" truncatedOnly>
-            <p className="shrink-0 truncate px-1.5 text-3xs text-faint">
+            <p className="shrink-0 truncate px-2 text-xs text-faint">
               {importBlockedReason}
             </p>
           </Hint>
         )}
 
-        <div className="flex shrink-0 items-center gap-1 border-t pt-1.5">
+        <div className="flex shrink-0 items-center gap-1">
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 min-w-0 flex-1 justify-start bg-transparent px-1.5 text-xs text-muted-foreground"
+            className="min-w-0 flex-auto justify-start px-2 text-muted-foreground"
             disabled={isImporting || Boolean(importBlockedReason)}
             onClick={() => void handleImport()}
           >
-            {isImporting ? (
-              <Loader2 className="size-3.5 animate-spin" />
-            ) : (
-              <Import className="size-3.5" />
-            )}
+            {isImporting ? <Loader2 className="animate-spin" /> : <Import />}
             <Hint content={t("worlds.import")} variant="text" truncatedOnly>
               <span className="truncate">{t("worlds.import")}</span>
             </Hint>
@@ -736,14 +729,18 @@ export function Worlds({
             variant="ghost"
             size="sm"
             className={cn(
-              "h-7 min-w-0 flex-1 justify-start bg-transparent px-1.5 text-xs text-muted-foreground",
+              "min-w-0 flex-auto justify-start px-2 text-muted-foreground",
               catalogOpen && "bg-row-selected text-foreground",
             )}
             disabled={Boolean(importBlockedReason)}
             onClick={() => setCatalogOpen((open) => !open)}
           >
-            <Download className="size-3.5" />
-            <Hint content={t("worldCatalog.openWorlds")} variant="text" truncatedOnly>
+            <Download />
+            <Hint
+              content={t("worldCatalog.openWorlds")}
+              variant="text"
+              truncatedOnly
+            >
               <span className="truncate">{t("worldCatalog.openWorlds")}</span>
             </Hint>
           </Button>
@@ -752,20 +749,18 @@ export function Worlds({
             <Button
               variant="ghost"
               size="icon-sm"
-              className="size-7 shrink-0 text-muted-foreground"
+              className="shrink-0 text-muted-foreground"
               aria-label={t("worlds.openSaves")}
               onClick={() => void openSaves()}
             >
-              <FolderOpen className="size-3.5" />
+              <FolderOpen />
             </Button>
           </Hint>
         </div>
       </div>
 
       {catalogOpen ? (
-        <div className="min-h-0 rounded-xl border bg-card p-3">
-          {catalogNode}
-        </div>
+        <div className="min-h-0 rounded-xl bg-surface-2 p-3">{catalogNode}</div>
       ) : selectedWorld ? (
         <WorldDetail
           key={selectedWorld.path}
@@ -817,17 +812,14 @@ export function Worlds({
           }
         />
       ) : !worlds.length ? (
-        <Empty className="h-full border border-dashed border-border bg-card">
+        <Empty className="h-full rounded-xl bg-surface-2">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Earth />
-            </EmptyMedia>
             <EmptyTitle>{t("worlds.noWorlds")}</EmptyTitle>
             <EmptyDescription>{t("worlds.noWorldsHint")}</EmptyDescription>
           </EmptyHeader>
         </Empty>
       ) : (
-        <div className="flex items-center justify-center rounded-xl border bg-card text-sm text-muted-foreground">
+        <div className="flex items-center justify-center rounded-xl bg-surface-2 text-body text-muted-foreground">
           {t("worlds.selectWorld")}
         </div>
       )}

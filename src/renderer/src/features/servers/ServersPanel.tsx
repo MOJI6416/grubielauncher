@@ -3,19 +3,16 @@ import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
 import {
   Check,
-  Copy,
+  ChevronDown,
   Download,
-  GripVertical,
   HardDriveDownload,
   Loader2,
-  MonitorDown,
   Pencil,
   Play,
   Plus,
   RefreshCw,
   Search,
   Server as ServerIcon,
-  Trash,
   TriangleAlert,
   Zap,
 } from "@/components/icons";
@@ -23,20 +20,24 @@ import { toast } from "sonner";
 import { IServer } from "@/types/ServersList";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
-import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   ContextMenu,
   ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuSeparator,
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { SortMenu } from "@renderer/components/SortMenu";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
 import { showUndoToast } from "@renderer/utilities/undoToast";
 import {
   Empty,
+  EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
@@ -51,11 +52,10 @@ import {
 import type { ModrinthServer } from "@/types/ModrinthServers";
 import { openNewInstance } from "@renderer/features/instances/newInstance";
 import type { RunGameParams } from "@renderer/features/launch/types";
-import { MotdText, PingBars, ServerFavicon, StatusDot } from "./ServerVisuals";
-import { ServerDetails } from "./ServerDetails";
+import { PingBars, ServerFavicon, formatPlayers } from "./ServerVisuals";
+import { ServerDetails, ServerMenuItems } from "./ServerDetails";
 import { ServerEditor } from "./ServerEditor";
 import { ServerImport } from "./ServerImport";
-import { parseMotd } from "./motd";
 import { checkServerCompatibility } from "./compat";
 import { describePingError, runWithConcurrency } from "./ping";
 import {
@@ -100,7 +100,6 @@ export function ServersPanel({
   setQuickConnectIp,
   runGame,
   onPlayed,
-  isAdding,
 }: {
   servers: IServer[];
   setServers: React.Dispatch<React.SetStateAction<IServer[]>>;
@@ -108,7 +107,6 @@ export function ServersPanel({
   setQuickConnectIp: (ip: string) => void;
   runGame?: (params: RunGameParams) => Promise<void>;
   onPlayed: () => void;
-  isAdding?: boolean;
 }) {
   const { t } = useTranslation();
   const redact = useRedact();
@@ -134,7 +132,7 @@ export function ServersPanel({
   statusesRef.current = statuses;
   const listRef = useRef<HTMLDivElement | null>(null);
 
-  const readOnly = !isAdding && isDownloadedVersion;
+  const readOnly = isDownloadedVersion;
   const canQuickConnect = selectedVersion?.isQuickPlayMultiplayer === true;
   const instanceVersion = selectedVersion?.version.version.id;
   const fitInstance = useMemo(
@@ -264,12 +262,9 @@ export function ServersPanel({
     [setServers, t],
   );
 
-  const copyAddress = useCallback(
-    async (server: IServer) => {
-      await copyWithFeedback(server.ip);
-    },
-    [t],
-  );
+  const copyAddress = useCallback(async (server: IServer) => {
+    await copyWithFeedback(server.ip);
+  }, []);
 
   const removeServer = useCallback(
     (index: number) => {
@@ -280,15 +275,13 @@ export function ServersPanel({
       setSelected((current) => (index < current ? current - 1 : current));
       setMode("details");
 
-      showUndoToast(
-        t("servers.deleted"),
-        () =>
-          setServers((prev) => {
-            if (prev.includes(removed)) return prev;
-            const next = [...prev];
-            next.splice(Math.min(index, next.length), 0, removed);
-            return next;
-          }),
+      showUndoToast(t("servers.deleted"), () =>
+        setServers((prev) => {
+          if (prev.includes(removed)) return prev;
+          const next = [...prev];
+          next.splice(Math.min(index, next.length), 0, removed);
+          return next;
+        }),
       );
     },
     [servers, setServers, t],
@@ -336,7 +329,7 @@ export function ServersPanel({
     }
   };
 
-  const viewSwitch = isAdding ? null : (
+  const viewSwitch = (
     <DiscoverSwitch
       value={view}
       onChange={setView}
@@ -356,13 +349,12 @@ export function ServersPanel({
     />
   );
 
-  if (view === "discover" && !isAdding) {
+  if (view === "discover") {
     return (
       <div className="flex h-full min-h-0 flex-col">
         <ServerDiscovery
           leading={viewSwitch}
           instance={fitInstance}
-          tone="card"
           offlineReason={
             isInternetOnline ? null : t("newInstance.blockers.internet")
           }
@@ -394,18 +386,67 @@ export function ServersPanel({
     );
   }
 
-  const header = (
-    <div className="flex shrink-0 items-center gap-2">
+  const addButton = (
+    <div className="flex shrink-0 items-center">
+      <Button
+        variant="outline"
+        className="rounded-r-none border-r-0 text-body"
+        onClick={() => setMode("create")}
+      >
+        <Plus />
+        {t("common.add")}
+      </Button>
+      <DropdownMenu>
+        <Hint content={t("servers.addWays")}>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="outline"
+              size="icon"
+              className="w-8 rounded-l-none"
+              aria-label={t("servers.addWays")}
+            >
+              <ChevronDown />
+            </Button>
+          </DropdownMenuTrigger>
+        </Hint>
+        <DropdownMenuContent align="end" className="min-w-52">
+          <DropdownMenuItem onSelect={() => setMode("create")}>
+            <Pencil />
+            <span>{t("servers.discover.byAddress")}</span>
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setIsImporting(true)}>
+            <Download />
+            <span>{t("servers.import")}</span>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+
+  const toolbar = (
+    <div className="flex h-9 min-w-0 shrink-0 items-center gap-2">
       {viewSwitch}
 
-      <Input
-        value={query}
-        placeholder={t("common.search")}
-        className="h-8 min-w-0 flex-1"
-        onChange={(event) => setQuery(event.target.value)}
-      />
+      <label className="flex h-9 w-full max-w-90 min-w-36 flex-1 items-center gap-2 rounded-lg bg-surface-2 px-3 focus-within:ring-2 focus-within:ring-ring">
+        <Search className="size-4 shrink-0 text-faint" />
+        <input
+          value={query}
+          placeholder={t("common.search")}
+          aria-label={t("common.search")}
+          className="h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-faint"
+          onChange={(event) => setQuery(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && query) {
+              event.preventDefault();
+              event.stopPropagation();
+              setQuery("");
+            }
+          }}
+        />
+      </label>
 
       <SortMenu
+        labelled
         value={sort}
         options={SORTS.map((value) => ({
           value,
@@ -414,384 +455,316 @@ export function ServersPanel({
         onChange={setSort}
       />
 
-      <span className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
-        {t("servers.onlineOf", {
-          online: onlineCount,
-          total: servers.length,
-        })}
-      </span>
+      <span className="ml-auto" />
 
-      <div className="flex shrink-0 items-center gap-1.5">
-        <Hint content={t("common.update")}>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className="size-8"
-            aria-label={t("common.update")}
-            disabled={isRefreshing || !addresses.length}
-            onClick={() => void ping(addresses)}
-          >
-            <RefreshCw
-              className={cn("size-3.5", isRefreshing && "animate-spin")}
-            />
-          </Button>
-        </Hint>
-
-        {!readOnly && (
-          <>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-8"
-              onClick={() => setIsImporting(true)}
-            >
-              <Download className="size-3.5" />
-              {t("servers.import")}
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-8"
-              onClick={() => setMode("create")}
-            >
-              <Plus className="size-3.5" />
-              {t("servers.add")}
-            </Button>
-          </>
-        )}
-      </div>
-    </div>
-  );
-
-  const emptyState = (
-    <Empty className="h-full border-0 bg-transparent">
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <ServerIcon />
-        </EmptyMedia>
-        <EmptyTitle>{t("servers.noServers")}</EmptyTitle>
-        <EmptyDescription>{t("servers.noServersHint")}</EmptyDescription>
-      </EmptyHeader>
-      {!readOnly && (
-        <div className="flex items-center gap-2">
-          <Button size="sm" variant="outline" onClick={() => setMode("create")}>
-            <Plus className="size-3.5" />
-            {t("servers.add")}
-          </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() => setIsImporting(true)}
-          >
-            <Download className="size-3.5" />
-            {t("servers.import")}
-          </Button>
-        </div>
+      {servers.length > 0 && (
+        <span className="shrink-0 text-body whitespace-nowrap text-muted-foreground tabular-nums">
+          {t("servers.onlineOf", {
+            online: onlineCount,
+            total: servers.length,
+          })}
+        </span>
       )}
-    </Empty>
+
+      <Hint content={t("common.refresh")}>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={t("common.refresh")}
+          disabled={isRefreshing || !addresses.length}
+          onClick={() => void ping(addresses)}
+        >
+          <RefreshCw className={cn(isRefreshing && "animate-spin")} />
+        </Button>
+      </Hint>
+
+      {!readOnly && addButton}
+    </div>
   );
 
   const showDetails = servers.length > 0 || mode !== "details";
 
   return (
     <>
-      <div className="flex h-full min-h-0 flex-col gap-2.5">
-        {header}
+      <div className="flex h-full min-h-0 flex-col gap-3">
+        {toolbar}
 
         <div
           className={cn(
-            "grid min-h-0 flex-1 gap-3",
+            "grid min-h-0 flex-1 gap-4",
             showDetails ? "grid-cols-[minmax(0,1fr)_21rem]" : "grid-cols-1",
           )}
         >
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card">
           {!servers.length ? (
-            emptyState
+            <Empty className="h-full rounded-xl bg-surface-2">
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <ServerIcon />
+                </EmptyMedia>
+                <EmptyTitle>{t("servers.noServers")}</EmptyTitle>
+                <EmptyDescription>
+                  {t("servers.noServersHint")}
+                </EmptyDescription>
+              </EmptyHeader>
+              {!readOnly && <EmptyContent>{addButton}</EmptyContent>}
+            </Empty>
           ) : !visible.length ? (
-            <Empty className="h-full border-0 bg-transparent">
+            <Empty className="h-full rounded-xl bg-surface-2">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
                   <Search />
                 </EmptyMedia>
                 <EmptyTitle>{t("common.notFound")}</EmptyTitle>
               </EmptyHeader>
-              <Button size="sm" variant="outline" onClick={() => setQuery("")}>
-                {t("common.clearSearch")}
-              </Button>
+              <EmptyContent>
+                <Button variant="outline" onClick={() => setQuery("")}>
+                  {t("common.clearSearch")}
+                </Button>
+              </EmptyContent>
             </Empty>
           ) : (
-            <ScrollArea className="min-h-0 flex-1">
+            <ScrollArea className="h-full min-h-0">
               <div
                 ref={listRef}
                 role="listbox"
                 tabIndex={0}
                 aria-label={t("servers.title")}
                 onKeyDown={handleKeyDown}
-                className="flex flex-col gap-0.5 p-1.5 outline-none"
+                className="flex flex-col gap-1 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <RemovalList sourceKeys={serverKeySet}>
-                {visible.map((server) => {
-                  const index = servers.indexOf(server);
-                  const itemKey = serverKeys[index];
-                  const status = statuses[server.ip];
-                  const offlineLabel =
-                    status?.state === "offline"
-                      ? describePingError(status.result?.error) === "dns"
-                        ? t("servers.statusNotFound")
-                        : t("servers.statusOffline")
-                      : "";
-                  const spans = parseMotd(status?.result?.descriptionRaw);
-                  const mismatch =
-                    checkServerCompatibility(
-                      status?.result?.versionName,
-                      instanceVersion,
-                    ) === "mismatch";
+                  {visible.map((server) => {
+                    const index = servers.indexOf(server);
+                    const itemKey = serverKeys[index];
+                    const status = statuses[server.ip];
+                    const isOnline = status?.state === "online";
+                    const offlineLabel =
+                      status?.state === "offline"
+                        ? describePingError(status.result?.error) === "dns"
+                          ? t("servers.statusNotFound")
+                          : t("servers.statusOffline")
+                        : "";
+                    const mismatch =
+                      checkServerCompatibility(
+                        status?.result?.versionName,
+                        instanceVersion,
+                      ) === "mismatch";
+                    const players = status?.result?.players;
 
-                  return (
-                    <RemovalItem key={itemKey} itemKey={itemKey}>
-                    <ContextMenu>
-                      <ContextMenuTrigger asChild>
-                        <div
-                          role="option"
-                          aria-selected={index === selected}
-                          draggable={canReorder}
-                          onDragStart={() => setDragIndex(index)}
-                          onDragEnd={() => setDragIndex(null)}
-                          onDragOver={(event) => {
-                            if (dragIndex === null || dragIndex === index)
-                              return;
-                            event.preventDefault();
-                          }}
-                          onDrop={(event) => {
-                            event.preventDefault();
-                            if (dragIndex === null) return;
-                            move(dragIndex, index);
-                            setDragIndex(null);
-                          }}
-                          onClick={() => {
-                            setSelected(index);
-                            setMode("details");
-                          }}
-                          onDoubleClick={() => play(server)}
-                          className={cn(
-                            "group flex h-14 min-w-0 cursor-default items-center gap-2.5 rounded-lg px-2 transition-colors",
-                            index === selected
-                              ? "bg-row-selected"
-                              : "hover:bg-row-hover",
-                            dragIndex === index && "opacity-40",
-                          )}
-                        >
-                          <GripVertical
-                            className={cn(
-                              "size-3.5 shrink-0 text-faint transition-opacity",
-                              canReorder
-                                ? "opacity-0 group-hover:opacity-100"
-                                : "opacity-0",
-                            )}
-                          />
-
-                          <ServerFavicon
-                            icon={status?.result?.favicon ?? server.icon}
-                            size={36}
-                          />
-
-                          <div className="min-w-0 flex-1">
-                            <div className="flex min-w-0 items-center gap-1.5">
-                              <Hint
-                                content={redact.text(server.name)}
-                                variant="text"
-                                truncatedOnly
-                              >
-                                <span className="min-w-0 truncate text-sm font-medium">
-                                  {redact.text(server.name)}
-                                </span>
-                              </Hint>
-                              {quickConnectIp === server.ip && (
-                                <Zap className="size-3 shrink-0 text-warning" />
+                    return (
+                      <RemovalItem key={itemKey} itemKey={itemKey}>
+                        <ContextMenu>
+                          <ContextMenuTrigger asChild>
+                            <div
+                              role="option"
+                              aria-selected={index === selected}
+                              draggable={canReorder}
+                              onDragStart={() => setDragIndex(index)}
+                              onDragEnd={() => setDragIndex(null)}
+                              onDragOver={(event) => {
+                                if (dragIndex === null || dragIndex === index)
+                                  return;
+                                event.preventDefault();
+                              }}
+                              onDrop={(event) => {
+                                event.preventDefault();
+                                if (dragIndex === null) return;
+                                move(dragIndex, index);
+                                setDragIndex(null);
+                              }}
+                              onClick={() => {
+                                setSelected(index);
+                                setMode("details");
+                              }}
+                              onDoubleClick={() => play(server)}
+                              className={cn(
+                                "flex h-13 min-w-0 cursor-default items-center gap-3 rounded-xl pr-3 pl-2.5 transition-colors",
+                                index === selected
+                                  ? "bg-row-selected"
+                                  : "bg-surface-2 hover:bg-surface-3",
+                                dragIndex === index && "opacity-40",
                               )}
-                              {mismatch && (
-                                <Hint content={t("servers.incompatibleShort")}>
-                                  <TriangleAlert
-                                    className="size-3 shrink-0 text-warning"
-                                    aria-label={t("servers.incompatibleShort")}
-                                  />
-                                </Hint>
-                              )}
-                            </div>
-
-                            {status?.state === "online" && spans.length ? (
-                              <MotdText
-                                spans={spans}
-                                className="text-xs leading-4"
+                            >
+                              <ServerFavicon
+                                icon={status?.result?.favicon ?? server.icon}
+                                size={36}
                               />
-                            ) : (
-                              <Hint
-                                content={redact.value(server.ip)}
-                                variant="text"
-                                truncatedOnly
-                              >
-                                <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-                                  <StatusDot
-                                    state={status?.state ?? "pending"}
-                                  />
-                                  <span className="min-w-0 truncate font-mono">
+
+                              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                                <div className="flex min-w-0 items-center gap-1.5">
+                                  <Hint
+                                    content={redact.text(server.name)}
+                                    variant="text"
+                                    truncatedOnly
+                                  >
+                                    <span className="min-w-0 truncate text-sm font-semibold text-foreground">
+                                      {redact.text(server.name)}
+                                    </span>
+                                  </Hint>
+                                  {quickConnectIp === server.ip && (
+                                    <Hint content={t("servers.quickConnect")}>
+                                      <Zap
+                                        className="size-3.5 shrink-0 text-warning"
+                                        aria-label={t("servers.quickConnect")}
+                                      />
+                                    </Hint>
+                                  )}
+                                  {mismatch && (
+                                    <Hint
+                                      content={t("servers.incompatibleShort")}
+                                    >
+                                      <TriangleAlert
+                                        className="size-3.5 shrink-0 text-warning"
+                                        aria-label={t(
+                                          "servers.incompatibleShort",
+                                        )}
+                                      />
+                                    </Hint>
+                                  )}
+                                </div>
+                                <Hint
+                                  content={redact.value(server.ip)}
+                                  variant="text"
+                                  truncatedOnly
+                                >
+                                  <span className="min-w-0 truncate text-xs text-muted-foreground">
                                     {redact.value(server.ip)}
                                   </span>
-                                </span>
-                              </Hint>
-                            )}
-                          </div>
+                                </Hint>
+                              </div>
 
-                          <FriendHeads
-                            friends={friendsOn(friendsByServer, server.ip)}
-                          />
+                              <FriendHeads
+                                friends={friendsOn(friendsByServer, server.ip)}
+                              />
 
-                          <div className="flex shrink-0 flex-col items-end gap-0.5">
-                            <span className="font-mono text-xs whitespace-nowrap tabular-nums">
-                              {status?.result?.players
-                                ? `${status.result.players.online}/${status.result.players.max}`
-                                : offlineLabel}
-                            </span>
-                            <span className="font-mono text-3xs text-faint tabular-nums">
-                              {status?.state === "online" &&
-                              status.latencyMs !== undefined
-                                ? `${status.latencyMs} ${t("servers.ms")}`
-                                : ""}
-                            </span>
-                          </div>
+                              <div className="flex shrink-0 flex-col items-end gap-0.5 whitespace-nowrap tabular-nums">
+                                {players ? (
+                                  <span className="text-body text-foreground">
+                                    {formatPlayers(players)}
+                                  </span>
+                                ) : (
+                                  offlineLabel && (
+                                    <span className="text-xs text-muted-foreground">
+                                      {offlineLabel}
+                                    </span>
+                                  )
+                                )}
+                                {isOnline && status.latencyMs !== undefined && (
+                                  <span className="text-xs text-faint">
+                                    {status.latencyMs} {t("servers.ms")}
+                                  </span>
+                                )}
+                              </div>
 
-                          {status?.state === "pending" ? (
-                            <Loader2 className="size-3.5 shrink-0 animate-spin text-faint" />
-                          ) : (
-                            <PingBars
-                              latencyMs={status?.latencyMs}
-                              offline={status?.state !== "online"}
-                              className="shrink-0"
+                              {status?.state === "pending" ? (
+                                <Loader2 className="size-3.5 shrink-0 animate-spin text-faint" />
+                              ) : (
+                                <PingBars
+                                  latencyMs={status?.latencyMs}
+                                  offline={!isOnline}
+                                  className="shrink-0"
+                                />
+                              )}
+                            </div>
+                          </ContextMenuTrigger>
+
+                          <ContextMenuContent className="min-w-52">
+                            <ServerMenuItems
+                              menu="context"
+                              canPlay={!!runGame && !!selectedVersion}
+                              canShortcut={!!selectedVersion}
+                              readOnly={readOnly}
+                              onPlay={() => play(server)}
+                              onCopy={() => void copyAddress(server)}
+                              onShortcut={() => createShortcut(server)}
+                              onEdit={() => {
+                                setSelected(index);
+                                setMode("edit");
+                              }}
+                              onDelete={() => removeServer(index)}
                             />
-                          )}
-                        </div>
-                      </ContextMenuTrigger>
-
-                      <ContextMenuContent className="min-w-52">
-                        <ContextMenuItem
-                          disabled={!runGame}
-                          onSelect={() => play(server)}
-                        >
-                          <Play />
-                          {t("servers.join")}
-                        </ContextMenuItem>
-                        <ContextMenuItem
-                          onSelect={() => void copyAddress(server)}
-                        >
-                          <Copy />
-                          {t("servers.copyAddress")}
-                        </ContextMenuItem>
-                        <ContextMenuItem
-                          disabled={!selectedVersion}
-                          onSelect={() => createShortcut(server)}
-                        >
-                          <MonitorDown />
-                          {t("servers.createShortcut")}
-                        </ContextMenuItem>
-                        <ContextMenuSeparator />
-                        <ContextMenuItem
-                          disabled={readOnly}
-                          onSelect={() => {
-                            setSelected(index);
-                            setMode("edit");
-                          }}
-                        >
-                          <Pencil />
-                          {t("common.edit")}
-                        </ContextMenuItem>
-                        <ContextMenuItem
-                          variant="destructive"
-                          disabled={readOnly}
-                          onSelect={() => removeServer(index)}
-                        >
-                          <Trash />
-                          {t("common.delete")}
-                        </ContextMenuItem>
-                      </ContextMenuContent>
-                    </ContextMenu>
-                    </RemovalItem>
-                  );
-                })}
+                          </ContextMenuContent>
+                        </ContextMenu>
+                      </RemovalItem>
+                    );
+                  })}
                 </RemovalList>
               </div>
             </ScrollArea>
           )}
-        </section>
 
-        {showDetails && (
-          <aside className="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card">
-            {mode !== "details" ? (
-              <ServerEditor
-                servers={servers}
-                editIndex={mode === "edit" ? selected : null}
-                onCancel={() => setMode("details")}
-                onSubmit={(server) => {
-                  if (mode !== "edit") countFeature("servers.add");
-                  if (mode === "edit") {
+          {showDetails && (
+            <aside className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+              {mode !== "details" ? (
+                <ServerEditor
+                  key={mode === "edit" ? `edit:${selected}` : "create"}
+                  servers={servers}
+                  editIndex={mode === "edit" ? selected : null}
+                  onCancel={() => setMode("details")}
+                  onSubmit={(server) => {
+                    if (mode !== "edit") countFeature("servers.add");
+                    if (mode === "edit") {
+                      setServers((prev) =>
+                        prev.map((entry, index) =>
+                          index === selected ? server : entry,
+                        ),
+                      );
+                    } else {
+                      setServers((prev) => [...prev, server]);
+                      setSelected(servers.length);
+                      toast.success(t("servers.added"));
+                    }
+
+                    setMode("details");
+                  }}
+                />
+              ) : current ? (
+                <ServerDetails
+                  server={current}
+                  status={statuses[current.ip]}
+                  instanceVersion={instanceVersion}
+                  readOnly={readOnly}
+                  canPlay={!!runGame && !!selectedVersion}
+                  canShortcut={!!selectedVersion}
+                  canQuickConnect={canQuickConnect}
+                  isQuickConnect={quickConnectIp === current.ip}
+                  onPlay={() => play(current)}
+                  onEdit={() => setMode("edit")}
+                  onDelete={() => removeServer(selected)}
+                  onCopy={() => void copyAddress(current)}
+                  onShortcut={() => createShortcut(current)}
+                  onRecheck={() => void ping([current.ip])}
+                  onChangeTextures={(value) =>
                     setServers((prev) =>
                       prev.map((entry, index) =>
-                        index === selected ? server : entry,
+                        index === selected
+                          ? { ...entry, acceptTextures: value }
+                          : entry,
                       ),
-                    );
-                  } else {
-                    setServers((prev) => [...prev, server]);
-                    setSelected(servers.length);
-                    toast.success(t("servers.added"));
+                    )
                   }
-
-                  setMode("details");
-                }}
-              />
-            ) : current ? (
-              <ServerDetails
-                server={current}
-                status={statuses[current.ip]}
-                instanceVersion={instanceVersion}
-                readOnly={readOnly}
-                canPlay={!!runGame}
-                canQuickConnect={canQuickConnect}
-                isQuickConnect={quickConnectIp === current.ip}
-                onPlay={() => play(current)}
-                onEdit={() => setMode("edit")}
-                onDelete={() => removeServer(selected)}
-                onCopy={() => void copyAddress(current)}
-                onShortcut={
-                  selectedVersion ? () => createShortcut(current) : undefined
-                }
-                onRecheck={() => void ping([current.ip])}
-                onChangeTextures={(value) =>
-                  setServers((prev) =>
-                    prev.map((entry, index) =>
-                      index === selected
-                        ? { ...entry, acceptTextures: value }
-                        : entry,
-                    ),
-                  )
-                }
-                onToggleQuickConnect={() =>
-                  setQuickConnectIp(
-                    quickConnectIp === current.ip ? "" : current.ip,
-                  )
-                }
-                friends={
-                  <ServerFriendsSection
-                    groups={friendsByServer}
-                    address={current.ip}
-                  />
-                }
-              />
-            ) : (
-              <div className="flex h-full items-center justify-center px-6 text-center text-sm text-muted-foreground">
-                {t("servers.selectHint")}
-              </div>
-            )}
-          </aside>
-        )}
+                  onToggleQuickConnect={() =>
+                    setQuickConnectIp(
+                      quickConnectIp === current.ip ? "" : current.ip,
+                    )
+                  }
+                  friends={
+                    <ServerFriendsSection
+                      groups={friendsByServer}
+                      address={current.ip}
+                      raised="bg-surface-3"
+                    />
+                  }
+                />
+              ) : (
+                <Empty className="h-full">
+                  <EmptyHeader>
+                    <EmptyTitle>{t("servers.selectHint")}</EmptyTitle>
+                  </EmptyHeader>
+                </Empty>
+              )}
+            </aside>
+          )}
         </div>
       </div>
 
@@ -812,7 +785,6 @@ export function ServersPanel({
           }}
         />
       )}
-
     </>
   );
 }
@@ -862,8 +834,8 @@ function DiscoverActions({
   return (
     <>
       {note && (
-        <p className="flex items-start gap-1.5 text-2xs leading-snug text-warning">
-          <TriangleAlert className="mt-px size-3 shrink-0" />
+        <p className="flex items-start gap-1.5 text-xs text-warning">
+          <TriangleAlert className="mt-px size-3.5 shrink-0" />
           <span className="min-w-0">{note}</span>
         </p>
       )}
@@ -871,25 +843,23 @@ function DiscoverActions({
       <div className="flex items-center gap-2">
         {canJoin ? (
           <Button
-            size="sm"
-            variant="secondary"
-            className="h-9 min-w-0 flex-1"
+            variant="outline"
+            className="min-w-0 flex-1"
             disabled={!canPlay}
             onClick={onPlay}
           >
-            <Play className="size-4" />
+            <Play />
             <Hint content={t("servers.join")} variant="text" truncatedOnly>
               <span className="truncate">{t("servers.join")}</span>
             </Hint>
           </Button>
         ) : (
           <Button
-            size="sm"
-            variant="secondary"
-            className="h-9 min-w-0 flex-1 shrink"
+            variant="outline"
+            className="min-w-0 flex-1"
             onClick={onCreate}
           >
-            <HardDriveDownload className="size-4" />
+            <HardDriveDownload />
             <Hint
               content={t("servers.discover.createInstance")}
               variant="text"
@@ -904,17 +874,12 @@ function DiscoverActions({
 
         {!readOnly && fit !== "needsPack" && (
           <Button
-            size="sm"
             variant="outline"
-            className="h-9 shrink-0"
+            className="shrink-0"
             disabled={inList}
             onClick={onAdd}
           >
-            {inList ? (
-              <Check className="size-3.5" />
-            ) : (
-              <Plus className="size-3.5" />
-            )}
+            {inList ? <Check /> : <Plus />}
             {inList ? t("servers.discover.inList") : t("servers.discover.add")}
           </Button>
         )}

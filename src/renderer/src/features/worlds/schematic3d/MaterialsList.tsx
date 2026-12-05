@@ -17,7 +17,7 @@ import { countFeature } from "@renderer/features/usage/usage";
 
 type MaterialSort = "count" | "countAsc" | "name";
 
-const ROW_HEIGHT = 36;
+const ROW_HEIGHT = 40;
 
 export function BlockIcon({
   id,
@@ -144,17 +144,16 @@ export function MaterialsList({
   const copyLabel = t("schematics.materials.copy");
 
   return (
-    <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-surface-1">
-      <header className="flex h-9 shrink-0 items-center gap-1.5 border-b pr-1.5 pl-3">
-        <span className="min-w-0 flex-1 truncate text-2xs font-medium tracking-wide text-muted-foreground uppercase">
+    <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-1">
+      <header className="flex h-10 shrink-0 items-center gap-1.5 pr-1.5 pl-3">
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold">
           {t("schematics.materials.title")}
         </span>
-        <span className="shrink-0 font-mono text-3xs whitespace-nowrap text-faint tabular-nums">
+        <span className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
           {t("schematics.materials.types", { count: blocks.length })}
         </span>
         <SortMenu
           value={sort}
-          className="size-7"
           disabled={blocks.length < 2}
           options={[
             { value: "count", label: t("schematics.materials.sortCount") },
@@ -170,18 +169,17 @@ export function MaterialsList({
           <Button
             variant="outline"
             size="icon-sm"
-            className="size-7"
             aria-label={copyLabel}
             disabled={rows.length === 0}
             onClick={() => void copy()}
           >
-            <Copy className="size-3.5" />
+            <Copy />
           </Button>
         </Hint>
       </header>
 
-      <div className="relative shrink-0 border-b px-1.5 py-1">
-        <Search className="pointer-events-none absolute top-1/2 left-3.5 size-3.5 -translate-y-1/2 text-faint" />
+      <div className="relative shrink-0 px-1.5 pb-1">
+        <Search className="pointer-events-none absolute top-1/2 left-4 size-3.5 -translate-y-[calc(50%+2px)] text-faint" />
         <Input
           value={query}
           onChange={(event) => {
@@ -196,7 +194,7 @@ export function MaterialsList({
           }}
           placeholder={t("schematics.materials.search")}
           aria-label={t("schematics.materials.search")}
-          className="h-7 border-transparent bg-surface-2 pl-7 text-xs"
+          className="h-8 border-transparent bg-surface-2 pl-8 text-body"
         />
       </div>
 
@@ -208,7 +206,7 @@ export function MaterialsList({
       >
         {rows.length === 0 ? (
           <Empty className="h-full px-4">
-            <EmptyDescription className="text-xs">
+            <EmptyDescription>
               {blocks.length ? t("schematics.materials.notFound") : emptyText}
             </EmptyDescription>
           </Empty>
@@ -229,15 +227,15 @@ export function MaterialsList({
                   <BlockIcon id={row.id} info={info(row.id)} />
                   <span className="flex min-w-0 flex-1 flex-col">
                     <Hint content={`${row.name} · ${row.id}`} variant="text" truncatedOnly>
-                      <span className="truncate text-xs leading-tight">{row.name}</span>
+                      <span className="truncate text-body leading-tight">{row.name}</span>
                     </Hint>
                     {stacks && (
-                      <span className="truncate font-mono text-3xs leading-tight text-faint tabular-nums">
+                      <span className="truncate text-xs leading-tight text-faint tabular-nums">
                         {stacks}
                       </span>
                     )}
                   </span>
-                  <span className="shrink-0 font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+                  <span className="shrink-0 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
                     {formatNumber(row.count, locale)}
                   </span>
                 </div>

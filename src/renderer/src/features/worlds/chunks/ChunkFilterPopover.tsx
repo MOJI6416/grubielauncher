@@ -16,7 +16,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Hint } from "@renderer/components/Hint";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import {
   CHUNK_FILTER_KINDS,
@@ -87,25 +86,22 @@ export function ChunkFilterPopover({
         }
       }}
     >
-      <Hint content={t("worldChunks.filter.title")}>
-        <PopoverTrigger asChild>
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-8"
-            disabled={disabled}
-            aria-label={t("worldChunks.filter.title")}
-          >
-            <Filter className="size-3.5" />
-            {t("worldChunks.filter.button")}
-          </Button>
-        </PopoverTrigger>
-      </Hint>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={disabled}
+          aria-label={t("worldChunks.filter.title")}
+        >
+          <Filter />
+          {t("worldChunks.filter.button")}
+        </Button>
+      </PopoverTrigger>
 
       <PopoverContent align="start" className="w-80 p-3">
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs">{t("worldChunks.filter.kind")}</Label>
+            <Label className="text-body">{t("worldChunks.filter.kind")}</Label>
             <Select
               value={kind}
               onValueChange={(next) => {
@@ -113,32 +109,32 @@ export function ChunkFilterPopover({
                 setMatched(null);
               }}
             >
-              <SelectTrigger className="h-8 w-full text-xs">
+              <SelectTrigger size="sm" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 {CHUNK_FILTER_KINDS.map((entry) => (
-                  <SelectItem key={entry} value={entry} className="text-xs">
+                  <SelectItem key={entry} value={entry}>
                     {t(`worldChunks.filter.kinds.${entry}`)}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <p className="text-3xs leading-4 text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {t(`worldChunks.filter.hints.${kind}`)}
             </p>
           </div>
 
           {valueKey && (
             <div className="flex flex-col gap-1.5">
-              <Label className="text-xs" htmlFor={`chunk-filter-${valueKey}`}>
+              <Label className="text-body" htmlFor={`chunk-filter-${valueKey}`}>
                 {t(`worldChunks.filter.values.${valueKey}`)}
               </Label>
               <Input
                 id={`chunk-filter-${valueKey}`}
                 type="number"
                 min={0}
-                className="h-8 text-xs"
+                className="h-8 text-body tabular-nums"
                 value={values[valueKey]}
                 onChange={(event) => update(valueKey, event.target.value)}
                 onKeyDown={(event) => {
@@ -151,25 +147,25 @@ export function ChunkFilterPopover({
           {kind === "fartherThan" && (
             <div className="grid grid-cols-2 gap-2">
               <div className="flex flex-col gap-1.5">
-                <Label className="text-xs" htmlFor="chunk-filter-center-x">
+                <Label className="text-body" htmlFor="chunk-filter-center-x">
                   {t("worldChunks.filter.values.centerX")}
                 </Label>
                 <Input
                   id="chunk-filter-center-x"
                   type="number"
-                  className="h-8 text-xs"
+                  className="h-8 text-body tabular-nums"
                   value={values.centerX}
                   onChange={(event) => update("centerX", event.target.value)}
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <Label className="text-xs" htmlFor="chunk-filter-center-z">
+                <Label className="text-body" htmlFor="chunk-filter-center-z">
                   {t("worldChunks.filter.values.centerZ")}
                 </Label>
                 <Input
                   id="chunk-filter-center-z"
                   type="number"
-                  className="h-8 text-xs"
+                  className="h-8 text-body tabular-nums"
                   value={values.centerZ}
                   onChange={(event) => update("centerZ", event.target.value)}
                 />
@@ -178,7 +174,7 @@ export function ChunkFilterPopover({
           )}
 
           <div className="flex flex-col gap-1.5">
-            <Label className="text-xs">{t("worldChunks.filter.mode")}</Label>
+            <Label className="text-body">{t("worldChunks.filter.mode")}</Label>
             <SegmentedControl
               value={mode}
               stretch
@@ -192,12 +188,12 @@ export function ChunkFilterPopover({
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <span className="text-3xs text-faint">
+            <span className="text-xs text-faint">
               {matched === null
                 ? t("worldChunks.filter.scannedOnly")
                 : t("worldChunks.filter.matched", { count: matched })}
             </span>
-            <Button size="sm" className="h-7" onClick={apply}>
+            <Button size="sm" onClick={apply}>
               {t("worldChunks.filter.apply")}
             </Button>
           </div>

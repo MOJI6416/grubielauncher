@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
 import { selectAtom } from "jotai/utils";
 import { useTranslation } from "react-i18next";
@@ -8,7 +8,14 @@ import {
   shouldAskOnClose,
 } from "@/types/Settings";
 import type { TrayAction, TrayLabels } from "@/types/Tray";
-import { buildTrayModel } from "@renderer/features/tray/trayModel";
+import {
+  buildTrayModel,
+  recentTrayInstances,
+  type TrayInstanceSource,
+} from "@renderer/features/tray/trayModel";
+import { latestScreenshot } from "@renderer/features/instances/InstanceCover";
+import { useInstanceDataRevision } from "@renderer/features/instances/instanceRevision";
+import { toFileUrl } from "@renderer/utilities/exportVersion";
 import {
   appUpdateAtom,
   readyVersion,
@@ -56,6 +63,52 @@ const trayVoiceAtom = selectAtom(
     a.participantCount === b.participantCount,
 );
 
+type TraySource = TrayInstanceSource & { folder: string };
+type Shot = { path: string; url: string };
+
+function useTrayShots(sources: TraySource[]): Record<string, Shot> {
+  const revision = useInstanceDataRevision();
+  const [shots, setShots] = useState<Record<string, Shot>>({});
+  const wanted = useMemo(
+    () =>
+      recentTrayInstances(sources).filter(
+        (source) => !source.image && source.folder,
+      ),
+    [sources],
+  );
+
+  useEffect(() => {
+    let alive = true;
+    void Promise.all(
+      wanted.map(
+        async (source) =>
+          [source.name, await latestScreenshot(source.folder, revision)] as const,
+      ),
+    ).then((found) => {
+      if (!alive) return;
+      setShots((previous) => {
+        const next: Record<string, Shot> = {};
+        for (const [name, path] of found) {
+          if (!path) continue;
+          next[name] =
+            previous[name]?.path === path
+              ? previous[name]
+              : { path, url: toFileUrl(path) };
+        }
+        const same =
+          Object.keys(next).length === Object.keys(previous).length &&
+          Object.entries(next).every(([name, shot]) => previous[name] === shot);
+        return same ? previous : next;
+      });
+    });
+    return () => {
+      alive = false;
+    };
+  }, [wanted, revision]);
+
+  return shots;
+}
+
 async function launchFromTray(versionName: string): Promise<void> {
   const store = getDefaultStore();
   const version = store
@@ -99,6 +152,20 @@ export function TrayHost() {
   const updateVersion = readyVersion(useAtomValue(appUpdateAtom));
   const isInstallActive = useAtomValue(installActiveAtom);
   const lastPushed = useRef("");
+  const sources = useMemo<TraySource[]>(
+    () =>
+      versions.map((item) => ({
+        name: item.version.name,
+        installed: item.hasManifest,
+        lastLaunch: item.version.lastLaunch ?? null,
+        image: item.version.image || null,
+        minecraft: item.version.version.id,
+        loader: item.version.loader.name,
+        folder: item.versionPath,
+      })),
+    [versions],
+  );
+  const shots = useTrayShots(sources);
 
   const labels = useMemo<TrayLabels>(
     () => ({
@@ -130,13 +197,9 @@ export function TrayHost() {
         accent: settings.accent,
         themeId: settings.themeId,
         installing: isInstallActive,
-        instances: versions.map((item) => ({
-          name: item.version.name,
-          installed: item.hasManifest,
-          lastLaunch: item.version.lastLaunch ?? null,
-          image: item.version.image || null,
-          minecraft: item.version.version.id,
-          loader: item.version.loader.name,
+        instances: sources.map((source) => ({
+          ...source,
+          image: source.image || shots[source.name]?.url || null,
         })),
         running: consoles.consoles
           .filter((console) => console.status === "running")
@@ -160,8 +223,9 @@ export function TrayHost() {
       settings.themeId,
       isInstallActive,
       settings.closeToTray,
+      shots,
+      sources,
       updateVersion,
-      versions,
     ],
   );
 

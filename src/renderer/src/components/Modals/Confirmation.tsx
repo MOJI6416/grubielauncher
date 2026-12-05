@@ -1,13 +1,16 @@
-import { ReactNode, useMemo, useState, useRef } from "react";
-import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
+import { ReactNode, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Loader2, RotateCcw, TriangleAlert } from "@/components/icons";
+import { Loader2 } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { ConfirmationTone, orderButtons, resolveTone } from "./confirmationLayout";
 
@@ -19,6 +22,10 @@ const LINE_TONE: Record<string, string> = {
   success: "text-success",
 };
 
+function lineTone(color?: Tone): string {
+  return LINE_TONE[color ?? ""] ?? "text-muted-foreground";
+}
+
 export function Confirmation({
   onClose,
   title,
@@ -26,13 +33,11 @@ export function Confirmation({
   buttons,
   reversible,
   children,
-  wide = false,
 }: {
   onClose: () => void;
   title: string;
   children?: ReactNode;
   reversible?: boolean;
-  wide?: boolean;
   content: {
     text: string;
     color?: Tone;
@@ -58,6 +63,7 @@ export function Confirmation({
   const slots = useMemo(() => orderButtons(buttons), [buttons]);
 
   const isDangerous = tone === "danger" || tone === "warning";
+  const framed = Boolean(children);
 
   const defaultPosition = slots.findIndex((slot, position) =>
     isDangerous ? position === 0 && !slot.isPrimary : slot.isPrimary,
@@ -75,20 +81,20 @@ export function Confirmation({
   };
 
   return (
-    <AlertDialog
+    <Dialog
       open
       onOpenChange={(open) => {
         if (open || isBusy) return;
         onClose();
       }}
     >
-      <AlertDialogContent
-        className={cn(
-          "flex min-w-0 flex-col gap-0 overflow-hidden p-0",
-          wide
-            ? "data-[size=default]:max-w-[calc(100%-2rem)] data-[size=default]:sm:max-w-2xl"
-            : "data-[size=default]:max-w-sm data-[size=default]:sm:max-w-md",
-        )}
+      <DialogContent
+        role="alertdialog"
+        framed={framed}
+        showCloseButton={false}
+        {...(content.length === 0 ? { "aria-describedby": undefined } : {})}
+        onPointerDownOutside={(event) => event.preventDefault()}
+        onInteractOutside={(event) => event.preventDefault()}
         onEscapeKeyDown={(event) => {
           if (isBusy) event.preventDefault();
         }}
@@ -99,63 +105,49 @@ export function Confirmation({
           defaultRef.current.focus();
         }}
       >
-        <div className="grid min-h-0 min-w-0 gap-4 overflow-y-auto px-5 pt-5 [overflow-wrap:anywhere]">
-          <div className="grid min-w-0 gap-1.5">
-            <AlertDialogTitle className="text-base leading-6 font-semibold">
-              {title}
-            </AlertDialogTitle>
+        <DialogHeader className="min-w-0 [overflow-wrap:anywhere]">
+          <DialogTitle className="pr-0">{title}</DialogTitle>
 
-            {content.map((item, index) =>
-              index === 0 ? (
-                <AlertDialogDescription
-                  key={index}
-                  className={cn(
-                    "text-body text-wrap",
-                    LINE_TONE[item.color ?? ""] ?? "text-muted-foreground",
-                  )}
-                >
-                  {item.text}
-                </AlertDialogDescription>
-              ) : (
-                <p
-                  key={index}
-                  className={cn(
-                    "text-body",
-                    LINE_TONE[item.color ?? ""] ?? "text-muted-foreground",
-                  )}
-                >
-                  {item.text}
-                </p>
-              ),
-            )}
-          </div>
-
-          {children && <div className="grid min-w-0 gap-2.5">{children}</div>}
+          {content.map((item, index) =>
+            index === 0 ? (
+              <DialogDescription
+                key={index}
+                className={cn("text-wrap", lineTone(item.color))}
+              >
+                {item.text}
+              </DialogDescription>
+            ) : (
+              <p key={index} className={cn("text-body", lineTone(item.color))}>
+                {item.text}
+              </p>
+            ),
+          )}
 
           {reversible !== undefined && (
             <p
               className={cn(
-                "flex items-center gap-1.5 text-xs",
+                "pt-1 text-xs leading-snug",
                 reversible ? "text-faint" : "text-destructive",
               )}
             >
-              {reversible ? (
-                <RotateCcw className="size-3.5 shrink-0" />
-              ) : (
-                <TriangleAlert className="size-3.5 shrink-0" />
-              )}
               {t(reversible ? "common.reversible" : "common.irreversible")}
             </p>
           )}
-        </div>
+        </DialogHeader>
 
-        <div className="flex min-w-0 shrink-0 flex-wrap justify-end gap-2 px-5 pt-5 pb-5">
+        {children && (
+          <DialogBody className="grid gap-2.5 [overflow-wrap:anywhere]">
+            {children}
+          </DialogBody>
+        )}
+
+        <DialogFooter className="flex-wrap">
           {slots.map((slot, position) => (
             <Button
               key={slot.index}
               ref={position === defaultPosition ? defaultRef : undefined}
               variant={slot.variant}
-              className="h-auto min-h-9 max-w-full whitespace-normal [overflow-wrap:anywhere]"
+              className="max-w-full"
               disabled={isBusy && activeBtn !== slot.index}
               onClick={() => void press(slot.index)}
             >
@@ -165,8 +157,8 @@ export function Confirmation({
               {slot.button.text}
             </Button>
           ))}
-        </div>
-      </AlertDialogContent>
-    </AlertDialog>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

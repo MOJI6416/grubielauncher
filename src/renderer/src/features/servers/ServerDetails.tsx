@@ -2,50 +2,165 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Copy,
+  Ellipsis,
   Loader2,
   MonitorDown,
-  PackageCheck,
-  PackageMinus,
-  PackageSearch,
   Pencil,
   Play,
   RefreshCw,
   Trash,
   TriangleAlert,
-  Users,
-  Zap,
 } from "@/components/icons";
 import { IServer } from "@/types/ServersList";
 import { Button } from "@/components/ui/button";
+import {
+  ContextMenuItem,
+  ContextMenuSeparator,
+} from "@/components/ui/context-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { Hint } from "@renderer/components/Hint";
-import { FactRow, FactRows } from "@renderer/components/FactRows";
-import { cn } from "@/lib/utils";
-import { SegmentedControl } from "@renderer/components/SegmentedControl";
-import { MotdText, ServerFavicon } from "./ServerVisuals";
+import { KeyValue } from "@renderer/components/layout/KeyValue";
+import { formatClock } from "@renderer/utilities/date";
+import { MotdText, ServerFavicon, formatPlayers } from "./ServerVisuals";
 import { parseMotd, stripMotd } from "./motd";
 import { ServerCompatibility, checkServerCompatibility } from "./compat";
 import { describePingError } from "./ping";
 import type { ServerPingState } from "./types";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 
-const TEXTURE_ICON = {
-  ask: PackageSearch,
-  on: PackageCheck,
-  off: PackageMinus,
-} as const;
-
-function texturesKind(value: number | null | undefined) {
-  if (value === null || value === undefined) return "ask" as const;
-  return value ? ("on" as const) : ("off" as const);
-}
-
 const TEXTURE_KINDS = ["ask", "on", "off"] as const;
 
-const TEXTURE_VALUE: Record<(typeof TEXTURE_KINDS)[number], number | null> = {
+type TextureKind = (typeof TEXTURE_KINDS)[number];
+
+const TEXTURE_VALUE: Record<TextureKind, number | null> = {
   ask: null,
   on: 1,
   off: 0,
 };
+
+function texturesKind(value: number | null | undefined): TextureKind {
+  if (value === null || value === undefined) return "ask";
+  return value ? "on" : "off";
+}
+
+export function TexturesSelect({
+  value,
+  disabled,
+  onChange,
+}: {
+  value: number | null | undefined;
+  disabled?: boolean;
+  onChange: (value: number | null) => void;
+}) {
+  const { t } = useTranslation();
+
+  return (
+    <Select
+      value={texturesKind(value)}
+      disabled={disabled}
+      onValueChange={(kind) => onChange(TEXTURE_VALUE[kind as TextureKind])}
+    >
+      <SelectTrigger
+        size="sm"
+        className="w-fit min-w-32 shrink-0"
+        aria-label={t("servers.resources")}
+      >
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent align="end">
+        {TEXTURE_KINDS.map((kind, index) => (
+          <SelectItem key={kind} value={kind}>
+            {t(`servers.resourceSets.${index}`)}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
+
+export function ServerMenuItems({
+  menu,
+  canPlay,
+  canShortcut,
+  readOnly,
+  onPlay,
+  onCopy,
+  onShortcut,
+  onEdit,
+  onDelete,
+}: {
+  menu: "dropdown" | "context";
+  canPlay: boolean;
+  canShortcut: boolean;
+  readOnly: boolean;
+  onPlay: () => void;
+  onCopy: () => void;
+  onShortcut: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
+}) {
+  const { t } = useTranslation();
+  const Item = menu === "context" ? ContextMenuItem : DropdownMenuItem;
+  const Separator =
+    menu === "context" ? ContextMenuSeparator : DropdownMenuSeparator;
+
+  return (
+    <>
+      <Item disabled={!canPlay} onSelect={onPlay}>
+        <Play />
+        <span>{t("servers.join")}</span>
+      </Item>
+      <Item onSelect={onCopy}>
+        <Copy />
+        <span>{t("servers.copyAddress")}</span>
+      </Item>
+      <Item disabled={!canShortcut} onSelect={onShortcut}>
+        <MonitorDown />
+        <span>{t("common.desktopShortcut")}</span>
+      </Item>
+      <Separator />
+      <Item disabled={readOnly} onSelect={onEdit}>
+        <Pencil />
+        <span>{t("common.edit")}</span>
+      </Item>
+      <Item variant="destructive" disabled={readOnly} onSelect={onDelete}>
+        <Trash />
+        <span>{t("common.delete")}</span>
+      </Item>
+    </>
+  );
+}
+
+function DetailRow({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex h-8 min-w-0 items-center justify-between gap-4">
+      <span className="min-w-0 truncate text-sm text-muted-foreground">
+        {label}
+      </span>
+      {children}
+    </div>
+  );
+}
 
 export function ServerDetails({
   server,
@@ -55,6 +170,7 @@ export function ServerDetails({
   canQuickConnect,
   readOnly,
   canPlay,
+  canShortcut,
   onPlay,
   onEdit,
   onDelete,
@@ -72,11 +188,12 @@ export function ServerDetails({
   canQuickConnect: boolean;
   readOnly: boolean;
   canPlay: boolean;
+  canShortcut: boolean;
   onPlay: () => void;
   onEdit: () => void;
   onDelete: () => void;
   onCopy: () => void;
-  onShortcut?: () => void;
+  onShortcut: () => void;
   onRecheck: () => void;
   onChangeTextures: (value: number | null) => void;
   onToggleQuickConnect: () => void;
@@ -91,119 +208,133 @@ export function ServerDetails({
     result?.versionName,
     instanceVersion,
   );
+  const isOnline = status?.state === "online";
 
   const checkedAt =
     status && status.state !== "pending" && status.checkedAt
-      ? new Date(status.checkedAt).toLocaleTimeString()
-      : null;
+      ? t("servers.checkedAt", {
+          time: formatClock(new Date(status.checkedAt)),
+        })
+      : undefined;
 
-  const rows: { label: string; value: string }[] = [
-    {
-      label: t("servers.players"),
-      value: result?.players
-        ? `${result.players.online}/${result.players.max}`
-        : "—",
-    },
-    {
-      label: t("servers.latency"),
-      value:
-        status?.state === "online" && result?.latencyMs !== undefined
-          ? `${result.latencyMs} ${t("servers.ms")}`
-          : "—",
-    },
-    {
-      label: t("servers.version"),
-      value: stripMotd(result?.versionName) || "—",
-    },
-  ];
+  const players = result?.players?.sample ?? [];
+  const tags = [
+    result?.modded ? t("servers.modded") : null,
+    result?.secureChat === false ? t("servers.unsignedChat") : null,
+  ].filter((tag): tag is string => !!tag);
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3">
-        <div className="flex min-w-0 items-start gap-3">
-          <ServerFavicon icon={result?.favicon ?? server.icon} size={48} />
-          <div className="min-w-0 flex-1">
-            <Hint content={redact.text(server.name)} variant="text" truncatedOnly>
-              <p className="truncate text-sm font-semibold">
-                {redact.text(server.name)}
-              </p>
-            </Hint>
-            {(result?.modded || result?.secureChat === false) && (
-              <span className="mt-0.5 mb-0.5 flex flex-wrap gap-1">
-                {result.modded && (
-                  <span className="rounded bg-surface-3 px-1.5 py-0.5 text-3xs text-muted-foreground">
-                    {t("servers.modded")}
-                  </span>
-                )}
-                {result.secureChat === false && (
-                  <span className="rounded bg-surface-3 px-1.5 py-0.5 text-3xs text-muted-foreground">
-                    {t("servers.unsignedChat")}
-                  </span>
-                )}
+      <header className="flex shrink-0 items-start gap-3 px-4 pt-3 pb-3">
+        <ServerFavicon icon={result?.favicon ?? server.icon} size={48} />
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5 pt-0.5">
+          <Hint content={redact.text(server.name)} variant="text" truncatedOnly>
+            <h2 className="truncate text-base font-semibold text-foreground">
+              {redact.text(server.name)}
+            </h2>
+          </Hint>
+          <Hint content={t("servers.copyAddress")}>
+            <button
+              type="button"
+              onClick={onCopy}
+              aria-label={t("servers.copyAddress")}
+              className="group flex max-w-full min-w-0 items-center gap-1 text-left text-xs text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span className="min-w-0 truncate">
+                {redact.value(server.ip)}
               </span>
-            )}
-            <Hint content={t("servers.copyAddress")}>
-              <button
-                type="button"
-                onClick={onCopy}
-                aria-label={t("servers.copyAddress")}
-                className="group flex min-w-0 max-w-full items-center gap-1 text-left"
-              >
-                <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">
-                  {redact.value(server.ip)}
+              <Copy className="size-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+            </button>
+          </Hint>
+          {tags.length > 0 && (
+            <span className="mt-1 flex flex-wrap gap-1">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-md bg-surface-3 px-1.5 py-0.5 text-xs text-muted-foreground"
+                >
+                  {tag}
                 </span>
-                <Copy className="size-3 shrink-0 text-faint opacity-0 transition-opacity group-hover:opacity-100" />
-              </button>
-            </Hint>
-          </div>
+              ))}
+            </span>
+          )}
         </div>
+      </header>
 
+      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pb-3">
         {status?.state === "pending" ? (
           <p className="flex items-center gap-2 text-xs text-muted-foreground">
             <Loader2 className="size-3.5 animate-spin" />
             {t("servers.checking")}
           </p>
         ) : spans.length ? (
-          <MotdText spans={spans} lines={2} className="text-xs leading-5" />
+          <MotdText spans={spans} lines={2} className="text-xs leading-4" />
         ) : status?.state === "offline" ? (
-          <div className="grid gap-1.5 rounded-lg border border-border bg-surface-1 px-2.5 py-2">
-            <p className="text-xs text-muted-foreground">
+          <div className="flex min-w-0 items-center gap-2">
+            <p className="min-w-0 flex-1 text-xs text-muted-foreground">
               {t(`servers.pingError.${describePingError(result?.error)}`)}
             </p>
             <Button
               variant="ghost"
-              size="sm"
-              className="justify-self-start"
+              size="xs"
+              className="shrink-0"
               onClick={onRecheck}
             >
-              <RefreshCw className="size-3.5" />
+              <RefreshCw />
               {t("servers.recheck")}
             </Button>
           </div>
         ) : null}
 
-        <FactRows surface="card" framed className="shrink-0">
-          {rows.map((row) => (
-            <FactRow
-              key={row.label}
-              label={row.label}
-              value={
-                <Hint content={row.value} variant="text" truncatedOnly>
-                  <span className="min-w-0 truncate font-mono tabular-nums">
-                    {row.value}
-                  </span>
-                </Hint>
-              }
+        <div className="flex min-w-0 flex-col">
+          <KeyValue
+            items={[
+              {
+                id: "players",
+                label: t("servers.players"),
+                value: result?.players ? formatPlayers(result.players) : "—",
+              },
+              {
+                id: "latency",
+                label: t("servers.latency"),
+                value:
+                  isOnline && result?.latencyMs !== undefined
+                    ? `${result.latencyMs} ${t("servers.ms")}`
+                    : "—",
+                hint: checkedAt,
+              },
+              {
+                id: "version",
+                label: t("servers.version"),
+                value: stripMotd(result?.versionName) || "—",
+                mono: !!result?.versionName,
+              },
+            ]}
+            className="tabular-nums"
+          />
+          <DetailRow label={t("servers.resources")}>
+            <TexturesSelect
+              value={server.acceptTextures}
+              disabled={readOnly}
+              onChange={onChangeTextures}
             />
-          ))}
-        </FactRows>
-
-        {friends}
+          </DetailRow>
+          {canQuickConnect && (
+            <DetailRow label={t("servers.quickConnect")}>
+              <Switch
+                checked={isQuickConnect}
+                disabled={readOnly}
+                aria-label={t("servers.quickConnect")}
+                onCheckedChange={onToggleQuickConnect}
+              />
+            </DetailRow>
+          )}
+        </div>
 
         {compatibility === "mismatch" && (
-          <p className="flex items-start gap-2 rounded-lg border border-warning/40 bg-surface-1 px-2.5 py-2 text-xs text-warning">
-            <TriangleAlert className="mt-0.5 size-3.5 shrink-0" />
-            <span>
+          <p className="flex items-start gap-2 text-xs text-warning">
+            <TriangleAlert className="mt-px size-3.5 shrink-0" />
+            <span className="min-w-0">
               {t("servers.incompatible", {
                 server: stripMotd(result?.versionName),
                 instance: instanceVersion,
@@ -212,136 +343,74 @@ export function ServerDetails({
           </p>
         )}
 
-        <div className="grid gap-1.5">
-          <span className="text-xs text-muted-foreground">
-            {t("servers.resources")}
-          </span>
-          <SegmentedControl
-            value={texturesKind(server.acceptTextures)}
-            stretch
-            disabled={readOnly}
-            ariaLabel={t("servers.resources")}
-            options={TEXTURE_KINDS.map((kind, index) => {
-              const Icon = TEXTURE_ICON[kind];
-              return {
-                value: kind,
-                label: t(`servers.resourceSets.${index}`),
-                icon: <Icon className="size-3" />,
-              };
-            })}
-            onChange={(kind) => onChangeTextures(TEXTURE_VALUE[kind])}
-          />
-        </div>
+        {friends}
 
-        {result?.players?.sample?.length ? (
-          <div className="grid gap-1.5">
-            <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Users className="size-3.5" />
+        {players.length > 0 && (
+          <section className="flex flex-col gap-1.5">
+            <p className="text-xs font-medium text-muted-foreground">
               {t("servers.playersOnline")}
-            </span>
+            </p>
             <div className="flex flex-wrap gap-1">
-              {result.players.sample.slice(0, 12).map((player) => (
+              {players.slice(0, 12).map((player) => (
                 <Hint
                   key={player.name}
                   content={stripMotd(player.name)}
                   variant="text"
                   truncatedOnly
                 >
-                  <span className="max-w-full truncate rounded-md bg-surface-3 px-1.5 py-0.5 font-mono text-2xs">
+                  <span className="max-w-full truncate rounded-md bg-surface-3 px-1.5 py-0.5 text-xs text-foreground">
                     {stripMotd(player.name)}
                   </span>
                 </Hint>
               ))}
             </div>
-          </div>
-        ) : null}
-
-        {checkedAt && (
-          <p className="text-3xs text-faint">
-            {t("servers.checkedAt", { time: checkedAt })}
-          </p>
+          </section>
         )}
 
-        {canQuickConnect && (
-          <button
-            type="button"
-            disabled={readOnly}
-            onClick={onToggleQuickConnect}
-            aria-pressed={isQuickConnect}
-            className={cn(
-              "flex items-center justify-between gap-3 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors disabled:pointer-events-none disabled:opacity-50",
-              isQuickConnect
-                ? "border-warning/40 bg-warning/10 text-warning"
-                : "hover:bg-row-hover",
-            )}
-          >
-            <span className="flex min-w-0 items-center gap-2">
-              <Zap className="size-3.5 shrink-0" />
-              <Hint content={t("servers.quickConnect")} variant="text" truncatedOnly>
-                <span className="truncate">{t("servers.quickConnect")}</span>
-              </Hint>
-            </span>
-            <span className="shrink-0 text-2xs text-faint">
-              {isQuickConnect
-                ? t("servers.quickConnectOn")
-                : t("servers.quickConnectOff")}
-            </span>
-          </button>
-        )}
         {readOnly && (
-          <p className="text-2xs text-faint">{t("servers.readOnlyHint")}</p>
+          <p className="text-xs text-muted-foreground">
+            {t("servers.readOnlyHint")}
+          </p>
         )}
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 border-t bg-surface-1 px-3 py-2.5">
+      <footer className="flex shrink-0 items-center gap-2 px-4 pb-3">
         <Button
-          size="sm"
-          variant="secondary"
-          className="h-9 flex-1"
+          variant="outline"
+          className="min-w-0 flex-1"
           disabled={!canPlay}
           onClick={onPlay}
         >
-          <Play className="size-4" />
-          {t("servers.join")}
+          <Play />
+          <span className="truncate">{t("servers.join")}</span>
         </Button>
-        {onShortcut && (
-          <Hint content={t("servers.createShortcut")}>
-            <Button
-              variant="outline"
-              size="icon-sm"
-              className="size-9"
-              aria-label={t("servers.createShortcut")}
-              onClick={onShortcut}
-            >
-              <MonitorDown className="size-3.5" />
-            </Button>
+        <DropdownMenu>
+          <Hint content={t("common.more")}>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label={t("common.more")}
+              >
+                <Ellipsis />
+              </Button>
+            </DropdownMenuTrigger>
           </Hint>
-        )}
-        <Hint content={readOnly ? undefined : t("common.edit")}>
-          <Button
-            variant="outline"
-            size="icon-sm"
-            className="size-9"
-            disabled={readOnly}
-            aria-label={t("common.edit")}
-            onClick={onEdit}
-          >
-            <Pencil className="size-3.5" />
-          </Button>
-        </Hint>
-        <Hint content={readOnly ? undefined : t("common.delete")}>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className="size-9 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-            disabled={readOnly}
-            aria-label={t("common.delete")}
-            onClick={onDelete}
-          >
-            <Trash className="size-3.5" />
-          </Button>
-        </Hint>
-      </div>
+          <DropdownMenuContent align="end" className="min-w-52">
+            <ServerMenuItems
+              menu="dropdown"
+              canPlay={canPlay}
+              canShortcut={canShortcut}
+              readOnly={readOnly}
+              onPlay={onPlay}
+              onCopy={onCopy}
+              onShortcut={onShortcut}
+              onEdit={onEdit}
+              onDelete={onDelete}
+            />
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </footer>
     </div>
   );
 }

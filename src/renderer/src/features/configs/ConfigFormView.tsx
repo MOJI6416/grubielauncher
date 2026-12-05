@@ -14,9 +14,10 @@ import { Switch } from "@/components/ui/switch";
 import { Hint } from "@renderer/components/Hint";
 import {
   Empty,
-  EmptyDescription,
+  EmptyContent,
   EmptyHeader,
   EmptyMedia,
+  EmptyTitle,
 } from "@/components/ui/empty";
 import {
   ConfigDocument,
@@ -84,7 +85,7 @@ function NumberControl({
       disabled={disabled}
       aria-invalid={!isValid || undefined}
       aria-label={view.label}
-      className="h-8 w-32 font-mono text-xs tabular-nums"
+      className="h-8 w-32 text-body tabular-nums"
       onChange={(event) => {
         const next = event.target.value;
         setDraft({ id: field.id, text: next });
@@ -164,7 +165,7 @@ function FieldControl({
         disabled={disabled}
         aria-label={view.label}
         spellCheck={false}
-        className="h-8 w-56 font-mono text-xs"
+        className="h-8 w-56 text-body"
         onChange={(event) => onWrite(field, event.target.value)}
       />
     );
@@ -177,9 +178,9 @@ function FieldControl({
       <Hint
         content={items ? items.join("\n") : field.raw}
         variant="text"
-        className="max-w-96 font-mono text-2xs whitespace-pre-wrap"
+        className="max-w-96 text-xs whitespace-pre-wrap"
       >
-        <span className="min-w-0 truncate rounded-md bg-surface-2 px-2 py-1 font-mono text-2xs text-muted-foreground">
+        <span className="min-w-0 truncate rounded-md bg-surface-3 px-2 py-1 text-xs text-muted-foreground">
           {items
             ? items.length
               ? t("configs.form.items", { count: items.length })
@@ -191,11 +192,11 @@ function FieldControl({
         <Button
           size="icon-sm"
           variant="ghost"
-          className="size-7 shrink-0"
+          className="shrink-0"
           aria-label={t("configs.form.editInText")}
           onClick={onReveal}
         >
-          <CodeXml className="size-3.5" />
+          <CodeXml />
         </Button>
       </Hint>
     </div>
@@ -285,24 +286,24 @@ export function ConfigFormView({
 
   if (document.fields.length === 0) {
     return (
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 px-6 text-center">
-        <p className="text-sm text-muted-foreground">
-          {t("configs.form.empty")}
-        </p>
-      </div>
+      <Empty className="h-full">
+        <EmptyHeader>
+          <EmptyTitle>{t("configs.form.empty")}</EmptyTitle>
+        </EmptyHeader>
+      </Empty>
     );
   }
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex shrink-0 items-center gap-2 border-b border-border px-3 py-2">
+      <div className="flex shrink-0 items-center gap-3 border-b border-border px-4 py-2">
         <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
+          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
           <Input
             value={query}
             placeholder={t("configs.form.search")}
             aria-label={t("configs.form.search")}
-            className="h-8 pl-8 text-xs"
+            className="h-8 pl-8 text-body"
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Escape" && query) {
@@ -313,7 +314,7 @@ export function ConfigFormView({
             }}
           />
         </div>
-        <span className="shrink-0 font-mono text-3xs tabular-nums text-faint">
+        <span className="shrink-0 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
           {needle
             ? `${visible.length}/${views.length}`
             : t("configs.form.count", { count: views.length })}
@@ -322,24 +323,26 @@ export function ConfigFormView({
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         {visible.length === 0 ? (
-          <Empty className="h-full border-0 bg-transparent">
+          <Empty className="h-full">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <SearchX />
               </EmptyMedia>
-              <EmptyDescription>{t("configs.form.notFound")}</EmptyDescription>
+              <EmptyTitle>{t("configs.form.notFound")}</EmptyTitle>
             </EmptyHeader>
-            <Button variant="outline" size="sm" onClick={() => setQuery("")}>
-              {t("configs.clearSearch")}
-            </Button>
+            <EmptyContent>
+              <Button variant="outline" onClick={() => setQuery("")}>
+                {t("common.clearSearch")}
+              </Button>
+            </EmptyContent>
           </Empty>
         ) : (
           sections.map((section) => (
             <section key={section.key} className="flex flex-col">
               {section.title && (
-                <header className="sticky top-0 z-10 flex h-8 shrink-0 items-center border-b border-border/60 bg-card px-3">
+                <header className="sticky top-0 z-10 flex h-8 shrink-0 items-center border-b border-border/60 bg-surface-2 px-4">
                   <Hint content={section.title} variant="text" truncatedOnly>
-                    <span className="truncate font-mono text-2xs font-semibold tracking-wide text-faint">
+                    <span className="truncate text-xs font-medium text-muted-foreground">
                       {section.title}
                     </span>
                   </Hint>
@@ -354,12 +357,12 @@ export function ConfigFormView({
                 return (
                   <div
                     key={view.field.id}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 border-b border-border/40 px-3 py-2.5 last:border-b-0"
+                    className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 border-b border-border/40 px-4 py-2.5 last:border-b-0"
                   >
                     <div className="flex min-w-0 flex-col gap-0.5">
                       <span className="flex min-w-0 items-baseline gap-2">
                         <Hint content={view.label} variant="text" truncatedOnly>
-                          <span className="min-w-0 truncate text-xs font-medium text-foreground">
+                          <span className="min-w-0 truncate text-body font-medium text-foreground">
                             {view.label}
                           </span>
                         </Hint>
@@ -369,7 +372,7 @@ export function ConfigFormView({
                             variant="text"
                             truncatedOnly
                           >
-                            <span className="min-w-0 truncate font-mono text-3xs text-faint">
+                            <span className="min-w-0 truncate font-mono text-xs text-faint">
                               {view.field.key}
                             </span>
                           </Hint>
@@ -379,7 +382,7 @@ export function ConfigFormView({
                       {view.description.map((line, index) => (
                         <p
                           key={index}
-                          className="text-2xs leading-4 [overflow-wrap:anywhere] text-muted-foreground"
+                          className="text-xs [overflow-wrap:anywhere] text-muted-foreground"
                         >
                           {line}
                         </p>
@@ -388,7 +391,7 @@ export function ConfigFormView({
                       {(view.min !== undefined ||
                         view.max !== undefined ||
                         view.defaultLabel !== undefined) && (
-                        <p className="flex flex-wrap gap-x-3 font-mono text-3xs text-faint">
+                        <p className="flex flex-wrap gap-x-3 text-xs text-faint tabular-nums">
                           {(view.min !== undefined ||
                             view.max !== undefined) && (
                             <span>
@@ -409,7 +412,7 @@ export function ConfigFormView({
                       )}
                     </div>
 
-                    <div className="flex items-center gap-1 pt-0.5">
+                    <div className="flex items-center gap-1">
                       {!isDefault && view.defaultValue !== null && (
                         <Hint
                           content={
@@ -419,7 +422,7 @@ export function ConfigFormView({
                           <Button
                             size="icon-sm"
                             variant="ghost"
-                            className="size-7 text-faint"
+                            className="text-muted-foreground"
                             disabled={disabled}
                             aria-label={t("configs.form.resetField")}
                             onClick={() =>
@@ -429,7 +432,7 @@ export function ConfigFormView({
                               )
                             }
                           >
-                            <RotateCcw className="size-3.5" />
+                            <RotateCcw />
                           </Button>
                         </Hint>
                       )}

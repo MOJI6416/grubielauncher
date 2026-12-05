@@ -717,15 +717,15 @@ export function ConfigsPanel({
 
   if (allEntries === null) {
     return (
-      <div className="grid h-full min-h-0 grid-cols-[minmax(0,15rem)_minmax(0,1fr)] gap-3">
-        <div className="flex min-h-0 flex-col gap-2 rounded-xl border bg-card p-2">
+      <div className="grid h-full min-h-0 grid-cols-[minmax(0,15rem)_minmax(0,1fr)] gap-4">
+        <div className="flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
           <Skeleton className="h-8 w-full shrink-0 rounded-lg" />
           {Array.from({ length: 6 }).map((_, index) => (
             <Skeleton key={index} className="h-8 w-full shrink-0 rounded-lg" />
           ))}
         </div>
-        <div className="flex min-h-0 flex-col rounded-xl border bg-card">
-          <div className="flex h-10 shrink-0 items-center gap-2 border-b px-3">
+        <div className="flex min-h-0 flex-col rounded-xl bg-surface-2">
+          <div className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
             <Skeleton className="h-3 w-48 rounded" />
             <Skeleton className="ml-auto h-7 w-24 rounded-lg" />
           </div>
@@ -737,7 +737,7 @@ export function ConfigsPanel({
 
   if (!allEntries.length) {
     return (
-      <Empty className="h-full border border-dashed border-border bg-card">
+      <Empty className="h-full rounded-xl bg-surface-2">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <FileCog />
@@ -790,12 +790,12 @@ export function ConfigsPanel({
   const renderBody = () => {
     if (!selected) {
       return (
-        <Empty className="h-full border-0 bg-transparent">
+        <Empty className="h-full">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <FileCog />
             </EmptyMedia>
-            <EmptyDescription>{t("configs.pickFile")}</EmptyDescription>
+            <EmptyTitle>{t("configs.pickFile")}</EmptyTitle>
           </EmptyHeader>
         </Empty>
       );
@@ -811,7 +811,7 @@ export function ConfigsPanel({
           title={t("configs.diff.changesTitle")}
           actions={
             <Button variant="ghost" size="sm" onClick={() => setView(null)}>
-              <Undo2 className="size-3.5" />
+              <Undo2 />
               {t("configs.diff.back")}
             </Button>
           }
@@ -833,12 +833,12 @@ export function ConfigsPanel({
                 {t("common.cancel")}
               </Button>
               <Button
-                variant="secondary"
+                variant="outline"
                 size="sm"
                 disabled={disabled}
                 onClick={() => void applySnapshot(view.text)}
               >
-                <History className="size-3.5" />
+                <History />
                 {t("configs.diff.apply")}
               </Button>
             </>
@@ -849,7 +849,7 @@ export function ConfigsPanel({
 
     if (isMissing) {
       return (
-        <Empty className="h-full border-0 bg-transparent">
+        <Empty className="h-full">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <FileX />
@@ -858,15 +858,16 @@ export function ConfigsPanel({
             <EmptyDescription>{t("configs.missing.hint")}</EmptyDescription>
           </EmptyHeader>
           {snapshots[0] && (
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={disabled}
-              onClick={() => void previewSnapshot(snapshots[0])}
-            >
-              <History className="size-3.5" />
-              {t("configs.missing.restore")}
-            </Button>
+            <EmptyContent>
+              <Button
+                variant="outline"
+                disabled={disabled}
+                onClick={() => void previewSnapshot(snapshots[0])}
+              >
+                <History />
+                {t("configs.missing.restore")}
+              </Button>
+            </EmptyContent>
           )}
         </Empty>
       );
@@ -881,7 +882,7 @@ export function ConfigsPanel({
               onClick={() =>
                 revealLine(issuePosition.line, issuePosition.column, 1)
               }
-              className="flex shrink-0 items-center gap-2 border-b border-warning/30 bg-warning/8 px-3 py-1.5 text-left text-2xs text-warning"
+              className="flex shrink-0 items-center gap-2 border-b border-border px-3 py-2 text-left text-xs text-warning transition-colors hover:bg-row-hover"
             >
               <TriangleAlert className="size-3.5 shrink-0" />
               <span className="min-w-0 flex-1">
@@ -906,7 +907,7 @@ export function ConfigsPanel({
     return (
       <>
         {isTranslatedView && (
-          <div className="flex shrink-0 items-center gap-2 border-b border-border bg-surface-1 px-3 py-1.5 text-2xs text-muted-foreground">
+          <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border px-3 text-xs text-muted-foreground">
             {translation.isTranslating ? (
               <Loader2 className="size-3.5 shrink-0 animate-spin text-faint" />
             ) : (
@@ -918,19 +919,13 @@ export function ConfigsPanel({
               </span>
             </Hint>
             {translation.hasFailed && !translation.isTranslating && (
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-6 px-2 text-2xs"
-                onClick={translation.retry}
-              >
+              <Button variant="ghost" size="xs" onClick={translation.retry}>
                 {t("common.retry")}
               </Button>
             )}
             <Button
               variant="ghost"
-              size="sm"
-              className="h-6 px-2 text-2xs"
+              size="xs"
               onClick={() => setIsTranslationOn(false)}
             >
               {t("configs.translate.showOriginal")}
@@ -952,7 +947,7 @@ export function ConfigsPanel({
   };
 
   return (
-    <div className="grid h-full min-h-0 grid-cols-[minmax(0,15rem)_minmax(0,1fr)] gap-3">
+    <div className="grid h-full min-h-0 grid-cols-[minmax(0,15rem)_minmax(0,1fr)] gap-4">
       <ConfigFileList
         entries={allEntries}
         groups={groups}
@@ -983,12 +978,11 @@ export function ConfigsPanel({
         onOpenFolder={() => void api.shell.openPath(root)}
       />
 
-      <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border bg-card">
+      <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-surface-2">
         {selected && (
-          <div className="flex h-11 shrink-0 items-center gap-1.5 border-b px-3">
-            <FileCog className="size-3.5 shrink-0 text-faint" />
+          <div className="flex h-12 shrink-0 items-center gap-1 border-b border-border pr-2 pl-4">
             <Hint content={selected.relative} variant="text" truncatedOnly>
-              <span className="min-w-0 flex-1 truncate font-mono text-xs">
+              <span className="min-w-0 flex-1 truncate font-mono text-body text-foreground">
                 {selected.relative}
               </span>
             </Hint>
@@ -1000,12 +994,7 @@ export function ConfigsPanel({
                 options={(["text", "form"] as const).map((item) => ({
                   value: item,
                   label: t(`configs.mode.${item}`),
-                  icon:
-                    item === "text" ? (
-                      <AlignLeft className="size-3" />
-                    ) : (
-                      <ListChecks className="size-3" />
-                    ),
+                  icon: item === "text" ? <AlignLeft /> : <ListChecks />,
                 }))}
                 onChange={changeMode}
               />
@@ -1031,8 +1020,9 @@ export function ConfigsPanel({
                         : "configs.translate.on",
                     )}
                     className={cn(
-                      "size-7",
-                      isTranslationOn ? "text-foreground" : "text-faint",
+                      isTranslationOn
+                        ? "text-foreground"
+                        : "text-muted-foreground",
                     )}
                     onClick={() => {
                       if (!isTranslationOn) countFeature("configs.translate");
@@ -1040,9 +1030,9 @@ export function ConfigsPanel({
                     }}
                   >
                     {translation.isTranslating ? (
-                      <Loader2 className="size-3.5 animate-spin" />
+                      <Loader2 className="animate-spin" />
                     ) : (
-                      <Languages className="size-3.5" />
+                      <Languages />
                     )}
                   </Button>
                 </Hint>
@@ -1053,12 +1043,12 @@ export function ConfigsPanel({
                 <Button
                   size="icon-sm"
                   variant="ghost"
-                  className="size-7 text-faint"
+                  className="text-muted-foreground"
                   aria-label={t("configs.findHint", { mod: MOD_KEY })}
                   disabled={!!view}
                   onClick={() => editorRef.current?.openFind()}
                 >
-                  <Search className="size-3.5" />
+                  <Search />
                 </Button>
               </Hint>
             )}
@@ -1069,13 +1059,13 @@ export function ConfigsPanel({
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="h-7 gap-1 bg-transparent px-2 text-faint"
+                    className="gap-1 bg-transparent px-2 text-muted-foreground"
                     disabled={isSaving}
                     aria-label={t("configs.fileCopies")}
                   >
-                    <History className="size-3.5" />
+                    <History />
                     {snapshots.length > 0 && (
-                      <span className="font-mono text-3xs tabular-nums">
+                      <span className="text-xs tabular-nums">
                         {snapshots.length}
                       </span>
                     )}
@@ -1089,7 +1079,7 @@ export function ConfigsPanel({
                   </p>
                 ) : (
                   <>
-                    <p className="px-2 pt-1 pb-1.5 text-3xs tracking-wide text-faint uppercase">
+                    <p className="px-2 pt-1 pb-1.5 text-xs font-medium text-muted-foreground">
                       {t("configs.fileCopies")}
                     </p>
                     <ScrollArea className="max-h-64">
@@ -1099,7 +1089,7 @@ export function ConfigsPanel({
                             key={snapshot.id}
                             type="button"
                             onClick={() => void previewSnapshot(snapshot)}
-                            className="flex min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-row-hover"
+                            className="flex min-w-0 items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-float-hover"
                           >
                             <span className="grid min-w-0 flex-1">
                               <Hint
@@ -1111,7 +1101,7 @@ export function ConfigsPanel({
                                 variant="text"
                                 truncatedOnly
                               >
-                                <span className="truncate text-xs">
+                                <span className="truncate text-body">
                                   {snapshot.kind === "baseline"
                                     ? t("configs.backupBaseline")
                                     : t("configs.backupPrevious")}
@@ -1122,21 +1112,18 @@ export function ConfigsPanel({
                                 variant="text"
                                 truncatedOnly
                               >
-                                <span className="truncate font-mono text-3xs text-faint">
+                                <span className="truncate text-xs text-muted-foreground tabular-nums">
                                   {formatDate(new Date(snapshot.time))}
                                 </span>
                               </Hint>
                             </span>
-                            <span className="shrink-0 font-mono text-3xs tabular-nums text-faint">
+                            <span className="shrink-0 text-xs text-faint tabular-nums">
                               {formatBytes(snapshot.size, sizeLabels, 1)}
                             </span>
                           </button>
                         ))}
                       </div>
                     </ScrollArea>
-                    <p className="px-2 pt-1.5 pb-1 text-3xs leading-4 text-faint">
-                      {t("configs.backupsHint")}
-                    </p>
                   </>
                 )}
               </PopoverContent>
@@ -1148,14 +1135,14 @@ export function ConfigsPanel({
                   <Button
                     size="icon-sm"
                     variant="ghost"
-                    className="size-7 text-faint"
+                    className="text-muted-foreground"
                     aria-label={t("common.more")}
                   >
-                    <Ellipsis className="size-3.5" />
+                    <Ellipsis />
                   </Button>
                 </DropdownMenuTrigger>
               </Hint>
-              <DropdownMenuContent align="end" className="w-60">
+              <DropdownMenuContent align="end" className="min-w-56">
                 <DropdownMenuItem
                   disabled={!isDirty}
                   onSelect={() => setView({ kind: "changes" })}
@@ -1189,27 +1176,22 @@ export function ConfigsPanel({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-7"
+                  className="ml-1"
                   disabled={!isDirty || isSaving}
                   onClick={discard}
                 >
-                  <Undo2 className="size-3.5" />
+                  <Undo2 />
                   {t("configs.discard")}
                 </Button>
 
                 <Button
                   size="sm"
-                  variant="secondary"
-                  className="h-7"
+                  variant="outline"
                   disabled={!canSave}
                   onClick={requestSave}
                 >
-                  {isSaving ? (
-                    <Loader2 className="size-3.5 animate-spin" />
-                  ) : (
-                    <Save className="size-3.5" />
-                  )}
-                  {t("configs.saveFile")}
+                  {isSaving ? <Loader2 className="animate-spin" /> : <Save />}
+                  {t("common.save")}
                 </Button>
               </>
             )}
@@ -1221,7 +1203,7 @@ export function ConfigsPanel({
         {selected && !isReading && !isMissing && (
           <footer
             role="status"
-            className="flex h-7 shrink-0 items-center gap-3 border-t border-border px-3 text-2xs text-faint"
+            className="flex h-8 shrink-0 items-center gap-3 border-t border-border px-4 text-xs text-muted-foreground"
           >
             {issue && issuePosition ? (
               <button
@@ -1231,14 +1213,14 @@ export function ConfigsPanel({
                 }
                 className="flex min-w-0 items-center gap-1.5 text-left text-destructive hover:underline"
               >
-                <TriangleAlert className="size-3 shrink-0" />
+                <TriangleAlert className="size-3.5 shrink-0" />
                 <Hint content={issueText} variant="text" truncatedOnly>
                   <span className="min-w-0 truncate">{issueText}</span>
                 </Hint>
               </button>
             ) : configDocument ? (
               <span className="flex min-w-0 items-center gap-1.5">
-                <CircleCheck className="size-3 shrink-0 text-success" />
+                <CircleCheck className="size-3.5 shrink-0 text-success" />
                 <Hint
                   content={t("configs.syntax.ok")}
                   variant="text"
@@ -1256,18 +1238,18 @@ export function ConfigsPanel({
                   onClick={() => setView({ kind: "changes" })}
                   className="flex items-center gap-1.5 hover:text-foreground"
                 >
-                  <GitCompare className="size-3" />
+                  <GitCompare className="size-3.5" />
                   {t("configs.diff.short")}
-                  <span className="font-mono tabular-nums text-success">
+                  <span className="text-success tabular-nums">
                     +{changeStats.added}
                   </span>
-                  <span className="font-mono tabular-nums text-destructive">
+                  <span className="text-destructive tabular-nums">
                     −{changeStats.removed}
                   </span>
                 </button>
               ) : isSavedShown ? (
                 <span className="flex items-center gap-1.5 text-foreground">
-                  <CircleCheck className="size-3 text-success" />
+                  <CircleCheck className="size-3.5 text-success" />
                   {t("configs.saved")}
                 </span>
               ) : isNoticeShown && notice ? (
@@ -1279,14 +1261,14 @@ export function ConfigsPanel({
               ) : null}
 
               {activeMode === "text" && !isTranslatedView && (
-                <span className="font-mono tabular-nums">
+                <span className="whitespace-nowrap tabular-nums">
                   {t("configs.position", {
                     line: caretPosition.line + 1,
                     column: caretPosition.column + 1,
                   })}
                 </span>
               )}
-              <span className="font-mono">
+              <span className="whitespace-nowrap">
                 {configDocument
                   ? FORMAT_LABELS[configDocument.format]
                   : t(`configs.language.${language}`)}
@@ -1298,7 +1280,7 @@ export function ConfigsPanel({
         {selected && isMissing && isNoticeShown && notice && (
           <footer
             role="status"
-            className="flex h-7 shrink-0 items-center border-t border-border px-3 text-2xs text-foreground"
+            className="flex h-8 shrink-0 items-center border-t border-border px-4 text-xs text-foreground"
           >
             {notice.text}
           </footer>
@@ -1309,17 +1291,8 @@ export function ConfigsPanel({
         <Confirmation
           title={t("configs.saveWithIssue.title")}
           content={[
-            {
-              text: t("configs.syntax.issue", {
-                line: issuePosition.line + 1,
-                column: issuePosition.column + 1,
-                message: t(`configs.syntax.${issue.code}`, {
-                  detail: issue.detail ?? "",
-                }),
-              }),
-              color: "warning",
-            },
             { text: t("configs.saveWithIssue.hint") },
+            { text: issueText, color: "warning" },
           ]}
           onClose={() => setPendingConfirm(null)}
           buttons={[
@@ -1331,7 +1304,7 @@ export function ConfigsPanel({
               },
             },
             {
-              text: t("configs.saveWithIssue.confirm"),
+              text: t("common.save"),
               color: "warning",
               onClick: async () => {
                 setPendingConfirm(null);

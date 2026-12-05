@@ -107,7 +107,7 @@ export function CompanionModRow({
       />
       <span className="shrink-0 text-xs font-medium">{t("companion.title")}</span>
       <Hint content={hint} variant="text" truncatedOnly>
-        <span className="min-w-0 flex-1 truncate text-2xs text-faint">{hint}</span>
+        <span className="min-w-0 flex-1 truncate text-xs text-faint">{hint}</span>
       </Hint>
       <Hint content={t("companion.learnMore")}>
         <Button

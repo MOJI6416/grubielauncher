@@ -3,111 +3,190 @@ import { getDefaultStore, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Trophy } from "@/components/icons";
+import type { CompanionSession } from "@/shared/companion";
 import {
   accountAtom,
   accountsAtom,
   authDataAtom,
 } from "@renderer/stores/atoms";
-import { evaluateAchievements } from "@renderer/utilities/achievements";
+import {
+  evaluateAchievements,
+  type IAchievementDef,
+} from "@renderer/utilities/achievements";
 import { fetchMergedAchievementStats } from "@renderer/utilities/achievementStats";
 import {
   ensureAccountSession,
   isAccountSessionRefreshError,
 } from "@renderer/utilities/accountSession";
+import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { playAchievementSound } from "@renderer/utilities/sounds";
+import { useLatestRef } from "@renderer/utilities/useLatestRef";
 
 const api = window.api;
+const LIVE_CHECK_MS = 30_000;
+
+async function syncPlaytime(): Promise<IAchievementDef[]> {
+  const store = getDefaultStore();
+  const auth = store.get(authDataAtom);
+  let account = store.get(accountAtom);
+  if (!auth?.sub || !account || !account.accessToken) return [];
+
+  const queue = await api.statistics.getSyncQueue();
+  const mine = queue.filter(
+    (entry) => entry.sub === auth.sub && entry.seconds > 0,
+  );
+  if (mine.length === 0) return [];
+
+  if (account.type !== "plain") {
+    const refreshed = await ensureAccountSession({
+      accounts: store.get(accountsAtom),
+      authData: auth,
+      selectedAccount: account,
+      setAccounts: (next) => store.set(accountsAtom, next),
+      setSelectedAccount: (next) => store.set(accountAtom, next),
+    });
+    account = refreshed.account;
+  }
+
+  const user = await api.backend.getUser(account.accessToken || "", auth.sub);
+  if (!user) return [];
+
+  const playTime =
+    user.playTime + mine.reduce((sum, entry) => sum + entry.seconds, 0);
+
+  let unlocked: IAchievementDef[] = [];
+  try {
+    const { stats } = await fetchMergedAchievementStats(account);
+    unlocked = evaluateAchievements(stats, playTime, user.achievements)
+      .filter((progress) => progress.unlocked)
+      .map((progress) => progress.def);
+  } catch {}
+  const fresh = unlocked.filter((def) => !user.achievements.includes(def.id));
+
+  const saved = await api.backend.updateUser(
+    account.accessToken || "",
+    user._id,
+    {
+      playTime,
+      ...(fresh.length > 0
+        ? { achievements: unlocked.map((def) => def.id) }
+        : {}),
+    },
+  );
+  if (!saved) return [];
+
+  await api.statistics.resolveSyncEntries(mine.map((entry) => entry.id));
+  return fresh;
+}
+
+async function checkLive(): Promise<IAchievementDef[]> {
+  const store = getDefaultStore();
+  const auth = store.get(authDataAtom);
+  const account = store.get(accountAtom);
+  if (!auth?.sub || !account?.accessToken) return [];
+
+  const user = await api.backend.getUser(account.accessToken, auth.sub);
+  if (!user) return [];
+
+  const { stats } = await fetchMergedAchievementStats(account);
+  const unlocked = evaluateAchievements(
+    stats,
+    user.playTime,
+    user.achievements,
+  )
+    .filter((progress) => progress.unlocked)
+    .map((progress) => progress.def);
+  const fresh = unlocked.filter((def) => !user.achievements.includes(def.id));
+  if (fresh.length === 0) return [];
+
+  const saved = await api.backend.updateUser(account.accessToken, user._id, {
+    achievements: unlocked.map((def) => def.id),
+  });
+  return saved ? fresh : [];
+}
 
 export function AchievementsHost() {
   const { t } = useTranslation();
+  const tRef = useLatestRef(t);
   const authData = useAtomValue(authDataAtom);
   const selectedAccount = useAtomValue(accountAtom);
-  const inFlightRef = useRef(false);
+  const chainRef = useRef<Promise<void>>(Promise.resolve());
+  const syncWaitingRef = useRef(false);
+  const liveBusyRef = useRef(false);
+  const lastLiveRef = useRef(0);
 
-  const flushPlaytimeSyncQueue = useCallback(async () => {
-    if (inFlightRef.current) return;
-    inFlightRef.current = true;
+  const announce = useCallback(
+    (defs: IAchievementDef[], session: CompanionSession | null) => {
+      if (defs.length === 0) return;
 
-    const store = getDefaultStore();
-
-    try {
-      const ad = store.get(authDataAtom);
-      let a = store.get(accountAtom);
-      if (!ad?.sub || !a || !a.accessToken) return;
-
-      const queue = await api.statistics.getSyncQueue();
-      const mine = queue.filter((e) => e.sub === ad.sub && e.seconds > 0);
-      if (mine.length === 0) return;
-
-      if (a.type !== "plain") {
-        const refreshed = await ensureAccountSession({
-          accounts: store.get(accountsAtom),
-          authData: ad,
-          selectedAccount: a,
-          setAccounts: (next) => store.set(accountsAtom, next),
-          setSelectedAccount: (next) => store.set(accountAtom, next),
+      for (const def of defs) {
+        const name = tRef.current(`achievements.items.${def.id}.name`);
+        const title = tRef.current("achievements.unlockedToast", { name });
+        toast.success(title, {
+          id: `achievement:${def.id}`,
+          icon: <Trophy className="size-4 text-info" />,
         });
-
-        a = refreshed.account;
+        if (!session) continue;
+        void api.companion
+          .pushToast(session.versionName, session.instance, {
+            id: `achievement:${def.id}`,
+            kind: "achievement",
+            title: name,
+            body: title,
+            count: 1,
+            actionable: false,
+            meta: `+${def.points}`,
+          })
+          .catch(ignoreFailure);
       }
+      playAchievementSound();
+    },
+    [tRef],
+  );
 
-      const user = await api.backend.getUser(a.accessToken || "", ad.sub);
-      if (!user) return;
+  const enqueue = useCallback((task: () => Promise<void>) => {
+    chainRef.current = chainRef.current.then(task);
+  }, []);
 
-      const totalSeconds = mine.reduce((sum, e) => sum + e.seconds, 0);
-      const newPlayTime = user.playTime + totalSeconds;
-
-      let earnedAchievements: string[] | undefined;
-      let newlyEarned: string[] = [];
+  const requestSync = useCallback(() => {
+    if (syncWaitingRef.current) return;
+    syncWaitingRef.current = true;
+    enqueue(async () => {
+      syncWaitingRef.current = false;
       try {
-        const { stats } = await fetchMergedAchievementStats(a);
-        const unlocked = evaluateAchievements(
-          stats,
-          newPlayTime,
-          user.achievements,
-        )
-          .filter((p) => p.unlocked)
-          .map((p) => p.def.id);
-        newlyEarned = unlocked.filter((id) => !user.achievements.includes(id));
-        if (newlyEarned.length > 0) earnedAchievements = unlocked;
-      } catch {}
-
-      const saved = await api.backend.updateUser(a.accessToken || "", user._id, {
-        playTime: newPlayTime,
-        ...(earnedAchievements ? { achievements: earnedAchievements } : {}),
-      });
-
-      if (!saved) return;
-
-      for (const id of newlyEarned) {
-        toast.success(
-          t("achievements.unlockedToast", {
-            name: t(`achievements.items.${id}.name`),
-          }),
-          { icon: <Trophy className="size-4 text-info" /> },
-        );
+        announce(await syncPlaytime(), null);
+      } catch (error) {
+        if (!isAccountSessionRefreshError(error)) console.error(error);
       }
-      if (newlyEarned.length > 0) playAchievementSound();
-
-      await api.statistics.resolveSyncEntries(mine.map((e) => e.id));
-    } catch (err) {
-      if (!isAccountSessionRefreshError(err)) {
-        console.error(err);
-      }
-    } finally {
-      inFlightRef.current = false;
-    }
-  }, [t]);
-
-  useEffect(() => {
-    void flushPlaytimeSyncQueue();
-  }, [authData, selectedAccount, flushPlaytimeSyncQueue]);
-
-  useEffect(() => {
-    return api.events.onPlaytimeRecorded(() => {
-      void flushPlaytimeSyncQueue();
     });
-  }, [flushPlaytimeSyncQueue]);
+  }, [announce, enqueue]);
+
+  useEffect(() => {
+    requestSync();
+  }, [authData, selectedAccount, requestSync]);
+
+  useEffect(() => api.events.onPlaytimeRecorded(requestSync), [requestSync]);
+
+  useEffect(
+    () =>
+      api.companion.onStats(({ session }) => {
+        const now = Date.now();
+        if (liveBusyRef.current || now - lastLiveRef.current < LIVE_CHECK_MS)
+          return;
+        lastLiveRef.current = now;
+        liveBusyRef.current = true;
+        enqueue(async () => {
+          try {
+            announce(await checkLive(), session);
+          } catch (error) {
+            console.warn("[achievements] live check failed", error);
+          } finally {
+            liveBusyRef.current = false;
+          }
+        });
+      }),
+    [announce, enqueue],
+  );
 
   return null;
 }

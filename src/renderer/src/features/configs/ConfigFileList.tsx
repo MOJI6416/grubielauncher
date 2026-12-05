@@ -72,7 +72,7 @@ function EntryButton({
         <span className="flex w-full min-w-0 items-center gap-1.5">
           <span
             className={cn(
-              "truncate text-xs font-medium",
+              "truncate font-mono text-xs text-foreground",
               isMissing && "text-faint line-through",
             )}
           >
@@ -85,18 +85,21 @@ function EntryButton({
             />
           )}
           {isMissing ? (
-            <FileX className="ml-auto size-3 shrink-0 text-faint" aria-hidden />
+            <FileX
+              className="ml-auto size-3.5 shrink-0 text-faint"
+              aria-hidden
+            />
           ) : (
             hasHistory && (
               <History
-                className="ml-auto size-3 shrink-0 text-faint"
+                className="ml-auto size-3.5 shrink-0 text-faint"
                 aria-hidden
               />
             )
           )}
         </span>
         {entry.folder && (
-          <span className="w-full truncate font-mono text-3xs text-faint">
+          <span className="w-full truncate font-mono text-xs text-faint">
             {entry.folder}
           </span>
         )}
@@ -115,7 +118,7 @@ function MatchPreview({ match }: { match: LineMatch }) {
 
   return (
     <Hint content={match.preview} variant="text" truncatedOnly>
-      <span className="min-w-0 flex-1 truncate font-mono text-3xs text-muted-foreground">
+      <span className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
         {before}
         <mark className="rounded-[2px] bg-warning/30 text-foreground">
           {hit}
@@ -189,11 +192,11 @@ export function ConfigFileList({
         <EmptyMedia variant="icon">
           <Search />
         </EmptyMedia>
-        <EmptyTitle>{text}</EmptyTitle>
+        <EmptyTitle className="text-sm">{text}</EmptyTitle>
       </EmptyHeader>
       {query && (
         <Button variant="outline" size="sm" onClick={() => onQueryChange("")}>
-          {t("configs.clearSearch")}
+          {t("common.clearSearch")}
         </Button>
       )}
     </Empty>
@@ -250,7 +253,7 @@ export function ConfigFileList({
                   <span className="flex min-w-0 items-center gap-1.5">
                     <span
                       className={cn(
-                        "truncate text-xs text-foreground",
+                        "truncate text-body text-foreground",
                         missingKeys.has(entry.relative) &&
                           "text-faint line-through",
                       )}
@@ -264,16 +267,16 @@ export function ConfigFileList({
                       />
                     )}
                   </span>
-                  <span className="truncate font-mono text-3xs text-faint">
+                  <span className="truncate font-mono text-xs text-faint">
                     {entry.relative}
                   </span>
                 </span>
                 {missingKeys.has(entry.relative) ? (
-                  <FileX className="size-3 shrink-0 text-faint" aria-hidden />
+                  <FileX className="size-3.5 shrink-0 text-faint" aria-hidden />
                 ) : (
                   historyKeys.has(entry.relative) && (
                     <History
-                      className="size-3 shrink-0 text-faint"
+                      className="size-3.5 shrink-0 text-faint"
                       aria-hidden
                     />
                   )
@@ -306,11 +309,11 @@ export function ConfigFileList({
               />
               {groupIcon}
               <Hint content={group.title} variant="text" truncatedOnly>
-                <span className="min-w-0 flex-1 truncate text-xs text-foreground">
+                <span className="min-w-0 flex-1 truncate text-body text-foreground">
                   {group.title}
                 </span>
               </Hint>
-              <span className="shrink-0 font-mono text-3xs tabular-nums text-faint">
+              <span className="shrink-0 text-xs text-faint tabular-nums">
                 {group.entries.length}
               </span>
             </button>
@@ -333,7 +336,7 @@ export function ConfigFileList({
             <EmptyMedia variant="icon">
               <TextSearch />
             </EmptyMedia>
-            <EmptyDescription>
+            <EmptyDescription className="text-body">
               {t("configs.contentSearch.hint")}
             </EmptyDescription>
           </EmptyHeader>
@@ -370,11 +373,11 @@ export function ConfigFileList({
             className="flex min-w-0 items-center gap-1.5 rounded-lg px-2 pt-1.5 pb-0.5 text-left hover:bg-row-hover"
           >
             <Hint content={entry.relative} variant="text" truncatedOnly>
-              <span className="min-w-0 flex-1 truncate text-xs font-medium">
+              <span className="min-w-0 flex-1 truncate font-mono text-xs text-foreground">
                 {entry.name}
               </span>
             </Hint>
-            <span className="shrink-0 font-mono text-3xs tabular-nums text-faint">
+            <span className="shrink-0 text-xs text-faint tabular-nums">
               {result.total}
             </span>
           </button>
@@ -385,14 +388,14 @@ export function ConfigFileList({
               onClick={() => onOpenMatch(entry, match)}
               className="flex min-w-0 items-center gap-2 rounded-md py-0.5 pr-2 pl-3 text-left hover:bg-row-hover"
             >
-              <span className="w-7 shrink-0 text-right font-mono text-3xs tabular-nums text-faint">
+              <span className="w-8 shrink-0 text-right text-xs text-faint tabular-nums">
                 {match.line + 1}
               </span>
               <MatchPreview match={match} />
             </button>
           ))}
           {result.total > result.matches.length && (
-            <span className="pl-12 text-3xs text-faint">
+            <span className="pl-13 text-xs text-faint">
               {t("configs.contentSearch.more", {
                 count: result.total - result.matches.length,
               })}
@@ -404,12 +407,12 @@ export function ConfigFileList({
   };
 
   return (
-    <div className="flex min-h-0 flex-col gap-2 rounded-xl border bg-card p-2">
+    <div className="flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
       <div className="relative shrink-0">
-        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
+        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
         <Input
           value={query}
-          className="h-8 pl-8 text-xs"
+          className="h-8 pl-8 text-body"
           aria-label={t("common.search")}
           placeholder={
             searchMode === "content"
@@ -436,12 +439,7 @@ export function ConfigFileList({
           options={(["files", "content"] as const).map((mode) => ({
             value: mode,
             label: t(`configs.searchMode.${mode}`),
-            icon:
-              mode === "files" ? (
-                <FileSearch className="size-3" />
-              ) : (
-                <TextSearch className="size-3" />
-              ),
+            icon: mode === "files" ? <FileSearch /> : <TextSearch />,
           }))}
           onChange={onSearchModeChange}
         />
@@ -454,15 +452,14 @@ export function ConfigFileList({
               aria-pressed={isGrouped}
               aria-label={t(isGrouped ? "configs.groupOff" : "configs.groupOn")}
               className={cn(
-                "size-7",
-                isGrouped ? "text-foreground" : "text-faint",
+                isGrouped ? "text-foreground" : "text-muted-foreground",
               )}
               onClick={onToggleGrouped}
             >
               {groups === null && isGrouped ? (
-                <Loader2 className="size-3.5 animate-spin" />
+                <Loader2 className="animate-spin" />
               ) : (
-                <Boxes className="size-3.5" />
+                <Boxes />
               )}
             </Button>
           </Hint>
@@ -481,7 +478,7 @@ export function ConfigFileList({
         className="justify-start bg-transparent text-muted-foreground"
         onClick={onOpenFolder}
       >
-        <FolderOpen className="size-3.5" />
+        <FolderOpen />
         {t("common.openFolder")}
       </Button>
     </div>

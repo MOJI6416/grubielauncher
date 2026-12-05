@@ -184,9 +184,8 @@ export function buildInstanceActions(
     },
     {
       id: "shortcut",
-      label: t("versions.createShortcut"),
+      label: t("common.desktopShortcut"),
       icon: MonitorDown,
-      hint: t("versions.shortcutHint"),
       busy: screen?.isLoading === true && screen.loadingType === "shortcut",
       disabled: screen?.isLoading === true,
       onSelect: screen

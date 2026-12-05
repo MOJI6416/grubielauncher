@@ -46,7 +46,8 @@
     "undo": "Deshacer",
     "sort": "Ordenar",
     "sortBy": "Ordenar: {{value}}",
-    "clearSearch": "Borrar búsqueda"
+    "clearSearch": "Borrar búsqueda",
+    "desktopShortcut": "Acceso directo en el escritorio"
   },
   "accounts": {
     "added": "Cuenta agregada",
@@ -306,7 +307,7 @@
     "runErrorJavaUnavailable": "El launcher no encontró un entorno de Java para este servidor. Revise su conexión y reinstale los archivos del servidor.",
     "runErrorNotManaged": "Este servidor se inició fuera del launcher. Cierre su proceso de Java en el Administrador de tareas.",
     "syncFailed": "No se pudieron copiar los archivos al servidor",
-    "syncAfterRestart": "El servidor está en marcha: los archivos copiados se aplicarán cuando lo reinicie",
+    "syncAfterRestart": "Se aplicará al reiniciar el servidor",
     "runErrorMissing": "Falta el script de inicio del servidor. Reinstale el servidor.",
     "runErrorNotRunning": "El servidor no está en marcha.",
     "runErrorUnreadable": "El launcher no puede leer el script de inicio del servidor. Reinstale los archivos del servidor.",
@@ -350,7 +351,7 @@
     "partRecord": "registro del servidor",
     "settingsUnreadable": "No se pudo leer server.properties",
     "settingsUnreadableHint": "El launcher no puede leer el archivo de configuración del servidor. Puede que lo bloquee otro programa o que la carpeta del servidor no esté disponible.",
-    "closeHint": "El launcher enviará stop y esperará a que se guarde el mundo. Los jugadores se desconectarán.",
+    "closeHint": "El mundo se guardará y los jugadores se desconectarán.",
     "closeStopAndQuit": "Detener y cerrar",
     "applyAfterRestart": "se aplica después de reiniciar el servidor",
     "runErrorChosenJava": "El Java elegido para este servidor no está disponible: elija otro en la configuración del servidor.",
@@ -819,8 +820,8 @@
     "dependenciesFailed": "No se pudieron cargar las dependencias",
     "dependenciesUnresolved": "La fuente no informó de las dependencias. Revíselas a mano o inténtelo más tarde.",
     "dependenciesMissing": "No hay ninguna versión de {{names}} para su versión del juego y su cargador: «{{title}}» puede no iniciarse.",
-    "quarantinedTitle": "{{count}} archivo(s) que ya no están en esta instancia se movieron a cuarentena",
-    "quarantinedHint": "Abra el gestor de contenido para restaurarlos",
+    "quarantinedTitle": "Ya no están en la instancia: {{count}}",
+    "quarantinedHint": "Puede restaurarlos desde Eliminados recientemente, en la pestaña Contenido",
     "trashCount": "Eliminados recientemente: {{count}}",
     "trashHint": "Los archivos se guardan {{days}} días y después se borran para siempre",
     "trashRestore": "Restaurar",
@@ -1210,11 +1211,11 @@
       "loaderVersionNotFound": "No se pudo determinar la versión del cargador a partir del manifiesto del modpack. El launcher no la reemplazará por la más reciente.",
       "errorUnsupported": "El archivo no se reconoció como modpack. Se admiten: .mrpack, paquetes .zip de CurseForge y exportaciones de Grubie, Prism o MultiMC."
     },
-    "dropTitle": "Suelte para importar la instancia",
-    "dropDescription": "Admite .mrpack y .zip (GrubieLauncher, CurseForge, Modrinth, Prism)",
-    "dropUnsupported": "Este archivo no parece un modpack: se espera un .mrpack o un .zip",
-    "dropNoAccount": "Primero seleccione una cuenta y vuelva a soltar la instancia",
-    "dropNoPath": "El launcher no puede leer este archivo desde donde se arrastró: guárdelo en una carpeta del disco y vuelva a soltarlo",
+    "dropTitle": "Suelte el archivo",
+    "dropDescription": "Una instancia .mrpack o .zip, o un archivo de tema",
+    "dropUnsupported": "Se necesita un archivo .mrpack o .zip",
+    "dropNoAccount": "Elija primero una cuenta",
+    "dropNoPath": "Archivo no legible: guárdelo en disco",
     "preview": {
       "title": "Se creará",
       "content": "Contenido",
@@ -1240,11 +1241,8 @@
     "name": "Nombre",
     "address": "Dirección",
     "resources": "Paquetes de recursos",
-    "add": "Agregar",
     "noServers": "Sin servidores",
-    "quickConnect": "Conexión rápida",
-    "quickConnectOn": "al iniciar",
-    "quickConnectOff": "desactivada",
+    "quickConnect": "Entrar al iniciar",
     "added": "Servidor agregado",
     "deleted": "Servidor eliminado",
     "adding": "Nuevo servidor",
@@ -1258,17 +1256,17 @@
     "statusOnline": "En línea",
     "statusOffline": "Sin conexión",
     "ms": "ms",
-    "noServersHint": "Los servidores que agregue aquí aparecen en la lista del juego de esta instancia.",
-    "join": "Jugar aquí",
+    "noServersHint": "Aparecerán en la lista de servidores del juego",
+    "join": "Entrar",
     "checking": "Comprobando el servidor",
     "recheck": "Volver a comprobar",
     "checkedAt": "Comprobado a las {{time}}",
     "pingError": {
-      "timeout": "El servidor no respondió a tiempo: puede estar caído o el puerto puede estar cerrado.",
-      "refused": "Se rechazó la conexión: nada está escuchando en este puerto.",
-      "dns": "No se pudo resolver la dirección. Revise cómo está escrito el host.",
-      "badResponse": "El servidor respondió con algo que este launcher no entiende.",
-      "unknown": "El servidor no respondió a la última comprobación."
+      "timeout": "El servidor no respondió: está apagado o el puerto está cerrado",
+      "refused": "Conexión rechazada: no hay ningún servidor en este puerto",
+      "dns": "No se encontró la dirección: revise si hay errores",
+      "badResponse": "No se reconoció la respuesta del servidor",
+      "unknown": "El servidor no respondió a la comprobación"
     },
     "players": "Jugadores",
     "playersOnline": "Jugadores en línea",
@@ -1277,21 +1275,20 @@
     "modded": "Con mods",
     "unsignedChat": "El chat no está firmado",
     "onlineOf": "{{online}} de {{total}} en línea",
-    "selectHint": "Elija un servidor para ver sus detalles.",
+    "selectHint": "Elija un servidor",
     "incompatible": "El servidor usa {{server}} y la instancia usa {{instance}}.",
     "incompatibleShort": "Versión distinta a la de la instancia",
     "nameRequired": "Póngale un nombre al servidor",
     "nameTooLong": "No más de {{max}} caracteres",
-    "nameUnsupported": "La lista de servidores de Minecraft no conserva estos caracteres: {{characters}}",
-    "duplicateName": "Ya hay un servidor con este nombre en la lista",
+    "nameUnsupported": "El juego no guardará estos caracteres: {{characters}}",
+    "duplicateName": "Ese nombre ya existe",
     "duplicateAddress": "Esta dirección ya está en la lista",
-    "addressHint": "host o host:puerto, puerto 25565 por defecto",
     "addressProblem": {
       "spaces": "La dirección no puede contener espacios",
       "port": "El puerto debe ser un número del 1 al 65535",
       "host": "El host contiene caracteres no permitidos"
     },
-    "test": "Comprobar la conexión",
+    "test": "Comprobar",
     "testFailed": "El servidor no respondió",
     "sort": {
       "manual": "Orden del juego",
@@ -1299,7 +1296,7 @@
       "players": "Por jugadores",
       "ping": "Por latencia"
     },
-    "import": "Importar",
+    "import": "De otras instancias",
     "importTitle": "Servidores de otras instancias",
     "importEmpty": "Las otras instancias no tienen servidores que le falten a esta.",
     "importAction": "Importar",
@@ -1326,15 +1323,12 @@
       },
       "emptyTitle": "No se encontraron servidores",
       "emptyHint": "Cambie la búsqueda o quite los filtros.",
-      "compatibleEmptyHint": "Ahora mismo ningún servidor encaja con {{version}}. Vea todos los servidores: puede crear una instancia para cualquiera de ellos.",
-      "showAll": "Mostrar todos los servidores",
+      "compatibleEmptyHint": "Ninguno para {{version}}: puede crear una instancia para otro servidor",
       "failedTitle": "Modrinth no respondió",
-      "pickHint": "Elija un servidor para ver sus detalles.",
       "modpack": "Modpack",
       "vanilla": "Sin mods",
       "packOf": "Modpack del servidor",
       "online": "En línea",
-      "ping": "Ping",
       "pingOffline": "Sin respuesta",
       "plays": "Partidas en 2 semanas",
       "follows": "Seguidores",
@@ -1342,8 +1336,8 @@
       "languages": "Idiomas",
       "openModrinth": "Abrir en Modrinth",
       "fit": {
-        "packVersion": "El servidor usa otra versión del modpack. Actualícela en la pestaña Modpack.",
-        "otherVersion": "El servidor no admite {{version}}. Necesita {{versions}}.",
+        "packVersion": "Otra versión del modpack: actualícela en la pestaña Modpack",
+        "otherVersion": "El servidor no admite {{version}}, necesita {{versions}}",
         "needsPack": "Para entrar se necesita el modpack «{{title}}»."
       },
       "fitShort": {
@@ -1419,13 +1413,14 @@
         "technical": "Técnico"
       },
       "sourceLabel": "Dónde buscar servidores",
-      "failedHintSource": "El catálogo de servidores de Modrinth no responde ahora mismo; vuelva a intentarlo en un minuto."
+      "failedHintSource": "Inténtelo de nuevo en un minuto",
+      "typeLabel": "Tipo de servidor"
     },
-    "createShortcut": "Acceso directo en el escritorio",
     "statusNotFound": "No encontrado",
-    "readOnlyHint": "Solo lectura: la lista de servidores de esta instancia la gestiona su autor.",
+    "readOnlyHint": "El autor de la instancia gestiona esta lista",
     "importNothing": "No hay nada que importar",
-    "importPick": "Marque los servidores que desea agregar"
+    "importPick": "Marque los servidores que desea agregar",
+    "addWays": "Otras formas"
   },
   "voice": {
     "title": "Chat de voz",
@@ -1628,8 +1623,8 @@
     "busy": "Línea ocupada: ya hay una llamada activa",
     "offline": "Este jugador está desconectado",
     "error": "La llamada falló",
-    "tooSoon": "Espere un momento antes de volver a llamar a este jugador",
-    "rateLimited": "Demasiadas llamadas: espere un momento.",
+    "tooSoon": "Vuelva a llamar más tarde",
+    "rateLimited": "Demasiadas llamadas, espere",
     "notificationTitle": "Llamada entrante",
     "notificationBody": "{{nickname}} lo está llamando",
     "peerPlaying": "Jugando {{version}}",
@@ -1640,7 +1635,7 @@
     "body": "{{nickname}} lo invita al grupo «{{group}}»",
     "accept": "Aceptar",
     "joined": "Se unió al grupo «{{group}}»",
-    "gone": "Esta invitación ya no es válida: caducó o el grupo se eliminó",
+    "gone": "La invitación caducó",
     "acceptFailed": "No se pudo aceptar la invitación"
   },
   "settings": {
@@ -2380,7 +2375,6 @@
     "added": "Instancia agregada",
     "published": "Instancia publicada",
     "noVersions": "Aún no hay instancias",
-    "createShortcut": "Crear acceso directo",
     "duplicate": "Duplicar instancia",
     "port": "Pasar a otra versión…",
     "copyName": "Copia de {{name}}",
@@ -2389,7 +2383,6 @@
     "duplicatedHint": "La copia no está ligada a la publicación: no recibe actualizaciones y se puede publicar por separado.",
     "duplicateError": "No se pudo copiar la instancia",
     "duplicateErrorHint": "Revise el espacio libre en el disco y vuelva a intentarlo.",
-    "shortcutHint": "Inicia la instancia desde el escritorio sin el launcher",
     "shortcutCreated": "Acceso directo creado en el escritorio",
     "shortcutFailed": "No se pudo crear el acceso directo",
     "launchNotFound": "No se encontró la instancia para iniciar",
@@ -2434,7 +2427,7 @@
     "updateAheadHint": "Probablemente se publicó desde otro dispositivo: si publica desde aquí, la copia del servidor se reemplaza por esta instancia.",
     "hostChanged": "El anfitrión cambió la instancia",
     "runWithoutUpdating": "Iniciar sin actualizar",
-    "updateCheckFailedHint": "El launcher no recibió respuesta del servidor, así que no se sabe si el anfitrión actualizó esta instancia. Vuelva a intentarlo o inicie la versión que ya tiene.",
+    "updateCheckFailedHint": "No se sabe si el anfitrión cambió la instancia.",
     "publicUpdate": "Usted compartió esta instancia. ¿Quiere actualizarla para todos?",
     "notSavedHint": "Los cambios de la instancia no están guardados. Si cierra, se perderán.",
     "updateError": "No se pudo actualizar la instancia",
@@ -2697,7 +2690,7 @@
     "configNotSavedAsk": "¿Salir sin guardar el archivo?",
     "closeUnsavedQuestion": "¿Cerrar el launcher sin guardar?",
     "updateBeforeLaunchQuestion": "¿Actualizar la instancia antes de iniciarla?",
-    "updateCheckFailedQuestion": "No se comprobó la actualización de la instancia. ¿Reintentar?",
+    "updateCheckFailedQuestion": "¿Volver a buscar la actualización?",
     "playAsk": {
       "title": "¿Guardar los cambios y jugar?",
       "body": "Sin guardar: {{kinds}}. El juego se iniciará con ellos.",
@@ -2854,11 +2847,11 @@
       "ok": "Todos los servicios están disponibles",
       "backend": "Los servicios de Grubie no están disponibles por el momento."
     },
-    "updateFailed": "No se pudo actualizar el launcher: está usando una versión antigua",
-    "updateLoopTitle": "Tras la actualización se inició una versión anterior",
-    "updateLoopHint": "Después de intentar actualizar a {{version}}, este archivo sigue iniciando la versión anterior: {{path}}. Abra el launcher instalado desde su acceso directo o reinstálelo. La actualización automática se pausó por un tiempo para no repetir la instalación.",
+    "updateFailed": "El launcher no se actualizó",
+    "updateLoopTitle": "Se abre la versión anterior",
+    "updateLoopHint": "{{path}} abre la versión anterior: inicie el launcher desde su acceso directo o reinstálelo.",
     "updateSignatureTitle": "La actualización no se instaló",
-    "updateSignatureHint": "La versión {{version}} no está firmada por el equipo de Grubie Launcher, así que el archivo descargado se eliminó. Puede seguir jugando con la versión actual. Si vuelve a ocurrir, descargue el launcher desde grubielauncher.com.",
+    "updateSignatureHint": "La versión {{version}} no estaba firmada por Grubie y se eliminó; si vuelve a pasar, descargue el launcher de grubielauncher.com.",
     "startupNoVersion": "No hay ninguna instancia seleccionada para iniciar",
     "startupNoVersionHint": "Elija una instancia en la lista de la izquierda o instale una nueva.",
     "startupNoAccount": "No hay una cuenta activa",
@@ -2879,22 +2872,21 @@
     "download": "Descargar"
   },
   "worldStats": {
-    "noData": "Todavía no hay estadísticas de este mundo",
-    "noDataHint": "Minecraft las escribe cuando haya jugado este mundo con la cuenta seleccionada.",
+    "noData": "Aún no hay estadísticas",
+    "noDataHint": "Aparecerá tras jugar en este mundo con la cuenta elegida.",
     "playerKills": "Jugadores asesinados",
     "itemsCrafted": "Ítems fabricados",
     "timesSlept": "Noches dormidas",
     "damageDealt": "Daño causado",
     "damageTaken": "Daño recibido",
-    "topMined": "Bloques más picados",
-    "topKilled": "Criaturas más derrotadas",
-    "topEmpty": "Aún vacío: juegue primero en este mundo"
+    "topMined": "Lo más extraído",
+    "topKilled": "Lo más derrotado",
+    "topEmpty": "Aún vacío"
   },
   "worldAdvancements": {
     "title": "Progresos",
     "progress": "{{done}} de {{total}} · {{percent}} %",
-    "notStarted": "Aún sin empezar",
-    "notStartedHint": "El progreso aparecerá cuando juegue en este mundo con la cuenta elegida."
+    "notStarted": "Aún sin empezar"
   },
   "worldCatalog": {
     "worldsTitle": "Mundos del catálogo",
@@ -2921,8 +2913,7 @@
     "search": "Buscar esquemas",
     "notFound": "No se encontró nada",
     "empty": "Aún no hay esquemas",
-    "emptyTitle": "Aquí aparecerán los esquemas",
-    "emptyHint": "Litematica, WorldEdit y Create los guardan en la carpeta schematics de esta instancia.",
+    "emptyHint": "Litematica, WorldEdit y Create las guardan en la carpeta schematics.",
     "openFolder": "Carpeta schematics",
     "openFolderError": "No se pudo abrir la carpeta de esquemas",
     "showInFolder": "Mostrar en la carpeta",
@@ -2969,15 +2960,15 @@
     },
     "viewer": {
       "title": "Vista 3D del esquema",
-      "controls": "El botón izquierdo gira, el derecho desplaza y la rueda acerca. Haz clic en un bloque para encontrarlo en los materiales.",
+      "controls": "Botón izquierdo gira, derecho desplaza, rueda acerca. Clic en un bloque lo busca en materiales.",
       "loading": "Leyendo el esquema…",
       "building": "Construyendo 3D · {{percent}} %",
       "limited": "Esquema grande: capas {{from}}–{{to}} de {{total}}",
       "limitedHint": "Entero no cabe en la memoria de la tarjeta gráfica. Mueve el control de capas para ver el resto.",
-      "noTextures": "Sin texturas del juego: los bloques se muestran con colores",
+      "noTextures": "Sin texturas del juego",
       "noTexturesHint": "Instala cualquier versión de Minecraft desde la 1.13 y el launcher tomará las texturas de ella.",
       "otherTextures": "Texturas de otra versión",
-      "otherTexturesHint": "Esta instancia usa una versión anterior a la 1.13, así que el launcher toma los modelos de bloques de la versión instalada más reciente.",
+      "otherTexturesHint": "La instancia es anterior a 1.13, así que los modelos vienen de la versión instalada más nueva.",
       "noWebgl": "La vista 3D no está disponible",
       "noWebglHint": "La tarjeta gráfica o su controlador no admite WebGL 2. La lista de materiales funciona sin ella.",
       "failed": "No se pudo construir la vista 3D",
@@ -3830,9 +3821,8 @@
   },
   "whatsNew": {
     "fallbackTitle": "El launcher se actualizó a {{version}}",
-    "fallbackSubtitle": "La lista de cambios de esta versión todavía no está disponible.",
     "milestone": "Gran versión",
-    "offlineDescription": "La lista completa de cambios aparecerá cuando haya internet o se publique la versión.",
+    "offlineDescription": "La lista de cambios aún no está disponible.",
     "highlights": "Lo más destacado",
     "fixes": "Correcciones",
     "open": "Abrir",
@@ -3921,7 +3911,7 @@
     "export": "Exportar a .zip",
     "exported": "Mundo exportado",
     "exportError": "No se pudo exportar el mundo",
-    "import": "Importar .zip",
+    "import": "Importar",
     "imported": "Mundo {{name}} importado",
     "importError": "No se pudo importar el mundo",
     "transferErrors": {
@@ -3935,11 +3925,9 @@
     "deleted": "Mundo eliminado",
     "deletedError": "Error al eliminar el mundo",
     "deletedErrorHint": "No se pudo mover la carpeta del mundo a la papelera de reciclaje. Cierre el juego y vuelva a intentarlo.",
-    "datapacksInWorld": "Vinculados al mundo",
     "noDatapacks": "No hay paquetes de datos instalados",
-    "noDatapacksHint": "Busque un paquete de datos en el catálogo o ponga su archivo en la carpeta datapacks de este mundo.",
+    "noDatapacksHint": "Busca en el catálogo o coloca un .zip en la carpeta de datapacks.",
     "datapackPick": "Elija un paquete de datos",
-    "datapackNoSource": "Esta instancia no tiene paquetes de datos",
     "datapackAdd": "Agregar",
     "datapackAdded": "Paquete de datos agregado",
     "datapackState": {
@@ -3967,20 +3955,16 @@
     "datapackPendingHint": "El archivo está en la carpeta del mundo. Minecraft lo vinculará la próxima vez que se cargue el mundo.",
     "nameEmpty": "Escriba un nombre para el mundo",
     "nameTaken": "Esta instancia ya tiene un mundo con ese nombre",
-    "createShortcut": "Acceso directo en el escritorio",
-    "filterLabel": "Filtro de mundos",
+    "filterLabel": "Modo de juego",
     "openSavesError": "No se pudo abrir la carpeta saves",
-    "statsLater": "El tiempo de juego, las muertes, las bajas y la distancia aparecerán después de jugar en este mundo.",
     "datapackRemoved": "Paquete de datos eliminado",
     "seedMap": "Mapa de la semilla",
-    "seedMapHint": "Abrir el mapa de la semilla en Chunkbase",
     "viewLabel": "Mundos o esquemas"
   },
   "worldChunks": {
     "title": "Editor de chunks",
-    "tabTitle": "Chunks y regiones",
-    "tabHint": "Un mapa de todos los chunks que generó el mundo. Encuentre los dañados o los que nunca se visitaron y elimínelos para que el juego los vuelva a generar.",
-    "open": "Abrir el editor de chunks",
+    "tabHint": "Busca chunks dañados o sobrantes y bórralos: el juego los generará de nuevo.",
+    "open": "Abrir editor",
     "openReadOnly": "El mapa se abre en solo lectura: ahora no se pueden cambiar los chunks",
     "readOnly": "Solo lectura: {{reason}}",
     "loadError": "No se pudieron leer los archivos de región",
@@ -3988,7 +3972,7 @@
     "noRegions": "Todavía no hay chunks generados",
     "noRegionsHint": "Los archivos de región aparecen después de abrir el mundo en el juego.",
     "summary": "{{regions}} regiones · {{chunks}} chunks · {{size}}",
-    "dimensionFacts": "{{regions}} regiones · {{chunks}} chunks · {{size}}",
+    "dimensionFacts": "Chunks: {{chunks}} · {{size}}",
     "dimension": "Dimensión",
     "dimensions": {
       "overworld": "Superficie",
@@ -4040,33 +4024,33 @@
       "label": "Herramienta"
     },
     "hover": "chunk {{x}} {{z}} · bloque {{block}}",
-    "rendering_one": "Dibujando {{count}} región…",
-    "rendering_many": "Dibujando {{count}} regiones…",
-    "rendering_other": "Dibujando {{count}} regiones…",
-    "problemsCount_one": "{{count}} chunk dañado",
-    "problemsCount_many": "{{count}} chunks dañados",
-    "problemsCount_other": "{{count}} chunks dañados",
-    "minutes_one": "{{count}} min",
-    "minutes_many": "{{count}} min",
-    "minutes_other": "{{count}} min",
+    "rendering_one": "Dibujando {{count, number}} región…",
+    "rendering_many": "Dibujando {{count, number}} regiones…",
+    "rendering_other": "Dibujando {{count, number}} regiones…",
+    "problemsCount_one": "{{count, number}} chunk dañado",
+    "problemsCount_many": "{{count, number}} chunks dañados",
+    "problemsCount_other": "{{count, number}} chunks dañados",
+    "minutes_one": "{{count, number}} min",
+    "minutes_many": "{{count, number}} min",
+    "minutes_other": "{{count, number}} min",
     "selection": {
       "title": "Selección",
-      "count_one": "{{count}} chunk",
-      "count_many": "{{count}} chunks",
-      "count_other": "{{count}} chunks",
-      "empty": "Arrastre sobre el mapa para seleccionar chunks. Shift agrega, Alt quita, Ctrl alterna. Mantenga Espacio o el botón derecho del mouse para moverse.",
+      "count_one": "{{count, number}} chunk",
+      "count_many": "{{count, number}} chunks",
+      "count_other": "{{count, number}} chunks",
+      "empty": "Arrastra por el mapa para seleccionar. Shift añade, Alt quita, Ctrl alterna.",
       "regions": "Regiones",
       "size": "En el disco",
       "inhabited": "Tiempo cerca",
       "problems": "Dañados",
-      "unscanned_one": "{{count}} chunk seleccionado está en una región que todavía no se analizó, así que sus datos son desconocidos.",
-      "unscanned_many": "{{count}} chunks seleccionados están en regiones que todavía no se analizaron, así que sus datos son desconocidos.",
-      "unscanned_other": "{{count}} chunks seleccionados están en regiones que todavía no se analizaron, así que sus datos son desconocidos."
+      "unscanned_one": "{{count, number}} chunk seleccionado aún no se analizó",
+      "unscanned_many": "{{count, number}} chunks seleccionados aún no se analizaron",
+      "unscanned_other": "{{count, number}} chunks seleccionados aún no se analizaron"
     },
     "actions": {
       "delete": "Eliminar chunks",
       "reset": "Restablecer tiempo cerca",
-      "resetHint": "Pone en cero el tiempo habitado de los chunks seleccionados, así la dificultad local vuelve a empezar."
+      "resetHint": "La dificultad local de los chunks seleccionados vuelve a empezar."
     },
     "chunk": {
       "title": "Chunk",
@@ -4090,9 +4074,9 @@
       "biomes": "Biomas",
       "entities": "Entidades",
       "blockEntities": "Entidades de bloque",
-      "moreRows_one": "y {{count}} más",
-      "moreRows_many": "y {{count}} más",
-      "moreRows_other": "y {{count}} más",
+      "moreRows_one": "y {{count, number}} más",
+      "moreRows_many": "y {{count, number}} más",
+      "moreRows_other": "y {{count, number}} más",
       "copyCoords": "Copiar coordenadas",
       "selectRegion": "Seleccionar toda la región",
       "detailsError": "No se pudieron leer los detalles del chunk."
@@ -4114,7 +4098,7 @@
       "compression": "Los datos del chunk no se descomprimen: está dañado.",
       "nbt": "Los datos del chunk no son NBT válido: está dañado.",
       "position": "El chunk indica coordenadas distintas a las de su posición. El juego lo descartará.",
-      "unsupported": "Este chunk usa LZ4 o una compresión propia que el launcher no puede leer. Aun así se puede eliminar."
+      "unsupported": "El chunk usa LZ4 o una compresión propia y no se puede leer. Aun así se puede borrar."
     },
     "filter": {
       "title": "Seleccionar por condición",
@@ -4129,12 +4113,12 @@
         "fartherThan": "Lejos de un punto"
       },
       "hints": {
-        "unvisited": "Chunks donde los jugadores pasaron como máximo el tiempo indicado. Eliminarlos reduce el mundo sin perder construcciones.",
+        "unvisited": "Chunks donde los jugadores pasaron como mucho el tiempo indicado.",
         "incomplete": "Chunks que el juego generó solo en parte al cargar sus vecinos.",
         "problems": "Chunks cuyos datos no se pueden leer. El juego los vuelve a generar de todos modos.",
         "olderThan": "Chunks guardados por última vez antes del número de días indicado.",
         "dataVersionBelow": "Chunks guardados por una versión del juego anterior a la versión de datos indicada.",
-        "fartherThan": "Chunks cuyo centro está más lejos del punto que la distancia indicada en chunks. Por defecto, el punto es el de aparición."
+        "fartherThan": "Chunks más lejos del punto que la distancia indicada. Por defecto, el punto es el de aparición."
       },
       "values": {
         "maxMinutes": "Como máximo, minutos",
@@ -4151,34 +4135,34 @@
         "subtract": "Quitar"
       },
       "scannedOnly": "Solo se revisan las regiones analizadas",
-      "matched_one": "{{count}} chunk seleccionado",
-      "matched_many": "{{count}} chunks seleccionados",
-      "matched_other": "{{count}} chunks seleccionados",
+      "matched_one": "{{count, number}} chunk seleccionado",
+      "matched_many": "{{count, number}} chunks seleccionados",
+      "matched_other": "{{count, number}} chunks seleccionados",
       "apply": "Aplicar"
     },
     "confirm": {
       "deleteTitle": "Eliminación de chunks",
-      "delete": "Se quitarán de los archivos de región {{count}} chunks en {{regions}} regiones ({{size}}).",
-      "deleteHint": "Minecraft los vuelve a generar la próxima vez que se carguen. Todo lo construido ahí se pierde, incluidas las entidades y las aldeas.",
+      "delete": "Se quitarán de los archivos de región {{count, number}} chunks en {{regions}} regiones ({{size}}).",
+      "deleteHint": "Minecraft los generará de nuevo. Se perderá todo lo construido, incluidas entidades y aldeas.",
       "resetTitle": "Restablecimiento del tiempo cerca",
-      "reset": "El tiempo habitado de {{count}} chunks en {{regions}} regiones se pondrá en cero.",
+      "reset": "El tiempo habitado de {{count, number}} chunks en {{regions}} regiones se pondrá en cero.",
       "backup": "Crear antes una copia de seguridad",
       "backupHint": "Todo el mundo se comprime antes de cambiar nada. Los mundos grandes tardan un rato.",
       "deleteQuestion": "¿Eliminar los chunks seleccionados?",
       "resetQuestion": "¿Restablecer el tiempo cerca de los chunks seleccionados?"
     },
     "done": {
-      "delete_one": "{{count}} chunk eliminado",
-      "delete_many": "{{count}} chunks eliminados",
-      "delete_other": "{{count}} chunks eliminados",
-      "reset_one": "Tiempo restablecido en {{count}} chunk",
-      "reset_many": "Tiempo restablecido en {{count}} chunks",
-      "reset_other": "Tiempo restablecido en {{count}} chunks",
+      "delete_one": "{{count, number}} chunk eliminado",
+      "delete_many": "{{count, number}} chunks eliminados",
+      "delete_other": "{{count, number}} chunks eliminados",
+      "reset_one": "Tiempo restablecido en {{count, number}} chunk",
+      "reset_many": "Tiempo restablecido en {{count, number}} chunks",
+      "reset_other": "Tiempo restablecido en {{count, number}} chunks",
       "freed": "Se liberaron {{size}}",
       "backup": "Copia de seguridad creada",
-      "skipped_one": "{{count}} chunk omitido",
-      "skipped_many": "{{count}} chunks omitidos",
-      "skipped_other": "{{count}} chunks omitidos"
+      "skipped_one": "{{count, number}} chunk omitido",
+      "skipped_many": "{{count, number}} chunks omitidos",
+      "skipped_other": "{{count, number}} chunks omitidos"
     },
     "errors": {
       "deleteTitle": "No se pudieron eliminar los chunks",
@@ -4193,10 +4177,9 @@
       "failed": "Revise el espacio libre en el disco y vuelva a intentarlo."
     },
     "worldMissing": "Mundo no encontrado",
-    "missingHint": "Es posible que la carpeta se haya renombrado o eliminado. Vuelva atrás y abra de nuevo el editor de chunks."
+    "missingHint": "La carpeta del mundo se renombró o se eliminó."
   },
   "worldBackups": {
-    "title": "Copias de seguridad",
     "create": "Crear",
     "created": "Copia de seguridad creada",
     "createError": "No se pudo crear la copia de seguridad",
@@ -4204,16 +4187,15 @@
     "restored": "Mundo restaurado",
     "restoredSafety": "El estado anterior se guardó como una copia de seguridad aparte: puede volver a él.",
     "restoredNoSafety": "Mundo restaurado, pero sin copia de seguridad",
-    "restoredNoSafetyHint": "No se pudieron comprimir los archivos anteriores, así que se conservaron en la carpeta .grubie-restore en lugar de eliminarse.",
+    "restoredNoSafetyHint": "No se pudieron archivar los archivos anteriores; se guardaron en la carpeta .grubie-restore.",
     "restoreError": "No se pudo restaurar el mundo",
     "restoreConfirmSafety": "Antes de restaurar, el launcher guarda el estado actual como una copia de seguridad aparte.",
     "deleted": "Copia de seguridad eliminada",
     "deleteError": "No se pudo eliminar la copia de seguridad",
     "empty": "Todavía no hay copias de seguridad",
-    "emptyHint": "Cree una a mano o deje que el launcher guarde el mundo automáticamente cuando termine de jugar.",
-    "autoOn": "Las copias automáticas están activadas · se conservan hasta {{keep}} automáticas",
-    "autoOff": "Las copias automáticas están desactivadas",
-    "stored": "Copias de seguridad de este mundo",
+    "emptyHint": "Crea una a mano o activa las copias automáticas en los ajustes.",
+    "autoOn": "Copias automáticas activadas, se guardan las últimas {{keep}}",
+    "autoOff": "Copias automáticas desactivadas",
     "triggers": {
       "manual": "Manual",
       "auto": "Automática",
@@ -4222,13 +4204,13 @@
     },
     "errors": {
       "worldMissing": "Falta la carpeta del mundo o no tiene level.dat.",
-      "worldUnreadable": "No se pudo leer parte de la carpeta del mundo, así que la copia quedaría incompleta. Cierre los programas que tienen abiertos esos archivos y revise los permisos de la carpeta.",
+      "worldUnreadable": "Algunos archivos del mundo no se pueden leer. Cierra los programas que los usan y revisa los permisos.",
       "worldTooLarge": "El mundo es demasiado grande, así que no se crean copias de seguridad de él. Copie la carpeta del mundo a mano.",
-      "backupTooLarge": "Esta copia es demasiado grande para restaurarla automáticamente. Descomprima el archivo a mano en la carpeta saves.",
+      "backupTooLarge": "La copia es demasiado grande para restaurarla. Extrae el archivo en la carpeta saves a mano.",
       "versionRunning": "Cierre el juego antes de restaurar un mundo.",
       "backupMissing": "Esta copia de seguridad ya no existe en el disco.",
       "archiveInvalid": "El archivo de la copia de seguridad está dañado.",
-      "autoTooLarge": "El mundo pesa más de 4 GB, así que se omiten las copias automáticas para que el disco no se llene después de cada sesión. Cree copias a mano.",
+      "autoTooLarge": "El mundo supera los 4 GB, así que no tiene copias automáticas. Crea copias a mano.",
       "notEnoughSpace": "No hay suficiente espacio libre en el disco. Libere espacio y vuelva a intentarlo.",
       "failed": "Revise el espacio libre en el disco y vuelva a intentarlo."
     },
@@ -4239,8 +4221,8 @@
     "longOperation": "Los mundos grandes tardan unos minutos en comprimirse: mantenga esta ventana abierta.",
     "unknownDate": "Fecha desconocida",
     "preservedTitle": "Archivos de mundo conservados",
-    "preservedHint": "Se conservaron tras una restauración que no pudo hacer una copia de seguridad. Elimínelos cuando esté seguro de que ya no los necesita.",
-    "preservedDeleteConfirm": "Se eliminarán estos archivos de mundo. Si tienen progreso que todavía necesita, abra la carpeta y cópielo antes.",
+    "preservedHint": "Quedaron de una restauración sin copia de seguridad previa. Bórralos cuando ya no los necesites.",
+    "preservedDeleteConfirm": "Se borrarán estos archivos del mundo. Copia antes de la carpeta el progreso que necesites.",
     "preservedDeleted": "Archivos conservados eliminados",
     "restoreConfirmDated": "El mundo se reemplazará por la copia de seguridad del {{date}}.",
     "coversLastSession": "Más reciente que su última sesión: no se pierde nada",
@@ -4673,7 +4655,7 @@
   "downloadFailures": {
     "title": "Algunos archivos no se descargaron",
     "notRetryable": "Reintentar no servirá con estos errores",
-    "retryNoInstance": "No se puede reintentar desde aquí: la instancia no está en la lista. Inicie la instalación desde su propia pantalla.",
+    "retryNoInstance": "La instancia no está en la lista: no se puede reintentar",
     "summary_one": "Se descargaron {{completed}} de {{count}} archivo",
     "summary_many": "Se descargaron {{completed}} de {{count}} archivos",
     "summary_other": "Se descargaron {{completed}} de {{count}} archivos"
@@ -4730,7 +4712,6 @@
     "resume": "Reanudar",
     "paused": "En pausa",
     "pausing": "Pausando: esperando a que termine el paso actual",
-    "overallLabel": "Total",
     "loaderTitle": "Cambiando la versión del cargador",
     "checkingFiles": "Comprobando archivos… {{done}} de {{total}}"
   },
@@ -4857,7 +4838,7 @@
   },
   "closeChoice": {
     "title": "¿Minimizar a la bandeja o salir?",
-    "description": "En la bandeja el launcher sigue funcionando: las llamadas siguen conectadas, sus amigos lo ven en línea y las descargas continúan. Puede salir en cualquier momento desde el ícono de la bandeja.",
+    "description": "En la bandeja, las llamadas y descargas siguen.",
     "remember": "Recordar mi elección",
     "rememberHint": "Puede cambiarlo en «{{path}}»",
     "tray": "Minimizar a la bandeja",
@@ -4871,7 +4852,7 @@
     "partTitle": "Una parte de la interfaz falló"
   },
   "ipcError": {
-    "fileOperation": "La operación con archivos falló. Revise el espacio libre en el disco y los permisos."
+    "fileOperation": "Falló una operación con archivos"
   },
   "news": {
     "loadFailed": "No se pudieron cargar las noticias",
@@ -5675,24 +5656,23 @@
     }
   },
   "configs": {
-    "emptyTitle": "No hay archivos de configuración",
-    "emptyHint": "Esta instancia todavía no tiene carpeta config: aparece después del primer inicio con mods.",
-    "runToCreate": "Iniciar el juego para crear las configuraciones",
-    "pickFile": "Elija un archivo a la izquierda para editarlo",
+    "emptyTitle": "Aún no hay configuraciones",
+    "emptyHint": "Aparecerán tras el primer inicio del juego",
+    "runToCreate": "Iniciar el juego",
+    "pickFile": "Elija un archivo",
     "saved": "Archivo guardado",
-    "savedOverExternal": "El archivo cambió en el disco desde que lo abrió: ese contenido es ahora la entrada más reciente en Copias del archivo.",
+    "savedOverExternal": "La versión del disco está en «Copias del archivo»",
     "saveFailed": "No se pudo guardar el archivo",
-    "saveFailedHint": "El archivo no se escribió. Sus cambios siguen en el editor: cierre el juego o cualquier editor que tenga abierto el archivo y presione Guardar de nuevo.",
-    "backupFailedHint": "No se pudo hacer una copia del archivo actual, así que no se sobrescribió nada. Sus cambios siguen en el editor.",
+    "saveFailedHint": "Los cambios siguen en el editor. Cierre el juego o el programa que usa este archivo y guarde de nuevo.",
+    "backupFailedHint": "No se pudo hacer una copia, el archivo no cambió. Los cambios siguen en el editor.",
     "readFailed": "No se pudo leer el archivo",
-    "readFailedHint": "No se pudo leer el archivo del disco. Cierre el juego o cualquier editor que lo tenga abierto y vuelva a intentarlo.",
-    "tooLarge": "El archivo es demasiado grande para editarlo aquí",
-    "saveFile": "Guardar archivo",
+    "readFailedHint": "Cierre el juego o el programa que usa este archivo y vuelva a intentarlo",
+    "tooLarge": "El archivo es demasiado grande para el editor",
     "unsaved": "Cambios sin guardar",
-    "unsavedHint": "Los cambios en el archivo de configuración no están guardados. Se perderán si sale.",
+    "unsavedHint": "Los cambios en la configuración no están guardados y se perderán",
     "backupBaseline": "Archivo original",
     "backupPrevious": "Copia anterior",
-    "backupRestored": "Copia cargada en el editor: guarde para aplicarla",
+    "backupRestored": "Copia cargada: guarde el archivo",
     "backupMissing": "El archivo de la copia guardada ya no existe",
     "completion": {
       "literal": "valor",
@@ -5700,7 +5680,6 @@
       "keyword": "palabra clave"
     },
     "notFound": "Ningún archivo coincide con la búsqueda",
-    "clearSearch": "Borrar búsqueda",
     "otherGroup": "Otros archivos",
     "editorLabel": "Texto del archivo de configuración",
     "findPlaceholder": "Buscar en el archivo",
@@ -5708,7 +5687,6 @@
     "findPrevious": "Anterior (Shift+Enter)",
     "findNext": "Siguiente (Enter)",
     "findHint": "Buscar en el archivo ({{mod}}+F)",
-    "backupsHint": "Haga clic en una copia para compararla con el archivo actual antes de restaurarla.",
     "showInFolder": "Mostrar en la carpeta",
     "discard": "Descartar",
     "modeLabel": "Vista del editor",
@@ -5733,7 +5711,7 @@
     "groupOff": "Mostrar como lista simple",
     "contentSearch": {
       "placeholder": "Buscar en todos los archivos",
-      "hint": "Escriba al menos 2 caracteres, por ejemplo el nombre de una opción",
+      "hint": "Escriba al menos 2 caracteres",
       "none": "No se encontró nada",
       "more_one": "y {{count}} más",
       "more_many": "y {{count}} más",
@@ -5744,27 +5722,27 @@
       "on": "Traducir comentarios",
       "off": "Desactivar la traducción de comentarios",
       "progress": "Traduciendo comentarios… {{done}}/{{total}}",
-      "noComments": "Este archivo no tiene comentarios para traducir",
+      "noComments": "El archivo no tiene comentarios",
       "banner": "Comentarios traducidos · el archivo no cambia",
       "showOriginal": "Mostrar original",
       "failed": "No se pudieron traducir los comentarios",
       "partial": "Algunos comentarios no están traducidos"
     },
     "translateFailed": "No se pudieron traducir los comentarios",
-    "translateFailedHint": "El servicio de traducción no respondió. Revise su conexión y vuelva a intentarlo.",
+    "translateFailedHint": "El servicio de traducción no respondió: revise su conexión",
     "translatePartial": "No se pudieron traducir algunos comentarios",
     "reset": {
       "action": "Restablecer",
-      "undoHint": "Se guarda una copia del archivo. El mod lo volverá a crear la próxima vez que inicie el juego."
+      "undoHint": "El mod lo creará de nuevo al iniciar el juego"
     },
-    "resetDone": "Archivo quitado: el mod lo volverá a crear al iniciar",
+    "resetDone": "Archivo restablecido",
     "resetFailed": "No se pudo restablecer el archivo",
-    "resetFailedHint": "No se pudo quitar el archivo. Cierre el juego o el editor que lo tiene abierto y vuelva a intentarlo.",
-    "restoredFile": "Archivo restaurado desde el historial",
+    "resetFailedHint": "Cierre el juego o el programa que usa este archivo y vuelva a intentarlo",
+    "restoredFile": "Archivo restaurado",
     "missing": {
       "title": "El archivo ya no está",
-      "hint": "El mod lo volverá a crear la próxima vez que inicie el juego. Para recuperar su configuración anterior, restaure una copia guardada.",
-      "restore": "Comparar y restaurar"
+      "hint": "El mod lo creará en el próximo inicio del juego",
+      "restore": "Restaurar copia"
     },
     "diff": {
       "show": "Mostrar cambios",
@@ -5800,9 +5778,8 @@
     },
     "saveWithIssue": {
       "title": "¿Guardar el archivo con un error?",
-      "hint": "Puede que el mod no pueda leer este archivo y restablezca su configuración a los valores predeterminados.",
-      "fix": "Corregirlo",
-      "confirm": "Guardar de todas formas"
+      "hint": "Puede que el mod no lea el archivo y restablezca sus ajustes",
+      "fix": "Corregirlo"
     },
     "form": {
       "search": "Buscar una opción",
@@ -5814,16 +5791,16 @@
       "items_other": "{{count}} elementos",
       "emptyList": "lista vacía",
       "editInText": "Editar como texto",
-      "empty": "Este archivo no tiene opciones que quepan en un formulario",
+      "empty": "No hay opciones para el formulario",
       "notFound": "No se encontraron opciones",
       "range": "rango {{min}} – {{max}}",
       "default": "predeterminado: {{value}}",
       "resetField": "Restaurar el valor predeterminado",
-      "partial": "El archivo tiene un error de sintaxis, así que puede que al formulario le falten opciones. Haga clic para ir al error."
+      "partial": "El archivo tiene un error y el formulario no muestra todas las opciones"
     },
     "searchModeLabel": "Buscar en",
     "fileCopies": "Copias del archivo",
-    "noCopies": "Todavía no hay copias: la primera aparece después de guardar este archivo."
+    "noCopies": "La copia aparecerá tras el primer guardado"
   },
   "modpackDiff": {
     "updated": "Se actualizará",
@@ -5967,7 +5944,6 @@
     "title": "Centro de tareas",
     "open": "Centro de tareas",
     "empty": "No hay nada en curso",
-    "emptyHint": "Aquí aparecen las instalaciones, las actualizaciones y las comprobaciones de archivos.",
     "stages": "Etapas",
     "queued": "En cola",
     "recent": "Recientes",
@@ -5984,13 +5960,13 @@
     "notifyDoneBody": "{{name}} está lista para jugar",
     "notifyPartialTitle": "Instalada con errores",
     "notifyPartialBody": "{{name}}: no se descargaron {{count}} archivos",
-    "closeHint": "Si cierra el launcher, se interrumpirá la instalación: los archivos ya descargados quedarán incompletos y habrá que volver a instalar la instancia.",
-    "closeHintNamed": "Si cierra el launcher, se interrumpirá la instalación de «{{name}}»: los archivos ya descargados quedarán incompletos y habrá que volver a instalar la instancia.",
+    "closeHint": "La instalación se detendrá y habrá que instalar la instancia de nuevo.",
+    "closeHintNamed": "La instalación de «{{name}}» se detendrá y habrá que repetirla.",
     "closeStopAndQuit": "Interrumpir y cerrar",
     "closeQuestion": "¿Interrumpir la instalación y cerrar el launcher?",
     "cancelInstallTitle": "¿Cancelar la instalación de «{{name}}»?",
     "cancelTaskTitle": "¿Detener la tarea de «{{name}}»?",
-    "cancelTaskBody": "La tarea se detendrá en el paso actual. Para terminarla, ejecútela de nuevo.",
+    "cancelTaskBody": "La tarea se detendrá en el paso actual y se podrá volver a ejecutar.",
     "cancelKeep": "Continuar",
     "cancelTask": "Detener"
   },
@@ -6454,13 +6430,13 @@
     "quit": "Salir",
     "playing": "Jugando",
     "hintTitle": "Grubie Launcher sigue funcionando",
-    "hintBody": "Las llamadas, los amigos y los juegos continúan. Para salir, use el ícono de la bandeja.",
+    "hintBody": "Las llamadas y los juegos siguen; para salir, use el ícono de la bandeja.",
     "installUpdate": "Actualizar a {{version}}"
   },
   "appUpdate": {
     "pill": "Actualizar a {{version}}",
     "title": "La versión {{version}} está lista",
-    "description": "La actualización ya está descargada. El launcher se reinicia y la instala: tarda menos de un minuto.",
+    "description": "El launcher se reinicia en menos de un minuto.",
     "install": "Actualizar",
     "failed": "No se pudo instalar la actualización",
     "callWarning": "Su llamada actual se cortará mientras el launcher se reinicia.",
@@ -6471,15 +6447,15 @@
     "check": {
       "action": "Buscar actualizaciones",
       "upToDate": "Tiene la última versión",
-      "downloading": "Descargando la versión {{version}}: cuando termine, aquí aparecerá «Actualizar»",
-      "unsupported": "Esta compilación del launcher no se actualiza sola: descargue la nueva versión en grubielauncher.com",
+      "downloading": "Descargando la versión {{version}}",
+      "unsupported": "Esta copia no se actualiza sola: la nueva versión está en grubielauncher.com",
       "rejected": "La versión {{version}} no superó la comprobación de firma y no se instaló"
     },
     "whatsNew": "Novedades de {{version}}",
     "notesUnavailable": "La lista de cambios no está disponible",
-    "notesUnavailableHint": "Las notas de esta versión aún no se han publicado o el servidor de Grubie no respondió. Puede instalar la actualización igualmente.",
+    "notesUnavailableHint": "Las notas aún no se publicaron; la actualización funciona sin ellas.",
     "errors": {
-      "unknown": "No se pudo descargar la actualización. El launcher sigue con la versión actual y lo intentará de nuevo más tarde.",
+      "unknown": "La actualización no se descargó; el launcher lo intentará más tarde.",
       "target": "Servidor de actualizaciones",
       "later": "El launcher lo intentará de nuevo más tarde.",
       "startAnyway": "El launcher se iniciará con la versión actual."
@@ -6495,7 +6471,7 @@
     "playing": "Jugando {{name}}",
     "idle": "Funcionando en segundo plano",
     "running": "Jugando",
-    "noInstances": "Todavía no hay instancias: cree una en el launcher.",
+    "noInstances": "Aún no hay instancias",
     "updateReady": "La actualización {{version}} está lista",
     "unmute": "Activar micrófono",
     "undeafen": "Activar sonido"
@@ -6546,7 +6522,7 @@
     },
     "dedupeOffer": {
       "title": "Datos movidos a otra unidad",
-      "description": "Los mods, paquetes de recursos y shaders idénticos de sus instancias se volvieron copias separadas. Vuelva a unirlos para recuperar el espacio.",
+      "description": "Los archivos iguales de las instancias quedaron copiados: únalos para liberar espacio.",
       "action": "Unir",
       "running": "Uniendo archivos idénticos…"
     },
@@ -7165,9 +7141,9 @@
     "preLaunchTimedOut": "No terminó en 2 minutos."
   },
   "launchMemory": {
-    "title": "Poca memoria libre. ¿Iniciar de todos modos?",
-    "text": "Hay {{free}} GB libres, pero el juego tiene asignados {{allocated}} GB. El resto irá al archivo de paginación y el juego se congelará.",
-    "hint": "Cierre el navegador y otros programas, o reduzca la memoria en la configuración de la instancia.",
+    "title": "¿Iniciar con poca memoria?",
+    "text": "Hay {{free}} GB libres y el juego tiene {{allocated}} GB asignados: se congelará.",
+    "hint": "Cierre otros programas o reduzca la memoria de la instancia.",
     "playAnyway": "Iniciar"
   },
   "playAs": {
@@ -7181,7 +7157,7 @@
   "deepLinkLaunch": {
     "title": "¿Entrar a un servidor desde un enlace?",
     "body": "Un enlace quiere iniciar «{{instance}}» y conectarse a {{server}}.",
-    "hint": "Los accesos directos creados por el launcher se abren sin esta pregunta. Continúe solo si confía en el origen del enlace.",
+    "hint": "Continúe solo si confía en el origen del enlace.",
     "confirm": "Iniciar y entrar"
   },
   "packContent": {
@@ -7784,14 +7760,14 @@
     "title": "Mod complementario",
     "toggle": "Añadir el mod complementario",
     "hintOff": "Amigos, invitaciones, «Jugar en compañía» y chat de voz dentro del juego",
-    "hintOn": "La versión {{version}} se instala en cada inicio. En el juego: la tecla G o el botón Grubie del menú de pausa",
+    "hintOn": "Versión {{version}}; en el juego, tecla G o el botón Grubie del menú de pausa",
     "toggleFailed": "No se pudo cambiar el mod complementario",
     "joining": "Conectando al mundo de {{nickname}} dentro del juego",
     "hangTitle": "El juego no responde desde hace {{seconds}} s",
     "hangMods": "Parece que es este mod: {{mods}}",
     "hangUnknown": "No se pudo saber qué mod es: los detalles están en el registro del launcher",
     "servers": {
-      "none": "El progreso en servidores solo cuenta con el mod complementario. Actívelo en los ajustes de la instancia",
+      "none": "El progreso en servidores solo cuenta con el mod complementario: actívelo en los ajustes de la instancia",
       "counted_one": "Se cuenta el progreso de {{count}} servidor mediante el mod complementario",
       "counted_many": "Se cuenta el progreso de {{count}} servidores mediante el mod complementario",
       "counted_other": "Se cuenta el progreso de {{count}} servidores mediante el mod complementario"
@@ -7800,14 +7776,13 @@
   },
   "gamepad": {
     "connected": "Mando conectado",
-    "connectedDescription": "La cruceta mueve el foco, A pulsa y B vuelve atrás. Para la tele o una Steam Deck está el modo grande: botón ⧉."
+    "connectedDescription": "La cruceta mueve el foco, A selecciona y B vuelve."
   },
   "bigMode": {
     "name": "Modo grande",
     "open": "Abrir",
     "inGame": "Jugando ahora",
     "emptyTitle": "Aún no hay instancias",
-    "emptyDescription": "Cree su primera instancia y aparecerá aquí como un mosaico grande.",
     "exit": "Salir del modo grande"
   }
 }

@@ -1,17 +1,9 @@
 {
-  "app": {
-    "backdropBlur": 1,
-    "borderDashed": 1
-  },
   "assets": {
-    "gradient": 19
+    "gradient": 14
   },
   "components": {
-    "uppercase": 3,
-    "tracking": 4,
-    "fontMono": 21,
-    "gradient": 2,
-    "microText": 3
+    "fontMono": 21
   },
   "components/ui": {
     "tracking": 1,
@@ -23,11 +15,6 @@
   "features/agent": {
     "fontMono": 6
   },
-  "features/bigMode": {
-    "tracking": 2,
-    "fontMono": 5,
-    "bigRadius": 8
-  },
   "features/bisect": {
     "fontMono": 1
   },
@@ -35,11 +22,7 @@
     "fontMono": 1
   },
   "features/configs": {
-    "uppercase": 1,
-    "tracking": 2,
-    "fontMono": 30,
-    "borderDashed": 1,
-    "microText": 17
+    "fontMono": 10
   },
   "features/dataLocation": {
     "fontMono": 3
@@ -51,10 +34,7 @@
     "fontMono": 2
   },
   "features/install": {
-    "uppercase": 1,
-    "tracking": 1,
-    "fontMono": 11,
-    "microText": 7
+    "fontMono": 3
   },
   "features/instances": {
     "fontMono": 8
@@ -90,8 +70,7 @@
     "fontMono": 1
   },
   "features/servers": {
-    "fontMono": 17,
-    "microText": 6
+    "fontMono": 4
   },
   "features/settings": {
     "fontMono": 7
@@ -108,34 +87,21 @@
   "features/theme": {
     "fontMono": 2
   },
-  "features/tray": {
-    "uppercase": 1,
-    "tracking": 1,
-    "fontMono": 2,
-    "microText": 1
-  },
   "features/voice": {
     "fontMono": 2
   },
   "features/worlds": {
-    "uppercase": 8,
-    "tracking": 8,
-    "fontMono": 39,
-    "borderDashed": 12,
-    "microText": 53
-  },
-  "screens/chunks": {
-    "borderDashed": 1
+    "fontMono": 5
   },
   "_total": {
-    "uppercase": 14,
-    "tracking": 19,
-    "fontMono": 202,
-    "bigRadius": 8,
-    "gradient": 21,
-    "backdropBlur": 1,
-    "borderDashed": 15,
-    "microText": 89,
+    "uppercase": 0,
+    "tracking": 1,
+    "fontMono": 120,
+    "bigRadius": 0,
+    "gradient": 14,
+    "backdropBlur": 0,
+    "borderDashed": 0,
+    "microText": 2,
     "settingDescription": 0
   }
 }

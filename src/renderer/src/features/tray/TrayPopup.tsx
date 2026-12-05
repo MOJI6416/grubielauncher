@@ -13,15 +13,14 @@ import {
   Power,
   Users,
 } from "@/components/icons";
-import type { Loader } from "@/types/Loader";
 import type { TrayCommand, TrayModel } from "@/types/Tray";
 import { cn } from "@/lib/utils";
 import { changeAppLanguage } from "@renderer/i18n";
 import { applyWindowAppearance } from "@renderer/features/theme/windowAppearance";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { BrandMark } from "@renderer/shell/BrandMark";
-import { InstanceArt } from "@renderer/features/instances/InstanceArt";
-import { getLoaderInfo, LoaderIcon } from "@renderer/components/Loaders";
+import { InstanceCover } from "@renderer/features/instances/InstanceCover";
+import { getLoaderInfo } from "@renderer/components/Loaders";
 import { Hint } from "@renderer/components/Hint";
 import { formatClock } from "@renderer/utilities/duration";
 import { updateBlock } from "@renderer/features/appUpdate/appUpdate";
@@ -233,7 +232,7 @@ export function TrayPopup() {
               <Phone className="relative size-4" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-2xs text-muted-foreground">
+              <span className="block text-xs text-muted-foreground">
                 {t("tray.incoming")}
               </span>
               <Hint
@@ -272,7 +271,7 @@ export function TrayPopup() {
                   {model.voice.title}
                 </span>
               </Hint>
-              <span className="shrink-0 font-mono text-xs whitespace-nowrap tabular-nums text-muted-foreground">
+              <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-muted-foreground">
                 {model.voice.since ? formatClock(now - model.voice.since) : ""}
               </span>
             </div>
@@ -309,7 +308,7 @@ export function TrayPopup() {
         )}
 
         <section className="border-t border-border px-2 py-2">
-          <p className="px-1.5 pb-1 text-2xs font-medium tracking-wide text-faint uppercase">
+          <p className="px-1.5 pb-1 text-xs font-medium text-muted-foreground">
             {t("tray.play")}
           </p>
           {model.instances.length === 0 ? (
@@ -320,11 +319,11 @@ export function TrayPopup() {
             model.instances.map((instance) => {
               const loader = getLoaderInfo(instance.loader);
               const meta = [
-                instance.minecraft,
                 instance.loader ? loader.name : null,
+                instance.minecraft,
               ]
                 .filter(Boolean)
-                .join(" · ");
+                .join(" ");
               return (
                 <button
                   key={instance.name}
@@ -335,12 +334,11 @@ export function TrayPopup() {
                   }
                   className="group flex h-12 w-full items-center gap-2.5 rounded-lg px-1.5 text-left transition-colors hover:bg-row-hover disabled:cursor-default disabled:hover:bg-transparent"
                 >
-                  <InstanceArt
-                    name={instance.name}
+                  <InstanceCover
                     image={instance.image}
+                    loader={instance.loader}
                     eager
-                    className="size-9 rounded-md border border-border bg-surface-1"
-                    textClassName="font-mono text-3xs"
+                    className="size-9 rounded-lg"
                   />
                   <span className="min-w-0 flex-1">
                     <Hint content={instance.name} variant="text" truncatedOnly>
@@ -348,11 +346,11 @@ export function TrayPopup() {
                         {instance.name}
                       </span>
                     </Hint>
-                    <span className="flex min-w-0 items-center gap-1 text-xs text-faint">
+                    <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
                       {instance.loader && (
-                        <LoaderIcon
-                          loader={instance.loader as Loader}
-                          className="size-3 shrink-0"
+                        <span
+                          aria-hidden
+                          className={`size-1.5 shrink-0 rounded-full ${loader.dot}`}
                         />
                       )}
                       <Hint content={meta} variant="text" truncatedOnly>
@@ -361,7 +359,7 @@ export function TrayPopup() {
                     </span>
                   </span>
                   {instance.running ? (
-                    <span className="shrink-0 rounded-md bg-success/15 px-1.5 py-0.5 text-2xs font-medium text-success">
+                    <span className="shrink-0 rounded-md bg-success/15 px-1.5 py-0.5 text-xs font-medium text-success">
                       {t("trayPopup.running")}
                     </span>
                   ) : (
@@ -393,7 +391,7 @@ export function TrayPopup() {
               {updateNote && (
                 <span
                   className={cn(
-                    "mt-0.5 block text-2xs leading-snug",
+                    "mt-0.5 block text-xs leading-snug",
                     updateBlocked ? "text-muted-foreground" : "text-warning",
                   )}
                 >

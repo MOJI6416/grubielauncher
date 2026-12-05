@@ -17,9 +17,9 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { cn } from "@/lib/utils";
 import {
   Select,
   SelectContent,
@@ -266,72 +266,65 @@ export function WorldDatapacksTab({
           <Button
             variant="outline"
             size="sm"
-            className="h-8 shrink-0"
+            className="shrink-0"
             disabled={disabled}
             onClick={() => setBrowsing(true)}
           >
-            <Search className="size-3.5" />
+            <Search />
             {t("worldCatalog.findDatapacks")}
           </Button>
         )}
 
         {options.length > 0 && (
-        <Select
-          value={picked}
-          disabled={disabled || !options.length}
-          onValueChange={(value) => setPicked(value || "")}
-        >
-          <SelectTrigger className="h-8 min-w-0 flex-1 text-xs">
-            <SelectValue
-              placeholder={
-                options.length
-                  ? t("worlds.datapackPick")
-                  : t("worlds.datapackNoSource")
-              }
-            />
-          </SelectTrigger>
-          <SelectContent position="popper">
-            {options.map((option) => (
-              <SelectItem
-                key={`${option.filename}:${option.mod.id}`}
-                value={option.filename}
-                disabled={installedSet.has(option.filename)}
-              >
-                <span className="flex min-w-0 max-w-80 items-center gap-2">
-                  <span className="flex size-5 shrink-0 items-center justify-center overflow-hidden rounded border bg-surface-3 text-faint">
-                    {option.mod.iconUrl ? (
-                      <img
-                        src={option.mod.iconUrl}
-                        alt=""
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <Package className="size-3" />
-                    )}
+          <Select
+            value={picked}
+            disabled={disabled}
+            onValueChange={(value) => setPicked(value || "")}
+          >
+            <SelectTrigger size="sm" className="min-w-0 flex-1">
+              <SelectValue placeholder={t("worlds.datapackPick")} />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              {options.map((option) => (
+                <SelectItem
+                  key={`${option.filename}:${option.mod.id}`}
+                  value={option.filename}
+                  disabled={installedSet.has(option.filename)}
+                >
+                  <span className="flex max-w-80 min-w-0 items-center gap-2">
+                    <span className="flex size-5 shrink-0 items-center justify-center overflow-hidden rounded bg-surface-3 text-faint">
+                      {option.mod.iconUrl ? (
+                        <img
+                          src={option.mod.iconUrl}
+                          alt=""
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <Package className="size-3" />
+                      )}
+                    </span>
+                    <Hint content={option.mod.title} variant="text" truncatedOnly>
+                      <span className="min-w-0 truncate">{option.mod.title}</span>
+                    </Hint>
                   </span>
-                  <Hint content={option.mod.title} variant="text" truncatedOnly>
-                    <span className="min-w-0 truncate">{option.mod.title}</span>
-                  </Hint>
-                </span>
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         )}
 
         {options.length > 0 && (
           <Button
             variant="outline"
             size="sm"
-            className="h-8 shrink-0"
+            className="shrink-0"
             disabled={disabled || !selected || busy !== null}
             onClick={() => selected && void add(selected)}
           >
             {busy === picked && picked ? (
               <Loader2 className="animate-spin" />
             ) : (
-              <PackagePlus className="size-3.5" />
+              <PackagePlus />
             )}
             {t("worlds.datapackAdd")}
           </Button>
@@ -341,104 +334,75 @@ export function WorldDatapacksTab({
           <Button
             variant="ghost"
             size="icon-sm"
-            className="size-8 shrink-0 text-muted-foreground"
+            className="ml-auto shrink-0 text-muted-foreground"
             aria-label={t("worlds.openDatapacksFolder")}
             onClick={() => void openFolder()}
           >
-            <FolderOpen className="size-3.5" />
+            <FolderOpen />
           </Button>
         </Hint>
       </div>
 
       {installed.length === 0 ? (
-        <Empty className="min-h-0 flex-1 border border-dashed border-border bg-surface-1">
+        <Empty className="min-h-0 flex-1">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Package />
-            </EmptyMedia>
             <EmptyTitle>{t("worlds.noDatapacks")}</EmptyTitle>
             <EmptyDescription>{t("worlds.noDatapacksHint")}</EmptyDescription>
           </EmptyHeader>
-          <div className="flex items-center gap-2">
-            {hasCatalog && (
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={disabled}
-                onClick={() => setBrowsing(true)}
-              >
-                <Search className="size-3.5" />
-                {t("worldCatalog.findDatapacks")}
-              </Button>
-            )}
-            <Button
-              variant="ghost"
-              size="sm"
-              className="text-muted-foreground"
-              onClick={() => void openFolder()}
-            >
-              <FolderOpen className="size-3.5" />
-              {t("worlds.openDatapacksFolder")}
-            </Button>
-          </div>
         </Empty>
       ) : (
-        <div className="flex min-h-0 flex-1 flex-col rounded-xl border bg-surface-1">
-          <div className="flex shrink-0 items-center justify-between border-b px-3 py-2 text-2xs font-medium tracking-wide text-muted-foreground uppercase">
-            <span>{t("worlds.datapacksInWorld")}</span>
-            <span className="font-mono text-faint">{installed.length}</span>
-          </div>
+        <div className="-mx-2 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
+          <RemovalList sourceKeys={installedSet}>
+            {installed.map((entry) => {
+              const title = titleOf(entry.name);
 
-          <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto p-2">
-            <RemovalList sourceKeys={installedSet}>
-              {installed.map((entry) => {
-                const title = titleOf(entry.name);
+              return (
+                <RemovalItem key={entry.name} itemKey={entry.name}>
+                  <div
+                    tabIndex={0}
+                    onKeyDown={(event) => {
+                      if (
+                        event.key !== "Delete" ||
+                        disabled ||
+                        busy !== null
+                      ) {
+                        return;
+                      }
+                      if (event.target !== event.currentTarget) return;
+                      event.preventDefault();
+                      void remove(entry.name);
+                    }}
+                    className="group flex h-12 min-w-0 items-center gap-3 rounded-lg px-2 transition-colors outline-none hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring/50"
+                  >
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-3 text-faint">
+                      <Package className="size-4" />
+                    </span>
 
-                return (
-                  <RemovalItem key={entry.name} itemKey={entry.name}>
-                    <div
-                      tabIndex={0}
-                      onKeyDown={(event) => {
-                        if (
-                          event.key !== "Delete" ||
-                          disabled ||
-                          busy !== null
-                        ) {
-                          return;
-                        }
-                        if (event.target !== event.currentTarget) return;
-                        event.preventDefault();
-                        void remove(entry.name);
-                      }}
-                      className="flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition-colors outline-none hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring/50"
-                    >
-                      <span className="flex size-8 shrink-0 items-center justify-center rounded-md border bg-surface-3 text-faint">
-                        <Package className="size-3.5" />
-                      </span>
-
-                      <div className="flex min-w-0 flex-1 flex-col">
-                        <Hint
-                          content={title ?? entry.name}
-                          variant="text"
-                          truncatedOnly
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <Hint
+                        content={title ?? entry.name}
+                        variant="text"
+                        truncatedOnly
+                      >
+                        <span
+                          className={cn(
+                            "truncate text-sm font-medium",
+                            !title && "font-mono text-body",
+                          )}
                         >
-                          <span className="truncate text-xs font-medium">
-                            {title ?? entry.name}
+                          {title ?? entry.name}
+                        </span>
+                      </Hint>
+                      {title && (
+                        <Hint content={entry.name} variant="text" truncatedOnly>
+                          <span className="truncate font-mono text-xs text-faint">
+                            {entry.name}
                           </span>
                         </Hint>
-                        {title && (
-                          <Hint
-                            content={entry.name}
-                            variant="text"
-                            truncatedOnly
-                          >
-                            <span className="truncate font-mono text-3xs text-faint">
-                              {entry.name}
-                            </span>
-                          </Hint>
-                        )}
-                      </div>
+                      )}
+                    </div>
 
+                    {entry.state !== "enabled" && (
                       <Hint
                         content={
                           entry.state === "unknown"
@@ -447,46 +411,43 @@ export function WorldDatapacksTab({
                         }
                       >
                         <span
-                          className={`shrink-0 rounded px-1.5 py-0.5 text-3xs ${
-                            entry.state === "enabled"
-                              ? "bg-success/15 text-success"
-                              : entry.state === "unknown"
-                                ? "bg-warning/15 text-warning"
-                                : "bg-surface-3 text-muted-foreground"
-                          }`}
+                          className={cn(
+                            "shrink-0 text-xs",
+                            entry.state === "unknown"
+                              ? "text-warning"
+                              : "text-muted-foreground",
+                          )}
                         >
                           {t(`worlds.datapackState.${entry.state}`)}
                         </span>
                       </Hint>
+                    )}
 
-                      <Hint
-                        content={
-                          disabled || busy !== null
-                            ? undefined
-                            : t("common.delete")
-                        }
+                    <Hint
+                      content={
+                        disabled || busy !== null ? undefined : t("common.delete")
+                      }
+                    >
+                      <Button
+                        variant="ghost"
+                        size="icon-xs"
+                        className="shrink-0 text-muted-foreground hover:text-destructive"
+                        disabled={disabled || busy !== null}
+                        aria-label={t("common.delete")}
+                        onClick={() => void remove(entry.name)}
                       >
-                        <Button
-                          variant="ghost"
-                          size="icon-sm"
-                          className="size-7 shrink-0 text-muted-foreground hover:text-destructive"
-                          disabled={disabled || busy !== null}
-                          aria-label={t("common.delete")}
-                          onClick={() => void remove(entry.name)}
-                        >
-                          {busy === entry.name ? (
-                            <Loader2 className="animate-spin" />
-                          ) : (
-                            <Trash className="size-3.5" />
-                          )}
-                        </Button>
-                      </Hint>
-                    </div>
-                  </RemovalItem>
-                );
-              })}
-            </RemovalList>
-          </div>
+                        {busy === entry.name ? (
+                          <Loader2 className="animate-spin" />
+                        ) : (
+                          <Trash />
+                        )}
+                      </Button>
+                    </Hint>
+                  </div>
+                </RemovalItem>
+              );
+            })}
+          </RemovalList>
         </div>
       )}
     </div>
