@@ -2774,7 +2774,6 @@
         "untrusted": "fora da lista do launcher",
         "not_installed": "ainda não baixada"
       },
-      "loaderUpdate": "A versão {{version}} está disponível",
       "folder": "Pasta",
       "link": "Link"
     },

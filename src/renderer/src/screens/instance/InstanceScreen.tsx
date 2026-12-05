@@ -675,9 +675,6 @@ export function InstanceScreen({
   const resolved = resolveInstanceSettings(settings, draft.overrides);
   const facts = useInstanceFacts({
     instance: version,
-    isModded,
-    loaderUpdate,
-    onOpenLoader: openLoaderPanel,
     onOpenModpack: () => setActiveTab("modpack"),
   });
   const isArgumentsView = routeTab === "arguments" && activeTab === "settings";

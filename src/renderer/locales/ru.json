@@ -2790,7 +2790,6 @@
         "untrusted": "не в списке лаунчера",
         "not_installed": "ещё не скачана"
       },
-      "loaderUpdate": "Есть версия {{version}}",
       "folder": "Папка",
       "link": "Ссылка"
     },

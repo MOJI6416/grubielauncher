@@ -2774,7 +2774,6 @@
         "untrusted": "absente de la liste du launcher",
         "not_installed": "pas encore téléchargée"
       },
-      "loaderUpdate": "La version {{version}} est disponible",
       "folder": "Dossier",
       "link": "Lien"
     },

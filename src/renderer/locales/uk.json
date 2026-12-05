@@ -2768,7 +2768,6 @@
         "untrusted": "немає в списку лаунчера",
         "not_installed": "ще не завантажена"
       },
-      "loaderUpdate": "Є версія {{version}}",
       "folder": "Тека",
       "link": "Посилання"
     },

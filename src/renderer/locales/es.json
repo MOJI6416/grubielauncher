@@ -2774,7 +2774,6 @@
         "untrusted": "fuera de la lista del launcher",
         "not_installed": "aún sin descargar"
       },
-      "loaderUpdate": "Hay una versión {{version}}",
       "folder": "Carpeta",
       "link": "Enlace"
     },

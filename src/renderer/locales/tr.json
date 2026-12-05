@@ -2749,7 +2749,6 @@
         "untrusted": "launcher listesinde yok",
         "not_installed": "henüz indirilmedi"
       },
-      "loaderUpdate": "{{version}} sürümü mevcut",
       "folder": "Klasör",
       "link": "Bağlantı"
     },

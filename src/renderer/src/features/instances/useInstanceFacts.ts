@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import { Version } from "@renderer/classes/Version";
-import { getLoaderInfo } from "@renderer/components/Loaders";
 import type { KeyValueItem } from "@renderer/components/layout/KeyValue";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 import { javaLabel } from "@renderer/features/java/javaChoices";
@@ -13,15 +12,9 @@ import { useInstanceDiskUsage } from "./useInstanceInsights";
 
 export function useInstanceFacts({
   instance,
-  isModded,
-  loaderUpdate,
-  onOpenLoader,
   onOpenModpack,
 }: {
   instance: Version | undefined;
-  isModded: boolean;
-  loaderUpdate?: string;
-  onOpenLoader: () => void;
   onOpenModpack: () => void;
 }): KeyValueItem[] {
   const { t } = useTranslation();
@@ -44,18 +37,6 @@ export function useInstanceFacts({
       : "—";
   const javaProblem = instance.java?.problem;
   const items: KeyValueItem[] = [];
-
-  if (isModded) {
-    items.push({
-      id: "loader",
-      label: t("versions.loader"),
-      value: `${getLoaderInfo(conf.loader.name).name} ${conf.loader.version?.id ?? "—"}`,
-      hint: loaderUpdate
-        ? t("versions.facts.loaderUpdate", { version: loaderUpdate })
-        : undefined,
-      onSelect: onOpenLoader,
-    });
-  }
 
   if (conf.modpack) {
     items.push({

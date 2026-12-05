@@ -2749,7 +2749,6 @@
         "untrusted": "nicht in der Launcher-Liste",
         "not_installed": "noch nicht heruntergeladen"
       },
-      "loaderUpdate": "Version {{version}} ist verfügbar",
       "folder": "Ordner",
       "link": "Link"
     },
