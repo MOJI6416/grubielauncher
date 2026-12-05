@@ -88,7 +88,7 @@
     "removeFailed": "No se eliminó la cuenta",
     "switchFailed": "No se pudo cambiar de cuenta",
     "loadFailedTitle": "No se pudo leer la lista de cuentas",
-    "loadFailedHint": "No se puede leer accounts.json, así que las cuentas guardadas no se muestran. No se eliminó nada: repita la lectura cuando el archivo vuelva a estar disponible.",
+    "loadFailedHint": "No se puede leer accounts.json. Sus cuentas no se borraron; vuelva a intentarlo cuando el archivo esté disponible.",
     "uuid": "UUID",
     "friendCode": "Código de amigo",
     "capabilities": "Qué ofrece esta cuenta",
@@ -164,9 +164,9 @@
       "provider": "El problema es del proveedor: vuelva a intentarlo en unos minutos.",
       "unknown": "Vuelva a intentarlo; si se repite, copie el código y envíelo a soporte.",
       "cancelled": "Vuelva a iniciar sesión cuando esté listo.",
-      "noMinecraft": "El inicio de sesión con Microsoft solo funciona con el juego comprado. Sin él, elija Ely.by, Discord o una cuenta sin conexión en «Agregar cuenta». Si tiene el juego, compruebe que eligió la cuenta de Microsoft correcta y que definió un nombre de perfil en minecraft.net.",
+      "noMinecraft": "Si compró el juego, revise la cuenta de Microsoft y el nombre de perfil en minecraft.net. Si no, inicie sesión con Ely.by, Discord o una cuenta sin conexión.",
       "xboxProfile": "Inicie sesión con esta cuenta en xbox.com, cree un perfil gratuito y vuelva a intentarlo.",
-      "childAccount": "Un adulto debe agregar la cuenta a un grupo familiar de Microsoft y permitirle jugar; luego vuelva a intentarlo. Mientras tanto, puede iniciar sesión con Ely.by, Discord o una cuenta sin conexión.",
+      "childAccount": "Un adulto debe permitir el juego en un grupo familiar de Microsoft. Mientras tanto, inicie sesión con Ely.by, Discord o una cuenta sin conexión.",
       "xboxBanned": "El launcher no puede quitar el bloqueo. Inicie sesión con otra cuenta de Microsoft, con Ely.by, Discord o una cuenta sin conexión.",
       "xboxRegion": "Inicie sesión con Ely.by, Discord o una cuenta sin conexión."
     },
@@ -182,9 +182,9 @@
     },
     "longNicknameOffline": "El nombre de usuario tiene más de 16 caracteres o usa caracteres no admitidos, y el juego lo rechazará. Elimine esta cuenta y cree una nueva con un nombre más corto.",
     "upgradeTitle": "Pasar a una cuenta completa",
-    "upgradeHint": "Una cuenta sin conexión juega en un jugador, por LAN y en servidores que no verifican la licencia. Para servidores con verificación de licencia necesita Microsoft; las skins, los amigos y la voz vienen con cualquiera de estas cuentas:",
+    "upgradeHint": "Los servidores con verificación de licencia requieren Microsoft. Las skins, los amigos y la voz vienen con cualquiera de estas cuentas:",
     "welcomeTitle": "Agregue una cuenta para jugar",
-    "welcomeHint": "El launcher necesita una cuenta para iniciar el juego. Elija dónde inicia sesión: puede agregar las demás más tarde y cambiar entre ellas cuando quiera.",
+    "welcomeHint": "Necesita una cuenta para iniciar el juego. Puede agregar más después.",
     "openProfile": "Abrir perfil",
     "identityInProfile": "Su UUID y su código de amigo están en el perfil.",
     "gameName": {
@@ -198,7 +198,7 @@
       "reset": "Restaurar el nombre de {{provider}}",
       "resetAction": "Restaurar",
       "resetConfirm": "Su nombre de usuario volverá a ser {{nickname}}. Podrá cambiarlo otra vez dentro de 30 días.",
-      "managedByProvider": "Este nombre lo define {{provider}}, y los servidores lo verifican ahí. Cámbielo en el sitio de {{provider}}: el launcher lo tomará la próxima vez que se renueve la sesión.",
+      "managedByProvider": "Este nombre lo define {{provider}}. Cámbielo en el sitio de {{provider}}: el launcher lo tomará en la próxima renovación de la sesión.",
       "openProviderSite": "Cambiar en {{provider}}",
       "dialogTitle": "Nuevo nombre de usuario",
       "dialogHint": "Se muestra en los servidores, a sus amigos y en el sitio web. La cuenta sigue vinculada a Discord, así que se conservan los amigos, los logros, las skins y el progreso en los servidores.",
@@ -3689,7 +3689,7 @@
     "deepLinkNoAccount": "Seleccione una cuenta de Microsoft o Discord para tomar esta skin",
     "deepLinkPlain": "Las cuentas sin conexión no pueden aplicar skins del catálogo: inicie sesión con Microsoft o Discord",
     "deepLinkElyby": "ely.by administra las skins en su propio sitio, así que las skins del catálogo no se pueden aplicar a una cuenta de ely.by",
-    "elybyReadOnly": "ely.by no tiene una API pública para subir skins, así que aquí no se puede aplicar, restablecer ni generar. Cambie su skin en el sitio de ely.by: el launcher la mostrará automáticamente.",
+    "elybyReadOnly": "La skin de una cuenta de ely.by solo se cambia en el sitio de ely.by; el launcher mostrará la nueva sola.",
     "elybyOpenSite": "Abrir ely.by",
     "errors": {
       "skin_file_missing": "No se encontró el archivo de la skin",
@@ -3793,9 +3793,9 @@
     "removedFromGallery": "Quitada de la galería",
     "deleteCapeConfirm": "La capa «{{name}}» se eliminará del launcher junto con su archivo.",
     "catalogLinkError": "Esta skin ya no está en el catálogo",
-    "littleskinReadOnly": "Las skins y capas de una cuenta de LittleSkin se cambian en littleskin.cn, así que aquí no se puede aplicar, restablecer ni generar. El launcher muestra la skin configurada allí.",
+    "littleskinReadOnly": "La skin de una cuenta de LittleSkin solo se cambia en littleskin.cn; el launcher mostrará la nueva sola.",
     "littleskinOpenSite": "Abrir littleskin.cn",
-    "yggdrasilReadOnly": "Las skins y capas de esta cuenta se cambian en el sitio de su servidor, por lo que aplicar, restablecer y generar no están disponibles aquí. El launcher muestra la skin configurada allí.",
+    "yggdrasilReadOnly": "La skin de esta cuenta solo se cambia en el sitio de su servidor; el launcher mostrará la nueva sola.",
     "yggdrasilOpenSite": "Abrir el sitio del servidor",
     "deepLinkLittleskin": "LittleSkin administra las skins en su propio sitio, así que las skins del catálogo no se pueden aplicar a una cuenta de LittleSkin",
     "deepLinkYggdrasil": "Las skins de esta cuenta se gestionan en el sitio de su servidor, así que no se le pueden aplicar skins del catálogo",
@@ -5028,7 +5028,7 @@
     "thoughts": "Razonamiento",
     "placeholder": "Pregunte sobre sus instancias, mods o un fallo…",
     "emptyTitle": "¿Qué reviso?",
-    "emptyHint": "Pregunte con sus propias palabras, por ejemplo: qué instancias tengo, por qué falló mi modpack o busca mods de optimización para 1.20.1 Fabric.",
+    "emptyHint": "Por ejemplo: qué instancias tengo, por qué falló mi modpack, qué acelera 1.20.1 Fabric.",
     "emptyContext": "Ve {{instances}} y {{tools}} de este launcher",
     "blocked": {
       "noAccountShort": "requiere iniciar sesión",
@@ -5055,11 +5055,11 @@
       },
       "emptyTurnWithTools": {
         "title": "El modelo no dijo nada",
-        "hint": "Terminó el turno sin texto y sin llamar a nada. Vuelva a preguntar o elija otro modelo."
+        "hint": "El modelo respondió con un turno vacío; probablemente no sabe usar herramientas. Elija otro."
       },
       "emptyTurnMidRun": {
         "title": "El modelo se detuvo a mitad de la tarea",
-        "hint": "Ya había llamado a una herramienta y luego terminó un turno vacío. Vuelva a preguntar o elija un modelo que maneje mejor las cadenas largas de herramientas."
+        "hint": "El modelo cortó la cadena con un turno vacío. Vuelva a preguntar o elija un modelo más potente."
       },
       "auth": {
         "title": "El proveedor no aceptó la clave",
@@ -5079,7 +5079,7 @@
       },
       "noTools": {
         "title": "Este modelo no puede usar herramientas",
-        "hint": "Puede conversar, pero no puede ver sus instancias ni cambiar nada. Elija un modelo compatible con la llamada a herramientas."
+        "hint": "Solo puede responder y no ve sus instancias. Elija un modelo compatible con herramientas."
       },
       "context": {
         "title": "El chat ya no cabe en el modelo",
@@ -5115,7 +5115,7 @@
       },
       "supportersOnly": {
         "title": "Grubie es para quienes apoyan el proyecto",
-        "hint": "El asistente integrado está disponible para quienes apoyaron Grubie Launcher. Conecte su propia clave de IA: no tiene límites."
+        "hint": "El asistente integrado es para quienes apoyan el proyecto. Su propia clave de IA funciona sin límites."
       }
     },
     "permission": {
@@ -5220,7 +5220,7 @@
       "modelManual": "Escribir a mano",
       "modelFromList": "Elegir de la lista",
       "noTools": "sin herramientas",
-      "noToolsWarning": "Este modelo no admite la llamada a herramientas, así que el agente no podrá hacer nada en el launcher.",
+      "noToolsWarning": "El modelo no admite herramientas; el asistente no podrá hacer nada en el launcher.",
       "test": "Comprobar",
       "testing": "Comprobando…",
       "testOk": "La conexión funciona, {{count}} modelos disponibles",
@@ -5246,7 +5246,7 @@
         "model": "Elija un modelo predeterminado"
       },
       "loadFailed": "No se pudo leer la lista de proveedores",
-      "loadFailedHint": "El launcher no pudo leer ai-providers.json. Sus proveedores siguen ahí: reintente y compruebe que el archivo se pueda leer.",
+      "loadFailedHint": "No se puede leer ai-providers.json. Sus proveedores no se borraron; vuelva a intentarlo.",
       "deleteFailed": "No se eliminó el proveedor",
       "selectFailed": "No se cambió el proveedor",
       "builtinHint": "Integrado en el launcher · sin clave · para quienes apoyan",

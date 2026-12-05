@@ -88,7 +88,7 @@
     "removeFailed": "Le compte n’a pas été supprimé",
     "switchFailed": "Impossible de changer de compte",
     "loadFailedTitle": "Impossible de lire la liste des comptes",
-    "loadFailedHint": "accounts.json est illisible, les comptes enregistrés ne sont donc pas affichés. Rien n’a été supprimé — relancez la lecture quand le fichier sera de nouveau accessible.",
+    "loadFailedHint": "Impossible de lire accounts.json. Vos comptes ne sont pas supprimés — réessayez quand le fichier sera disponible.",
     "uuid": "UUID",
     "friendCode": "Code ami",
     "capabilities": "Ce que ce compte permet",
@@ -164,9 +164,9 @@
       "provider": "Le problème vient du fournisseur — réessayez dans quelques minutes.",
       "unknown": "Réessayez ; si cela se reproduit, copiez le code et envoyez-le au support.",
       "cancelled": "Relancez la connexion quand vous serez prêt.",
-      "noMinecraft": "La connexion avec Microsoft ne fonctionne qu’avec le jeu acheté. Sans lui, choisissez Ely.by, Discord ou un compte hors ligne dans « Ajouter un compte ». Si vous possédez le jeu, vérifiez que vous avez choisi le bon compte Microsoft et défini un nom de profil sur minecraft.net.",
+      "noMinecraft": "Si vous avez acheté le jeu, vérifiez le compte Microsoft et le nom de profil sur minecraft.net. Sinon, connectez-vous avec Ely.by, Discord ou un compte hors ligne.",
       "xboxProfile": "Connectez-vous avec ce compte sur xbox.com, créez un profil gratuit, puis réessayez.",
-      "childAccount": "Un adulte doit ajouter le compte à un groupe familial Microsoft et l’autoriser à jouer, puis réessayez. En attendant, vous pouvez vous connecter avec Ely.by, Discord ou un compte hors ligne.",
+      "childAccount": "Un adulte doit autoriser le jeu dans un groupe familial Microsoft. En attendant, connectez-vous avec Ely.by, Discord ou un compte hors ligne.",
       "xboxBanned": "Le launcher ne peut pas lever le blocage. Connectez-vous avec un autre compte Microsoft, avec Ely.by, Discord ou un compte hors ligne.",
       "xboxRegion": "Connectez-vous avec Ely.by, Discord ou un compte hors ligne."
     },
@@ -182,9 +182,9 @@
     },
     "longNicknameOffline": "Le pseudo dépasse 16 caractères ou contient des caractères non pris en charge — le jeu le refusera. Supprimez ce compte et créez-en un nouveau avec un pseudo plus court.",
     "upgradeTitle": "Passer à un compte complet",
-    "upgradeHint": "Un compte hors ligne joue en solo, en LAN et sur les serveurs qui ne vérifient pas la licence. Les serveurs qui la vérifient demandent Microsoft ; skins, amis et chat vocal viennent avec n’importe lequel de ces comptes :",
+    "upgradeHint": "Les serveurs qui vérifient la licence demandent Microsoft. Skins, amis et chat vocal viennent avec n’importe lequel de ces comptes :",
     "welcomeTitle": "Ajoutez un compte pour jouer",
-    "welcomeHint": "Le launcher a besoin d’un compte pour lancer le jeu. Choisissez où vous connecter — vous pourrez ajouter les autres plus tard et passer de l’un à l’autre à tout moment.",
+    "welcomeHint": "Il faut un compte pour lancer le jeu. Vous pourrez en ajouter d’autres plus tard.",
     "openProfile": "Ouvrir le profil",
     "identityInProfile": "Votre UUID et votre code ami se trouvent dans le profil.",
     "gameName": {
@@ -198,7 +198,7 @@
       "reset": "Rétablir le pseudo {{provider}}",
       "resetAction": "Rétablir",
       "resetConfirm": "Votre pseudo redeviendra {{nickname}}. Vous pourrez le changer à nouveau dans 30 jours.",
-      "managedByProvider": "Ce pseudo est défini par {{provider}}, et les serveurs le vérifient là-bas. Changez-le sur le site de {{provider}} — le launcher le récupérera au prochain renouvellement de la session.",
+      "managedByProvider": "Ce pseudo est défini par {{provider}}. Changez-le sur le site de {{provider}} — le launcher le récupérera au prochain renouvellement de la session.",
       "openProviderSite": "Changer sur {{provider}}",
       "dialogTitle": "Nouveau pseudo",
       "dialogHint": "Il est affiché sur les serveurs, à vos amis et sur le site. Le compte reste lié à Discord : amis, succès, skins et progression sur les serveurs sont conservés.",
@@ -3689,7 +3689,7 @@
     "deepLinkNoAccount": "Choisissez un compte Microsoft ou Discord pour prendre ce skin",
     "deepLinkPlain": "Les comptes hors ligne ne peuvent pas appliquer les skins du catalogue — connectez-vous avec Microsoft ou Discord",
     "deepLinkElyby": "ely.by gère les skins sur son propre site, les skins du catalogue ne peuvent donc pas être appliqués à un compte ely.by",
-    "elybyReadOnly": "ely.by n’a pas d’API publique pour envoyer des skins, l’application, la réinitialisation et la génération sont donc indisponibles ici. Changez de skin sur le site ely.by — le launcher l’affichera automatiquement.",
+    "elybyReadOnly": "Le skin d’un compte ely.by se change uniquement sur le site ely.by — le launcher affichera le nouveau tout seul.",
     "elybyOpenSite": "Ouvrir ely.by",
     "errors": {
       "skin_file_missing": "Le fichier du skin est introuvable",
@@ -3793,9 +3793,9 @@
     "removedFromGallery": "Retiré de la galerie",
     "deleteCapeConfirm": "La cape « {{name}} » sera supprimée du launcher avec son fichier.",
     "catalogLinkError": "Ce skin n’est plus dans le catalogue",
-    "littleskinReadOnly": "Les skins et capes d’un compte LittleSkin se changent sur littleskin.cn, l’application, la réinitialisation et la génération sont donc indisponibles ici. Le launcher affiche le skin défini là-bas.",
+    "littleskinReadOnly": "Le skin d’un compte LittleSkin se change uniquement sur littleskin.cn — le launcher affichera le nouveau tout seul.",
     "littleskinOpenSite": "Ouvrir littleskin.cn",
-    "yggdrasilReadOnly": "Les skins et capes de ce compte se modifient sur le site de son serveur, donc l’application, la réinitialisation et la génération ne sont pas disponibles ici. Le launcher affiche le skin défini là-bas.",
+    "yggdrasilReadOnly": "Le skin de ce compte se change uniquement sur le site de son serveur — le launcher affichera le nouveau tout seul.",
     "yggdrasilOpenSite": "Ouvrir le site du serveur",
     "deepLinkLittleskin": "LittleSkin gère les skins sur son propre site, les skins du catalogue ne peuvent donc pas être appliqués à un compte LittleSkin",
     "deepLinkYggdrasil": "Les skins de ce compte sont gérés sur le site de son serveur, les skins du catalogue ne peuvent donc pas y être appliqués",
@@ -5028,7 +5028,7 @@
     "thoughts": "Raisonnement",
     "placeholder": "Posez une question sur vos instances, vos mods ou un plantage…",
     "emptyTitle": "Que dois-je regarder ?",
-    "emptyHint": "Demandez avec vos propres mots — par exemple : quelles instances ai-je, pourquoi mon modpack a planté, ou trouvez des mods d’optimisation pour Fabric 1.20.1.",
+    "emptyHint": "Par exemple : quelles instances ai-je, pourquoi mon modpack a planté, qu’est-ce qui accélère Fabric 1.20.1.",
     "emptyContext": "Voit {{instances}} et {{tools}} de ce launcher",
     "blocked": {
       "noAccountShort": "connexion requise",
@@ -5055,11 +5055,11 @@
       },
       "emptyTurnWithTools": {
         "title": "Le modèle n’a rien dit",
-        "hint": "Il a terminé son tour sans texte et sans rien appeler. Reposez la question ou choisissez un autre modèle."
+        "hint": "Le modèle a répondu par un tour vide — il ne sait sans doute pas appeler d’outils. Choisissez-en un autre."
       },
       "emptyTurnMidRun": {
         "title": "Le modèle s’est arrêté en pleine tâche",
-        "hint": "Il avait déjà appelé un outil, puis a terminé un tour à vide. Reposez la question ou choisissez un modèle qui gère mieux les longues chaînes d’outils."
+        "hint": "Le modèle a interrompu la chaîne par un tour vide. Reposez la question ou choisissez un modèle plus puissant."
       },
       "auth": {
         "title": "Le fournisseur n’a pas accepté la clé",
@@ -5079,7 +5079,7 @@
       },
       "noTools": {
         "title": "Ce modèle ne sait pas utiliser d’outils",
-        "hint": "Il peut discuter, mais ne peut ni regarder vos instances ni rien modifier. Choisissez un modèle qui prend en charge l’appel d’outils."
+        "hint": "Il peut seulement répondre et ne voit pas vos instances. Choisissez un modèle qui prend en charge les outils."
       },
       "context": {
         "title": "Le chat ne tient plus dans le modèle",
@@ -5115,7 +5115,7 @@
       },
       "supportersOnly": {
         "title": "Grubie est réservé aux soutiens du projet",
-        "hint": "L’assistant intégré est disponible pour ceux qui ont soutenu Grubie Launcher. Connectez votre propre clé d’IA : elle n’a pas de limite."
+        "hint": "L’assistant intégré est réservé aux soutiens du projet. Votre propre clé d’IA fonctionne sans limite."
       }
     },
     "permission": {
@@ -5220,7 +5220,7 @@
       "modelManual": "Saisir manuellement",
       "modelFromList": "Choisir dans la liste",
       "noTools": "sans outils",
-      "noToolsWarning": "Ce modèle ne prend pas en charge l’appel d’outils, l’agent ne pourra donc rien faire dans le launcher.",
+      "noToolsWarning": "Ce modèle ne prend pas en charge les outils — l’assistant ne pourra rien faire dans le launcher.",
       "test": "Vérifier",
       "testing": "Vérification…",
       "testOk": "Connexion correcte, {{count}} modèles disponibles",
@@ -5246,7 +5246,7 @@
         "model": "Choisissez un modèle par défaut"
       },
       "loadFailed": "Impossible de lire la liste des fournisseurs",
-      "loadFailedHint": "Le launcher n’a pas pu lire ai-providers.json. Vos fournisseurs sont toujours là — réessayez et vérifiez que le fichier est lisible.",
+      "loadFailedHint": "Impossible de lire ai-providers.json. Vos fournisseurs ne sont pas supprimés — réessayez.",
       "deleteFailed": "Le fournisseur n’a pas été supprimé",
       "selectFailed": "Le fournisseur n’a pas été changé",
       "builtinHint": "Intégré au launcher · sans clé · pour les soutiens",

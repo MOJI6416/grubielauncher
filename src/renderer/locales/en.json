@@ -88,7 +88,7 @@
     "removeFailed": "The account was not removed",
     "switchFailed": "Could not switch the account",
     "loadFailedTitle": "Could not read the account list",
-    "loadFailedHint": "accounts.json is unreadable, so the saved accounts are not shown. Nothing has been deleted — repeat the read once the file is available again.",
+    "loadFailedHint": "accounts.json can’t be read. Your accounts are not deleted — try again once the file is available.",
     "uuid": "UUID",
     "friendCode": "Friend code",
     "capabilities": "What this account gives",
@@ -164,9 +164,9 @@
       "provider": "The problem is on the provider side — try again in a few minutes.",
       "unknown": "Try again; if it repeats, copy the code and send it to support.",
       "cancelled": "Start the sign-in again when you are ready.",
-      "noMinecraft": "Signing in with Microsoft works only with a purchased game. Without it, pick Ely.by, Discord or an offline account in “Add account”. If you own the game, check that you chose the right Microsoft account and set a profile name on minecraft.net.",
+      "noMinecraft": "If you own the game, check the Microsoft account and the profile name on minecraft.net. If not, sign in with Ely.by, Discord or an offline account.",
       "xboxProfile": "Sign in to xbox.com with this account, create a free profile and try again.",
-      "childAccount": "An adult needs to add the account to a Microsoft family group and allow it to play, then try again. Until then you can sign in with Ely.by, Discord or an offline account.",
+      "childAccount": "An adult has to allow the game in a Microsoft family group. Until then, sign in with Ely.by, Discord or an offline account.",
       "xboxBanned": "The launcher cannot lift the block. Sign in with another Microsoft account, Ely.by, Discord or an offline account.",
       "xboxRegion": "Sign in with Ely.by, Discord or an offline account."
     },
@@ -182,9 +182,9 @@
     },
     "longNicknameOffline": "The nickname is longer than 16 characters or uses unsupported characters — the game will refuse it. Remove this account and create a new one with a shorter nickname.",
     "upgradeTitle": "Switch to a full account",
-    "upgradeHint": "An offline account plays in singleplayer, over LAN and on servers that don’t check the license. Servers with a license check need Microsoft; skins, friends and voice come with any of these accounts:",
+    "upgradeHint": "Servers with a license check need Microsoft. Skins, friends and voice come with any of these accounts:",
     "welcomeTitle": "Add an account to play",
-    "welcomeHint": "The launcher needs one account to start the game. Pick where you sign in — you can add the rest later and switch between them at any time.",
+    "welcomeHint": "You need one account to start the game. You can add more later.",
     "openProfile": "Open profile",
     "identityInProfile": "Your UUID and friend code live in the profile.",
     "gameName": {
@@ -198,7 +198,7 @@
       "reset": "Restore the {{provider}} nickname",
       "resetAction": "Restore",
       "resetConfirm": "Your nickname will be {{nickname}} again. You can change it again in 30 days.",
-      "managedByProvider": "{{provider}} sets this nickname, and servers check it there. Change it on the {{provider}} website — the launcher picks it up the next time the session is renewed.",
+      "managedByProvider": "{{provider}} sets this nickname. Change it on the {{provider}} website — the launcher picks it up at the next session renewal.",
       "openProviderSite": "Change on {{provider}}",
       "dialogTitle": "New nickname",
       "dialogHint": "It is shown on servers, to friends and on the website. The account stays linked to Discord, so friends, achievements, skins and progress on servers are kept.",
@@ -3654,7 +3654,7 @@
     "deepLinkNoAccount": "Select a Microsoft or Discord account to take this skin",
     "deepLinkPlain": "Offline accounts can't apply catalog skins — sign in with Microsoft or Discord",
     "deepLinkElyby": "ely.by manages skins on its own site, so catalog skins can't be applied to an ely.by account",
-    "elybyReadOnly": "ely.by has no public API for uploading skins, so applying, resetting and generating are unavailable here. Change your skin on the ely.by website — the launcher will show it automatically.",
+    "elybyReadOnly": "An ely.by account’s skin can only be changed on the ely.by website — the launcher will show the new one by itself.",
     "elybyOpenSite": "Open ely.by",
     "errors": {
       "skin_file_missing": "The skin file was not found",
@@ -3758,9 +3758,9 @@
     "removedFromGallery": "Removed from the gallery",
     "deleteCapeConfirm": "The cape \"{{name}}\" will be deleted from the launcher along with its file.",
     "catalogLinkError": "This skin is no longer in the catalog",
-    "littleskinReadOnly": "Skins and capes of a LittleSkin account are changed on littleskin.cn, so applying, resetting and generating are unavailable here. The launcher shows the skin that is set there.",
+    "littleskinReadOnly": "A LittleSkin account’s skin can only be changed on littleskin.cn — the launcher will show the new one by itself.",
     "littleskinOpenSite": "Open littleskin.cn",
-    "yggdrasilReadOnly": "Skins and capes of this account are changed on its server's site, so applying, resetting and generating are unavailable here. The launcher shows the skin that is set there.",
+    "yggdrasilReadOnly": "This account’s skin can only be changed on its server’s website — the launcher will show the new one by itself.",
     "yggdrasilOpenSite": "Open the server's site",
     "deepLinkLittleskin": "LittleSkin manages skins on its own site, so catalog skins can't be applied to a LittleSkin account",
     "deepLinkYggdrasil": "This account's skins are managed on its server's site, so catalog skins can't be applied to it",
@@ -4980,7 +4980,7 @@
     "thoughts": "Reasoning",
     "placeholder": "Ask about your instances, mods or a crash…",
     "emptyTitle": "What should I look at?",
-    "emptyHint": "Ask in plain words — for example: what instances do I have, why did my modpack crash, or find optimization mods for 1.20.1 Fabric.",
+    "emptyHint": "For example: what instances do I have, why did my modpack crash, what will speed up 1.20.1 Fabric.",
     "emptyContext": "Sees {{instances}} and {{tools}} of this launcher",
     "blocked": {
       "noAccountShort": "sign in required",
@@ -5007,11 +5007,11 @@
       },
       "emptyTurnWithTools": {
         "title": "The model said nothing",
-        "hint": "It finished the turn without text and without calling anything. Ask again or pick another model."
+        "hint": "The model replied with an empty turn — it probably can’t call tools. Pick another one."
       },
       "emptyTurnMidRun": {
         "title": "The model stopped mid-task",
-        "hint": "It had already called a tool, then finished a turn empty. Ask again, or pick a model that handles long tool chains better."
+        "hint": "The model broke off the chain with an empty turn. Ask again or pick a stronger model."
       },
       "auth": {
         "title": "The provider did not accept the key",
@@ -5031,7 +5031,7 @@
       },
       "noTools": {
         "title": "This model cannot use tools",
-        "hint": "It can talk, but it cannot look at your instances or change anything. Pick a model that supports tool calling."
+        "hint": "It can only reply and can’t see your instances. Pick a model with tool support."
       },
       "context": {
         "title": "The chat no longer fits the model",
@@ -5067,7 +5067,7 @@
       },
       "supportersOnly": {
         "title": "Grubie is for the project's supporters",
-        "hint": "The built-in assistant is available to those who supported Grubie Launcher. Connect your own AI key — it has no limits."
+        "hint": "The built-in assistant is for project supporters. Your own AI key works without limits."
       }
     },
     "permission": {
@@ -5172,7 +5172,7 @@
       "modelManual": "Enter manually",
       "modelFromList": "Pick from the list",
       "noTools": "no tools",
-      "noToolsWarning": "This model does not support tool calling, so the agent will not be able to do anything in the launcher.",
+      "noToolsWarning": "This model doesn’t support tools — the assistant won’t be able to do anything in the launcher.",
       "test": "Check",
       "testing": "Checking…",
       "testOk": "Connection is fine, {{count}} models available",
@@ -5198,7 +5198,7 @@
         "model": "Pick a default model"
       },
       "loadFailed": "Could not read the provider list",
-      "loadFailedHint": "The launcher failed to read ai-providers.json. Your providers are still there — retry, and check that the file is readable.",
+      "loadFailedHint": "ai-providers.json can’t be read. Your providers are not deleted — try again.",
       "deleteFailed": "The provider was not deleted",
       "selectFailed": "The provider was not switched",
       "builtinHint": "Built into the launcher · no key · for supporters",

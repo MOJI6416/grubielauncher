@@ -88,7 +88,7 @@
     "removeFailed": "Hesap kaldırılmadı",
     "switchFailed": "Hesap değiştirilemedi",
     "loadFailedTitle": "Hesap listesi okunamadı",
-    "loadFailedHint": "accounts.json okunamıyor, bu yüzden kayıtlı hesaplar gösterilmiyor. Hiçbir şey silinmedi — dosya yeniden erişilebilir olunca okumayı tekrarlayın.",
+    "loadFailedHint": "accounts.json okunamıyor. Hesaplarınız silinmedi; dosya erişilebilir olduğunda yeniden deneyin.",
     "uuid": "UUID",
     "friendCode": "Arkadaş kodu",
     "capabilities": "Bu hesap neler sağlar",
@@ -164,9 +164,9 @@
       "provider": "Sorun sağlayıcı tarafında — birkaç dakika sonra tekrar deneyin.",
       "unknown": "Tekrar deneyin; sorun sürerse kodu kopyalayıp desteğe gönderin.",
       "cancelled": "Hazır olduğunuzda girişi yeniden başlatın.",
-      "noMinecraft": "Microsoft ile giriş yalnızca satın alınmış oyunla çalışır. Oyun yoksa “Hesap ekle” bölümünden Ely.by, Discord veya çevrim dışı hesap seçin. Oyuna sahipseniz doğru Microsoft hesabını seçtiğinizi ve minecraft.net’te bir profil adı belirlediğinizi kontrol edin.",
+      "noMinecraft": "Oyunu satın aldıysanız Microsoft hesabını ve minecraft.net’teki profil adını kontrol edin. Almadıysanız Ely.by, Discord veya çevrim dışı hesapla giriş yapın.",
       "xboxProfile": "Bu hesapla xbox.com’a giriş yapın, ücretsiz bir profil oluşturun ve tekrar deneyin.",
-      "childAccount": "Bir yetişkinin hesabı bir Microsoft aile grubuna ekleyip oynamaya izin vermesi gerekir; ardından tekrar deneyin. O zamana kadar Ely.by, Discord veya çevrim dışı hesapla giriş yapabilirsiniz.",
+      "childAccount": "Bir yetişkinin Microsoft aile grubunda oynamaya izin vermesi gerekir. O zamana kadar Ely.by, Discord veya çevrim dışı hesapla giriş yapın.",
       "xboxBanned": "Başlatıcı engeli kaldıramaz. Başka bir Microsoft hesabıyla, Ely.by, Discord veya çevrim dışı hesapla giriş yapın.",
       "xboxRegion": "Ely.by, Discord veya çevrim dışı hesapla giriş yapın."
     },
@@ -182,9 +182,9 @@
     },
     "longNicknameOffline": "Kullanıcı adı 16 karakterden uzun ya da desteklenmeyen karakterler içeriyor — oyun bunu kabul etmeyecek. Bu hesabı kaldırıp daha kısa bir kullanıcı adıyla yenisini oluşturun.",
     "upgradeTitle": "Tam hesaba geçiş",
-    "upgradeHint": "Çevrim dışı hesap tek oyunculu modda, LAN’da ve lisans denetimi yapmayan sunucularda oynar. Lisans denetimi olan sunucular için Microsoft gerekir; skinler, arkadaşlar ve sesli sohbet bu hesapların hepsinde vardır:",
+    "upgradeHint": "Lisans denetimi olan sunucular için Microsoft gerekir. Skinler, arkadaşlar ve sesli sohbet bu hesapların hepsinde vardır:",
     "welcomeTitle": "Oynamak için hesap ekleyin",
-    "welcomeHint": "Başlatıcının oyunu başlatmak için bir hesaba ihtiyacı var. Nereden giriş yapacağınızı seçin — diğerlerini sonra ekleyebilir ve istediğiniz zaman aralarında geçiş yapabilirsiniz.",
+    "welcomeHint": "Oyunu başlatmak için bir hesap gerekir. Diğerlerini sonra ekleyebilirsiniz.",
     "openProfile": "Profili aç",
     "identityInProfile": "UUID’niz ve arkadaş kodunuz profilde yer alır.",
     "gameName": {
@@ -198,7 +198,7 @@
       "reset": "{{provider}} kullanıcı adını geri yükle",
       "resetAction": "Geri yükle",
       "resetConfirm": "Kullanıcı adınız yeniden {{nickname}} olacak. 30 gün sonra tekrar değiştirebilirsiniz.",
-      "managedByProvider": "Bu kullanıcı adını {{provider}} belirler ve sunucular onu orada kontrol eder. Adı {{provider}} web sitesinde değiştirin — başlatıcı, oturum bir sonraki yenilendiğinde yeni adı alır.",
+      "managedByProvider": "Bu kullanıcı adını {{provider}} belirler. Adı {{provider}} web sitesinde değiştirin — başlatıcı, oturum bir sonraki yenilendiğinde yeni adı alır.",
       "openProviderSite": "{{provider}} sitesinde değiştir",
       "dialogTitle": "Yeni kullanıcı adı",
       "dialogHint": "Sunucularda, arkadaşlara ve web sitesinde gösterilir. Hesap Discord’a bağlı kalır; arkadaşlar, başarımlar, skinler ve sunuculardaki ilerleme korunur.",
@@ -3654,7 +3654,7 @@
     "deepLinkNoAccount": "Bu skini almak için bir Microsoft veya Discord hesabı seçin",
     "deepLinkPlain": "Çevrim dışı hesaplar katalog skinlerini uygulayamaz — Microsoft veya Discord ile giriş yapın",
     "deepLinkElyby": "ely.by skinleri kendi sitesinde yönetir, bu yüzden katalog skinleri ely.by hesabına uygulanamaz",
-    "elybyReadOnly": "ely.by’ın skin yüklemek için herkese açık bir API’si yok, bu yüzden uygulama, sıfırlama ve oluşturma burada kullanılamaz. Skininizi ely.by web sitesinden değiştirin — başlatıcı onu otomatik olarak gösterir.",
+    "elybyReadOnly": "ely.by hesabının skini yalnızca ely.by web sitesinden değiştirilir; başlatıcı yenisini kendisi gösterir.",
     "elybyOpenSite": "ely.by’ı aç",
     "errors": {
       "skin_file_missing": "Skin dosyası bulunamadı",
@@ -3758,9 +3758,9 @@
     "removedFromGallery": "Galeriden kaldırıldı",
     "deleteCapeConfirm": "“{{name}}” pelerini dosyasıyla birlikte başlatıcıdan silinecek.",
     "catalogLinkError": "Bu skin artık katalogda değil",
-    "littleskinReadOnly": "LittleSkin hesabının skinleri ve pelerinleri littleskin.cn sitesinde değiştirilir, bu yüzden uygulama, sıfırlama ve oluşturma burada kullanılamaz. Başlatıcı orada ayarlanan skini gösterir.",
+    "littleskinReadOnly": "LittleSkin hesabının skini yalnızca littleskin.cn’de değiştirilir; başlatıcı yenisini kendisi gösterir.",
     "littleskinOpenSite": "littleskin.cn sitesini aç",
-    "yggdrasilReadOnly": "Bu hesabın skinleri ve pelerinleri sunucusunun sitesinde değiştirilir, bu yüzden uygulama, sıfırlama ve oluşturma burada kullanılamaz. Başlatıcı orada ayarlanan skini gösterir.",
+    "yggdrasilReadOnly": "Bu hesabın skini yalnızca sunucusunun web sitesinden değiştirilir; başlatıcı yenisini kendisi gösterir.",
     "yggdrasilOpenSite": "Sunucunun sitesini aç",
     "deepLinkLittleskin": "LittleSkin skinleri kendi sitesinde yönetir, bu yüzden katalog skinleri LittleSkin hesabına uygulanamaz",
     "deepLinkYggdrasil": "Bu hesabın skinleri sunucusunun sitesinde yönetilir, bu yüzden katalogdaki skinler ona uygulanamaz",
@@ -4980,7 +4980,7 @@
     "thoughts": "Akıl yürütme",
     "placeholder": "Kurulumlarınız, modlarınız veya bir çökme hakkında sorun…",
     "emptyTitle": "Neye bakayım?",
-    "emptyHint": "Sade bir dille sorun — örneğin: hangi kurulumlarım var, mod paketim neden çöktü veya 1.20.1 Fabric için optimizasyon modları bul.",
+    "emptyHint": "Örneğin: hangi kurulumlarım var, mod paketim neden çöktü, 1.20.1 Fabric’i ne hızlandırır.",
     "emptyContext": "Bu başlatıcının {{instances}} ve {{tools}} görebiliyor",
     "blocked": {
       "noAccountShort": "giriş gerekli",
@@ -5007,11 +5007,11 @@
       },
       "emptyTurnWithTools": {
         "title": "Model hiçbir şey söylemedi",
-        "hint": "Turu metin olmadan ve hiçbir şey çağırmadan bitirdi. Tekrar sorun veya başka bir model seçin."
+        "hint": "Model boş bir turla yanıt verdi; büyük olasılıkla araç çağıramıyor. Başka bir model seçin."
       },
       "emptyTurnMidRun": {
         "title": "Model görevin ortasında durdu",
-        "hint": "Zaten bir araç çağırmıştı, sonra bir turu boş bitirdi. Tekrar sorun veya uzun araç zincirlerini daha iyi kaldıran bir model seçin."
+        "hint": "Model zinciri boş bir turla kesti. Yeniden sorun veya daha güçlü bir model seçin."
       },
       "auth": {
         "title": "Sağlayıcı anahtarı kabul etmedi",
@@ -5031,7 +5031,7 @@
       },
       "noTools": {
         "title": "Bu model araç kullanamıyor",
-        "hint": "Konuşabilir, ancak kurulumlarınıza bakamaz veya bir şey değiştiremez. Araç çağırmayı destekleyen bir model seçin."
+        "hint": "Yalnızca yanıt verebilir, kurulumlarınızı göremez. Araç destekleyen bir model seçin."
       },
       "context": {
         "title": "Sohbet artık modele sığmıyor",
@@ -5067,7 +5067,7 @@
       },
       "supportersOnly": {
         "title": "Grubie, projeyi destekleyenler içindir",
-        "hint": "Yerleşik asistan, Grubie Launcher’ı destekleyenlere açıktır. Kendi yapay zekâ anahtarınızı bağlayın; onun sınırı yoktur."
+        "hint": "Yerleşik asistan projeyi destekleyenler içindir. Kendi yapay zekâ anahtarınız sınırsız çalışır."
       }
     },
     "permission": {
@@ -5172,7 +5172,7 @@
       "modelManual": "Elle gir",
       "modelFromList": "Listeden seç",
       "noTools": "araç yok",
-      "noToolsWarning": "Bu model araç çağırmayı desteklemiyor, bu yüzden ajan başlatıcıda hiçbir şey yapamayacak.",
+      "noToolsWarning": "Model araçları desteklemiyor; asistan başlatıcıda hiçbir şey yapamaz.",
       "test": "Denetle",
       "testing": "Denetleniyor…",
       "testOk": "Bağlantı sorunsuz, {{count}} model kullanılabilir",
@@ -5198,7 +5198,7 @@
         "model": "Varsayılan bir model seçin"
       },
       "loadFailed": "Sağlayıcı listesi okunamadı",
-      "loadFailedHint": "Başlatıcı ai-providers.json dosyasını okuyamadı. Sağlayıcılarınız hâlâ yerinde — yeniden deneyin ve dosyanın okunabilir olduğunu kontrol edin.",
+      "loadFailedHint": "ai-providers.json okunamıyor. Sağlayıcılarınız silinmedi; yeniden deneyin.",
       "deleteFailed": "Sağlayıcı silinmedi",
       "selectFailed": "Sağlayıcı değiştirilmedi",
       "builtinHint": "Başlatıcıya yerleşik · anahtarsız · destekleyenler için",

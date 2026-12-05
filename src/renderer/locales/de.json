@@ -88,7 +88,7 @@
     "removeFailed": "Das Konto wurde nicht entfernt",
     "switchFailed": "Konto konnte nicht gewechselt werden",
     "loadFailedTitle": "Kontoliste konnte nicht gelesen werden",
-    "loadFailedHint": "accounts.json ist nicht lesbar, daher werden die gespeicherten Konten nicht angezeigt. Es wurde nichts gelöscht – lesen Sie erneut, sobald die Datei wieder verfügbar ist.",
+    "loadFailedHint": "accounts.json lässt sich nicht lesen. Ihre Konten sind nicht gelöscht – versuchen Sie es erneut, sobald die Datei verfügbar ist.",
     "uuid": "UUID",
     "friendCode": "Freundescode",
     "capabilities": "Was dieses Konto bietet",
@@ -164,9 +164,9 @@
       "provider": "Das Problem liegt beim Anbieter – versuchen Sie es in ein paar Minuten erneut.",
       "unknown": "Versuchen Sie es erneut; wenn es sich wiederholt, kopieren Sie den Code und senden Sie ihn an den Support.",
       "cancelled": "Starten Sie die Anmeldung erneut, wenn Sie bereit sind.",
-      "noMinecraft": "Die Anmeldung mit Microsoft funktioniert nur mit einem gekauften Spiel. Ohne Spiel wählen Sie unter „Konto hinzufügen“ Ely.by, Discord oder ein Offline-Konto. Wenn Sie das Spiel besitzen, prüfen Sie, ob Sie das richtige Microsoft-Konto gewählt und auf minecraft.net einen Profilnamen festgelegt haben.",
+      "noMinecraft": "Wenn Sie das Spiel besitzen, prüfen Sie das Microsoft-Konto und den Profilnamen auf minecraft.net. Sonst melden Sie sich mit Ely.by, Discord oder einem Offline-Konto an.",
       "xboxProfile": "Melden Sie sich mit diesem Konto auf xbox.com an, erstellen Sie ein kostenloses Profil und versuchen Sie es erneut.",
-      "childAccount": "Ein Erwachsener muss das Konto einer Microsoft-Familiengruppe hinzufügen und das Spielen erlauben; versuchen Sie es dann erneut. Bis dahin können Sie sich mit Ely.by, Discord oder einem Offline-Konto anmelden.",
+      "childAccount": "Ein Erwachsener muss das Spielen in einer Microsoft-Familiengruppe erlauben. Bis dahin können Sie sich mit Ely.by, Discord oder einem Offline-Konto anmelden.",
       "xboxBanned": "Der Launcher kann die Sperre nicht aufheben. Melden Sie sich mit einem anderen Microsoft-Konto, mit Ely.by, Discord oder einem Offline-Konto an.",
       "xboxRegion": "Melden Sie sich mit Ely.by, Discord oder einem Offline-Konto an."
     },
@@ -182,9 +182,9 @@
     },
     "longNicknameOffline": "Der Spielername ist länger als 16 Zeichen oder enthält nicht unterstützte Zeichen – das Spiel lehnt ihn ab. Entfernen Sie dieses Konto und erstellen Sie ein neues mit einem kürzeren Spielernamen.",
     "upgradeTitle": "Zu einem vollwertigen Konto wechseln",
-    "upgradeHint": "Ein Offline-Konto spielt im Einzelspielermodus, im LAN und auf Servern ohne Lizenzprüfung. Für Server mit Lizenzprüfung brauchen Sie Microsoft; Skins, Freunde und Sprachchat gibt es mit jedem dieser Konten:",
+    "upgradeHint": "Server mit Lizenzprüfung brauchen Microsoft. Skins, Freunde und Sprachchat gibt es mit jedem dieser Konten:",
     "welcomeTitle": "Konto hinzufügen und losspielen",
-    "welcomeHint": "Der Launcher braucht ein Konto, um das Spiel zu starten. Wählen Sie, wo Sie sich anmelden – die übrigen können Sie später hinzufügen und jederzeit zwischen ihnen wechseln.",
+    "welcomeHint": "Zum Starten des Spiels brauchen Sie ein Konto. Weitere können Sie später hinzufügen.",
     "openProfile": "Profil öffnen",
     "identityInProfile": "Ihre UUID und Ihr Freundescode stehen im Profil.",
     "gameName": {
@@ -198,7 +198,7 @@
       "reset": "{{provider}}-Spielernamen wiederherstellen",
       "resetAction": "Wiederherstellen",
       "resetConfirm": "Ihr Spielername wird wieder {{nickname}}. Sie können ihn in 30 Tagen erneut ändern.",
-      "managedByProvider": "{{provider}} legt diesen Spielernamen fest, und Server prüfen ihn dort. Ändern Sie ihn auf der Website von {{provider}} – der Launcher übernimmt ihn bei der nächsten Sitzungsverlängerung.",
+      "managedByProvider": "{{provider}} legt diesen Spielernamen fest. Ändern Sie ihn auf der Website von {{provider}} – der Launcher übernimmt ihn bei der nächsten Sitzungsverlängerung.",
       "openProviderSite": "Bei {{provider}} ändern",
       "dialogTitle": "Neuer Spielername",
       "dialogHint": "Er wird auf Servern, bei Freunden und auf der Website angezeigt. Das Konto bleibt mit Discord verknüpft, daher bleiben Freunde, Erfolge, Skins und Fortschritt auf Servern erhalten.",
@@ -3654,7 +3654,7 @@
     "deepLinkNoAccount": "Wählen Sie ein Microsoft- oder Discord-Konto, um diesen Skin zu übernehmen",
     "deepLinkPlain": "Offline-Konten können keine Katalog-Skins anwenden – melden Sie sich mit Microsoft oder Discord an",
     "deepLinkElyby": "ely.by verwaltet Skins auf der eigenen Website, daher lassen sich Katalog-Skins nicht auf ein ely.by-Konto anwenden",
-    "elybyReadOnly": "ely.by hat keine öffentliche API zum Hochladen von Skins, daher sind Anwenden, Zurücksetzen und Erzeugen hier nicht verfügbar. Ändern Sie Ihren Skin auf der Website von ely.by – der Launcher zeigt ihn automatisch an.",
+    "elybyReadOnly": "Den Skin eines ely.by-Kontos ändern Sie nur auf der Website von ely.by – der Launcher zeigt den neuen von selbst an.",
     "elybyOpenSite": "ely.by öffnen",
     "errors": {
       "skin_file_missing": "Die Skin-Datei wurde nicht gefunden",
@@ -3758,9 +3758,9 @@
     "removedFromGallery": "Aus der Galerie entfernt",
     "deleteCapeConfirm": "Der Umhang „{{name}}“ wird samt Datei aus dem Launcher gelöscht.",
     "catalogLinkError": "Dieser Skin ist nicht mehr im Katalog",
-    "littleskinReadOnly": "Skins und Umhänge eines LittleSkin-Kontos werden auf littleskin.cn geändert, daher sind Anwenden, Zurücksetzen und Erzeugen hier nicht verfügbar. Der Launcher zeigt den dort eingestellten Skin.",
+    "littleskinReadOnly": "Den Skin eines LittleSkin-Kontos ändern Sie nur auf littleskin.cn – der Launcher zeigt den neuen von selbst an.",
     "littleskinOpenSite": "littleskin.cn öffnen",
-    "yggdrasilReadOnly": "Skins und Umhänge dieses Kontos werden auf der Seite seines Servers geändert, daher sind Anwenden, Zurücksetzen und Generieren hier nicht verfügbar. Der Launcher zeigt den dort eingestellten Skin.",
+    "yggdrasilReadOnly": "Den Skin dieses Kontos ändern Sie nur auf der Website seines Servers – der Launcher zeigt den neuen von selbst an.",
     "yggdrasilOpenSite": "Seite des Servers öffnen",
     "deepLinkLittleskin": "LittleSkin verwaltet Skins auf der eigenen Website, daher lassen sich Katalog-Skins nicht auf ein LittleSkin-Konto anwenden",
     "deepLinkYggdrasil": "Die Skins dieses Kontos werden auf der Seite seines Servers verwaltet, daher lassen sich Katalog-Skins nicht darauf anwenden",
@@ -4980,7 +4980,7 @@
     "thoughts": "Überlegungen",
     "placeholder": "Fragen Sie zu Instanzen, Mods oder einem Absturz…",
     "emptyTitle": "Was soll ich mir ansehen?",
-    "emptyHint": "Fragen Sie mit einfachen Worten – zum Beispiel: Welche Instanzen habe ich, warum ist mein Modpack abgestürzt, oder finde Optimierungs-Mods für 1.20.1 Fabric.",
+    "emptyHint": "Zum Beispiel: Welche Instanzen habe ich, warum ist mein Modpack abgestürzt, was beschleunigt 1.20.1 Fabric?",
     "emptyContext": "Sieht {{instances}} und {{tools}} dieses Launchers",
     "blocked": {
       "noAccountShort": "Anmeldung nötig",
@@ -5007,11 +5007,11 @@
       },
       "emptyTurnWithTools": {
         "title": "Das Modell hat nichts gesagt",
-        "hint": "Es hat den Zug ohne Text und ohne Aufruf beendet. Fragen Sie erneut oder wählen Sie ein anderes Modell."
+        "hint": "Das Modell hat leer geantwortet – vermutlich kann es keine Tools aufrufen. Wählen Sie ein anderes."
       },
       "emptyTurnMidRun": {
         "title": "Das Modell hat mitten in der Aufgabe aufgehört",
-        "hint": "Es hatte bereits ein Werkzeug aufgerufen und dann einen leeren Zug beendet. Fragen Sie erneut oder wählen Sie ein Modell, das lange Werkzeugketten besser beherrscht."
+        "hint": "Das Modell hat die Kette mit einer leeren Antwort abgebrochen. Fragen Sie erneut oder wählen Sie ein stärkeres Modell."
       },
       "auth": {
         "title": "Der Anbieter hat den Schlüssel nicht akzeptiert",
@@ -5031,7 +5031,7 @@
       },
       "noTools": {
         "title": "Dieses Modell kann keine Werkzeuge nutzen",
-        "hint": "Es kann reden, aber weder Ihre Instanzen ansehen noch etwas ändern. Wählen Sie ein Modell, das Tool Calling unterstützt."
+        "hint": "Es kann nur antworten und sieht Ihre Instanzen nicht. Wählen Sie ein Modell mit Tool-Unterstützung."
       },
       "context": {
         "title": "Der Chat passt nicht mehr ins Modell",
@@ -5067,7 +5067,7 @@
       },
       "supportersOnly": {
         "title": "Grubie ist für Unterstützer des Projekts",
-        "hint": "Der eingebaute Assistent steht allen zur Verfügung, die Grubie Launcher unterstützt haben. Verbinden Sie Ihren eigenen KI-Schlüssel – er hat kein Limit."
+        "hint": "Der eingebaute Assistent ist für Unterstützer des Projekts. Ein eigener KI-Schlüssel funktioniert ohne Limit."
       }
     },
     "permission": {
@@ -5172,7 +5172,7 @@
       "modelManual": "Manuell eingeben",
       "modelFromList": "Aus der Liste wählen",
       "noTools": "ohne Werkzeuge",
-      "noToolsWarning": "Dieses Modell unterstützt kein Tool Calling, daher kann der Agent im Launcher nichts tun.",
+      "noToolsWarning": "Das Modell unterstützt keine Tools – der Assistent kann im Launcher nichts tun.",
       "test": "Prüfen",
       "testing": "Wird geprüft…",
       "testOk": "Verbindung in Ordnung, {{count}} Modelle verfügbar",
@@ -5198,7 +5198,7 @@
         "model": "Standardmodell wählen"
       },
       "loadFailed": "Anbieterliste konnte nicht gelesen werden",
-      "loadFailedHint": "Der Launcher konnte ai-providers.json nicht lesen. Ihre Anbieter sind noch da – versuchen Sie es erneut und prüfen Sie, ob die Datei lesbar ist.",
+      "loadFailedHint": "ai-providers.json lässt sich nicht lesen. Ihre Anbieter sind nicht gelöscht – versuchen Sie es erneut.",
       "deleteFailed": "Der Anbieter wurde nicht gelöscht",
       "selectFailed": "Der Anbieter wurde nicht gewechselt",
       "builtinHint": "Im Launcher eingebaut · ohne Schlüssel · für Unterstützer",
