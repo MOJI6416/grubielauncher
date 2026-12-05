@@ -22,7 +22,6 @@ import { FormErrorMessage } from "@/components/ui/form-error-message";
 import { formatDate } from "@renderer/utilities/date";
 import { NICKNAME_MAX, validateOfflineNickname } from "./nickname";
 import { nicknameAccountId } from "./gameName";
-import { Hint } from "@renderer/components/Hint";
 import { countFeature } from "@renderer/features/usage/usage";
 
 const CHECK_DELAY_MS = 400;
@@ -166,21 +165,10 @@ export function ChangeNicknameDialog({
 
   return (
     <Dialog open onOpenChange={(open) => !open && !pending && onClose()}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader className="min-w-0">
-          <DialogTitle className="flex min-w-0 items-center gap-2">
-            <PenLine className="size-5 shrink-0" />
-            <Hint
-              content={t("accounts.gameName.dialogTitle")}
-              variant="text"
-              truncatedOnly
-            >
-              <span className="truncate">
-                {t("accounts.gameName.dialogTitle")}
-              </span>
-            </Hint>
-          </DialogTitle>
-          <DialogDescription className="leading-relaxed">
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{t("accounts.gameName.dialogTitle")}</DialogTitle>
+          <DialogDescription>
             {t("accounts.gameName.dialogHint")}
           </DialogDescription>
         </DialogHeader>
@@ -213,9 +201,7 @@ export function ChangeNicknameDialog({
               <p
                 id="game-nickname-status"
                 className={`mt-1 flex min-h-5 items-center gap-1.5 text-xs ${
-                  message?.tone === "success"
-                    ? "text-success"
-                    : "text-muted-foreground"
+                  message?.tone === "success" ? "text-success" : "text-faint"
                 }`}
                 aria-live="polite"
               >
@@ -228,13 +214,13 @@ export function ChangeNicknameDialog({
             )}
           </div>
 
-          <ul className="grid gap-2 rounded-lg border border-warning/35 bg-warning/10 p-3 text-xs leading-relaxed text-muted-foreground">
+          <ul className="grid gap-1.5 text-xs text-muted-foreground">
             {[
               t("accounts.gameName.cooldownWarning"),
               t("accounts.gameName.offlineServersWarning"),
               ...(isRunning ? [t("accounts.gameName.restartGame")] : []),
             ].map((line) => (
-              <li key={line} className="flex items-start gap-2">
+              <li key={line} className="flex items-start gap-1.5">
                 <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-warning" />
                 <span>{line}</span>
               </li>
@@ -244,18 +230,14 @@ export function ChangeNicknameDialog({
           <DialogFooter>
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               disabled={pending}
               onClick={onClose}
             >
               {t("common.cancel")}
             </Button>
             <Button type="submit" disabled={!canSubmit}>
-              {pending ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <PenLine className="size-4" />
-              )}
+              {pending ? <Loader2 className="animate-spin" /> : <PenLine />}
               {t("accounts.gameName.save")}
             </Button>
           </DialogFooter>

@@ -94,7 +94,7 @@ export function TagsInput({
         <PopoverAnchor asChild>
           <div
             className={cn(
-              "flex min-h-9 flex-wrap items-center gap-1 rounded-lg border border-border bg-surface-2 p-1.5 transition-colors focus-within:border-ring",
+              "flex min-h-9 flex-wrap items-center gap-1 rounded-lg border border-input bg-background p-1.5 transition-[color,box-shadow,border-color] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 dark:bg-input/30",
               disabled && "opacity-60",
             )}
             onMouseDown={(event) => {
@@ -105,7 +105,7 @@ export function TagsInput({
             {value.map((tag) => (
               <span
                 key={tag}
-                className="flex h-6 items-center gap-1 rounded-full border border-border bg-surface-3 pr-1 pl-2 text-xs text-foreground"
+                className="flex h-6 items-center gap-1 rounded-lg bg-surface-3 pr-1 pl-2 text-xs text-foreground"
               >
                 <span>
                   <span className="text-faint">#</span>
@@ -118,7 +118,7 @@ export function TagsInput({
                     aria-label={t("tagsInput.remove")}
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={() => removeTag(tag)}
-                    className="grid size-4 place-items-center rounded-full text-faint transition-colors outline-none hover:bg-surface-1 hover:text-foreground focus-visible:text-foreground"
+                    className="grid size-4 place-items-center rounded-lg text-faint transition-colors outline-none hover:bg-surface-1 hover:text-foreground focus-visible:text-foreground"
                   >
                     <X className="size-3" />
                   </button>
@@ -183,7 +183,7 @@ export function TagsInput({
               {[64, 88, 72].map((width) => (
                 <Skeleton
                   key={width}
-                  className="h-6 rounded-full bg-surface-1"
+                  className="h-6 rounded-lg bg-surface-1"
                   style={{ width }}
                 />
               ))}
@@ -200,10 +200,10 @@ export function TagsInput({
                   }}
                   onMouseEnter={() => setActive(index)}
                   className={cn(
-                    "h-6 rounded-full border px-2 text-xs transition-colors outline-none",
+                    "h-6 rounded-lg px-2 text-xs transition-colors outline-none",
                     index === active
-                      ? "border-primary/45 bg-primary-soft-raised text-foreground"
-                      : "border-border text-muted-foreground hover:bg-surface-2",
+                      ? "bg-float-hover text-foreground"
+                      : "text-muted-foreground hover:bg-float-hover hover:text-foreground",
                   )}
                 >
                   <span className="text-faint">#</span>
@@ -217,11 +217,11 @@ export function TagsInput({
         </PopoverContent>
       </Popover>
 
-      <div className="flex items-center justify-between gap-2 text-2xs">
+      <div className="flex items-center justify-between gap-2 text-xs">
         <span className={cn(canAdd ? "text-faint" : "text-warning")}>
           {canAdd ? t("tagsInput.hint") : t("tagsInput.limitReached")}
         </span>
-        <span className="font-mono tabular-nums text-faint">
+        <span className="shrink-0 whitespace-nowrap text-faint tabular-nums">
           {value.length}/{max}
         </span>
       </div>

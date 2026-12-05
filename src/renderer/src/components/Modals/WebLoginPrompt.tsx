@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Check, Loader2, ShieldQuestion } from "@/components/icons";
+import { Loader2, TriangleAlert } from "@/components/icons";
 import {
   accountAtom,
   accountsAtom,
@@ -13,6 +13,8 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -29,6 +31,7 @@ import { Hint } from "@renderer/components/Hint";
 import { cn } from "@/lib/utils";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { countFeature } from "@renderer/features/usage/usage";
+import { onRadioKeyDown, radioFocusIndex } from "@renderer/utilities/radioKeys";
 
 const api = window.api;
 
@@ -84,6 +87,9 @@ export function WebLoginPrompt() {
   if (!requestId) return null;
 
   const code = webLoginCode(requestId);
+  const candidateKeys = candidates.map(accountKey);
+  const chosenKeyValue = chosenAccount ? accountKey(chosenAccount) : null;
+  const focusIndex = radioFocusIndex(candidateKeys, chosenKeyValue);
 
   const close = () => {
     setChosenKey(null);
@@ -152,9 +158,7 @@ export function WebLoginPrompt() {
       }}
     >
       <DialogContent
-        aria-describedby={undefined}
         showCloseButton={!isApproving && !isDeclining}
-        className="gap-0 overflow-hidden p-0 sm:max-w-md"
         onEscapeKeyDown={(event) => {
           if (isApproving || isDeclining) event.preventDefault();
         }}
@@ -162,143 +166,139 @@ export function WebLoginPrompt() {
           if (isApproving || isDeclining) event.preventDefault();
         }}
       >
-        <DialogHeader className="flex-row items-center gap-2 border-b border-border px-4 py-3 pr-12">
-          <ShieldQuestion className="size-4 shrink-0 text-faint" />
-          <Hint content={t("webLogin.title")} variant="text" truncatedOnly>
-            <DialogTitle className="min-w-0 flex-1 truncate text-sm">
-              {t("webLogin.title")}
-            </DialogTitle>
-          </Hint>
+        <DialogHeader>
+          <DialogTitle>{t("webLogin.title")}</DialogTitle>
+          <DialogDescription>{t("webLogin.bodyNoName")}</DialogDescription>
         </DialogHeader>
 
-        <div className="flex flex-col gap-3 p-4">
-          <p className="text-sm text-muted-foreground">
-            {t("webLogin.bodyNoName")}
-          </p>
+        {candidates.length > 1 ? (
+          <div className="flex flex-col gap-1.5">
+            <p className="text-xs font-medium text-muted-foreground">
+              {t("webLogin.selectAccount")}
+            </p>
 
-          {candidates.length > 1 ? (
-            <div className="flex flex-col gap-1.5">
-              <p className="text-2xs font-medium tracking-wide text-faint uppercase">
-                {t("webLogin.selectAccount")}
-              </p>
+            <ScrollArea className="max-h-40 rounded-xl bg-surface-2">
+              <div
+                role="radiogroup"
+                aria-label={t("webLogin.selectAccount")}
+                className="flex flex-col gap-0.5 p-1"
+                onKeyDown={(event) =>
+                  onRadioKeyDown(
+                    event,
+                    candidateKeys,
+                    chosenKeyValue,
+                    setChosenKey,
+                    candidateKeys.map(() => !isApproving && !isDeclining),
+                  )
+                }
+              >
+                {candidates.map((entry, index) => {
+                  const key = accountKey(entry);
+                  const isChosen = key === chosenKeyValue;
 
-              <ScrollArea className="max-h-40 rounded-lg border border-border bg-surface-1">
-                <div
-                  role="radiogroup"
-                  aria-label={t("webLogin.selectAccount")}
-                  className="flex flex-col gap-1 p-1.5"
-                >
-                  {candidates.map((entry) => {
-                    const key = accountKey(entry);
-                    const isChosen =
-                      !!chosenAccount && accountKey(chosenAccount) === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      role="radio"
+                      aria-checked={isChosen}
+                      tabIndex={index === focusIndex ? 0 : -1}
+                      disabled={isApproving || isDeclining}
+                      className={cn(
+                        "flex h-12 min-w-0 items-center gap-2.5 rounded-lg px-2 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+                        isChosen ? "bg-row-selected" : "hover:bg-row-hover",
+                      )}
+                      onClick={() => setChosenKey(key)}
+                    >
+                      <AccountHead account={accountFace(entry)} size={32} />
 
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        role="radio"
-                        aria-checked={isChosen}
-                        disabled={isApproving || isDeclining}
-                        className={cn(
-                          "flex h-12 min-w-0 items-center gap-2.5 rounded-lg border border-transparent px-2 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
-                          isChosen ? "bg-row-selected" : "hover:bg-row-hover",
-                        )}
-                        onClick={() => setChosenKey(key)}
-                      >
-                        <AccountHead account={accountFace(entry)} size={32} />
-
-                        <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <Hint
+                          content={entry.nickname}
+                          variant="text"
+                          truncatedOnly
+                        >
+                          <span className="truncate text-sm font-medium">
+                            {entry.nickname}
+                          </span>
+                        </Hint>
+                        <span className="flex min-w-0 items-center gap-1 text-xs text-faint">
+                          <ProviderIcon type={entry.type} size={12} />
                           <Hint
-                            content={entry.nickname}
+                            content={providerName(entry.type, t)}
                             variant="text"
                             truncatedOnly
                           >
-                            <span className="truncate text-sm font-medium">
-                              {entry.nickname}
+                            <span className="truncate">
+                              {providerName(entry.type, t)}
                             </span>
                           </Hint>
-                          <span className="flex min-w-0 items-center gap-1 text-2xs text-faint">
-                            <ProviderIcon type={entry.type} size={10} />
-                            <Hint
-                              content={providerName(entry.type, t)}
-                              variant="text"
-                              truncatedOnly
-                            >
-                              <span className="truncate">
-                                {providerName(entry.type, t)}
-                              </span>
-                            </Hint>
-                          </span>
                         </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </ScrollArea>
+          </div>
+        ) : !chosenAccount ? (
+          <p className="flex items-start gap-1.5 text-xs text-warning">
+            <TriangleAlert className="mt-0.5 size-3.5 shrink-0" />
+            <span className="min-w-0">{t("webLogin.noAccount")}</span>
+          </p>
+        ) : (
+          <div className="flex h-14 min-w-0 items-center gap-2.5 rounded-xl bg-surface-2 px-3">
+            <AccountHead account={accountFace(chosenAccount)} size={36} />
 
-                        {isChosen && (
-                          <Check className="size-4 shrink-0 text-foreground" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </ScrollArea>
-            </div>
-          ) : !chosenAccount ? (
-            <p className="rounded-lg border border-warning/40 bg-surface-2 px-3 py-2.5 text-xs leading-5 text-warning">
-              {t("webLogin.noAccount")}
-            </p>
-          ) : (
-            <div className="flex h-14 min-w-0 items-center gap-2.5 rounded-lg border border-border bg-surface-1 px-3">
-              <AccountHead account={accountFace(chosenAccount)} size={36} />
-
-              <span className="flex min-w-0 flex-1 flex-col">
+            <span className="flex min-w-0 flex-1 flex-col">
+              <Hint
+                content={chosenAccount.nickname}
+                variant="text"
+                truncatedOnly
+              >
+                <span className="truncate text-sm font-medium">
+                  {chosenAccount.nickname}
+                </span>
+              </Hint>
+              <span className="flex min-w-0 items-center gap-1 text-xs text-faint">
+                <ProviderIcon type={chosenAccount.type} size={12} />
                 <Hint
-                  content={chosenAccount.nickname}
+                  content={providerName(chosenAccount.type, t)}
                   variant="text"
                   truncatedOnly
                 >
-                  <span className="truncate text-sm font-medium">
-                    {chosenAccount.nickname}
+                  <span className="truncate">
+                    {providerName(chosenAccount.type, t)}
                   </span>
                 </Hint>
-                <span className="flex min-w-0 items-center gap-1 text-2xs text-faint">
-                  <ProviderIcon type={chosenAccount.type} size={10} />
-                  <Hint
-                    content={providerName(chosenAccount.type, t)}
-                    variant="text"
-                    truncatedOnly
-                  >
-                    <span className="truncate">
-                      {providerName(chosenAccount.type, t)}
-                    </span>
-                  </Hint>
-                </span>
               </span>
-            </div>
-          )}
-
-          <div className="flex flex-col items-center gap-1.5 rounded-lg border border-warning/40 bg-surface-2 px-3 py-2.5">
-            {code ? (
-              <>
-                <span className="text-3xs font-medium tracking-wide text-warning uppercase">
-                  {t("webLogin.codeLabel")}
-                </span>
-                <span className="font-mono text-2xl leading-none font-semibold tracking-[0.25em] tabular-nums select-all">
-                  {code}
-                </span>
-                <span className="text-center text-2xs leading-4 text-muted-foreground">
-                  {t("webLogin.codeHint")}
-                </span>
-              </>
-            ) : (
-              <span className="text-center text-xs leading-5 text-muted-foreground">
-                {t("webLogin.hint")}
-              </span>
-            )}
+            </span>
           </div>
+        )}
+
+        <div className="flex flex-col items-center gap-2 rounded-xl bg-surface-2 px-4 py-3 text-center">
+          {code ? (
+            <>
+              <span className="text-xs text-muted-foreground">
+                {t("webLogin.codeLabel")}
+              </span>
+              <span className="font-mono text-2xl font-semibold tabular-nums select-all">
+                {code}
+              </span>
+              <span className="text-xs text-muted-foreground">
+                {t("webLogin.codeHint")}
+              </span>
+            </>
+          ) : (
+            <span className="text-xs text-muted-foreground">
+              {t("webLogin.hint")}
+            </span>
+          )}
         </div>
 
-        <div className="flex shrink-0 items-center justify-end gap-2 border-t border-border bg-surface-1 px-4 py-3">
+        <DialogFooter>
           <Button
-            variant="ghost"
+            variant="outline"
             disabled={isApproving || isDeclining}
             onClick={() => void decline()}
           >
@@ -312,7 +312,7 @@ export function WebLoginPrompt() {
             {isApproving && <Loader2 className="animate-spin" />}
             {t("webLogin.approve")}
           </Button>
-        </div>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

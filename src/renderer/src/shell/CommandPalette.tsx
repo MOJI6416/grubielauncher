@@ -72,6 +72,7 @@ import { openNewInstance } from "@renderer/features/instances/newInstance";
 import { openConnectivityCheck } from "@renderer/features/install/installUi";
 import { openErrorLog } from "@renderer/features/logs/openErrorLog";
 import { OWN_PROFILE_ID } from "@renderer/features/profile/loadProfileUser";
+import { requestConnections } from "@renderer/features/profile/connectionsRequest";
 import { instanceKey } from "@renderer/features/instances/selectors";
 import { getLoaderInfo } from "@renderer/components/Loaders";
 import { askAgent, openAgent } from "@renderer/features/agent/openAgent";
@@ -285,8 +286,10 @@ export function CommandPalette({
         hint: onlineHint ?? t("shell.palette.inProfile"),
         icon: <Bell className="size-4 text-faint" />,
         disabled: !account || account.type === "plain",
-        run: () =>
-          navigate({ name: "profile", userId: OWN_PROFILE_ID, tab: "profile" }),
+        run: () => {
+          requestConnections();
+          navigate({ name: "profile", userId: OWN_PROFILE_ID });
+        },
       },
       {
         id: "nav:screenshots",

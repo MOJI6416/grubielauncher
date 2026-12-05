@@ -7,31 +7,21 @@
     "gradient": 19
   },
   "components": {
-    "uppercase": 5,
-    "tracking": 7,
-    "fontMono": 24,
+    "uppercase": 3,
+    "tracking": 4,
+    "fontMono": 21,
     "gradient": 2,
-    "backdropBlur": 1,
-    "borderDashed": 1,
-    "microText": 4
+    "microText": 3
   },
   "components/ui": {
     "tracking": 1,
     "microText": 1
   },
   "features/accounts": {
-    "uppercase": 1,
-    "tracking": 2,
-    "fontMono": 8,
-    "bigRadius": 5,
-    "microText": 2
+    "fontMono": 1
   },
   "features/agent": {
-    "uppercase": 4,
-    "tracking": 4,
-    "fontMono": 20,
-    "borderDashed": 2,
-    "microText": 26
+    "fontMono": 6
   },
   "features/bigMode": {
     "tracking": 2,
@@ -40,10 +30,6 @@
   },
   "features/bisect": {
     "fontMono": 1
-  },
-  "features/catalogInstall": {
-    "fontMono": 1,
-    "borderDashed": 2
   },
   "features/community": {
     "fontMono": 1
@@ -97,29 +83,11 @@
   "features/newInstance": {
     "fontMono": 9
   },
-  "features/news": {
-    "uppercase": 5,
-    "tracking": 5,
-    "fontMono": 3,
-    "gradient": 3,
-    "borderDashed": 1,
-    "microText": 10
-  },
   "features/optifine": {
     "fontMono": 2
   },
   "features/profile": {
-    "fontMono": 23,
-    "borderDashed": 1,
-    "microText": 12
-  },
-  "features/screenshots": {
-    "uppercase": 1,
-    "tracking": 1,
-    "fontMono": 2,
-    "gradient": 1,
-    "borderDashed": 1,
-    "microText": 2
+    "fontMono": 1
   },
   "features/servers": {
     "fontMono": 17,
@@ -132,10 +100,7 @@
     "fontMono": 2
   },
   "features/skins": {
-    "fontMono": 7,
-    "backdropBlur": 1,
-    "borderDashed": 3,
-    "microText": 6
+    "fontMono": 3
   },
   "features/support": {
     "fontMono": 1
@@ -162,21 +127,15 @@
   "screens/chunks": {
     "borderDashed": 1
   },
-  "screens/news": {
-    "borderDashed": 2
-  },
-  "screens/profile": {
-    "borderDashed": 1
-  },
   "_total": {
-    "uppercase": 27,
-    "tracking": 34,
-    "fontMono": 258,
-    "bigRadius": 13,
-    "gradient": 25,
-    "backdropBlur": 3,
-    "borderDashed": 29,
-    "microText": 148,
+    "uppercase": 14,
+    "tracking": 19,
+    "fontMono": 202,
+    "bigRadius": 8,
+    "gradient": 21,
+    "backdropBlur": 1,
+    "borderDashed": 15,
+    "microText": 89,
     "settingDescription": 0
   }
 }

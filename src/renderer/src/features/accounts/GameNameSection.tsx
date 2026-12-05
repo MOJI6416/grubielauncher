@@ -42,19 +42,21 @@ export function GameNameSection({
       providerProfileUrl(account.type) ?? accountAuthServer(account)?.origin;
 
     return (
-      <section className="grid gap-2 rounded-xl border border-border bg-surface-2 p-3">
-        <p className="text-sm font-medium">{t("accounts.gameName.title")}</p>
-        <p className="text-xs leading-relaxed text-muted-foreground">
+      <section className="grid gap-2 rounded-xl bg-surface-3 p-3">
+        <h3 className="text-sm font-semibold">
+          {t("accounts.gameName.title")}
+        </h3>
+        <p className="text-xs text-muted-foreground">
           {t("accounts.gameName.managedByProvider", { provider })}
         </p>
         {url && (
           <div className="pt-0.5">
             <Button
               size="sm"
-              variant="secondary"
+              variant="outline"
               onClick={() => void window.api.shell.openExternal(url)}
             >
-              <ExternalLink className="size-3.5" />
+              <ExternalLink />
               {t("accounts.gameName.openProviderSite", { provider })}
             </Button>
           </div>
@@ -180,19 +182,19 @@ function CustomNameControls({
       : undefined;
 
   return (
-    <section className="grid gap-2 rounded-xl border border-border bg-surface-2 p-3">
+    <section className="grid gap-2 rounded-xl bg-surface-3 p-3">
       <div className="flex min-w-0 items-center gap-2">
         <Hint
           content={t("accounts.gameName.title")}
           variant="text"
           truncatedOnly
         >
-          <p className="min-w-0 flex-1 truncate text-sm font-medium">
+          <h3 className="min-w-0 flex-1 truncate text-sm font-semibold">
             {t("accounts.gameName.title")}
-          </p>
+          </h3>
         </Hint>
         {status && (
-          <span className="shrink-0 rounded-full bg-surface-3 px-2 py-0.5 text-xs text-muted-foreground">
+          <span className="shrink-0 text-xs text-faint">
             {status.custom
               ? t("accounts.gameName.custom")
               : t("accounts.gameName.fromProvider", { provider })}
@@ -200,7 +202,7 @@ function CustomNameControls({
         )}
       </div>
 
-      <p className="text-xs leading-relaxed text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         {t("accounts.gameName.customHint", { provider })}
       </p>
 
@@ -217,7 +219,7 @@ function CustomNameControls({
                   {t("accounts.gameName.providerNickname", { provider })}
                 </span>
               </Hint>
-              <span className="shrink-0 font-mono text-muted-foreground">
+              <span className="shrink-0 text-muted-foreground">
                 {status.providerNickname}
               </span>
             </div>
@@ -233,7 +235,7 @@ function CustomNameControls({
                   {t("accounts.gameName.nextChange")}
                 </span>
               </Hint>
-              <span className="shrink-0 font-mono tabular-nums text-muted-foreground">
+              <span className="shrink-0 whitespace-nowrap tabular-nums text-muted-foreground">
                 {formatDate(nextChangeAt)}
               </span>
             </div>
@@ -244,11 +246,11 @@ function CustomNameControls({
       <div className="flex flex-wrap items-center gap-2 pt-0.5">
         <Button
           size="sm"
-          variant="secondary"
+          variant="outline"
           disabled={!reachable || locked || !token || !accountId}
           onClick={() => setDialogOpen(true)}
         >
-          <PenLine className="size-3.5" />
+          <PenLine />
           {t("accounts.gameName.change")}
         </Button>
 
@@ -259,13 +261,13 @@ function CustomNameControls({
             disabled={!reachable || locked}
             onClick={() => setResetOpen(true)}
           >
-            <RotateCcw className="size-3.5" />
+            <RotateCcw />
             {t("accounts.gameName.reset", { provider })}
           </Button>
         )}
 
         {blockedHint && (
-          <span className="text-2xs text-faint">{blockedHint}</span>
+          <span className="text-xs text-faint">{blockedHint}</span>
         )}
       </div>
 

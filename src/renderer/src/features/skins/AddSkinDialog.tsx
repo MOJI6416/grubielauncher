@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import {
   ClipboardPaste,
   FileImage,
+  LayoutGrid,
   Link as LinkIcon,
   Loader2,
   Plus,
@@ -88,6 +89,7 @@ export function AddSkinDialog({
   busy,
   playerSkinUrl,
   onSubmit,
+  onOpenCatalog,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -96,6 +98,7 @@ export function AddSkinDialog({
   busy: boolean;
   playerSkinUrl?: string;
   onSubmit: (request: AddSkinRequest) => Promise<boolean>;
+  onOpenCatalog?: () => void;
 }) {
   const { t } = useTranslation();
   const redact = useRedact();
@@ -328,64 +331,54 @@ export function AddSkinDialog({
           if (file) acceptDroppedFile(file);
         }}
       >
-        <DialogHeader>
-          <DialogTitle className="flex items-center justify-between gap-3 pr-8">
-            <Hint
-              content={
-                type === "cape"
-                  ? t("manageSkins.addCape")
-                  : t("manageSkins.addSkin")
-              }
-              variant="text"
-              truncatedOnly
-            >
-              <span className="truncate">
-                {type === "cape"
-                  ? t("manageSkins.addCape")
-                  : t("manageSkins.addSkin")}
-              </span>
-            </Hint>
-            {allowCape ? (
-              <SegmentedControl
-                value={type}
-                ariaLabel={t("manageSkins.typeFilter")}
-                disabled={busy}
-                options={(["skin", "cape"] as const).map((item) => ({
-                  value: item,
-                  label: t(`manageSkins.${item}`),
-                }))}
-                onChange={switchType}
-              />
-            ) : null}
+        <DialogHeader className="pr-8">
+          <DialogTitle className="truncate">
+            {type === "cape"
+              ? t("manageSkins.addCape")
+              : t("manageSkins.addSkin")}
           </DialogTitle>
         </DialogHeader>
 
         <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_232px]">
           <div className="flex min-w-0 flex-col gap-2.5">
-            <SegmentedControl
-              value={source}
-              ariaLabel={t("manageSkins.addFrom")}
-              disabled={busy}
-              className="w-fit"
-              options={sources.map((item) => {
-                const Icon = SOURCE_ICON[item];
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <SegmentedControl
+                value={source}
+                ariaLabel={t("manageSkins.addFrom")}
+                disabled={busy}
+                options={sources.map((item) => {
+                  const Icon = SOURCE_ICON[item];
 
-                return {
-                  value: item,
-                  icon: <Icon />,
-                  label: t(
-                    item === "nick"
-                      ? "manageSkins.nickname"
-                      : `manageSkins.${item}`,
-                  ),
-                };
-              })}
-              onChange={switchSource}
-            />
+                  return {
+                    value: item,
+                    icon: <Icon />,
+                    label: t(
+                      item === "nick"
+                        ? "manageSkins.nickname"
+                        : `manageSkins.${item}`,
+                    ),
+                  };
+                })}
+                onChange={switchSource}
+              />
+              {allowCape ? (
+                <SegmentedControl
+                  value={type}
+                  ariaLabel={t("manageSkins.typeFilter")}
+                  disabled={busy}
+                  className="ml-auto"
+                  options={(["skin", "cape"] as const).map((item) => ({
+                    value: item,
+                    label: t(`manageSkins.${item}`),
+                  }))}
+                  onChange={switchType}
+                />
+              ) : null}
+            </div>
 
             {source === "file" ? (
               picked ? (
-                <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface-1 px-5 py-6 text-center">
+                <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-xl bg-surface-2 px-5 py-6 text-center">
                   <span className="flex size-11 items-center justify-center rounded-xl bg-surface-3 text-muted-foreground">
                     <FileImage className="size-5" />
                   </span>
@@ -400,7 +393,7 @@ export function AddSkinDialog({
                       variant="text"
                       truncatedOnly
                     >
-                      <p className="truncate font-mono text-3xs text-faint">
+                      <p className="truncate font-mono text-xs text-faint">
                         {redact.path(picked.path)}
                       </p>
                     </Hint>
@@ -431,7 +424,7 @@ export function AddSkinDialog({
                   onClick={() => void pickFile()}
                   disabled={busy}
                   className={cn(
-                    "flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-border bg-surface-1 px-4 py-8 text-center transition-colors hover:border-primary/50 hover:bg-surface-3",
+                    "flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl bg-surface-2 px-4 py-8 text-center transition-colors hover:bg-surface-3",
                     busy && "pointer-events-none opacity-60",
                   )}
                 >
@@ -443,13 +436,13 @@ export function AddSkinDialog({
                     {t("manageSkins.dropPngHint")}
                   </span>
                   <span className="mt-1 inline-flex items-center gap-1 text-xs text-faint">
-                    <ClipboardPaste className="size-3" />
+                    <ClipboardPaste className="size-3.5" />
                     {t("manageSkins.pasteHint", { mod: MOD_KEY })}
                   </span>
                 </button>
               )
             ) : (
-              <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface-1 px-5 py-6 text-center">
+              <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-xl bg-surface-2 px-5 py-6 text-center">
                 <span className="flex size-11 items-center justify-center rounded-xl bg-surface-3 text-muted-foreground">
                   {source === "nick" ? (
                     <User className="size-5" />
@@ -513,7 +506,7 @@ export function AddSkinDialog({
               minHeight={200}
               badges={
                 isPlaceholder && stageSkinUrl ? (
-                  <Badge variant="outline" className="bg-surface-1/80">
+                  <Badge variant="secondary">
                     {t("manageSkins.previewCurrent")}
                   </Badge>
                 ) : null
@@ -528,14 +521,11 @@ export function AddSkinDialog({
             <div className="flex min-h-8 shrink-0 flex-wrap items-center justify-center gap-1.5">
               {preview.state === "ready" ? (
                 <>
-                  <Badge variant="outline" className="font-mono tabular-nums">
+                  <Badge variant="secondary" className="tabular-nums">
                     {preview.info.width}×{preview.info.height}
                   </Badge>
                   {preview.info.legacy ? (
-                    <Badge
-                      variant="outline"
-                      className="border-warning/40 text-warning"
-                    >
+                    <Badge variant="secondary" className="text-warning">
                       {t("manageSkins.legacyFormat")}
                     </Badge>
                   ) : null}
@@ -561,6 +551,17 @@ export function AddSkinDialog({
         </div>
 
         <DialogFooter>
+          {onOpenCatalog ? (
+            <Button
+              variant="ghost"
+              className="sm:mr-auto"
+              disabled={busy}
+              onClick={onOpenCatalog}
+            >
+              <LayoutGrid />
+              {t("manageSkins.openCatalog")}
+            </Button>
+          ) : null}
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
@@ -575,7 +576,7 @@ export function AddSkinDialog({
         </DialogFooter>
 
         {isDragOver ? (
-          <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-primary bg-primary-veil text-sm font-medium">
+          <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 rounded-xl bg-primary-veil text-sm font-medium ring-2 ring-primary ring-inset">
             <Upload className="size-6" />
             {t("manageSkins.dropAnywhere")}
           </div>

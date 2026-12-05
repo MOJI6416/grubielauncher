@@ -61,7 +61,7 @@ function ArgumentRows({ input }: { input?: string }) {
 
   if (summary.raw) {
     return (
-      <pre className="overflow-x-auto rounded-md bg-surface-1 p-2 text-3xs whitespace-pre-wrap text-muted-foreground">
+      <pre className="overflow-x-auto rounded-lg bg-surface-2 p-2 text-xs whitespace-pre-wrap text-muted-foreground">
         {redact.text(summary.raw)}
       </pre>
     );
@@ -70,7 +70,7 @@ function ArgumentRows({ input }: { input?: string }) {
   if (summary.rows.length === 0) return null;
 
   return (
-    <dl className="grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] gap-x-3 gap-y-1 text-2xs">
+    <dl className="grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs">
       {summary.rows.map((row) => (
         <div key={row.key} className="contents">
           <Hint
@@ -123,8 +123,8 @@ function UndoControl({
 
   if (item.undoState === "done") {
     return (
-      <span className="flex shrink-0 items-center gap-1 pr-2.5 text-3xs text-faint">
-        <Undo2 className="size-3" />
+      <span className="flex shrink-0 items-center gap-1 pr-2.5 text-xs whitespace-nowrap text-faint">
+        <Undo2 className="size-3.5" />
         {t("agent.undo.done")}
       </span>
     );
@@ -132,8 +132,8 @@ function UndoControl({
 
   if (item.undoState === "running") {
     return (
-      <span className="flex shrink-0 items-center gap-1 pr-2.5 text-3xs text-muted-foreground">
-        <Loader2 className="size-3 animate-spin" />
+      <span className="flex shrink-0 items-center gap-1 pr-2.5 text-xs whitespace-nowrap text-muted-foreground">
+        <Loader2 className="size-3.5 animate-spin" />
         {t("agent.undo.running")}
       </span>
     );
@@ -142,12 +142,12 @@ function UndoControl({
   return (
     <Button
       variant="ghost"
-      size="sm"
-      className="mr-1 h-6 shrink-0 px-2 text-2xs"
+      size="xs"
+      className="mr-1 shrink-0"
       disabled={running}
       onClick={() => void undoToolCall(item.id)}
     >
-      <Undo2 className="size-3" />
+      <Undo2 />
       {item.undoState === "failed" ? t("agent.undo.retry") : t("agent.undo.action")}
     </Button>
   );
@@ -184,7 +184,7 @@ function ToolRow({ item, running }: { item: ToolItem; running: boolean }) {
           </Hint>
           {item.status === "error" && item.error && (
             <Hint content={redact.text(item.error)} variant="text" truncatedOnly>
-              <span className="max-w-[45%] shrink-0 truncate text-3xs text-destructive">
+              <span className="max-w-[45%] shrink-0 truncate text-xs text-destructive">
                 {redact.text(item.error)}
               </span>
             </Hint>
@@ -195,7 +195,7 @@ function ToolRow({ item, running }: { item: ToolItem; running: boolean }) {
               variant="text"
               truncatedOnly
             >
-              <span className="max-w-[40%] shrink-0 truncate text-3xs text-destructive">
+              <span className="max-w-[40%] shrink-0 truncate text-xs text-destructive">
                 {redact.text(item.undoError)}
               </span>
             </Hint>
@@ -212,22 +212,22 @@ function ToolRow({ item, running }: { item: ToolItem; running: boolean }) {
 
       {expanded && (
         <div className="space-y-2 border-t border-border px-2.5 py-2">
-          <code className="block font-mono text-3xs text-faint">
+          <code className="block font-mono text-xs text-faint">
             {item.name}
           </code>
           <ArgumentRows input={item.input} />
           {item.error && (
-            <p className="text-2xs text-destructive">
+            <p className="text-xs text-destructive">
               {redact.text(item.error)}
             </p>
           )}
           {item.undoError && (
-            <p className="text-2xs text-destructive">
+            <p className="text-xs text-destructive">
               {redact.text(item.undoError)}
             </p>
           )}
           {item.output && (
-            <pre className="max-h-48 overflow-auto rounded-md bg-surface-1 p-2 text-3xs whitespace-pre-wrap text-muted-foreground">
+            <pre className="max-h-48 overflow-auto rounded-lg bg-surface-2 p-2 text-xs whitespace-pre-wrap text-muted-foreground">
               {redact.text(item.output)}
             </pre>
           )}
@@ -249,8 +249,8 @@ function ToolGroup({
   return (
     <div
       className={cn(
-        "divide-y divide-border overflow-hidden rounded-lg border bg-surface-2",
-        status === "error" ? "border-destructive/30" : "border-border",
+        "divide-y divide-border overflow-hidden rounded-xl",
+        status === "error" ? "bg-destructive/10" : "bg-surface-3",
       )}
     >
       {items.map((item) => (
@@ -270,7 +270,7 @@ function ReasoningCard({
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="overflow-hidden rounded-lg border border-dashed border-border">
+    <div className="overflow-hidden rounded-xl bg-surface-3">
       <button
         type="button"
         className="flex h-8 w-full items-center gap-2 px-2.5 text-left"
@@ -288,7 +288,7 @@ function ReasoningCard({
         />
       </button>
       {expanded && (
-        <p className="border-t border-border px-2.5 py-2 text-2xs whitespace-pre-wrap text-muted-foreground select-text">
+        <p className="border-t border-border px-2.5 py-2 text-xs whitespace-pre-wrap text-muted-foreground select-text">
           {redact.text(item.text)}
         </p>
       )}
@@ -301,8 +301,8 @@ function PreviewRows({ preview }: { preview: ToolPreview }) {
   const redact = useRedact();
 
   return (
-    <div className="rounded-md bg-surface-1 px-2.5 py-2">
-      <dl className="grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] gap-x-3 gap-y-1 text-2xs">
+    <div className="rounded-lg bg-surface-2 px-2.5 py-2">
+      <dl className="grid grid-cols-[minmax(0,7rem)_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs">
         {preview.rows.map((row) => (
           <div key={row.key} className="contents">
             <Hint
@@ -335,7 +335,7 @@ function PreviewRows({ preview }: { preview: ToolPreview }) {
         ))}
       </dl>
       {preview.loss && (
-        <p className="mt-1.5 text-2xs leading-snug text-destructive">
+        <p className="mt-1.5 text-xs text-destructive">
           {preview.loss}
         </p>
       )}
@@ -376,7 +376,7 @@ function PermissionCard({
 
   if (item.decision) {
     return (
-      <div className="flex h-8 items-center gap-2 rounded-lg border border-border px-2.5 text-xs text-faint">
+      <div className="flex h-8 items-center gap-2 rounded-xl bg-surface-3 px-2.5 text-xs text-faint">
         {item.decision === "stopped" ? (
           <CircleSlash className="size-3.5 shrink-0 text-faint" />
         ) : item.decision === "deny" ? (
@@ -399,10 +399,8 @@ function PermissionCard({
   return (
     <div
       className={cn(
-        "rounded-lg border px-3 py-2.5",
-        destructive
-          ? "border-destructive/50 bg-surface-2"
-          : "border-warning/45 bg-warning/10",
+        "rounded-xl px-3 py-2.5",
+        destructive ? "bg-destructive/10" : "bg-warning/10",
       )}
     >
       <div className="flex items-start gap-2.5">
@@ -415,7 +413,7 @@ function PermissionCard({
         <div className="min-w-0 flex-1 space-y-1.5">
           <p className="text-sm font-medium text-foreground">{askTitle}</p>
           {!item.preview?.loss && (
-            <p className="text-2xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {destructive
                 ? t("agent.permission.destructiveHint")
                 : t("agent.permission.hint")}
@@ -477,7 +475,7 @@ function QuestionCard({
 
   if (item.answer !== null) {
     return (
-      <div className="rounded-lg border border-border px-3 py-2">
+      <div className="rounded-xl bg-surface-3 px-3 py-2">
         <p className="text-xs text-muted-foreground">{item.question}</p>
         <p className="mt-1 text-xs font-medium text-foreground">
           {item.answer === "" ? t("agent.question.unanswered") : item.answer}
@@ -492,7 +490,7 @@ function QuestionCard({
   };
 
   return (
-    <div className="rounded-lg border border-info/45 bg-info/10 px-3 py-2.5">
+    <div className="rounded-xl bg-info/10 px-3 py-2.5">
       <p className="text-sm font-medium text-foreground">{item.question}</p>
 
       {item.options.length > 0 && (
@@ -528,7 +526,7 @@ function QuestionCard({
         <Input
           value={free}
           placeholder={t("agent.question.freeform")}
-          className="h-7 text-xs"
+          className="h-8 text-xs"
           onChange={(event) => setFree(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === "Enter") send(free);
@@ -558,12 +556,12 @@ function PlanCard({ item }: { item: Extract<TimelineItem, { kind: "plan" }> }) {
   const progress = planProgress(item.steps);
 
   return (
-    <div className="rounded-lg border border-border bg-surface-2 px-3 py-2.5">
+    <div className="rounded-xl bg-surface-3 px-3 py-2.5">
       <div className="mb-1.5 flex items-center gap-2">
-        <span className="text-2xs font-medium text-muted-foreground">
+        <span className="text-xs font-medium text-muted-foreground">
           {t("agent.plan.title")}
         </span>
-        <span className="font-mono text-3xs tabular-nums text-faint">
+        <span className="text-xs whitespace-nowrap tabular-nums text-faint">
           {progress.done}/{progress.total}
         </span>
       </div>
@@ -605,7 +603,7 @@ function CompactedRow({
   const canExpand = item.status === "done" && item.summary !== "";
 
   return (
-    <div className="overflow-hidden rounded-lg border border-dashed border-border">
+    <div className="overflow-hidden rounded-xl bg-surface-3">
       <button
         type="button"
         disabled={!canExpand}
@@ -638,7 +636,7 @@ function CompactedRow({
         )}
       </button>
       {expanded && (
-        <p className="border-t border-border px-2.5 py-2 text-2xs whitespace-pre-wrap text-muted-foreground select-text">
+        <p className="border-t border-border px-2.5 py-2 text-xs whitespace-pre-wrap text-muted-foreground select-text">
           {redact.text(item.summary)}
         </p>
       )}
@@ -650,7 +648,7 @@ function StoppedRow() {
   const { t } = useTranslation();
 
   return (
-    <div className="flex h-8 items-center gap-2 rounded-lg border border-border px-2.5 text-xs text-faint">
+    <div className="flex h-8 items-center gap-2 rounded-xl bg-surface-3 px-2.5 text-xs text-faint">
       <CircleSlash className="size-3.5 shrink-0" />
       <Hint content={t("agent.stopped")} variant="text" truncatedOnly>
         <span className="min-w-0 flex-1 truncate">{t("agent.stopped")}</span>
@@ -683,18 +681,18 @@ function ErrorCard({
   const Icon = RECOVERY_ICON[report.recovery];
 
   return (
-    <div className="rounded-lg border border-destructive/40 bg-surface-2 px-3 py-2.5">
+    <div className="rounded-xl bg-destructive/10 px-3 py-2.5">
       <div className="flex items-start gap-2.5">
         <CircleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-medium text-foreground">
             {t(report.titleKey)}
           </p>
-          <p className="mt-0.5 text-2xs text-muted-foreground">
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {t(report.hintKey)}
           </p>
           {report.detail && (
-            <p className="mt-1.5 rounded-md bg-surface-1 px-2 py-1 font-mono text-3xs break-words text-faint">
+            <p className="mt-1.5 rounded-lg bg-surface-2 px-2 py-1 text-xs break-words text-faint">
               {redact.text(report.detail)}
             </p>
           )}
@@ -703,7 +701,7 @@ function ErrorCard({
 
       <div className="mt-2 flex items-center justify-end gap-2">
         {report.code && (
-          <span className="mr-auto font-mono text-3xs text-faint">
+          <span className="mr-auto font-mono text-xs text-faint">
             {report.code}
           </span>
         )}
@@ -735,7 +733,7 @@ const Row = memo(function Row({
     case "user":
       return (
         <div className="flex justify-end">
-          <div className="max-w-[80%] rounded-xl rounded-br-sm bg-surface-3 px-3 py-2 text-sm whitespace-pre-wrap text-foreground select-text">
+          <div className="max-w-[80%] rounded-xl bg-surface-3 px-3 py-2 text-sm whitespace-pre-wrap text-foreground select-text">
             {redact.text(item.text)}
           </div>
         </div>
@@ -800,8 +798,8 @@ function ReplyChips({
         <Button
           key={reply}
           variant="outline"
-          size="sm"
-          className="h-7 max-w-full text-xs"
+          size="xs"
+          className="max-w-full"
           onClick={() => onReply(reply)}
         >
           <CornerDownRight className="size-3.5 text-faint" />

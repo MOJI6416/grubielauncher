@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -155,17 +156,15 @@ export function ImageCropper({
       <DialogContent
         aria-describedby={undefined}
         showCloseButton={!isSaving}
-        className="gap-0 overflow-hidden p-0 sm:max-w-md"
+        className="sm:max-w-md"
       >
-        <DialogHeader className="flex-row items-center gap-2 border-b border-border px-4 py-3 pr-12">
+        <DialogHeader className="pr-8">
           <Hint content={title} variant="text" truncatedOnly>
-            <DialogTitle className="min-w-0 flex-1 truncate pr-0 text-sm">
-              {title}
-            </DialogTitle>
+            <DialogTitle className="min-w-0 truncate">{title}</DialogTitle>
           </Hint>
         </DialogHeader>
 
-        <div className="relative bg-background">
+        <div className="relative overflow-hidden rounded-xl bg-background">
           <Cropper
             ref={cropperRef}
             style={{ height: 320, width: "100%" }}
@@ -212,7 +211,7 @@ export function ImageCropper({
           )}
         </div>
 
-        <div className="flex items-center gap-1 border-t border-border px-3 py-2">
+        <div className="flex items-center gap-1">
           {control(t("imageCropper.zoomIn"), <ZoomIn />, () =>
             cropperRef.current?.cropper.zoom(0.1),
           )}
@@ -226,20 +225,20 @@ export function ImageCropper({
             cropperRef.current?.cropper.rotate(90),
           )}
 
-          <span className="ml-auto font-mono text-2xs tabular-nums text-faint">
+          <span className="ml-auto text-xs text-faint tabular-nums">
             {size.width}×{size.height}
           </span>
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-border bg-surface-1 px-4 py-3">
-          <Button variant="ghost" onClick={onClose} disabled={isSaving}>
+        <DialogFooter>
+          <Button variant="outline" onClick={onClose} disabled={isSaving}>
             {t("common.cancel")}
           </Button>
           <Button onClick={getCropData} disabled={isSaving || !resolvedSrc}>
             {isSaving ? <Loader2 className="animate-spin" /> : <Save />}
             {t("common.save")}
           </Button>
-        </div>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );

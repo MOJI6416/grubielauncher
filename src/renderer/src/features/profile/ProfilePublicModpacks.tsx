@@ -19,7 +19,7 @@ import {
   EmptyHeader,
   EmptyMedia,
 } from "@/components/ui/empty";
-import { Hint } from "@renderer/components/Hint";
+import { Panel } from "@renderer/components/layout/Panel";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { formatNumber } from "@renderer/utilities/numbers";
 import type { IModpack, IModpackCard } from "@/types/Backend";
@@ -67,39 +67,18 @@ export function ProfilePublicModpacks({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
-      <section className="flex min-h-0 flex-1 flex-col gap-2.5 rounded-xl border border-border bg-card p-3">
-        <header className="flex shrink-0 items-center gap-2.5">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-1 text-muted-foreground">
-            <Boxes className="size-4" />
+      <Panel
+        title={t("profile.publicModpacks", { nickname })}
+        className="flex-1"
+        bodyClassName="flex min-h-0 flex-col px-4 pb-4"
+        action={
+          <span className="text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+            {t("ownModpacks.totalDownloads", {
+              value: isError || isHidden ? "—" : formatNumber(totalDownloads),
+            })}
           </span>
-          <div className="min-w-0 flex-1">
-            <Hint
-              content={t("profile.publicModpacks", { nickname })}
-              variant="text"
-              truncatedOnly
-            >
-              <p className="truncate text-sm font-medium">
-                {t("profile.publicModpacks", { nickname })}
-              </p>
-            </Hint>
-            <Hint
-              content={t("ownModpacks.totalDownloads", {
-                value:
-                  isError || isHidden ? "—" : formatNumber(totalDownloads),
-              })}
-              variant="text"
-              truncatedOnly
-            >
-              <p className="truncate text-xs text-muted-foreground">
-                {t("ownModpacks.totalDownloads", {
-                  value:
-                    isError || isHidden ? "—" : formatNumber(totalDownloads),
-                })}
-              </p>
-            </Hint>
-          </div>
-        </header>
-
+        }
+      >
         <div className="-mr-1 min-h-0 flex-1 overflow-y-auto pr-1">
           {isLoading ? (
             <ListSkeleton
@@ -171,7 +150,7 @@ export function ProfilePublicModpacks({
             </div>
           )}
         </div>
-      </section>
+      </Panel>
 
       <InstallHints />
     </div>
@@ -187,21 +166,19 @@ function InstallHints() {
   ];
 
   return (
-    <section className="shrink-0 rounded-xl border border-border bg-card p-3">
-      <div className="grid grid-cols-3 gap-2">
-        {steps.map((step) => (
-          <div
-            key={step.text}
-            className="flex min-w-0 items-start gap-2 rounded-lg bg-surface-1 p-2"
-          >
-            <step.icon className="mt-0.5 size-3.5 shrink-0 text-faint" />
-            <p className="min-w-0 text-2xs leading-snug text-muted-foreground">
-              {step.text}
-            </p>
-          </div>
-        ))}
-      </div>
-    </section>
+    <Panel className="shrink-0" bodyClassName="grid grid-cols-3 gap-2 p-4">
+      {steps.map((step) => (
+        <div
+          key={step.text}
+          className="flex min-w-0 items-start gap-2 rounded-lg bg-surface-1 p-2"
+        >
+          <step.icon className="mt-0.5 size-3.5 shrink-0 text-faint" />
+          <p className="min-w-0 text-xs leading-snug text-muted-foreground">
+            {step.text}
+          </p>
+        </div>
+      ))}
+    </Panel>
   );
 }
 
@@ -215,7 +192,7 @@ function PacksEmpty({
   action?: React.ReactNode;
 }) {
   return (
-    <Empty className="h-44 flex-none rounded-xl border border-border px-8">
+    <Empty className="h-44 flex-none px-8">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <Icon />

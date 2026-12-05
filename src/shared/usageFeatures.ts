@@ -225,6 +225,7 @@ export const USAGE_FEATURES = [
   "agent.ask",
   "agent.undo",
   "agent.provider",
+  "agent.providers",
   "accounts.microsoft",
   "accounts.elyby",
   "accounts.littleskin",

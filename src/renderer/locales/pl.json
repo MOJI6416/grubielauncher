@@ -88,11 +88,11 @@
     "removeFailed": "Nie usunięto konta",
     "switchFailed": "Nie udało się przełączyć konta",
     "loadFailedTitle": "Nie udało się odczytać listy kont",
-    "loadFailedHint": "Pliku accounts.json nie da się odczytać, więc zapisane konta nie są widoczne. Nic nie zostało usunięte — ponów odczyt, gdy plik znów będzie dostępny.",
+    "loadFailedHint": "Nie da się odczytać accounts.json. Konta nie zostały usunięte — spróbuj ponownie, gdy plik będzie dostępny.",
     "uuid": "UUID",
     "friendCode": "Kod znajomego",
     "capabilities": "Co daje to konto",
-    "longNicknameHint": "Nick ma ponad 16 znaków lub zawiera niedozwolone znaki — gra go odrzuci. Zaloguj się ponownie, aby otrzymać skrócony nick.",
+    "longNicknameHint": "Gra nie przyjmie nicku dłuższego niż 16 znaków ani ze znakami specjalnymi. Zaloguj się ponownie, aby dostać krótki.",
     "offlineTitle": "Konto offline",
     "offlineHint": "Gra bez hasła: tryb jednoosobowy, lokalne światy i serwery offline. Skiny, znajomi i serwery online pozostają niedostępne.",
     "removeRisk": {
@@ -134,7 +134,7 @@
     },
     "auth": {
       "waitingTitle": "Dokończ logowanie w serwisie {{provider}}",
-      "waitingHint": "Strona autoryzacji jest otwarta w przeglądarce. Wróć tutaj, gdy skończysz — launcher czeka na odpowiedź.",
+      "waitingHint": "Dokończ logowanie w przeglądarce — launcher czeka.",
       "exchanging": "Kończenie logowania",
       "exchangingHint": "Sprawdzanie odpowiedzi od dostawcy i zapisywanie konta.",
       "reopen": "Otwórz stronę logowania ponownie",
@@ -164,9 +164,9 @@
       "provider": "Problem leży po stronie dostawcy — spróbuj ponownie za kilka minut.",
       "unknown": "Spróbuj ponownie; jeśli to się powtórzy, skopiuj kod i wyślij go do pomocy technicznej.",
       "cancelled": "Rozpocznij logowanie ponownie, gdy wszystko będzie gotowe.",
-      "noMinecraft": "Logowanie przez Microsoft działa tylko z kupioną grą. Bez niej wybierz w „Dodaj konto” Ely.by, Discord lub konto offline. Jeśli masz grę, sprawdź, czy wybrano właściwe konto Microsoft i ustawiono nazwę profilu na minecraft.net.",
+      "noMinecraft": "Jeśli masz kupioną grę, sprawdź konto Microsoft i nazwę profilu na minecraft.net. Jeśli nie — zaloguj się przez Ely.by, Discord lub kontem offline.",
       "xboxProfile": "Zaloguj się tym kontem na xbox.com, utwórz darmowy profil i spróbuj ponownie.",
-      "childAccount": "Osoba dorosła musi dodać konto do grupy rodzinnej Microsoft i zezwolić na granie, a potem spróbuj ponownie. Do tego czasu możesz zalogować się przez Ely.by, Discord lub kontem offline.",
+      "childAccount": "Osoba dorosła musi zezwolić na granie w grupie rodzinnej Microsoft. Do tego czasu zaloguj się przez Ely.by, Discord lub kontem offline.",
       "xboxBanned": "Launcher nie może zdjąć blokady. Zaloguj się innym kontem Microsoft, przez Ely.by, Discord lub kontem offline.",
       "xboxRegion": "Zaloguj się przez Ely.by, Discord lub kontem offline."
     },
@@ -176,15 +176,15 @@
       "discord": "Skiny i peleryny, znajomi i głos",
       "microsoft": "Oficjalne serwery i skin Mojang",
       "elyby": "Skiny na ely.by, bez Xboxa",
-      "plain": "Bez hasła: tryb jednoosobowy, LAN, serwery bez weryfikacji licencji",
+      "plain": "Bez hasła: tryb jednoosobowy i LAN",
       "littleskin": "Skiny na littleskin.cn, bez Xboxa",
       "yggdrasil": "Blessing Skin i inne serwery skinów"
     },
-    "longNicknameOffline": "Nick ma ponad 16 znaków lub zawiera niedozwolone znaki — gra go odrzuci. Usuń to konto i utwórz nowe z krótszym nickiem.",
+    "longNicknameOffline": "Gra nie przyjmie nicku dłuższego niż 16 znaków ani ze znakami specjalnymi. Zastąp to konto nowym z krótkim nickiem.",
     "upgradeTitle": "Jak przejść na pełne konto",
-    "upgradeHint": "Konto offline gra w trybie jednoosobowym, w sieci LAN i na serwerach bez weryfikacji licencji. Serwery z weryfikacją licencji wymagają konta Microsoft, a skiny, znajomi i czat głosowy działają z każdym z tych kont:",
+    "upgradeHint": "Serwery z weryfikacją licencji wymagają konta Microsoft. Skiny, znajomi i czat głosowy działają z każdym z tych kont:",
     "welcomeTitle": "Dodaj konto, aby grać",
-    "welcomeHint": "Do uruchomienia gry launcher potrzebuje jednego konta. Wybierz, gdzie się logujesz — pozostałe można dodać później i przełączać się między nimi w dowolnej chwili.",
+    "welcomeHint": "Do uruchomienia gry potrzebne jest jedno konto. Kolejne możesz dodać później.",
     "openProfile": "Otwórz profil",
     "identityInProfile": "UUID i kod znajomego znajdują się w profilu.",
     "gameName": {
@@ -198,10 +198,10 @@
       "reset": "Przywróć nick z konta {{provider}}",
       "resetAction": "Przywróć",
       "resetConfirm": "Nick znów będzie brzmiał {{nickname}}. Ponowna zmiana będzie możliwa za 30 dni.",
-      "managedByProvider": "Ten nick ustala {{provider}} i tam sprawdzają go serwery. Zmień go na stronie {{provider}} — launcher pobierze go przy następnym odnowieniu sesji.",
+      "managedByProvider": "Ten nick ustala {{provider}}. Zmień go na stronie {{provider}} — launcher pobierze go przy następnym odnowieniu sesji.",
       "openProviderSite": "Zmień w serwisie {{provider}}",
       "dialogTitle": "Nowy nick",
-      "dialogHint": "Jest widoczny na serwerach, dla znajomych i na stronie. Konto pozostaje połączone z Discordem, więc znajomi, osiągnięcia, skiny i postęp na serwerach zostają.",
+      "dialogHint": "Jest widoczny na serwerach, dla znajomych i na stronie. Znajomi, osiągnięcia, skiny i postęp zostają.",
       "rules": "3–16 znaków: litery łacińskie, cyfry i _",
       "cooldownWarning": "Kolejna zmiana będzie możliwa dopiero za 30 dni.",
       "offlineServersWarning": "Na serwerach, które nie weryfikują kont (logowanie przez /login), postęp jest powiązany z nickiem — tam zaczniesz jako nowy gracz.",
@@ -238,7 +238,7 @@
     "littleskin": "LittleSkin",
     "littleskinForm": {
       "title": "Logowanie do LittleSkin",
-      "hint": "Wpisz e-mail lub nazwę gracza i hasło do konta LittleSkin. Hasło trafia tylko do littleskin.cn — launcher go nie zapisuje.",
+      "hint": "E-mail lub nazwa gracza i hasło do LittleSkin. Hasło trafia tylko do littleskin.cn i nie jest zapisywane.",
       "login": "E-mail lub nazwa gracza",
       "password": "Hasło",
       "submit": "Zaloguj się",
@@ -263,7 +263,7 @@
     "yggdrasilSkinSite": "strona serwera",
     "yggdrasilForm": {
       "title": "Logowanie przez serwer authlib-injector",
-      "hint": "Pasuje każdy serwer skinów z authlib-injector, na przykład z Blessing Skin. Wpisz adres strony albo przeciągnij tutaj jej przycisk authlib-injector.",
+      "hint": "Pasuje każdy serwer skinów z authlib-injector. Wpisz adres strony albo przeciągnij tutaj jej przycisk authlib-injector.",
       "address": "Adres serwera",
       "next": "Dalej",
       "credentialsHint": "Wpisz dane konta na tym serwerze. Hasło trafia tylko do {{host}} — launcher go nie zapisuje.",
@@ -3711,7 +3711,7 @@
     "deepLinkNoAccount": "Wybierz konto Microsoft lub Discord, aby wziąć ten skin",
     "deepLinkPlain": "Konta offline nie mogą stosować skinów z katalogu — zaloguj się przez Microsoft lub Discord",
     "deepLinkElyby": "ely.by zarządza skinami na własnej stronie, więc skinów z katalogu nie można zastosować do konta ely.by",
-    "elybyReadOnly": "ely.by nie ma publicznego API do wysyłania skinów, więc stosowanie, resetowanie i generowanie są tu niedostępne. Zmień skin na stronie ely.by — launcher pokaże go automatycznie.",
+    "elybyReadOnly": "Skin konta ely.by zmienisz tylko na stronie ely.by — launcher sam pokaże nowy.",
     "elybyOpenSite": "Otwórz ely.by",
     "errors": {
       "skin_file_missing": "Nie znaleziono pliku skina",
@@ -3815,9 +3815,9 @@
     "removedFromGallery": "Usunięto z galerii",
     "deleteCapeConfirm": "Peleryna „{{name}}” zostanie usunięta z launchera razem z plikiem.",
     "catalogLinkError": "Tego skina nie ma już w katalogu",
-    "littleskinReadOnly": "Skiny i peleryny konta LittleSkin zmienia się na littleskin.cn, więc stosowanie, resetowanie i generowanie są tu niedostępne. Launcher pokazuje skin ustawiony tam.",
+    "littleskinReadOnly": "Skin konta LittleSkin zmienisz tylko na littleskin.cn — launcher sam pokaże nowy.",
     "littleskinOpenSite": "Otwórz littleskin.cn",
-    "yggdrasilReadOnly": "Skiny i peleryny tego konta zmienia się na stronie jego serwera, więc stosowanie, resetowanie i generowanie są tu niedostępne. Launcher pokazuje skin ustawiony tam.",
+    "yggdrasilReadOnly": "Skin tego konta zmienisz tylko na stronie jego serwera — launcher sam pokaże nowy.",
     "yggdrasilOpenSite": "Otwórz stronę serwera",
     "deepLinkLittleskin": "LittleSkin zarządza skinami na własnej stronie, więc skinów z katalogu nie można zastosować do konta LittleSkin",
     "deepLinkYggdrasil": "Skinami tego konta zarządza strona jego serwera, więc skinów z katalogu nie da się do niego zastosować",
@@ -3827,7 +3827,8 @@
     "removeFromGalleryQuestion": "Usunąć „{{name}}” z galerii?",
     "deleteCapeQuestion": "Usunąć pelerynę „{{name}}”?",
     "deleteSkinQuestion": "Usunąć skin „{{name}}”?",
-    "deleteSkinLoss": "Tekstura zostanie usunięta z launchera razem z plikiem."
+    "deleteSkinLoss": "Tekstura zostanie usunięta z launchera razem z plikiem.",
+    "openCatalog": "Otwórz katalog"
   },
   "blockedMods": {
     "title": "Znaleziono zablokowane mody",
@@ -5062,7 +5063,7 @@
     "thoughts": "Rozumowanie",
     "placeholder": "Zapytaj o instancje, mody lub awarię…",
     "emptyTitle": "Na co mam spojrzeć?",
-    "emptyHint": "Pytaj zwykłymi słowami — na przykład: jakie mam instancje, dlaczego modpack się wysypał albo znajdź mody optymalizacyjne do 1.20.1 Fabric.",
+    "emptyHint": "Na przykład: jakie mam instancje, dlaczego modpack się wysypał, co przyspieszy 1.20.1 Fabric.",
     "emptyContext": "Widzi {{instances}} i {{tools}} tego launchera",
     "blocked": {
       "noAccountShort": "wymagane logowanie",
@@ -5089,11 +5090,11 @@
       },
       "emptyTurnWithTools": {
         "title": "Model nic nie powiedział",
-        "hint": "Zakończył turę bez tekstu i bez wywołań. Zapytaj ponownie lub wybierz inny model."
+        "hint": "Model odpowiedział pustą turą — pewnie nie umie wywoływać narzędzi. Wybierz inny."
       },
       "emptyTurnMidRun": {
         "title": "Model zatrzymał się w połowie zadania",
-        "hint": "Wywołał już narzędzie, a potem zakończył pustą turę. Zapytaj ponownie lub wybierz model, który lepiej radzi sobie z długimi łańcuchami narzędzi."
+        "hint": "Model przerwał łańcuch pustą turą. Zapytaj ponownie albo wybierz mocniejszy model."
       },
       "auth": {
         "title": "Dostawca nie przyjął klucza",
@@ -5113,7 +5114,7 @@
       },
       "noTools": {
         "title": "Ten model nie potrafi używać narzędzi",
-        "hint": "Może rozmawiać, ale nie zajrzy do instancji ani niczego nie zmieni. Wybierz model obsługujący wywoływanie narzędzi."
+        "hint": "Umie tylko odpowiadać i nie widzi instancji. Wybierz model obsługujący narzędzia."
       },
       "context": {
         "title": "Czat nie mieści się już w modelu",
@@ -5149,7 +5150,7 @@
       },
       "supportersOnly": {
         "title": "Grubie jest dla wspierających projekt",
-        "hint": "Wbudowany asystent jest dostępny dla tych, którzy wsparli Grubie Launcher. Podłącz własny klucz AI — nie ma on ograniczeń."
+        "hint": "Wbudowany asystent jest dla wspierających projekt. Własny klucz AI działa bez ograniczeń."
       }
     },
     "permission": {
@@ -5236,9 +5237,8 @@
     },
     "providers": {
       "title": "Dostawcy AI",
-      "description": "Grubie działa bez klucza u tych, którzy wsparli projekt, z dziennym limitem pytań. Własny dostawca jest dostępny dla wszystkich i bez limitu: jego klucz jest przechowywany na tym komputerze w postaci zaszyfrowanej i trafia tylko do wskazanego dostawcy.",
       "settingsRowOpen": "Konfiguruj",
-      "empty": "Brak dostawców. Dodaj jednego, aby zacząć korzystać z agenta.",
+      "empty": "Nie ma jeszcze dostawców",
       "add": "Dodaj dostawcę",
       "edit": "Edytuj",
       "delete": "Usuń",
@@ -5255,7 +5255,7 @@
       "modelManual": "Wpisz ręcznie",
       "modelFromList": "Wybierz z listy",
       "noTools": "bez narzędzi",
-      "noToolsWarning": "Ten model nie obsługuje wywoływania narzędzi, więc agent nie będzie mógł nic zrobić w launcherze.",
+      "noToolsWarning": "Model nie obsługuje narzędzi — asystent nic nie zrobi w launcherze.",
       "test": "Sprawdź",
       "testing": "Sprawdzanie…",
       "testOk": "Połączenie działa, dostępne modele: {{count}}",
@@ -5263,12 +5263,9 @@
       "saveFailed": "Nie udało się zapisać dostawcy",
       "save": "Zapisz",
       "cancel": "Anuluj",
-      "active": "aktywny",
       "keyMissing": "brak klucza",
       "defaultModel": "Model",
-      "defaultModelHint": "Model, z którym pracuje ten dostawca. Zmiana w oknie asystenta zmienia go również tutaj. Musi obsługiwać wywoływanie narzędzi, inaczej asystent będzie mógł tylko rozmawiać.",
-      "listDescription": "Wybierz, z którym dostawcą rozmawia asystent.",
-      "formDescription": "Działa każdy endpoint ze zgodnym API czatu — usługa w chmurze lub lokalny serwer.",
+      "defaultModelHint": "Model musi obsługiwać wywoływanie narzędzi, inaczej asystent będzie mógł tylko odpowiadać.",
       "addTitle": "Nowy dostawca",
       "editTitle": "Ustawienia dostawcy",
       "emptyHint": "Dodaj endpoint i jego klucz — launcher nigdy nie wysyła klucza nigdzie indziej.",
@@ -5284,7 +5281,7 @@
         "model": "Wybierz domyślny model"
       },
       "loadFailed": "Nie udało się odczytać listy dostawców",
-      "loadFailedHint": "Launcher nie zdołał odczytać ai-providers.json. Dostawcy nadal tam są — ponów i sprawdź, czy plik daje się odczytać.",
+      "loadFailedHint": "Nie da się odczytać ai-providers.json. Dostawcy nie zostali usunięci — spróbuj ponownie.",
       "deleteFailed": "Nie usunięto dostawcy",
       "selectFailed": "Nie przełączono dostawcy",
       "builtinHint": "Wbudowany w launcher · bez klucza · dla wspierających",
@@ -7518,7 +7515,7 @@
   "catalogInstall": {
     "title": "Zainstaluj „{{title}}”",
     "loadingTitle": "Otwieramy link…",
-    "description": "Wybierz instancję: wersja pod jej Minecraft i loader zostanie dobrana sama, razem z potrzebnymi zależnościami.",
+    "description": "Wersja i zależności dobiorą się same.",
     "notFound": "Nie udało się otworzyć linku",
     "notFoundHint": "Modrinth lub CurseForge nie odpowiedział albo pod linkiem nic nie ma. Spróbuj później.",
     "noInstances": "Brak instancji, które można zmieniać",
@@ -7537,8 +7534,7 @@
     "anyVersion": "Dowolna wersja",
     "anyLoader": "Dowolny loader",
     "offline": "Katalog wymaga połączenia z internetem",
-    "failed": "{{source}} nie odpowiedział",
-    "installTo": "Zainstaluj w…"
+    "failed": "{{source}} nie odpowiedział"
   },
   "packAuthor": {
     "channel": {

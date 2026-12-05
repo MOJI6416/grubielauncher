@@ -160,7 +160,14 @@ export function MediaViewer({
   const zoomed = isZoomed(view);
   const pixelated = isLoaded && view.scale / actualScale(naturalSize, fit) >= 2;
 
-  const layoutRef = useLatestRef({ fit, stage, limit, view, isLoaded, naturalSize });
+  const layoutRef = useLatestRef({
+    fit,
+    stage,
+    limit,
+    view,
+    isLoaded,
+    naturalSize,
+  });
 
   const applyView = useCallback(
     (next: View) => {
@@ -237,7 +244,11 @@ export function MediaViewer({
       const unit = event.deltaMode === 1 ? 16 : 1;
       const delta = event.deltaY * unit * (event.ctrlKey ? 6 : 1);
       applyView(
-        zoomAt(view, wheelScale(view.scale, delta), pointFromEvent(node, event)),
+        zoomAt(
+          view,
+          wheelScale(view.scale, delta),
+          pointFromEvent(node, event),
+        ),
       );
     };
 
@@ -309,7 +320,11 @@ export function MediaViewer({
       drag.moved = true;
       setIsDragging(true);
     }
-    applyView({ scale: view.scale, x: drag.originX + dx, y: drag.originY + dy });
+    applyView({
+      scale: view.scale,
+      x: drag.originX + dx,
+      y: drag.originY + dy,
+    });
   };
 
   const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -329,7 +344,11 @@ export function MediaViewer({
     }
     if (drag.onImage && node && isLoaded) {
       applyView(
-        zoomAt(view, toggleTarget(naturalSize, fit), pointFromEvent(node, event)),
+        zoomAt(
+          view,
+          toggleTarget(naturalSize, fit),
+          pointFromEvent(node, event),
+        ),
       );
       return;
     }
@@ -360,7 +379,7 @@ export function MediaViewer({
           margin: 0,
           transform: "none",
         }}
-        className="flex flex-col gap-0 rounded-none border-0 bg-background/90 p-0 shadow-none ring-0 backdrop-blur-md"
+        className="flex flex-col gap-0 rounded-none border-0 bg-background p-0 shadow-none ring-0"
         onOpenAutoFocus={(event) => event.preventDefault()}
         onEscapeKeyDown={(event) => {
           if (!zoomed) return;
@@ -370,7 +389,7 @@ export function MediaViewer({
       >
         <DialogTitle className="sr-only">{title}</DialogTitle>
 
-        <div className="z-10 mx-auto mt-3 flex w-[min(100%-2rem,60rem)] shrink-0 items-center gap-2 rounded-xl border border-border bg-surface-1/95 py-1.5 pr-1.5 pl-2.5 shadow-lg">
+        <div className="z-10 mx-auto mt-3 flex w-[min(100%-2rem,60rem)] shrink-0 items-center gap-2 rounded-xl bg-surface-2 py-1.5 pr-1.5 pl-3">
           {current?.leading}
           <div className="flex min-w-0 flex-1 flex-col">
             {current?.title && (
@@ -382,7 +401,7 @@ export function MediaViewer({
             )}
             {current?.subtitle && (
               <Hint content={current.subtitle} variant="text" truncatedOnly>
-                <span className="min-w-0 truncate text-2xs leading-4 text-muted-foreground">
+                <span className="min-w-0 truncate text-xs leading-4 text-muted-foreground">
                   {current.subtitle}
                 </span>
               </Hint>
@@ -390,12 +409,12 @@ export function MediaViewer({
           </div>
 
           {count > 1 && (
-            <span className="shrink-0 px-1 font-mono text-xs tabular-nums text-faint">
+            <span className="shrink-0 px-1 text-xs whitespace-nowrap text-faint tabular-nums">
               {index + 1} / {count}
             </span>
           )}
 
-          <div className="flex shrink-0 items-center rounded-lg border border-border bg-surface-2/60">
+          <div className="flex shrink-0 items-center rounded-lg bg-surface-3">
             <MediaViewerAction
               label={t("mediaViewer.zoomOut")}
               disabled={!isLoaded || !zoomed}
@@ -408,7 +427,7 @@ export function MediaViewer({
                 type="button"
                 disabled={!isLoaded}
                 aria-label={t("mediaViewer.fit")}
-                className="h-8 min-w-12 rounded-md px-1 font-mono text-2xs tabular-nums text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
+                className="h-8 min-w-12 rounded-lg px-1 text-xs text-muted-foreground tabular-nums transition-colors hover:text-foreground disabled:opacity-50"
                 onClick={resetView}
               >
                 {isLoaded ? `${percent}%` : "—"}
@@ -462,14 +481,18 @@ export function MediaViewer({
                   draggable={false}
                   decoding="async"
                   className={cn(
-                    "pointer-events-auto max-w-none rounded-lg bg-surface-2/40 shadow-2xl select-none",
-                    isLoaded ? "animate-in fade-in-0 duration-150" : "invisible",
+                    "pointer-events-auto max-w-none rounded-lg select-none",
+                    isLoaded
+                      ? "animate-in fade-in-0 duration-150"
+                      : "invisible",
                   )}
                   style={{
                     width: isLoaded ? fit.width : undefined,
                     height: isLoaded ? fit.height : undefined,
                     transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
-                    transition: isDragging ? "none" : "transform 140ms ease-out",
+                    transition: isDragging
+                      ? "none"
+                      : "transform 140ms ease-out",
                     imageRendering: pixelated ? "pixelated" : undefined,
                     willChange: "transform",
                   }}
@@ -487,7 +510,10 @@ export function MediaViewer({
 
             {current && !isLoaded && !isFailed && (
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-10">
-                <Skeleton aria-busy className="aspect-video w-full max-w-2xl rounded-xl" />
+                <Skeleton
+                  aria-busy
+                  className="aspect-video w-full max-w-2xl rounded-xl"
+                />
               </div>
             )}
 
@@ -497,7 +523,9 @@ export function MediaViewer({
                   <EmptyMedia variant="icon">
                     <ImageOff />
                   </EmptyMedia>
-                  <EmptyDescription>{t("mediaViewer.loadError")}</EmptyDescription>
+                  <EmptyDescription>
+                    {t("mediaViewer.loadError")}
+                  </EmptyDescription>
                 </EmptyHeader>
                 <Button
                   size="sm"
@@ -549,7 +577,7 @@ export function MediaViewer({
             ref={setStripNode}
             role="radiogroup"
             aria-label={title}
-            className="z-10 mx-auto mb-3 flex max-w-[calc(100%-2rem)] shrink-0 gap-1.5 overflow-x-auto rounded-xl border border-border bg-surface-1/95 p-1.5 shadow-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="z-10 mx-auto mb-3 flex max-w-[calc(100%-2rem)] shrink-0 gap-1.5 overflow-x-auto rounded-xl bg-surface-2 p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {items.map((item, position) => (
               <button
@@ -561,7 +589,7 @@ export function MediaViewer({
                 aria-checked={position === index}
                 onClick={() => onIndexChange(position)}
                 className={cn(
-                  "h-12 w-16 shrink-0 overflow-hidden rounded-md border-2 bg-surface-2 transition-opacity focus-visible:outline-none",
+                  "h-12 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-surface-3 transition-opacity focus-visible:outline-none",
                   position === index
                     ? "border-primary"
                     : "border-transparent opacity-55 hover:opacity-100",

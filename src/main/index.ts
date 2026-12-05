@@ -64,6 +64,7 @@ import {
 import { LauncherDeepLink } from "@/types/DeepLink";
 import { journal } from "./journal/journal";
 import { isAppPageHost } from "./windows/appPages";
+import { setupNewsImageRequests } from "./utilities/newsImages";
 import path from "path";
 import fs from "fs-extra";
 
@@ -493,6 +494,7 @@ if (!gotTheLock) {
     )
       return;
     setupContentSecurityPolicy();
+    setupNewsImageRequests();
     setupPermissionHandlers();
     registerAppProtocol();
     registerProtocolClient();

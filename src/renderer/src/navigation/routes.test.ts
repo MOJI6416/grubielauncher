@@ -15,6 +15,9 @@ describe("screenKey", () => {
     expect(screenKey({ name: "agent", chatId: "1" })).toBe(
       screenKey({ name: "agent" }),
     );
+    expect(screenKey({ name: "agent", view: "providers" })).toBe(
+      screenKey({ name: "agent" }),
+    );
   });
 
   it("changes when a different screen or subject opens", () => {

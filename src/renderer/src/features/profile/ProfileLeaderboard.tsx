@@ -1,10 +1,12 @@
 import { useMemo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { Crown, Globe, Heart, RefreshCw, Users } from "@/components/icons";
+import { Crown, Heart, RefreshCw } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
+import { Panel } from "@renderer/components/layout/Panel";
+import { HelpHint } from "@renderer/components/layout/HelpHint";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatNumber } from "@renderer/utilities/numbers";
 import { PlayerHead } from "@renderer/features/accounts/AccountHead";
@@ -64,7 +66,10 @@ export function ProfileLeaderboard({
 
   const ownTotals = useMemo(
     () => ({
-      points: resolveAchievementPoints(self.achievementPoints, self.achievements),
+      points: resolveAchievementPoints(
+        self.achievementPoints,
+        self.achievements,
+      ),
       achievements: self.achievements.length,
       levelOf: levelFromPoints,
     }),
@@ -90,21 +95,20 @@ export function ProfileLeaderboard({
       : !ownRank.data
         ? t("leaderboard.outsideTop")
         : ownRank.data.listed
-        ? t("leaderboard.yourPlaceOutside", {
-            rank: formatNumber(ownRank.data.rank),
-            points: formatNumber(
-              Math.max(ownRank.data.points, ownTotals.points),
-            ),
-          })
-        : Math.max(ownRank.data.points, ownTotals.points) > 0
-          ? t("leaderboard.hiddenFromBoard")
-          : t("leaderboard.noPointsYet");
+          ? t("leaderboard.yourPlaceOutside", {
+              rank: formatNumber(ownRank.data.rank),
+              points: formatNumber(
+                Math.max(ownRank.data.points, ownTotals.points),
+              ),
+            })
+          : Math.max(ownRank.data.points, ownTotals.points) > 0
+            ? t("leaderboard.hiddenFromBoard")
+            : t("leaderboard.noPointsYet");
 
   return (
     <div className="grid h-full min-h-0 grid-cols-2 gap-3">
       <BoardPanel
         title={t("leaderboard.scope.friends")}
-        icon={Users}
         hint={t("leaderboard.friendsHint")}
         rows={friendRows}
         formatNumber={formatNumber}
@@ -123,7 +127,6 @@ export function ProfileLeaderboard({
 
       <BoardPanel
         title={t("leaderboard.scope.global")}
-        icon={Globe}
         hint={t("leaderboard.globalHint")}
         rows={globalRows}
         formatNumber={formatNumber}
@@ -156,7 +159,6 @@ export function ProfileLeaderboard({
 
 function BoardPanel({
   title,
-  icon: Icon,
   hint,
   rows,
   formatNumber,
@@ -169,7 +171,6 @@ function BoardPanel({
   onOpen,
 }: {
   title: string;
-  icon: typeof Users;
   hint: string;
   rows: LeaderRow[];
   formatNumber: (value: number) => string;
@@ -182,19 +183,16 @@ function BoardPanel({
   onOpen?: (id: string) => void;
 }) {
   return (
-    <section className="flex min-h-0 min-w-0 flex-col gap-2.5 rounded-xl border border-border bg-card p-3">
-      <header className="flex h-7 shrink-0 items-center gap-2">
-        <Icon className="size-4 shrink-0 text-faint" />
-        <Hint content={title} variant="text" truncatedOnly>
-          <h3 className="min-w-0 flex-1 truncate text-sm font-medium">
-            {title}
-          </h3>
-        </Hint>
-        {action}
-      </header>
-
-      <p className="-mt-2 shrink-0 text-2xs leading-4 text-faint">{hint}</p>
-
+    <Panel
+      title={title}
+      action={
+        <>
+          <HelpHint content={hint} />
+          {action}
+        </>
+      }
+      bodyClassName="flex min-h-0 flex-col gap-2 px-4 pb-4"
+    >
       <div className="-mr-1 min-h-0 flex-1 overflow-y-auto pr-1">
         {isLoading ? (
           <BoardSkeleton />
@@ -213,8 +211,10 @@ function BoardPanel({
               />
             ))}
             {hintBelow && (
-              <Empty className="min-h-16 rounded-lg border border-border px-5 py-2">
-                <EmptyDescription className="text-xs">{hintBelow}</EmptyDescription>
+              <Empty className="min-h-16 px-5 py-2">
+                <EmptyDescription className="text-xs">
+                  {hintBelow}
+                </EmptyDescription>
               </Empty>
             )}
           </div>
@@ -223,12 +223,12 @@ function BoardPanel({
 
       {footer && !isLoading && !unavailable && (
         <Hint content={footer} variant="text" truncatedOnly>
-          <p className="shrink-0 truncate rounded-lg bg-surface-1 px-2.5 py-1.5 text-2xs text-muted-foreground">
+          <p className="shrink-0 truncate rounded-lg bg-surface-1 px-2.5 py-1.5 text-xs text-muted-foreground">
             {footer}
           </p>
         </Hint>
       )}
-    </section>
+    </Panel>
   );
 }
 
@@ -243,7 +243,7 @@ function BoardSkeleton() {
           className="flex h-11 shrink-0 items-center gap-2 rounded-lg bg-surface-1 px-2"
         >
           <Skeleton className="size-6 shrink-0 rounded-full" />
-          <Skeleton className="size-7 shrink-0 rounded-md" />
+          <Skeleton className="size-7 shrink-0 rounded-lg" />
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
             <Skeleton
               className={`h-2.5 rounded ${SKELETON_NAME_WIDTHS[index % SKELETON_NAME_WIDTHS.length]}`}
@@ -259,7 +259,7 @@ function BoardSkeleton() {
 
 function PanelMessage({ text }: { text: string }) {
   return (
-    <Empty className="h-32 flex-none rounded-lg border border-border px-5 py-2">
+    <Empty className="h-32 flex-none px-5 py-2">
       <EmptyDescription className="text-xs">{text}</EmptyDescription>
     </Empty>
   );
@@ -291,9 +291,7 @@ function BoardRow({
           : undefined
       }
       className={`flex h-11 min-w-0 items-center gap-2 rounded-lg px-2 ${
-        row.isSelf
-          ? "bg-row-selected"
-          : "bg-surface-1"
+        row.isSelf ? "bg-row-selected" : "bg-surface-1"
       } ${onOpen ? "cursor-pointer transition-colors hover:bg-surface-3" : ""}`}
     >
       <RankBadge rank={row.rank} />
@@ -310,7 +308,7 @@ function BoardRow({
       />
 
       <div className="min-w-0 flex-1">
-        <p className="flex min-w-0 items-center gap-1 text-xs font-medium">
+        <p className="flex min-w-0 items-center gap-1 text-sm font-medium">
           <Hint content={row.nickname} variant="text" truncatedOnly>
             <span className="truncate">{row.nickname}</span>
           </Hint>
@@ -318,7 +316,7 @@ function BoardRow({
             <Heart className="size-2.5 shrink-0 fill-primary text-primary" />
           )}
           {row.isSelf && (
-            <span className="shrink-0 text-2xs text-muted-foreground">
+            <span className="shrink-0 text-xs font-normal text-muted-foreground">
               {t("leaderboard.you")}
             </span>
           )}
@@ -328,14 +326,14 @@ function BoardRow({
           variant="text"
           truncatedOnly
         >
-          <p className="truncate text-3xs text-faint">
+          <p className="truncate text-xs text-faint tabular-nums">
             {t("achievements.level")} {formatNumber(row.level)} ·{" "}
             {formatNumber(row.achievements)}/{ACHIEVEMENTS.length}
           </p>
         </Hint>
       </div>
 
-      <span className="shrink-0 font-mono text-xs tabular-nums text-foreground">
+      <span className="shrink-0 text-sm whitespace-nowrap tabular-nums text-foreground">
         {formatNumber(row.points)}
       </span>
     </div>
@@ -345,10 +343,8 @@ function BoardRow({
 function RankBadge({ rank }: { rank: number }) {
   return (
     <span
-      className={`flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-2xs tabular-nums ${
-        rank <= 3
-          ? "bg-chart-4/15 text-chart-4"
-          : "bg-surface-3 text-muted-foreground"
+      className={`flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-3 text-2xs whitespace-nowrap tabular-nums ${
+        rank <= 3 ? "text-chart-4" : "text-muted-foreground"
       }`}
     >
       {rank === 1 ? <Crown className="size-3" /> : rank}

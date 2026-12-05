@@ -1,6 +1,5 @@
 import {
   type CSSProperties,
-  ReactNode,
   useCallback,
   useEffect,
   useMemo,
@@ -27,6 +26,7 @@ import { Button } from "@/components/ui/button";
 import { Collapse } from "@/components/ui/collapse";
 import {
   Empty,
+  EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
@@ -76,9 +76,9 @@ const api = window.api;
 const PAGE_SIZE = 60;
 
 const STATUS_META = {
-  pending: { key: "manageSkins.statusPending", variant: "secondary" },
-  rejected: { key: "manageSkins.statusRejected", variant: "destructive" },
-  approved: { key: "manageSkins.statusApproved", variant: "default" },
+  pending: { key: "manageSkins.statusPending", tone: "text-muted-foreground" },
+  rejected: { key: "manageSkins.statusRejected", tone: "text-destructive" },
+  approved: { key: "manageSkins.statusApproved", tone: "text-success" },
 } as const;
 
 function statusMeta(status?: ICatalogSkin["status"]) {
@@ -120,14 +120,14 @@ function CatalogAttribution({ item }: { item: ICatalogSkin }) {
   if (!site && !added) return null;
 
   return (
-    <div className="flex min-w-0 items-center gap-1.5 text-2xs text-faint">
+    <div className="flex min-w-0 items-center gap-1.5 text-xs text-faint">
       {site ? (
         href ? (
           <Hint content={href}>
             <button
               type="button"
               onClick={() => void api.shell.openExternal(href)}
-              className="inline-flex min-w-0 items-center gap-1 rounded transition-colors hover:text-foreground"
+              className="inline-flex min-w-0 items-center gap-1 rounded-lg transition-colors hover:text-foreground"
             >
               <ExternalLink className="size-3 shrink-0" />
               <Hint
@@ -193,10 +193,8 @@ function CatalogTile({
         aria-selected={isSelected}
         onClick={() => onSelect(item)}
         className={cn(
-          "relative flex h-full flex-col items-center gap-1 overflow-hidden rounded-xl border border-border bg-surface-2 p-1.5 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-          isSelected
-            ? "border-primary/60 bg-row-selected"
-            : "hover:bg-surface-3",
+          "relative flex h-full flex-col items-center gap-1 overflow-hidden rounded-lg p-1.5 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+          isSelected ? "bg-row-selected" : "hover:bg-surface-3",
         )}
       >
         <span
@@ -205,20 +203,23 @@ function CatalogTile({
         >
           <CatalogPreview item={item} size={previewHeight} />
 
-          <span className="absolute bottom-0 left-0 inline-flex items-center gap-0.5 rounded-md bg-background/75 px-1 text-3xs text-faint tabular-nums backdrop-blur">
-            <Download className="size-2.5" />
+          <span className="absolute bottom-0 left-0 inline-flex items-center gap-0.5 rounded-lg bg-surface-3 px-1.5 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+            <Download className="size-3" />
             {formatCompactNumber(item.downloads ?? 0)}
           </span>
         </span>
 
-        <span className="w-full truncate text-center text-2xs leading-4 text-muted-foreground">
+        <span className="w-full truncate text-center text-xs leading-4 text-muted-foreground">
           {catalogDisplayName(item.name)}
         </span>
 
         {isMine ? (
           <Badge
-            variant={statusMeta(item.status).variant}
-            className="absolute top-1 right-1 px-1 text-4xs"
+            variant="secondary"
+            className={cn(
+              "absolute top-1 right-1 rounded-lg bg-surface-3",
+              statusMeta(item.status).tone,
+            )}
           >
             {t(statusMeta(item.status).key)}
           </Badge>
@@ -235,7 +236,6 @@ export function CatalogPanel({
   backendToken,
   initialSkinId,
   playerSkinUrl,
-  modeSwitch,
 }: {
   onImport: (skin: ICatalogSkin) => Promise<void>;
   isOnline: boolean;
@@ -243,7 +243,6 @@ export function CatalogPanel({
   backendToken?: string;
   initialSkinId?: string | null;
   playerSkinUrl?: string;
-  modeSwitch: ReactNode;
 }) {
   const { t } = useTranslation();
 
@@ -517,8 +516,6 @@ export function CatalogPanel({
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
       <div className="flex shrink-0 items-center gap-2">
-        {modeSwitch}
-
         <SegmentedControl
           value={state.source}
           ariaLabel={t("manageSkins.sourceFilter")}
@@ -588,7 +585,7 @@ export function CatalogPanel({
       </div>
 
       <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface-1">
+        <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           {isLoading && items.length === 0 ? (
             <TileSkeleton className="flex-1 p-2.5" />
           ) : items.length === 0 ? (
@@ -629,21 +626,27 @@ export function CatalogPanel({
                 ) : null}
               </EmptyHeader>
               {isFailed ? (
-                <Button
-                  variant="secondary"
-                  disabled={isLoading}
-                  onClick={() => setReloadToken((prev) => prev + 1)}
-                >
-                  {isLoading ? <Loader2 className="animate-spin" /> : null}
-                  {t("common.retry")}
-                </Button>
+                <EmptyContent>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={isLoading}
+                    onClick={() => setReloadToken((prev) => prev + 1)}
+                  >
+                    {isLoading ? <Loader2 className="animate-spin" /> : null}
+                    {t("common.retry")}
+                  </Button>
+                </EmptyContent>
               ) : !isMine && hasCatalogFilters(state) ? (
-                <Button
-                  variant="secondary"
-                  onClick={() => patch({ search: "", tag: null })}
-                >
-                  {t("manageSkins.resetFilters")}
-                </Button>
+                <EmptyContent>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => patch({ search: "", tag: null })}
+                  >
+                    {t("manageSkins.resetFilters")}
+                  </Button>
+                </EmptyContent>
               ) : null}
             </Empty>
           ) : (
@@ -698,7 +701,7 @@ export function CatalogPanel({
               </div>
 
               <Collapse show={isLoadingMore || (isFailed && !isLoading)}>
-                <div className="flex h-8 items-center justify-center gap-2 border-t border-border text-xs text-muted-foreground">
+                <div className="flex h-8 items-center justify-center gap-2 text-xs text-muted-foreground">
                   {isLoadingMore ? (
                     <>
                       <Loader2 className="size-3.5 animate-spin" />
@@ -710,8 +713,7 @@ export function CatalogPanel({
                       {t("manageSkins.catalogMoreError")}
                       <Button
                         variant="ghost"
-                        size="sm"
-                        className="h-6"
+                        size="xs"
                         onClick={handleRetryPage}
                       >
                         {t("common.retry")}
@@ -734,12 +736,12 @@ export function CatalogPanel({
             defaultAutoRotate={Boolean(selected) && selected?.type !== "skin"}
           />
 
-          <div className="shrink-0 rounded-xl border border-border bg-surface-2 p-3">
+          <div className="shrink-0 rounded-xl bg-surface-2 p-3">
             {selected ? (
               <div className="grid gap-2">
                 <div className="min-w-0">
                   <Hint content={selected.name} variant="text">
-                    <p className="truncate text-sm font-medium">
+                    <p className="truncate text-sm font-semibold">
                       {catalogDisplayName(selected.name)}
                     </p>
                   </Hint>
@@ -786,7 +788,7 @@ export function CatalogPanel({
                       </Hint>
                     )}
                     <span className="shrink-0">·</span>
-                    <span className="inline-flex shrink-0 items-center gap-0.5 tabular-nums">
+                    <span className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap tabular-nums">
                       <Download className="size-3" />
                       {formatNumber(selected.downloads ?? 0)}
                     </span>
@@ -803,7 +805,7 @@ export function CatalogPanel({
                         type="button"
                         disabled={isMine}
                         onClick={() => patch({ tag: tagName })}
-                        className="rounded-full border border-border px-2 py-0.5 text-3xs text-muted-foreground transition-colors enabled:hover:bg-surface-3 disabled:opacity-70"
+                        className="h-6 rounded-lg bg-surface-3 px-2 text-xs text-muted-foreground transition-colors enabled:hover:bg-accent enabled:hover:text-foreground disabled:opacity-70"
                       >
                         #{tagName}
                       </button>
@@ -815,8 +817,8 @@ export function CatalogPanel({
                   <>
                     {selected.status === "rejected" &&
                     selected.rejectionReason ? (
-                      <div className="rounded-lg border border-destructive/40 bg-surface-1 p-2">
-                        <p className="text-3xs font-medium text-muted-foreground">
+                      <div className="grid gap-0.5 rounded-lg bg-surface-3 p-2">
+                        <p className="text-xs font-medium text-destructive">
                           {t("manageSkins.rejectionReason")}
                         </p>
                         <p className="text-xs text-foreground">

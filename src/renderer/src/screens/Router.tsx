@@ -185,7 +185,7 @@ function RouteScreen({
   ) {
     return (
       <Suspense fallback={<PanelFallback variant="rail" />}>
-        <LazyAgentScreen chatId={route.chatId} />
+        <LazyAgentScreen chatId={route.chatId} view={route.view} />
       </Suspense>
     );
   }

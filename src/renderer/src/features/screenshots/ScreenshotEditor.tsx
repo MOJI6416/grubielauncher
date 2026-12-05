@@ -91,7 +91,13 @@ function blurInto(
 ) {
   if (rect.w < 1 || rect.h < 1) return;
   const pixels = context.getImageData(rect.x, rect.y, rect.w, rect.h);
-  pixelate(pixels.data, rect.w, rect.h, { x: 0, y: 0, w: rect.w, h: rect.h }, block);
+  pixelate(
+    pixels.data,
+    rect.w,
+    rect.h,
+    { x: 0, y: 0, w: rect.w, h: rect.h },
+    block,
+  );
   context.putImageData(pixels, rect.x, rect.y);
 }
 
@@ -220,10 +226,22 @@ export function ScreenshotEditor({
       blurInto(
         context,
         scaled(region, previewRatio),
-        Math.max(2, Math.round(blurBlock(region, natural.width) * previewRatio)),
+        Math.max(
+          2,
+          Math.round(blurBlock(region, natural.width) * previewRatio),
+        ),
       );
     }
-  }, [bitmap, blurs, canvas, display.height, display.width, draft, natural.width, tool]);
+  }, [
+    bitmap,
+    blurs,
+    canvas,
+    display.height,
+    display.width,
+    draft,
+    natural.width,
+    tool,
+  ]);
 
   const toImage = useCallback(
     (event: ReactPointerEvent<HTMLElement>): Point => {
@@ -297,7 +315,9 @@ export function ScreenshotEditor({
       if (mode === "send" && recipient) {
         const extension = blob.type === "image/jpeg" ? "jpg" : "png";
         const base = shot.name.replace(/\.[^.]+$/, "");
-        const file = new File([blob], `${base}.${extension}`, { type: blob.type });
+        const file = new File([blob], `${base}.${extension}`, {
+          type: blob.type,
+        });
         countFeature("screenshots.send");
         onClose();
         handOffToChat(recipient, [file]);
@@ -337,7 +357,8 @@ export function ScreenshotEditor({
   };
 
   const shownCrop = tool === "crop" && draft ? draft : crop;
-  const cropBox = shownCrop && isUsableRect(shownCrop) ? scaled(shownCrop, ratio) : null;
+  const cropBox =
+    shownCrop && isUsableRect(shownCrop) ? scaled(shownCrop, ratio) : null;
   const blockedReason =
     mode === "send" && !recipient ? t("screenshots.send.pickRecipient") : "";
 
@@ -386,13 +407,12 @@ export function ScreenshotEditor({
                 ]}
               />
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
-                className="h-8"
                 disabled={!bitmap || isBusy}
                 onClick={hideDebug}
               >
-                <ScanText className="size-3.5" />
+                <ScanText />
                 {t("screenshots.editor.hideDebug")}
               </Button>
               <div className="ml-auto flex items-center gap-1">
@@ -400,24 +420,22 @@ export function ScreenshotEditor({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    className="size-8"
                     aria-label={t("screenshots.editor.undo")}
                     disabled={!hasEdits || isBusy}
                     onClick={undo}
                   >
-                    <Undo2 className="size-3.5" />
+                    <Undo2 />
                   </Button>
                 </Hint>
                 <Hint content={t("screenshots.editor.reset")}>
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    className="size-8"
                     aria-label={t("screenshots.editor.reset")}
                     disabled={!hasEdits || isBusy}
                     onClick={reset}
                   >
-                    <RotateCcw className="size-3.5" />
+                    <RotateCcw />
                   </Button>
                 </Hint>
               </div>
@@ -425,7 +443,7 @@ export function ScreenshotEditor({
 
             <div
               ref={setStage}
-              className="flex h-[min(56vh,420px)] min-h-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-surface-1"
+              className="flex h-[min(56vh,420px)] min-h-0 items-center justify-center overflow-hidden rounded-xl bg-surface-2"
             >
               {loadFailed ? (
                 <p className="px-6 text-center text-sm text-muted-foreground">
@@ -455,8 +473,13 @@ export function ScreenshotEditor({
                     return (
                       <span
                         key={index}
-                        className="pointer-events-none absolute border border-dashed border-info"
-                        style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
+                        className="pointer-events-none absolute border border-info bg-info/15"
+                        style={{
+                          left: box.x,
+                          top: box.y,
+                          width: box.w,
+                          height: box.h,
+                        }}
                       />
                     );
                   })}
@@ -465,7 +488,12 @@ export function ScreenshotEditor({
                       className="pointer-events-none absolute border border-info"
                       style={(() => {
                         const box = scaled(draft, ratio);
-                        return { left: box.x, top: box.y, width: box.w, height: box.h };
+                        return {
+                          left: box.x,
+                          top: box.y,
+                          width: box.w,
+                          height: box.h,
+                        };
                       })()}
                     />
                   )}
@@ -481,7 +509,11 @@ export function ScreenshotEditor({
                       />
                       <span
                         className="pointer-events-none absolute left-0 bg-scrim"
-                        style={{ top: cropBox.y, height: cropBox.h, width: cropBox.x }}
+                        style={{
+                          top: cropBox.y,
+                          height: cropBox.h,
+                          width: cropBox.x,
+                        }}
                       />
                       <span
                         className="pointer-events-none absolute right-0 bg-scrim"
@@ -506,7 +538,7 @@ export function ScreenshotEditor({
               )}
             </div>
 
-            <p className="shrink-0 text-2xs text-faint">
+            <p className="shrink-0 text-xs text-faint">
               {tool === "crop"
                 ? t("screenshots.editor.cropHint")
                 : t("screenshots.editor.blurHint")}
@@ -515,7 +547,7 @@ export function ScreenshotEditor({
 
           {mode === "send" && (
             <aside className="flex min-h-0 flex-col gap-2">
-              <p className="shrink-0 text-xs font-medium text-muted-foreground">
+              <p className="shrink-0 text-sm font-semibold text-foreground">
                 {t("screenshots.send.to")}
               </p>
               <RecipientPicker value={recipient} onChange={setRecipient} />
@@ -529,7 +561,7 @@ export function ScreenshotEditor({
               {blockedReason}
             </span>
           )}
-          <Button variant="secondary" disabled={isBusy} onClick={onClose}>
+          <Button variant="outline" disabled={isBusy} onClick={onClose}>
             {t("common.cancel")}
           </Button>
           <Button

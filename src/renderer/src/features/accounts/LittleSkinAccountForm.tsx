@@ -8,7 +8,6 @@ import {
   KeyRound,
   Loader2,
   LogIn,
-  UserRound,
   X,
 } from "@/components/icons";
 import type {
@@ -24,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { FormErrorMessage } from "@/components/ui/form-error-message";
+import { AccountHead } from "./AccountHead";
 import { ProviderIcon } from "./ProviderMark";
 import { describeAuthFailure } from "./authErrors";
 import type { LittleSkinSignInStep } from "./useAccountsController";
@@ -222,37 +222,43 @@ export function LittleSkinAccountForm({
         : "accounts.littleskinForm.hint";
 
   return (
-    <div className="flex h-full min-h-0 flex-col items-center justify-center gap-5 overflow-y-auto px-10">
-      <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl border border-border bg-surface-3 text-foreground">
-        <ProviderIcon type="littleskin" size={28} />
+    <div className="flex h-full min-h-0 flex-col items-center justify-center gap-4 overflow-y-auto px-6">
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-surface-3 text-foreground">
+        <ProviderIcon type="littleskin" size={24} />
       </span>
 
-      <div className="grid max-w-md gap-2 text-center">
-        <h2 className="text-lg font-semibold">{t(title)}</h2>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          {t(hint)}
-        </p>
+      <div className="grid max-w-md gap-1 text-center">
+        <h2 className="text-base font-semibold">{t(title)}</h2>
+        <p className="text-body text-muted-foreground">{t(hint)}</p>
       </div>
 
       {choice ? (
         <div className="grid w-full max-w-sm gap-1.5">
-          <div className="grid max-h-56 gap-1 overflow-y-auto">
+          <div className="grid max-h-56 gap-0.5 overflow-y-auto rounded-xl bg-surface-3 p-1">
             {choice.profiles.map((profile) => (
               <button
                 key={profile.id}
                 type="button"
                 disabled={pending !== null}
                 onClick={() => void choose(profile)}
-                className="flex min-w-0 items-center gap-2.5 rounded-lg border border-border bg-surface-2 px-3 py-2 text-left text-sm transition-colors hover:border-input hover:bg-surface-3 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex h-10 min-w-0 items-center gap-2.5 rounded-lg px-2 text-left text-sm transition-colors hover:bg-row-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {pending === profile.id ? (
-                  <Loader2 className="size-4 shrink-0 animate-spin text-faint" />
-                ) : (
-                  <UserRound className="size-4 shrink-0 text-faint" />
-                )}
+                <AccountHead
+                  account={{
+                    type: "littleskin",
+                    nickname: profile.name,
+                    uuid: profile.id,
+                  }}
+                  size={28}
+                />
                 <Hint content={profile.name} variant="text" truncatedOnly>
-                  <span className="truncate font-medium">{profile.name}</span>
+                  <span className="min-w-0 flex-1 truncate font-medium">
+                    {profile.name}
+                  </span>
                 </Hint>
+                {pending === profile.id && (
+                  <Loader2 className="size-4 shrink-0 animate-spin text-faint" />
+                )}
               </button>
             ))}
           </div>
@@ -263,21 +269,21 @@ export function LittleSkinAccountForm({
       ) : device ? (
         <div className="grid justify-items-center gap-2">
           <div className="flex items-center gap-2">
-            <span className="rounded-lg border border-border bg-surface-2 px-4 py-2 font-mono text-2xl font-semibold tracking-[0.2em]">
+            <span className="rounded-xl bg-surface-3 px-4 py-2 font-mono text-2xl font-semibold tabular-nums select-all">
               {device.userCode}
             </span>
             <Hint content={t("accounts.littleskinForm.copyCode")}>
               <Button
-                variant="secondary"
+                variant="outline"
                 size="icon"
                 aria-label={t("accounts.littleskinForm.copyCode")}
                 onClick={() => void copyWithFeedback(device.userCode)}
               >
-                <Copy className="size-4" />
+                <Copy />
               </Button>
             </Hint>
           </div>
-          <p className="flex items-center gap-1.5 font-mono text-xs tabular-nums text-faint">
+          <p className="flex items-center gap-1.5 text-xs tabular-nums text-faint">
             <Loader2 className="size-3.5 animate-spin" />
             {t("accounts.oauthTimeLeft", {
               time: formatClock(
@@ -344,69 +350,65 @@ export function LittleSkinAccountForm({
               setError(null);
             }}
           >
-            <ArrowLeft className="size-4" />
+            <ArrowLeft />
             {t("accounts.littleskinForm.back")}
           </Button>
         ) : device ? (
           <>
-            <Button variant="secondary" onClick={() => openDevicePage(device)}>
-              <ExternalLink className="size-4" />
-              {t("accounts.auth.reopen")}
-            </Button>
             <Button variant="ghost" onClick={stopOAuth}>
-              <X className="size-4" />
+              <X />
               {t("common.cancel")}
+            </Button>
+            <Button variant="outline" onClick={() => openDevicePage(device)}>
+              <ExternalLink />
+              {t("accounts.auth.reopen")}
             </Button>
           </>
         ) : (
           <>
+            <Button variant="ghost" onClick={onCancel}>
+              <X />
+              {t("common.cancel")}
+            </Button>
             {mode === "oauth" ? (
               <Button
                 disabled={pending !== null}
                 onClick={() => void startOAuth()}
               >
                 {pending === "oauth" ? (
-                  <Loader2 className="size-4 animate-spin" />
+                  <Loader2 className="animate-spin" />
                 ) : (
-                  <LogIn className="size-4" />
+                  <LogIn />
                 )}
                 {t("accounts.littleskinForm.oauthSubmit")}
               </Button>
             ) : (
               <Button disabled={!canSubmit} onClick={() => void submit()}>
                 {pending === "credentials" ? (
-                  <Loader2 className="size-4 animate-spin" />
+                  <Loader2 className="animate-spin" />
                 ) : (
-                  <LogIn className="size-4" />
+                  <LogIn />
                 )}
                 {t("accounts.littleskinForm.submit")}
               </Button>
             )}
-            <Button variant="ghost" onClick={onCancel}>
-              <X className="size-4" />
-              {t("common.cancel")}
-            </Button>
           </>
         )}
       </div>
 
       {!choice && !device && (
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           {OAUTH_AVAILABLE && (
             <Button
-              variant="link"
-              size="sm"
-              className="h-auto p-0 text-xs text-muted-foreground"
+              variant="ghost"
+              size="xs"
+              className="text-muted-foreground"
               disabled={pending !== null}
               onClick={() =>
                 switchMode(mode === "oauth" ? "password" : "oauth")
               }
             >
-              {mode === "oauth" ? (
-                <KeyRound className="size-3.5" />
-              ) : (
-                <LogIn className="size-3.5" />
-              )}
+              {mode === "oauth" ? <KeyRound /> : <LogIn />}
               {t(
                 mode === "oauth"
                   ? "accounts.littleskinForm.usePassword"
@@ -415,16 +417,16 @@ export function LittleSkinAccountForm({
             </Button>
           )}
           <Button
-            variant="link"
-            size="sm"
-            className="h-auto p-0 text-xs text-muted-foreground"
+            variant="ghost"
+            size="xs"
+            className="text-muted-foreground"
             onClick={() =>
               void api.shell
                 .openExternal(LITTLESKIN_REGISTER_URL)
                 .catch(ignoreFailure)
             }
           >
-            <ExternalLink className="size-3.5" />
+            <ExternalLink />
             {t("accounts.littleskinForm.register")}
           </Button>
         </div>

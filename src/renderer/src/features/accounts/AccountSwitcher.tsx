@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Check, ChevronsUpDown, LogIn, Settings2, UserPlus } from "@/components/icons";
+import {
+  Check,
+  ChevronsUpDown,
+  LogIn,
+  Settings2,
+  UserPlus,
+} from "@/components/icons";
 import type { ILocalAccount } from "@/types/Account";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -28,11 +34,7 @@ import { AccountHead } from "./AccountHead";
 import { ProviderIcon, providerName } from "./ProviderMark";
 import { SessionDot } from "./SessionMark";
 import { accountIdentity, decodeAccountToken } from "./identity";
-import {
-  duplicateNicknames,
-  isAmbiguousNickname,
-  sortAccounts,
-} from "./list";
+import { duplicateNicknames, isAmbiguousNickname, sortAccounts } from "./list";
 import { countBrokenSessions, readAccountSession } from "./session";
 import { switchAccount } from "./switchAccount";
 import { openAccounts, openAddAccount } from "./addAccountRequest";
@@ -118,9 +120,9 @@ export function AccountSwitcher({
       return (
         <Hint content={t("accounts.signIn")} side="right">
           <Button
-            variant="secondary"
-            size="icon"
-            className="mx-auto size-11"
+            variant="outline"
+            size="icon-lg"
+            className="mx-auto"
             aria-label={t("accounts.signIn")}
             onClick={() =>
               accounts.length === 0 && !accountsUnreadable
@@ -136,15 +138,15 @@ export function AccountSwitcher({
 
     return (
       <Button
-        variant="secondary"
-        className="h-11 w-full justify-start gap-2.5"
+        variant="outline"
+        className="w-full justify-start"
         onClick={() =>
           accounts.length === 0 && !accountsUnreadable
             ? openAddAccount()
             : openAccounts()
         }
       >
-        <LogIn className="size-4" />
+        <LogIn />
         {t("accounts.signIn")}
       </Button>
     );
@@ -269,7 +271,7 @@ export function AccountSwitcher({
       <DropdownMenuContent
         align={canOpenProfile && !collapsed ? "end" : "start"}
         side={collapsed ? "right" : "top"}
-        className="w-60"
+        className="min-w-60 max-w-80"
       >
         <DropdownMenuLabel className="text-faint">
           {t("accounts.accounts")}
@@ -293,13 +295,13 @@ export function AccountSwitcher({
                 </Hint>
                 {isAmbiguousNickname(account, duplicates) && (
                   <span className="flex items-center gap-1 text-xs leading-4 text-faint">
-                    <ProviderIcon type={account.type} size={9} />
+                    <ProviderIcon type={account.type} size={12} />
                     {providerName(account.type, t)}
                   </span>
                 )}
               </span>
 
-              <SessionDot state={session.state} className="ring-popover" />
+              <SessionDot state={session.state} className="ring-0" />
 
               {shortcutIndex < 9 && (
                 <kbd className="shrink-0 text-xs text-faint">
@@ -307,7 +309,9 @@ export function AccountSwitcher({
                 </kbd>
               )}
 
-              {isActive && <Check className="size-3.5 shrink-0 text-primary" />}
+              {isActive && (
+                <Check className="size-3.5 shrink-0 text-foreground" />
+              )}
             </DropdownMenuItem>
           );
         })}

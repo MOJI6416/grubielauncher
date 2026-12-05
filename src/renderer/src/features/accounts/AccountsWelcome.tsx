@@ -62,11 +62,9 @@ function FeatureCell({
   return (
     <span className="flex justify-center">
       {available ? (
-        <span className="flex size-5 items-center justify-center rounded-full bg-success/15 text-success">
-          <Check className="size-3" strokeWidth={3} />
-        </span>
+        <Check className="size-4 text-success" />
       ) : (
-        <Minus className="size-3.5 text-faint/60" />
+        <Minus className="size-4 text-faint" />
       )}
     </span>
   );
@@ -99,10 +97,10 @@ export function AccountsWelcome({
         type="button"
         disabled={!available}
         onClick={() => onPick(provider)}
-        className={`group ${ROW_GRID} w-full rounded-xl px-3 py-2.5 text-left transition-colors duration-[var(--dur-fast)] hover:bg-surface-3 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent`}
+        className={`group ${ROW_GRID} w-full rounded-xl px-3 py-2.5 text-left transition-colors duration-[var(--dur-fast)] hover:bg-row-hover disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent`}
       >
         <span className="flex min-w-0 items-center gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-3 text-foreground transition-colors duration-[var(--dur-fast)] group-hover:bg-surface-2">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-3 text-foreground">
             <ProviderIcon type={provider} size={22} />
           </span>
           <span className="flex min-w-0 flex-col">
@@ -128,19 +126,19 @@ export function AccountsWelcome({
 
   return (
     <div className="flex h-full min-h-0 flex-col items-center justify-center overflow-y-auto px-6 py-5">
-      <div className="grid w-full max-w-[54rem] gap-5">
-        <div className="grid gap-1.5 text-center">
-          <h2 className="text-2xl font-semibold">
+      <div className="grid w-full max-w-[54rem] gap-4">
+        <div className="grid gap-1 text-center">
+          <h2 className="text-base font-semibold">
             {t("accounts.welcomeTitle")}
           </h2>
-          <p className="mx-auto max-w-xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mx-auto max-w-xl text-body text-muted-foreground">
             {t("accounts.welcomeHint")}
           </p>
         </div>
 
-        <div className="grid gap-1 rounded-2xl border border-border bg-surface-2 p-1.5">
+        <div className="grid gap-1">
           <div
-            className={`${ROW_GRID} px-3 pt-1.5 pb-1 text-2xs leading-tight text-faint`}
+            className={`${ROW_GRID} px-3 pb-1 text-xs text-faint`}
             aria-hidden
           >
             <span />

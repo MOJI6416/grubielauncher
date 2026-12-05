@@ -45,7 +45,7 @@ function ExpiryRow({ label, value }: { label: string; value: number }) {
         <span className="min-w-0 flex-1 truncate text-faint">{label}</span>
       </Hint>
       <span
-        className={`shrink-0 font-mono tabular-nums ${
+        className={`shrink-0 whitespace-nowrap tabular-nums ${
           expired ? "text-destructive" : "text-muted-foreground"
         }`}
       >
@@ -101,7 +101,7 @@ export function AccountDetail({
   const showGameName = account.type !== "plain";
 
   const sessionCard = (
-    <section className="grid content-start gap-2 rounded-xl border border-border bg-surface-2 p-3">
+    <section className="grid content-start gap-2 rounded-xl bg-surface-3 p-3">
       <div className="flex min-w-0 items-center gap-2">
         <SessionIcon state={session.state} busy={busy} />
         <Hint
@@ -109,13 +109,13 @@ export function AccountDetail({
           variant="text"
           truncatedOnly
         >
-          <span className="min-w-0 flex-1 truncate text-sm font-medium">
+          <span className="min-w-0 flex-1 truncate text-sm font-semibold">
             {sessionLabel(session.state, t)}
           </span>
         </Hint>
       </div>
 
-      <p className="text-xs leading-relaxed text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         {t(`accounts.sessionHint.${session.state}`)}
       </p>
 
@@ -144,11 +144,11 @@ export function AccountDetail({
           {session.canRenew && session.state !== "active" && (
             <Button
               size="sm"
-              variant="secondary"
+              variant="outline"
               disabled={busy || !providerReachable}
               onClick={() => void controller.renewSession(account)}
             >
-              <RefreshCw className="size-3.5" />
+              <RefreshCw />
               {t("accounts.renew")}
             </Button>
           )}
@@ -156,11 +156,11 @@ export function AccountDetail({
           {session.state === "expired" && (
             <Button
               size="sm"
-              variant="secondary"
+              variant="outline"
               disabled={!providerReachable}
               onClick={onSignInAgain}
             >
-              <LogIn className="size-3.5" />
+              <LogIn />
               {t("accounts.signInAgain")}
             </Button>
           )}
@@ -168,7 +168,7 @@ export function AccountDetail({
           {!providerReachable &&
             ((session.canRenew && session.state !== "active") ||
               session.state === "expired") && (
-              <span className="text-2xs text-warning">{offlineHint}</span>
+              <span className="text-xs text-warning">{offlineHint}</span>
             )}
         </div>
       )}
@@ -178,7 +178,7 @@ export function AccountDetail({
   return (
     <div className="flex h-full min-h-0 flex-col gap-3 overflow-y-auto">
       <div className="flex min-w-0 items-center gap-3.5">
-        <AccountHead account={account} size={64} className="rounded-xl" />
+        <AccountHead account={account} size={64} />
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex min-w-0 items-center gap-2">
@@ -188,19 +188,19 @@ export function AccountDetail({
               </h2>
             </Hint>
             {isRunning ? (
-              <span className="shrink-0 rounded-full bg-surface-3 px-2 py-0.5 text-xs font-medium text-success">
+              <span className="flex h-6 shrink-0 items-center rounded-lg bg-surface-3 px-2 text-xs font-medium text-success">
                 {t("accounts.inGame")}
               </span>
             ) : (
               isActive && (
-                <span className="shrink-0 rounded-full bg-row-selected px-2 py-0.5 text-xs font-medium text-foreground">
+                <span className="flex h-6 shrink-0 items-center rounded-lg bg-row-selected px-2 text-xs font-medium text-foreground">
                   {t("accounts.inUse")}
                 </span>
               )
             )}
           </div>
 
-          <span className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
+          <span className="flex min-w-0 items-center gap-1.5 text-body text-muted-foreground">
             <ProviderIcon type={account.type} size={13} />
             <Hint
               content={providerName(account.type, t)}
@@ -225,11 +225,11 @@ export function AccountDetail({
             disabled={isRunning}
             onClick={onRemove}
           >
-            <Trash2 className="size-3.5" />
+            <Trash2 />
             {t("accounts.remove")}
           </Button>
           {isRunning && (
-            <span className="max-w-48 text-right text-2xs leading-snug text-faint">
+            <span className="max-w-48 text-right text-xs text-faint">
               {t("accounts.removeWhileRunning")}
             </span>
           )}
@@ -237,7 +237,7 @@ export function AccountDetail({
       </div>
 
       {!nicknameSafe && (
-        <div className="flex items-start gap-2 rounded-lg border border-warning/35 bg-warning/10 p-2.5 text-xs leading-relaxed text-muted-foreground">
+        <div className="flex items-start gap-1.5 text-xs text-muted-foreground">
           <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-warning" />
           <span>
             {t(
@@ -253,14 +253,11 @@ export function AccountDetail({
         <div className="flex flex-wrap items-center gap-2">
           {!isActive && (
             <Button
+              size="sm"
               disabled={busy}
               onClick={() => void controller.useAccount(account)}
             >
-              {busy ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <Check className="size-4" />
-              )}
+              {busy ? <Loader2 className="animate-spin" /> : <Check />}
               {t("accounts.use")}
             </Button>
           )}
@@ -268,30 +265,33 @@ export function AccountDetail({
           {account.type !== "plain" && (
             <>
               <Button
-                variant="secondary"
+                size="sm"
+                variant="outline"
                 disabled={!isActive}
                 onClick={() =>
                   navigate({ name: "profile", userId: OWN_PROFILE_ID })
                 }
               >
-                <UserRound className="size-4" />
+                <UserRound />
                 {t("accounts.openProfile")}
               </Button>
 
               {caps.skins === "managed" && (
                 <Button
-                  variant="secondary"
+                  size="sm"
+                  variant="outline"
                   disabled={!isActive}
                   onClick={() => navigate({ name: "wardrobe" })}
                 >
-                  <Shirt className="size-4" />
+                  <Shirt />
                   {t("manageSkins.title")}
                 </Button>
               )}
 
               {caps.skins === "external" && (
                 <Button
-                  variant="secondary"
+                  size="sm"
+                  variant="outline"
                   onClick={() =>
                     void window.api.shell.openExternal(
                       authServer?.origin ??
@@ -301,7 +301,7 @@ export function AccountDetail({
                     )
                   }
                 >
-                  <ExternalLink className="size-4" />
+                  <ExternalLink />
                   {t("manageSkins.title")}
                 </Button>
               )}
@@ -311,7 +311,7 @@ export function AccountDetail({
       )}
 
       {account.type !== "plain" && (
-        <p className="text-xs leading-relaxed text-faint">
+        <p className="text-xs text-faint">
           {!isActive && `${t("accounts.needsActive")} · `}
           {t("accounts.identityInProfile")}
         </p>
@@ -336,10 +336,8 @@ export function AccountDetail({
         {sessionCard}
       </div>
 
-      <section className="grid gap-1.5">
-        <p className="text-xs font-medium tracking-wide text-faint uppercase">
-          {t("accounts.capabilities")}
-        </p>
+      <section className="grid gap-2">
+        <h3 className="text-sm font-semibold">{t("accounts.capabilities")}</h3>
         <div className="grid grid-cols-3 gap-1.5">
           {providerFeatures(account.type).map((feature) => (
             <span
@@ -368,9 +366,11 @@ export function AccountDetail({
       </section>
 
       {account.type === "plain" && (
-        <section className="grid gap-2 rounded-xl border border-border bg-surface-2 p-3">
-          <p className="text-sm font-medium">{t("accounts.upgradeTitle")}</p>
-          <p className="text-xs leading-relaxed text-muted-foreground">
+        <section className="grid gap-2 rounded-xl bg-surface-3 p-3">
+          <h3 className="text-sm font-semibold">
+            {t("accounts.upgradeTitle")}
+          </h3>
+          <p className="text-xs text-muted-foreground">
             {t("accounts.upgradeHint")}
           </p>
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
@@ -379,17 +379,17 @@ export function AccountDetail({
                 <Button
                   key={provider}
                   size="sm"
-                  variant="secondary"
+                  variant="outline"
                   disabled={!isProviderAvailable(provider, connectivity)}
                   onClick={() => onAddProvider(provider)}
                 >
-                  <ProviderIcon type={provider} size={13} />
+                  <ProviderIcon type={provider} size={14} />
                   {providerName(provider, t)}
                 </Button>
               ),
             )}
             {!isProviderAvailable("discord", connectivity) && (
-              <span className="text-2xs text-warning">{offlineHint}</span>
+              <span className="text-xs text-warning">{offlineHint}</span>
             )}
           </div>
         </section>

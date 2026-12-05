@@ -88,11 +88,11 @@
     "removeFailed": "Le compte n’a pas été supprimé",
     "switchFailed": "Impossible de changer de compte",
     "loadFailedTitle": "Impossible de lire la liste des comptes",
-    "loadFailedHint": "accounts.json est illisible, les comptes enregistrés ne sont donc pas affichés. Rien n’a été supprimé — relancez la lecture quand le fichier sera de nouveau accessible.",
+    "loadFailedHint": "Impossible de lire accounts.json. Vos comptes ne sont pas supprimés — réessayez quand le fichier sera disponible.",
     "uuid": "UUID",
     "friendCode": "Code ami",
     "capabilities": "Ce que ce compte permet",
-    "longNicknameHint": "Le pseudo dépasse 16 caractères ou contient des caractères non pris en charge — le jeu le refusera. Reconnectez-vous pour obtenir un pseudo raccourci.",
+    "longNicknameHint": "Le jeu refuse les pseudos de plus de 16 caractères ou avec des caractères spéciaux. Reconnectez-vous pour en obtenir un court.",
     "offlineTitle": "Compte hors ligne",
     "offlineHint": "Permet de jouer sans mot de passe : solo, mondes locaux et serveurs hors ligne. Les skins, les amis et les serveurs en ligne restent indisponibles.",
     "removeRisk": {
@@ -134,7 +134,7 @@
     },
     "auth": {
       "waitingTitle": "Terminez la connexion à {{provider}}",
-      "waitingHint": "La page d’autorisation est ouverte dans votre navigateur. Revenez ici une fois terminé — le launcher attend la réponse.",
+      "waitingHint": "Terminez la connexion dans votre navigateur — le launcher attend.",
       "exchanging": "Finalisation de la connexion",
       "exchangingHint": "Vérification de la réponse du fournisseur et enregistrement du compte.",
       "reopen": "Rouvrir la page de connexion",
@@ -164,9 +164,9 @@
       "provider": "Le problème vient du fournisseur — réessayez dans quelques minutes.",
       "unknown": "Réessayez ; si cela se reproduit, copiez le code et envoyez-le au support.",
       "cancelled": "Relancez la connexion quand vous serez prêt.",
-      "noMinecraft": "La connexion avec Microsoft ne fonctionne qu’avec le jeu acheté. Sans lui, choisissez Ely.by, Discord ou un compte hors ligne dans « Ajouter un compte ». Si vous possédez le jeu, vérifiez que vous avez choisi le bon compte Microsoft et défini un nom de profil sur minecraft.net.",
+      "noMinecraft": "Si vous avez acheté le jeu, vérifiez le compte Microsoft et le nom de profil sur minecraft.net. Sinon, connectez-vous avec Ely.by, Discord ou un compte hors ligne.",
       "xboxProfile": "Connectez-vous avec ce compte sur xbox.com, créez un profil gratuit, puis réessayez.",
-      "childAccount": "Un adulte doit ajouter le compte à un groupe familial Microsoft et l’autoriser à jouer, puis réessayez. En attendant, vous pouvez vous connecter avec Ely.by, Discord ou un compte hors ligne.",
+      "childAccount": "Un adulte doit autoriser le jeu dans un groupe familial Microsoft. En attendant, connectez-vous avec Ely.by, Discord ou un compte hors ligne.",
       "xboxBanned": "Le launcher ne peut pas lever le blocage. Connectez-vous avec un autre compte Microsoft, avec Ely.by, Discord ou un compte hors ligne.",
       "xboxRegion": "Connectez-vous avec Ely.by, Discord ou un compte hors ligne."
     },
@@ -176,15 +176,15 @@
       "discord": "Skins et capes, amis et vocal",
       "microsoft": "Serveurs officiels et skin Mojang",
       "elyby": "Skins sur ely.by, sans Xbox",
-      "plain": "Sans mot de passe : solo, LAN, serveurs sans vérification de licence",
+      "plain": "Sans mot de passe : solo et LAN",
       "littleskin": "Skins sur littleskin.cn, sans Xbox",
       "yggdrasil": "Blessing Skin et autres serveurs de skins"
     },
-    "longNicknameOffline": "Le pseudo dépasse 16 caractères ou contient des caractères non pris en charge — le jeu le refusera. Supprimez ce compte et créez-en un nouveau avec un pseudo plus court.",
+    "longNicknameOffline": "Le jeu refuse les pseudos de plus de 16 caractères ou avec des caractères spéciaux. Remplacez ce compte par un compte au pseudo court.",
     "upgradeTitle": "Passer à un compte complet",
-    "upgradeHint": "Un compte hors ligne joue en solo, en LAN et sur les serveurs qui ne vérifient pas la licence. Les serveurs qui la vérifient demandent Microsoft ; skins, amis et chat vocal viennent avec n’importe lequel de ces comptes :",
+    "upgradeHint": "Les serveurs qui vérifient la licence demandent Microsoft. Skins, amis et chat vocal viennent avec n’importe lequel de ces comptes :",
     "welcomeTitle": "Ajoutez un compte pour jouer",
-    "welcomeHint": "Le launcher a besoin d’un compte pour lancer le jeu. Choisissez où vous connecter — vous pourrez ajouter les autres plus tard et passer de l’un à l’autre à tout moment.",
+    "welcomeHint": "Il faut un compte pour lancer le jeu. Vous pourrez en ajouter d’autres plus tard.",
     "openProfile": "Ouvrir le profil",
     "identityInProfile": "Votre UUID et votre code ami se trouvent dans le profil.",
     "gameName": {
@@ -198,10 +198,10 @@
       "reset": "Rétablir le pseudo {{provider}}",
       "resetAction": "Rétablir",
       "resetConfirm": "Votre pseudo redeviendra {{nickname}}. Vous pourrez le changer à nouveau dans 30 jours.",
-      "managedByProvider": "Ce pseudo est défini par {{provider}}, et les serveurs le vérifient là-bas. Changez-le sur le site de {{provider}} — le launcher le récupérera au prochain renouvellement de la session.",
+      "managedByProvider": "Ce pseudo est défini par {{provider}}. Changez-le sur le site de {{provider}} — le launcher le récupérera au prochain renouvellement de la session.",
       "openProviderSite": "Changer sur {{provider}}",
       "dialogTitle": "Nouveau pseudo",
-      "dialogHint": "Il est affiché sur les serveurs, à vos amis et sur le site. Le compte reste lié à Discord : amis, succès, skins et progression sur les serveurs sont conservés.",
+      "dialogHint": "Il est affiché sur les serveurs, à vos amis et sur le site. Amis, succès, skins et progression sont conservés.",
       "rules": "3 à 16 caractères : lettres latines, chiffres et _",
       "cooldownWarning": "Vous ne pourrez plus le changer pendant 30 jours.",
       "offlineServersWarning": "Sur les serveurs qui ne vérifient pas les comptes (connexion via /login), la progression est liée au pseudo — vous y repartirez comme un nouveau joueur.",
@@ -238,7 +238,7 @@
     "littleskin": "LittleSkin",
     "littleskinForm": {
       "title": "Connexion à LittleSkin",
-      "hint": "Saisissez l’e-mail ou le nom de joueur et le mot de passe de votre compte LittleSkin. Le mot de passe n’est envoyé qu’à littleskin.cn — le launcher ne l’enregistre pas.",
+      "hint": "E-mail ou nom de joueur et mot de passe LittleSkin. Le mot de passe n’est envoyé qu’à littleskin.cn et n’est pas enregistré.",
       "login": "E-mail ou nom de joueur",
       "password": "Mot de passe",
       "submit": "Se connecter",
@@ -263,7 +263,7 @@
     "yggdrasilSkinSite": "site du serveur",
     "yggdrasilForm": {
       "title": "Se connecter avec un serveur authlib-injector",
-      "hint": "Tout serveur de skins avec authlib-injector convient, par exemple un serveur Blessing Skin. Saisissez l’adresse du site ou faites glisser ici son bouton authlib-injector.",
+      "hint": "Tout serveur de skins avec authlib-injector convient. Saisissez l’adresse du site ou faites glisser ici son bouton authlib-injector.",
       "address": "Adresse du serveur",
       "next": "Continuer",
       "credentialsHint": "Saisissez les identifiants de votre compte sur ce serveur. Le mot de passe n’est envoyé qu’à {{host}} — le launcher ne l’enregistre pas.",
@@ -3679,7 +3679,7 @@
     "deepLinkNoAccount": "Choisissez un compte Microsoft ou Discord pour prendre ce skin",
     "deepLinkPlain": "Les comptes hors ligne ne peuvent pas appliquer les skins du catalogue — connectez-vous avec Microsoft ou Discord",
     "deepLinkElyby": "ely.by gère les skins sur son propre site, les skins du catalogue ne peuvent donc pas être appliqués à un compte ely.by",
-    "elybyReadOnly": "ely.by n’a pas d’API publique pour envoyer des skins, l’application, la réinitialisation et la génération sont donc indisponibles ici. Changez de skin sur le site ely.by — le launcher l’affichera automatiquement.",
+    "elybyReadOnly": "Le skin d’un compte ely.by se change uniquement sur le site ely.by — le launcher affichera le nouveau tout seul.",
     "elybyOpenSite": "Ouvrir ely.by",
     "errors": {
       "skin_file_missing": "Le fichier du skin est introuvable",
@@ -3783,9 +3783,9 @@
     "removedFromGallery": "Retiré de la galerie",
     "deleteCapeConfirm": "La cape « {{name}} » sera supprimée du launcher avec son fichier.",
     "catalogLinkError": "Ce skin n’est plus dans le catalogue",
-    "littleskinReadOnly": "Les skins et capes d’un compte LittleSkin se changent sur littleskin.cn, l’application, la réinitialisation et la génération sont donc indisponibles ici. Le launcher affiche le skin défini là-bas.",
+    "littleskinReadOnly": "Le skin d’un compte LittleSkin se change uniquement sur littleskin.cn — le launcher affichera le nouveau tout seul.",
     "littleskinOpenSite": "Ouvrir littleskin.cn",
-    "yggdrasilReadOnly": "Les skins et capes de ce compte se modifient sur le site de son serveur, donc l’application, la réinitialisation et la génération ne sont pas disponibles ici. Le launcher affiche le skin défini là-bas.",
+    "yggdrasilReadOnly": "Le skin de ce compte se change uniquement sur le site de son serveur — le launcher affichera le nouveau tout seul.",
     "yggdrasilOpenSite": "Ouvrir le site du serveur",
     "deepLinkLittleskin": "LittleSkin gère les skins sur son propre site, les skins du catalogue ne peuvent donc pas être appliqués à un compte LittleSkin",
     "deepLinkYggdrasil": "Les skins de ce compte sont gérés sur le site de son serveur, les skins du catalogue ne peuvent donc pas y être appliqués",
@@ -3795,7 +3795,8 @@
     "removeFromGalleryQuestion": "Retirer « {{name}} » de la galerie ?",
     "deleteCapeQuestion": "Supprimer la cape « {{name}} » ?",
     "deleteSkinQuestion": "Supprimer le skin « {{name}} » ?",
-    "deleteSkinLoss": "La texture sera retirée du launcher avec son fichier."
+    "deleteSkinLoss": "La texture sera retirée du launcher avec son fichier.",
+    "openCatalog": "Ouvrir le catalogue"
   },
   "blockedMods": {
     "title": "Mods bloqués détectés",
@@ -5017,7 +5018,7 @@
     "thoughts": "Raisonnement",
     "placeholder": "Posez une question sur vos instances, vos mods ou un plantage…",
     "emptyTitle": "Que dois-je regarder ?",
-    "emptyHint": "Demandez avec vos propres mots — par exemple : quelles instances ai-je, pourquoi mon modpack a planté, ou trouvez des mods d’optimisation pour Fabric 1.20.1.",
+    "emptyHint": "Par exemple : quelles instances ai-je, pourquoi mon modpack a planté, qu’est-ce qui accélère Fabric 1.20.1.",
     "emptyContext": "Voit {{instances}} et {{tools}} de ce launcher",
     "blocked": {
       "noAccountShort": "connexion requise",
@@ -5044,11 +5045,11 @@
       },
       "emptyTurnWithTools": {
         "title": "Le modèle n’a rien dit",
-        "hint": "Il a terminé son tour sans texte et sans rien appeler. Reposez la question ou choisissez un autre modèle."
+        "hint": "Le modèle a répondu par un tour vide — il ne sait sans doute pas appeler d’outils. Choisissez-en un autre."
       },
       "emptyTurnMidRun": {
         "title": "Le modèle s’est arrêté en pleine tâche",
-        "hint": "Il avait déjà appelé un outil, puis a terminé un tour à vide. Reposez la question ou choisissez un modèle qui gère mieux les longues chaînes d’outils."
+        "hint": "Le modèle a interrompu la chaîne par un tour vide. Reposez la question ou choisissez un modèle plus puissant."
       },
       "auth": {
         "title": "Le fournisseur n’a pas accepté la clé",
@@ -5068,7 +5069,7 @@
       },
       "noTools": {
         "title": "Ce modèle ne sait pas utiliser d’outils",
-        "hint": "Il peut discuter, mais ne peut ni regarder vos instances ni rien modifier. Choisissez un modèle qui prend en charge l’appel d’outils."
+        "hint": "Il peut seulement répondre et ne voit pas vos instances. Choisissez un modèle qui prend en charge les outils."
       },
       "context": {
         "title": "Le chat ne tient plus dans le modèle",
@@ -5104,7 +5105,7 @@
       },
       "supportersOnly": {
         "title": "Grubie est réservé aux soutiens du projet",
-        "hint": "L’assistant intégré est disponible pour ceux qui ont soutenu Grubie Launcher. Connectez votre propre clé d’IA : elle n’a pas de limite."
+        "hint": "L’assistant intégré est réservé aux soutiens du projet. Votre propre clé d’IA fonctionne sans limite."
       }
     },
     "permission": {
@@ -5191,9 +5192,8 @@
     },
     "providers": {
       "title": "Fournisseurs d’IA",
-      "description": "Grubie fonctionne sans clé pour ceux qui ont soutenu le projet, avec une limite quotidienne de questions. Votre propre fournisseur est disponible pour tous et sans limite : sa clé est stockée chiffrée sur cet ordinateur et n’est envoyée qu’au fournisseur que vous avez indiqué.",
       "settingsRowOpen": "Configurer",
-      "empty": "Aucun fournisseur pour l’instant. Ajoutez-en un pour commencer à utiliser l’agent.",
+      "empty": "Aucun fournisseur pour l’instant",
       "add": "Ajouter un fournisseur",
       "edit": "Modifier",
       "delete": "Supprimer",
@@ -5210,7 +5210,7 @@
       "modelManual": "Saisir manuellement",
       "modelFromList": "Choisir dans la liste",
       "noTools": "sans outils",
-      "noToolsWarning": "Ce modèle ne prend pas en charge l’appel d’outils, l’agent ne pourra donc rien faire dans le launcher.",
+      "noToolsWarning": "Ce modèle ne prend pas en charge les outils — l’assistant ne pourra rien faire dans le launcher.",
       "test": "Vérifier",
       "testing": "Vérification…",
       "testOk": "Connexion correcte, {{count}} modèles disponibles",
@@ -5218,12 +5218,9 @@
       "saveFailed": "Impossible d’enregistrer le fournisseur",
       "save": "Enregistrer",
       "cancel": "Annuler",
-      "active": "actif",
       "keyMissing": "pas de clé",
       "defaultModel": "Modèle",
-      "defaultModelHint": "Le modèle avec lequel travaille ce fournisseur. Le changer dans la fenêtre de l’assistant le change aussi ici. Il doit prendre en charge l’appel d’outils, sinon l’assistant pourra seulement discuter.",
-      "listDescription": "Choisissez le fournisseur avec lequel l’assistant communique.",
-      "formDescription": "N’importe quel point d’accès avec une API de chat compatible fonctionne — un service cloud ou un serveur local.",
+      "defaultModelHint": "Le modèle doit prendre en charge les appels d’outils, sinon l’assistant pourra seulement répondre.",
       "addTitle": "Nouveau fournisseur",
       "editTitle": "Réglages du fournisseur",
       "emptyHint": "Ajoutez un point d’accès et sa clé — le launcher n’envoie jamais la clé ailleurs.",
@@ -5239,7 +5236,7 @@
         "model": "Choisissez un modèle par défaut"
       },
       "loadFailed": "Impossible de lire la liste des fournisseurs",
-      "loadFailedHint": "Le launcher n’a pas pu lire ai-providers.json. Vos fournisseurs sont toujours là — réessayez et vérifiez que le fichier est lisible.",
+      "loadFailedHint": "Impossible de lire ai-providers.json. Vos fournisseurs ne sont pas supprimés — réessayez.",
       "deleteFailed": "Le fournisseur n’a pas été supprimé",
       "selectFailed": "Le fournisseur n’a pas été changé",
       "builtinHint": "Intégré au launcher · sans clé · pour les soutiens",
@@ -7437,7 +7434,7 @@
   "catalogInstall": {
     "title": "Installer « {{title}} »",
     "loadingTitle": "Ouverture du lien…",
-    "description": "Choisissez une instance : la version adaptée à son Minecraft et à son loader est choisie automatiquement, avec les dépendances requises.",
+    "description": "La version et les dépendances sont choisies automatiquement.",
     "notFound": "Impossible d’ouvrir le lien",
     "notFoundHint": "Modrinth ou CurseForge n’a pas répondu, ou il n’y a rien à ce lien. Réessayez plus tard.",
     "noInstances": "Aucune instance modifiable pour l’instant",
@@ -7456,8 +7453,7 @@
     "anyVersion": "Toute version",
     "anyLoader": "Tout loader",
     "offline": "Le catalogue nécessite une connexion Internet",
-    "failed": "{{source}} n’a pas répondu",
-    "installTo": "Installer dans…"
+    "failed": "{{source}} n’a pas répondu"
   },
   "packAuthor": {
     "channel": {

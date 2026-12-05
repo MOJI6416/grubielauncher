@@ -5,12 +5,13 @@ import { Button } from "@/components/ui/button";
 import {
   Empty,
   EmptyContent,
-  EmptyDescription,
+  EmptyTitle,
   EmptyHeader,
   EmptyMedia,
 } from "@/components/ui/empty";
 import { LITTLESKIN_CLOSET_URL } from "@/shared/config";
 import { ManageSkins } from "@renderer/components/ManageSkins";
+import { PageHeader } from "@renderer/components/layout/PageHeader";
 import { accountAtom, internetAtom, networkAtom } from "@renderer/stores/atoms";
 import { canOpenSkinManagerForAccount } from "@renderer/utilities/connectivity";
 import { navigate } from "@renderer/navigation/navigate";
@@ -39,38 +40,41 @@ export function WardrobeScreen({ view }: { view?: WardrobeView }) {
     const serverSite = account ? accountAuthServer(account)?.origin : undefined;
 
     return (
-      <Empty className="h-full rounded-xl border border-border px-8">
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <CloudOff />
-          </EmptyMedia>
-          <EmptyDescription>
-            {isExternal
-              ? t("app.internetUnavailable")
-              : t("app.backendUnavailable")}
-          </EmptyDescription>
-        </EmptyHeader>
-        {isExternal && (
-          <EmptyContent>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() =>
-                void api.shell.openExternal(
-                  account?.type === "littleskin"
-                    ? LITTLESKIN_CLOSET_URL
-                    : account?.type === "yggdrasil" && serverSite
-                      ? serverSite
-                      : "https://ely.by/skins",
-                )
-              }
-            >
-              <ExternalLink />
-              {t("manageSkins.title")}
-            </Button>
-          </EmptyContent>
-        )}
-      </Empty>
+      <div className="flex h-full min-h-0 flex-col gap-3">
+        <PageHeader title={t("shell.nav.wardrobe")} />
+        <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2 px-8">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <CloudOff />
+            </EmptyMedia>
+            <EmptyTitle>
+              {isExternal
+                ? t("app.internetUnavailable")
+                : t("app.backendUnavailable")}
+            </EmptyTitle>
+          </EmptyHeader>
+          {isExternal && (
+            <EmptyContent>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() =>
+                  void api.shell.openExternal(
+                    account?.type === "littleskin"
+                      ? LITTLESKIN_CLOSET_URL
+                      : account?.type === "yggdrasil" && serverSite
+                        ? serverSite
+                        : "https://ely.by/skins",
+                  )
+                }
+              >
+                <ExternalLink />
+                {t("manageSkins.title")}
+              </Button>
+            </EmptyContent>
+          )}
+        </Empty>
+      </div>
     );
   }
 

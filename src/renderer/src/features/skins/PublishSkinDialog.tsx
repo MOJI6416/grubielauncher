@@ -65,21 +65,18 @@ export function PublishSkinDialog({
         onMouseDown={(event) => event.stopPropagation()}
       >
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <Globe className="size-5" />
-            {t("manageSkins.publishTitle")}
-          </DialogTitle>
+          <DialogTitle>{t("manageSkins.publishTitle")}</DialogTitle>
           <DialogDescription>{t("manageSkins.publishNote")}</DialogDescription>
         </DialogHeader>
 
-        <div className="flex items-center gap-3 rounded-lg border border-border bg-surface-2 p-3">
+        <div className="flex items-center gap-3 rounded-xl bg-surface-2 p-3">
           <div className="flex shrink-0 items-center gap-1.5">
             <SkinHead url={skin?.url} size={48} alt={skin?.name} />
             {cape ? (
               <img
                 src={resolveLocalImage(cape.cape || cape.url)}
                 alt=""
-                className="h-12 w-8 rounded-md object-contain [image-rendering:pixelated]"
+                className="h-12 w-8 rounded-lg object-contain [image-rendering:pixelated]"
               />
             ) : null}
           </div>

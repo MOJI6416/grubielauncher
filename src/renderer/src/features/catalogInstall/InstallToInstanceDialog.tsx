@@ -7,6 +7,7 @@ import { IProject, ProjectType } from "@/types/ModManager";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -33,7 +34,9 @@ import { showFailureToast } from "@renderer/utilities/failures";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { ProjectIcon } from "@renderer/features/mods/ProjectIcon";
 import { displayTitle } from "@renderer/features/mods/titles";
-import { InstanceArt } from "@renderer/features/instances/InstanceArt";
+import { InstanceCover } from "@renderer/features/instances/InstanceCover";
+import { TranslateToggle } from "@renderer/features/mods/TranslateToggle";
+import { useTranslatableText } from "@renderer/features/mods/changelog";
 import { instanceKey } from "@renderer/features/instances/selectors";
 import { openInstanceScreen } from "@renderer/features/instances/openInstanceScreen";
 import { openNewInstance } from "@renderer/features/instances/newInstance";
@@ -249,10 +252,14 @@ export function InstallToInstanceDialog({
   };
 
   const title = project ? displayTitle(project.title) : "";
+  const description = useTranslatableText(
+    project ? `catalog:${project.provider}:${project.id}` : "catalog:none",
+    project?.description ?? "",
+  );
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent framed className="sm:max-w-lg">
         <DialogHeader className="min-w-0">
           <DialogTitle className="truncate">
             {project
@@ -262,146 +269,156 @@ export function InstallToInstanceDialog({
           <DialogDescription>{t("catalogInstall.description")}</DialogDescription>
         </DialogHeader>
 
-        {failed ? (
-          <Empty className="gap-2 rounded-lg border border-dashed border-border px-3 py-6">
-            <EmptyTitle className="text-sm">
-              {t("catalogInstall.notFound")}
-            </EmptyTitle>
-            <EmptyDescription className="text-xs">
-              {t("catalogInstall.notFoundHint")}
-            </EmptyDescription>
-          </Empty>
-        ) : !project ? (
-          <div className="flex flex-col gap-2">
-            <Skeleton className="h-14 w-full rounded-lg" />
-            <Skeleton className="h-10 w-full rounded-lg" />
-            <Skeleton className="h-10 w-full rounded-lg" />
-          </div>
-        ) : (
-          <div className="flex min-w-0 flex-col gap-3">
-            <div className="flex min-w-0 items-center gap-3 rounded-lg bg-surface-2 p-2.5">
-              <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-surface-1 text-faint">
-                <ProjectIcon src={project.iconUrl} size={40} />
-              </div>
-              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="flex min-w-0 items-center gap-1.5">
-                  <ContentProviderIcon
-                    provider={project.provider}
-                    className="size-3.5 shrink-0 text-faint"
-                  />
-                  <Hint content={project.title} variant="text" truncatedOnly>
-                    <span className="truncate text-sm font-medium text-foreground">
-                      {title}
-                    </span>
-                  </Hint>
-                </span>
-                <Hint content={project.description} variant="text" truncatedOnly>
-                  <span className="truncate text-xs text-muted-foreground">
-                    {project.description}
-                  </span>
-                </Hint>
-              </div>
+        <DialogBody className="flex min-w-0 flex-col gap-3">
+          {failed ? (
+            <Empty className="gap-2 rounded-xl bg-surface-2 px-3 py-6">
+              <EmptyTitle className="text-sm">
+                {t("catalogInstall.notFound")}
+              </EmptyTitle>
+              <EmptyDescription className="text-xs">
+                {t("catalogInstall.notFoundHint")}
+              </EmptyDescription>
+            </Empty>
+          ) : !project ? (
+            <div className="flex flex-col gap-2">
+              <Skeleton className="h-16 w-full rounded-xl" />
+              <Skeleton className="h-12 w-full rounded-xl" />
+              <Skeleton className="h-12 w-full rounded-xl" />
             </div>
-
-            {rows.length === 0 ? (
-              <Empty className="gap-2 rounded-lg border border-dashed border-border px-3 py-6">
-                <EmptyDescription className="text-xs">
-                  {t("catalogInstall.noInstances")}
-                </EmptyDescription>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    onClose();
-                    openNewInstance();
-                  }}
-                >
-                  <Plus className="size-3.5" />
-                  {t("catalogInstall.createInstance")}
-                </Button>
-              </Empty>
-            ) : (
-              <div
-                role="list"
-                className="-mx-1 flex max-h-80 flex-col gap-0.5 overflow-y-auto px-1"
-              >
-                {rows.map((instance) => {
-                  const key = instanceKey(instance);
-                  const conf = instance.version;
-                  const installed =
-                    done.has(key) || !!findInInstance(instance, project);
-                  const running = consoles.some(
-                    (meta) =>
-                      meta.versionName === conf.name &&
-                      meta.status === "running",
-                  );
-                  const fit = fits[groupKey(instance)] ?? "checking";
-
-                  return (
-                    <div
-                      key={key}
-                      role="listitem"
-                      className="flex h-12 min-w-0 items-center gap-2.5 rounded-lg px-2 hover:bg-row-hover"
-                    >
-                      <InstanceArt
-                        name={conf.name}
-                        image={conf.image}
-                        className="size-8 shrink-0 rounded-md"
-                        textClassName="text-xs"
+          ) : (
+            <>
+              <div className="flex min-w-0 items-start gap-3 rounded-xl bg-surface-2 p-3">
+                <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-3 text-faint">
+                  <ProjectIcon src={project.iconUrl} size={40} />
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <ContentProviderIcon
+                      provider={project.provider}
+                      className="size-3.5 shrink-0 text-faint"
+                    />
+                    <Hint content={project.title} variant="text" truncatedOnly>
+                      <span className="truncate text-sm font-medium text-foreground">
+                        {title}
+                      </span>
+                    </Hint>
+                    {project.author?.name && (
+                      <span className="min-w-0 shrink truncate text-xs text-faint">
+                        {project.author.name}
+                      </span>
+                    )}
+                    {description.canTranslate && (
+                      <TranslateToggle
+                        className="ml-auto"
+                        isTranslated={description.isTranslated}
+                        isTranslating={description.isTranslating}
+                        onToggle={() => void description.toggle()}
                       />
-                      <div className="flex min-w-0 flex-1 flex-col">
-                        <Hint content={conf.name} variant="text" truncatedOnly>
-                          <span className="truncate text-sm text-foreground">
-                            {conf.name}
-                          </span>
-                        </Hint>
-                        <span className="flex min-w-0 items-center gap-1.5 text-2xs text-faint">
-                          <span className="font-mono tabular-nums">
-                            {conf.version.id}
-                          </span>
-                          <LoaderLabel loader={conf.loader.name} />
-                        </span>
-                      </div>
-
-                      {installed ? (
-                        <span className="flex shrink-0 items-center gap-1 text-xs text-success">
-                          <PackageCheck className="size-3.5" />
-                          {t("catalogInstall.alreadyThere")}
-                        </span>
-                      ) : running ? (
-                        <span className="shrink-0 text-xs text-muted-foreground">
-                          {t("catalogInstall.running")}
-                        </span>
-                      ) : fit === "missing" ? (
-                        <span className="shrink-0 text-xs text-muted-foreground">
-                          {t("catalogInstall.noVersion")}
-                        </span>
-                      ) : (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="h-7 shrink-0 px-2.5 text-xs"
-                          disabled={busy !== null || fit === "checking"}
-                          onClick={() => void install(instance)}
-                        >
-                          {busy === key || fit === "checking" ? (
-                            <Loader2 className="size-3.5 animate-spin" />
-                          ) : (
-                            <Download className="size-3.5" />
-                          )}
-                          {t("catalogInstall.install")}
-                        </Button>
-                      )}
-                    </div>
-                  );
-                })}
+                    )}
+                  </span>
+                  {description.text && (
+                    <p className="text-xs leading-4 text-muted-foreground">
+                      {description.text}
+                    </p>
+                  )}
+                </div>
               </div>
-            )}
-          </div>
-        )}
+
+              {rows.length === 0 ? (
+                <Empty className="gap-2 rounded-xl bg-surface-2 px-3 py-6">
+                  <EmptyDescription className="text-xs">
+                    {t("catalogInstall.noInstances")}
+                  </EmptyDescription>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      onClose();
+                      openNewInstance();
+                    }}
+                  >
+                    <Plus />
+                    {t("catalogInstall.createInstance")}
+                  </Button>
+                </Empty>
+              ) : (
+                <div role="list" className="flex min-w-0 flex-col gap-0.5">
+                  {rows.map((instance) => {
+                    const key = instanceKey(instance);
+                    const conf = instance.version;
+                    const installed =
+                      done.has(key) || !!findInInstance(instance, project);
+                    const running = consoles.some(
+                      (meta) =>
+                        meta.versionName === conf.name &&
+                        meta.status === "running",
+                    );
+                    const fit = fits[groupKey(instance)] ?? "checking";
+
+                    return (
+                      <div
+                        key={key}
+                        role="listitem"
+                        className="flex h-13 min-w-0 items-center gap-3 rounded-xl px-2 hover:bg-row-hover"
+                      >
+                        <InstanceCover
+                          image={conf.image}
+                          folder={instance.versionPath}
+                          loader={conf.loader.name}
+                          className="size-9 rounded-lg"
+                        />
+                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                          <Hint content={conf.name} variant="text" truncatedOnly>
+                            <span className="truncate text-sm font-medium text-foreground">
+                              {conf.name}
+                            </span>
+                          </Hint>
+                          <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+                            <LoaderLabel loader={conf.loader.name} />
+                            <span className="tabular-nums">{conf.version.id}</span>
+                          </span>
+                        </div>
+
+                        {installed ? (
+                          <span className="flex shrink-0 items-center gap-1 text-xs text-success">
+                            <PackageCheck className="size-3.5" />
+                            {t("catalogInstall.alreadyThere")}
+                          </span>
+                        ) : running ? (
+                          <span className="shrink-0 text-xs text-muted-foreground">
+                            {t("catalogInstall.running")}
+                          </span>
+                        ) : fit === "missing" ? (
+                          <span className="shrink-0 text-xs text-muted-foreground">
+                            {t("catalogInstall.noVersion")}
+                          </span>
+                        ) : (
+                          <Button
+                            size="xs"
+                            variant="outline"
+                            className="shrink-0"
+                            disabled={busy !== null || fit === "checking"}
+                            onClick={() => void install(instance)}
+                          >
+                            {busy === key || fit === "checking" ? (
+                              <Loader2 className="animate-spin" />
+                            ) : (
+                              <Download />
+                            )}
+                            {t("catalogInstall.install")}
+                          </Button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </>
+          )}
+        </DialogBody>
 
         <DialogFooter>
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="outline" onClick={onClose}>
             {t("common.close")}
           </Button>
         </DialogFooter>

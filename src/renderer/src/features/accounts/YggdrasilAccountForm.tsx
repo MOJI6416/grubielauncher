@@ -7,7 +7,6 @@ import {
   ExternalLink,
   Loader2,
   LogIn,
-  UserRound,
   X,
 } from "@/components/icons";
 import type {
@@ -19,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { FormErrorMessage } from "@/components/ui/form-error-message";
+import { AccountHead } from "./AccountHead";
 import { ProviderIcon } from "./ProviderMark";
 import { describeAuthFailure } from "./authErrors";
 import type { LittleSkinSignInStep } from "./useAccountsController";
@@ -113,7 +113,10 @@ export function YggdrasilAccountForm({
   }, []);
 
   const canSubmit =
-    server !== null && login.trim() !== "" && password !== "" && pending === null;
+    server !== null &&
+    login.trim() !== "" &&
+    password !== "" &&
+    pending === null;
 
   const submit = async () => {
     if (!canSubmit || !server) return;
@@ -164,14 +167,14 @@ export function YggdrasilAccountForm({
     : "accounts.yggdrasilForm.title";
 
   return (
-    <div className="flex h-full min-h-0 flex-col items-center justify-center gap-5 overflow-y-auto px-10">
-      <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl border border-border bg-surface-3 text-foreground">
-        <ProviderIcon type="yggdrasil" size={28} />
+    <div className="flex h-full min-h-0 flex-col items-center justify-center gap-4 overflow-y-auto px-6">
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-surface-3 text-foreground">
+        <ProviderIcon type="yggdrasil" size={24} />
       </span>
 
-      <div className="grid max-w-md gap-2 text-center">
-        <h2 className="text-lg font-semibold">{t(title)}</h2>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+      <div className="grid max-w-md gap-1 text-center">
+        <h2 className="text-base font-semibold">{t(title)}</h2>
+        <p className="text-body text-muted-foreground">
           {choice
             ? t("accounts.yggdrasilForm.chooseHint")
             : server
@@ -182,23 +185,31 @@ export function YggdrasilAccountForm({
 
       {choice ? (
         <div className="grid w-full max-w-sm gap-1.5">
-          <div className="grid max-h-56 gap-1 overflow-y-auto">
+          <div className="grid max-h-56 gap-0.5 overflow-y-auto rounded-xl bg-surface-3 p-1">
             {choice.profiles.map((profile) => (
               <button
                 key={profile.id}
                 type="button"
                 disabled={pending !== null}
                 onClick={() => void choose(profile)}
-                className="flex min-w-0 items-center gap-2.5 rounded-lg border border-border bg-surface-2 px-3 py-2 text-left text-sm transition-colors hover:border-input hover:bg-surface-3 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex h-10 min-w-0 items-center gap-2.5 rounded-lg px-2 text-left text-sm transition-colors hover:bg-row-hover disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {pending === profile.id ? (
-                  <Loader2 className="size-4 shrink-0 animate-spin text-faint" />
-                ) : (
-                  <UserRound className="size-4 shrink-0 text-faint" />
-                )}
+                <AccountHead
+                  account={{
+                    type: "yggdrasil",
+                    nickname: profile.name,
+                    uuid: profile.id,
+                  }}
+                  size={28}
+                />
                 <Hint content={profile.name} variant="text" truncatedOnly>
-                  <span className="truncate font-medium">{profile.name}</span>
+                  <span className="min-w-0 flex-1 truncate font-medium">
+                    {profile.name}
+                  </span>
                 </Hint>
+                {pending === profile.id && (
+                  <Loader2 className="size-4 shrink-0 animate-spin text-faint" />
+                )}
               </button>
             ))}
           </div>
@@ -208,7 +219,7 @@ export function YggdrasilAccountForm({
         </div>
       ) : server ? (
         <div className="grid w-full max-w-sm gap-3">
-          <div className="flex min-w-0 items-center gap-2.5 rounded-lg border border-border bg-surface-2 px-3 py-2">
+          <div className="flex min-w-0 items-center gap-2.5 rounded-lg bg-surface-3 px-3 py-2">
             <div className="flex min-w-0 flex-1 flex-col">
               <Hint content={server.name} variant="text" truncatedOnly>
                 <span className="truncate text-sm font-medium">
@@ -216,13 +227,13 @@ export function YggdrasilAccountForm({
                 </span>
               </Hint>
               <Hint content={host} variant="text" truncatedOnly>
-                <span className="truncate text-2xs text-faint">{host}</span>
+                <span className="truncate text-xs text-faint">{host}</span>
               </Hint>
             </div>
             <Button
-              variant="link"
-              size="sm"
-              className="h-auto shrink-0 p-0 text-xs text-muted-foreground"
+              variant="ghost"
+              size="xs"
+              className="text-muted-foreground"
               disabled={pending !== null}
               onClick={changeServer}
             >
@@ -309,17 +320,21 @@ export function YggdrasilAccountForm({
               setError(null);
             }}
           >
-            <ArrowLeft className="size-4" />
+            <ArrowLeft />
             {t("accounts.yggdrasilForm.back")}
           </Button>
         ) : (
           <>
+            <Button variant="ghost" onClick={onCancel}>
+              <X />
+              {t("common.cancel")}
+            </Button>
             {server ? (
               <Button disabled={!canSubmit} onClick={() => void submit()}>
                 {pending === "credentials" ? (
-                  <Loader2 className="size-4 animate-spin" />
+                  <Loader2 className="animate-spin" />
                 ) : (
-                  <LogIn className="size-4" />
+                  <LogIn />
                 )}
                 {t("accounts.yggdrasilForm.submit")}
               </Button>
@@ -329,42 +344,38 @@ export function YggdrasilAccountForm({
                 onClick={() => void resolve(address)}
               >
                 {pending === "resolve" ? (
-                  <Loader2 className="size-4 animate-spin" />
+                  <Loader2 className="animate-spin" />
                 ) : (
-                  <ArrowRight className="size-4" />
+                  <ArrowRight />
                 )}
                 {t("accounts.yggdrasilForm.next")}
               </Button>
             )}
-            <Button variant="ghost" onClick={onCancel}>
-              <X className="size-4" />
-              {t("common.cancel")}
-            </Button>
           </>
         )}
       </div>
 
       {server && !choice && (server.register || server.homepage) && (
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           {server.register && (
             <Button
-              variant="link"
-              size="sm"
-              className="h-auto p-0 text-xs text-muted-foreground"
+              variant="ghost"
+              size="xs"
+              className="text-muted-foreground"
               onClick={() => openExternal(server.register as string)}
             >
-              <ExternalLink className="size-3.5" />
+              <ExternalLink />
               {t("accounts.yggdrasilForm.register")}
             </Button>
           )}
           {server.homepage && (
             <Button
-              variant="link"
-              size="sm"
-              className="h-auto p-0 text-xs text-muted-foreground"
+              variant="ghost"
+              size="xs"
+              className="text-muted-foreground"
               onClick={() => openExternal(server.homepage as string)}
             >
-              <ExternalLink className="size-3.5" />
+              <ExternalLink />
               {t("accounts.yggdrasilForm.openSite")}
             </Button>
           )}

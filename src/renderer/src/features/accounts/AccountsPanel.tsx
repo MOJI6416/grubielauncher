@@ -1,12 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { RefreshCw, Search, TriangleAlert, UserRound } from "@/components/icons";
+import {
+  Check,
+  RefreshCw,
+  Search,
+  TriangleAlert,
+  UserRound,
+} from "@/components/icons";
 import type { ILocalAccount } from "@/types/Account";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 import {
   Empty,
+  EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
@@ -14,6 +22,7 @@ import {
 } from "@/components/ui/empty";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { Hint } from "@renderer/components/Hint";
+import { PageHeader } from "@renderer/components/layout/PageHeader";
 import {
   accountsUnreadableAtom,
   consolesAtom,
@@ -195,10 +204,13 @@ export function AccountsPanel() {
       })
     : null;
 
+  const header = <PageHeader title={t("accounts.accounts")} />;
+
   if (accountsUnreadable && accounts.length === 0) {
     return (
-      <div className="flex h-full min-h-0 items-center justify-center rounded-xl border border-border bg-card p-6">
-        <Empty>
+      <div className="flex h-full min-h-0 flex-col gap-3">
+        {header}
+        <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <TriangleAlert className="text-warning" />
@@ -206,21 +218,24 @@ export function AccountsPanel() {
             <EmptyTitle>{t("accounts.loadFailedTitle")}</EmptyTitle>
             <EmptyDescription>{t("accounts.loadFailedHint")}</EmptyDescription>
           </EmptyHeader>
-          <Button
-            variant="secondary"
-            disabled={reloading}
-            onClick={async () => {
-              setReloading(true);
-              try {
-                await loadAccounts();
-              } finally {
-                setReloading(false);
-              }
-            }}
-          >
-            <RefreshCw className={reloading ? "animate-spin" : undefined} />
-            {t("common.retry")}
-          </Button>
+          <EmptyContent>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={reloading}
+              onClick={async () => {
+                setReloading(true);
+                try {
+                  await loadAccounts();
+                } finally {
+                  setReloading(false);
+                }
+              }}
+            >
+              <RefreshCw className={reloading ? "animate-spin" : undefined} />
+              {t("common.retry")}
+            </Button>
+          </EmptyContent>
         </Empty>
       </div>
     );
@@ -228,340 +243,355 @@ export function AccountsPanel() {
 
   if (accounts.length === 0 && !progress && !form) {
     return (
-      <div
-        className="h-full min-h-0 rounded-xl border border-border bg-card"
-        {...dropProps}
-      >
-        <AccountsWelcome connectivity={connectivity} onPick={pickProvider} />
+      <div className="flex h-full min-h-0 flex-col gap-3">
+        {header}
+        <div className="min-h-0 flex-1 rounded-xl bg-surface-2" {...dropProps}>
+          <AccountsWelcome connectivity={connectivity} onPick={pickProvider} />
+        </div>
       </div>
     );
   }
 
   return (
-    <div
-      className="grid h-full min-h-0 grid-cols-[19rem_minmax(0,1fr)] gap-3"
-      {...dropProps}
-    >
-      <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
-        {accounts.length > 0 && (
-          <div className="flex shrink-0 flex-col gap-2 rounded-xl border border-border bg-card p-2">
-            <div className="flex items-center justify-between gap-2 px-1 pt-0.5">
-              <p className="text-sm font-medium">{t("accounts.accounts")}</p>
-              <span className="font-mono text-xs tabular-nums text-faint">
-                {accounts.length}
-              </span>
-            </div>
-
-            {accounts.length > SEARCH_THRESHOLD && (
-              <div className="relative min-w-0">
-                <Search className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-faint" />
-                <Input
-                  value={query}
-                  className="h-8 pl-7 text-xs"
-                  placeholder={t("common.search")}
-                  onChange={(event) => setQuery(event.target.value)}
-                />
+    <div className="flex h-full min-h-0 flex-col gap-3">
+      {header}
+      <div
+        className="grid min-h-0 flex-1 grid-cols-[19rem_minmax(0,1fr)] gap-3"
+        {...dropProps}
+      >
+        <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
+          {accounts.length > 0 && (
+            <div className="flex shrink-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
+              <div className="flex h-7 items-center justify-between gap-2 px-1.5">
+                <p className="text-sm font-semibold">
+                  {t("accounts.accounts")}
+                </p>
+                <span className="text-xs text-faint tabular-nums">
+                  {accounts.length}
+                </span>
               </div>
-            )}
 
-            <div className="max-h-[13.5rem] overflow-x-hidden overflow-y-auto">
-              <div
-                className="flex flex-col gap-0.5"
-                role="listbox"
-                onKeyDown={(event) => {
-                  if (event.key !== "Delete" || event.repeat) return;
-                  if (!focusedAccount) return;
-                  if (running.has(accountIdentity(focusedAccount))) return;
-                  event.preventDefault();
-                  setPendingRemoval(focusedAccount);
-                }}
-              >
-                {visible.length === 0 && (
-                  <p className="px-2 py-6 text-center text-xs text-faint">
-                    {t("common.notFound")}
-                  </p>
-                )}
+              {accounts.length > SEARCH_THRESHOLD && (
+                <div className="relative min-w-0">
+                  <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
+                  <Input
+                    value={query}
+                    className="h-8 pl-8"
+                    placeholder={t("common.search")}
+                    aria-label={t("common.search")}
+                    onChange={(event) => setQuery(event.target.value)}
+                  />
+                </div>
+              )}
 
-                <RemovalList sourceKeys={accountKeys}>
-                  {visible.map((account) => {
-                    const identity = accountIdentity(account);
-                    const isFocused =
-                      focusedAccount !== null &&
-                      accountIdentity(focusedAccount) === identity;
-                    const isActive = selectedIdentity === identity;
-                    const session = readAccountSession(account);
-                    const shortcutIndex = ordered.indexOf(account);
+              <div className="max-h-[13.5rem] overflow-x-hidden overflow-y-auto">
+                <div
+                  className="flex flex-col gap-0.5"
+                  role="listbox"
+                  onKeyDown={(event) => {
+                    if (event.key !== "Delete" || event.repeat) return;
+                    if (!focusedAccount) return;
+                    if (running.has(accountIdentity(focusedAccount))) return;
+                    event.preventDefault();
+                    setPendingRemoval(focusedAccount);
+                  }}
+                >
+                  {visible.length === 0 && (
+                    <p className="px-2 py-6 text-center text-xs text-faint">
+                      {t("common.notFound")}
+                    </p>
+                  )}
 
-                    return (
-                      <RemovalItem key={identity} itemKey={identity}>
-                        <button
-                          type="button"
-                          role="option"
-                          aria-selected={isFocused}
-                          onClick={() => {
-                            setFocused(identity);
-                            setForm(null);
-                          }}
-                          onDoubleClick={() =>
-                            void controller.useAccount(account)
-                          }
-                          className="flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-left transition-colors hover:bg-row-hover aria-selected:bg-row-selected"
-                        >
-                          <AccountHead account={account} size={34} />
+                  <RemovalList sourceKeys={accountKeys}>
+                    {visible.map((account) => {
+                      const identity = accountIdentity(account);
+                      const isFocused =
+                        focusedAccount !== null &&
+                        accountIdentity(focusedAccount) === identity;
+                      const isActive = selectedIdentity === identity;
+                      const session = readAccountSession(account);
+                      const shortcutIndex = ordered.indexOf(account);
 
-                          <span className="flex min-w-0 flex-1 flex-col">
-                            <span className="flex min-w-0 items-center gap-1.5">
-                              <Hint
-                                content={account.nickname}
-                                variant="text"
-                                truncatedOnly
-                              >
-                                <span className="truncate text-sm font-medium">
-                                  {account.nickname}
-                                </span>
-                              </Hint>
-                              {!isNicknameGameSafe(account.nickname) && (
-                                <TriangleAlert className="size-3 shrink-0 text-warning" />
-                              )}
+                      return (
+                        <RemovalItem key={identity} itemKey={identity}>
+                          <button
+                            type="button"
+                            role="option"
+                            aria-selected={isFocused}
+                            onClick={() => {
+                              setFocused(identity);
+                              setForm(null);
+                            }}
+                            onDoubleClick={() =>
+                              void controller.useAccount(account)
+                            }
+                            className="flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-left transition-colors hover:bg-row-hover aria-selected:bg-row-selected"
+                          >
+                            <AccountHead account={account} size={34} />
+
+                            <span className="flex min-w-0 flex-1 flex-col">
+                              <span className="flex min-w-0 items-center gap-1.5">
+                                <Hint
+                                  content={account.nickname}
+                                  variant="text"
+                                  truncatedOnly
+                                >
+                                  <span className="truncate text-sm font-medium">
+                                    {account.nickname}
+                                  </span>
+                                </Hint>
+                                {!isNicknameGameSafe(account.nickname) && (
+                                  <TriangleAlert className="size-3.5 shrink-0 text-warning" />
+                                )}
+                              </span>
+
+                              <span className="flex min-w-0 items-center gap-1 text-xs text-faint">
+                                <ProviderIcon type={account.type} size={12} />
+                                <Hint
+                                  content={providerName(account.type, t)}
+                                  variant="text"
+                                  truncatedOnly
+                                >
+                                  <span className="truncate">
+                                    {providerName(account.type, t)}
+                                  </span>
+                                </Hint>
+                                {session.state !== "offline" && (
+                                  <>
+                                    <span aria-hidden>·</span>
+                                    <Hint
+                                      content={t(
+                                        `accounts.session.${session.state}`,
+                                      )}
+                                      variant="text"
+                                      truncatedOnly
+                                    >
+                                      <span className="truncate">
+                                        {t(`accounts.session.${session.state}`)}
+                                      </span>
+                                    </Hint>
+                                  </>
+                                )}
+                              </span>
                             </span>
 
-                            <span className="flex min-w-0 items-center gap-1 text-2xs text-faint">
-                              <ProviderIcon type={account.type} size={10} />
-                              <Hint
-                                content={providerName(account.type, t)}
-                                variant="text"
-                                truncatedOnly
-                              >
-                                <span className="truncate">
-                                  {providerName(account.type, t)}
-                                </span>
-                              </Hint>
-                              {session.state !== "offline" && (
-                                <>
-                                  <span aria-hidden>·</span>
-                                  <Hint
-                                    content={t(
-                                      `accounts.session.${session.state}`,
-                                    )}
-                                    variant="text"
-                                    truncatedOnly
-                                  >
-                                    <span className="truncate">
-                                      {t(`accounts.session.${session.state}`)}
-                                    </span>
-                                  </Hint>
-                                </>
-                              )}
-                            </span>
-                          </span>
-
-                          <SessionIcon
-                            state={session.state}
-                            busy={controller.busyIdentity === identity}
-                            className="shrink-0"
-                          />
-
-                          {accounts.length > 1 &&
-                            shortcutIndex >= 0 &&
-                            shortcutIndex < 9 && (
-                              <kbd className="shrink-0 font-mono text-3xs text-faint">
-                                {MOD_KEY} {shortcutIndex + 1}
-                              </kbd>
+                            {(controller.busyIdentity === identity ||
+                              (session.state !== "active" &&
+                                session.state !== "offline")) && (
+                              <SessionIcon
+                                state={session.state}
+                                busy={controller.busyIdentity === identity}
+                                className="shrink-0"
+                              />
                             )}
 
-                          {isActive && (
-                            <span
-                              aria-label={t("accounts.inUse")}
-                              className="h-8 w-0.5 shrink-0 rounded-full bg-primary"
-                            />
-                          )}
-                        </button>
-                      </RemovalItem>
-                    );
-                  })}
-                </RemovalList>
+                            {accounts.length > 1 &&
+                              shortcutIndex >= 0 &&
+                              shortcutIndex < 9 && (
+                                <kbd className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
+                                  {MOD_KEY} {shortcutIndex + 1}
+                                </kbd>
+                              )}
+
+                            {isActive && (
+                              <Hint content={t("accounts.inUse")}>
+                                <span
+                                  aria-label={t("accounts.inUse")}
+                                  className="flex shrink-0 text-foreground"
+                                >
+                                  <Check className="size-4" />
+                                </span>
+                              </Hint>
+                            )}
+                          </button>
+                        </RemovalItem>
+                      );
+                    })}
+                  </RemovalList>
+                </div>
               </div>
+
+              {accounts.length > 1 && (
+                <p className="px-1.5 pb-0.5 text-xs text-faint">
+                  {t("accounts.switchShortcut", { mod: MOD_KEY })}
+                </p>
+              )}
             </div>
+          )}
 
-            {accounts.length > 1 && (
-              <p className="px-1.5 pb-0.5 text-3xs text-faint">
-                {t("accounts.switchShortcut", { mod: MOD_KEY })}
-              </p>
+          <div
+            className={cn(
+              "flex shrink-0 flex-col gap-1 rounded-xl bg-surface-2 p-2 transition-shadow duration-[var(--dur)]",
+              highlightAdd && "ring-2 ring-ring",
             )}
+          >
+            <p className="flex h-7 items-center px-1.5 text-sm font-semibold">
+              {t("accounts.addSection")}
+            </p>
+
+            {PROVIDER_ORDER.map((provider) => {
+              const available = isProviderAvailable(provider, connectivity);
+              const opensForm =
+                provider === "plain" ||
+                provider === "littleskin" ||
+                provider === "yggdrasil";
+
+              const pitch = available
+                ? t(`accounts.providerPitch.${provider}`)
+                : t(
+                    isInternetOnline
+                      ? "app.backendUnavailable"
+                      : "app.internetUnavailable",
+                  );
+
+              return (
+                <button
+                  key={provider}
+                  type="button"
+                  data-selected={form?.kind === provider}
+                  disabled={
+                    !available ||
+                    (!opensForm &&
+                      progress !== null &&
+                      progress.stage !== "failed")
+                  }
+                  onClick={() => pickProvider(provider)}
+                  className="flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-left transition-colors hover:bg-row-hover disabled:cursor-not-allowed disabled:opacity-45 data-[selected=true]:bg-row-selected"
+                >
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-3 text-foreground">
+                    <ProviderIcon type={provider} size={15} />
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <Hint
+                      content={providerName(provider, t)}
+                      variant="text"
+                      truncatedOnly
+                    >
+                      <span className="truncate text-sm">
+                        {providerName(provider, t)}
+                      </span>
+                    </Hint>
+                    <Hint content={pitch} variant="text" truncatedOnly>
+                      <span className="line-clamp-2 text-xs text-faint">
+                        {pitch}
+                      </span>
+                    </Hint>
+                  </span>
+                </button>
+              );
+            })}
           </div>
-        )}
-
-        <div
-          className={`flex shrink-0 flex-col gap-1 rounded-xl border bg-card p-2 transition-colors duration-[var(--dur)] ${
-            highlightAdd ? "border-primary" : "border-border"
-          }`}
-        >
-          <p className="px-1 pt-0.5 pb-1 text-sm font-medium">
-            {t("accounts.addSection")}
-          </p>
-
-          {PROVIDER_ORDER.map((provider) => {
-            const available = isProviderAvailable(provider, connectivity);
-            const opensForm =
-              provider === "plain" ||
-              provider === "littleskin" ||
-              provider === "yggdrasil";
-
-            const pitch = available
-              ? t(`accounts.providerPitch.${provider}`)
-              : t(
-                  isInternetOnline
-                    ? "app.backendUnavailable"
-                    : "app.internetUnavailable",
-                );
-
-            return (
-              <button
-                key={provider}
-                type="button"
-                data-selected={form?.kind === provider}
-                disabled={
-                  !available ||
-                  (!opensForm &&
-                    progress !== null &&
-                    progress.stage !== "failed")
-                }
-                onClick={() => pickProvider(provider)}
-                className="flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-left transition-colors hover:bg-row-hover disabled:cursor-not-allowed disabled:opacity-45 data-[selected=true]:bg-row-selected"
-              >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-surface-3 text-foreground">
-                  <ProviderIcon type={provider} size={15} />
-                </span>
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <Hint
-                    content={providerName(provider, t)}
-                    variant="text"
-                    truncatedOnly
-                  >
-                    <span className="truncate text-sm">
-                      {providerName(provider, t)}
-                    </span>
-                  </Hint>
-                  <Hint content={pitch} variant="text" truncatedOnly>
-                    <span className="truncate text-2xs text-faint">
-                      {pitch}
-                    </span>
-                  </Hint>
-                </span>
-              </button>
-            );
-          })}
         </div>
-      </div>
 
-      <div className="min-h-0 rounded-xl border border-border bg-card p-4">
-        {progress ? (
-          <AuthProgressView
-            progress={progress}
-            onCancel={controller.cancelAuth}
-            onReopen={controller.reopenAuthWindow}
-            onRetry={() => startSignIn(progress.provider)}
+        <div className="min-h-0 overflow-y-auto rounded-xl bg-surface-2 p-4">
+          {progress ? (
+            <AuthProgressView
+              progress={progress}
+              onCancel={controller.cancelAuth}
+              onReopen={controller.reopenAuthWindow}
+              onRetry={() => startSignIn(progress.provider)}
+            />
+          ) : form?.kind === "plain" ? (
+            <OfflineAccountForm
+              accounts={accounts}
+              onCancel={() => setForm(null)}
+              onSubmit={async (nickname) => {
+                if (!(await controller.addOfflineAccount(nickname))) return;
+                setForm(null);
+                setFocused(null);
+              }}
+            />
+          ) : form?.kind === "littleskin" ? (
+            <LittleSkinAccountForm
+              key={form.login}
+              initialLogin={form.login}
+              onCancel={() => setForm(null)}
+              onSignIn={controller.signInLittleSkin}
+              onChooseProfile={controller.chooseLittleSkinProfile}
+              onStartOAuth={controller.startLittleSkinOAuth}
+              onFinishOAuth={controller.finishLittleSkinOAuth}
+              onCancelOAuth={controller.cancelLittleSkinOAuth}
+              onDone={() => {
+                setForm(null);
+                setFocused(null);
+              }}
+            />
+          ) : form?.kind === "yggdrasil" ? (
+            <YggdrasilAccountForm
+              key={`${form.server}|${form.login}`}
+              initialServer={form.server}
+              initialLogin={form.login}
+              onCancel={() => setForm(null)}
+              onResolve={controller.resolveYggdrasilServer}
+              onSignIn={controller.signInYggdrasil}
+              onChooseProfile={controller.chooseYggdrasilProfile}
+              onDone={() => {
+                setForm(null);
+                setFocused(null);
+              }}
+            />
+          ) : focusedAccount ? (
+            <AccountDetail
+              key={accountIdentity(focusedAccount)}
+              account={focusedAccount}
+              controller={controller}
+              isRunning={running.has(accountIdentity(focusedAccount))}
+              onRemove={() => setPendingRemoval(focusedAccount)}
+              onSignInAgain={() => signInAgain(focusedAccount)}
+              onAddProvider={pickProvider}
+            />
+          ) : (
+            <Empty className="h-full">
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <UserRound />
+                </EmptyMedia>
+                <EmptyTitle>{t("accounts.emptyTitle")}</EmptyTitle>
+                <EmptyDescription>
+                  {t("accounts.emptyDescription")}
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
+          )}
+        </div>
+
+        {pendingRemoval && (
+          <Confirmation
+            title={t("accounts.removeQuestion", {
+              nickname: pendingRemoval.nickname,
+            })}
+            content={[
+              { text: t("accounts.removeLoss") },
+              ...(risk !== null
+                ? [
+                    {
+                      text: t(`accounts.removeRisk.${risk}`),
+                      color: "warning" as const,
+                    },
+                  ]
+                : []),
+            ]}
+            buttons={[
+              {
+                text: t("common.delete"),
+                color: "danger",
+                onClick: async () => {
+                  const target = pendingRemoval;
+                  setPendingRemoval(null);
+                  setFocused(null);
+                  await controller.removeAccount(target);
+                },
+              },
+              {
+                text: t("common.cancel"),
+                color: "default",
+                onClick: () => setPendingRemoval(null),
+              },
+            ]}
+            onClose={() => setPendingRemoval(null)}
           />
-        ) : form?.kind === "plain" ? (
-          <OfflineAccountForm
-            accounts={accounts}
-            onCancel={() => setForm(null)}
-            onSubmit={async (nickname) => {
-              if (!(await controller.addOfflineAccount(nickname))) return;
-              setForm(null);
-              setFocused(null);
-            }}
-          />
-        ) : form?.kind === "littleskin" ? (
-          <LittleSkinAccountForm
-            key={form.login}
-            initialLogin={form.login}
-            onCancel={() => setForm(null)}
-            onSignIn={controller.signInLittleSkin}
-            onChooseProfile={controller.chooseLittleSkinProfile}
-            onStartOAuth={controller.startLittleSkinOAuth}
-            onFinishOAuth={controller.finishLittleSkinOAuth}
-            onCancelOAuth={controller.cancelLittleSkinOAuth}
-            onDone={() => {
-              setForm(null);
-              setFocused(null);
-            }}
-          />
-        ) : form?.kind === "yggdrasil" ? (
-          <YggdrasilAccountForm
-            key={`${form.server}|${form.login}`}
-            initialServer={form.server}
-            initialLogin={form.login}
-            onCancel={() => setForm(null)}
-            onResolve={controller.resolveYggdrasilServer}
-            onSignIn={controller.signInYggdrasil}
-            onChooseProfile={controller.chooseYggdrasilProfile}
-            onDone={() => {
-              setForm(null);
-              setFocused(null);
-            }}
-          />
-        ) : focusedAccount ? (
-          <AccountDetail
-            key={accountIdentity(focusedAccount)}
-            account={focusedAccount}
-            controller={controller}
-            isRunning={running.has(accountIdentity(focusedAccount))}
-            onRemove={() => setPendingRemoval(focusedAccount)}
-            onSignInAgain={() => signInAgain(focusedAccount)}
-            onAddProvider={pickProvider}
-          />
-        ) : (
-          <Empty className="h-full">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <UserRound />
-              </EmptyMedia>
-              <EmptyTitle>{t("accounts.emptyTitle")}</EmptyTitle>
-              <EmptyDescription>
-                {t("accounts.emptyDescription")}
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
         )}
       </div>
-
-      {pendingRemoval && (
-        <Confirmation
-          title={t("accounts.removeQuestion", {
-            nickname: pendingRemoval.nickname,
-          })}
-          content={[
-            { text: t("accounts.removeLoss") },
-            ...(risk !== null
-              ? [
-                  {
-                    text: t(`accounts.removeRisk.${risk}`),
-                    color: "warning" as const,
-                  },
-                ]
-              : []),
-          ]}
-          buttons={[
-            {
-              text: t("common.delete"),
-              color: "danger",
-              onClick: async () => {
-                const target = pendingRemoval;
-                setPendingRemoval(null);
-                setFocused(null);
-                await controller.removeAccount(target);
-              },
-            },
-            {
-              text: t("common.cancel"),
-              color: "default",
-              onClick: () => setPendingRemoval(null),
-            },
-          ]}
-          onClose={() => setPendingRemoval(null)}
-        />
-      )}
     </div>
   );
 }

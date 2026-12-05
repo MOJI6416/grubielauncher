@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
 import {
-  Coins,
   Eye,
   Pencil,
   ShieldCheck,
@@ -75,13 +74,13 @@ export function AgentContextRail({
   };
 
   return (
-    <aside className="flex h-full min-h-0 w-60 shrink-0 flex-col gap-2.5 overflow-y-auto rounded-xl border border-border bg-surface-1 p-2.5">
+    <aside className="flex h-full min-h-0 w-60 shrink-0 flex-col gap-2.5 overflow-y-auto rounded-xl bg-surface-2 p-2.5">
       <div>
         <div className="flex items-baseline gap-2 px-1 pb-1.5">
-          <span className="text-3xs font-semibold tracking-[0.09em] text-faint uppercase">
+          <span className="text-xs font-medium text-muted-foreground">
             {t("agent.rail.tools")}
           </span>
-          <span className="ml-auto font-mono text-3xs tabular-nums text-faint">
+          <span className="ml-auto text-xs whitespace-nowrap tabular-nums text-faint">
             {totals.available}/{totals.total}
           </span>
         </div>
@@ -101,9 +100,9 @@ export function AgentContextRail({
                     )
                   }
                   className={cn(
-                    "flex h-7 w-full items-center gap-2 rounded-md px-1.5 text-left text-xs transition-colors",
+                    "flex h-7 w-full items-center gap-2 rounded-lg px-1.5 text-left text-xs transition-colors",
                     isOpen
-                      ? "bg-surface-2 text-foreground"
+                      ? "bg-surface-3 text-foreground"
                       : "text-muted-foreground hover:bg-row-hover",
                   )}
                 >
@@ -120,7 +119,7 @@ export function AgentContextRail({
                   {blocked > 0 && (
                     <TriangleAlert className="size-3 shrink-0 text-faint" />
                   )}
-                  <span className="shrink-0 font-mono text-3xs whitespace-nowrap tabular-nums text-faint">
+                  <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
                     {group.availableCount}
                   </span>
                 </button>
@@ -148,7 +147,7 @@ export function AgentContextRail({
                         >
                           <li
                             className={cn(
-                              "flex items-center gap-1.5 rounded px-1.5 py-0.5 text-2xs",
+                              "flex items-center gap-1.5 rounded-lg px-1.5 py-0.5 text-xs",
                               entry.available
                                 ? "text-muted-foreground"
                                 : "text-faint line-through",
@@ -156,7 +155,7 @@ export function AgentContextRail({
                           >
                             <Icon
                               className={cn(
-                                "size-3 shrink-0",
+                                "size-3.5 shrink-0",
                                 entry.available
                                   ? RISK_TONE[entry.risk]
                                   : "text-faint",
@@ -181,14 +180,14 @@ export function AgentContextRail({
 
       <div>
         <div className="flex items-baseline gap-2 px-1 pb-1.5">
-          <span className="text-3xs font-semibold tracking-[0.09em] text-faint uppercase">
+          <span className="text-xs font-medium text-muted-foreground">
             {t("agent.rail.permissions")}
           </span>
         </div>
 
         {grants.length === 0 ? (
-          <p className="flex items-start gap-1.5 px-1 text-2xs leading-4 text-faint">
-            <ShieldCheck className="mt-0.5 size-3.5 shrink-0" />
+          <p className="flex items-start gap-1.5 px-1 text-xs text-faint">
+            <ShieldCheck className="mt-px size-3.5 shrink-0" />
             {t("agent.rail.permissionsEmpty")}
           </p>
         ) : (
@@ -204,8 +203,8 @@ export function AgentContextRail({
 
                 return (
                   <RemovalItem key={key} itemKey={key}>
-                    <div className="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-2xs text-muted-foreground">
-                      <Pencil className="mt-0.5 size-3 shrink-0 self-start text-warning" />
+                    <div className="flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-xs text-muted-foreground">
+                      <Pencil className="mt-px size-3.5 shrink-0 self-start text-warning" />
                       <Hint
                         content={`${label} · ${where}`}
                         variant="text"
@@ -237,16 +236,15 @@ export function AgentContextRail({
       </div>
 
       {(chat.usage?.totalTokens || chat.steps > 0) && (
-        <div className="mt-auto rounded-lg bg-surface-2 p-2">
-          <div className="flex items-center gap-1.5 pb-1 text-3xs font-semibold tracking-[0.09em] text-faint uppercase">
-            <Coins className="size-3" />
+        <div className="mt-auto rounded-lg bg-surface-3 p-2">
+          <div className="pb-1 text-xs font-medium text-muted-foreground">
             {t("agent.rail.usage")}
           </div>
-          <dl className="space-y-0.5 text-2xs">
+          <dl className="space-y-0.5 text-xs">
             {chat.usage?.totalTokens ? (
               <div className="flex items-center justify-between gap-2">
                 <dt className="text-faint">{t("agent.rail.tokens")}</dt>
-                <dd className="font-mono tabular-nums text-muted-foreground">
+                <dd className="whitespace-nowrap tabular-nums text-muted-foreground">
                   {formatNumber(chat.usage.totalTokens)}
                 </dd>
               </div>
@@ -254,7 +252,7 @@ export function AgentContextRail({
             {typeof chat.usage?.cost === "number" && (
               <div className="flex items-center justify-between gap-2">
                 <dt className="text-faint">{t("agent.rail.cost")}</dt>
-                <dd className="font-mono tabular-nums text-muted-foreground">
+                <dd className="whitespace-nowrap tabular-nums text-muted-foreground">
                   ${chat.usage.cost.toFixed(4)}
                 </dd>
               </div>
@@ -262,7 +260,7 @@ export function AgentContextRail({
             {chat.steps > 0 && (
               <div className="flex items-center justify-between gap-2">
                 <dt className="text-faint">{t("agent.rail.steps")}</dt>
-                <dd className="font-mono tabular-nums text-muted-foreground">
+                <dd className="whitespace-nowrap tabular-nums text-muted-foreground">
                   {chat.steps}/{MAX_STEPS}
                 </dd>
               </div>

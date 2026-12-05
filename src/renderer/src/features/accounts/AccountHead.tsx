@@ -99,7 +99,11 @@ export function AccountHead({
 
   return (
     <span
-      className={cn("relative flex shrink-0 rounded-md", className)}
+      className={cn(
+        "relative flex shrink-0",
+        size > 40 ? "rounded-xl" : "rounded-lg",
+        className,
+      )}
       style={{ width: size, height: size }}
     >
       <span className="flex size-full items-center justify-center overflow-hidden rounded-[inherit] bg-surface-3 text-xs font-medium text-muted-foreground">
@@ -114,7 +118,7 @@ export function AccountHead({
             className="size-full object-cover [image-rendering:pixelated]"
           />
         ) : (
-          <span style={{ fontSize: Math.max(9, Math.round(size * 0.34)) }}>
+          <span style={{ fontSize: Math.max(11, Math.round(size * 0.34)) }}>
             {nicknameInitials(account.nickname)}
           </span>
         )}

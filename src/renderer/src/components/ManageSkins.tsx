@@ -2,18 +2,20 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtom, useAtomValue } from "jotai";
 import { toast } from "sonner";
-import { Loader2, ShieldAlert } from "@/components/icons";
+import { Loader2, RefreshCw, ShieldAlert } from "@/components/icons";
 import { ICatalogSkin } from "@/types/SkinManager";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
+  EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SegmentedControl } from "@renderer/components/SegmentedControl";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PageHeader } from "@renderer/components/layout/PageHeader";
 import {
   internetAtom,
   networkAtom,
@@ -164,101 +166,106 @@ export function ManageSkins({
     [account, authData, reload, t, onModeChange],
   );
 
-  const modeSwitch = (
-    <SegmentedControl
-      value={mode}
-      ariaLabel={t("manageSkins.title")}
-      options={[
-        { value: "wardrobe", label: t("manageSkins.tabMine") },
-        { value: "catalog", label: t("manageSkins.tabCatalog") },
-      ]}
-      onChange={(next) => onModeChange(next, { byPlayer: true })}
-    />
+  const openCatalog = useCallback(
+    () => onModeChange("catalog", { byPlayer: true }),
+    [onModeChange],
   );
 
-  if (mode === "catalog") {
-    return (
-      <CatalogPanel
-        modeSwitch={modeSwitch}
-        onImport={handleImportFromCatalog}
-        isOnline={isInternetOnline}
-        disabled={isImporting || !data || !account || !authData}
-        backendToken={backendToken}
-        initialSkinId={deepLinkSkinId}
-        playerSkinUrl={
-          data?.skins.skins.find((skin) => skin.id === data.activeSkin)?.url
-        }
-      />
-    );
-  }
-
-  if (status === "loading") {
-    return (
-      <div aria-busy className="flex h-full min-h-0 flex-col gap-3">
-        <div className="flex h-8 shrink-0 items-center gap-2">
-          {modeSwitch}
-          <Skeleton className="ml-auto h-8 w-52 rounded-lg" />
-          <Skeleton className="h-8 w-28 rounded-lg" />
-          <Skeleton className="h-8 w-20 rounded-lg" />
-        </div>
-
-        <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_300px]">
-          <div className="grid min-h-0 grid-cols-[repeat(auto-fill,minmax(104px,1fr))] content-start gap-2 overflow-hidden rounded-xl border border-border bg-surface-1 p-2.5">
-            {Array.from({ length: 8 }).map((_, index) => (
-              <Skeleton key={index} className="h-26 w-full rounded-lg" />
-            ))}
-          </div>
-
-          <Skeleton className="min-h-0 rounded-xl" />
-
-          <div className="flex min-h-0 flex-col gap-2.5 overflow-hidden rounded-xl border border-border bg-surface-1 p-3">
-            <Skeleton className="h-3.5 w-32 shrink-0 rounded" />
-            <Skeleton className="h-2.5 w-24 shrink-0 rounded" />
-            <Skeleton className="h-9 w-full shrink-0 rounded-lg" />
-            <Skeleton className="min-h-0 w-full flex-1 rounded-lg" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (!data || !account || !authData) {
-    return (
-      <div className="flex h-full min-h-0 flex-col gap-3">
-        <div className="flex h-8 shrink-0 items-center">{modeSwitch}</div>
-        <Empty className="min-h-0 flex-1 rounded-xl border border-dashed border-border bg-card">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <ShieldAlert />
-            </EmptyMedia>
-            <EmptyTitle>{t("manageSkins.loadErrorTitle")}</EmptyTitle>
-            <EmptyDescription>
-              {t("manageSkins.loadErrorHint")}
-            </EmptyDescription>
-          </EmptyHeader>
-          <Button
-            variant="secondary"
-            disabled={isRetrying}
-            onClick={() => void handleRetry()}
-          >
-            {isRetrying ? <Loader2 className="animate-spin" /> : null}
-            {t("common.retry")}
-          </Button>
-        </Empty>
-      </div>
-    );
-  }
-
   return (
-    <WardrobePanel
-      modeSwitch={modeSwitch}
-      data={data}
-      setData={setData}
-      reload={reload}
-      account={account}
-      authData={authData}
-      isInternetOnline={isInternetOnline}
-      canUseSkinService={canUseSkinService}
-    />
+    <div className="flex h-full min-h-0 flex-col gap-3">
+      <PageHeader title={t("shell.nav.wardrobe")} />
+
+      <Tabs
+        value={mode}
+        onValueChange={(next) =>
+          onModeChange(next as ManageSkinsMode, { byPlayer: true })
+        }
+        className="shrink-0 gap-0 border-b border-border"
+      >
+        <TabsList
+          variant="line"
+          aria-label={t("shell.nav.wardrobe")}
+          className="h-10 gap-0 p-0"
+        >
+          <TabsTrigger value="wardrobe">{t("manageSkins.tabMine")}</TabsTrigger>
+          <TabsTrigger value="catalog">
+            {t("manageSkins.tabCatalog")}
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+
+      <div className="min-h-0 flex-1">
+        {mode === "catalog" ? (
+          <CatalogPanel
+            onImport={handleImportFromCatalog}
+            isOnline={isInternetOnline}
+            disabled={isImporting || !data || !account || !authData}
+            backendToken={backendToken}
+            initialSkinId={deepLinkSkinId}
+            playerSkinUrl={
+              data?.skins.skins.find((skin) => skin.id === data.activeSkin)?.url
+            }
+          />
+        ) : status === "loading" ? (
+          <div
+            aria-busy
+            className="grid h-full min-h-0 gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_300px]"
+          >
+            <div className="grid min-h-0 grid-cols-[repeat(auto-fill,minmax(104px,1fr))] content-start gap-2 overflow-hidden rounded-xl bg-surface-2 p-2.5">
+              {Array.from({ length: 8 }).map((_, index) => (
+                <Skeleton key={index} className="h-26 w-full rounded-lg" />
+              ))}
+            </div>
+
+            <Skeleton className="min-h-0 rounded-xl" />
+
+            <div className="flex min-h-0 flex-col gap-2.5 overflow-hidden rounded-xl bg-surface-2 p-3">
+              <Skeleton className="h-4 w-32 shrink-0 rounded" />
+              <Skeleton className="h-3 w-24 shrink-0 rounded" />
+              <Skeleton className="h-9 w-full shrink-0 rounded-lg" />
+              <Skeleton className="min-h-0 w-full flex-1 rounded-lg" />
+            </div>
+          </div>
+        ) : !data || !account || !authData ? (
+          <Empty className="h-full rounded-xl bg-surface-2">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <ShieldAlert />
+              </EmptyMedia>
+              <EmptyTitle>{t("manageSkins.loadErrorTitle")}</EmptyTitle>
+              <EmptyDescription>
+                {t("manageSkins.loadErrorHint")}
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={isRetrying}
+                onClick={() => void handleRetry()}
+              >
+                {isRetrying ? (
+                  <Loader2 className="animate-spin" />
+                ) : (
+                  <RefreshCw />
+                )}
+                {t("common.retry")}
+              </Button>
+            </EmptyContent>
+          </Empty>
+        ) : (
+          <WardrobePanel
+            data={data}
+            setData={setData}
+            reload={reload}
+            account={account}
+            authData={authData}
+            isInternetOnline={isInternetOnline}
+            canUseSkinService={canUseSkinService}
+            onOpenCatalog={openCatalog}
+          />
+        )}
+      </div>
+    </div>
   );
 }

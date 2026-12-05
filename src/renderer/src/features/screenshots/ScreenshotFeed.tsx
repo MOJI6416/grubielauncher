@@ -20,6 +20,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
+import { PageHeader } from "@renderer/components/layout/PageHeader";
 import { SortMenu } from "@renderer/components/SortMenu";
 import { navigate } from "@renderer/navigation/navigate";
 import { formatNumber } from "@renderer/utilities/numbers";
@@ -40,7 +41,8 @@ import {
 import { useScreenshotFeed } from "./useScreenshotFeed";
 import { useThumbnail } from "./thumbnails";
 
-const GAP = 8;
+const GAP = 12;
+const CAPTION = 36;
 const MIN_TILE = 200;
 const ALL = "__all__";
 
@@ -59,29 +61,31 @@ const Tile = memo(function Tile({
       type="button"
       aria-label={`${shot.instanceName} · ${label}`}
       onClick={() => onOpen(shot)}
-      className="group relative size-full overflow-hidden rounded-lg border border-border bg-surface-3 text-left transition-colors hover:border-input focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      className="group flex size-full min-w-0 flex-col gap-1.5 rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      {url ? (
-        <img
-          src={url}
-          alt=""
-          draggable={false}
-          className="size-full object-cover transition-transform duration-200 group-hover:scale-105"
-        />
-      ) : failed ? (
-        <span className="flex size-full items-center justify-center text-faint">
-          <ImageOff className="size-5" />
-        </span>
-      ) : (
-        <Skeleton className="size-full rounded-none" />
-      )}
-      <span className="absolute inset-x-0 bottom-0 flex items-end gap-2 bg-gradient-to-t from-background/90 to-transparent px-2 pt-6 pb-1.5">
+      <span className="block min-h-0 w-full flex-1 overflow-hidden rounded-xl bg-surface-2 transition-opacity group-hover:opacity-90">
+        {url ? (
+          <img
+            src={url}
+            alt=""
+            draggable={false}
+            className="size-full object-cover"
+          />
+        ) : failed ? (
+          <span className="flex size-full items-center justify-center text-faint">
+            <ImageOff className="size-5" />
+          </span>
+        ) : (
+          <Skeleton className="size-full rounded-none" />
+        )}
+      </span>
+      <span className="flex h-[1.875rem] shrink-0 items-center gap-2 px-0.5">
         <Hint content={shot.instanceName} variant="text" truncatedOnly>
-          <span className="min-w-0 flex-1 truncate text-2xs font-medium text-foreground">
+          <span className="min-w-0 flex-1 truncate text-sm text-foreground">
             {shot.instanceName}
           </span>
         </Hint>
-        <span className="shrink-0 font-mono text-3xs whitespace-nowrap text-muted-foreground tabular-nums">
+        <span className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
           {label}
         </span>
       </span>
@@ -137,7 +141,7 @@ export function ScreenshotFeed({ instance }: { instance?: string }) {
 
   const columns = Math.max(3, Math.floor((width + GAP) / (MIN_TILE + GAP)));
   const tileWidth = width ? (width - GAP * (columns - 1)) / columns : MIN_TILE;
-  const rowHeight = Math.round((tileWidth * 9) / 16) + GAP;
+  const rowHeight = Math.round((tileWidth * 9) / 16) + CAPTION + GAP;
   const rows = Math.ceil(visible.length / columns);
 
   const virtualizer = useVirtualizer({
@@ -162,7 +166,21 @@ export function ScreenshotFeed({ instance }: { instance?: string }) {
 
   return (
     <section className="flex h-full min-h-0 flex-col gap-3 overflow-hidden">
-      <header className="flex h-8 shrink-0 items-center gap-2">
+      <PageHeader
+        title={t("versions.screenshots.title")}
+        meta={
+          total > 0 ? (
+            <span className="whitespace-nowrap tabular-nums">
+              {t("screenshots.feed.count", {
+                count: visible.length,
+                formatted: formatNumber(visible.length, i18n.language),
+              })}
+            </span>
+          ) : undefined
+        }
+      />
+
+      <div className="flex h-8 shrink-0 items-center gap-2">
         <div className="relative min-w-40 flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
           <Input
@@ -170,6 +188,7 @@ export function ScreenshotFeed({ instance }: { instance?: string }) {
             disabled={total === 0}
             className="h-8 pl-8"
             placeholder={t("screenshots.feed.search")}
+            aria-label={t("screenshots.feed.search")}
             onChange={(event) => setQuery(event.target.value)}
           />
         </div>
@@ -179,16 +198,22 @@ export function ScreenshotFeed({ instance }: { instance?: string }) {
           disabled={instances.length === 0}
           onValueChange={(value) => setInstanceKey(value === ALL ? "" : value)}
         >
-          <SelectTrigger size="sm" className="w-56 shrink-0">
+          <SelectTrigger
+            size="sm"
+            className="w-56 shrink-0"
+            aria-label={t("screenshots.feed.allInstances")}
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={ALL}>{t("screenshots.feed.allInstances")}</SelectItem>
+            <SelectItem value={ALL}>
+              {t("screenshots.feed.allInstances")}
+            </SelectItem>
             {instances.map((entry) => (
               <SelectItem key={entry.key} value={entry.key}>
                 <span className="flex min-w-0 items-center gap-2">
                   <span className="min-w-0 truncate">{entry.name}</span>
-                  <span className="shrink-0 font-mono text-2xs text-faint tabular-nums">
+                  <span className="shrink-0 text-xs text-faint tabular-nums">
                     {formatNumber(entry.count, i18n.language)}
                   </span>
                 </span>
@@ -206,48 +231,42 @@ export function ScreenshotFeed({ instance }: { instance?: string }) {
           }))}
           onChange={setSort}
         />
+      </div>
 
-        <span className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
-          {t("screenshots.feed.count", {
-            count: visible.length,
-            formatted: formatNumber(visible.length, i18n.language),
-          })}
-        </span>
-      </header>
-
-      <div
-        ref={setScroller}
-        className="min-h-0 flex-1 overflow-y-auto"
-      >
+      <div ref={setScroller} className="min-h-0 flex-1 overflow-y-auto">
         {isLoading ? (
           <div
-            className="grid gap-2"
-            style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+            className="grid gap-3"
+            style={{
+              gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+            }}
           >
             {Array.from({ length: columns * 3 }).map((_, index) => (
-              <Skeleton key={index} className="aspect-video rounded-lg" />
+              <Skeleton key={index} className="aspect-video rounded-xl" />
             ))}
           </div>
         ) : total === 0 ? (
-          <Empty className="h-full rounded-xl border border-solid border-border bg-card">
+          <Empty className="h-full rounded-xl bg-surface-2">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <Camera />
               </EmptyMedia>
               <EmptyTitle>{t("versions.screenshots.empty")}</EmptyTitle>
-              <EmptyDescription>{t("screenshots.feed.emptyHint")}</EmptyDescription>
+              <EmptyDescription>
+                {t("screenshots.feed.emptyHint")}
+              </EmptyDescription>
             </EmptyHeader>
             <Button
               size="sm"
               variant="outline"
               onClick={() => navigate({ name: "home" })}
             >
-              <Play className="size-3.5" />
+              <Play />
               {t("screenshots.feed.toInstances")}
             </Button>
           </Empty>
         ) : visible.length === 0 ? (
-          <Empty className="h-full rounded-xl border border-solid border-border bg-card">
+          <Empty className="h-full rounded-xl bg-surface-2">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <Search />
@@ -275,7 +294,7 @@ export function ScreenshotFeed({ instance }: { instance?: string }) {
             {virtualizer.getVirtualItems().map((row) => (
               <div
                 key={row.index}
-                className="absolute top-0 left-0 grid w-full gap-2"
+                className="absolute top-0 left-0 grid w-full gap-3"
                 style={
                   {
                     height: `${rowHeight - GAP}px`,

@@ -88,7 +88,7 @@ export function AgentModelPicker({
             value={model ?? ""}
             size="sm"
             disabled={disabled}
-            className="w-44 border-0 bg-surface-2 px-2 text-xs font-normal"
+            className="w-44 border-0 bg-surface-3 px-2 text-xs font-normal"
             onValueChange={(value) => {
               setModel(value);
               void api.agent.providers
@@ -117,8 +117,8 @@ export function AgentModelPicker({
       </Hint>
       {toolless && (
         <Hint content={t("agent.providers.noToolsWarning")}>
-          <span className="flex shrink-0 items-center gap-1 text-3xs text-destructive">
-            <TriangleAlert className="size-3" />
+          <span className="flex shrink-0 items-center gap-1 text-xs whitespace-nowrap text-destructive">
+            <TriangleAlert className="size-3.5" />
             {t("agent.providers.noTools")}
           </span>
         </Hint>

@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Copy, ExternalLink, Loader2, TriangleAlert, X } from "@/components/icons";
+import {
+  Copy,
+  ExternalLink,
+  Loader2,
+  TriangleAlert,
+  X,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { ProviderIcon, providerName } from "./ProviderMark";
@@ -34,32 +40,30 @@ export function AuthProgressView({
   const name = providerName(progress.provider, t);
 
   return (
-    <div className="flex h-full min-h-0 flex-col items-center justify-center gap-5 px-10 text-center">
+    <div className="flex h-full min-h-0 flex-col items-center justify-center gap-4 overflow-y-auto px-6 text-center">
       <span
-        className={`flex size-16 items-center justify-center rounded-2xl border ${
-          failed
-            ? "border-destructive/40 bg-destructive/10 text-destructive"
-            : "border-border bg-surface-3 text-foreground"
+        className={`flex size-12 shrink-0 items-center justify-center rounded-xl bg-surface-3 ${
+          failed ? "text-destructive" : "text-foreground"
         }`}
       >
         {failed ? (
-          <TriangleAlert className="size-7" />
+          <TriangleAlert className="size-6" />
         ) : progress.stage === "exchanging" ? (
-          <Loader2 className="size-7 animate-spin" />
+          <Loader2 className="size-6 animate-spin" />
         ) : (
-          <ProviderIcon type={progress.provider} size={28} />
+          <ProviderIcon type={progress.provider} size={24} />
         )}
       </span>
 
-      <div className="grid max-w-md gap-2">
-        <h2 className="text-lg font-semibold">
+      <div className="grid max-w-md gap-1">
+        <h2 className="text-base font-semibold">
           {failed
             ? t("accounts.auth.failedTitle")
             : progress.stage === "exchanging"
               ? t("accounts.auth.exchanging")
               : t("accounts.auth.waitingTitle", { provider: name })}
         </h2>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <p className="text-body text-muted-foreground">
           {failed
             ? t(`accounts.authError.${progress.reason ?? "unknown"}`)
             : progress.stage === "exchanging"
@@ -67,19 +71,24 @@ export function AuthProgressView({
               : t("accounts.auth.waitingHint")}
         </p>
         {failed && (
-          <p className="text-xs leading-relaxed text-faint">
+          <p className="text-xs text-faint">
             {t(`accounts.authFix.${progress.reason ?? "unknown"}`)}
           </p>
         )}
       </div>
 
       {!failed && progress.stage === "waiting" && (
-        <p className="font-mono text-xs tabular-nums text-faint">
+        <p className="text-xs tabular-nums text-faint">
           {t("accounts.oauthTimeLeft", { time: formatClock(msLeft) })}
         </p>
       )}
 
       <div className="flex flex-wrap items-center justify-center gap-2">
+        <Button variant="ghost" onClick={onCancel}>
+          <X />
+          {t("common.cancel")}
+        </Button>
+
         {failed ? (
           <Button onClick={onRetry}>
             <ProviderIcon type={progress.provider} size={16} />
@@ -88,30 +97,25 @@ export function AuthProgressView({
         ) : (
           progress.stage === "waiting" && (
             <>
-              <Button variant="secondary" onClick={onReopen}>
-                <ExternalLink className="size-4" />
-                {t("accounts.auth.reopen")}
-              </Button>
               <Hint content={t("accounts.auth.copyLink")}>
                 <Button
-                  variant="secondary"
+                  variant="outline"
                   size="icon"
                   aria-label={t("accounts.auth.copyLink")}
                   onClick={async () => {
                     await copyWithFeedback(progress.authUrl);
                   }}
                 >
-                  <Copy className="size-4" />
+                  <Copy />
                 </Button>
               </Hint>
+              <Button variant="outline" onClick={onReopen}>
+                <ExternalLink />
+                {t("accounts.auth.reopen")}
+              </Button>
             </>
           )
         )}
-
-        <Button variant="ghost" onClick={onCancel}>
-          <X className="size-4" />
-          {t("common.cancel")}
-        </Button>
       </div>
     </div>
   );

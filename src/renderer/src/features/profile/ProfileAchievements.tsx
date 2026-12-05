@@ -170,7 +170,7 @@ export function ProfileAchievements({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
-      <div className="flex shrink-0 items-center gap-3 rounded-xl border border-border bg-card px-3 py-2.5">
+      <div className="flex shrink-0 items-center gap-3 rounded-xl bg-surface-2 px-3 py-2.5">
         <CompletionRing value={summary.completion} />
         <div className="min-w-0 flex-1">
           <Hint
@@ -225,14 +225,14 @@ export function ProfileAchievements({
               >
                 <div className="flex h-11 min-w-16 flex-col items-center justify-center rounded-lg bg-surface-1 px-2">
                   <span
-                    className={`font-mono text-sm tabular-nums ${DIFFICULTY_TEXT[difficulty]}`}
+                    className={`text-sm font-semibold whitespace-nowrap tabular-nums ${DIFFICULTY_TEXT[difficulty]}`}
                   >
                     {formatNumber(entry.unlocked)}
-                    <span className="text-faint">
+                    <span className="font-normal text-faint">
                       /{formatNumber(entry.total)}
                     </span>
                   </span>
-                  <span className="text-3xs text-faint">
+                  <span className="text-xs whitespace-nowrap text-faint">
                     {t(`achievements.difficulty.${difficulty}`)}
                   </span>
                 </div>
@@ -326,7 +326,7 @@ export function ProfileAchievements({
       {isOwner && <ServerProgressNote />}
 
       {(statsFailed || statsPartial) && (
-        <div className="flex shrink-0 items-center gap-2 rounded-lg border border-warning/40 bg-surface-2 px-3 py-2">
+        <div className="flex shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3 py-2">
           <TriangleAlert className="size-4 shrink-0 text-warning" />
           <p className="min-w-0 flex-1 text-xs leading-4 text-muted-foreground">
             {statsFailed
@@ -335,7 +335,7 @@ export function ProfileAchievements({
           </p>
           {onRetryStats && (
             <Button
-              variant="secondary"
+              variant="outline"
               size="xs"
               className="shrink-0"
               onClick={onRetryStats}
@@ -354,7 +354,7 @@ export function ProfileAchievements({
             {Array.from({ length: 8 }, (_, index) => (
               <div
                 key={index}
-                className="flex h-16 min-w-0 items-center gap-2.5 rounded-lg bg-surface-1 p-2.5"
+                className="flex h-16 min-w-0 items-center gap-2.5 rounded-xl bg-surface-2 p-2.5"
               >
                 <Skeleton className="size-10 shrink-0 rounded-lg" />
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -365,7 +365,7 @@ export function ProfileAchievements({
             ))}
           </div>
         ) : visible.length === 0 ? (
-          <Empty className="h-40 flex-none rounded-xl border border-border">
+          <Empty className="h-40 flex-none rounded-xl bg-surface-2">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 {isFiltered ? <SearchX /> : <Trophy />}
@@ -397,7 +397,7 @@ export function ProfileAchievements({
       </div>
 
       {isFiltered && !isLoading && (
-        <div className="flex h-9 shrink-0 items-center gap-3 rounded-lg bg-surface-1 px-3">
+        <div className="flex h-9 shrink-0 items-center gap-3 rounded-xl bg-surface-2 pr-1 pl-3">
           <Hint
             content={t("achievements.filtered", {
               shown: formatNumber(visible.length),
@@ -413,13 +413,14 @@ export function ProfileAchievements({
               })}
             </span>
           </Hint>
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="xs"
+            className="ml-auto shrink-0 text-muted-foreground"
             onClick={resetFilters}
-            className="ml-auto shrink-0 rounded-md text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             {t("achievements.resetFilters")}
-          </button>
+          </Button>
         </div>
       )}
 
@@ -515,7 +516,7 @@ function CompletionRing({ value }: { value: number }) {
           className="stroke-info transition-[stroke-dashoffset] duration-500"
         />
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center font-mono text-2xs font-semibold tabular-nums">
+      <span className="absolute inset-0 flex items-center justify-center text-2xs font-semibold whitespace-nowrap tabular-nums">
         {value}%
       </span>
     </div>
@@ -547,17 +548,15 @@ export function AchievementCard({
 
   return (
     <div
-      className={`flex min-w-0 gap-2.5 rounded-lg border p-2.5 transition-colors ${
-        row.unlocked
-          ? "border-border bg-card"
-          : "border-transparent bg-surface-1"
+      className={`flex min-w-0 gap-2.5 rounded-xl p-2.5 transition-colors ${
+        row.unlocked ? "bg-surface-2" : "bg-surface-1"
       }`}
     >
       <div
-        className={`relative flex size-10 shrink-0 items-center justify-center rounded-lg border ${
+        className={`relative flex size-10 shrink-0 items-center justify-center rounded-lg ${
           row.unlocked
             ? DIFFICULTY_TILE[row.difficulty]
-            : "border-border bg-surface-2 text-faint"
+            : "bg-surface-2 text-faint"
         }`}
       >
         <Icon className="size-5" />
@@ -601,7 +600,7 @@ export function AchievementCard({
                 style={{ width: `${Math.round(row.ratio * 100)}%` }}
               />
             </div>
-            <span className="shrink-0 font-mono text-3xs tabular-nums text-faint">
+            <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
               {formatNumber(current)}/{formatNumber(goal)}
             </span>
           </div>
@@ -637,7 +636,7 @@ function ReachMark({
           : share
       }
     >
-      <span className="shrink-0 font-mono text-xs font-medium tabular-nums text-foreground">
+      <span className="shrink-0 text-xs font-medium whitespace-nowrap tabular-nums text-foreground">
         {value}
       </span>
     </Hint>
@@ -657,7 +656,7 @@ function DifficultyMark({ row }: { row: AchievementRow }) {
     >
       <span
         aria-label={label}
-        className={`flex shrink-0 items-center gap-0.5 font-mono text-xs tabular-nums ${DIFFICULTY_TEXT[row.difficulty]}`}
+        className={`flex shrink-0 items-center gap-0.5 text-xs whitespace-nowrap tabular-nums ${DIFFICULTY_TEXT[row.difficulty]}`}
       >
         <Trophy className="size-3" />
         {row.points}

@@ -1,19 +1,12 @@
-import { useMemo, type ReactNode } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import {
-  ChevronRight,
-  Globe,
-  Layers,
-  Star,
-  Target,
-  TriangleAlert,
-  Trophy,
-} from "@/components/icons";
+import { ChevronRight, Star, TriangleAlert, Trophy } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Empty, EmptyContent, EmptyDescription } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
+import { Panel } from "@renderer/components/layout/Panel";
 import { formatNumber } from "@renderer/utilities/numbers";
 import { IAchievementStats } from "@/types/Achievements";
 import { versionsAtom } from "@renderer/stores/atoms";
@@ -50,45 +43,19 @@ const SHOWCASE_SLOTS = 6;
 const GUEST_SHOWCASE_SLOTS = 12;
 const CHASE_SLOTS = 6;
 
-function Panel({
-  title,
-  icon: Icon,
-  action,
-  children,
-  className,
-}: {
-  title: string;
-  icon: typeof Trophy;
-  action?: ReactNode;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <section
-      className={`flex min-h-0 min-w-0 flex-col gap-2.5 rounded-xl border border-border bg-card p-3 ${className ?? ""}`}
-    >
-      <header className="flex h-5 shrink-0 items-center gap-2">
-        <Icon className="size-4 shrink-0 text-faint" />
-        <Hint content={title} variant="text" truncatedOnly>
-          <h3 className="min-w-0 truncate text-sm font-medium">{title}</h3>
-        </Hint>
-        {action && <div className="ml-auto shrink-0">{action}</div>}
-      </header>
-      {children}
-    </section>
-  );
-}
+const PANEL_BODY = "flex min-h-0 flex-col gap-2 px-4 pb-4";
 
 function MoreLink({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button
-      type="button"
+    <Button
+      variant="ghost"
+      size="xs"
+      className="text-muted-foreground"
       onClick={onClick}
-      className="flex items-center gap-0.5 rounded-md text-xs text-muted-foreground transition-colors hover:text-foreground"
     >
       {label}
-      <ChevronRight className="size-3.5" />
-    </button>
+      <ChevronRight />
+    </Button>
   );
 }
 
@@ -148,8 +115,12 @@ export function ProfileOverview({
   if (!isOwner) {
     return (
       <div className="flex h-full min-h-0 flex-col gap-3">
-        <Panel title={t("profile.showcase")} icon={Trophy} className="shrink-0">
-          <div className="grid grid-cols-6 gap-2">{showcaseTiles}</div>
+        <Panel
+          title={t("profile.showcase")}
+          className="shrink-0"
+          bodyClassName="grid grid-cols-6 gap-2 px-4 pb-4"
+        >
+          {showcaseTiles}
         </Panel>
 
         <CollectionPanel rows={rows} formatNumber={formatNumber} />
@@ -162,7 +133,6 @@ export function ProfileOverview({
     <div className="flex h-full min-h-0 flex-col gap-3">
       <Panel
         title={t("profile.showcase")}
-        icon={Trophy}
         action={
           <MoreLink
             label={t("achievements.showAll")}
@@ -170,8 +140,9 @@ export function ProfileOverview({
           />
         }
         className="shrink-0"
+        bodyClassName="grid grid-cols-6 gap-2 px-4 pb-4"
       >
-        <div className="grid grid-cols-6 gap-2">{showcaseTiles}</div>
+        {showcaseTiles}
       </Panel>
 
       <div className="grid min-h-0 flex-1 grid-cols-2 gap-3">
@@ -201,12 +172,12 @@ export function ProfileOverview({
 
 function EmptySlot() {
   return (
-    <div className="flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border p-2">
+    <div className="flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-lg bg-surface-1 p-2">
       <span className="flex size-11 items-center justify-center rounded-lg text-faint">
         <Trophy className="size-5 opacity-40" />
       </span>
-      <span className="h-3.5" />
-      <span className="h-3" />
+      <span className="h-4" />
+      <span className="h-4" />
     </div>
   );
 }
@@ -245,15 +216,15 @@ function ShowcaseTile({
     >
       <div className="flex min-w-0 flex-col items-center gap-1.5 rounded-lg bg-surface-1 p-2">
         <span
-          className={`flex size-11 items-center justify-center rounded-lg border ${DIFFICULTY_TILE[row.difficulty]}`}
+          className={`flex size-11 items-center justify-center rounded-lg ${DIFFICULTY_TILE[row.difficulty]}`}
         >
           <Icon className="size-5" />
         </span>
-        <span className="w-full truncate text-center text-2xs leading-tight text-muted-foreground">
+        <span className="w-full truncate text-center text-xs text-muted-foreground">
           {t(`achievements.items.${row.id}.name`)}
         </span>
         <span
-          className={`truncate font-mono text-3xs tabular-nums ${DIFFICULTY_TEXT[row.difficulty]}`}
+          className={`truncate text-xs whitespace-nowrap tabular-nums ${DIFFICULTY_TEXT[row.difficulty]}`}
         >
           {parts
             ? t("achievements.percentValue", {
@@ -284,13 +255,13 @@ function ChasePanel({
   return (
     <Panel
       title={t("profile.almostThere")}
-      icon={Target}
       action={
         <MoreLink
           label={t("achievements.showAll")}
           onClick={onOpenAchievements}
         />
       }
+      bodyClassName={PANEL_BODY}
     >
       {isLoading ? (
         <PanelLoader />
@@ -318,11 +289,11 @@ function ChasePanel({
                       variant="text"
                       truncatedOnly
                     >
-                      <p className="min-w-0 flex-1 truncate text-xs font-medium">
+                      <p className="min-w-0 flex-1 truncate text-sm font-medium">
                         {t(`achievements.items.${row.id}.name`)}
                       </p>
                     </Hint>
-                    <span className="shrink-0 font-mono text-3xs tabular-nums text-faint">
+                    <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
                       {Math.round(row.ratio * 100)}%
                     </span>
                   </div>
@@ -340,7 +311,7 @@ function ChasePanel({
                     variant="text"
                     truncatedOnly
                   >
-                    <p className="mt-0.5 truncate text-3xs text-faint">
+                    <p className="mt-0.5 truncate text-xs text-faint">
                       {t("profile.remaining", {
                         value: formatNumber(remainingToGoal(row)),
                         unit: unitLabel(row, t),
@@ -401,19 +372,20 @@ function WorldStatsPanel({
   return (
     <Panel
       title={t("profile.worldStats")}
-      icon={Globe}
       className="shrink-0"
+      bodyClassName="px-4 pb-4"
       action={
         isPartial && !isLoading && !hasFailed ? (
           <Hint content={t("profile.worldStatsPartial")}>
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="xs"
+              className="text-warning"
               onClick={onRetry}
-              className="flex items-center gap-1 rounded-md text-2xs text-warning transition-colors hover:text-foreground"
             >
-              <TriangleAlert className="size-3.5" />
+              <TriangleAlert />
               {t("profile.worldStatsPartialShort")}
-            </button>
+            </Button>
           </Hint>
         ) : undefined
       }
@@ -428,7 +400,7 @@ function WorldStatsPanel({
           <Skeleton className="h-11 rounded-lg" />
         </div>
       ) : hasFailed ? (
-        <Empty className="h-28 flex-none gap-2 rounded-lg border border-border px-4 py-2">
+        <Empty className="h-28 flex-none gap-2 px-4 py-2">
           <EmptyDescription className="text-xs">
             {t("profile.worldStatsFailed")}
           </EmptyDescription>
@@ -441,7 +413,7 @@ function WorldStatsPanel({
           )}
         </Empty>
       ) : !stats || !hasWorldData(stats) ? (
-        <Empty className="h-28 flex-none rounded-lg border border-border px-4 py-2">
+        <Empty className="h-28 flex-none px-4 py-2">
           <EmptyDescription className="text-xs">
             {t("profile.worldStatsEmpty")}
           </EmptyDescription>
@@ -461,7 +433,7 @@ function WorldStatsPanel({
                   variant="text"
                   truncatedOnly
                 >
-                  <span className="w-full truncate text-center font-mono text-sm tabular-nums">
+                  <span className="w-full truncate text-center text-sm font-semibold whitespace-nowrap tabular-nums">
                     {formatNumber(metric.value)}
                     {metric.unit === "km"
                       ? ` ${t("achievements.unit.km")}`
@@ -474,7 +446,7 @@ function WorldStatsPanel({
                   variant="text"
                   truncatedOnly
                 >
-                  <span className="w-full truncate text-center text-3xs text-faint">
+                  <span className="w-full truncate text-center text-xs text-faint">
                     {t(`profile.metrics.${metric.key}`)}
                   </span>
                 </Hint>
@@ -493,7 +465,7 @@ function WorldStatsPanel({
                   variant="text"
                   truncatedOnly
                 >
-                  <p className="truncate text-3xs text-faint">
+                  <p className="truncate text-xs text-faint">
                     {t("profile.favouriteInstance")}
                   </p>
                 </Hint>
@@ -503,7 +475,7 @@ function WorldStatsPanel({
                   </p>
                 </Hint>
               </div>
-              <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+              <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-muted-foreground">
                 {formatDuration(favourite.playTime, { withSeconds: true })}
               </span>
             </div>
@@ -525,7 +497,11 @@ function CategoryPanel({
   const tally = useMemo(() => tallyByCategory(rows, CATEGORY_ORDER), [rows]);
 
   return (
-    <Panel title={t("profile.categories")} icon={Layers} className={className}>
+    <Panel
+      title={t("profile.categories")}
+      className={className}
+      bodyClassName={PANEL_BODY}
+    >
       <div
         className="grid min-h-0 flex-1 gap-0.5"
         style={{
@@ -539,7 +515,7 @@ function CategoryPanel({
           return (
             <div
               key={entry.category}
-              className="relative flex min-h-0 min-w-0 items-center gap-2 overflow-hidden rounded-md bg-surface-1 px-2"
+              className="relative flex min-h-0 min-w-0 items-center gap-2 overflow-hidden rounded-lg bg-surface-1 px-2"
             >
               <span
                 className="absolute inset-y-0 left-0 bg-surface-3"
@@ -551,11 +527,11 @@ function CategoryPanel({
                 variant="text"
                 truncatedOnly
               >
-                <span className="relative min-w-0 flex-1 truncate text-2xs">
+                <span className="relative min-w-0 flex-1 truncate text-xs">
                   {t(`achievements.categories.${entry.category}`)}
                 </span>
               </Hint>
-              <span className="relative shrink-0 font-mono text-3xs tabular-nums text-faint">
+              <span className="relative shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
                 {entry.unlocked}/{entry.total}
               </span>
             </div>
@@ -585,28 +561,30 @@ function CollectionPanel({
   }, [rows]);
 
   return (
-    <Panel title={t("profile.collection")} icon={Trophy} className="shrink-0">
-      <div className="grid grid-cols-4 gap-1.5">
-        {DIFFICULTY_ORDER.map((difficulty) => (
-          <Hint
-            key={difficulty}
-            content={t("achievements.difficultyOf", {
-              difficulty: t(`achievements.difficulty.${difficulty}`),
-            })}
-          >
-            <div className="flex h-14 min-w-0 flex-col items-center justify-center rounded-lg bg-surface-1 px-1">
-              <span
-                className={`font-mono text-base tabular-nums ${DIFFICULTY_TEXT[difficulty]}`}
-              >
-                {formatNumber(counts.get(difficulty) ?? 0)}
-              </span>
-              <span className="w-full truncate text-center text-3xs text-faint">
-                {t(`achievements.difficulty.${difficulty}`)}
-              </span>
-            </div>
-          </Hint>
-        ))}
-      </div>
+    <Panel
+      title={t("profile.collection")}
+      className="shrink-0"
+      bodyClassName="grid grid-cols-4 gap-1.5 px-4 pb-4"
+    >
+      {DIFFICULTY_ORDER.map((difficulty) => (
+        <Hint
+          key={difficulty}
+          content={t("achievements.difficultyOf", {
+            difficulty: t(`achievements.difficulty.${difficulty}`),
+          })}
+        >
+          <div className="flex h-14 min-w-0 flex-col items-center justify-center rounded-lg bg-surface-1 px-1">
+            <span
+              className={`text-base font-semibold whitespace-nowrap tabular-nums ${DIFFICULTY_TEXT[difficulty]}`}
+            >
+              {formatNumber(counts.get(difficulty) ?? 0)}
+            </span>
+            <span className="w-full truncate text-center text-xs text-faint">
+              {t(`achievements.difficulty.${difficulty}`)}
+            </span>
+          </div>
+        </Hint>
+      ))}
     </Panel>
   );
 }
@@ -626,7 +604,7 @@ function PanelLoader() {
 
 function PanelEmpty({ text }: { text: string }) {
   return (
-    <Empty className="min-h-0 rounded-lg border border-border px-4 py-2">
+    <Empty className="min-h-0 px-4 py-2">
       <EmptyDescription className="text-xs">{text}</EmptyDescription>
     </Empty>
   );
