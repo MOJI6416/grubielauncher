@@ -388,7 +388,7 @@ export function ThemeEditor({
             title={t("theme.editor.readability")}
             hint={t("theme.editor.readabilityDescription")}
           >
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
+            <ul className="grid gap-y-1">
               {report.map((check) => (
                 <li key={check.id} className="flex min-w-0 items-center gap-1.5 text-xs">
                   {check.level === "ok" ? (

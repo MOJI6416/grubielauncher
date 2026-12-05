@@ -150,7 +150,7 @@ export function JavaSettingsGroup({ query }: { query: string }) {
                 value={chosen ? { home: chosen } : undefined}
                 requiredMajor={major}
                 disabled={!list}
-                className="h-8 w-60 text-sm"
+                className="h-8 w-72 text-sm"
                 onChange={(next) =>
                   void setDefault(
                     major,

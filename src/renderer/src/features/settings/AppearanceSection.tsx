@@ -39,8 +39,8 @@ export function AppearanceSection(props: {
 
   return (
     <div className="flex flex-col gap-4">
-      {!isThemeView && <InterfaceSection {...props} />}
       <ThemeSection {...props} view={view} />
+      {!isThemeView && <InterfaceSection {...props} />}
       {!isThemeView && <LayoutSection {...props} />}
     </div>
   );
