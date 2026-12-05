@@ -9,14 +9,10 @@ import {
   hasPublishedWorld,
   splitWorldPaths,
 } from "@/shared/worldPrivacy";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Panel } from "@renderer/components/layout/Panel";
+import { Confirmation } from "@renderer/components/Modals/Confirmation";
+import { SubViewHeader } from "@renderer/features/settings/SettingsPrimitives";
 import { Progress } from "@/components/ui/progress";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Hint } from "@renderer/components/Hint";
 import { ILoader } from "@/types/Loader";
 import type { IJarModSet } from "@/types/IVersion";
@@ -37,12 +33,10 @@ import {
 import { useAtom, useSetAtom } from "jotai";
 import {
   ArrowUpFromLine,
-  ChevronLeft,
   Copy,
   FolderOpen,
   Link2,
   Loader2,
-  Share2,
   Trash,
   TriangleAlert,
 } from "@/components/icons";
@@ -81,11 +75,7 @@ import {
 } from "@renderer/features/share/publishPlan";
 
 import { countContent } from "@renderer/features/instances/contentCounts";
-import {
-  applyJarModSet,
-  countJarMods,
-  jarModSetOf,
-} from "@/shared/jarMods";
+import { applyJarModSet, countJarMods, jarModSetOf } from "@/shared/jarMods";
 import {
   consumeRecentFailure,
   showFailureToast,
@@ -151,7 +141,8 @@ export function Share({
   const [isPublishBanned, setIsPublishBanned] = useState(false);
   const [publishBanReason, setPublishBanReason] = useState("");
   const [description, setDescription] = useState(
-    () => modpack?.conf.description ?? selectedVersion?.version.description ?? "",
+    () =>
+      modpack?.conf.description ?? selectedVersion?.version.description ?? "",
   );
 
   const [paths, setPaths] = useState<string[]>([]);
@@ -453,7 +444,9 @@ export function Share({
   const isOverLimit = isOtherOverLimit(totalSize);
 
   const publishedDescription = modpack?.conf.description ?? "";
-  const nextDescription = description.trim().slice(0, MODPACK_DESCRIPTION_MAX_CHARS);
+  const nextDescription = description
+    .trim()
+    .slice(0, MODPACK_DESCRIPTION_MAX_CHARS);
   const isDescriptionChanged = nextDescription !== publishedDescription;
 
   const summary = useMemo(
@@ -623,9 +616,8 @@ export function Share({
   }
 
   function localOtherPaths() {
-    return splitWorldPaths(
-      selectedVersion?.version.loader.other?.paths || [],
-    ).otherPaths;
+    return splitWorldPaths(selectedVersion?.version.loader.other?.paths || [])
+      .otherPaths;
   }
 
   function toggleField(id: PublishFieldId, value: boolean) {
@@ -682,7 +674,8 @@ export function Share({
       return t("share.nameTaken", { name: selectedVersion?.version.name });
     if (errorCode === "localMods") return t("share.localModsFailed");
     if (errorCode === "infected") return t("share.publishInfected");
-    if (errorCode === "scanUnavailable") return t("share.publishScanUnavailable");
+    if (errorCode === "scanUnavailable")
+      return t("share.publishScanUnavailable");
     if (errorCode === "filesMissing" || errorCode === "scanTooLarge") {
       return t("share.publishRefused");
     }
@@ -908,7 +901,10 @@ export function Share({
           if (hasServerOverrides) validPaths.push(serverOverridesPath);
 
           const computedTotalSize = await api.file.getTotalSizes(validPaths);
-          if (computedTotalSize !== null && computedTotalSize > MAX_OTHER_BYTES) {
+          if (
+            computedTotalSize !== null &&
+            computedTotalSize > MAX_OTHER_BYTES
+          ) {
             throw new Error("source_too_large");
           }
 
@@ -1398,69 +1394,18 @@ export function Share({
   const isPublishDisabled =
     isLoading || !isNetwork || isOverLimit || readiness !== "ready";
 
-  return (
-    <Dialog
-      open={true}
-      onOpenChange={(open) => {
-        if (open || isLoading) return;
-        if (view === "files") {
-          setView("plan");
-          return;
-        }
-        closeModal();
-      }}
-    >
-      <DialogContent
-        aria-describedby={undefined}
-        className={cn(
-          "grid max-h-[min(38rem,calc(100vh-3rem))] grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden p-0 sm:max-w-lg",
-          view === "files" && "h-[min(38rem,calc(100vh-3rem))]",
-        )}
-        onPointerDownOutside={(event) => {
-          if (isLoading) event.preventDefault();
-        }}
-        onEscapeKeyDown={(event) => {
-          if (isLoading) event.preventDefault();
-          if (view === "files") {
-            event.preventDefault();
-            setView("plan");
-          }
-        }}
-      >
-        <DialogHeader className="flex-row items-center gap-2 border-b border-border px-4 py-3 pr-12">
-          {view === "files" ? (
-            <Hint content={t("shell.back")}>
-              <Button
-                size="icon-sm"
-                variant="ghost"
-                className="-ml-1"
-                aria-label={t("shell.back")}
-                onClick={() => setView("plan")}
-              >
-                <ChevronLeft />
-              </Button>
-            </Hint>
-          ) : (
-            <Share2 className="size-4 shrink-0 text-faint" />
-          )}
-          <Hint
-            content={
-              view === "files"
-                ? t("share.publish.filesTitle")
-                : t("versions.shareOptions")
-            }
-            variant="text"
-            truncatedOnly
-          >
-            <DialogTitle className="min-w-0 flex-1 truncate pr-0 text-sm">
-              {view === "files"
-                ? t("share.publish.filesTitle")
-                : t("versions.shareOptions")}
-            </DialogTitle>
-          </Hint>
-        </DialogHeader>
+  const title =
+    shareType === "new" ? t("versions.share") : t("versions.publish");
 
-        {view === "files" && selectedVersion ? (
+  if (view === "files" && selectedVersion) {
+    return (
+      <div className="flex h-full min-h-0 flex-col">
+        <SubViewHeader
+          parent={title}
+          title={t("share.publish.filesTitle")}
+          onBack={() => setView("plan")}
+        />
+        <Panel className="min-h-0 flex-1">
           <SelectPathsPanel
             loader={selectedVersion.version.loader.name}
             version={selectedVersion.version.version.id}
@@ -1474,360 +1419,348 @@ export function Share({
             onCancel={() => setView("plan")}
             onApply={handleSelectedOtherPaths}
           />
-        ) : (
-          <>
-            <ScrollArea className="min-h-0">
-              <div className="grid gap-3 px-4 py-3">
-                <div className="grid gap-px rounded-xl border border-border bg-surface-2 p-1.5">
-                  {fields.map((field) => {
-                    const meta = fieldMeta(field.id);
-                    const isChecked = field.available && selection[field.id];
+        </Panel>
+      </div>
+    );
+  }
 
-                    return (
-                      <div
-                        key={field.id}
-                        className={cn(
-                          "flex h-9 items-center gap-2.5 rounded-md px-2 text-sm transition-colors",
-                          field.available || field.id === "other"
-                            ? "hover:bg-row-hover"
-                            : "opacity-45",
-                        )}
-                      >
-                        <Checkbox
-                          id={`publish-${field.id}`}
-                          checked={isChecked}
-                          disabled={!field.available || isLoading}
-                          onCheckedChange={(checked) =>
-                            toggleField(field.id, checked === true)
-                          }
-                        />
-                        <Hint
-                          content={fieldLabel(field.id)}
-                          variant="text"
-                          truncatedOnly
-                        >
-                          <label
-                            htmlFor={`publish-${field.id}`}
-                            className="min-w-0 flex-1 truncate"
-                          >
-                            {fieldLabel(field.id)}
-                          </label>
-                        </Hint>
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <SubViewHeader
+        parent={selectedVersion?.version.name ?? t("versions.shareOptions")}
+        title={title}
+        onBack={() => {
+          if (!isLoading) closeModal();
+        }}
+      />
 
-                        {field.available && meta && (
-                          <span className="shrink-0 font-mono text-xs tabular-nums text-faint">
-                            {meta}
-                          </span>
-                        )}
-                        {!field.available && field.id !== "other" && (
-                          <span className="shrink-0 text-xs text-faint">
-                            {shareType === "update"
-                              ? t("share.publish.unavailableUpdate")
-                              : t("share.publish.unavailableNew")}
-                          </span>
-                        )}
+      <div className="flex min-h-0 flex-1 gap-4">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
+          <Panel
+            title={t("share.publish.whatTitle")}
+            className="min-h-0 shrink"
+            bodyClassName="flex flex-col gap-2 overflow-y-auto px-2 pb-3"
+          >
+            <div className="grid gap-px">
+              {fields.map((field) => {
+                const meta = fieldMeta(field.id);
+                const isChecked = field.available && selection[field.id];
 
-                        {field.id === "other" && (
-                          <Hint content={t("share.publish.chooseFiles")}>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon-sm"
-                              aria-label={t("share.publish.chooseFiles")}
-                              disabled={isLoading}
-                              onClick={openOtherFilesSelector}
-                            >
-                              {isLoading && loadingType === "size" ? (
-                                <Loader2 className="animate-spin" />
-                              ) : (
-                                <FolderOpen />
-                              )}
-                            </Button>
-                          </Hint>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {isOverLimit && (
-                  <p className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-2.5 py-2 text-xs leading-4 text-destructive">
-                    <TriangleAlert className="mt-px size-3.5 shrink-0" />
-                    {t("share.publish.overLimit")}
-                  </p>
-                )}
-
-                {selection.world && (
-                  <p className="text-xs leading-4 text-muted-foreground">
-                    {t("share.publish.worldPrivacyHint")}
-                  </p>
-                )}
-
-                {selection.world && linkedWorldCount > 0 && (
-                  <p className="text-xs leading-4 text-muted-foreground">
-                    {t("share.publish.worldLinksHint", {
-                      value: linkedWorldCount,
-                    })}
-                  </p>
-                )}
-
-                {publishedHasWorld && selection.other && !selection.world && (
-                  <p className="flex items-start gap-2 rounded-lg border border-warning/30 bg-warning/10 px-2.5 py-2 text-xs leading-4 text-warning">
-                    <TriangleAlert className="mt-px size-3.5 shrink-0" />
-                    {t("share.publish.worldWillBeRemoved")}
-                  </p>
-                )}
-
-                {selection.other &&
-                  (selectedVersion?.version.downloadedVersion ||
-                    (selectedVersion?.version.loader.mods.length ?? 0) > 0) && (
-                    <p className="text-xs leading-4 text-muted-foreground">
-                      {t("share.downloadedOtherFilesHint")}
-                    </p>
-                  )}
-
-                <div className="grid gap-2.5 rounded-xl border border-border bg-surface-2 px-3 py-2.5">
-                  <div className="grid gap-1.5">
-                    <div className="flex items-baseline gap-2">
-                      <Hint
-                        content={t("share.description.label")}
-                        variant="text"
-                        truncatedOnly
-                      >
-                        <label
-                          htmlFor="publish-description"
-                          className="min-w-0 flex-1 truncate text-sm"
-                        >
-                          {t("share.description.label")}
-                        </label>
-                      </Hint>
-                      <span className="shrink-0 font-mono text-xs tabular-nums text-faint">
-                        {nextDescription.length}/{MODPACK_DESCRIPTION_MAX_CHARS}
-                      </span>
-                    </div>
-                    <Textarea
-                      id="publish-description"
-                      value={description}
-                      disabled={isLoading}
-                      maxLength={MODPACK_DESCRIPTION_MAX_CHARS}
-                      spellCheck={false}
-                      placeholder={t("share.description.placeholder")}
-                      onChange={(event) => setDescription(event.target.value)}
-                      className="max-h-24 min-h-13 resize-none bg-background/40 text-xs leading-4"
+                return (
+                  <div
+                    key={field.id}
+                    className={cn(
+                      "flex h-10 items-center gap-3 rounded-lg px-3 text-sm transition-colors",
+                      field.available || field.id === "other"
+                        ? "hover:bg-row-hover"
+                        : "opacity-45",
+                    )}
+                  >
+                    <Checkbox
+                      id={`publish-${field.id}`}
+                      checked={isChecked}
+                      disabled={!field.available || isLoading}
+                      onCheckedChange={(checked) =>
+                        toggleField(field.id, checked === true)
+                      }
                     />
-                    <p className="text-xs leading-4 text-muted-foreground">
-                      {t("share.description.hint")}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-3 border-t border-border pt-2.5">
-                    <div className="min-w-0">
-                      <p className="text-sm">{t("share.catalogPublic")}</p>
-                      <p className="text-xs leading-4 text-muted-foreground">
-                        {isPublishBanned
-                          ? t("share.catalogPublicBanned")
-                          : t("share.catalogPublicDescription")}
-                      </p>
-                      {isPublishBanned && publishBanReason && (
-                        <p className="text-xs leading-4 text-warning">
-                          {t("ownModpacks.publishBanReason", {
-                            reason: publishBanReason,
-                          })}
-                        </p>
-                      )}
-                    </div>
-                    <Switch
-                      checked={isCatalogPublic && !isPublishBanned}
-                      disabled={isLoading || isPublishBanned}
-                      onCheckedChange={setIsCatalogPublic}
-                    />
-                  </div>
-                </div>
-
-                {shareUrl && (
-                  <div className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface-2 px-2.5">
-                    <Link2 className="size-3.5 shrink-0 text-faint" />
                     <Hint
-                      content={redact.value(shareUrl)}
+                      content={fieldLabel(field.id)}
                       variant="text"
                       truncatedOnly
                     >
-                      <span className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
-                        {redact.value(shareUrl)}
+                      <label
+                        htmlFor={`publish-${field.id}`}
+                        className="min-w-0 flex-1 truncate"
+                      >
+                        {fieldLabel(field.id)}
+                      </label>
+                    </Hint>
+
+                    {field.available && meta && (
+                      <span className="shrink-0 text-xs text-faint tabular-nums">
+                        {meta}
                       </span>
-                    </Hint>
-                    <Hint content={t("common.copy")}>
-                      <Button
-                        size="icon-xs"
-                        variant="ghost"
-                        aria-label={t("common.copy")}
-                        onClick={async () => {
-                          await copyWithFeedback(shareUrl);
-                        }}
-                      >
-                        <Copy />
-                      </Button>
-                    </Hint>
-                  </div>
-                )}
+                    )}
+                    {!field.available && field.id !== "other" && (
+                      <span className="shrink-0 text-xs text-faint">
+                        {shareType === "update"
+                          ? t("share.publish.unavailableUpdate")
+                          : t("share.publish.unavailableNew")}
+                      </span>
+                    )}
 
-                <Collapse show={isPublishing || !!publishProgress}>
-                  {isPublishing || publishProgress ? (
-                    <div
-                      ref={progressRef}
-                      className="grid gap-1.5 rounded-xl border border-border bg-surface-2 p-3"
-                    >
-                      <div className="flex items-center justify-between gap-3 text-xs">
-                        <span
-                          className={
-                            publishProgress?.stage === "error"
-                              ? "text-destructive"
-                              : "text-muted-foreground"
-                          }
+                    {field.id === "other" && (
+                      <Hint content={t("share.publish.chooseFiles")}>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={t("share.publish.chooseFiles")}
+                          disabled={isLoading}
+                          onClick={openOtherFilesSelector}
                         >
-                          {publishProgress
-                            ? stageText(publishProgress.stage)
-                            : t("share.publishProgress.starting")}
-                        </span>
-                        {publishProgress?.stage === "uploadingOther" &&
-                        typeof publishProgress.loaded === "number" &&
-                        typeof publishProgress.total === "number" ? (
-                          <span className="shrink-0 font-mono tabular-nums text-faint">
-                            {formatBytes(publishProgress.loaded, sizeLabels)}
-                            {" / "}
-                            {formatBytes(publishProgress.total, sizeLabels)}
-                          </span>
-                        ) : (
-                          <span className="shrink-0 font-mono tabular-nums text-faint">
-                            {publishProgress
-                              ? `${Math.min(100, Math.max(0, publishProgress.percent))}%`
-                              : "…"}
-                          </span>
-                        )}
-                      </div>
-                      <Progress
-                        className={cn(
-                          !publishProgress && "progress-sweep",
-                          publishProgress?.stage === "error" &&
-                            "bg-destructive/20 [&>[data-slot=progress-indicator]]:bg-destructive",
-                        )}
-                        value={
-                          publishProgress
-                            ? Math.min(
-                                100,
-                                Math.max(0, publishProgress.percent),
-                              )
-                            : 100
-                        }
-                      />
-                      {publishProgress?.stage === "error" && (
-                        <p className="whitespace-pre-line text-xs leading-4 text-destructive">
-                          {publishProgress.errorDetail ||
-                            publishErrorText(
-                              publishProgress.errorCode || "generic",
-                            )}
-                          {publishProgress.failedStage
-                            ? ` (${stageText(publishProgress.failedStage)})`
-                            : ""}
-                        </p>
-                      )}
-                    </div>
-                  ) : null}
-                </Collapse>
-              </div>
-            </ScrollArea>
-
-            <div className="grid gap-2 border-t border-border bg-surface-2 px-4 py-3">
-              {isConfirmingDelete ? (
-                <>
-                  <div className="grid gap-0.5">
-                    <p className="text-sm font-medium">
-                      {t("ownModpacks.deleteQuestion", {
-                        name: selectedVersion?.version.name,
-                      })}
-                    </p>
-                    <p className="text-xs leading-4 text-muted-foreground">
-                      {t("ownModpacks.deleteLoss")}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-end gap-2">
-                    <Button
-                      variant="ghost"
-                      disabled={isLoading}
-                      onClick={() => setIsConfirmingDelete(false)}
-                    >
-                      {t("common.cancel")}
-                    </Button>
-                    <Button
-                      variant="destructive"
-                      disabled={isLoading}
-                      onClick={async () => {
-                        await handleDelete();
-                        setIsConfirmingDelete(false);
-                      }}
-                    >
-                      {isLoading && loadingType === "delete" ? (
-                        <Loader2 className="animate-spin" />
-                      ) : (
-                        <Trash />
-                      )}
-                      {t("ownModpacks.deleteAction")}
-                    </Button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <p className="text-xs leading-4 text-muted-foreground">
-                    {!isNetwork ? (
-                      t("app.backendUnavailable")
-                    ) : readiness === "noChanges" ? (
-                      t("share.publish.noChanges")
-                    ) : readiness === "nothingSelected" ? (
-                      t("share.publish.pickWhatToUpdate")
-                    ) : summary.length === 0 ? (
-                      t("share.publish.onlyPack")
-                    ) : (
-                      <>
-                        {t("share.publish.willSend")}{" "}
-                        <span className="text-foreground">
-                          {summary.map(partLabel).join(" · ")}
-                        </span>
-                      </>
+                          {isLoading && loadingType === "size" ? (
+                            <Loader2 className="animate-spin" />
+                          ) : (
+                            <FolderOpen />
+                          )}
+                        </Button>
+                      </Hint>
                     )}
-                  </p>
-                  <div className="flex items-center gap-2">
-                    {shareType === "update" && (
-                      <Button
-                        variant="ghost"
-                        className="text-destructive hover:text-destructive"
-                        disabled={isLoading}
-                        onClick={() => setIsConfirmingDelete(true)}
-                      >
-                        <Trash />
-                        {t("ownModpacks.deleteAction")}
-                      </Button>
-                    )}
-                    <Button
-                      className="ml-auto"
-                      disabled={isPublishDisabled}
-                      onClick={() => void handlePublish()}
-                    >
-                      {isLoading && loadingType === "share" ? (
-                        <Loader2 className="animate-spin" />
-                      ) : (
-                        <ArrowUpFromLine />
-                      )}
-                      {shareType === "new"
-                        ? t("versions.share")
-                        : t("common.update")}
-                    </Button>
                   </div>
-                </>
-              )}
+                );
+              })}
             </div>
-          </>
-        )}
-      </DialogContent>
-    </Dialog>
+
+            {isOverLimit && (
+              <p className="flex items-start gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">
+                <TriangleAlert className="mt-px size-3.5 shrink-0" />
+                {t("share.publish.overLimit")}
+              </p>
+            )}
+
+            {selection.world && (
+              <p className="px-3 text-xs text-muted-foreground">
+                {t("share.publish.worldPrivacyHint")}
+              </p>
+            )}
+
+            {selection.world && linkedWorldCount > 0 && (
+              <p className="px-3 text-xs text-muted-foreground">
+                {t("share.publish.worldLinksHint", {
+                  value: linkedWorldCount,
+                })}
+              </p>
+            )}
+
+            {publishedHasWorld && selection.other && !selection.world && (
+              <p className="flex items-start gap-2 rounded-lg bg-warning/10 px-3 py-2 text-xs text-warning">
+                <TriangleAlert className="mt-px size-3.5 shrink-0" />
+                {t("share.publish.worldWillBeRemoved")}
+              </p>
+            )}
+
+            {selection.other &&
+              (selectedVersion?.version.downloadedVersion ||
+                (selectedVersion?.version.loader.mods.length ?? 0) > 0) && (
+                <p className="px-3 text-xs text-muted-foreground">
+                  {t("share.downloadedOtherFilesHint")}
+                </p>
+              )}
+          </Panel>
+
+          <Panel
+            title={t("share.description.label")}
+            action={
+              <span className="text-xs text-faint tabular-nums">
+                {nextDescription.length}/{MODPACK_DESCRIPTION_MAX_CHARS}
+              </span>
+            }
+            className="shrink-0"
+            bodyClassName="flex flex-col gap-3 px-4 pb-4"
+          >
+            <div className="flex flex-col gap-1.5">
+              <Textarea
+                id="publish-description"
+                aria-label={t("share.description.label")}
+                value={description}
+                disabled={isLoading}
+                maxLength={MODPACK_DESCRIPTION_MAX_CHARS}
+                spellCheck={false}
+                placeholder={t("share.description.placeholder")}
+                onChange={(event) => setDescription(event.target.value)}
+                className="max-h-24 min-h-16 resize-none text-sm"
+              />
+              <p className="text-xs text-muted-foreground">
+                {t("share.description.hint")}
+              </p>
+            </div>
+
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-sm">{t("share.catalogPublic")}</p>
+                <p className="text-xs text-muted-foreground">
+                  {isPublishBanned
+                    ? t("share.catalogPublicBanned")
+                    : t("share.catalogPublicDescription")}
+                </p>
+                {isPublishBanned && publishBanReason && (
+                  <p className="text-xs text-warning">
+                    {t("ownModpacks.publishBanReason", {
+                      reason: publishBanReason,
+                    })}
+                  </p>
+                )}
+              </div>
+              <Switch
+                checked={isCatalogPublic && !isPublishBanned}
+                disabled={isLoading || isPublishBanned}
+                aria-label={t("share.catalogPublic")}
+                onCheckedChange={setIsCatalogPublic}
+              />
+            </div>
+          </Panel>
+        </div>
+
+        <Panel
+          className="w-[320px] shrink-0 self-start"
+          bodyClassName="flex flex-col gap-3 p-4"
+        >
+          <p className="text-sm text-muted-foreground">
+            {!isNetwork ? (
+              t("app.backendUnavailable")
+            ) : readiness === "noChanges" ? (
+              t("share.publish.noChanges")
+            ) : readiness === "nothingSelected" ? (
+              t("share.publish.pickWhatToUpdate")
+            ) : summary.length === 0 ? (
+              t("share.publish.onlyPack")
+            ) : (
+              <>
+                {t("share.publish.willSend")}{" "}
+                <span className="text-foreground">
+                  {summary.map(partLabel).join(" · ")}
+                </span>
+              </>
+            )}
+          </p>
+
+          {shareUrl && (
+            <div className="flex h-9 items-center gap-2 rounded-lg bg-surface-3 px-3">
+              <Link2 className="size-4 shrink-0 text-faint" />
+              <Hint
+                content={redact.value(shareUrl)}
+                variant="text"
+                truncatedOnly
+              >
+                <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
+                  {redact.value(shareUrl)}
+                </span>
+              </Hint>
+              <Hint content={t("common.copy")}>
+                <Button
+                  size="icon-xs"
+                  variant="ghost"
+                  aria-label={t("common.copy")}
+                  onClick={async () => {
+                    await copyWithFeedback(shareUrl);
+                  }}
+                >
+                  <Copy />
+                </Button>
+              </Hint>
+            </div>
+          )}
+
+          <Collapse show={isPublishing || !!publishProgress}>
+            {isPublishing || publishProgress ? (
+              <div ref={progressRef} className="grid gap-1.5">
+                <div className="flex items-center justify-between gap-3 text-xs">
+                  <span
+                    className={
+                      publishProgress?.stage === "error"
+                        ? "text-destructive"
+                        : "text-muted-foreground"
+                    }
+                  >
+                    {publishProgress
+                      ? stageText(publishProgress.stage)
+                      : t("share.publishProgress.starting")}
+                  </span>
+                  {publishProgress?.stage === "uploadingOther" &&
+                  typeof publishProgress.loaded === "number" &&
+                  typeof publishProgress.total === "number" ? (
+                    <span className="shrink-0 text-faint tabular-nums">
+                      {formatBytes(publishProgress.loaded, sizeLabels)}
+                      {" / "}
+                      {formatBytes(publishProgress.total, sizeLabels)}
+                    </span>
+                  ) : (
+                    <span className="shrink-0 text-faint tabular-nums">
+                      {publishProgress
+                        ? `${Math.min(100, Math.max(0, publishProgress.percent))}%`
+                        : "…"}
+                    </span>
+                  )}
+                </div>
+                <Progress
+                  className={cn(
+                    !publishProgress && "progress-sweep",
+                    publishProgress?.stage === "error" &&
+                      "bg-destructive/20 [&>[data-slot=progress-indicator]]:bg-destructive",
+                  )}
+                  value={
+                    publishProgress
+                      ? Math.min(100, Math.max(0, publishProgress.percent))
+                      : 100
+                  }
+                />
+                {publishProgress?.stage === "error" && (
+                  <p className="whitespace-pre-line text-xs text-destructive">
+                    {publishProgress.errorDetail ||
+                      publishErrorText(publishProgress.errorCode || "generic")}
+                    {publishProgress.failedStage
+                      ? ` (${stageText(publishProgress.failedStage)})`
+                      : ""}
+                  </p>
+                )}
+              </div>
+            ) : null}
+          </Collapse>
+
+          <Button
+            className="w-full"
+            disabled={isPublishDisabled}
+            onClick={() => void handlePublish()}
+          >
+            {isLoading && loadingType === "share" ? (
+              <Loader2 className="animate-spin" />
+            ) : (
+              <ArrowUpFromLine />
+            )}
+            {shareType === "new" ? t("versions.share") : t("common.update")}
+          </Button>
+
+          {shareType === "update" && (
+            <Button
+              variant="ghost"
+              className="w-full text-destructive hover:text-destructive"
+              disabled={isLoading}
+              onClick={() => setIsConfirmingDelete(true)}
+            >
+              <Trash />
+              {t("ownModpacks.deleteAction")}
+            </Button>
+          )}
+        </Panel>
+      </div>
+
+      {isConfirmingDelete && (
+        <Confirmation
+          title={t("ownModpacks.deleteQuestion", {
+            name: selectedVersion?.version.name,
+          })}
+          content={[{ text: t("ownModpacks.deleteLoss") }]}
+          buttons={[
+            {
+              text: t("common.cancel"),
+              color: "secondary",
+              onClick: () => setIsConfirmingDelete(false),
+            },
+            {
+              text: t("ownModpacks.deleteAction"),
+              color: "danger",
+              loading: isLoading && loadingType === "delete",
+              onClick: async () => {
+                await handleDelete();
+                setIsConfirmingDelete(false);
+              },
+            },
+          ]}
+          onClose={() => setIsConfirmingDelete(false)}
+        />
+      )}
+    </div>
   );
 }

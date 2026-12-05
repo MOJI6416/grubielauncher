@@ -3527,7 +3527,8 @@
       },
       "worldPrivacyHint": "Dünya ilerlemeniz olmadan yayımlanır: oyuncu verileri, istatistikler, gelişimler ve level.dat’taki oyuncu konumu bilgisayarınızda kalır.",
       "worldWillBeRemoved": "Dünya işaretli değil, bu yüzden yayımlanan paketten kaldırılacak.",
-      "worldLinksHint": "CurseForge haritaları ({{value}}) orijinale bağlantı olarak gider: oyuncular değişiklikleriniz olmadan orijinal haritayı alır. Dosya artık CurseForge’da yoksa harita arşivle gider."
+      "worldLinksHint": "CurseForge haritaları ({{value}}) orijinale bağlantı olarak gider: oyuncular değişiklikleriniz olmadan orijinal haritayı alır. Dosya artık CurseForge’da yoksa harita arşivle gider.",
+      "whatTitle": "Pakete neler girecek"
     },
     "refused": {
       "full": "{{name}} katılamadı: tüm yerler dolu.",

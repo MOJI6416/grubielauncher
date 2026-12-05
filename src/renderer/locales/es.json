@@ -3562,7 +3562,8 @@
       },
       "worldPrivacyHint": "El mundo se publica sin su progreso: los datos del jugador, las estadísticas, los progresos y la posición del jugador en level.dat se quedan en su computadora.",
       "worldWillBeRemoved": "El mundo no está marcado, así que se quitará del paquete publicado.",
-      "worldLinksHint": "Los mapas de CurseForge ({{value}}) se publican como enlace al original: los jugadores reciben el mapa original sin sus cambios. Si el archivo ya no está en CurseForge, el mapa va dentro del archivo comprimido."
+      "worldLinksHint": "Los mapas de CurseForge ({{value}}) se publican como enlace al original: los jugadores reciben el mapa original sin sus cambios. Si el archivo ya no está en CurseForge, el mapa va dentro del archivo comprimido.",
+      "whatTitle": "Qué incluye el modpack"
     },
     "refused": {
       "full": "{{name}} no pudo entrar: no quedan plazas.",

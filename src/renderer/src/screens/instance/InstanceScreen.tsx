@@ -735,7 +735,10 @@ export function InstanceScreen({
           <InstanceTabBar
             items={shownTabs}
             active={activeTab}
-            onSelect={setActiveTab}
+            onSelect={(tab) => {
+              share.setShareModal(false);
+              setActiveTab(tab);
+            }}
           />
         </div>
 
@@ -745,7 +748,20 @@ export function InstanceScreen({
           aria-labelledby={`instance-tab-${activeTab}`}
           className="min-h-0 flex-1 overflow-hidden pt-4"
         >
-          {activeTab === "modpack" && version ? (
+          {share.isShareModal ? (
+            <Suspense fallback={<PanelFallback variant="card" />}>
+              <LazyShare
+                closeModal={() => share.setShareModal(false)}
+                shareType={share.shareType}
+                modpack={share.tempModpack}
+                diffenceUpdateData={share.diffenceUpdateData}
+                onPublished={() => {
+                  share.setVersionDiffence("sync");
+                  share.setDiffenceUpdateData("");
+                }}
+              />
+            </Suspense>
+          ) : activeTab === "modpack" && version ? (
             <ModpackPanel
               instance={version}
               state={modpackState}
@@ -1119,21 +1135,6 @@ export function InstanceScreen({
           ) : null}
         </Collapse>
       </section>
-
-      {share.isShareModal && (
-        <Suspense fallback={<LazyDialogFallback variant="form" />}>
-          <LazyShare
-            closeModal={() => share.setShareModal(false)}
-            shareType={share.shareType}
-            modpack={share.tempModpack}
-            diffenceUpdateData={share.diffenceUpdateData}
-            onPublished={() => {
-              share.setVersionDiffence("sync");
-              share.setDiffenceUpdateData("");
-            }}
-          />
-        </Suspense>
-      )}
 
       {editor.isServerCreate && (
         <CreateServer

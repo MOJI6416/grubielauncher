@@ -3527,7 +3527,8 @@
       },
       "worldPrivacyHint": "The world is published without your progress: player data, statistics, advancements and the player position from level.dat stay on your computer.",
       "worldWillBeRemoved": "The world is not ticked, so it will be removed from the published pack.",
-      "worldLinksHint": "CurseForge maps ({{value}}) go out as a link to the original: players get the original map without your changes. If the file is no longer on CurseForge, the map goes into the archive instead."
+      "worldLinksHint": "CurseForge maps ({{value}}) go out as a link to the original: players get the original map without your changes. If the file is no longer on CurseForge, the map goes into the archive instead.",
+      "whatTitle": "What goes into the pack"
     },
     "refused": {
       "full": "{{name}} could not join: all seats are taken.",

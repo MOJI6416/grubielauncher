@@ -1,4 +1,9 @@
-import { FolderArchive, FolderSearch2, Loader2, Package } from "@/components/icons";
+import {
+  FolderArchive,
+  FolderSearch2,
+  Loader2,
+  Package,
+} from "@/components/icons";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtom } from "jotai";
@@ -9,7 +14,9 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -160,7 +167,11 @@ async function copyExportEntries(
   }
 }
 
-async function freeArchivePath(folder: string, name: string, extension: string) {
+async function freeArchivePath(
+  folder: string,
+  name: string,
+  extension: string,
+) {
   const path = await api.path.join(folder, `${name}.${extension}`);
   if (!(await api.fs.pathExists(path))) return path;
 
@@ -188,9 +199,9 @@ async function loadExportItems(
   );
 
   const worldNames = names.includes(WORLDS_FOLDER)
-    ? (await api.fs.readdir(await api.path.join(versionPath, WORLDS_FOLDER))).sort(
-        (a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }),
-      )
+    ? (
+        await api.fs.readdir(await api.path.join(versionPath, WORLDS_FOLDER))
+      ).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))
     : [];
 
   const items = await Promise.all(
@@ -250,7 +261,7 @@ function ExportRow({
   return (
     <div
       className={cn(
-        "flex h-8 shrink-0 items-center gap-2.5 rounded-md px-2",
+        "flex h-9 shrink-0 items-center gap-3 rounded-lg px-2",
         nested && "pl-8",
         !disabled && "cursor-pointer hover:bg-row-hover",
       )}
@@ -263,17 +274,21 @@ function ExportRow({
         onClick={(event) => event.stopPropagation()}
         onCheckedChange={(value) => onToggle(value === true)}
       />
-      <Hint content={label ? `${label} · ${name}` : name} variant="text" truncatedOnly>
+      <Hint
+        content={label ? `${label} · ${name}` : name}
+        variant="text"
+        truncatedOnly
+      >
         <span className="flex min-w-0 flex-1 items-baseline gap-1.5 truncate text-sm">
-          <span className={cn("truncate", !label && !nested && "font-mono text-xs")}>
-            {title}
-          </span>
+          <span className="truncate">{title}</span>
           {label && (
-            <span className="truncate font-mono text-2xs text-faint">{name}</span>
+            <span className="truncate font-mono text-xs text-faint">
+              {name}
+            </span>
           )}
         </span>
       </Hint>
-      <span className="shrink-0 font-mono text-2xs whitespace-nowrap text-faint tabular-nums">
+      <span className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
         {size === null ? "" : formatBytes(size, sizeLabels, 1)}
       </span>
     </div>
@@ -324,7 +339,9 @@ export function Export({
       const next = loaded ?? { items: [], worlds: [] };
       const prefs = loadExportPrefs(versionPath);
       const keys = [
-        ...next.items.filter((item) => item.key !== WORLDS_FOLDER).map((item) => item.key),
+        ...next.items
+          .filter((item) => item.key !== WORLDS_FOLDER)
+          .map((item) => item.key),
         ...next.worlds.map((world) => world.key),
       ];
 
@@ -351,7 +368,10 @@ export function Export({
       ),
     [selected, visibleItems],
   );
-  const chosenFolders = useMemo(() => selectedTopFolders(new Set(chosen)), [chosen]);
+  const chosenFolders = useMemo(
+    () => selectedTopFolders(new Set(chosen)),
+    [chosen],
+  );
 
   const links = useMemo(
     () =>
@@ -365,7 +385,9 @@ export function Export({
 
   const chosenSize = useMemo(() => {
     const sizes = [
-      ...visibleItems.filter((item) => item.key !== WORLDS_FOLDER && selected.has(item.key)),
+      ...visibleItems.filter(
+        (item) => item.key !== WORLDS_FOLDER && selected.has(item.key),
+      ),
       ...worlds.filter((world) => selected.has(world.key)),
     ].map((item) => item.size ?? 0);
     const linked = links.reduce((sum, link) => sum + link.size, 0);
@@ -426,12 +448,14 @@ export function Export({
       setStage("copying");
       setCopied(null);
 
-      const entries = (await collectExportableEntries(versionPath)).filter((entry) => {
-        const top = entry.split("/")[0];
-        if (isTechnicalExportEntry(top)) return true;
-        if (top === WORLDS_FOLDER) return false;
-        return chosenFolders.has(top);
-      });
+      const entries = (await collectExportableEntries(versionPath)).filter(
+        (entry) => {
+          const top = entry.split("/")[0];
+          if (isTechnicalExportEntry(top)) return true;
+          if (top === WORLDS_FOLDER) return false;
+          return chosenFolders.has(top);
+        },
+      );
       entries.push(...chosen.filter(isWorldKey));
 
       if (entries.length === 0) {
@@ -497,7 +521,11 @@ export function Export({
     try {
       setStage("archiving");
       const zipPath = await freeArchivePath(folderPath, version.name, "mrpack");
-      const result = await api.modpack.exportMrpack(versionPath, chosen, zipPath);
+      const result = await api.modpack.exportMrpack(
+        versionPath,
+        chosen,
+        zipPath,
+      );
       if (!result) throw new Error("mrpack export failed");
 
       onClose();
@@ -523,7 +551,9 @@ export function Export({
       format,
       selected: [...selected],
       known: [
-        ...items.filter((item) => item.key !== WORLDS_FOLDER).map((item) => item.key),
+        ...items
+          .filter((item) => item.key !== WORLDS_FOLDER)
+          .map((item) => item.key),
         ...worlds.map((world) => world.key),
       ],
     });
@@ -551,9 +581,9 @@ export function Export({
       }}
     >
       <DialogContent
-        aria-describedby={undefined}
+        framed
         showCloseButton={!isLoading}
-        className="gap-0 overflow-hidden p-0 sm:max-w-md"
+        className="max-h-[min(40rem,calc(100%-2rem))] sm:max-w-md"
         onPointerDownOutside={(event) => {
           if (isLoading) event.preventDefault();
         }}
@@ -561,42 +591,48 @@ export function Export({
           if (isLoading) event.preventDefault();
         }}
       >
-        <DialogHeader className="flex-row items-center gap-2 border-b border-border px-4 py-3 pr-12">
-          <FolderArchive className="size-4 shrink-0 text-faint" />
-          <Hint content={t("export.title")} variant="text" truncatedOnly>
-            <DialogTitle className="min-w-0 flex-1 truncate pr-0 text-sm">
-              {t("export.title")}
-            </DialogTitle>
-          </Hint>
+        <DialogHeader>
+          <DialogTitle>{t("export.title")}</DialogTitle>
+          <DialogDescription>
+            {format === "mrpack"
+              ? t("export.mrpackNote")
+              : t("export.contents")}
+          </DialogDescription>
         </DialogHeader>
 
-        <div className="grid gap-3 px-4 py-3">
+        <DialogBody className="flex flex-col gap-3">
           <SegmentedControl<ExportFormat>
             value={format}
             onChange={setFormat}
             ariaLabel={t("export.formatLabel")}
             stretch
             options={[
-              { value: "grubie", label: t("export.formats.grubie"), disabled: isLoading },
+              {
+                value: "grubie",
+                label: t("export.formats.grubie"),
+                disabled: isLoading,
+              },
               {
                 value: "mrpack",
                 label: t("export.formats.mrpack"),
                 disabled: isLoading || !mrpackSupported,
                 hint: mrpackSupported
                   ? undefined
-                  : t("export.mrpackUnsupported", { loader: conf?.loader.name ?? "" }),
+                  : t("export.mrpackUnsupported", {
+                      loader: conf?.loader.name ?? "",
+                    }),
               },
             ]}
           />
 
-          <p className="text-xs leading-4 text-muted-foreground">
-            {format === "mrpack" ? t("export.mrpackNote") : t("export.contents")}
-          </p>
-
           <div className="grid gap-1.5">
-            <div className="flex max-h-64 min-h-0 flex-col overflow-y-auto rounded-lg border border-border bg-surface-2 p-1">
+            <div className="flex max-h-64 min-h-0 flex-col overflow-y-auto rounded-lg bg-surface-2 p-1">
               {items === null ? (
-                <ListSkeleton rows={5} rowClassName="h-8" iconClassName="size-4 rounded-[4px]" />
+                <ListSkeleton
+                  rows={5}
+                  rowClassName="h-8"
+                  iconClassName="size-4 rounded-[4px]"
+                />
               ) : visibleItems.length === 0 ? (
                 <p className="px-2 py-2 text-xs text-muted-foreground">
                   {t("export.nothingToPick")}
@@ -655,11 +691,15 @@ export function Export({
             </div>
 
             {items !== null && (
-              <p className="px-1 text-2xs text-faint tabular-nums">
+              <p className="px-1 text-xs text-faint tabular-nums">
                 {[
-                  t("export.selectedSize", { size: formatBytes(chosenSize, sizeLabels, 1) }),
+                  t("export.selectedSize", {
+                    size: formatBytes(chosenSize, sizeLabels, 1),
+                  }),
                   format === "mrpack"
-                    ? t("export.mrpackLinks", { total: formatNumber(links.length) })
+                    ? t("export.mrpackLinks", {
+                        total: formatNumber(links.length),
+                      })
                     : null,
                 ]
                   .filter(Boolean)
@@ -672,9 +712,9 @@ export function Export({
             type="button"
             disabled={isLoading}
             onClick={chooseFolder}
-            className="flex min-w-0 items-center gap-2.5 rounded-lg border border-border bg-surface-2 p-2 text-left transition-colors hover:bg-surface-3 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex min-w-0 items-center gap-3 rounded-lg bg-surface-2 p-2 text-left transition-colors hover:bg-row-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-surface-3 text-faint">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-3 text-faint">
               {folderPath ? (
                 <Package className="size-4" />
               ) : (
@@ -704,12 +744,12 @@ export function Export({
                   {redact.path(folderPath) || t("export.selectFolder")}
                 </span>
                 {folderPath && archiveName && (
-                  <span className="truncate font-mono text-2xs text-faint">
+                  <span className="truncate font-mono text-xs text-faint">
                     {archiveName}
                   </span>
                 )}
                 {folderPath && isNameTaken && (
-                  <span className="truncate text-2xs text-warning">
+                  <span className="truncate text-xs text-warning">
                     {t("export.nameTaken")}
                   </span>
                 )}
@@ -720,9 +760,9 @@ export function Export({
               {t("common.choose")}
             </span>
           </button>
-        </div>
+        </DialogBody>
 
-        <DialogFooter className="m-0 gap-2 rounded-b-none px-4 py-3 sm:flex-col sm:items-stretch sm:justify-start">
+        <DialogFooter className="sm:flex-col sm:items-stretch sm:justify-start">
           {!stage && !folderPath && (
             <p className="text-xs text-muted-foreground">
               {t("export.selectFolder")}
@@ -744,11 +784,10 @@ export function Export({
             </p>
           )}
           <div className="flex justify-end gap-2">
-            <Button variant="ghost" disabled={isLoading} onClick={onClose}>
+            <Button variant="outline" disabled={isLoading} onClick={onClose}>
               {t("common.cancel")}
             </Button>
             <Button
-              variant="secondary"
               disabled={!folderPath || isLoading || items === null}
               onClick={() => void handleExport()}
             >

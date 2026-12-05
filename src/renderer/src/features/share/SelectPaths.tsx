@@ -497,8 +497,10 @@ export function SelectPathsPanel({
     if (size === undefined) return null;
 
     return (
-      <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
-        {size === null ? "?" : formatBytes(size, sizeLabels, size < 1024 ? 0 : 1)}
+      <span className="shrink-0 text-xs text-faint tabular-nums">
+        {size === null
+          ? "?"
+          : formatBytes(size, sizeLabels, size < 1024 ? 0 : 1)}
       </span>
     );
   };
@@ -525,7 +527,7 @@ export function SelectPathsPanel({
           >
             <BlockedIcon className="size-3.5 shrink-0 text-faint" />
             <span className="min-w-0 flex-1 truncate">{entry.path}</span>
-            <span className="shrink-0 text-2xs text-faint">
+            <span className="shrink-0 text-xs text-faint">
               {t(blockedTagKeys[entry.blocked])}
             </span>
           </div>
@@ -591,7 +593,7 @@ export function SelectPathsPanel({
         </Hint>
 
         {insideCount > 0 && (
-          <span className="shrink-0 text-2xs text-muted-foreground">
+          <span className="shrink-0 text-xs text-muted-foreground">
             {t("selectPaths.insideSelected", { count: insideCount })}
           </span>
         )}
@@ -641,8 +643,8 @@ export function SelectPathsPanel({
   );
 
   return (
-    <div className="grid min-h-0 grid-rows-[auto_auto_minmax(0,1fr)_auto]">
-      <div className="flex h-7 items-center gap-1.5 border-b border-border px-4 text-2xs text-faint">
+    <div className="grid h-full min-h-0 grid-rows-[auto_auto_minmax(0,1fr)_auto]">
+      <div className="flex h-7 items-center gap-1.5 border-b border-border px-4 text-xs text-faint">
         <Hint content={t("selectPaths.purpose")} variant="text" truncatedOnly>
           <span className="min-w-0 truncate">{t("selectPaths.purpose")}</span>
         </Hint>
@@ -744,7 +746,7 @@ export function SelectPathsPanel({
       </div>
 
       <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-2 px-3 py-2">
-        <div className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-surface-2">
+        <div className="flex min-h-0 flex-col overflow-hidden rounded-lg bg-surface-1">
           <ScrollArea className="min-h-0 flex-1">
             <LazyMotion features={domAnimation}>
               <m.div
@@ -815,9 +817,11 @@ export function SelectPathsPanel({
           </ScrollArea>
 
           {blockedEntries.length > 0 && (
-            <div className="flex h-9 shrink-0 items-center gap-2 border-t border-border px-3 text-2xs text-faint">
+            <div className="flex h-9 shrink-0 items-center gap-2 border-t border-border px-3 text-xs text-faint">
               <Hint
-                content={t("selectPaths.hidden", { count: blockedEntries.length })}
+                content={t("selectPaths.hidden", {
+                  count: blockedEntries.length,
+                })}
                 variant="text"
                 truncatedOnly
               >
@@ -840,9 +844,13 @@ export function SelectPathsPanel({
           )}
         </div>
 
-        <div className="rounded-xl border border-border bg-surface-2 p-1">
-          <div className="flex h-6 items-center gap-2 px-2 text-2xs text-faint">
-            <Hint content={t("selectPaths.pickedTitle")} variant="text" truncatedOnly>
+        <div className="rounded-lg bg-surface-1 p-1">
+          <div className="flex h-6 items-center gap-2 px-2 text-xs text-faint">
+            <Hint
+              content={t("selectPaths.pickedTitle")}
+              variant="text"
+              truncatedOnly
+            >
               <span className="min-w-0 truncate">
                 {t("selectPaths.pickedTitle")}
               </span>
@@ -861,7 +869,7 @@ export function SelectPathsPanel({
           </div>
 
           {paths.length === 0 ? (
-            <p className="flex h-7 items-center px-2 text-2xs text-faint">
+            <p className="flex h-7 items-center px-2 text-xs text-faint">
               {t("selectPaths.nothingSelectedHint")}
             </p>
           ) : (
@@ -891,7 +899,7 @@ export function SelectPathsPanel({
                         </button>
                       </Hint>
                       {cachedSize !== undefined && (
-                        <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
+                        <span className="shrink-0 text-xs text-faint tabular-nums">
                           {cachedSize === null
                             ? "?"
                             : formatBytes(cachedSize, sizeLabels, 1)}
@@ -921,9 +929,13 @@ export function SelectPathsPanel({
         </div>
       </div>
 
-      <div className="flex h-14 items-center justify-between gap-3 border-t border-border bg-surface-2 px-4">
+      <div className="flex h-14 items-center justify-between gap-3 border-t border-border px-4">
         {paths.length === 0 ? (
-          <Hint content={t("selectPaths.nothingSelected")} variant="text" truncatedOnly>
+          <Hint
+            content={t("selectPaths.nothingSelected")}
+            variant="text"
+            truncatedOnly
+          >
             <span className="truncate text-xs text-faint">
               {t("selectPaths.nothingSelected")}
             </span>
@@ -942,14 +954,18 @@ export function SelectPathsPanel({
             {selectedSize === null ? (
               <Loader2 className="size-3 shrink-0 animate-spin" />
             ) : (
-              <span className="shrink-0 font-mono tabular-nums">
+              <span className="shrink-0 tabular-nums">
                 {isSelectedSizeUnknown
                   ? "?"
                   : formatBytes(selectedSize, sizeLabels, 1)}
               </span>
             )}
             {isOverLimit && (
-              <Hint content={t("selectPaths.overLimit")} variant="text" truncatedOnly>
+              <Hint
+                content={t("selectPaths.overLimit")}
+                variant="text"
+                truncatedOnly
+              >
                 <span className="truncate">· {t("selectPaths.overLimit")}</span>
               </Hint>
             )}
@@ -957,7 +973,7 @@ export function SelectPathsPanel({
         )}
 
         <div className="flex shrink-0 items-center gap-2">
-          <Button variant="ghost" onClick={onCancel}>
+          <Button variant="outline" onClick={onCancel}>
             {t("common.cancel")}
           </Button>
           <Button

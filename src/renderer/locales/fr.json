@@ -3562,7 +3562,8 @@
       },
       "worldPrivacyHint": "Le monde est publié sans votre progression : les données du joueur, les statistiques, les progrès et la position du joueur dans level.dat restent sur votre ordinateur.",
       "worldWillBeRemoved": "Le monde n’est pas coché, il sera donc retiré du pack publié.",
-      "worldLinksHint": "Les cartes CurseForge ({{value}}) partent sous forme de lien vers l’original : les joueurs reçoivent la carte d’origine sans vos modifications. Si le fichier n’est plus sur CurseForge, la carte part dans l’archive."
+      "worldLinksHint": "Les cartes CurseForge ({{value}}) partent sous forme de lien vers l’original : les joueurs reçoivent la carte d’origine sans vos modifications. Si le fichier n’est plus sur CurseForge, la carte part dans l’archive.",
+      "whatTitle": "Contenu du modpack"
     },
     "refused": {
       "full": "{{name}} n’a pas pu entrer : toutes les places sont prises.",
