@@ -3988,28 +3988,28 @@
       "label": "Tool"
     },
     "hover": "chunk {{x}} {{z}} · block {{block}}",
-    "rendering_one": "Drawing {{count}} region…",
-    "rendering_other": "Drawing {{count}} regions…",
-    "problemsCount_one": "{{count}} damaged chunk",
-    "problemsCount_other": "{{count}} damaged chunks",
-    "minutes_one": "{{count}} min",
-    "minutes_other": "{{count}} min",
+    "rendering_one": "Drawing {{count, number}} region…",
+    "rendering_other": "Drawing {{count, number}} regions…",
+    "problemsCount_one": "{{count, number}} damaged chunk",
+    "problemsCount_other": "{{count, number}} damaged chunks",
+    "minutes_one": "{{count, number}} min",
+    "minutes_other": "{{count, number}} min",
     "selection": {
       "title": "Selection",
-      "count_one": "{{count}} chunk",
-      "count_other": "{{count}} chunks",
+      "count_one": "{{count, number}} chunk",
+      "count_other": "{{count, number}} chunks",
       "empty": "Drag on the map to select. Shift adds, Alt removes, Ctrl toggles.",
       "regions": "Regions",
       "size": "On disk",
       "inhabited": "Time nearby",
       "problems": "Damaged",
-      "unscanned_one": "{{count}} selected chunk is in a region that has not been scanned yet, so its data is unknown.",
-      "unscanned_other": "{{count}} selected chunks are in regions that have not been scanned yet, so their data is unknown."
+      "unscanned_one": "{{count, number}} selected chunk is not scanned yet",
+      "unscanned_other": "{{count, number}} selected chunks are not scanned yet"
     },
     "actions": {
       "delete": "Delete chunks",
       "reset": "Reset time nearby",
-      "resetHint": "Sets the inhabited time of the selected chunks to zero, so the local difficulty starts over."
+      "resetHint": "Local difficulty in the selected chunks starts over."
     },
     "chunk": {
       "title": "Chunk",
@@ -4033,8 +4033,8 @@
       "biomes": "Biomes",
       "entities": "Entities",
       "blockEntities": "Block entities",
-      "moreRows_one": "and {{count}} more",
-      "moreRows_other": "and {{count}} more",
+      "moreRows_one": "and {{count, number}} more",
+      "moreRows_other": "and {{count, number}} more",
       "copyCoords": "Copy coordinates",
       "selectRegion": "Select the whole region",
       "detailsError": "Couldn't read the chunk details."
@@ -4076,7 +4076,7 @@
         "problems": "Chunks whose data cannot be read. The game regenerates them anyway.",
         "olderThan": "Chunks last saved before the given number of days.",
         "dataVersionBelow": "Chunks saved by an older game version than the given data version.",
-        "fartherThan": "Chunks whose centre is further than the given distance in chunks from the point. The point defaults to the spawn."
+        "fartherThan": "Chunks further from the point than the given distance. The point defaults to the spawn."
       },
       "values": {
         "maxMinutes": "At most, minutes",
@@ -4093,30 +4093,30 @@
         "subtract": "Remove"
       },
       "scannedOnly": "Only scanned regions are checked",
-      "matched_one": "{{count}} chunk selected",
-      "matched_other": "{{count}} chunks selected",
+      "matched_one": "{{count, number}} chunk selected",
+      "matched_other": "{{count, number}} chunks selected",
       "apply": "Apply"
     },
     "confirm": {
       "deleteTitle": "Deleting chunks",
-      "delete": "{{count}} chunks in {{regions}} regions ({{size}}) will be removed from the region files.",
+      "delete": "{{count, number}} chunks in {{regions}} regions ({{size}}) will be removed from the region files.",
       "deleteHint": "Minecraft will generate them again. Everything built there is lost, including entities and villages.",
       "resetTitle": "Resetting time nearby",
-      "reset": "The inhabited time of {{count}} chunks in {{regions}} regions will be set to zero.",
+      "reset": "The inhabited time of {{count, number}} chunks in {{regions}} regions will be set to zero.",
       "backup": "Create a backup first",
       "backupHint": "The whole world is archived before anything changes. Large worlds take a while.",
       "deleteQuestion": "Delete the selected chunks?",
       "resetQuestion": "Reset the time nearby for the selected chunks?"
     },
     "done": {
-      "delete_one": "{{count}} chunk deleted",
-      "delete_other": "{{count}} chunks deleted",
-      "reset_one": "Time reset for {{count}} chunk",
-      "reset_other": "Time reset for {{count}} chunks",
+      "delete_one": "{{count, number}} chunk deleted",
+      "delete_other": "{{count, number}} chunks deleted",
+      "reset_one": "Time reset for {{count, number}} chunk",
+      "reset_other": "Time reset for {{count, number}} chunks",
       "freed": "{{size}} freed",
       "backup": "Backup created",
-      "skipped_one": "{{count}} chunk skipped",
-      "skipped_other": "{{count}} chunks skipped"
+      "skipped_one": "{{count, number}} chunk skipped",
+      "skipped_other": "{{count, number}} chunks skipped"
     },
     "errors": {
       "deleteTitle": "Couldn't delete the chunks",

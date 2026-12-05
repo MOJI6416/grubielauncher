@@ -4024,33 +4024,33 @@
       "label": "Herramienta"
     },
     "hover": "chunk {{x}} {{z}} · bloque {{block}}",
-    "rendering_one": "Dibujando {{count}} región…",
-    "rendering_many": "Dibujando {{count}} regiones…",
-    "rendering_other": "Dibujando {{count}} regiones…",
-    "problemsCount_one": "{{count}} chunk dañado",
-    "problemsCount_many": "{{count}} chunks dañados",
-    "problemsCount_other": "{{count}} chunks dañados",
-    "minutes_one": "{{count}} min",
-    "minutes_many": "{{count}} min",
-    "minutes_other": "{{count}} min",
+    "rendering_one": "Dibujando {{count, number}} región…",
+    "rendering_many": "Dibujando {{count, number}} regiones…",
+    "rendering_other": "Dibujando {{count, number}} regiones…",
+    "problemsCount_one": "{{count, number}} chunk dañado",
+    "problemsCount_many": "{{count, number}} chunks dañados",
+    "problemsCount_other": "{{count, number}} chunks dañados",
+    "minutes_one": "{{count, number}} min",
+    "minutes_many": "{{count, number}} min",
+    "minutes_other": "{{count, number}} min",
     "selection": {
       "title": "Selección",
-      "count_one": "{{count}} chunk",
-      "count_many": "{{count}} chunks",
-      "count_other": "{{count}} chunks",
+      "count_one": "{{count, number}} chunk",
+      "count_many": "{{count, number}} chunks",
+      "count_other": "{{count, number}} chunks",
       "empty": "Arrastra por el mapa para seleccionar. Shift añade, Alt quita, Ctrl alterna.",
       "regions": "Regiones",
       "size": "En el disco",
       "inhabited": "Tiempo cerca",
       "problems": "Dañados",
-      "unscanned_one": "{{count}} chunk seleccionado está en una región que todavía no se analizó, así que sus datos son desconocidos.",
-      "unscanned_many": "{{count}} chunks seleccionados están en regiones que todavía no se analizaron, así que sus datos son desconocidos.",
-      "unscanned_other": "{{count}} chunks seleccionados están en regiones que todavía no se analizaron, así que sus datos son desconocidos."
+      "unscanned_one": "{{count, number}} chunk seleccionado aún no se analizó",
+      "unscanned_many": "{{count, number}} chunks seleccionados aún no se analizaron",
+      "unscanned_other": "{{count, number}} chunks seleccionados aún no se analizaron"
     },
     "actions": {
       "delete": "Eliminar chunks",
       "reset": "Restablecer tiempo cerca",
-      "resetHint": "Pone en cero el tiempo habitado de los chunks seleccionados, así la dificultad local vuelve a empezar."
+      "resetHint": "La dificultad local de los chunks seleccionados vuelve a empezar."
     },
     "chunk": {
       "title": "Chunk",
@@ -4074,9 +4074,9 @@
       "biomes": "Biomas",
       "entities": "Entidades",
       "blockEntities": "Entidades de bloque",
-      "moreRows_one": "y {{count}} más",
-      "moreRows_many": "y {{count}} más",
-      "moreRows_other": "y {{count}} más",
+      "moreRows_one": "y {{count, number}} más",
+      "moreRows_many": "y {{count, number}} más",
+      "moreRows_other": "y {{count, number}} más",
       "copyCoords": "Copiar coordenadas",
       "selectRegion": "Seleccionar toda la región",
       "detailsError": "No se pudieron leer los detalles del chunk."
@@ -4118,7 +4118,7 @@
         "problems": "Chunks cuyos datos no se pueden leer. El juego los vuelve a generar de todos modos.",
         "olderThan": "Chunks guardados por última vez antes del número de días indicado.",
         "dataVersionBelow": "Chunks guardados por una versión del juego anterior a la versión de datos indicada.",
-        "fartherThan": "Chunks cuyo centro está más lejos del punto que la distancia indicada en chunks. Por defecto, el punto es el de aparición."
+        "fartherThan": "Chunks más lejos del punto que la distancia indicada. Por defecto, el punto es el de aparición."
       },
       "values": {
         "maxMinutes": "Como máximo, minutos",
@@ -4135,34 +4135,34 @@
         "subtract": "Quitar"
       },
       "scannedOnly": "Solo se revisan las regiones analizadas",
-      "matched_one": "{{count}} chunk seleccionado",
-      "matched_many": "{{count}} chunks seleccionados",
-      "matched_other": "{{count}} chunks seleccionados",
+      "matched_one": "{{count, number}} chunk seleccionado",
+      "matched_many": "{{count, number}} chunks seleccionados",
+      "matched_other": "{{count, number}} chunks seleccionados",
       "apply": "Aplicar"
     },
     "confirm": {
       "deleteTitle": "Eliminación de chunks",
-      "delete": "Se quitarán de los archivos de región {{count}} chunks en {{regions}} regiones ({{size}}).",
+      "delete": "Se quitarán de los archivos de región {{count, number}} chunks en {{regions}} regiones ({{size}}).",
       "deleteHint": "Minecraft los generará de nuevo. Se perderá todo lo construido, incluidas entidades y aldeas.",
       "resetTitle": "Restablecimiento del tiempo cerca",
-      "reset": "El tiempo habitado de {{count}} chunks en {{regions}} regiones se pondrá en cero.",
+      "reset": "El tiempo habitado de {{count, number}} chunks en {{regions}} regiones se pondrá en cero.",
       "backup": "Crear antes una copia de seguridad",
       "backupHint": "Todo el mundo se comprime antes de cambiar nada. Los mundos grandes tardan un rato.",
       "deleteQuestion": "¿Eliminar los chunks seleccionados?",
       "resetQuestion": "¿Restablecer el tiempo cerca de los chunks seleccionados?"
     },
     "done": {
-      "delete_one": "{{count}} chunk eliminado",
-      "delete_many": "{{count}} chunks eliminados",
-      "delete_other": "{{count}} chunks eliminados",
-      "reset_one": "Tiempo restablecido en {{count}} chunk",
-      "reset_many": "Tiempo restablecido en {{count}} chunks",
-      "reset_other": "Tiempo restablecido en {{count}} chunks",
+      "delete_one": "{{count, number}} chunk eliminado",
+      "delete_many": "{{count, number}} chunks eliminados",
+      "delete_other": "{{count, number}} chunks eliminados",
+      "reset_one": "Tiempo restablecido en {{count, number}} chunk",
+      "reset_many": "Tiempo restablecido en {{count, number}} chunks",
+      "reset_other": "Tiempo restablecido en {{count, number}} chunks",
       "freed": "Se liberaron {{size}}",
       "backup": "Copia de seguridad creada",
-      "skipped_one": "{{count}} chunk omitido",
-      "skipped_many": "{{count}} chunks omitidos",
-      "skipped_other": "{{count}} chunks omitidos"
+      "skipped_one": "{{count, number}} chunk omitido",
+      "skipped_many": "{{count, number}} chunks omitidos",
+      "skipped_other": "{{count, number}} chunks omitidos"
     },
     "errors": {
       "deleteTitle": "No se pudieron eliminar los chunks",

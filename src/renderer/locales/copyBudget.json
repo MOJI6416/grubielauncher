@@ -690,9 +690,9 @@
     "multiSentence": 1
   },
   "worldChunks": {
-    "chars": 4858,
+    "chars": 4960,
     "explanatory": 8,
-    "long": 4,
+    "long": 1,
     "multiSentence": 10
   },
   "worldStats": {
@@ -708,9 +708,9 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 178275,
+    "chars": 178377,
     "explanatory": 687,
-    "long": 211,
+    "long": 208,
     "multiSentence": 367
   }
 }

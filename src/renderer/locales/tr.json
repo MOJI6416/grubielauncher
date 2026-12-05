@@ -3988,28 +3988,28 @@
       "label": "Araç"
     },
     "hover": "yığın {{x}} {{z}} · blok {{block}}",
-    "rendering_one": "{{count}} bölge çiziliyor…",
-    "rendering_other": "{{count}} bölge çiziliyor…",
-    "problemsCount_one": "{{count}} hasarlı yığın",
-    "problemsCount_other": "{{count}} hasarlı yığın",
-    "minutes_one": "{{count}} dk",
-    "minutes_other": "{{count}} dk",
+    "rendering_one": "{{count, number}} bölge çiziliyor…",
+    "rendering_other": "{{count, number}} bölge çiziliyor…",
+    "problemsCount_one": "{{count, number}} hasarlı yığın",
+    "problemsCount_other": "{{count, number}} hasarlı yığın",
+    "minutes_one": "{{count, number}} dk",
+    "minutes_other": "{{count, number}} dk",
     "selection": {
       "title": "Seçim",
-      "count_one": "{{count}} yığın",
-      "count_other": "{{count}} yığın",
+      "count_one": "{{count, number}} yığın",
+      "count_other": "{{count, number}} yığın",
       "empty": "Seçmek için harita üzerinde sürükleyin. Shift ekler, Alt çıkarır, Ctrl değiştirir.",
       "regions": "Bölgeler",
       "size": "Diskte",
       "inhabited": "Yakında geçen süre",
       "problems": "Hasarlı",
-      "unscanned_one": "Seçili {{count}} yığın henüz taranmamış bir bölgede, bu yüzden verileri bilinmiyor.",
-      "unscanned_other": "Seçili {{count}} yığın henüz taranmamış bölgelerde, bu yüzden verileri bilinmiyor."
+      "unscanned_one": "Seçili {{count, number}} yığın henüz taranmadı",
+      "unscanned_other": "Seçili {{count, number}} yığın henüz taranmadı"
     },
     "actions": {
       "delete": "Yığınları sil",
       "reset": "Yakında geçen süreyi sıfırla",
-      "resetHint": "Seçili yığınlarda geçirilen süreyi sıfırlar, böylece yerel zorluk baştan başlar."
+      "resetHint": "Seçili yığınlarda yerel zorluk baştan başlar."
     },
     "chunk": {
       "title": "Yığın",
@@ -4033,8 +4033,8 @@
       "biomes": "Biyomlar",
       "entities": "Varlıklar",
       "blockEntities": "Blok varlıkları",
-      "moreRows_one": "ve {{count}} tane daha",
-      "moreRows_other": "ve {{count}} tane daha",
+      "moreRows_one": "ve {{count, number}} tane daha",
+      "moreRows_other": "ve {{count, number}} tane daha",
       "copyCoords": "Koordinatları kopyala",
       "selectRegion": "Tüm bölgeyi seç",
       "detailsError": "Yığın ayrıntıları okunamadı."
@@ -4076,7 +4076,7 @@
         "problems": "Verileri okunamayan yığınlar. Oyun onları zaten yeniden oluşturur.",
         "olderThan": "Belirtilen gün sayısından önce son kez kaydedilen yığınlar.",
         "dataVersionBelow": "Belirtilen veri sürümünden daha eski bir oyun sürümüyle kaydedilen yığınlar.",
-        "fartherThan": "Merkezi noktadan yığın cinsinden belirtilen mesafeden daha uzak olan yığınlar. Nokta varsayılan olarak başlangıç noktasıdır."
+        "fartherThan": "Noktadan belirtilen mesafeden daha uzak yığınlar. Nokta varsayılan olarak başlangıç noktasıdır."
       },
       "values": {
         "maxMinutes": "En fazla, dakika",
@@ -4093,30 +4093,30 @@
         "subtract": "Çıkar"
       },
       "scannedOnly": "Yalnızca taranmış bölgeler denetlenir",
-      "matched_one": "{{count}} yığın seçildi",
-      "matched_other": "{{count}} yığın seçildi",
+      "matched_one": "{{count, number}} yığın seçildi",
+      "matched_other": "{{count, number}} yığın seçildi",
       "apply": "Uygula"
     },
     "confirm": {
       "deleteTitle": "Yığınlar siliniyor",
-      "delete": "{{regions}} bölgedeki {{count}} yığın ({{size}}) bölge dosyalarından kaldırılacak.",
+      "delete": "{{regions}} bölgedeki {{count, number}} yığın ({{size}}) bölge dosyalarından kaldırılacak.",
       "deleteHint": "Minecraft onları yeniden oluşturur. Oradaki tüm yapılar, varlıklar ve köyler dahil kaybolur.",
       "resetTitle": "Yakında geçen süre sıfırlanıyor",
-      "reset": "{{regions}} bölgedeki {{count}} yığında geçirilen süre sıfırlanacak.",
+      "reset": "{{regions}} bölgedeki {{count, number}} yığında geçirilen süre sıfırlanacak.",
       "backup": "Önce yedek oluştur",
       "backupHint": "Herhangi bir şey değişmeden önce tüm dünya arşivlenir. Büyük dünyalar biraz zaman alır.",
       "deleteQuestion": "Seçili yığınlar silinsin mi?",
       "resetQuestion": "Seçili yığınlarda yakında geçen süre sıfırlansın mı?"
     },
     "done": {
-      "delete_one": "{{count}} yığın silindi",
-      "delete_other": "{{count}} yığın silindi",
-      "reset_one": "{{count}} yığın için süre sıfırlandı",
-      "reset_other": "{{count}} yığın için süre sıfırlandı",
+      "delete_one": "{{count, number}} yığın silindi",
+      "delete_other": "{{count, number}} yığın silindi",
+      "reset_one": "{{count, number}} yığın için süre sıfırlandı",
+      "reset_other": "{{count, number}} yığın için süre sıfırlandı",
       "freed": "{{size}} boşaltıldı",
       "backup": "Yedek oluşturuldu",
-      "skipped_one": "{{count}} yığın atlandı",
-      "skipped_other": "{{count}} yığın atlandı"
+      "skipped_one": "{{count, number}} yığın atlandı",
+      "skipped_other": "{{count, number}} yığın atlandı"
     },
     "errors": {
       "deleteTitle": "Yığınlar silinemedi",

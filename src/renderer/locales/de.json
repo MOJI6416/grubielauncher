@@ -3988,28 +3988,28 @@
       "label": "Werkzeug"
     },
     "hover": "Chunk {{x}} {{z}} · Block {{block}}",
-    "rendering_one": "{{count}} Region wird gezeichnet…",
-    "rendering_other": "{{count}} Regionen werden gezeichnet…",
-    "problemsCount_one": "{{count}} beschädigter Chunk",
-    "problemsCount_other": "{{count}} beschädigte Chunks",
-    "minutes_one": "{{count}} Min.",
-    "minutes_other": "{{count}} Min.",
+    "rendering_one": "{{count, number}} Region wird gezeichnet…",
+    "rendering_other": "{{count, number}} Regionen werden gezeichnet…",
+    "problemsCount_one": "{{count, number}} beschädigter Chunk",
+    "problemsCount_other": "{{count, number}} beschädigte Chunks",
+    "minutes_one": "{{count, number}} Min.",
+    "minutes_other": "{{count, number}} Min.",
     "selection": {
       "title": "Auswahl",
-      "count_one": "{{count}} Chunk",
-      "count_other": "{{count}} Chunks",
+      "count_one": "{{count, number}} Chunk",
+      "count_other": "{{count, number}} Chunks",
       "empty": "Zum Auswählen über die Karte ziehen. Shift fügt hinzu, Alt entfernt, Strg schaltet um.",
       "regions": "Regionen",
       "size": "Speicherplatz",
       "inhabited": "Aufenthaltszeit",
       "problems": "Beschädigt",
-      "unscanned_one": "{{count}} ausgewählter Chunk liegt in einer noch nicht gescannten Region, daher sind seine Daten unbekannt.",
-      "unscanned_other": "{{count}} ausgewählte Chunks liegen in noch nicht gescannten Regionen, daher sind ihre Daten unbekannt."
+      "unscanned_one": "{{count, number}} ausgewählter Chunk ist noch nicht gescannt",
+      "unscanned_other": "{{count, number}} ausgewählte Chunks sind noch nicht gescannt"
     },
     "actions": {
       "delete": "Chunks löschen",
       "reset": "Aufenthaltszeit zurücksetzen",
-      "resetHint": "Setzt die Aufenthaltszeit der ausgewählten Chunks auf null, sodass die lokale Schwierigkeit von vorn beginnt."
+      "resetHint": "Die lokale Schwierigkeit in den ausgewählten Chunks beginnt von vorn."
     },
     "chunk": {
       "title": "Chunk",
@@ -4033,8 +4033,8 @@
       "biomes": "Biome",
       "entities": "Objekte",
       "blockEntities": "Blockobjekte",
-      "moreRows_one": "und {{count}} weiterer",
-      "moreRows_other": "und {{count}} weitere",
+      "moreRows_one": "und {{count, number}} weiterer",
+      "moreRows_other": "und {{count, number}} weitere",
       "copyCoords": "Koordinaten kopieren",
       "selectRegion": "Ganze Region auswählen",
       "detailsError": "Details des Chunks konnten nicht gelesen werden."
@@ -4076,7 +4076,7 @@
         "problems": "Chunks, deren Daten sich nicht lesen lassen. Das Spiel generiert sie ohnehin neu.",
         "olderThan": "Chunks, die zuletzt vor der angegebenen Anzahl von Tagen gespeichert wurden.",
         "dataVersionBelow": "Chunks, die von einer älteren Spielversion als der angegebenen Datenversion gespeichert wurden.",
-        "fartherThan": "Chunks, deren Mitte weiter als die angegebene Entfernung in Chunks vom Punkt entfernt ist. Standardpunkt ist der Einstiegspunkt."
+        "fartherThan": "Chunks, die weiter als die angegebene Entfernung vom Punkt liegen. Standardpunkt ist der Einstiegspunkt."
       },
       "values": {
         "maxMinutes": "Höchstens, Minuten",
@@ -4093,30 +4093,30 @@
         "subtract": "Entfernen"
       },
       "scannedOnly": "Nur gescannte Regionen werden geprüft",
-      "matched_one": "{{count}} Chunk ausgewählt",
-      "matched_other": "{{count}} Chunks ausgewählt",
+      "matched_one": "{{count, number}} Chunk ausgewählt",
+      "matched_other": "{{count, number}} Chunks ausgewählt",
       "apply": "Anwenden"
     },
     "confirm": {
       "deleteTitle": "Chunks löschen",
-      "delete": "{{count}} Chunks in {{regions}} Regionen ({{size}}) werden aus den Regionsdateien entfernt.",
+      "delete": "{{count, number}} Chunks in {{regions}} Regionen ({{size}}) werden aus den Regionsdateien entfernt.",
       "deleteHint": "Minecraft erzeugt sie neu. Alles Gebaute dort geht verloren, auch Wesen und Dörfer.",
       "resetTitle": "Aufenthaltszeit zurücksetzen",
-      "reset": "Die Aufenthaltszeit von {{count}} Chunks in {{regions}} Regionen wird auf null gesetzt.",
+      "reset": "Die Aufenthaltszeit von {{count, number}} Chunks in {{regions}} Regionen wird auf null gesetzt.",
       "backup": "Zuerst ein Backup erstellen",
       "backupHint": "Die ganze Welt wird archiviert, bevor sich etwas ändert. Große Welten brauchen eine Weile.",
       "deleteQuestion": "Ausgewählte Chunks löschen?",
       "resetQuestion": "Aufenthaltszeit der ausgewählten Chunks zurücksetzen?"
     },
     "done": {
-      "delete_one": "{{count}} Chunk gelöscht",
-      "delete_other": "{{count}} Chunks gelöscht",
-      "reset_one": "Zeit für {{count}} Chunk zurückgesetzt",
-      "reset_other": "Zeit für {{count}} Chunks zurückgesetzt",
+      "delete_one": "{{count, number}} Chunk gelöscht",
+      "delete_other": "{{count, number}} Chunks gelöscht",
+      "reset_one": "Zeit für {{count, number}} Chunk zurückgesetzt",
+      "reset_other": "Zeit für {{count, number}} Chunks zurückgesetzt",
       "freed": "{{size}} freigegeben",
       "backup": "Backup erstellt",
-      "skipped_one": "{{count}} Chunk übersprungen",
-      "skipped_other": "{{count}} Chunks übersprungen"
+      "skipped_one": "{{count, number}} Chunk übersprungen",
+      "skipped_other": "{{count, number}} Chunks übersprungen"
     },
     "errors": {
       "deleteTitle": "Chunks konnten nicht gelöscht werden",
