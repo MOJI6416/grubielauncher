@@ -522,30 +522,13 @@ export function Share({
   );
 
   function fieldLabel(id: PublishFieldId) {
-    if (shareType === "update") {
-      switch (id) {
-        case "name":
-          return t("versions.updateName");
-        case "logo":
-          return t("versions.updateLogo");
-        case "mods":
-          return t("versions.updateMods");
-        case "loader":
-          return t("versions.updateLoader");
-        case "servers":
-          return t("versions.updateServers");
-        case "options":
-          return t("versions.updateGameSettings");
-        case "arguments":
-          return t("versions.updateArguments");
-        case "world":
-          return t("versions.updateWorld");
-        default:
-          return t("versions.updateOtherFiles");
-      }
-    }
-
     switch (id) {
+      case "name":
+        return t("versions.updateName");
+      case "logo":
+        return t("versions.updateLogo");
+      case "loader":
+        return t("versions.updateLoader");
       case "mods":
         return t("versions.shareMods");
       case "servers":
@@ -1438,7 +1421,11 @@ export function Share({
       <div className="flex min-h-0 flex-1 gap-4">
         <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
           <Panel
-            title={t("share.publish.whatTitle")}
+            title={
+              shareType === "update"
+                ? t("share.publish.whatUpdateTitle")
+                : t("share.publish.whatTitle")
+            }
             className="min-h-0 shrink"
             bodyClassName="flex flex-col gap-2 overflow-y-auto px-2 pb-3"
           >
