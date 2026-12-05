@@ -5039,8 +5039,7 @@
     "askAgentPrompt": "Збірка «{{name}}» впала. Прочитай лог збою, з’ясуй причину і скажи, як це виправити."
   },
   "onboarding": {
-    "title": "Ласкаво просимо до Grubie Launcher!",
-    "description": "Кілька кроків — і можна грати.",
+    "title": "Ласкаво просимо до Grubie Launcher",
     "stepAccount": "Додайте акаунт",
     "stepAccountDescription": "Microsoft, Ely.by, LittleSkin, Discord або офлайн-нік",
     "stepVersion": "Встановіть першу збірку",
@@ -5054,7 +5053,8 @@
     "stepDataFree": "На цьому диску вільно {{free}}",
     "stepDataLow": "Вільно лише {{free}}, а збірки з модами займають десятки гігабайт. Виберіть інший диск.",
     "stepDataChange": "Змінити",
-    "optional": "за бажанням"
+    "optional": "за бажанням",
+    "moveDanger": "Стара тека видалиться після перенесення."
   },
   "closeChoice": {
     "title": "Згорнути в трей чи вийти?",
@@ -7562,7 +7562,6 @@
     }
   },
   "launcherImport": {
-    "title": "Перенести з іншого лаунчера",
     "copyNote": "Збірки копіюються — у старому лаунчері все залишиться на місці.",
     "official": "Офіційний лаунчер",
     "pickFolder": "Вказати теку",
@@ -7573,11 +7572,11 @@
     "folderFound_many": "Знайшли {{count}} збірок",
     "folderFound_other": "Знайшли {{count}} збірки",
     "emptyTitle": "Інших лаунчерів не знайдено",
-    "emptyDescription": "Шукали Prism, MultiMC, ATLauncher, GDLauncher, CurseForge, Modrinth App, офіційний лаунчер, TLauncher і Legacy Launcher. Якщо ваш лаунчер стоїть деінде, вкажіть його теку.",
+    "emptyDescription": "Якщо лаунчер стоїть деінде, вкажіть його теку.",
     "shared": "Спільна тека",
     "sharedHint": "Ця версія зберігає моди, світи й налаштування в спільній теці .minecraft — разом з іншими версіями.",
     "imported": "Уже перенесена",
-    "partsTitle": "Що перенести:",
+    "partsTitle": "Що перенести",
     "parts": {
       "mods": "Моди",
       "configs": "Конфіги та налаштування гри",
@@ -7586,7 +7585,7 @@
       "packs": "Ресурспаки й шейдери",
       "memory": "Пам’ять і JVM"
     },
-    "partsHint": "Моди впізнаємо за хешем на Modrinth і CurseForge — для них працюватимуть оновлення. Решта перенесеться як локальні файли.",
+    "partsHint": "Моди впізнаємо на Modrinth і CurseForge — вони оновлюватимуться. Решта — локальні файли.",
     "counts": {
       "mods_one": "{{count}} мод",
       "mods_few": "{{count}} моди",

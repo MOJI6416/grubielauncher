@@ -5007,8 +5007,7 @@
     "askAgentPrompt": "A instância “{{name}}” crashou. Leia o log do crash, descubra o motivo e me diga como resolver."
   },
   "onboarding": {
-    "title": "Bem-vindo ao Grubie Launcher!",
-    "description": "Alguns passos e você está no jogo.",
+    "title": "Bem-vindo ao Grubie Launcher",
     "stepAccount": "Adicione uma conta",
     "stepAccountDescription": "Microsoft, Ely.by, LittleSkin, Discord ou um apelido offline",
     "stepVersion": "Instale sua primeira instância",
@@ -5022,7 +5021,8 @@
     "stepDataFree": "{{free}} livres nesta unidade",
     "stepDataLow": "Só {{free}} livres, e instâncias com mods ocupam dezenas de gigabytes. Escolha outra unidade.",
     "stepDataChange": "Alterar",
-    "optional": "opcional"
+    "optional": "opcional",
+    "moveDanger": "A pasta antiga é apagada após a transferência."
   },
   "closeChoice": {
     "title": "Minimizar para a bandeja ou sair?",
@@ -7508,7 +7508,6 @@
     }
   },
   "launcherImport": {
-    "title": "Trazer de outro launcher",
     "copyNote": "As instâncias são copiadas: no launcher antigo tudo fica como estava.",
     "official": "Launcher oficial",
     "pickFolder": "Escolher pasta",
@@ -7518,11 +7517,11 @@
     "folderFound_many": "{{count}} instâncias encontradas",
     "folderFound_other": "{{count}} instâncias encontradas",
     "emptyTitle": "Nenhum outro launcher encontrado",
-    "emptyDescription": "Procuramos Prism, MultiMC, ATLauncher, GDLauncher, CurseForge, Modrinth App, o launcher oficial, TLauncher e Legacy Launcher. Se o seu estiver em outro lugar, escolha a pasta dele.",
+    "emptyDescription": "Se o seu estiver em outro lugar, escolha a pasta dele.",
     "shared": "Pasta compartilhada",
     "sharedHint": "Esta versão guarda mods, mundos e configurações na pasta compartilhada .minecraft, junto com outras versões.",
     "imported": "Já trazida",
-    "partsTitle": "O que trazer:",
+    "partsTitle": "O que trazer",
     "parts": {
       "mods": "Mods",
       "configs": "Configs e configurações do jogo",
@@ -7531,7 +7530,7 @@
       "packs": "Pacotes de recursos e shaders",
       "memory": "Memória e JVM"
     },
-    "partsHint": "Os mods são reconhecidos pelo hash no Modrinth e no CurseForge, assim as atualizações funcionam. O resto vem como arquivos locais.",
+    "partsHint": "Mods reconhecidos no Modrinth e no CurseForge recebem atualizações. O resto vem como arquivos.",
     "counts": {
       "mods_one": "{{count}} mod",
       "mods_many": "{{count}} mods",

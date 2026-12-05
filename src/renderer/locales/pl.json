@@ -5051,8 +5051,7 @@
     "askAgentPrompt": "Instancja „{{name}}” uległa awarii. Przeczytaj log awarii, ustal przyczynę i powiedz mi, jak to naprawić."
   },
   "onboarding": {
-    "title": "Witamy w Grubie Launcher!",
-    "description": "Kilka kroków i można grać.",
+    "title": "Witamy w Grubie Launcher",
     "stepAccount": "Dodaj konto",
     "stepAccountDescription": "Microsoft, Ely.by, LittleSkin, Discord lub nick offline",
     "stepVersion": "Zainstaluj pierwszą instancję",
@@ -5066,7 +5065,8 @@
     "stepDataFree": "Wolne na tym dysku: {{free}}",
     "stepDataLow": "Wolne tylko {{free}}, a instancje z modami zajmują dziesiątki gigabajtów. Lepiej wybrać inny dysk.",
     "stepDataChange": "Zmień",
-    "optional": "opcjonalnie"
+    "optional": "opcjonalnie",
+    "moveDanger": "Stary folder zostanie usunięty po przeniesieniu."
   },
   "closeChoice": {
     "title": "Zminimalizować do zasobnika czy zakończyć?",
@@ -7584,7 +7584,6 @@
     }
   },
   "launcherImport": {
-    "title": "Przenieś z innego launchera",
     "copyNote": "Instancje są kopiowane — w starym launcherze wszystko zostaje bez zmian.",
     "official": "Oficjalny launcher",
     "pickFolder": "Wskaż folder",
@@ -7595,11 +7594,11 @@
     "folderFound_many": "Znaleziono {{count}} instancji",
     "folderFound_other": "Znaleziono {{count}} instancji",
     "emptyTitle": "Nie znaleziono innych launcherów",
-    "emptyDescription": "Szukaliśmy Prism, MultiMC, ATLauncher, GDLauncher, CurseForge, Modrinth App, oficjalnego launchera, TLaunchera i Legacy Launchera. Jeśli Twój launcher jest gdzie indziej, wskaż jego folder.",
+    "emptyDescription": "Jeśli launcher jest gdzie indziej, wskaż jego folder.",
     "shared": "Wspólny folder",
     "sharedHint": "Ta wersja trzyma mody, światy i ustawienia we wspólnym folderze .minecraft — razem z innymi wersjami.",
     "imported": "Już przeniesiona",
-    "partsTitle": "Co przenieść:",
+    "partsTitle": "Co przenieść",
     "parts": {
       "mods": "Mody",
       "configs": "Konfiguracje i ustawienia gry",
@@ -7608,7 +7607,7 @@
       "packs": "Paczki zasobów i shadery",
       "memory": "Pamięć i JVM"
     },
-    "partsHint": "Mody rozpoznajemy po hashu na Modrinth i CurseForge, więc działają dla nich aktualizacje. Reszta zostanie przeniesiona jako pliki lokalne.",
+    "partsHint": "Mody rozpoznajemy na Modrinth i CurseForge, więc się aktualizują. Reszta to pliki lokalne.",
     "counts": {
       "mods_one": "{{count}} mod",
       "mods_few": "{{count}} mody",

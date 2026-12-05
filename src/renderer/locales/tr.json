@@ -4960,8 +4960,7 @@
     "askAgentPrompt": "“{{name}}” kurulumu çöktü. Çökme günlüğünü okuyun, nedenini bulun ve nasıl düzelteceğimi söyleyin."
   },
   "onboarding": {
-    "title": "Grubie Launcher’a hoş geldiniz!",
-    "description": "Birkaç adımda oyundasınız.",
+    "title": "Grubie Launcher’a hoş geldiniz",
     "stepAccount": "Hesap ekleyin",
     "stepAccountDescription": "Microsoft, Ely.by, LittleSkin, Discord veya çevrim dışı bir kullanıcı adı",
     "stepVersion": "İlk kurulumunuzu kurun",
@@ -4975,7 +4974,8 @@
     "stepDataFree": "Bu sürücüde {{free}} boş",
     "stepDataLow": "Yalnızca {{free}} boş, modlu kurulumlar ise onlarca gigabayt yer kaplar. Başka bir sürücü seçin.",
     "stepDataChange": "Değiştir",
-    "optional": "isteğe bağlı"
+    "optional": "isteğe bağlı",
+    "moveDanger": "Eski klasör taşımadan sonra silinir."
   },
   "closeChoice": {
     "title": "Tepsiye küçültülsün mü, çıkılsın mı?",
@@ -7437,7 +7437,6 @@
     }
   },
   "launcherImport": {
-    "title": "Başka bir launcher'dan taşı",
     "copyNote": "Kurulumlar kopyalanır; eski launcher'da her şey olduğu gibi kalır.",
     "official": "Resmî launcher",
     "pickFolder": "Klasör seç",
@@ -7446,11 +7445,11 @@
     "folderFound_one": "{{count}} kurulum bulundu",
     "folderFound_other": "{{count}} kurulum bulundu",
     "emptyTitle": "Başka launcher bulunamadı",
-    "emptyDescription": "Prism, MultiMC, ATLauncher, GDLauncher, CurseForge, Modrinth App, resmî launcher, TLauncher ve Legacy Launcher arandı. Launcher'ınız başka bir yerdeyse klasörünü seçin.",
+    "emptyDescription": "Launcher'ınız başka bir yerdeyse klasörünü seçin.",
     "shared": "Ortak klasör",
     "sharedHint": "Bu sürüm modları, dünyaları ve ayarları diğer sürümlerle birlikte ortak .minecraft klasöründe tutar.",
     "imported": "Zaten taşındı",
-    "partsTitle": "Taşınacaklar:",
+    "partsTitle": "Taşınacaklar",
     "parts": {
       "mods": "Modlar",
       "configs": "Yapılandırmalar ve oyun ayarları",
@@ -7459,7 +7458,7 @@
       "packs": "Kaynak paketleri ve shader'lar",
       "memory": "Bellek ve JVM"
     },
-    "partsHint": "Modlar Modrinth ve CurseForge'da hash ile tanınır, böylece güncellemeleri çalışır. Geri kalanı yerel dosya olarak taşınır.",
+    "partsHint": "Modlar Modrinth ve CurseForge'da tanınır ve güncellenir. Geri kalanı yerel dosya olarak gelir.",
     "counts": {
       "mods_one": "{{count}} mod",
       "mods_other": "{{count}} mod",

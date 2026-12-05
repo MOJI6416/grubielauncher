@@ -4960,8 +4960,7 @@
     "askAgentPrompt": "The instance “{{name}}” crashed. Read the crash log, work out why, and tell me how to fix it."
   },
   "onboarding": {
-    "title": "Welcome to Grubie Launcher!",
-    "description": "A few steps and you are in the game.",
+    "title": "Welcome to Grubie Launcher",
     "stepAccount": "Add an account",
     "stepAccountDescription": "Microsoft, Ely.by, LittleSkin, Discord or an offline nickname",
     "stepVersion": "Install your first instance",
@@ -4975,7 +4974,8 @@
     "stepDataFree": "{{free}} free on this drive",
     "stepDataLow": "Only {{free}} free, and modded instances take tens of gigabytes. Pick another drive.",
     "stepDataChange": "Change",
-    "optional": "optional"
+    "optional": "optional",
+    "moveDanger": "The old folder is deleted after the move."
   },
   "closeChoice": {
     "title": "Minimize to tray or quit?",
@@ -7437,7 +7437,6 @@
     }
   },
   "launcherImport": {
-    "title": "Move from another launcher",
     "copyNote": "Instances are copied — everything stays as it was in the old launcher.",
     "official": "Official launcher",
     "pickFolder": "Choose folder",
@@ -7446,11 +7445,11 @@
     "folderFound_one": "Found {{count}} instance",
     "folderFound_other": "Found {{count}} instances",
     "emptyTitle": "No other launchers found",
-    "emptyDescription": "We looked for Prism, MultiMC, ATLauncher, GDLauncher, CurseForge, Modrinth App, the official launcher, TLauncher and Legacy Launcher. If yours lives somewhere else, choose its folder.",
+    "emptyDescription": "If yours lives somewhere else, choose its folder.",
     "shared": "Shared folder",
     "sharedHint": "This version keeps mods, worlds and settings in the shared .minecraft folder together with other versions.",
     "imported": "Already moved",
-    "partsTitle": "What to move:",
+    "partsTitle": "What to move",
     "parts": {
       "mods": "Mods",
       "configs": "Configs and game settings",
@@ -7459,7 +7458,7 @@
       "packs": "Resource packs and shaders",
       "memory": "Memory and JVM"
     },
-    "partsHint": "Mods are recognised by hash on Modrinth and CurseForge, so updates work for them. The rest is moved as local files.",
+    "partsHint": "Mods are matched on Modrinth and CurseForge, so they get updates. The rest comes as local files.",
     "counts": {
       "mods_one": "{{count}} mod",
       "mods_other": "{{count}} mods",

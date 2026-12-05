@@ -41,19 +41,19 @@ export function PortPreview({
 
   if (items.length === 0) {
     return (
-      <p className="rounded-lg border border-border bg-surface-1 px-3 py-2 text-xs text-muted-foreground">
+      <p className="text-body text-muted-foreground">
         {emptyText}
       </p>
     );
   }
 
   return (
-    <div className="flex max-h-[min(16rem,calc(100vh-27rem))] min-h-0 flex-col gap-3 overflow-y-auto rounded-lg border border-border bg-surface-1 p-2.5">
+    <div className="flex max-h-[min(16rem,calc(100vh-27rem))] min-h-0 flex-col gap-3 overflow-y-auto rounded-xl bg-surface-2 p-3">
       {GROUPS.filter((group) => counts[group.status] > 0).map(
         ({ status, icon: Icon, tone }) => (
           <section key={status} className="flex min-w-0 flex-col gap-1.5">
-            <p className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-              <Icon className={`size-3.5 shrink-0 ${tone}`} />
+            <p className="flex items-center gap-2 text-body font-medium text-foreground">
+              <Icon className={`size-4 shrink-0 ${tone}`} />
               <Hint
                 content={t(`${groupsKey}.${status}`, { target })}
                 variant="text"
@@ -63,7 +63,7 @@ export function PortPreview({
                   {t(`${groupsKey}.${status}`, { target })}
                 </span>
               </Hint>
-              <span className="ml-auto shrink-0 font-mono text-faint tabular-nums">
+              <span className="ml-auto shrink-0 text-xs text-faint tabular-nums">
                 {counts[status]}
               </span>
             </p>
@@ -77,7 +77,7 @@ export function PortPreview({
                     variant="text"
                     truncatedOnly
                   >
-                    <li className="max-w-full truncate rounded-md bg-surface-2 px-1.5 py-0.5 text-2xs text-muted-foreground">
+                    <li className="max-w-full truncate rounded-md bg-surface-3 px-1.5 py-0.5 text-xs text-muted-foreground">
                       {item.title}
                       {item.viaLoader && (
                         <span className="text-faint">
