@@ -657,13 +657,13 @@ export function ContentToolbar({
             </Button>
           </Hint>
           <DropdownMenu>
-            <Hint content={lockedHint ?? t("common.more")}>
+            <Hint content={lockedHint ?? t("modManager.addWays")}>
               <DropdownMenuTrigger asChild disabled={isBusy || locked}>
                 <Button
                   variant="outline"
                   size="icon"
                   className="w-8 rounded-l-none"
-                  aria-label={t("common.more")}
+                  aria-label={t("modManager.addWays")}
                 >
                   <ChevronDown />
                 </Button>

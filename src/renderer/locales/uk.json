@@ -1216,7 +1216,9 @@
     "disabledState": "Вимкнено",
     "findCulprit": "Знайти винуватця",
     "showFile": "Показати в теці",
-    "catalog": "Каталог"
+    "catalog": "Каталог",
+    "switchTo": "Перейти на {{version}}",
+    "addWays": "Інші способи"
   },
   "nav": {
     "play": "Грати"

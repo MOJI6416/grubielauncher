@@ -1216,7 +1216,9 @@
     "disabledState": "Выключен",
     "findCulprit": "Найти виновника",
     "showFile": "Показать в папке",
-    "catalog": "Каталог"
+    "catalog": "Каталог",
+    "switchTo": "Перейти на {{version}}",
+    "addWays": "Другие способы"
   },
   "nav": {
     "play": "Играть"

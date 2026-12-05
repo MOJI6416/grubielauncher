@@ -1201,7 +1201,9 @@
     "disabledState": "Désactivé",
     "findCulprit": "Trouver le coupable",
     "showFile": "Afficher dans le dossier",
-    "catalog": "Catalogue"
+    "catalog": "Catalogue",
+    "switchTo": "Passer à {{version}}",
+    "addWays": "Autres façons"
   },
   "nav": {
     "play": "Jouer"

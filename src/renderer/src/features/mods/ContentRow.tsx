@@ -370,8 +370,8 @@ export const ContentRow = memo(function ContentRow({
             )}
             {!isLibrary && downloads && (
               <Hint content={t("modManager.facts.downloads")} variant="text">
-                <span className="flex w-16 shrink-0 items-center justify-end gap-1 text-xs whitespace-nowrap tabular-nums">
-                  <Download className="size-3.5" />
+                <span className="flex min-w-16 shrink-0 items-center justify-end gap-1 text-xs whitespace-nowrap tabular-nums">
+                  <Download className="size-3.5 shrink-0" />
                   {downloads}
                 </span>
               </Hint>

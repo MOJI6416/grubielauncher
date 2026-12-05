@@ -2,6 +2,7 @@ import { PointerEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import {
+  ArrowRightLeft,
   ChevronLeft,
   ChevronRight,
   CircleAlert,
@@ -402,8 +403,10 @@ export function ContentDetails({
         }
       : !isCurrentInstalled && selectedVersion
         ? {
-            label: t("common.install"),
-            icon: <CircleArrowUp />,
+            label: t("modManager.switchTo", {
+              version: selectedVersion.versionNumber || selectedVersion.name,
+            }),
+            icon: <ArrowRightLeft />,
             disabled: false,
             run: () => onInstall(selectedVersion),
           }
