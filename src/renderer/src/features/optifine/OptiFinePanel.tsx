@@ -8,13 +8,10 @@ import {
   Download,
   FileUp,
   Gauge,
-  Globe,
   Info,
-  Layers,
   Loader2,
   RotateCw,
   TriangleAlert,
-  Wrench,
   X,
   type IconComponent,
 } from "@/components/icons";
@@ -270,14 +267,12 @@ export function OptiFinePanel({
   }
 
   const facts = (
-    <FactRows surface="card" className="border-t border-border">
+    <FactRows className="border-t border-border">
       <FactRow
-        icon={<Globe className="size-3.5" />}
         label={t("optifine.facts.source")}
         value={t("optifine.facts.sourceValue")}
       />
       <FactRow
-        icon={<Download className="size-3.5" />}
         label={t("optifine.facts.file")}
         value={
           !selected ? (
@@ -295,7 +290,6 @@ export function OptiFinePanel({
         }
       />
       <FactRow
-        icon={<Wrench className="size-3.5" />}
         label={t("optifine.facts.method")}
         value={t(
           loader === "forge"
@@ -305,7 +299,6 @@ export function OptiFinePanel({
       />
       {loader === "forge" && (
         <FactRow
-          icon={<Layers className="size-3.5" />}
           label="Forge"
           value={
             !selected?.forge ? (

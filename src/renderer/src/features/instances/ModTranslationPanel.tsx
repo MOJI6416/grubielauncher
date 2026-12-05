@@ -6,7 +6,6 @@ import {
   CircleCheck,
   Clock3,
   ExternalLink,
-  Globe,
   Languages,
   Layers,
   Package,
@@ -317,43 +316,25 @@ export function ModTranslationPanel({
               );
             })}
           </div>
-          <FactRows surface="card" className="mt-auto border-t border-border">
+          <FactRows className="mt-auto border-t border-border">
             <FactRow
-              icon={<Globe className="size-3.5" />}
               label={t("modTranslations.panel.fact.locale")}
-              value={
-                <span className="text-xs text-muted-foreground">
-                  {status?.locale ?? "—"}
-                </span>
-              }
+              value={status?.locale ?? "—"}
             />
             <FactRow
-              icon={<Blocks className="size-3.5" />}
               label={t("modTranslations.panel.fact.mods")}
-              value={
-                <span className="text-xs text-muted-foreground tabular-nums">
-                  {formatNumber(status?.mods ?? 0)}
-                </span>
-              }
+              value={formatNumber(status?.mods ?? 0)}
             />
             <FactRow
-              icon={<Package className="size-3.5" />}
               label={t("modTranslations.panel.fact.packs")}
-              value={
-                <span className="text-xs text-muted-foreground tabular-nums">
-                  {formatNumber(packs.length)}
-                </span>
-              }
+              value={formatNumber(packs.length)}
             />
             <FactRow
-              icon={<Clock3 className="size-3.5" />}
               label={t("modTranslations.panel.fact.updated")}
               value={
-                <span className="text-xs whitespace-nowrap text-muted-foreground">
-                  {status?.updatedAt
-                    ? formatRelative(new Date(status.updatedAt))
-                    : "—"}
-                </span>
+                status?.updatedAt
+                  ? formatRelative(new Date(status.updatedAt))
+                  : "—"
               }
             />
           </FactRows>

@@ -1,15 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Cpu,
-  GitCompareArrows,
-  Gauge,
-  Lightbulb,
-  MemoryStick,
-  Package,
-  Timer,
-  Zap,
-} from "@/components/icons";
+import { Gauge } from "@/components/icons";
 import type { IVersionSession } from "@/types/VersionStatistics";
 import {
   Empty,
@@ -24,7 +15,13 @@ import { formatDay } from "@renderer/utilities/date";
 import { toTotalMemoryMb } from "@renderer/features/settings/memory";
 import { formatNumber } from "@renderer/utilities/numbers";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
-import { Fact, Panel } from "./statisticsParts";
+import { Panel } from "./statisticsParts";
+import { Panel as LayoutPanel } from "@renderer/components/layout/Panel";
+import {
+  StatGroup,
+  type StatDelta,
+  type StatItem,
+} from "@renderer/components/layout/StatGroup";
 import {
   delta,
   measuredSessions,
@@ -63,23 +60,6 @@ function useFormatters() {
     `${value > 0 ? "+" : value < 0 ? "−" : "±"}${text}`;
 
   return { t, memory, seconds, signed, units, number };
-}
-
-function DeltaNote({
-  value,
-  format,
-  minimum = 1,
-}: {
-  value: number | null;
-  format: (value: number) => string;
-  minimum?: number;
-}) {
-  if (value === null || Math.abs(value) < minimum) return null;
-  return (
-    <span className={value > 0 ? "text-warning" : "text-success"}>
-      {format(value)}
-    </span>
-  );
 }
 
 function changeText(
@@ -244,106 +224,99 @@ export function InstanceResourcesView({
   const percent = (value: number | undefined, max: number) =>
     `${Math.max(0, Math.min(100, ((value ?? 0) / max) * 100))}%`;
 
+  const deltaOf = (
+    value: number | null,
+    formatValue: (value: number) => string,
+    minimum = 1,
+  ): StatDelta | null =>
+    value === null || Math.abs(value) < minimum
+      ? null
+      : { value, text: formatValue(value) };
+
+  const stats: StatItem[] = [
+    {
+      id: "heap",
+      label: t("versionStatistics.resources.heap"),
+      value: memory(current.heapTypicalMb),
+      hint: t("versionStatistics.resources.heapHint"),
+      delta: deltaOf(
+        delta(current.heapTypicalMb, previous?.resources.heapTypicalMb),
+        memoryDelta,
+        NOTICEABLE_MB,
+      ),
+    },
+    {
+      id: "heapPeak",
+      label: t("versionStatistics.resources.heapPeak"),
+      value: memory(current.heapPeakMb),
+      note:
+        allocated && current.heapPeakMb !== undefined
+          ? t("versionStatistics.resources.ofAllocated", {
+              allocated: memory(allocated),
+            })
+          : undefined,
+    },
+    {
+      id: "process",
+      label: t("versionStatistics.resources.process"),
+      value: memory(current.processPeakMb),
+      hint: t("versionStatistics.resources.processHint"),
+      delta: deltaOf(
+        delta(current.processPeakMb, previous?.resources.processPeakMb),
+        memoryDelta,
+        NOTICEABLE_MB,
+      ),
+    },
+    {
+      id: "load",
+      label: t("versionStatistics.resources.load"),
+      value: seconds(current.loadSec),
+      hint: t("versionStatistics.resources.loadHint"),
+      delta: deltaOf(
+        delta(current.loadSec, previous?.resources.loadSec),
+        secondsDelta,
+        NOTICEABLE_SEC,
+      ),
+    },
+    {
+      id: "pauses",
+      label: t("versionStatistics.resources.pauses"),
+      value: !pauses
+        ? "—"
+        : pauses.long === 0
+          ? t("versionStatistics.resources.pausesNone")
+          : formatNumber(pauses.long),
+      hint: t("versionStatistics.resources.pausesHint"),
+      note:
+        pauses && pauses.long > 0
+          ? t("versionStatistics.resources.pausesLongest", {
+              value: `${formatNumber(pauses.longestMs)} ${units.ms}`,
+            })
+          : undefined,
+    },
+    {
+      id: "mods",
+      label: t("versionStatistics.resources.mods"),
+      value: latest.config ? formatNumber(latest.config.mods) : "—",
+      delta: deltaOf(
+        delta(latest.config?.mods, previous?.config?.mods),
+        (value) => signed(value, formatNumber(Math.abs(value))),
+      ),
+    },
+  ];
+
   return (
     <>
-      <div className="grid shrink-0 grid-cols-6 gap-2">
-        <Fact
-          icon={MemoryStick}
-          label={t("versionStatistics.resources.heap")}
-          value={memory(current.heapTypicalMb)}
-          hint={t("versionStatistics.resources.heapHint")}
-          note={
-            <DeltaNote
-              value={delta(
-                current.heapTypicalMb,
-                previous?.resources.heapTypicalMb,
-              )}
-              format={memoryDelta}
-              minimum={NOTICEABLE_MB}
-            />
-          }
+      <LayoutPanel className="shrink-0" bodyClassName="px-4 py-3">
+        <StatGroup
+          items={stats}
+          className="flex-nowrap justify-between gap-x-6"
         />
-        <Fact
-          icon={Gauge}
-          label={t("versionStatistics.resources.heapPeak")}
-          value={memory(current.heapPeakMb)}
-          note={
-            allocated && current.heapPeakMb !== undefined ? (
-              <span className="text-faint">
-                {t("versionStatistics.resources.ofAllocated", {
-                  allocated: memory(allocated),
-                })}
-              </span>
-            ) : undefined
-          }
-        />
-        <Fact
-          icon={Cpu}
-          label={t("versionStatistics.resources.process")}
-          value={memory(current.processPeakMb)}
-          hint={t("versionStatistics.resources.processHint")}
-          note={
-            <DeltaNote
-              value={delta(
-                current.processPeakMb,
-                previous?.resources.processPeakMb,
-              )}
-              format={memoryDelta}
-              minimum={NOTICEABLE_MB}
-            />
-          }
-        />
-        <Fact
-          icon={Timer}
-          label={t("versionStatistics.resources.load")}
-          value={seconds(current.loadSec)}
-          hint={t("versionStatistics.resources.loadHint")}
-          note={
-            <DeltaNote
-              value={delta(current.loadSec, previous?.resources.loadSec)}
-              format={secondsDelta}
-              minimum={NOTICEABLE_SEC}
-            />
-          }
-        />
-        <Fact
-          icon={Zap}
-          label={t("versionStatistics.resources.pauses")}
-          value={
-            !pauses
-              ? "—"
-              : pauses.long === 0
-                ? t("versionStatistics.resources.pausesNone")
-                : formatNumber(pauses.long)
-          }
-          hint={t("versionStatistics.resources.pausesHint")}
-          note={
-            pauses && pauses.long > 0 ? (
-              <span className="text-faint">
-                {t("versionStatistics.resources.pausesLongest", {
-                  value: `${formatNumber(pauses.longestMs)} ${units.ms}`,
-                })}
-              </span>
-            ) : undefined
-          }
-        />
-        <Fact
-          icon={Package}
-          label={t("versionStatistics.resources.mods")}
-          value={latest.config ? formatNumber(latest.config.mods) : "—"}
-          note={
-            <DeltaNote
-              value={delta(latest.config?.mods, previous?.config?.mods)}
-              format={(value) => signed(value, formatNumber(Math.abs(value)))}
-            />
-          }
-        />
-      </div>
+      </LayoutPanel>
 
       <div className="grid min-h-[150px] flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
         <Panel
           title={t("versionStatistics.resources.memoryChart")}
-          icon={MemoryStick}
           hint={
             <span className="flex items-center gap-2.5 font-sans">
               <span className="flex items-center gap-1">
@@ -402,7 +375,6 @@ export function InstanceResourcesView({
 
         <Panel
           title={t("versionStatistics.resources.adviceTitle")}
-          icon={Lightbulb}
           bodyClassName="flex flex-col gap-2 p-3"
         >
           <p className="text-xs leading-relaxed text-foreground">
@@ -437,7 +409,6 @@ export function InstanceResourcesView({
       <div className="grid h-[200px] shrink-0 grid-cols-[minmax(0,1fr)_340px] gap-3">
         <Panel
           title={t("versionStatistics.resources.changesTitle")}
-          icon={GitCompareArrows}
           bodyClassName="overflow-y-auto py-1"
         >
           {changed.length === 0 ? (
@@ -524,7 +495,6 @@ export function InstanceResourcesView({
 
         <Panel
           title={t("versionStatistics.resources.loadChart")}
-          icon={Timer}
           hint={seconds(loadPeak === 1 ? undefined : loadPeak)}
         >
           <div className="flex h-full items-end gap-1 px-3 pt-3 pb-2">

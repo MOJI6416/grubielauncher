@@ -7,11 +7,9 @@ import {
   ArrowUpToLine,
   CircleCheck,
   Info,
-  Layers,
   ListChecks,
   Loader2,
   RotateCw,
-  ShieldCheck,
   TriangleAlert,
   Undo2,
   type IconComponent,
@@ -408,9 +406,8 @@ export function LoaderVersionPanel({
               )}
             </div>
 
-            <FactRows surface="card" className="border-t border-border">
+            <FactRows className="border-t border-border">
               <FactRow
-                icon={<ShieldCheck className="size-3.5" />}
                 label={t("loaderUpdate.facts.channel")}
                 value={
                   selected && !selected.stable ? (
@@ -423,12 +420,10 @@ export function LoaderVersionPanel({
                 }
               />
               <FactRow
-                icon={<Layers className="size-3.5" />}
                 label={t("loaderUpdate.facts.mods")}
                 value={modsValue}
               />
               <FactRow
-                icon={<Undo2 className="size-3.5" />}
                 label={t("loaderUpdate.facts.rollback")}
                 value={rollbackValue}
               />
