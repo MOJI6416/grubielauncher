@@ -2942,8 +2942,7 @@
     "search": "Szukaj schematów",
     "notFound": "Nic nie znaleziono",
     "empty": "Na razie brak schematów",
-    "emptyTitle": "Tu pojawią się schematy",
-    "emptyHint": "Litematica, WorldEdit i Create trzymają je w folderze schematics tej instancji.",
+    "emptyHint": "Litematica, WorldEdit i Create zapisują je w folderze schematics.",
     "openFolder": "Folder schematics",
     "openFolderError": "Nie udało się otworzyć folderu schematów",
     "showInFolder": "Pokaż w folderze",
@@ -4228,7 +4227,7 @@
       "failed": "Sprawdź wolne miejsce na dysku i spróbuj ponownie."
     },
     "worldMissing": "Nie znaleziono świata",
-    "missingHint": "Folder mógł zostać przemianowany lub usunięty. Wróć i otwórz edytor chunków ponownie."
+    "missingHint": "Folder świata zmieniono lub usunięto."
   },
   "worldBackups": {
     "create": "Utwórz",

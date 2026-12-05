@@ -2919,8 +2919,7 @@
     "search": "Buscar esquemas",
     "notFound": "No se encontró nada",
     "empty": "Aún no hay esquemas",
-    "emptyTitle": "Aquí aparecerán los esquemas",
-    "emptyHint": "Litematica, WorldEdit y Create los guardan en la carpeta schematics de esta instancia.",
+    "emptyHint": "Litematica, WorldEdit y Create las guardan en la carpeta schematics.",
     "openFolder": "Carpeta schematics",
     "openFolderError": "No se pudo abrir la carpeta de esquemas",
     "showInFolder": "Mostrar en la carpeta",
@@ -4185,7 +4184,7 @@
       "failed": "Revise el espacio libre en el disco y vuelva a intentarlo."
     },
     "worldMissing": "Mundo no encontrado",
-    "missingHint": "Es posible que la carpeta se haya renombrado o eliminado. Vuelva atrás y abra de nuevo el editor de chunks."
+    "missingHint": "La carpeta del mundo se renombró o se eliminó."
   },
   "worldBackups": {
     "create": "Crear",

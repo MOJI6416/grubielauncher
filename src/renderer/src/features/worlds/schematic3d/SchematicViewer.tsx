@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Box, MousePointer2, RotateCcw, TriangleAlert } from "@/components/icons";
+import { MousePointer2, RotateCcw, TriangleAlert } from "@/components/icons";
 import type { BlockInfo, ISchematicFile } from "@/types/Schematic";
 import { blockBaseId, materialOf } from "@/shared/blockState";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
@@ -259,7 +258,7 @@ export function SchematicViewer({
   return (
     <div
       ref={containerRef}
-      className="relative min-h-0 flex-1 overflow-hidden rounded-xl border bg-surface-1"
+      className="relative min-h-0 flex-1 overflow-hidden rounded-xl bg-surface-1"
     >
       <canvas
         ref={canvasRef}
@@ -294,16 +293,13 @@ export function SchematicViewer({
       {status.kind === "loading" && (
         <div className="absolute top-0 left-0 flex size-full flex-col items-center justify-center gap-2 bg-surface-1">
           <Skeleton className="size-24 rounded-xl" />
-          <span className="text-2xs text-faint">{t("schematics.viewer.loading")}</span>
+          <span className="text-xs text-faint">{t("schematics.viewer.loading")}</span>
         </div>
       )}
 
       {(status.kind === "error" || status.kind === "noWebgl") && (
         <Empty className="absolute top-0 left-0 size-full bg-surface-1">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              {status.kind === "noWebgl" ? <Box /> : <TriangleAlert />}
-            </EmptyMedia>
             <EmptyTitle>
               {t(status.kind === "noWebgl" ? "schematics.viewer.noWebgl" : "schematics.viewer.failed")}
             </EmptyTitle>
@@ -320,14 +316,14 @@ export function SchematicViewer({
         <>
           <div className="pointer-events-none absolute top-2 left-2 flex max-w-[60%] flex-col items-start gap-1">
             {building && (
-              <span className="rounded-md bg-surface-2/90 px-2 py-1 font-mono text-3xs text-muted-foreground tabular-nums">
+              <span className="rounded-md bg-surface-2/90 px-2 py-1 text-xs text-muted-foreground tabular-nums">
                 {t("schematics.viewer.building", { percent: Math.floor(built * 100) })}
               </span>
             )}
             {limited && (
               <Hint content={t("schematics.viewer.limitedHint")}>
-                <span className="pointer-events-auto flex items-center gap-1 rounded-md bg-surface-2/90 px-2 py-1 text-3xs text-warning">
-                  <TriangleAlert className="size-3 shrink-0" />
+                <span className="pointer-events-auto flex items-center gap-1 rounded-md bg-surface-2/90 px-2 py-1 text-xs text-warning">
+                  <TriangleAlert className="size-3.5 shrink-0" />
                   <span className="truncate">
                     {t("schematics.viewer.limited", {
                       from: nf(shown.lo + 1),
@@ -346,7 +342,7 @@ export function SchematicViewer({
                     : "schematics.viewer.otherTexturesHint",
                 )}
               >
-                <span className="pointer-events-auto truncate rounded-md bg-surface-2/90 px-2 py-1 text-3xs text-info">
+                <span className="pointer-events-auto truncate rounded-md bg-surface-2/90 px-2 py-1 text-xs text-info">
                   {t(
                     notes.textures === "none"
                       ? "schematics.viewer.noTextures"
@@ -357,13 +353,13 @@ export function SchematicViewer({
             )}
           </div>
 
-          <div className="absolute top-2 right-2 flex items-center gap-0.5 rounded-lg border bg-surface-2/90 p-0.5">
+          <div className="absolute top-2 right-2 flex items-center gap-0.5 rounded-lg bg-surface-2/90 p-0.5">
             {VIEWS.map((kind) => (
               <Button
                 key={kind}
                 variant="ghost"
-                size="sm"
-                className="h-6 bg-transparent px-2 text-2xs"
+                size="xs"
+                className="bg-transparent"
                 onClick={() => view(kind)}
               >
                 {t(`schematics.viewer.${kind}`)}
@@ -372,19 +368,19 @@ export function SchematicViewer({
             <Hint content={t("schematics.viewer.reset")}>
               <Button
                 variant="ghost"
-                size="icon-sm"
-                className="size-6 bg-transparent"
+                size="icon-xs"
+                className="bg-transparent"
                 aria-label={t("schematics.viewer.reset")}
                 onClick={() => view("reset")}
               >
-                <RotateCcw className="size-3.5" />
+                <RotateCcw />
               </Button>
             </Hint>
           </div>
 
           {total > 1 && (
-            <div className="absolute top-11 right-2 bottom-10 flex w-9 flex-col items-center gap-1.5 rounded-lg border bg-surface-2/90 py-2">
-              <span className="font-mono text-3xs text-faint tabular-nums">{nf(requested.hi + 1)}</span>
+            <div className="absolute top-12 right-2 bottom-10 flex w-10 flex-col items-center gap-1.5 rounded-lg bg-surface-2/90 py-2">
+              <span className="text-xs text-faint tabular-nums">{nf(requested.hi + 1)}</span>
               <Hint content={t("schematics.viewer.layersHint")} side="left">
                 <div className="flex min-h-0 flex-1">
                   <Slider
@@ -403,7 +399,7 @@ export function SchematicViewer({
                   />
                 </div>
               </Hint>
-              <span className="font-mono text-3xs text-faint tabular-nums">{nf(requested.lo + 1)}</span>
+              <span className="text-xs text-faint tabular-nums">{nf(requested.lo + 1)}</span>
             </div>
           )}
 
@@ -411,8 +407,8 @@ export function SchematicViewer({
             {hover && hoverId && hoverInfo ? (
               <span className="flex min-w-0 items-center gap-1.5 rounded-md bg-surface-2/90 px-2 py-1">
                 <BlockIcon id={hoverId} info={hoverInfo} className="size-4" />
-                <span className="truncate text-2xs">{hoverInfo.name}</span>
-                <span className="shrink-0 font-mono text-3xs text-faint tabular-nums">
+                <span className="truncate text-xs">{hoverInfo.name}</span>
+                <span className="shrink-0 text-xs text-faint tabular-nums">
                   {t("schematics.viewer.position", { x: hover.x, y: hover.y, z: hover.z })}
                 </span>
               </span>

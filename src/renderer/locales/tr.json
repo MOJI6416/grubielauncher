@@ -2893,8 +2893,7 @@
     "search": "Şema ara",
     "notFound": "Hiçbir şey bulunamadı",
     "empty": "Henüz şema yok",
-    "emptyTitle": "Şemalar burada görünür",
-    "emptyHint": "Litematica, WorldEdit ve Create bunları bu kurulumun schematics klasöründe tutar.",
+    "emptyHint": "Litematica, WorldEdit ve Create bunları schematics klasörüne kaydeder.",
     "openFolder": "schematics klasörü",
     "openFolderError": "Şema klasörü açılamadı",
     "showInFolder": "Klasörde göster",
@@ -4139,7 +4138,7 @@
       "failed": "Diskteki boş alanı kontrol edip tekrar deneyin."
     },
     "worldMissing": "Dünya bulunamadı",
-    "missingHint": "Klasör yeniden adlandırılmış veya silinmiş olabilir. Geri dönüp yığın düzenleyiciyi yeniden açın."
+    "missingHint": "Dünya klasörü yeniden adlandırıldı veya silindi."
   },
   "worldBackups": {
     "create": "Oluştur",

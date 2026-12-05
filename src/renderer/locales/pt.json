@@ -2919,8 +2919,7 @@
     "search": "Buscar esquemas",
     "notFound": "Nada encontrado",
     "empty": "Ainda não há esquemas",
-    "emptyTitle": "Os esquemas aparecem aqui",
-    "emptyHint": "Litematica, WorldEdit e Create guardam esses arquivos na pasta schematics desta instância.",
+    "emptyHint": "Litematica, WorldEdit e Create salvam-nas na pasta schematics.",
     "openFolder": "Pasta schematics",
     "openFolderError": "Não foi possível abrir a pasta de esquemas",
     "showInFolder": "Mostrar na pasta",
@@ -4185,7 +4184,7 @@
       "failed": "Confira o espaço livre no disco e tente de novo."
     },
     "worldMissing": "Mundo não encontrado",
-    "missingHint": "A pasta pode ter sido renomeada ou excluída. Volte e abra o editor de chunks novamente."
+    "missingHint": "A pasta do mundo foi renomeada ou apagada."
   },
   "worldBackups": {
     "create": "Criar",

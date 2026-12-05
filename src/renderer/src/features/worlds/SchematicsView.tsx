@@ -13,18 +13,12 @@ import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRightLeft,
-  Blocks,
   Box,
   Copy,
   FolderOpen,
-  Info,
   Loader2,
-  Ruler,
   Search,
-  Shapes,
   Trash,
-  TriangleAlert,
-  User,
 } from "@/components/icons";
 import { toast } from "sonner";
 import {
@@ -50,10 +44,10 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
+import { HelpHint } from "@renderer/components/layout/HelpHint";
 import { LocalErrorBoundary } from "@renderer/components/LocalErrorBoundary";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
@@ -163,9 +157,7 @@ export function SchematicsView({
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return needle
-      ? files.filter((file) =>
-          file.relativePath.toLowerCase().includes(needle),
-        )
+      ? files.filter((file) => file.relativePath.toLowerCase().includes(needle))
       : files;
   }, [files, query]);
   const paths = useMemo(() => new Set(files.map((file) => file.path)), [files]);
@@ -205,15 +197,15 @@ export function SchematicsView({
   };
 
   return (
-    <div className="grid h-full min-h-0 grid-cols-[16.5rem_minmax(0,1fr)] gap-3">
-      <div className="flex min-h-0 flex-col gap-2 rounded-xl border bg-card p-2">
+    <div className="grid h-full min-h-0 grid-cols-[17rem_minmax(0,1fr)] gap-3">
+      <div className="flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
         {header}
 
         <div className="relative">
-          <Search className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-faint" />
+          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
           <Input
             value={query}
-            className="h-8 pl-7 text-xs"
+            className="h-8 pl-8 text-body"
             placeholder={t("schematics.search")}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -221,11 +213,17 @@ export function SchematicsView({
 
         <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
           {status === "loading" ? (
-            <ListSkeleton rows={6} rowClassName="h-11" iconClassName="size-8 rounded-md" />
+            <ListSkeleton
+              rows={6}
+              rowClassName="h-13"
+              iconClassName="size-9 rounded-md"
+            />
           ) : visible.length === 0 ? (
-            <p className="px-1.5 py-3 text-xs text-muted-foreground">
-              {files.length ? t("schematics.notFound") : t("schematics.empty")}
-            </p>
+            files.length > 0 && (
+              <p className="px-2 py-3 text-body text-muted-foreground">
+                {t("schematics.notFound")}
+              </p>
+            )
           ) : (
             <div
               role="listbox"
@@ -239,7 +237,8 @@ export function SchematicsView({
                   void remove(current);
                   return;
                 }
-                if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+                if (event.key !== "ArrowDown" && event.key !== "ArrowUp")
+                  return;
                 event.preventDefault();
                 const index = visible.indexOf(current);
                 const next =
@@ -264,24 +263,26 @@ export function SchematicsView({
                       aria-selected={file === current}
                       style={{ "--wave-index": index } as CSSProperties}
                       onClick={() => setSelected(file.path)}
-                      className="flex w-full min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-left transition-colors hover:bg-row-hover aria-selected:bg-row-selected"
+                      className="flex h-13 w-full min-w-0 shrink-0 items-center gap-3 rounded-lg px-2 text-left transition-colors hover:bg-row-hover aria-selected:bg-row-selected"
                     >
                       <SchematicThumb
                         file={file}
                         versionPath={version.versionPath}
-                        className="size-8 rounded-md"
-                        iconClassName="size-3.5"
+                        className="size-9 rounded-md"
+                        iconClassName="size-4"
                       />
                       <span className="flex min-w-0 flex-1 flex-col">
                         <Hint content={file.name} variant="text" truncatedOnly>
-                          <span className="truncate text-xs font-medium">
+                          <span className="truncate text-body font-medium">
                             {file.name}
                           </span>
                         </Hint>
-                        <span className="flex min-w-0 items-center gap-1 font-mono text-3xs text-faint">
-                          <span className="shrink-0">{formatLabel(file.format)}</span>
-                          <span aria-hidden>·</span>
+                        <span className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
                           <span className="shrink-0">
+                            {formatLabel(file.format)}
+                          </span>
+                          <span aria-hidden>·</span>
+                          <span className="shrink-0 tabular-nums">
                             {formatBytes(file.size, sizeLabels, 1)}
                           </span>
                           <span aria-hidden>·</span>
@@ -298,15 +299,19 @@ export function SchematicsView({
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 border-t pt-1.5">
+        <div className="flex shrink-0 items-center gap-1">
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 min-w-0 flex-1 justify-start bg-transparent px-1.5 text-xs text-muted-foreground"
+            className="min-w-0 flex-1 justify-start px-2 text-muted-foreground"
             onClick={() => void openFolder()}
           >
-            <FolderOpen className="size-3.5" />
-            <Hint content={t("schematics.openFolder")} variant="text" truncatedOnly>
+            <FolderOpen />
+            <Hint
+              content={t("schematics.openFolder")}
+              variant="text"
+              truncatedOnly
+            >
               <span className="truncate">{t("schematics.openFolder")}</span>
             </Hint>
           </Button>
@@ -323,16 +328,19 @@ export function SchematicsView({
           onShowInFolder={() => void openFolder(current)}
           onMoved={() => onRemoved(current)}
         />
-      ) : (
-        <Empty className="h-full border border-dashed border-border bg-card">
+      ) : files.length === 0 && status !== "loading" ? (
+        <Empty className="h-full rounded-xl bg-surface-2">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Shapes />
-            </EmptyMedia>
-            <EmptyTitle>{t("schematics.emptyTitle")}</EmptyTitle>
+            <EmptyTitle>{t("schematics.empty")}</EmptyTitle>
             <EmptyDescription>{t("schematics.emptyHint")}</EmptyDescription>
           </EmptyHeader>
+          <Button variant="outline" size="sm" onClick={() => void openFolder()}>
+            <FolderOpen />
+            {t("schematics.openFolder")}
+          </Button>
         </Empty>
+      ) : (
+        <div className="h-full rounded-xl bg-surface-2" />
       )}
     </div>
   );
@@ -366,10 +374,15 @@ function SchematicThumb({
   return (
     <span
       ref={ref}
-      className={`flex shrink-0 items-center justify-center overflow-hidden border bg-surface-3 text-faint ${className}`}
+      className={`flex shrink-0 items-center justify-center overflow-hidden bg-surface-3 text-faint ${className}`}
     >
       {url ? (
-        <img src={url} alt="" draggable={false} className="size-full object-contain" />
+        <img
+          src={url}
+          alt=""
+          draggable={false}
+          className="size-full object-contain"
+        />
       ) : (
         <Box className={iconClassName} />
       )}
@@ -414,7 +427,8 @@ function SchematicDetail({
   }, [file.path]);
 
   const details = result?.ok ? result.details : null;
-  const title = details?.name && details.name !== file.name ? details.name : file.name;
+  const title =
+    details?.name && details.name !== file.name ? details.name : file.name;
   const blockIds = useMemo(
     () => [...(details?.blocks.map((block) => block.id) ?? []), ...paletteIds],
     [details, paletteIds],
@@ -422,8 +436,8 @@ function SchematicDetail({
   const blockInfo = useBlockInfo(version.versionPath, blockIds);
 
   return (
-    <div className="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card">
-      <div className="flex shrink-0 items-center gap-3 border-b px-3 py-2.5">
+    <div className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+      <div className="flex shrink-0 items-center gap-3 px-4 pt-4 pb-3">
         <SchematicThumb
           file={file}
           versionPath={version.versionPath}
@@ -431,15 +445,18 @@ function SchematicDetail({
           iconClassName="size-5"
         />
 
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <Hint content={title} variant="text" truncatedOnly>
-            <p className="truncate text-sm font-semibold">{title}</p>
+            <p className="truncate text-base font-semibold">{title}</p>
           </Hint>
-          <div className="flex min-w-0 flex-wrap items-center gap-1">
-            <Chip>{formatLabel(file.format)}</Chip>
-            {file.folder === "worldedit" && <Chip>WorldEdit</Chip>}
+          <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="shrink-0">
+              {formatLabel(file.format)}
+              {file.folder === "worldedit" && " · WorldEdit"}
+            </span>
+            <span aria-hidden>·</span>
             <Hint content={file.relativePath} variant="text" truncatedOnly>
-              <span className="min-w-0 truncate font-mono text-3xs text-faint">
+              <span className="min-w-0 truncate font-mono">
                 {file.relativePath}
               </span>
             </Hint>
@@ -452,7 +469,6 @@ function SchematicDetail({
             <Button
               variant="outline"
               size="icon-sm"
-              className="size-9"
               aria-label={t("schematics.showInFolder")}
               onClick={onShowInFolder}
             >
@@ -463,7 +479,7 @@ function SchematicDetail({
             <Button
               variant="outline"
               size="icon-sm"
-              className="size-9 hover:text-destructive"
+              className="hover:text-destructive"
               aria-label={t("common.delete")}
               onClick={onDelete}
             >
@@ -473,21 +489,20 @@ function SchematicDetail({
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-2 p-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 px-4 pb-4">
         {result === null ? (
           <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_16rem] gap-2">
             <Skeleton className="h-full rounded-xl" />
             <Skeleton className="h-full rounded-xl" />
           </div>
         ) : !details ? (
-          <Empty className="h-full border border-dashed border-border bg-surface-1">
+          <Empty className="h-full rounded-xl bg-surface-1">
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <TriangleAlert />
-              </EmptyMedia>
               <EmptyTitle>{t("schematics.unreadable")}</EmptyTitle>
               <EmptyDescription>
-                {t(`schematics.errors.${result.ok ? "unreadable" : result.error}`)}
+                {t(
+                  `schematics.errors.${result.ok ? "unreadable" : result.error}`,
+                )}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
@@ -498,13 +513,12 @@ function SchematicDetail({
               <LocalErrorBoundary
                 key={file.path}
                 fallback={
-                  <Empty className="h-full rounded-xl border border-border bg-surface-1">
+                  <Empty className="h-full rounded-xl bg-surface-1">
                     <EmptyHeader>
-                      <EmptyMedia variant="icon">
-                        <TriangleAlert />
-                      </EmptyMedia>
                       <EmptyTitle>{t("schematics.viewer.failed")}</EmptyTitle>
-                      <EmptyDescription>{t("schematics.viewer.crashedHint")}</EmptyDescription>
+                      <EmptyDescription>
+                        {t("schematics.viewer.crashedHint")}
+                      </EmptyDescription>
                     </EmptyHeader>
                   </Empty>
                 }
@@ -552,33 +566,43 @@ function SchematicFacts({
   const { x, y, z } = details.size;
   const changed = details.modifiedAt ?? details.createdAt ?? file.modifiedAt;
 
+  const facts = [
+    {
+      id: "size",
+      label: t("schematics.size"),
+      value: `${nf(x)} × ${nf(y)} × ${nf(z)}`,
+    },
+    {
+      id: "blocks",
+      label: t("schematics.blocks"),
+      value: details.blockCount === null ? "—" : nf(details.blockCount),
+    },
+    {
+      id: "types",
+      label: t("schematics.blockTypes"),
+      value: nf(details.blockTypes),
+    },
+    ...(details.author
+      ? [{ id: "author", label: t("schematics.author"), value: details.author }]
+      : []),
+  ];
+
   return (
-    <div className="flex min-w-0 shrink-0 items-center gap-1.5">
-      <Fact icon={Ruler} label={t("schematics.size")} value={`${nf(x)} × ${nf(y)} × ${nf(z)}`} mono />
-      <Fact
-        icon={Blocks}
-        label={t("schematics.blocks")}
-        value={details.blockCount === null ? "—" : nf(details.blockCount)}
-        mono
-      />
-      <Fact icon={Shapes} label={t("schematics.blockTypes")} value={nf(details.blockTypes)} mono />
-      <Fact
-        icon={User}
-        label={t("schematics.author")}
-        value={details.author ?? "—"}
-        hint={`${t("schematics.author")}: ${details.author ?? "—"} · ${formatDate(new Date(changed))}`}
-        grow
-      />
-      {details.description && (
-        <Hint content={details.description}>
-          <span
-            aria-label={details.description}
-            className="flex size-8 shrink-0 items-center justify-center rounded-lg border bg-surface-1 text-faint"
-          >
-            <Info className="size-3.5" />
-          </span>
-        </Hint>
-      )}
+    <div className="flex min-w-0 shrink-0 items-center gap-4 text-body">
+      {facts.map((fact) => (
+        <span key={fact.id} className="flex min-w-0 items-baseline gap-1.5">
+          <span className="shrink-0 text-muted-foreground">{fact.label}</span>
+          <Hint content={fact.value} variant="text" truncatedOnly>
+            <span className="min-w-0 truncate font-medium tabular-nums">
+              {fact.value}
+            </span>
+          </Hint>
+        </span>
+      ))}
+      <span className="shrink-0 text-muted-foreground">
+        {formatDate(new Date(changed))}
+      </span>
+      {details.description && <HelpHint content={details.description} />}
     </div>
   );
 }
@@ -654,7 +678,9 @@ function TransferMenu({
         onSelect={() => void transfer(target, mode)}
       >
         <Hint content={target.version.name} variant="text" truncatedOnly>
-          <span className="min-w-0 max-w-56 truncate">{target.version.name}</span>
+          <span className="min-w-0 max-w-56 truncate">
+            {target.version.name}
+          </span>
         </Hint>
       </DropdownMenuItem>
     ));
@@ -665,14 +691,13 @@ function TransferMenu({
         <Button
           variant="outline"
           size="sm"
-          className="h-9"
           disabled={busy || targets.length === 0}
         >
           {busy ? <Loader2 className="animate-spin" /> : <ArrowRightLeft />}
           {t("schematics.transfer")}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
+      <DropdownMenuContent align="end" className="min-w-56">
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
             <ArrowRightLeft />
@@ -693,48 +718,5 @@ function TransferMenu({
         </DropdownMenuSub>
       </DropdownMenuContent>
     </DropdownMenu>
-  );
-}
-
-function Fact({
-  icon: Icon,
-  label,
-  value,
-  hint,
-  mono,
-  grow,
-}: {
-  icon: typeof Ruler;
-  label: string;
-  value: string;
-  hint?: string;
-  mono?: boolean;
-  grow?: boolean;
-}) {
-  return (
-    <Hint content={hint ?? `${label}: ${value}`}>
-      <div
-        className={`flex h-8 min-w-0 items-center gap-1.5 rounded-lg border bg-surface-1 px-2 ${
-          grow ? "flex-1" : "shrink-0"
-        }`}
-      >
-        <Icon className="size-3.5 shrink-0 text-faint" aria-label={label} />
-        <span
-          className={`truncate text-xs leading-tight font-medium tabular-nums ${
-            mono ? "font-mono" : ""
-          }`}
-        >
-          {value}
-        </span>
-      </div>
-    </Hint>
-  );
-}
-
-function Chip({ children }: { children: ReactNode }) {
-  return (
-    <span className="shrink-0 rounded bg-surface-3 px-1.5 py-0.5 text-3xs text-muted-foreground">
-      {children}
-    </span>
   );
 }

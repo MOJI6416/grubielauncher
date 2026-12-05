@@ -2893,8 +2893,7 @@
     "search": "Search schematics",
     "notFound": "Nothing found",
     "empty": "No schematics yet",
-    "emptyTitle": "Schematics show up here",
-    "emptyHint": "Litematica, WorldEdit and Create keep them in this instance’s schematics folder.",
+    "emptyHint": "Litematica, WorldEdit and Create save them to the schematics folder.",
     "openFolder": "Schematics folder",
     "openFolderError": "Couldn't open the schematics folder",
     "showInFolder": "Show in folder",
@@ -4139,7 +4138,7 @@
       "failed": "Check free disk space and try again."
     },
     "worldMissing": "World not found",
-    "missingHint": "Its folder may have been renamed or deleted. Go back and open the chunk editor again."
+    "missingHint": "The world folder was renamed or deleted."
   },
   "worldBackups": {
     "create": "Create",

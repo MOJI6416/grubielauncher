@@ -2936,8 +2936,7 @@
     "search": "Поиск схематик",
     "notFound": "Ничего не найдено",
     "empty": "Схематик пока нет",
-    "emptyTitle": "Здесь будут схематики",
-    "emptyHint": "Litematica, WorldEdit и Create хранят их в папке schematics этой сборки.",
+    "emptyHint": "Litematica, WorldEdit и Create сохраняют их в папку schematics.",
     "openFolder": "Папка schematics",
     "openFolderError": "Не удалось открыть папку схематик",
     "showInFolder": "Показать в папке",
@@ -4217,7 +4216,7 @@
       "failed": "Проверьте свободное место на диске и попробуйте снова."
     },
     "worldMissing": "Мир не найден",
-    "missingHint": "Возможно, папку переименовали или удалили. Вернитесь назад и откройте редактор чанков заново."
+    "missingHint": "Папку мира переименовали или удалили."
   },
   "worldBackups": {
     "create": "Создать",

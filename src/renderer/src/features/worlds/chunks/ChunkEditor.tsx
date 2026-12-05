@@ -55,7 +55,7 @@ import { pendingNavigationAtom } from "@renderer/navigation/store";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { formatBytes } from "@renderer/utilities/file";
 import { toast } from "sonner";
-import { WorldIcon } from "../WorldIcon";
+import { PageHeader } from "@renderer/components/layout/PageHeader";
 import { ChunkMap, ChunkPoint, ChunkTool, ClickModifiers } from "./ChunkMap";
 import { ChunkInspector, DetailsStatus } from "./ChunkInspector";
 import { ChunkFilterPopover } from "./ChunkFilterPopover";
@@ -107,12 +107,14 @@ export function ChunkEditor({
   lockReason,
   locale,
   onChanged,
+  onBack,
 }: {
   world: IWorld;
   locked: boolean;
   lockReason?: string;
   locale: string;
   onChanged: () => void;
+  onBack: () => void;
 }) {
   const { t } = useTranslation();
   const settings = useAtomValue(settingsAtom);
@@ -533,12 +535,12 @@ export function ChunkEditor({
 
   const scanning = progress.running && progress.total > 0;
   const headerSummary = currentDimension
-    ? `${world.name} · ${t("worldChunks.summary", {
+    ? t("worldChunks.summary", {
         regions: nf(totals.regions),
         chunks: nf(totals.chunks),
         size: formatBytes(totals.sizeBytes, sizeLabels, 1),
-      })}`
-    : world.name;
+      })
+    : null;
   const hoveredBlock = hovered
     ? `${hovered.x * BLOCKS_PER_CHUNK}, ${hovered.z * BLOCKS_PER_CHUNK}`
     : null;
@@ -548,303 +550,332 @@ export function ChunkEditor({
       <div
         ref={rootRef}
         tabIndex={-1}
-        className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border bg-card outline-none"
+        className="flex h-full min-h-0 flex-col gap-3 outline-none"
         onKeyDown={handleKeyDown}
       >
-        <header className="flex shrink-0 items-center gap-3 border-b px-4 py-2.5">
-          <WorldIcon
-            icon={world.icon}
-            size={36}
-            className="size-9 rounded-md"
-            iconClassName="size-4"
-          />
-          <div className="flex min-w-0 flex-col gap-0.5">
-            <Hint content={t("worldChunks.title")} variant="text" truncatedOnly>
-              <h2 className="truncate font-heading text-sm leading-none font-medium">
+        <PageHeader
+          title={world.name}
+          onBack={onBack}
+          meta={
+            <Hint
+              content={
+                headerSummary
+                  ? `${t("worldChunks.title")} · ${headerSummary}`
+                  : t("worldChunks.title")
+              }
+              variant="text"
+              truncatedOnly
+            >
+              <span className="truncate tabular-nums">
                 {t("worldChunks.title")}
-              </h2>
+                {headerSummary && ` · ${headerSummary}`}
+              </span>
             </Hint>
-            <Hint content={headerSummary} variant="text" truncatedOnly>
-              <p className="truncate text-xs text-muted-foreground">
-                {headerSummary}
-              </p>
-            </Hint>
-          </div>
-
-          <div className="ml-auto flex items-center gap-2">
-            <Select
-              value={dimension ?? ""}
-              onValueChange={setDimension}
-              disabled={dimensions.length === 0}
-            >
-              <SelectTrigger
-                size="sm"
-                className="w-48 text-xs"
-                aria-label={t("worldChunks.dimension")}
+          }
+          actions={
+            <>
+              <Select
+                value={dimension ?? ""}
+                onValueChange={setDimension}
+                disabled={dimensions.length === 0}
               >
-                <Globe className="size-3.5 text-muted-foreground" />
-                <SelectValue placeholder={t("worldChunks.dimension")} />
-              </SelectTrigger>
-              <SelectContent>
-                {dimensions.map((entry) => (
-                  <SelectItem
-                    key={entry.id}
-                    value={entry.id}
-                    className="text-xs"
-                  >
-                    <span className="flex items-center gap-2">
-                      <span>{dimensionLabel(entry.id)}</span>
-                      <span className="font-mono text-3xs text-faint">
-                        {nf(entry.chunkCount)}
+                <SelectTrigger
+                  size="sm"
+                  className="w-44"
+                  aria-label={t("worldChunks.dimension")}
+                >
+                  <Globe className="text-muted-foreground" />
+                  <SelectValue placeholder={t("worldChunks.dimension")} />
+                </SelectTrigger>
+                <SelectContent>
+                  {dimensions.map((entry) => (
+                    <SelectItem key={entry.id} value={entry.id}>
+                      <span className="flex items-center gap-2">
+                        <span>{dimensionLabel(entry.id)}</span>
+                        <span className="text-xs text-faint tabular-nums">
+                          {nf(entry.chunkCount)}
+                        </span>
                       </span>
-                    </span>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
 
-            <Select
-              value={colorMode}
-              onValueChange={(value) => setColorMode(value as ChunkColorMode)}
-            >
-              <SelectTrigger
-                size="sm"
-                className="w-44 text-xs"
-                aria-label={t("worldChunks.colorMode")}
+              <Select
+                value={colorMode}
+                onValueChange={(value) => setColorMode(value as ChunkColorMode)}
               >
-                <Layers className="size-3.5 text-muted-foreground" />
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {CHUNK_COLOR_MODES.map((mode) => (
-                  <SelectItem key={mode} value={mode} className="text-xs">
-                    {t(`worldChunks.colorModes.${mode}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </header>
+                <SelectTrigger
+                  size="sm"
+                  className="w-48"
+                  aria-label={t("worldChunks.colorMode")}
+                >
+                  <Layers className="text-muted-foreground" />
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {CHUNK_COLOR_MODES.map((mode) => (
+                    <SelectItem key={mode} value={mode}>
+                      {t(`worldChunks.colorModes.${mode}`)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </>
+          }
+        />
 
-        <div className="flex shrink-0 flex-wrap items-center gap-1.5 border-b px-3 py-1.5">
-          <SegmentedControl
-            value={tool}
-            iconOnly
-            ariaLabel={t("worldChunks.tools.label")}
-            options={[
-              {
-                value: "select",
-                label: `${t("worldChunks.tools.select")} · V`,
-                icon: <MousePointer2 className="size-3.5" />,
-              },
-              {
-                value: "pan",
-                label: `${t("worldChunks.tools.pan")} · H`,
-                icon: <Hand className="size-3.5" />,
-              },
-            ]}
-            onChange={setTool}
-          />
+        <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_18.5rem] gap-3">
+          <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+            <div className="flex shrink-0 flex-wrap items-center gap-1.5 px-2 py-2">
+              <SegmentedControl
+                value={tool}
+                iconOnly
+                ariaLabel={t("worldChunks.tools.label")}
+                options={[
+                  {
+                    value: "select",
+                    label: `${t("worldChunks.tools.select")} · V`,
+                    icon: <MousePointer2 className="size-3.5" />,
+                  },
+                  {
+                    value: "pan",
+                    label: `${t("worldChunks.tools.pan")} · H`,
+                    icon: <Hand className="size-3.5" />,
+                  },
+                ]}
+                onChange={setTool}
+              />
 
-          <Divider />
+              <Divider />
 
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-8"
-            onClick={() => setSelection(selectAll(state))}
-          >
-            {t("worldChunks.tools.all")}
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-8"
-            disabled={count === 0}
-            onClick={() => setSelection(emptySelection())}
-          >
-            {t("worldChunks.tools.none")}
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-8"
-            onClick={() =>
-              setSelection((previous) => invertSelection(previous, state))
-            }
-          >
-            {t("worldChunks.tools.invert")}
-          </Button>
-          <ChunkFilterPopover
-            disabled={totals.scannedRegions === 0}
-            worldDataVersion={totals.dominantDataVersion}
-            spawn={spawn}
-            onApply={applyFilter}
-          />
-
-          <Divider />
-
-          <div className="flex items-center gap-1">
-            <Input
-              type="number"
-              className="h-8 w-20 text-xs"
-              placeholder="X"
-              aria-label={t("worldChunks.tools.gotoX")}
-              value={gotoX}
-              onChange={(event) => setGotoX(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") goTo();
-              }}
-            />
-            <Input
-              type="number"
-              className="h-8 w-20 text-xs"
-              placeholder="Z"
-              aria-label={t("worldChunks.tools.gotoZ")}
-              value={gotoZ}
-              onChange={(event) => setGotoZ(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") goTo();
-              }}
-            />
-            <Hint content={t("worldChunks.tools.goto")}>
               <Button
-                variant="outline"
-                size="icon-sm"
-                className="size-8"
-                aria-label={t("worldChunks.tools.goto")}
-                onClick={goTo}
+                variant="ghost"
+                size="sm"
+                onClick={() => setSelection(selectAll(state))}
               >
-                <Locate className="size-3.5" />
+                {t("worldChunks.tools.all")}
               </Button>
-            </Hint>
-          </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={count === 0}
+                onClick={() => setSelection(emptySelection())}
+              >
+                {t("worldChunks.tools.none")}
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() =>
+                  setSelection((previous) => invertSelection(previous, state))
+                }
+              >
+                {t("worldChunks.tools.invert")}
+              </Button>
+              <ChunkFilterPopover
+                disabled={totals.scannedRegions === 0}
+                worldDataVersion={totals.dominantDataVersion}
+                spawn={spawn}
+                onApply={applyFilter}
+              />
 
-          <Hint content={`${t("worldChunks.tools.fit")} · F`}>
-            <Button
-              variant="outline"
-              size="icon-sm"
-              className="size-8"
-              aria-label={t("worldChunks.tools.fit")}
-              onClick={() => fitToWorld()}
-            >
-              <Maximize className="size-3.5" />
-            </Button>
-          </Hint>
-          <Hint content={t("worldChunks.tools.zoomIn")}>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              className="size-8"
-              aria-label={t("worldChunks.tools.zoomIn")}
-              onClick={() => zoomBy(1.25)}
-            >
-              <ZoomIn className="size-3.5" />
-            </Button>
-          </Hint>
-          <Hint content={t("worldChunks.tools.zoomOut")}>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              className="size-8"
-              aria-label={t("worldChunks.tools.zoomOut")}
-              onClick={() => zoomBy(0.8)}
-            >
-              <ZoomOut className="size-3.5" />
-            </Button>
-          </Hint>
+              <Divider />
 
-          <div className="ml-auto flex items-center gap-2">
-            {scanning ? (
-              <div className="flex w-52 items-center gap-2">
-                <Loader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
-                <Progress
-                  value={(progress.done / Math.max(1, progress.total)) * 100}
-                  className="h-1.5"
+              <div className="flex items-center gap-1">
+                <Input
+                  type="number"
+                  className="h-8 w-20 text-body tabular-nums"
+                  placeholder="X"
+                  aria-label={t("worldChunks.tools.gotoX")}
+                  value={gotoX}
+                  onChange={(event) => setGotoX(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") goTo();
+                  }}
                 />
-                <span className="shrink-0 font-mono text-3xs text-faint">
-                  {progress.done}/{progress.total}
-                </span>
+                <Input
+                  type="number"
+                  className="h-8 w-20 text-body tabular-nums"
+                  placeholder="Z"
+                  aria-label={t("worldChunks.tools.gotoZ")}
+                  value={gotoZ}
+                  onChange={(event) => setGotoZ(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") goTo();
+                  }}
+                />
+                <Hint content={t("worldChunks.tools.goto")}>
+                  <Button
+                    variant="outline"
+                    size="icon-sm"
+                    aria-label={t("worldChunks.tools.goto")}
+                    onClick={goTo}
+                  >
+                    <Locate />
+                  </Button>
+                </Hint>
               </div>
-            ) : (
-              <Hint content={t("worldChunks.tools.rescan")}>
+
+              <Hint content={`${t("worldChunks.tools.fit")} · F`}>
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  aria-label={t("worldChunks.tools.fit")}
+                  onClick={() => fitToWorld()}
+                >
+                  <Maximize />
+                </Button>
+              </Hint>
+              <Hint content={t("worldChunks.tools.zoomIn")}>
                 <Button
                   variant="ghost"
                   size="icon-sm"
-                  className="size-8"
-                  aria-label={t("worldChunks.tools.rescan")}
-                  disabled={busy}
-                  onClick={() => {
-                    fittedFor.current = null;
-                    reload();
-                  }}
+                  aria-label={t("worldChunks.tools.zoomIn")}
+                  onClick={() => zoomBy(1.25)}
                 >
-                  <RefreshCw className="size-3.5" />
+                  <ZoomIn />
                 </Button>
               </Hint>
-            )}
-          </div>
-        </div>
+              <Hint content={t("worldChunks.tools.zoomOut")}>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={t("worldChunks.tools.zoomOut")}
+                  onClick={() => zoomBy(0.8)}
+                >
+                  <ZoomOut />
+                </Button>
+              </Hint>
 
-        {locked && lockReason && (
-          <div className="flex shrink-0 items-center gap-2 border-b bg-warning/10 px-3 py-1.5 text-2xs text-warning">
-            <TriangleAlert className="size-3.5 shrink-0" />
-            {t("worldChunks.readOnly", { reason: lockReason })}
-          </div>
-        )}
+              <div className="ml-auto flex items-center gap-2">
+                {scanning ? (
+                  <div className="flex w-52 items-center gap-2">
+                    <Loader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
+                    <Progress
+                      value={
+                        (progress.done / Math.max(1, progress.total)) * 100
+                      }
+                      className="h-1.5"
+                    />
+                    <span className="shrink-0 text-xs text-faint tabular-nums">
+                      {progress.done}/{progress.total}
+                    </span>
+                  </div>
+                ) : (
+                  <Hint content={t("worldChunks.tools.rescan")}>
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      aria-label={t("worldChunks.tools.rescan")}
+                      disabled={busy}
+                      onClick={() => {
+                        fittedFor.current = null;
+                        reload();
+                      }}
+                    >
+                      <RefreshCw />
+                    </Button>
+                  </Hint>
+                )}
+              </div>
+            </div>
 
-        <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_18.5rem]">
-          <div
-            className="relative min-h-0 min-w-0"
-            onPointerDown={() =>
-              rootRef.current?.focus({ preventScroll: true })
-            }
-          >
-            <ChunkMap
-              className="h-full w-full"
-              state={state}
-              selection={selection}
-              colorMode={colorMode}
-              colorContext={colorContext}
-              surfaces={satellite ? surfaces.tiles : null}
-              surfaceVersion={surfaces.version}
-              onVisibleRegions={surfaces.request}
-              camera={camera}
-              onCameraChange={setCamera}
-              tool={tool}
-              spawn={spawn}
-              focused={focused}
-              onHover={setHovered}
-              onSelectRect={handleSelectRect}
-              onClickChunk={handleClickChunk}
-              onResize={handleResize}
-            />
-
-            {regionsStatus === "ready" && totals.regions === 0 && (
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <p className="rounded-lg bg-surface-2/90 px-3 py-2 text-xs text-muted-foreground">
-                  {t("worldChunks.noRegions")}
-                </p>
+            {locked && lockReason && (
+              <div className="mx-2 mb-2 flex shrink-0 items-center gap-2 rounded-lg bg-warning/10 px-3 py-1.5 text-xs text-warning">
+                <TriangleAlert className="size-3.5 shrink-0" />
+                {t("worldChunks.readOnly", { reason: lockReason })}
               </div>
             )}
 
-            {regionsStatus === "error" && (
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <p className="rounded-lg bg-surface-2/90 px-3 py-2 text-xs text-destructive">
-                  {t("worldChunks.loadError")}
-                </p>
-              </div>
-            )}
-
-            {regionsStatus === "loading" && (
-              <Skeleton
-                aria-busy
-                className="pointer-events-none absolute inset-3 rounded-xl"
+            <div
+              className="relative min-h-0 min-w-0 flex-1"
+              onPointerDown={() =>
+                rootRef.current?.focus({ preventScroll: true })
+              }
+            >
+              <ChunkMap
+                className="h-full w-full"
+                state={state}
+                selection={selection}
+                colorMode={colorMode}
+                colorContext={colorContext}
+                surfaces={satellite ? surfaces.tiles : null}
+                surfaceVersion={surfaces.version}
+                onVisibleRegions={surfaces.request}
+                camera={camera}
+                onCameraChange={setCamera}
+                tool={tool}
+                spawn={spawn}
+                focused={focused}
+                onHover={setHovered}
+                onSelectRect={handleSelectRect}
+                onClickChunk={handleClickChunk}
+                onResize={handleResize}
               />
-            )}
-          </div>
 
-          <aside className="min-h-0 overflow-y-auto border-l bg-card">
+              {regionsStatus === "ready" && totals.regions === 0 && (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <p className="rounded-lg bg-surface-2 px-3 py-2 text-body text-muted-foreground">
+                    {t("worldChunks.noRegions")}
+                  </p>
+                </div>
+              )}
+
+              {regionsStatus === "error" && (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <p className="rounded-lg bg-surface-2 px-3 py-2 text-body text-destructive">
+                    {t("worldChunks.loadError")}
+                  </p>
+                </div>
+              )}
+
+              {regionsStatus === "loading" && (
+                <Skeleton
+                  aria-busy
+                  className="pointer-events-none absolute inset-3 rounded-xl"
+                />
+              )}
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-xs text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                {legend.map((entry) => (
+                  <span key={entry.key} className="flex items-center gap-1">
+                    <span
+                      className="size-2.5 rounded-sm"
+                      style={{ backgroundColor: rgbCss(entry.rgb) }}
+                    />
+                    {t(`worldChunks.legend.${entry.key}`)}
+                  </span>
+                ))}
+              </div>
+
+              <span className="ml-auto flex items-center gap-3 tabular-nums">
+                {satellite && surfaces.pending > 0 && (
+                  <span className="flex items-center gap-1">
+                    <Loader2 className="size-3.5 animate-spin" />
+                    {t("worldChunks.rendering", { count: surfaces.pending })}
+                  </span>
+                )}
+                {totals.problems > 0 && (
+                  <span className="text-destructive">
+                    {t("worldChunks.problemsCount", { count: totals.problems })}
+                  </span>
+                )}
+                {hovered && hoveredBlock && (
+                  <span>
+                    {t("worldChunks.hover", {
+                      x: hovered.x,
+                      z: hovered.z,
+                      block: hoveredBlock,
+                    })}
+                  </span>
+                )}
+              </span>
+            </div>
+          </div>
+          <aside className="min-h-0 overflow-y-auto rounded-xl bg-surface-2">
             <ChunkInspector
               locale={locale}
               stats={stats}
@@ -861,43 +892,6 @@ export function ChunkEditor({
               onSelectRegion={selectRegionOf}
             />
           </aside>
-        </div>
-
-        <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t px-3 py-1.5 text-3xs text-faint">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            {legend.map((entry) => (
-              <span key={entry.key} className="flex items-center gap-1">
-                <span
-                  className="size-2.5 rounded-sm"
-                  style={{ backgroundColor: rgbCss(entry.rgb) }}
-                />
-                {t(`worldChunks.legend.${entry.key}`)}
-              </span>
-            ))}
-          </div>
-
-          <span className="ml-auto flex items-center gap-3 font-mono">
-            {satellite && surfaces.pending > 0 && (
-              <span className="flex items-center gap-1">
-                <Loader2 className="size-3 animate-spin" />
-                {t("worldChunks.rendering", { count: surfaces.pending })}
-              </span>
-            )}
-            {totals.problems > 0 && (
-              <span className="text-destructive">
-                {t("worldChunks.problemsCount", { count: totals.problems })}
-              </span>
-            )}
-            {hovered && hoveredBlock && (
-              <span>
-                {t("worldChunks.hover", {
-                  x: hovered.x,
-                  z: hovered.z,
-                  block: hoveredBlock,
-                })}
-              </span>
-            )}
-          </span>
         </div>
       </div>
 
@@ -946,7 +940,7 @@ export function ChunkEditor({
           ]}
           onClose={() => setPending(null)}
         >
-          <label className="flex cursor-pointer items-start gap-2 text-xs">
+          <label className="flex cursor-pointer items-start gap-2 text-body">
             <Checkbox
               checked={backupWanted}
               onCheckedChange={(value) => setBackupWanted(value === true)}
@@ -954,7 +948,7 @@ export function ChunkEditor({
             />
             <span className="flex flex-col gap-0.5">
               <span>{t("worldChunks.confirm.backup")}</span>
-              <span className="text-3xs leading-4 text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 {t("worldChunks.confirm.backupHint")}
               </span>
             </span>

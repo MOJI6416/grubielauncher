@@ -76,22 +76,22 @@ export function ChunkInspector({
 
   return (
     <div className="flex min-h-0 flex-col">
-      <section className="flex flex-col gap-2 border-b p-3">
+      <section className="flex flex-col gap-2.5 p-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold">
+          <h3 className="text-sm font-semibold">
             {t("worldChunks.selection.title")}
           </h3>
-          <span className="font-mono text-3xs text-faint">
+          <span className="text-xs text-muted-foreground tabular-nums">
             {t("worldChunks.selection.count", { count: stats.count })}
           </span>
         </div>
 
         {stats.count === 0 ? (
-          <p className="text-2xs leading-4 text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             {t("worldChunks.selection.empty")}
           </p>
         ) : (
-          <dl className="grid grid-cols-2 gap-x-2 gap-y-1 text-2xs">
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-xs">
             <Row
               label={t("worldChunks.selection.regions")}
               value={nf(stats.regions)}
@@ -117,7 +117,7 @@ export function ChunkInspector({
         )}
 
         {stats.unscanned > 0 && (
-          <p className="text-3xs leading-4 text-warning">
+          <p className="text-xs text-warning">
             {t("worldChunks.selection.unscanned", { count: stats.unscanned })}
           </p>
         )}
@@ -126,7 +126,7 @@ export function ChunkInspector({
           <Button
             variant="destructive"
             size="sm"
-            className="h-8 w-full"
+            className="w-full"
             disabled={!canAct}
             onClick={onDelete}
           >
@@ -139,7 +139,7 @@ export function ChunkInspector({
             <Button
               variant="outline"
               size="sm"
-              className="h-8 w-full"
+              className="w-full"
               disabled={!canAct}
               onClick={onReset}
             >
@@ -148,30 +148,30 @@ export function ChunkInspector({
             </Button>
           </Hint>
           {locked && lockReason && (
-            <p className="text-3xs leading-4 text-faint">{lockReason}</p>
+            <p className="text-xs text-faint">{lockReason}</p>
           )}
         </div>
       </section>
 
-      <section className="flex min-h-0 flex-col gap-2 p-3">
+      <section className="flex min-h-0 flex-col gap-2.5 p-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-xs font-semibold">
+          <h3 className="text-sm font-semibold">
             {t("worldChunks.chunk.title")}
           </h3>
           {focused && (
-            <span className="font-mono text-3xs text-faint">
+            <span className="text-xs text-muted-foreground tabular-nums">
               {focused.x} {focused.z}
             </span>
           )}
         </div>
 
         {!focused ? (
-          <p className="flex items-start gap-1.5 text-2xs leading-4 text-muted-foreground">
-            <MousePointer2 className="mt-0.5 size-3 shrink-0" />
+          <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
+            <MousePointer2 className="mt-0.5 size-3.5 shrink-0" />
             {t("worldChunks.chunk.pick")}
           </p>
         ) : lookup && !lookup.present ? (
-          <p className="text-2xs leading-4 text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             {t("worldChunks.chunk.absent")}
           </p>
         ) : (
@@ -224,12 +224,11 @@ function ChunkFacts({
   const problem = summary?.problem ?? null;
 
   return (
-    <div className="flex flex-col gap-2">
-      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 gap-y-1 text-2xs">
+    <div className="flex flex-col gap-2.5">
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-xs">
         <Row
           label={t("worldChunks.chunk.blocks")}
           value={`${blockX}…${blockX + 15}, ${blockZ}…${blockZ + 15}`}
-          mono
         />
         <Row label={t("worldChunks.chunk.region")} value={regionName} mono />
         {summary && (
@@ -272,7 +271,6 @@ function ChunkFacts({
               value={
                 summary.dataVersion === null ? "—" : String(summary.dataVersion)
               }
-              mono
             />
             <Row
               label={t("worldChunks.chunk.size")}
@@ -303,7 +301,7 @@ function ChunkFacts({
           className="py-2"
         >
           <TriangleAlert />
-          <AlertDescription className="text-3xs leading-4">
+          <AlertDescription className="text-xs">
             {t(`worldChunks.problems.${problem}`)}
           </AlertDescription>
         </Alert>
@@ -318,13 +316,13 @@ function ChunkFacts({
       )}
 
       {detailsStatus === "error" && (
-        <p className="text-3xs text-destructive">
+        <p className="text-xs text-destructive">
           {t("worldChunks.chunk.detailsError")}
         </p>
       )}
 
       {details && detailsStatus === "ready" && (
-        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 gap-y-1 text-2xs">
+        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-xs">
           {details.sectionCount !== null && (
             <Row
               label={t("worldChunks.chunk.sections")}
@@ -333,7 +331,6 @@ function ChunkFacts({
                   ? `${nf(details.sectionCount)} · Y ${details.yMin * 16}…${details.yMax * 16 + 15}`
                   : nf(details.sectionCount)
               }
-              mono
             />
           )}
           {details.lightOn !== null && (
@@ -436,30 +433,28 @@ function IdList({
   return (
     <div className="flex flex-col gap-1">
       <div className="flex items-center justify-between">
-        <span className="text-3xs font-medium text-muted-foreground">
+        <span className="text-xs font-medium text-muted-foreground">
           {title}
         </span>
-        <span className="font-mono text-3xs text-faint">{nf(total)}</span>
+        <span className="text-xs text-faint tabular-nums">{nf(total)}</span>
       </div>
       <ul className="flex flex-col gap-0.5">
         {shown.map((entry) => (
           <li
             key={entry.id}
-            className="flex items-center justify-between gap-2 text-3xs"
+            className="flex items-center justify-between gap-2 text-xs"
           >
             <Hint content={entry.id} variant="text" truncatedOnly>
-              <span className="truncate font-mono">
-                {stripNamespace(entry.id)}
-              </span>
+              <span className="truncate">{stripNamespace(entry.id)}</span>
             </Hint>
-            <span className="shrink-0 font-mono text-faint">
+            <span className="shrink-0 text-faint tabular-nums">
               {nf(entry.count)}
             </span>
           </li>
         ))}
       </ul>
       {hidden > 0 && (
-        <span className="text-3xs text-faint">
+        <span className="text-xs text-faint">
           {t("worldChunks.chunk.moreRows", { count: hidden })}
         </span>
       )}
@@ -486,7 +481,7 @@ function Row({
       <Hint content={value} variant="text" truncatedOnly>
         <dd
           className={cn(
-            "min-w-0 truncate text-right",
+            "min-w-0 truncate text-right tabular-nums",
             mono && "font-mono",
             tone === "destructive" ? "text-destructive" : "text-foreground",
           )}

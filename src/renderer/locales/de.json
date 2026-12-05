@@ -2893,8 +2893,7 @@
     "search": "Schematics suchen",
     "notFound": "Nichts gefunden",
     "empty": "Noch keine Schematics",
-    "emptyTitle": "Hier erscheinen Schematics",
-    "emptyHint": "Litematica, WorldEdit und Create legen sie im Ordner schematics dieser Instanz ab.",
+    "emptyHint": "Litematica, WorldEdit und Create speichern sie im Ordner schematics.",
     "openFolder": "Ordner schematics",
     "openFolderError": "Der Ordner mit den Schematics ließ sich nicht öffnen",
     "showInFolder": "Im Ordner zeigen",
@@ -4139,7 +4138,7 @@
       "failed": "Prüfen Sie den freien Speicherplatz und versuchen Sie es erneut."
     },
     "worldMissing": "Welt nicht gefunden",
-    "missingHint": "Der Ordner wurde möglicherweise umbenannt oder gelöscht. Gehen Sie zurück und öffnen Sie den Chunk-Editor erneut."
+    "missingHint": "Der Weltordner wurde umbenannt oder gelöscht."
   },
   "worldBackups": {
     "create": "Erstellen",
