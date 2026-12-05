@@ -443,16 +443,23 @@ export function ProfileConnections({
       <button
         type="button"
         onClick={openManage}
-        className="flex h-9 w-full min-w-0 items-center gap-2 rounded-lg px-2.5 text-sm text-muted-foreground transition-colors hover:bg-row-hover hover:text-foreground"
+        className="flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left transition-colors hover:bg-row-hover"
       >
         {isMuted ? (
           <BellOff className="size-4 shrink-0 text-warning" />
         ) : (
-          <Plug className="size-4 shrink-0" />
+          <Plug className="size-4 shrink-0 text-muted-foreground" />
         )}
-        <Hint content={summary} variant="text" truncatedOnly>
-          <span className="min-w-0 flex-1 truncate text-left">{summary}</span>
-        </Hint>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="truncate text-sm text-foreground">
+            {t("connections.title")}
+          </span>
+          <Hint content={summary} variant="text" truncatedOnly>
+            <span className="truncate text-xs text-muted-foreground">
+              {summary}
+            </span>
+          </Hint>
+        </span>
         <ChevronRight className="size-4 shrink-0 text-faint" />
       </button>
 

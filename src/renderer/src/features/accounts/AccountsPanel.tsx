@@ -375,11 +375,15 @@ export function AccountsPanel() {
                               </span>
                             </span>
 
-                            <SessionIcon
-                              state={session.state}
-                              busy={controller.busyIdentity === identity}
-                              className="shrink-0"
-                            />
+                            {(controller.busyIdentity === identity ||
+                              (session.state !== "active" &&
+                                session.state !== "offline")) && (
+                              <SessionIcon
+                                state={session.state}
+                                busy={controller.busyIdentity === identity}
+                                className="shrink-0"
+                              />
+                            )}
 
                             {accounts.length > 1 &&
                               shortcutIndex >= 0 &&
@@ -393,7 +397,7 @@ export function AccountsPanel() {
                               <Hint content={t("accounts.inUse")}>
                                 <span
                                   aria-label={t("accounts.inUse")}
-                                  className="flex shrink-0 text-success"
+                                  className="flex shrink-0 text-foreground"
                                 >
                                   <Check className="size-4" />
                                 </span>
