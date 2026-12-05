@@ -12,11 +12,7 @@ export type InstanceTab =
   | "logs"
   | "bisect";
 
-export type ProfileTab =
-  | "profile"
-  | "achievements"
-  | "leaderboard"
-  | "modpacks";
+export type ProfileTab = "achievements" | "leaderboard" | "modpacks";
 
 export type PeopleSection = "friends" | "groups" | "requests";
 

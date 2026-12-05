@@ -48,6 +48,7 @@ import { showFailureToast } from "@renderer/utilities/failures";
 import { formatDay, formatRelative } from "@renderer/utilities/date";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { Hint } from "@renderer/components/Hint";
+import { Panel } from "@renderer/components/layout/Panel";
 import { useOwnModpacks } from "./useProfileData";
 import { packShareCode, publishedShareCodes } from "./ownPacks";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
@@ -139,7 +140,7 @@ export function ProfileModpacks({ user }: { user: IUser }) {
     <>
       <div className="flex h-full min-h-0 flex-col gap-3">
         {user.publishBanned && (
-          <div className="flex shrink-0 items-start gap-2 rounded-lg border border-warning/40 bg-surface-2 px-3 py-2 text-xs text-warning">
+          <div className="flex shrink-0 items-start gap-2 rounded-xl bg-surface-2 px-3 py-2 text-xs text-warning">
             <ShieldAlert className="mt-px size-4 shrink-0 text-warning" />
             <div className="grid min-w-0 gap-0.5">
               <p className="min-w-0">
@@ -161,54 +162,35 @@ export function ProfileModpacks({ user }: { user: IUser }) {
           </div>
         )}
 
-        <section className="flex shrink-0 flex-col gap-2.5 rounded-xl border border-border bg-card p-3">
-          <header className="flex shrink-0 items-center gap-2.5">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-1 text-muted-foreground">
-              <Boxes className="size-4" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <Hint
-                content={t("ownModpacks.published", {
-                  value: isListKnown ? formatNumber(list.length) : "—",
-                })}
-                variant="text"
-                truncatedOnly
-              >
-                <p className="truncate text-sm font-medium">
-                  {t("ownModpacks.published", {
-                    value: isListKnown ? formatNumber(list.length) : "—",
-                  })}
-                </p>
-              </Hint>
-              <Hint
-                content={t("ownModpacks.totalDownloads", {
+        <Panel
+          title={t("ownModpacks.published", {
+            value: isListKnown ? formatNumber(list.length) : "—",
+          })}
+          className="shrink-0"
+          bodyClassName="px-4 pb-4"
+          action={
+            <>
+              <span className="mr-1 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+                {t("ownModpacks.totalDownloads", {
                   value: isListKnown ? formatNumber(totalDownloads) : "—",
                 })}
-                variant="text"
-                truncatedOnly
-              >
-                <p className="truncate text-xs text-muted-foreground">
-                  {t("ownModpacks.totalDownloads", {
-                    value: isListKnown ? formatNumber(totalDownloads) : "—",
-                  })}
-                </p>
+              </span>
+              <Hint content={t("common.refresh")}>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  disabled={modpacks.isFetching || !isBackendOnline}
+                  aria-label={t("common.refresh")}
+                  onClick={() => void modpacks.refetch()}
+                >
+                  <RefreshCw
+                    className={modpacks.isFetching ? "animate-spin" : ""}
+                  />
+                </Button>
               </Hint>
-            </div>
-            <Hint content={t("common.refresh")}>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                disabled={modpacks.isFetching || !isBackendOnline}
-                aria-label={t("common.refresh")}
-                onClick={() => void modpacks.refetch()}
-              >
-                <RefreshCw
-                  className={modpacks.isFetching ? "animate-spin" : ""}
-                />
-              </Button>
-            </Hint>
-          </header>
-
+            </>
+          }
+        >
           <div className="-mr-1 max-h-52 min-h-0 overflow-y-auto pr-1">
             {isLoading ? (
               <ListSkeleton
@@ -253,7 +235,7 @@ export function ProfileModpacks({ user }: { user: IUser }) {
               </div>
             )}
           </div>
-        </section>
+        </Panel>
 
         <UnpublishedPanel published={list} isKnown={isListKnown} />
 
@@ -328,25 +310,18 @@ function UnpublishedPanel({
       : t("ownModpacks.notPublishedEmpty");
 
   return (
-    <section className="flex min-h-0 flex-auto flex-col gap-2 rounded-xl border border-border bg-card p-3">
-      <header className="flex h-5 shrink-0 items-center gap-2">
-        <Boxes className="size-4 shrink-0 text-faint" />
-        <Hint
-          content={t("ownModpacks.notPublished")}
-          variant="text"
-          truncatedOnly
-        >
-          <h3 className="min-w-0 truncate text-sm font-medium">
-            {t("ownModpacks.notPublished")}
-          </h3>
-        </Hint>
-        <span className="ml-auto shrink-0 font-mono text-xs tabular-nums text-faint">
+    <Panel
+      title={t("ownModpacks.notPublished")}
+      className="flex-auto"
+      bodyClassName="flex min-h-0 flex-col px-4 pb-4"
+      action={
+        <span className="text-xs whitespace-nowrap tabular-nums text-faint">
           {isKnown ? candidates.length : "—"}
         </span>
-      </header>
-
+      }
+    >
       {!isKnown || candidates.length === 0 ? (
-        <Empty className="min-h-0 rounded-lg border border-border px-4 py-2">
+        <Empty className="min-h-0 px-4 py-2">
           <EmptyDescription className="text-xs">{emptyText}</EmptyDescription>
         </Empty>
       ) : (
@@ -361,18 +336,18 @@ function UnpublishedPanel({
                 className="flex h-9 min-w-0 shrink-0 items-center gap-2.5 rounded-lg bg-surface-1 px-2.5 text-left transition-colors hover:bg-surface-3"
               >
                 <Hint content={candidate.name} variant="text" truncatedOnly>
-                  <span className="min-w-0 flex-1 truncate text-xs font-medium">
+                  <span className="min-w-0 flex-1 truncate text-sm font-medium">
                     {candidate.name}
                   </span>
                 </Hint>
                 <span
-                  className={`shrink-0 text-2xs capitalize ${
+                  className={`shrink-0 text-xs capitalize ${
                     LOADER_TEXT[candidate.loader] ?? "text-faint"
                   }`}
                 >
                   {candidate.loader}
                 </span>
-                <span className="shrink-0 font-mono text-2xs text-faint">
+                <span className="shrink-0 font-mono text-xs text-faint">
                   {candidate.mc}
                 </span>
                 <ChevronRight className="size-3.5 shrink-0 text-faint" />
@@ -381,7 +356,7 @@ function UnpublishedPanel({
           ))}
         </div>
       )}
-    </section>
+    </Panel>
   );
 }
 
@@ -394,22 +369,23 @@ function PublishingHints() {
   ];
 
   return (
-    <section className="shrink-0 rounded-xl border border-border bg-card p-3">
-      <h3 className="mb-2 text-sm font-medium">{t("ownModpacks.helpTitle")}</h3>
-      <div className="grid grid-cols-3 gap-2">
-        {steps.map((step, index) => (
-          <div
-            key={index}
-            className="flex min-w-0 items-start gap-2 rounded-lg bg-surface-1 p-2"
-          >
-            <step.icon className="mt-0.5 size-3.5 shrink-0 text-faint" />
-            <p className="min-w-0 text-2xs leading-snug text-muted-foreground">
-              {step.text}
-            </p>
-          </div>
-        ))}
-      </div>
-    </section>
+    <Panel
+      title={t("ownModpacks.helpTitle")}
+      className="shrink-0"
+      bodyClassName="grid grid-cols-3 gap-2 px-4 pb-4"
+    >
+      {steps.map((step, index) => (
+        <div
+          key={index}
+          className="flex min-w-0 items-start gap-2 rounded-lg bg-surface-1 p-2"
+        >
+          <step.icon className="mt-0.5 size-3.5 shrink-0 text-faint" />
+          <p className="min-w-0 text-xs leading-snug text-muted-foreground">
+            {step.text}
+          </p>
+        </div>
+      ))}
+    </Panel>
   );
 }
 
@@ -423,7 +399,7 @@ function PacksEmpty({
   action?: React.ReactNode;
 }) {
   return (
-    <Empty className="h-44 flex-none rounded-xl border border-border px-8">
+    <Empty className="h-44 flex-none px-8">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <Icon />
@@ -477,7 +453,7 @@ function ModpackRow({
                 {modpack.conf.name}
               </p>
             </Hint>
-            <div className="flex min-w-0 items-center gap-2 text-2xs text-faint">
+            <div className="flex min-w-0 items-center gap-2 text-xs text-faint">
               <span
                 className={`shrink-0 capitalize ${LOADER_TEXT[loader] ?? "text-faint"}`}
               >
@@ -502,14 +478,14 @@ function ModpackRow({
           <div className="flex shrink-0 items-center gap-2">
             {!isPublic && (
               <Hint content={t("ownModpacks.notListedHint")}>
-                <span className="flex items-center gap-1 rounded-md bg-surface-3 px-1.5 py-0.5 text-3xs text-muted-foreground">
+                <span className="flex items-center gap-1 rounded-lg bg-surface-3 px-1.5 py-0.5 text-xs text-muted-foreground">
                   <EyeOff className="size-3" />
                   {t("ownModpacks.notListed")}
                 </span>
               </Hint>
             )}
             <Hint content={t("ownModpacks.downloads")}>
-              <span className="flex items-center gap-1 font-mono text-xs tabular-nums text-muted-foreground">
+              <span className="flex items-center gap-1 text-xs whitespace-nowrap tabular-nums text-muted-foreground">
                 <Download className="size-3.5" />
                 {formatNumber(modpack.downloads ?? 0)}
               </span>
@@ -520,7 +496,7 @@ function ModpackRow({
             <Hint content={t("ownModpacks.copyLink")}>
               <Button
                 variant="ghost"
-                size="icon-sm"
+                size="icon-xs"
                 aria-label={t("ownModpacks.copyLink")}
                 onClick={copyLink}
               >
@@ -530,7 +506,7 @@ function ModpackRow({
             <Hint content={t("ownModpacks.addToLauncher")}>
               <Button
                 variant="outline"
-                size="icon-sm"
+                size="icon-xs"
                 aria-label={t("ownModpacks.addToLauncher")}
                 onClick={() => openNewInstance({ modpack })}
               >
@@ -540,7 +516,7 @@ function ModpackRow({
             <Hint content={isBusy ? undefined : t("ownModpacks.deleteAction")}>
               <Button
                 variant="destructive"
-                size="icon-sm"
+                size="icon-xs"
                 disabled={isBusy}
                 aria-label={t("ownModpacks.deleteAction")}
                 onClick={onDelete}

@@ -10,19 +10,15 @@ import {
   Copy,
   Fingerprint,
   Heart,
-  Link2,
-  Loader2,
   MessageSquare,
-  Shirt,
   Trophy,
   UserPlus,
   UserRoundCheck,
-  UsersRound,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Hint } from "@renderer/components/Hint";
+import { StatGroup } from "@renderer/components/layout/StatGroup";
 import { formatNumber } from "@renderer/utilities/numbers";
 import { IUser } from "@/types/IUser";
 import {
@@ -43,16 +39,12 @@ import {
   resolveAchievementPoints,
 } from "@renderer/utilities/achievements";
 import { formatDay, formatRelative } from "@renderer/utilities/date";
-import { ProfilePrivacy } from "./ProfilePrivacy";
 import { ProfileConnections } from "./ProfileConnections";
 import { playedHours } from "./profileMetrics";
 import { profileRelation } from "./profileRelation";
 import { useMutualFriends } from "./useProfileData";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
-import { buildProfileUrl } from "@/shared/siteLinks";
-import { countFeature } from "@renderer/features/usage/usage";
-import { ownProfileVisibilityAtom } from "./ownProfileVisibility";
 import { openAddFriend } from "@renderer/features/friends/AddFriend";
 
 interface PeopleEntry {
@@ -83,29 +75,6 @@ function ProviderIcon({ platform }: { platform: IUser["platform"] }) {
   return <ProviderLogo type={platform} size={14} />;
 }
 
-function StatTile({
-  value,
-  label,
-  hint,
-}: {
-  value: string;
-  label: string;
-  hint: string;
-}) {
-  return (
-    <Hint content={hint}>
-      <div className="flex h-14 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg bg-surface-1 px-1">
-        <span className="w-full truncate text-center font-mono text-sm tabular-nums text-foreground">
-          {value}
-        </span>
-        <span className="w-full truncate text-center text-3xs text-faint">
-          {label}
-        </span>
-      </div>
-    </Hint>
-  );
-}
-
 export function ProfileIdentityRail({
   user,
   isOwner,
@@ -113,11 +82,7 @@ export function ProfileIdentityRail({
   totalCount,
   points: pointsOverride,
   rank,
-  onShowSkin,
-  isSkinBusy,
-  canShowSkin,
   accessToken,
-  isProfileHidden = false,
 }: {
   user: IUser;
   isOwner: boolean;
@@ -125,11 +90,7 @@ export function ProfileIdentityRail({
   totalCount: number;
   points?: number;
   rank?: number | null;
-  onShowSkin: () => void;
-  isSkinBusy: boolean;
-  canShowSkin: boolean;
   accessToken?: string;
-  isProfileHidden?: boolean;
 }) {
   const { t } = useTranslation();
   const redact = useRedact();
@@ -138,7 +99,6 @@ export function ProfileIdentityRail({
   const authData = useAtomValue(authDataAtom);
   const isFriendsConnected = useAtomValue(isFriendsConnectedAtom);
   const setPendingFriendRequest = useSetAtom(pendingFriendRequestAtom);
-  const ownVisibility = useAtomValue(ownProfileVisibilityAtom);
 
   const points =
     pointsOverride ??
@@ -205,27 +165,33 @@ export function ProfileIdentityRail({
     await copyWithFeedback(value);
   };
 
-  const isShareHidden = isOwner
-    ? ownVisibility?.userId === user._id
-      ? !ownVisibility.isPublic
-      : user.publicProfile === false
-    : isProfileHidden;
-  const profileUrl = buildProfileUrl(user.nickname, user._id);
-  const shareLabel = isShareHidden
-    ? isOwner
-      ? t("profile.shareHiddenOwn")
-      : t("profile.shareHidden")
-    : t("profile.share");
-
-  const shareProfile = async () => {
-    if (!profileUrl || isShareHidden) return;
-    countFeature("site.profileLink");
-    await copyWithFeedback(profileUrl);
-  };
+  const stats = [
+    {
+      id: "playTime",
+      label: t("accountInfo.playTime"),
+      value: t("profile.hoursShort", {
+        hours: formatNumber(playedHours(user.playTime)),
+      }),
+    },
+    {
+      id: "achievements",
+      label: t("achievements.title"),
+      value: `${formatNumber(unlockedCount)}/${formatNumber(totalCount)}`,
+    },
+    ...(isOwner
+      ? []
+      : [
+          {
+            id: "friends",
+            label: t("accountInfo.friends"),
+            value: formatNumber(user.friends?.length ?? 0),
+          },
+        ]),
+  ];
 
   return (
-    <aside className="flex w-72 shrink-0 flex-col gap-3 overflow-hidden rounded-xl border border-border bg-card p-4">
-      <div className="flex shrink-0 flex-col items-center gap-2.5">
+    <aside className="flex w-72 shrink-0 flex-col gap-5 overflow-hidden rounded-xl bg-surface-2 p-4">
+      <div className="flex shrink-0 flex-col items-center gap-3">
         <AccountHead
           account={{
             type: user.platform,
@@ -234,13 +200,13 @@ export function ProfileIdentityRail({
             uuid: user.uuid,
           }}
           size={88}
-          className={`rounded-xl ring-offset-2 ring-offset-card ${tier.ringClass}`}
+          className="rounded-xl"
         />
 
         <div className="flex w-full min-w-0 flex-col items-center gap-1">
           <div className="flex w-full min-w-0 items-center justify-center gap-1.5">
             <Hint content={user.nickname} variant="text" truncatedOnly>
-              <h2 className="truncate text-lg leading-tight font-semibold">
+              <h2 className="truncate text-xl font-semibold text-foreground">
                 {user.nickname}
               </h2>
             </Hint>
@@ -250,7 +216,7 @@ export function ProfileIdentityRail({
                   type="button"
                   onClick={() => navigate({ name: "accounts" })}
                   aria-label={t("profile.openAccounts")}
-                  className="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-surface-3 text-muted-foreground transition-colors hover:text-foreground"
+                  className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-row-hover hover:text-foreground"
                 >
                   <ProviderIcon platform={user.platform} />
                 </button>
@@ -258,7 +224,7 @@ export function ProfileIdentityRail({
             ) : (
               <Hint content={providerName(user.platform, t)}>
                 <span
-                  className="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-surface-3 text-muted-foreground"
+                  className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground"
                   aria-label={providerName(user.platform, t)}
                 >
                   <ProviderIcon platform={user.platform} />
@@ -268,10 +234,10 @@ export function ProfileIdentityRail({
             {user.isDonor && (
               <Hint content={t("donor.badge")}>
                 <span
-                  className="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary"
+                  className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-primary"
                   aria-label={t("donor.badge")}
                 >
-                  <Heart className="size-3.5 fill-primary" />
+                  <Heart className="size-4 fill-current" />
                 </span>
               </Hint>
             )}
@@ -287,9 +253,9 @@ export function ProfileIdentityRail({
         </div>
       </div>
 
-      <div className="grid shrink-0 gap-2 rounded-lg bg-surface-1 p-3">
+      <div className="flex shrink-0 flex-col gap-2">
         <div className="flex min-w-0 items-baseline gap-2">
-          <span className="shrink-0 text-sm font-medium">
+          <span className="shrink-0 text-sm font-semibold text-foreground">
             {t("achievements.level")} {level.level}
           </span>
           <Hint
@@ -303,12 +269,12 @@ export function ProfileIdentityRail({
           </Hint>
           {typeof rank === "number" ? (
             <Hint content={t("profile.globalRank")}>
-              <span className="flex shrink-0 items-center gap-1 rounded-md bg-surface-3 px-1.5 py-0.5 font-mono text-2xs tabular-nums text-muted-foreground">
-                <Trophy className="size-3 text-faint" />#{formatNumber(rank)}
+              <span className="flex shrink-0 items-center gap-1 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+                <Trophy className="size-3.5 text-faint" />#{formatNumber(rank)}
               </span>
             </Hint>
           ) : (
-            <span className="shrink-0 font-mono text-xs tabular-nums text-faint">
+            <span className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
               {formatNumber(level.intoLevel)}/{formatNumber(level.levelSpan)}
             </span>
           )}
@@ -327,7 +293,7 @@ export function ProfileIdentityRail({
           variant="text"
           truncatedOnly
         >
-          <p className="truncate text-2xs text-faint">
+          <p className="truncate text-xs text-faint">
             {t("profile.pointsToNext", {
               points: formatNumber(toNext),
               level: level.nextLevel,
@@ -336,31 +302,7 @@ export function ProfileIdentityRail({
         </Hint>
       </div>
 
-      <div
-        className={`grid shrink-0 gap-1.5 ${
-          isOwner ? "grid-cols-2" : "grid-cols-3"
-        }`}
-      >
-        <StatTile
-          value={t("profile.hoursShort", {
-            hours: formatNumber(playedHours(user.playTime)),
-          })}
-          label={t("accountInfo.playTime")}
-          hint={t("accountInfo.playTime")}
-        />
-        <StatTile
-          value={`${formatNumber(unlockedCount)}/${formatNumber(totalCount)}`}
-          label={t("achievements.title")}
-          hint={t("achievements.title")}
-        />
-        {!isOwner && (
-          <StatTile
-            value={formatNumber(user.friends?.length ?? 0)}
-            label={t("accountInfo.friends")}
-            hint={t("accountInfo.friends")}
-          />
-        )}
-      </div>
+      <StatGroup items={stats} className="shrink-0 flex-nowrap gap-x-6" />
 
       {!isOwner && relation === "friend" && (
         <PresenceRow
@@ -385,23 +327,23 @@ export function ProfileIdentityRail({
         emptyAction={
           isOwner && isFriendsConnected ? (
             <Button
-              variant="secondary"
+              variant="outline"
               size="sm"
               onClick={() => navigate({ name: "people", section: "friends" })}
             >
               <UserPlus />
-              <Hint content={t("friends.addFriend")} variant="text" truncatedOnly>
-                <span className="truncate">{t("friends.addFriend")}</span>
-              </Hint>
+              {t("friends.addFriend")}
             </Button>
           ) : undefined
         }
         entries={people}
         onlineIds={onlineIds}
-        isLoading={!isOwner && mutual.isPending && mutual.fetchStatus !== "idle"}
+        isLoading={
+          !isOwner && mutual.isPending && mutual.fetchStatus !== "idle"
+        }
       />
 
-      <div className="mt-auto grid shrink-0 gap-2 border-t border-border pt-3">
+      <div className="mt-auto flex shrink-0 flex-col gap-1">
         {!isOwner && relation !== "self" && (
           <RelationAction
             relation={relation}
@@ -414,38 +356,38 @@ export function ProfileIdentityRail({
           />
         )}
 
-        {isOwner && (user.friendCode || user.uuid) && (
-          <div className="flex min-w-0 items-center gap-1.5">
-            {user.friendCode && (
-              <Hint content={t("friends.friendCodeDescription")}>
-                <button
-                  type="button"
-                  onClick={() => void copy(user.friendCode ?? "")}
-                  className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-lg bg-surface-1 px-2.5 text-xs transition-colors hover:bg-surface-3"
-                >
-                  <span className="shrink-0 text-muted-foreground">
-                    {t("accounts.friendCode")}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate text-right font-mono tabular-nums">
-                    {redact.value(user.friendCode)}
-                  </span>
-                  <Copy className="size-3 shrink-0 text-faint" />
-                </button>
-              </Hint>
-            )}
-            {user.uuid && (
-              <Hint content={t("profile.copyUuid", { uuid: user.uuid })}>
-                <button
-                  type="button"
-                  onClick={() => void copy(user.uuid)}
-                  className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-surface-1 px-2.5 text-xs text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground"
-                >
-                  <Fingerprint className="size-3.5 shrink-0" />
-                  {t("accounts.uuid")}
-                </button>
-              </Hint>
-            )}
-          </div>
+        {isOwner && user.friendCode && (
+          <Hint content={t("friends.friendCodeDescription")}>
+            <button
+              type="button"
+              onClick={() => void copy(user.friendCode ?? "")}
+              className="flex h-9 w-full min-w-0 items-center gap-2 rounded-lg px-2.5 text-sm transition-colors hover:bg-row-hover"
+            >
+              <span className="shrink-0 text-muted-foreground">
+                {t("accounts.friendCode")}
+              </span>
+              <span className="min-w-0 flex-1 truncate text-right font-mono text-foreground">
+                {redact.value(user.friendCode)}
+              </span>
+              <Copy className="size-4 shrink-0 text-faint" />
+            </button>
+          </Hint>
+        )}
+
+        {isOwner && user.uuid && (
+          <Hint content={t("profile.copyUuid", { uuid: user.uuid })}>
+            <button
+              type="button"
+              onClick={() => void copy(user.uuid)}
+              className="flex h-9 w-full min-w-0 items-center gap-2 rounded-lg px-2.5 text-sm text-muted-foreground transition-colors hover:bg-row-hover hover:text-foreground"
+            >
+              <Fingerprint className="size-4 shrink-0" />
+              <span className="min-w-0 flex-1 truncate text-left">
+                {t("accounts.uuid")}
+              </span>
+              <Copy className="size-4 shrink-0 text-faint" />
+            </button>
+          </Hint>
         )}
 
         <ProfileConnections
@@ -453,69 +395,8 @@ export function ProfileIdentityRail({
           isOwner={isOwner}
           accessToken={accessToken}
         />
-
-        <div
-          className={`grid gap-1.5 ${isOwner ? "grid-cols-3" : "grid-cols-2"}`}
-        >
-          {isOwner ? (
-            <RailAction
-              icon={<Shirt />}
-              label={t("shell.nav.wardrobe")}
-              onClick={() => navigate({ name: "wardrobe" })}
-            />
-          ) : (
-            <RailAction
-              icon={isSkinBusy ? <Loader2 className="animate-spin" /> : <Shirt />}
-              label={t("profile.actions.skin")}
-              hint={t("skinView.title")}
-              disabled={isSkinBusy || !canShowSkin}
-              onClick={onShowSkin}
-            />
-          )}
-          <RailAction
-            icon={<Link2 />}
-            label={t("profile.actions.share")}
-            hint={shareLabel}
-            disabled={!profileUrl || isShareHidden}
-            onClick={() => void shareProfile()}
-          />
-          {isOwner && <ProfilePrivacy user={user} className={RAIL_TILE} />}
-        </div>
       </div>
     </aside>
-  );
-}
-
-const RAIL_TILE =
-  "h-14 min-w-0 flex-col gap-1 px-1 text-2xs font-normal [&_svg:not([class*='size-'])]:size-4";
-
-function RailAction({
-  icon,
-  label,
-  hint,
-  disabled = false,
-  onClick,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  hint?: string;
-  disabled?: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <Hint content={hint ?? label}>
-      <span className="flex min-w-0">
-        <Button
-          variant="secondary"
-          className={`${RAIL_TILE} flex-1`}
-          disabled={disabled}
-          onClick={onClick}
-        >
-          {icon}
-          <span className="w-full truncate text-center">{label}</span>
-        </Button>
-      </span>
-    </Hint>
   );
 }
 
@@ -541,7 +422,7 @@ function PresenceRow({
   const secondary = online ? "" : lastActive;
 
   return (
-    <div className="flex h-10 min-w-0 shrink-0 items-center gap-2 rounded-lg bg-surface-1 px-2.5">
+    <div className="flex h-9 min-w-0 shrink-0 items-center gap-2 rounded-lg bg-surface-3 px-2.5">
       <span
         className={`size-2 shrink-0 rounded-full ${
           online ? "bg-success" : "bg-muted-foreground/40"
@@ -553,10 +434,10 @@ function PresenceRow({
         }
         variant="text"
       >
-        <span className="min-w-0 flex-1 truncate text-xs">{primary}</span>
+        <span className="min-w-0 flex-1 truncate text-sm">{primary}</span>
       </Hint>
       {secondary && (
-        <span className="shrink-0 text-2xs text-faint">{secondary}</span>
+        <span className="shrink-0 text-xs text-faint">{secondary}</span>
       )}
     </div>
   );
@@ -578,48 +459,50 @@ function PeopleBlock({
   isLoading?: boolean;
 }) {
   return (
-    <section className="flex min-h-0 flex-1 flex-col gap-1.5">
+    <section className="flex min-h-0 flex-1 flex-col gap-2">
       <header className="flex h-5 shrink-0 items-center gap-2">
-        <UsersRound className="size-3.5 shrink-0 text-faint" />
         <Hint content={title} variant="text" truncatedOnly>
-          <h3 className="min-w-0 flex-1 truncate text-xs font-medium text-muted-foreground">
+          <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
             {title}
           </h3>
         </Hint>
-        <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
+        <span className="shrink-0 text-xs text-faint tabular-nums">
           {isLoading ? "…" : entries.length}
         </span>
       </header>
 
       {isLoading ? (
-        <div aria-busy className="grid min-h-0 flex-1 content-start gap-1 overflow-hidden">
+        <div
+          aria-busy
+          className="flex min-h-0 flex-1 flex-col gap-1 overflow-hidden"
+        >
           {Array.from({ length: 3 }, (_, index) => (
             <div
               key={index}
-              className="flex h-8 shrink-0 items-center gap-2 rounded-lg bg-surface-1 px-1.5"
+              className="flex h-8 shrink-0 items-center gap-2 px-1.5"
             >
               <Skeleton className="size-5 shrink-0 rounded" />
-              <Skeleton className="h-2.5 w-24 rounded" />
+              <Skeleton className="h-3 w-24 rounded" />
             </div>
           ))}
         </div>
       ) : entries.length === 0 ? (
-        <Empty className="min-h-9 gap-2 rounded-lg border border-border px-3 py-1.5">
-          <EmptyDescription className="text-2xs">{empty}</EmptyDescription>
+        <div className="flex min-w-0 flex-col items-start gap-2">
+          <p className="text-xs text-muted-foreground">{empty}</p>
           {emptyAction}
-        </Empty>
+        </div>
       ) : (
-        <div className="-mr-1 grid min-h-0 flex-1 content-start gap-1 overflow-y-auto pr-1">
+        <div className="-mx-1.5 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
           {entries.map((entry) => (
             <button
               key={entry.id}
               type="button"
               onClick={() => navigate({ name: "profile", userId: entry.id })}
-              className="flex h-8 min-w-0 shrink-0 items-center gap-2 rounded-lg bg-surface-1 px-1.5 text-left transition-colors hover:bg-surface-3"
+              className="flex h-8 min-w-0 shrink-0 items-center gap-2 rounded-lg px-1.5 text-left transition-colors hover:bg-row-hover"
             >
               <PlayerHead user={entry} size={20} />
               <Hint content={entry.nickname} variant="text" truncatedOnly>
-                <span className="min-w-0 flex-1 truncate text-xs">
+                <span className="min-w-0 flex-1 truncate text-sm text-foreground">
                   {entry.nickname}
                 </span>
               </Hint>
@@ -650,8 +533,7 @@ function RelationAction({
   if (relation === "friend") {
     return (
       <Button
-        variant="secondary"
-        size="lg"
+        variant="outline"
         className="min-w-0"
         onClick={() =>
           navigate({ name: "people", section: "friends", peerId: userId })
@@ -667,12 +549,7 @@ function RelationAction({
 
   if (relation === "outgoing") {
     return (
-      <Button
-        variant="secondary"
-        size="lg"
-        className="min-w-0"
-        onClick={openAddFriend}
-      >
+      <Button variant="outline" className="min-w-0" onClick={openAddFriend}>
         <UserRoundCheck />
         <Hint content={t("friends.requestSent")} variant="text" truncatedOnly>
           <span className="truncate">{t("friends.requestSent")}</span>
@@ -684,8 +561,7 @@ function RelationAction({
   if (relation === "incoming") {
     return (
       <Button
-        variant="secondary"
-        size="lg"
+        variant="outline"
         className="min-w-0"
         onClick={() => navigate({ name: "people", section: "requests" })}
       >
@@ -700,8 +576,7 @@ function RelationAction({
   return (
     <>
       <Button
-        variant="secondary"
-        size="lg"
+        variant="outline"
         className="min-w-0"
         disabled={!isConnected}
         onClick={() => onRequest(userId)}
@@ -712,7 +587,7 @@ function RelationAction({
         </Hint>
       </Button>
       {!isConnected && (
-        <p className="text-center text-2xs text-faint">
+        <p className="text-center text-xs text-faint">
           {t("app.backendUnavailable")}
         </p>
       )}

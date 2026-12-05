@@ -1,7 +1,6 @@
 import { IUser } from "@/types/IUser";
 import { ILocalAccount } from "@/types/Account";
 import { Button } from "@/components/ui/button";
-import { Hint } from "@renderer/components/Hint";
 import { Switch } from "@/components/ui/switch";
 import {
   DropdownMenu,
@@ -79,7 +78,10 @@ export function ProfilePrivacy({
         if (updated) {
           setValue(updated[field] !== false);
           if (field === "publicProfile") {
-            rememberProfileVisibility(user._id, updated.publicProfile !== false);
+            rememberProfileVisibility(
+              user._id,
+              updated.publicProfile !== false,
+            );
           }
         } else {
           setValue(!checked);
@@ -133,19 +135,15 @@ export function ProfilePrivacy({
 
   return (
     <DropdownMenu>
-      <Hint content={t("accountInfo.privacy")}>
-        <DropdownMenuTrigger asChild>
-          <Button variant="secondary" className={className}>
-            <ShieldCheck />
-            <span className="w-full truncate text-center">
-              {t("profile.actions.privacy")}
-            </span>
-          </Button>
-        </DropdownMenuTrigger>
-      </Hint>
-      <DropdownMenuContent align="end" className="w-80 p-3">
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="sm" className={className}>
+          <ShieldCheck />
+          {t("profile.actions.privacy")}
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="max-w-80 min-w-72 p-3">
         <div className="grid gap-3">
-          <p className="text-sm font-medium">{t("accountInfo.privacy")}</p>
+          <p className="text-sm font-semibold">{t("accountInfo.privacy")}</p>
           {rows.map((row) => (
             <div
               className="flex items-center justify-between gap-3"

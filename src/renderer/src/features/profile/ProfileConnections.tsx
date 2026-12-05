@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { toast } from "sonner";
 import { FaDiscord, FaTelegram } from "react-icons/fa";
 import {
@@ -16,8 +16,8 @@ import {
   Link2,
   Loader2,
   Lock,
+  ChevronRight,
   Plug,
-  Settings2,
   TriangleAlert,
   Unlink,
 } from "@/components/icons";
@@ -26,10 +26,13 @@ import { Hint } from "@renderer/components/Hint";
 import { Switch } from "@/components/ui/switch";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 import { INotificationPrefs, IUser } from "@/types/IUser";
 import { networkAtom } from "@renderer/stores/atoms";
 import {
@@ -49,6 +52,7 @@ import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { readOAuthCallback } from "@renderer/features/accounts/authErrors";
 import { formatClock } from "@renderer/utilities/duration";
 import { countFeature } from "@renderer/features/usage/usage";
+import { connectionsRequestedAtom } from "./connectionsRequest";
 
 const api = window.api;
 
@@ -104,6 +108,7 @@ export function ProfileConnections({
   const [error, setError] = useState<RowError | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [isManageOpen, setManageOpen] = useState(false);
+  const [isRequested, setRequested] = useAtom(connectionsRequestedAtom);
 
   const isMountedRef = useRef(true);
   const attemptRef = useRef(0);
@@ -329,6 +334,19 @@ export function ProfileConnections({
     if (fresh?.notifications) setPrefs(fresh.notifications);
   };
 
+  const openManage = () => {
+    setError(null);
+    setManageOpen(true);
+    if (telegram) void refreshPrefs();
+  };
+
+  useEffect(() => {
+    if (!isRequested || !isOwner) return;
+    setRequested(false);
+    setError(null);
+    setManageOpen(true);
+  }, [isRequested, isOwner, setRequested]);
+
   const rows: {
     key: ProviderKey;
     icon: ReactNode;
@@ -382,9 +400,9 @@ export function ProfileConnections({
       <button
         type="button"
         onClick={() => openExternal(`https://discord.com/users/${discordId}`)}
-        className="flex h-9 w-full min-w-0 items-center gap-2 rounded-lg bg-surface-1 px-2.5 text-xs text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
+        className="flex h-9 w-full min-w-0 items-center gap-2 rounded-lg px-2.5 text-sm text-muted-foreground transition-colors hover:bg-row-hover hover:text-foreground"
       >
-        <FaDiscord className="size-3.5 shrink-0" />
+        <FaDiscord className="size-4 shrink-0" />
         <Hint
           content={discordUsername || "Discord"}
           variant="text"
@@ -398,12 +416,6 @@ export function ProfileConnections({
       </button>
     );
   }
-
-  const openManage = () => {
-    setError(null);
-    setManageOpen(true);
-    if (telegram) void refreshPrefs();
-  };
 
   const summaryText = (kind: ConnectionsSummary) => {
     switch (kind) {
@@ -431,17 +443,17 @@ export function ProfileConnections({
       <button
         type="button"
         onClick={openManage}
-        className="flex h-9 w-full min-w-0 items-center gap-2 rounded-lg bg-surface-1 px-2.5 text-xs text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
+        className="flex h-9 w-full min-w-0 items-center gap-2 rounded-lg px-2.5 text-sm text-muted-foreground transition-colors hover:bg-row-hover hover:text-foreground"
       >
         {isMuted ? (
-          <BellOff className="size-3.5 shrink-0 text-warning" />
+          <BellOff className="size-4 shrink-0 text-warning" />
         ) : (
-          <Plug className="size-3.5 shrink-0" />
+          <Plug className="size-4 shrink-0" />
         )}
         <Hint content={summary} variant="text" truncatedOnly>
           <span className="min-w-0 flex-1 truncate text-left">{summary}</span>
         </Hint>
-        <Settings2 className="size-3.5 shrink-0 text-faint" />
+        <ChevronRight className="size-4 shrink-0 text-faint" />
       </button>
 
       <Dialog
@@ -452,20 +464,16 @@ export function ProfileConnections({
         }}
       >
         <DialogContent
+          framed
           aria-describedby={undefined}
-          className="gap-0 overflow-hidden p-0 sm:max-w-md"
+          className="sm:max-w-md"
         >
-          <DialogHeader className="flex-row items-center gap-2 border-b border-border px-4 py-3 pr-12">
-            <Plug className="size-4 shrink-0 text-faint" />
-            <Hint content={t("connections.title")} variant="text" truncatedOnly>
-              <DialogTitle className="min-w-0 flex-1 truncate pr-0 text-sm">
-                {t("connections.title")}
-              </DialogTitle>
-            </Hint>
+          <DialogHeader>
+            <DialogTitle>{t("connections.title")}</DialogTitle>
           </DialogHeader>
 
-          <div className="grid max-h-[70vh] gap-2.5 overflow-y-auto px-4 py-3">
-            <div className="grid gap-1 rounded-xl border border-border bg-surface-2 p-1.5">
+          <DialogBody className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
               {rows.map((row) => {
                 const isLinked = Boolean(row.handle);
                 const isPending = pending?.key === row.key;
@@ -475,50 +483,78 @@ export function ProfileConnections({
                 return (
                   <div
                     key={row.key}
-                    className="grid gap-1.5 rounded-md p-1.5 transition-colors hover:bg-row-hover"
+                    className="flex flex-col gap-2 rounded-xl bg-surface-2 p-3"
                   >
-                    <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="flex min-w-0 items-center gap-3">
                       <span
-                        className={`flex size-8 shrink-0 items-center justify-center rounded-md ${
+                        className={cn(
+                          "flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-3",
                           rowError
-                            ? "bg-surface-1 text-destructive"
+                            ? "text-destructive"
                             : isLinked
-                              ? "bg-surface-3 text-foreground"
-                              : "bg-surface-3 text-faint"
-                        }`}
+                              ? "text-foreground"
+                              : "text-faint",
+                        )}
                       >
                         {row.icon}
                       </span>
 
-                      <span className="grid min-w-0 flex-1 gap-0.5">
-                        <Hint content={row.name} variant="text" truncatedOnly>
-                          <span className="truncate text-sm leading-tight">
-                            {row.name}
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="truncate text-sm font-medium text-foreground">
+                          {row.name}
+                        </span>
+                        {isLinked ? (
+                          <span className="flex min-w-0 items-center gap-1 text-xs text-success">
+                            <BadgeCheck className="size-3.5 shrink-0" />
+                            {row.url ? (
+                              <Hint
+                                content={row.handle}
+                                variant="text"
+                                truncatedOnly
+                              >
+                                <button
+                                  type="button"
+                                  className="min-w-0 truncate hover:underline"
+                                  onClick={() => openExternal(row.url!)}
+                                >
+                                  {row.handle}
+                                </button>
+                              </Hint>
+                            ) : (
+                              <Hint
+                                content={row.handle}
+                                variant="text"
+                                truncatedOnly
+                              >
+                                <span className="truncate">{row.handle}</span>
+                              </Hint>
+                            )}
                           </span>
-                        </Hint>
-                        <Hint
-                          content={row.benefit}
-                          variant="text"
-                          truncatedOnly
-                        >
-                          <span className="truncate text-xs leading-tight text-muted-foreground">
-                            {row.benefit}
-                          </span>
-                        </Hint>
+                        ) : (
+                          <Hint
+                            content={row.benefit}
+                            variant="text"
+                            truncatedOnly
+                          >
+                            <span className="truncate text-xs text-muted-foreground">
+                              {row.benefit}
+                            </span>
+                          </Hint>
+                        )}
                       </span>
 
                       {isPending ? (
                         <Button
                           size="sm"
-                          variant="ghost"
+                          variant="outline"
                           onClick={cancelPending}
                         >
                           {t("common.cancel")}
                         </Button>
                       ) : row.isSignIn && isLinked ? (
                         <Hint content={t("connections.signInProviderHint")}>
-                          <span className="flex shrink-0 items-center gap-1 rounded-md bg-surface-1 px-2 py-1 text-2xs text-muted-foreground">
-                            <Lock className="size-3 shrink-0" />
+                          <span className="flex h-6 shrink-0 items-center gap-1 rounded-md bg-surface-3 px-2 text-xs text-muted-foreground">
+                            <Lock className="size-3.5 shrink-0" />
                             {t("connections.signInProvider")}
                           </span>
                         </Hint>
@@ -540,7 +576,7 @@ export function ProfileConnections({
                       ) : (
                         <Button
                           size="sm"
-                          variant="secondary"
+                          variant="outline"
                           disabled={Boolean(blocker) || Boolean(pending)}
                           onClick={row.onLink}
                         >
@@ -550,49 +586,20 @@ export function ProfileConnections({
                       )}
                     </div>
 
-                    {isLinked && (
-                      <span className="flex min-w-0 items-center gap-1 pl-[42px] text-xs leading-tight text-success">
-                        <BadgeCheck className="size-3 shrink-0" />
-                        {row.url ? (
-                          <Hint
-                            content={row.handle}
-                            variant="text"
-                            truncatedOnly
-                          >
-                            <button
-                              type="button"
-                              className="min-w-0 truncate hover:underline"
-                              onClick={() => openExternal(row.url!)}
-                            >
-                              {row.handle}
-                            </button>
-                          </Hint>
-                        ) : (
-                          <Hint
-                            content={row.handle}
-                            variant="text"
-                            truncatedOnly
-                          >
-                            <span className="truncate">{row.handle}</span>
-                          </Hint>
-                        )}
-                      </span>
-                    )}
-
                     {isPending && (
-                      <div className="grid gap-1.5 rounded-md bg-surface-1 px-2 py-1.5">
-                        <p className="flex items-start gap-1.5 text-2xs leading-4 text-muted-foreground">
-                          <Loader2 className="mt-px size-3 shrink-0 animate-spin" />
+                      <div className="flex min-w-0 flex-col gap-2 rounded-lg bg-surface-3 px-3 py-2">
+                        <p className="flex items-start gap-1.5 text-xs leading-4 text-muted-foreground">
+                          <Loader2 className="size-3.5 shrink-0 animate-spin" />
                           <span className="min-w-0">
                             {row.key === "telegram"
                               ? t("connections.waitingTelegramHint")
                               : t("connections.waitingBrowserHint")}
                           </span>
                         </p>
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-2">
                           <Button
                             size="xs"
-                            variant="ghost"
+                            variant="outline"
                             disabled={!pending?.url}
                             onClick={() =>
                               pending?.url && openExternal(pending.url)
@@ -603,7 +610,7 @@ export function ProfileConnections({
                           </Button>
                           {pending?.deadline ? (
                             <Hint content={t("connections.timeLeft")}>
-                              <span className="ml-auto shrink-0 px-1 font-mono text-2xs tabular-nums text-faint">
+                              <span className="ml-auto shrink-0 text-xs tabular-nums text-faint">
                                 {formatClock(pending.deadline - now)}
                               </span>
                             </Hint>
@@ -613,8 +620,8 @@ export function ProfileConnections({
                     )}
 
                     {rowError && (
-                      <p className="flex items-start gap-1.5 rounded-md border border-destructive/40 bg-surface-1 px-2 py-1.5 text-2xs leading-4 text-destructive">
-                        <TriangleAlert className="mt-px size-3 shrink-0 text-destructive" />
+                      <p className="flex items-start gap-1.5 text-xs leading-4 text-destructive">
+                        <TriangleAlert className="size-3.5 shrink-0" />
                         <span className="min-w-0">{rowError}</span>
                       </p>
                     )}
@@ -624,27 +631,15 @@ export function ProfileConnections({
             </div>
 
             {telegram && (
-              <div className="grid gap-1 rounded-xl border border-border bg-surface-2 p-1.5">
-                <div className="flex min-w-0 items-center gap-2.5 rounded-md px-1.5 py-1.5">
-                  <span className="grid min-w-0 flex-1 gap-0.5">
-                    <Hint
-                      content={t("connections.notificationsTitle")}
-                      variant="text"
-                      truncatedOnly
-                    >
-                      <span className="truncate text-sm leading-tight">
-                        {t("connections.notificationsTitle")}
-                      </span>
-                    </Hint>
-                    <Hint
-                      content={t("connections.notificationsWhen")}
-                      variant="text"
-                      truncatedOnly
-                    >
-                      <span className="truncate text-xs leading-tight text-muted-foreground">
-                        {t("connections.notificationsWhen")}
-                      </span>
-                    </Hint>
+              <section className="flex flex-col gap-1">
+                <div className="flex min-w-0 items-center gap-3 px-1 py-1">
+                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <span className="truncate text-sm font-semibold text-foreground">
+                      {t("connections.notificationsTitle")}
+                    </span>
+                    <span className="truncate text-xs text-muted-foreground">
+                      {t("connections.notificationsWhen")}
+                    </span>
                   </span>
                   <Switch
                     checked={prefs.enabled}
@@ -656,43 +651,53 @@ export function ProfileConnections({
                   />
                 </div>
 
-                {NOTIFICATION_EVENTS.map((event: NotificationEvent) => (
-                  <div
-                    key={event}
-                    className="flex min-w-0 items-center gap-2.5 rounded-md px-1.5 py-1 transition-colors hover:bg-row-hover"
-                  >
-                    <Hint
-                      content={t(`connections.event.${event}`)}
-                      variant="text"
-                      truncatedOnly
+                <div className="flex flex-col rounded-xl bg-surface-2 p-1">
+                  {NOTIFICATION_EVENTS.map((event: NotificationEvent) => (
+                    <label
+                      key={event}
+                      className="flex h-9 min-w-0 items-center gap-3 rounded-lg px-2 transition-colors hover:bg-row-hover"
                     >
-                      <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
+                      <span className="min-w-0 flex-1 truncate text-sm text-foreground">
                         {t(`connections.event.${event}`)}
                       </span>
-                    </Hint>
-                    <Switch
-                      checked={prefs[event]}
-                      disabled={
-                        Boolean(blocker) ||
-                        !prefs.enabled ||
-                        savingPref !== null
-                      }
-                      onCheckedChange={(value) => void togglePref(event, value)}
-                      aria-label={t(`connections.event.${event}`)}
-                    />
-                  </div>
-                ))}
+                      <Switch
+                        checked={prefs[event]}
+                        disabled={
+                          Boolean(blocker) ||
+                          !prefs.enabled ||
+                          savingPref !== null
+                        }
+                        onCheckedChange={(value) =>
+                          void togglePref(event, value)
+                        }
+                        aria-label={t(`connections.event.${event}`)}
+                      />
+                    </label>
+                  ))}
+                </div>
 
-                <p className="px-1.5 pt-0.5 pb-1 text-2xs leading-4 text-faint">
+                <p className="px-1 pt-1 text-xs leading-4 text-faint">
                   {t("connections.notificationsStopHint")}
                 </p>
-              </div>
+              </section>
             )}
 
             {blocker && (
               <p className="text-xs leading-4 text-warning">{blocker}</p>
             )}
-          </div>
+          </DialogBody>
+
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => {
+                cancelPending();
+                setManageOpen(false);
+              }}
+            >
+              {t("common.close")}
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </>

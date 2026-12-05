@@ -2,11 +2,12 @@ import { Suspense, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { UserRound } from "@/components/icons";
+import { RefreshCw, UserRound } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
+  EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
@@ -21,6 +22,7 @@ import {
   loadProfileUser,
 } from "@renderer/features/profile/loadProfileUser";
 import { lazyWithPreload } from "@renderer/utilities/lazyPreload";
+import { PageHeader } from "@renderer/components/layout/PageHeader";
 
 const loadAccountInfo = () =>
   import("@renderer/components/Account/AccountInfo");
@@ -29,20 +31,34 @@ const LazyAccountInfo = lazyWithPreload(loadAccountInfo);
 
 export const preloadProfileScreen = LazyAccountInfo.preload;
 
-function ProfilePlaceholder() {
-  return (
-    <div aria-busy className="flex h-full gap-4">
-      <div className="flex w-72 shrink-0 flex-col items-center gap-3 rounded-xl border border-border bg-card p-4">
-        <Skeleton className="size-20 shrink-0 rounded-full" />
-        <Skeleton className="h-4 w-32 shrink-0 rounded" />
-        <Skeleton className="h-2.5 w-20 shrink-0 rounded" />
-        <Skeleton className="mt-2 h-9 w-full shrink-0 rounded-lg" />
-        <Skeleton className="min-h-0 w-full flex-1 rounded-lg" />
-      </div>
+function ProfileHeader({ isOwn }: { isOwn: boolean }) {
+  const { t } = useTranslation();
 
-      <div className="flex min-h-0 flex-1 flex-col gap-3">
-        <Skeleton className="h-9 w-64 shrink-0 rounded-lg" />
-        <Skeleton className="min-h-0 w-full flex-1 rounded-xl" />
+  return (
+    <PageHeader
+      title={t("shell.nav.profile")}
+      onBack={isOwn ? undefined : () => goBack()}
+    />
+  );
+}
+
+function ProfilePlaceholder({ isOwn }: { isOwn: boolean }) {
+  return (
+    <div aria-busy className="flex h-full min-h-0 flex-col gap-3">
+      <ProfileHeader isOwn={isOwn} />
+      <div className="flex min-h-0 flex-1 gap-4">
+        <div className="flex w-72 shrink-0 flex-col items-center gap-3 rounded-xl bg-surface-2 p-4">
+          <Skeleton className="size-[88px] shrink-0 rounded-xl" />
+          <Skeleton className="h-5 w-32 shrink-0 rounded" />
+          <Skeleton className="h-3 w-20 shrink-0 rounded" />
+          <Skeleton className="mt-2 h-9 w-full shrink-0 rounded-lg" />
+          <Skeleton className="min-h-0 w-full flex-1 rounded-lg" />
+        </div>
+
+        <div className="flex min-h-0 flex-1 flex-col gap-3">
+          <Skeleton className="h-10 w-64 shrink-0 rounded-lg" />
+          <Skeleton className="min-h-0 w-full flex-1 rounded-xl" />
+        </div>
       </div>
     </div>
   );
@@ -72,42 +88,51 @@ export function ProfileScreen({
     queryFn: () => loadProfileUser(userId),
   });
 
-  if (profile.isPending) return <ProfilePlaceholder />;
+  const isOwn = userId === OWN_PROFILE_ID || viewerId === userId;
+
+  if (profile.isPending) return <ProfilePlaceholder isOwn={isOwn} />;
 
   if (profile.isError || !profile.data) {
     const unavailable = isProfileUnavailableError(profile.error);
 
     return (
-      <Empty className="h-full border border-dashed border-border bg-card">
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <UserRound />
-          </EmptyMedia>
-          <EmptyTitle>
-            {unavailable ? t("accountInfo.unavailable") : t("accountInfo.error")}
-          </EmptyTitle>
-          <EmptyDescription>
-            {t("accountInfo.unavailableHint")}
-          </EmptyDescription>
-        </EmptyHeader>
-        <div className="mt-1 flex items-center gap-2">
-          <Button variant="secondary" onClick={() => goBack()}>
-            {t("common.close")}
-          </Button>
-          <Button variant="outline" onClick={() => void profile.refetch()}>
-            {t("common.retry")}
-          </Button>
-        </div>
-      </Empty>
+      <div className="flex h-full min-h-0 flex-col gap-3">
+        <ProfileHeader isOwn={isOwn} />
+        <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <UserRound />
+            </EmptyMedia>
+            <EmptyTitle>
+              {unavailable
+                ? t("accountInfo.unavailable")
+                : t("accountInfo.error")}
+            </EmptyTitle>
+            <EmptyDescription>
+              {t("accountInfo.unavailableHint")}
+            </EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => void profile.refetch()}
+            >
+              <RefreshCw />
+              {t("common.retry")}
+            </Button>
+          </EmptyContent>
+        </Empty>
+      </div>
     );
   }
 
   return (
-    <Suspense fallback={<ProfilePlaceholder />}>
+    <Suspense fallback={<ProfilePlaceholder isOwn={isOwn} />}>
       <LazyAccountInfo
         key={`${userId}:${viewerId ?? ""}`}
         user={profile.data}
-        isOwner={userId === OWN_PROFILE_ID || viewerId === userId}
+        isOwner={isOwn}
         section={parseProfileSection(tab)}
         onUserSynced={(next) => {
           queryClient.setQueryData(profileKey, next);

@@ -223,10 +223,10 @@ export function TransferProgressDialog({
                 setError(null);
               }}
               className={cn(
-                "flex min-w-0 items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                "flex min-w-0 items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                 isActive
-                  ? "border-primary/40 bg-row-selected"
-                  : "border-border bg-surface-2 hover:bg-row-hover",
+                  ? "bg-row-selected"
+                  : "bg-surface-2 hover:bg-surface-3",
               )}
             >
               <AccountHead account={account} size={28} />
@@ -236,15 +236,17 @@ export function TransferProgressDialog({
                     {account.nickname}
                   </span>
                 </Hint>
-                <span className="flex min-w-0 items-center gap-1 text-2xs leading-4 text-muted-foreground">
-                  <ProviderIcon type={account.type} size={10} />
+                <span className="flex min-w-0 items-center gap-1 text-xs leading-4 text-muted-foreground">
+                  <ProviderIcon type={account.type} size={12} />
                   <span className="shrink-0">
                     {providerName(account.type, t)}
                   </span>
                   {stats && (
-                    <span className="truncate tabular-nums text-faint">
-                      · {stats}
-                    </span>
+                    <Hint content={stats} variant="text" truncatedOnly>
+                      <span className="truncate tabular-nums text-faint">
+                        · {stats}
+                      </span>
+                    </Hint>
                   )}
                 </span>
               </span>

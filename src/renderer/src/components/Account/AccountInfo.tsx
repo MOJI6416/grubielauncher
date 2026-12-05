@@ -18,6 +18,9 @@ import {
   schedulePreload,
 } from "@renderer/utilities/lazyPreload";
 import { LazyDialogFallback } from "../LazyDialogFallback";
+import { PageHeader } from "@renderer/components/layout/PageHeader";
+import { goBack } from "@renderer/navigation/navigate";
+import { ProfileActions } from "@renderer/features/profile/ProfileActions";
 import { ProfileIdentityRail } from "@renderer/features/profile/ProfileIdentityRail";
 import { ProfileOverview } from "@renderer/features/profile/ProfileOverview";
 import {
@@ -225,94 +228,108 @@ export default function AccountInfo({
 
   return (
     <>
-      <div className="flex h-full min-h-0 gap-4">
-        <ProfileIdentityRail
-          user={user}
-          isOwner={isOwner}
-          unlockedCount={unlockedCount}
-          totalCount={rows.length}
-          points={isOwner ? ownTotals.points : undefined}
-          rank={rank}
-          onShowSkin={handleShowSkin}
-          isSkinBusy={isSkinBusy}
-          canShowSkin={canUseSkinPreview}
-          accessToken={localAccount?.accessToken}
-          isProfileHidden={
-            !isOwner && isPublicProfileHiddenError(publicProfile.error)
+      <div className="flex h-full min-h-0 flex-col gap-3">
+        <PageHeader
+          title={t("shell.nav.profile")}
+          onBack={isOwner ? undefined : () => goBack()}
+          actions={
+            <ProfileActions
+              user={user}
+              isOwner={isOwner}
+              isProfileHidden={
+                !isOwner && isPublicProfileHiddenError(publicProfile.error)
+              }
+              onShowSkin={handleShowSkin}
+              isSkinBusy={isSkinBusy}
+              canShowSkin={canUseSkinPreview}
+            />
           }
         />
+        <div className="flex min-h-0 flex-1 gap-4">
+          <ProfileIdentityRail
+            user={user}
+            isOwner={isOwner}
+            unlockedCount={unlockedCount}
+            totalCount={rows.length}
+            points={isOwner ? ownTotals.points : undefined}
+            rank={rank}
+            accessToken={localAccount?.accessToken}
+          />
 
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
-          {tabs.length > 1 && (
-            <Tabs
-              value={visibleSection ?? "overview"}
-              onValueChange={(value) =>
-                openSection(
-                  value === "overview" ? null : (value as ProfileSection),
-                )
-              }
-              className="shrink-0 gap-0 border-b border-border"
-            >
-              <TabsList
-                variant="line"
-                aria-label={t("shell.nav.profile")}
-                className="h-9 gap-0 p-0"
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
+            {tabs.length > 1 && (
+              <Tabs
+                value={visibleSection ?? "overview"}
+                onValueChange={(value) =>
+                  openSection(
+                    value === "overview" ? null : (value as ProfileSection),
+                  )
+                }
+                className="shrink-0 gap-0 border-b border-border"
               >
-                {tabs.map((tab) => (
-                  <TabsTrigger
-                    key={tab ?? "overview"}
-                    value={tab ?? "overview"}
-                  >
-                    {t(TAB_LABEL[tab ?? "overview"])}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
-          )}
-
-          <div className="min-h-0 flex-1">
-            {visibleSection === "achievements" ? (
-              <ProfileAchievements
-                rows={rows}
-                isOwner={isOwner}
-                isLoading={isWorldStatsLoading}
-                statsFailed={hasWorldStatsFailed}
-                statsPartial={isWorldStatsPartial}
-                onRetryStats={() => void worldStats.refetch()}
-                totalPlayers={reach.data?.totalUsers ?? null}
-                onProgressTransferred={isOwnerLocal ? onUserSynced : undefined}
-              />
-            ) : visibleSection === "leaderboard" ? (
-              <ProfileLeaderboard
-                user={user}
-                points={ownTotals.points}
-                achievementIds={ownTotals.catalogIds}
-              />
-            ) : visibleSection === "modpacks" ? (
-              isOwner ? (
-                <ProfileModpacks user={user} />
-              ) : (
-                <ProfilePublicModpacks
-                  nickname={user.nickname}
-                  packs={publicPacks}
-                  isLoading={isPublicPacksPending}
-                  isError={publicProfile.isError || !publicProfile.data}
-                  isHidden={isPublicProfileHiddenError(publicProfile.error)}
-                  onRetry={() => void publicProfile.refetch()}
-                />
-              )
-            ) : (
-              <ProfileOverview
-                rows={rows}
-                isOwner={isOwner}
-                worldStats={isOwner ? worldStats.data?.stats : undefined}
-                isWorldLoading={isWorldStatsLoading}
-                worldStatsFailed={hasWorldStatsFailed}
-                worldStatsPartial={isWorldStatsPartial}
-                onRetryWorldStats={() => void worldStats.refetch()}
-                onOpenAchievements={() => openSection("achievements")}
-              />
+                <TabsList
+                  variant="line"
+                  aria-label={t("shell.nav.profile")}
+                  className="h-10 gap-0 p-0"
+                >
+                  {tabs.map((tab) => (
+                    <TabsTrigger
+                      key={tab ?? "overview"}
+                      value={tab ?? "overview"}
+                    >
+                      {t(TAB_LABEL[tab ?? "overview"])}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
+              </Tabs>
             )}
+
+            <div className="min-h-0 flex-1">
+              {visibleSection === "achievements" ? (
+                <ProfileAchievements
+                  rows={rows}
+                  isOwner={isOwner}
+                  isLoading={isWorldStatsLoading}
+                  statsFailed={hasWorldStatsFailed}
+                  statsPartial={isWorldStatsPartial}
+                  onRetryStats={() => void worldStats.refetch()}
+                  totalPlayers={reach.data?.totalUsers ?? null}
+                  onProgressTransferred={
+                    isOwnerLocal ? onUserSynced : undefined
+                  }
+                />
+              ) : visibleSection === "leaderboard" ? (
+                <ProfileLeaderboard
+                  user={user}
+                  points={ownTotals.points}
+                  achievementIds={ownTotals.catalogIds}
+                />
+              ) : visibleSection === "modpacks" ? (
+                isOwner ? (
+                  <ProfileModpacks user={user} />
+                ) : (
+                  <ProfilePublicModpacks
+                    nickname={user.nickname}
+                    packs={publicPacks}
+                    isLoading={isPublicPacksPending}
+                    isError={publicProfile.isError || !publicProfile.data}
+                    isHidden={isPublicProfileHiddenError(publicProfile.error)}
+                    onRetry={() => void publicProfile.refetch()}
+                  />
+                )
+              ) : (
+                <ProfileOverview
+                  rows={rows}
+                  isOwner={isOwner}
+                  worldStats={isOwner ? worldStats.data?.stats : undefined}
+                  isWorldLoading={isWorldStatsLoading}
+                  worldStatsFailed={hasWorldStatsFailed}
+                  worldStatsPartial={isWorldStatsPartial}
+                  onRetryWorldStats={() => void worldStats.refetch()}
+                  onOpenAchievements={() => openSection("achievements")}
+                />
+              )}
+            </div>
           </div>
         </div>
       </div>
