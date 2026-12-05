@@ -573,7 +573,9 @@ export function ContentDetails({
                       onClick={primary.run}
                     >
                       {isBusy ? <Loader2 className="animate-spin" /> : primary.icon}
-                      <span className="truncate">{primary.label}</span>
+                      <Hint content={primary.label} variant="text" truncatedOnly>
+                        <span className="truncate">{primary.label}</span>
+                      </Hint>
                     </Button>
                   </Hint>
                 ) : (
