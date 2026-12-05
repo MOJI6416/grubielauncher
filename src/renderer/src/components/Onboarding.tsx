@@ -313,11 +313,13 @@ export function Onboarding() {
           </DialogBody>
         )}
 
-        <DialogFooter className="items-center sm:justify-between">
+        <DialogFooter
+          className={plan ? "items-center" : "items-center sm:justify-between"}
+        >
           {plan ? (
             <>
               <Button
-                variant="ghost"
+                variant="outline"
                 disabled={data.applying}
                 onClick={data.cancel}
               >
@@ -341,7 +343,7 @@ export function Onboarding() {
               <p className="min-w-0 text-body text-faint">
                 {t("onboarding.skipHint")}
               </p>
-              <Button variant="ghost" onClick={finish}>
+              <Button variant="outline" onClick={finish}>
                 {t("onboarding.skip")}
               </Button>
             </>
