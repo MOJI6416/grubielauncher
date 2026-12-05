@@ -18,9 +18,9 @@
     "multiSentence": 5
   },
   "addVersion": {
-    "chars": 1189,
+    "chars": 992,
     "explanatory": 3,
-    "long": 4,
+    "long": 3,
     "multiSentence": 6
   },
   "agent": {
@@ -36,16 +36,16 @@
     "multiSentence": 2
   },
   "app": {
-    "chars": 1649,
+    "chars": 1361,
     "explanatory": 6,
-    "long": 4,
-    "multiSentence": 7
+    "long": 3,
+    "multiSentence": 5
   },
   "appUpdate": {
-    "chars": 1051,
+    "chars": 847,
     "explanatory": 4,
-    "long": 2,
-    "multiSentence": 3
+    "long": 0,
+    "multiSentence": 0
   },
   "arguments": {
     "chars": 1843,
@@ -54,8 +54,8 @@
     "multiSentence": 3
   },
   "bigMode": {
-    "chars": 132,
-    "explanatory": 1,
+    "chars": 72,
+    "explanatory": 0,
     "long": 0,
     "multiSentence": 0
   },
@@ -90,13 +90,13 @@
     "multiSentence": 2
   },
   "closeChoice": {
-    "chars": 240,
+    "chars": 128,
     "explanatory": 2,
-    "long": 1,
-    "multiSentence": 1
+    "long": 0,
+    "multiSentence": 0
   },
   "common": {
-    "chars": 530,
+    "chars": 552,
     "explanatory": 2,
     "long": 1,
     "multiSentence": 1
@@ -108,16 +108,16 @@
     "multiSentence": 1
   },
   "companion": {
-    "chars": 678,
+    "chars": 647,
     "explanatory": 2,
-    "long": 2,
-    "multiSentence": 2
+    "long": 0,
+    "multiSentence": 0
   },
   "configs": {
-    "chars": 3798,
-    "explanatory": 13,
-    "long": 6,
-    "multiSentence": 9
+    "chars": 2971,
+    "explanatory": 12,
+    "long": 0,
+    "multiSentence": 2
   },
   "connections": {
     "chars": 1058,
@@ -138,16 +138,16 @@
     "multiSentence": 0
   },
   "dataLocation": {
-    "chars": 1440,
+    "chars": 1403,
     "explanatory": 5,
-    "long": 2,
-    "multiSentence": 3
+    "long": 1,
+    "multiSentence": 2
   },
   "deepLinkLaunch": {
-    "chars": 222,
+    "chars": 162,
     "explanatory": 2,
-    "long": 1,
-    "multiSentence": 1
+    "long": 0,
+    "multiSentence": 0
   },
   "diskRoom": {
     "chars": 141,
@@ -162,10 +162,10 @@
     "multiSentence": 0
   },
   "downloadFailures": {
-    "chars": 261,
+    "chars": 221,
     "explanatory": 0,
     "long": 0,
-    "multiSentence": 1
+    "multiSentence": 0
   },
   "downloadProgress": {
     "chars": 212,
@@ -216,13 +216,13 @@
     "multiSentence": 0
   },
   "gamepad": {
-    "chars": 135,
+    "chars": 66,
     "explanatory": 1,
-    "long": 1,
-    "multiSentence": 1
+    "long": 0,
+    "multiSentence": 0
   },
   "groupInvite": {
-    "chars": 201,
+    "chars": 157,
     "explanatory": 1,
     "long": 0,
     "multiSentence": 0
@@ -246,7 +246,7 @@
     "multiSentence": 0
   },
   "installationProgress": {
-    "chars": 1014,
+    "chars": 1009,
     "explanatory": 0,
     "long": 0,
     "multiSentence": 0
@@ -258,10 +258,10 @@
     "multiSentence": 0
   },
   "ipcError": {
-    "chars": 92,
+    "chars": 27,
     "explanatory": 0,
-    "long": 1,
-    "multiSentence": 1
+    "long": 0,
+    "multiSentence": 0
   },
   "jarMods": {
     "chars": 805,
@@ -288,10 +288,10 @@
     "multiSentence": 1
   },
   "launchMemory": {
-    "chars": 239,
+    "chars": 170,
     "explanatory": 1,
-    "long": 1,
-    "multiSentence": 2
+    "long": 0,
+    "multiSentence": 0
   },
   "launchSettings": {
     "chars": 1270,
@@ -372,7 +372,7 @@
     "multiSentence": 1
   },
   "modManager": {
-    "chars": 8850,
+    "chars": 8838,
     "explanatory": 28,
     "long": 0,
     "multiSentence": 12
@@ -480,9 +480,9 @@
     "multiSentence": 0
   },
   "schematics": {
-    "chars": 1914,
+    "chars": 1854,
     "explanatory": 7,
-    "long": 3,
+    "long": 2,
     "multiSentence": 3
   },
   "screenshots": {
@@ -510,10 +510,10 @@
     "multiSentence": 5
   },
   "serverManager": {
-    "chars": 2597,
+    "chars": 2511,
     "explanatory": 8,
     "long": 5,
-    "multiSentence": 13
+    "multiSentence": 12
   },
   "serverSettings": {
     "chars": 397,
@@ -522,10 +522,10 @@
     "multiSentence": 0
   },
   "servers": {
-    "chars": 2942,
-    "explanatory": 9,
-    "long": 1,
-    "multiSentence": 5
+    "chars": 2490,
+    "explanatory": 7,
+    "long": 0,
+    "multiSentence": 1
   },
   "settings": {
     "chars": 11267,
@@ -594,10 +594,10 @@
     "multiSentence": 0
   },
   "taskCenter": {
-    "chars": 836,
-    "explanatory": 6,
-    "long": 2,
-    "multiSentence": 1
+    "chars": 645,
+    "explanatory": 5,
+    "long": 0,
+    "multiSentence": 0
   },
   "theme": {
     "chars": 3689,
@@ -618,13 +618,13 @@
     "multiSentence": 0
   },
   "tray": {
-    "chars": 255,
+    "chars": 247,
     "explanatory": 2,
     "long": 0,
-    "multiSentence": 1
+    "multiSentence": 0
   },
   "trayPopup": {
-    "chars": 142,
+    "chars": 112,
     "explanatory": 0,
     "long": 0,
     "multiSentence": 0
@@ -642,10 +642,10 @@
     "multiSentence": 12
   },
   "versions": {
-    "chars": 9914,
-    "explanatory": 51,
-    "long": 22,
-    "multiSentence": 31
+    "chars": 9735,
+    "explanatory": 50,
+    "long": 21,
+    "multiSentence": 29
   },
   "voice": {
     "chars": 1822,
@@ -654,7 +654,7 @@
     "multiSentence": 1
   },
   "voiceCall": {
-    "chars": 430,
+    "chars": 384,
     "explanatory": 1,
     "long": 0,
     "multiSentence": 0
@@ -666,21 +666,21 @@
     "multiSentence": 2
   },
   "whatsNew": {
-    "chars": 471,
-    "explanatory": 2,
-    "long": 0,
-    "multiSentence": 0
-  },
-  "worldAdvancements": {
-    "chars": 130,
+    "chars": 369,
     "explanatory": 1,
     "long": 0,
     "multiSentence": 0
   },
+  "worldAdvancements": {
+    "chars": 60,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
   "worldBackups": {
-    "chars": 2252,
+    "chars": 1897,
     "explanatory": 3,
-    "long": 6,
+    "long": 1,
     "multiSentence": 7
   },
   "worldCatalog": {
@@ -690,27 +690,27 @@
     "multiSentence": 1
   },
   "worldChunks": {
-    "chars": 5158,
+    "chars": 4858,
     "explanatory": 8,
-    "long": 10,
-    "multiSentence": 13
+    "long": 4,
+    "multiSentence": 10
   },
   "worldStats": {
-    "chars": 264,
+    "chars": 198,
     "explanatory": 1,
     "long": 0,
     "multiSentence": 0
   },
   "worlds": {
-    "chars": 2311,
-    "explanatory": 9,
+    "chars": 2108,
+    "explanatory": 8,
     "long": 0,
     "multiSentence": 5
   },
   "_total": {
-    "chars": 182545,
-    "explanatory": 696,
-    "long": 245,
-    "multiSentence": 401
+    "chars": 178299,
+    "explanatory": 687,
+    "long": 211,
+    "multiSentence": 367
   }
 }
