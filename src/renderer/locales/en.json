@@ -1610,7 +1610,7 @@
     "notificationTitle": "Incoming call",
     "notificationBody": "{{nickname}} is calling you",
     "peerPlaying": "Playing {{version}}",
-    "willLeaveRoom": "You will leave «{{room}}»"
+    "willLeaveRoom": "You will leave “{{room}}”"
   },
   "groupInvite": {
     "title": "Group invitation",
@@ -2338,7 +2338,7 @@
     "overlayToasts": "Notifications over the game",
     "overlayAcceptKey": "Accept key",
     "portable": {
-      "catalogLinks": "The portable version writes nothing to the registry, so «Install» buttons cannot open it",
+      "catalogLinks": "The portable version writes nothing to the registry, so “Install” buttons cannot open it",
       "dataLocation": "The portable version keeps its data in the data folder next to the program",
       "gpu": "The portable version writes nothing to the registry, so Windows picks the graphics card"
     },
@@ -3396,7 +3396,7 @@
         }
       },
       "hint": {
-        "openToLan": "In game press Esc → «Open to LAN» → «Start LAN World».",
+        "openToLan": "In game press Esc → “Open to LAN” → “Start LAN World”.",
         "startGame": "Launch an instance and enter a world.",
         "signIn": "Switch to a signed-in account in the sidebar.",
         "checkInternet": "Check the internet connection and try again.",
@@ -3407,8 +3407,8 @@
       },
       "howTo": {
         "one": "Enter the world you want to share.",
-        "two": "Press Esc and choose «Open to LAN».",
-        "three": "Press «Start LAN World» — the launcher picks it up."
+        "two": "Press Esc and choose “Open to LAN”.",
+        "three": "Press “Start LAN World” — the launcher picks it up."
       },
       "access": {
         "title": "Who can join",
@@ -3592,7 +3592,7 @@
     "catalogTake": "Add to my skins",
     "catalogImported": "Skin added to your collection",
     "importedNotShown": "The skin was added, but the wardrobe did not refresh",
-    "importedNotShownHint": "The skin is saved — open «My skins» and press «Retry».",
+    "importedNotShownHint": "The skin is saved — open “My skins” and press “Retry”.",
     "source_all": "All",
     "source_official": "Official",
     "source_community": "Community",
@@ -3685,7 +3685,7 @@
     "openFolder": "Open the folder",
     "deleteCape": "Delete cape",
     "deleteError": "Could not delete",
-    "deleteConfirm": "Delete «{{name}}» and its texture from the launcher?",
+    "deleteConfirm": "Delete “{{name}}” and its texture from the launcher?",
     "renameTaken": "A skin with this name already exists",
     "imported": "Added to your wardrobe",
     "loadErrorTitle": "Skins are unavailable",
@@ -4594,7 +4594,7 @@
     "unavailable": "The board needs a connection to Grubie Launcher services",
     "yourPlace": "Your place: {{rank}}",
     "yourPlaceOutside": "Your place: {{rank}} · {{points}} points",
-    "hiddenFromBoard": "Hidden from the board — turn on «Global leaderboard» in Public visibility",
+    "hiddenFromBoard": "Hidden from the board — turn on “Global leaderboard” in Public visibility",
     "noPointsYet": "The first achievement puts you on the board",
     "outsideTop": "You are outside the top 100 or hidden from the public board",
     "friendsPlace": "Your place among friends: {{rank}} of {{total}}"
@@ -4713,7 +4713,7 @@
     "notListedHint": "The pack is not in the public catalog: it is private or was removed for inactivity",
     "downloads": "Downloads",
     "helpTitle": "How publishing works",
-    "helpStep1": "Open an instance and use «Share» to publish it",
+    "helpStep1": "Open an instance and use “Share” to publish it",
     "helpStep2": "The link shows up here and in the public catalog",
     "helpStep3": "A pack with no updates for 30 days leaves the catalog",
     "notPublished": "Not published yet",
@@ -6215,7 +6215,7 @@
     "minimize": "Move to tasks",
     "cancelInstall": "Cancel install",
     "cancellingInstall": "Cancelling…",
-    "queuedBehind": "Queued behind «{{name}}»",
+    "queuedBehind": "Queued behind “{{name}}”",
     "loaderNeedsBackend": "The Grubie server is unavailable",
     "similar": "You have: {{names}}",
     "ownPacks": "Your published packs",

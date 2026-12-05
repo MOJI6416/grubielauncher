@@ -2338,7 +2338,7 @@
     "overlayToasts": "Benachrichtigungen über dem Spiel",
     "overlayAcceptKey": "Taste „Annehmen“",
     "portable": {
-      "catalogLinks": "Die portable Version schreibt nichts in die Registry, daher öffnen «Install»-Schaltflächen sie nicht",
+      "catalogLinks": "Die portable Version schreibt nichts in die Registry, daher öffnen „Install“-Schaltflächen sie nicht",
       "dataLocation": "Die portable Version speichert ihre Daten im Ordner data neben dem Programm",
       "gpu": "Die portable Version schreibt nichts in die Registry, daher wählt Windows die Grafikkarte"
     },

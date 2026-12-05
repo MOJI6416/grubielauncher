@@ -2362,7 +2362,7 @@
     "overlayToasts": "Notificações sobre o jogo",
     "overlayAcceptKey": "Tecla “Aceitar”",
     "portable": {
-      "catalogLinks": "A versão portátil não grava no registro, então os botões «Install» não conseguem abri-la",
+      "catalogLinks": "A versão portátil não grava no registro, então os botões “Install” não conseguem abri-la",
       "dataLocation": "A versão portátil guarda os dados na pasta data ao lado do programa",
       "gpu": "A versão portátil não grava no registro, então o Windows escolhe a placa de vídeo"
     },

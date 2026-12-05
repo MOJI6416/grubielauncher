@@ -2383,7 +2383,7 @@
     "overlayToasts": "Powiadomienia nad grą",
     "overlayAcceptKey": "Klawisz „Akceptuj”",
     "portable": {
-      "catalogLinks": "Wersja przenośna nie zapisuje w rejestrze, więc przyciski «Install» jej nie otworzą",
+      "catalogLinks": "Wersja przenośna nie zapisuje w rejestrze, więc przyciski „Install” jej nie otworzą",
       "dataLocation": "Wersja przenośna trzyma dane w folderze data obok programu",
       "gpu": "Wersja przenośna nie zapisuje w rejestrze, więc kartę graficzną wybiera Windows"
     },

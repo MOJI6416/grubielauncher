@@ -1064,7 +1064,7 @@
     "dropReadOnly": "Bu kurulum değiştirilemez; dosyalar eklenmedi",
     "runningLocked": "Modları oyun kapandıktan sonra değiştirebilirsiniz",
     "categoriesExplain": "Kategoriler Modrinth ve CurseForge'dan gelir",
-    "openWorlds": "«Dünyalar»ı aç",
+    "openWorlds": "“Dünyalar”ı aç",
     "count": {
       "mod_one": "{{count}} mod",
       "mod_other": "{{count}} mod",
@@ -1131,8 +1131,8 @@
     },
     "modpackDownloadFailed": "Mod paketi indirilemedi",
     "modpackDownloadFailedHint": "{{source}} mod paketi arşivini göndermedi — bağlantınızı kontrol edip tekrar deneyin.",
-    "worldsTabFiles": "Dünyalar ve veri paketleri «Dünyalar» sekmesinden kurulur",
-    "worldsTabLink": "{{type}}: «Dünyalar» sekmesinden kurulur",
+    "worldsTabFiles": "Dünyalar ve veri paketleri “Dünyalar” sekmesinden kurulur",
+    "worldsTabLink": "{{type}}: “Dünyalar” sekmesinden kurulur",
     "conflict": {
       "title": "Tek sürüm tut",
       "text": "Diğer sürümler “Son silinenler” bölümüne gider.",
@@ -1610,7 +1610,7 @@
     "notificationTitle": "Gelen arama",
     "notificationBody": "{{nickname}} sizi arıyor",
     "peerPlaying": "{{version}} oynuyor",
-    "willLeaveRoom": "«{{room}}» odasından ayrılacaksınız"
+    "willLeaveRoom": "“{{room}}” odasından ayrılacaksınız"
   },
   "groupInvite": {
     "title": "Grup daveti",
@@ -2338,7 +2338,7 @@
     "overlayToasts": "Oyun üstünde bildirimler",
     "overlayAcceptKey": "“Kabul et” tuşu",
     "portable": {
-      "catalogLinks": "Taşınabilir sürüm kayıt defterine yazmaz, bu yüzden «Install» düğmeleri onu açamaz",
+      "catalogLinks": "Taşınabilir sürüm kayıt defterine yazmaz, bu yüzden “Install” düğmeleri onu açamaz",
       "dataLocation": "Taşınabilir sürüm verilerini programın yanındaki data klasöründe tutar",
       "gpu": "Taşınabilir sürüm kayıt defterine yazmaz, bu yüzden ekran kartını Windows seçer"
     },
@@ -2676,7 +2676,7 @@
       "body": "Kaydedilmedi: {{kinds}} — oyun bu değişikliklerle açılacak.",
       "saveAndPlay": "Kaydet ve oyna"
     },
-    "renamed": "Kurulumun adı «{{name}}» olarak değiştirildi",
+    "renamed": "Kurulumun adı “{{name}}” olarak değiştirildi",
     "renameApply": "Yeniden adlandır",
     "overview": {
       "attention": "İlgilenmen gerekenler",
@@ -3396,7 +3396,7 @@
         }
       },
       "hint": {
-        "openToLan": "Oyunda Esc → «Yerel Ağda Paylaş» → «Yerel Ağ Dünyası Başlat» seçin.",
+        "openToLan": "Oyunda Esc → “Yerel Ağda Paylaş” → “Yerel Ağ Dünyası Başlat” seçin.",
         "startGame": "Bir kurulum başlatıp bir dünyaya girin.",
         "signIn": "Kenar çubuğundan giriş yapılmış bir hesaba geçin.",
         "checkInternet": "İnternet bağlantısını kontrol edip tekrar deneyin.",
@@ -3407,8 +3407,8 @@
       },
       "howTo": {
         "one": "Paylaşmak istediğiniz dünyaya girin.",
-        "two": "Esc’ye basın ve «Yerel Ağda Paylaş»ı seçin.",
-        "three": "«Yerel Ağ Dünyası Başlat»a basın — başlatıcı onu algılar."
+        "two": "Esc’ye basın ve “Yerel Ağda Paylaş”ı seçin.",
+        "three": "“Yerel Ağ Dünyası Başlat”a basın — başlatıcı onu algılar."
       },
       "access": {
         "title": "Kimler katılabilir",
@@ -3592,7 +3592,7 @@
     "catalogTake": "Skinlerime ekle",
     "catalogImported": "Skin koleksiyonunuza eklendi",
     "importedNotShown": "Skin eklendi, ancak gardırop yenilenmedi",
-    "importedNotShownHint": "Skin kaydedildi — «Skinlerim»i açıp «Yeniden dene»ye basın.",
+    "importedNotShownHint": "Skin kaydedildi — “Skinlerim”i açıp “Yeniden dene”ye basın.",
     "source_all": "Tümü",
     "source_official": "Resmî",
     "source_community": "Topluluk",
@@ -4594,7 +4594,7 @@
     "unavailable": "Sıralama için Grubie Launcher hizmetlerine bağlantı gerekir",
     "yourPlace": "Sıranız: {{rank}}",
     "yourPlaceOutside": "Sıranız: {{rank}} · {{points}} puan",
-    "hiddenFromBoard": "Sıralamada gizlisiniz — Herkese açık görünürlük bölümünden «Genel sıralama»yı açın",
+    "hiddenFromBoard": "Sıralamada gizlisiniz — Herkese açık görünürlük bölümünden “Genel sıralama”yı açın",
     "noPointsYet": "İlk başarım sizi sıralamaya sokar",
     "outsideTop": "İlk 100’ün dışındasınız veya herkese açık sıralamada gizlisiniz",
     "friendsPlace": "Arkadaşlar arasındaki sıranız: {{total}} kişiden {{rank}}"
@@ -4713,7 +4713,7 @@
     "notListedHint": "Paket herkese açık katalogda değil: özel veya hareketsizlik nedeniyle kaldırıldı",
     "downloads": "İndirmeler",
     "helpTitle": "Yayımlama nasıl çalışır",
-    "helpStep1": "Bir kurulumu açın ve yayımlamak için «Paylaş»ı kullanın",
+    "helpStep1": "Bir kurulumu açın ve yayımlamak için “Paylaş”ı kullanın",
     "helpStep2": "Bağlantı burada ve herkese açık katalogda görünür",
     "helpStep3": "30 gün boyunca güncellenmeyen paket katalogdan çıkar",
     "notPublished": "Henüz yayımlanmadı",
@@ -6215,7 +6215,7 @@
     "minimize": "Görevlere taşı",
     "cancelInstall": "Kurulumu iptal et",
     "cancellingInstall": "İptal ediliyor…",
-    "queuedBehind": "«{{name}}» arkasında sırada",
+    "queuedBehind": "“{{name}}” arkasında sırada",
     "loaderNeedsBackend": "Grubie sunucusu kullanılamıyor",
     "similar": "Zaten var: {{names}}",
     "ownPacks": "Yayımladığınız paketler",
