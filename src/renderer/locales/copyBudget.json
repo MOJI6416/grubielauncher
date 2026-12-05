@@ -18,7 +18,7 @@
     "multiSentence": 0
   },
   "addVersion": {
-    "chars": 1024,
+    "chars": 1016,
     "explanatory": 3,
     "long": 1,
     "multiSentence": 0
@@ -390,7 +390,7 @@
     "multiSentence": 0
   },
   "modpack": {
-    "chars": 3379,
+    "chars": 3364,
     "explanatory": 11,
     "long": 0,
     "multiSentence": 0
@@ -414,8 +414,8 @@
     "multiSentence": 0
   },
   "newInstance": {
-    "chars": 3039,
-    "explanatory": 9,
+    "chars": 2941,
+    "explanatory": 8,
     "long": 0,
     "multiSentence": 0
   },
@@ -528,13 +528,13 @@
     "multiSentence": 5
   },
   "settings": {
-    "chars": 11105,
+    "chars": 11097,
     "explanatory": 39,
     "long": 0,
     "multiSentence": 0
   },
   "share": {
-    "chars": 7819,
+    "chars": 7817,
     "explanatory": 28,
     "long": 0,
     "multiSentence": 0
@@ -708,8 +708,8 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 174443,
-    "explanatory": 696,
+    "chars": 174312,
+    "explanatory": 695,
     "long": 60,
     "multiSentence": 89
   }
