@@ -1,0 +1,267 @@
+{
+  "app": {
+    "backdropBlur": 1,
+    "borderDashed": 1
+  },
+  "assets": {
+    "gradient": 19
+  },
+  "components": {
+    "uppercase": 10,
+    "tracking": 12,
+    "fontMono": 34,
+    "gradient": 2,
+    "backdropBlur": 2,
+    "borderDashed": 5,
+    "microText": 11
+  },
+  "components/ui": {
+    "tracking": 1,
+    "microText": 1
+  },
+  "features/accounts": {
+    "uppercase": 1,
+    "tracking": 2,
+    "fontMono": 8,
+    "bigRadius": 5,
+    "microText": 2
+  },
+  "features/agent": {
+    "uppercase": 4,
+    "tracking": 4,
+    "fontMono": 20,
+    "borderDashed": 2,
+    "microText": 26
+  },
+  "features/bigMode": {
+    "tracking": 2,
+    "fontMono": 5,
+    "bigRadius": 8
+  },
+  "features/bisect": {
+    "uppercase": 1,
+    "tracking": 1,
+    "fontMono": 2,
+    "microText": 1
+  },
+  "features/catalogInstall": {
+    "fontMono": 1,
+    "borderDashed": 2
+  },
+  "features/community": {
+    "fontMono": 6,
+    "microText": 3
+  },
+  "features/configs": {
+    "uppercase": 1,
+    "tracking": 2,
+    "fontMono": 30,
+    "borderDashed": 1,
+    "microText": 17
+  },
+  "features/dataLocation": {
+    "fontMono": 3
+  },
+  "features/editMenu": {
+    "fontMono": 1
+  },
+  "features/friends": {
+    "uppercase": 10,
+    "tracking": 11,
+    "fontMono": 18,
+    "backdropBlur": 1,
+    "borderDashed": 1,
+    "microText": 25
+  },
+  "features/install": {
+    "uppercase": 1,
+    "tracking": 1,
+    "fontMono": 11,
+    "microText": 7
+  },
+  "features/instances": {
+    "uppercase": 6,
+    "tracking": 7,
+    "fontMono": 46,
+    "bigRadius": 1,
+    "gradient": 2,
+    "borderDashed": 2,
+    "microText": 15
+  },
+  "features/java": {
+    "fontMono": 6,
+    "microText": 2,
+    "settingDescription": 2
+  },
+  "features/launch": {
+    "fontMono": 1
+  },
+  "features/launcherImport": {
+    "fontMono": 3,
+    "borderDashed": 1
+  },
+  "features/logoPicker": {
+    "microText": 1
+  },
+  "features/logs": {
+    "uppercase": 1,
+    "tracking": 1,
+    "fontMono": 8,
+    "borderDashed": 1,
+    "microText": 8
+  },
+  "features/modSets": {
+    "fontMono": 1,
+    "borderDashed": 1
+  },
+  "features/modpack": {
+    "uppercase": 1,
+    "tracking": 1,
+    "fontMono": 14,
+    "microText": 5
+  },
+  "features/mods": {
+    "uppercase": 2,
+    "tracking": 1,
+    "fontMono": 17,
+    "borderDashed": 6,
+    "microText": 15
+  },
+  "features/newInstance": {
+    "uppercase": 10,
+    "tracking": 9,
+    "fontMono": 37,
+    "bigRadius": 1,
+    "borderDashed": 3,
+    "microText": 23
+  },
+  "features/news": {
+    "uppercase": 5,
+    "tracking": 5,
+    "fontMono": 3,
+    "gradient": 3,
+    "borderDashed": 1,
+    "microText": 10
+  },
+  "features/optifine": {
+    "uppercase": 2,
+    "tracking": 1,
+    "fontMono": 4
+  },
+  "features/overlay": {
+    "fontMono": 1,
+    "settingDescription": 1
+  },
+  "features/packAuthor": {
+    "uppercase": 2,
+    "tracking": 1,
+    "fontMono": 2,
+    "borderDashed": 1,
+    "microText": 5
+  },
+  "features/port": {
+    "fontMono": 1
+  },
+  "features/profile": {
+    "fontMono": 23,
+    "borderDashed": 1,
+    "microText": 12
+  },
+  "features/screenshots": {
+    "uppercase": 1,
+    "tracking": 1,
+    "fontMono": 2,
+    "gradient": 1,
+    "borderDashed": 1,
+    "microText": 2
+  },
+  "features/servers": {
+    "fontMono": 39,
+    "borderDashed": 1,
+    "microText": 10
+  },
+  "features/settings": {
+    "uppercase": 7,
+    "tracking": 8,
+    "fontMono": 29,
+    "microText": 12,
+    "settingDescription": 61
+  },
+  "features/share": {
+    "uppercase": 1,
+    "tracking": 1,
+    "fontMono": 18,
+    "bigRadius": 1,
+    "microText": 5
+  },
+  "features/sharedSettings": {
+    "settingDescription": 2
+  },
+  "features/skins": {
+    "fontMono": 7,
+    "backdropBlur": 1,
+    "borderDashed": 3,
+    "microText": 6
+  },
+  "features/support": {
+    "tracking": 1,
+    "fontMono": 1
+  },
+  "features/theme": {
+    "uppercase": 2,
+    "tracking": 1,
+    "fontMono": 6,
+    "backdropBlur": 1,
+    "microText": 3
+  },
+  "features/tray": {
+    "uppercase": 1,
+    "tracking": 1,
+    "fontMono": 2,
+    "microText": 1
+  },
+  "features/voice": {
+    "uppercase": 4,
+    "tracking": 7,
+    "fontMono": 17,
+    "microText": 11
+  },
+  "features/worlds": {
+    "uppercase": 8,
+    "tracking": 8,
+    "fontMono": 39,
+    "borderDashed": 12,
+    "microText": 53
+  },
+  "screens/chunks": {
+    "borderDashed": 1
+  },
+  "screens/instance": {
+    "microText": 4
+  },
+  "screens/news": {
+    "borderDashed": 2
+  },
+  "screens/people": {
+    "fontMono": 2,
+    "microText": 1
+  },
+  "screens/profile": {
+    "borderDashed": 1
+  },
+  "screens/settings": {
+    "fontMono": 2,
+    "microText": 1
+  },
+  "_total": {
+    "uppercase": 81,
+    "tracking": 90,
+    "fontMono": 470,
+    "bigRadius": 16,
+    "gradient": 27,
+    "backdropBlur": 6,
+    "borderDashed": 50,
+    "microText": 298,
+    "settingDescription": 66
+  }
+}

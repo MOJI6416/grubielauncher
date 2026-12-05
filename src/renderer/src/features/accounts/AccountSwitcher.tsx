@@ -292,7 +292,7 @@ export function AccountSwitcher({
                   <span className="truncate leading-4">{account.nickname}</span>
                 </Hint>
                 {isAmbiguousNickname(account, duplicates) && (
-                  <span className="flex items-center gap-1 text-3xs leading-3 text-faint">
+                  <span className="flex items-center gap-1 text-xs leading-4 text-faint">
                     <ProviderIcon type={account.type} size={9} />
                     {providerName(account.type, t)}
                   </span>
@@ -302,7 +302,7 @@ export function AccountSwitcher({
               <SessionDot state={session.state} className="ring-popover" />
 
               {shortcutIndex < 9 && (
-                <kbd className="shrink-0 font-mono text-3xs text-faint">
+                <kbd className="shrink-0 text-xs text-faint">
                   {MOD_KEY} {shortcutIndex + 1}
                 </kbd>
               )}
@@ -321,7 +321,7 @@ export function AccountSwitcher({
           <Settings2 />
           {t("accounts.manage")}
           {broken > 0 && (
-            <span className="ml-auto font-mono text-3xs text-destructive">
+            <span className="ml-auto text-xs text-destructive tabular-nums">
               {broken}
             </span>
           )}
@@ -334,7 +334,7 @@ export function AccountSwitcher({
           <UserPlus />
           {t("accounts.addAccount")}
           {isRunning && (
-            <span className="ml-auto text-3xs text-faint">
+            <span className="ml-auto text-xs text-faint">
               {t("shell.palette.blockedRunning")}
             </span>
           )}

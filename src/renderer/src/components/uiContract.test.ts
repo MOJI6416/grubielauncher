@@ -2,6 +2,13 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
+import {
+  areaOf,
+  countMetrics,
+  measureUi,
+  overBudget,
+} from "../../../../scripts/ui-metrics.mjs";
+import uiBudget from "./uiBudget.json";
 
 const RENDERER = resolve(__dirname, "..");
 const UI = resolve(__dirname, "../../../components");
@@ -197,6 +204,55 @@ describe("ui contract", () => {
       (finding) => `${finding.rule} (${finding.where})`,
     );
     expect(findings).toEqual([]);
+  });
+
+  it("keeps the 3.0 decor budget from growing", () => {
+    const lines = overBudget(measureUi(), uiBudget).map(
+      (item: { area: string; metric: string; current: number; budget: number }) =>
+        `${item.area}: ${item.metric} is ${item.current}, budget ${item.budget}`,
+    );
+
+    expect(
+      lines,
+      "Caps, tracking, mono, big radii, gradients, blur, dashed borders, micro text or SettingRow descriptions grew past uiBudget.json. Remove them, or if a wave lowered the numbers, run `node scripts/ui-audit.mjs --write-budget`.",
+    ).toEqual([]);
+  });
+
+  it("counts decor tokens and SettingRow descriptions", () => {
+    const counts = countMetrics(
+      [
+        '<span className="text-3xs uppercase tracking-[0.09em] font-mono rounded-2xl" />',
+        '<div className="bg-gradient-to-r backdrop-blur-sm border-dashed text-4xs" />',
+        '<SettingRow title="A" onReset={() => reset()} description={t("x")} />',
+        '<SettingRow title="B" hint="h"><Child description="d" /></SettingRow>',
+        "toUpperCase() font-mono-ish rounded-xl text-2xs",
+      ].join("\n"),
+    );
+
+    expect(counts).toEqual({
+      uppercase: 1,
+      tracking: 1,
+      fontMono: 1,
+      bigRadius: 1,
+      gradient: 1,
+      backdropBlur: 1,
+      borderDashed: 1,
+      microText: 2,
+      settingDescription: 1,
+    });
+  });
+
+  it("groups files by feature and screen", () => {
+    expect(areaOf("src/renderer/src/features/instances/HomeHero.tsx")).toBe(
+      "features/instances",
+    );
+    expect(areaOf("src/renderer/src/shell/TopBar.tsx")).toBe("shell");
+    expect(areaOf("src/components/ui/button.tsx")).toBe("components/ui");
+    expect(areaOf("src/renderer/src/App.tsx")).toBe("root");
+  });
+
+  it("brings back none of the removed decor", () => {
+    expect(measureUi().forbidden).toEqual([]);
   });
 
   it("leaves toast colours to the Toaster", () => {

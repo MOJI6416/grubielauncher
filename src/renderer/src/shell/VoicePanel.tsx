@@ -237,7 +237,7 @@ function VoiceMiniPanel({ session }: { session: IVoiceSessionState }) {
         <Hint content={statusText} variant="text" side="right" truncatedOnly>
           <span
             className={cn(
-              "min-w-0 flex-1 truncate text-2xs font-semibold tracking-[0.06em] uppercase",
+              "min-w-0 flex-1 truncate text-xs font-medium",
               tone === "live" ? "text-success" : "text-warning",
             )}
           >
@@ -246,7 +246,7 @@ function VoiceMiniPanel({ session }: { session: IVoiceSessionState }) {
         </Hint>
 
         {isLive && session.connectedAt > 0 && (
-          <span className="shrink-0 font-mono text-3xs whitespace-nowrap tabular-nums text-faint">
+          <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
             {formatClock(now - session.connectedAt)}
           </span>
         )}
@@ -260,7 +260,7 @@ function VoiceMiniPanel({ session }: { session: IVoiceSessionState }) {
         >
           <Headphones className="size-3.5 shrink-0 text-faint" />
           <Hint content={roomTitle} variant="text" side="right" truncatedOnly>
-            <span className="min-w-0 flex-1 truncate text-[0.8rem] leading-4">
+            <span className="min-w-0 flex-1 truncate text-body leading-4">
               {roomTitle}
             </span>
           </Hint>
@@ -283,7 +283,7 @@ function VoiceMiniPanel({ session }: { session: IVoiceSessionState }) {
                   className="flex h-5 shrink-0 items-center gap-1 rounded-md px-1 text-faint transition-colors hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                   <Users className="size-3" />
-                  <span className="font-mono text-3xs tabular-nums">
+                  <span className="text-xs tabular-nums">
                     {session.participants.length}
                   </span>
                   <ChevronsUpDown className="size-2.5" />
@@ -299,7 +299,7 @@ function VoiceMiniPanel({ session }: { session: IVoiceSessionState }) {
                   >
                     <span
                       className={cn(
-                        "flex size-5 shrink-0 items-center justify-center rounded-full text-4xs font-medium",
+                        "flex size-5 shrink-0 items-center justify-center rounded-full text-2xs font-medium",
                         participant.isSpeaking && !participant.isMuted
                           ? "bg-success/20 text-success"
                           : "bg-surface-3 text-faint",
@@ -333,7 +333,7 @@ function VoiceMiniPanel({ session }: { session: IVoiceSessionState }) {
         {deafenButton}
 
         <Hint content={footerText} variant="text" side="right" truncatedOnly>
-          <span className="min-w-0 flex-1 truncate px-0.5 text-3xs text-faint">
+          <span className="min-w-0 flex-1 truncate px-0.5 text-xs text-faint">
             {footerText}
           </span>
         </Hint>

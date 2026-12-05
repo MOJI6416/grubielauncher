@@ -80,7 +80,7 @@ export function PopularModpacks({ className }: { className?: string }) {
 
   return (
     <div className={cn("flex w-full max-w-2xl flex-col gap-2", className)}>
-      <span className="flex items-center gap-1.5 text-3xs font-semibold tracking-[0.09em] text-faint uppercase">
+      <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
         {t("home.popular.title")}
         <ContentProviderIcon provider={Provider.MODRINTH} className="size-3" />
       </span>
@@ -133,7 +133,7 @@ export function PopularModpacks({ className }: { className?: string }) {
                         {project.title}
                       </span>
                       {downloads && (
-                        <span className="flex items-center gap-1 font-mono text-2xs text-faint tabular-nums">
+                        <span className="flex items-center gap-1 text-xs text-faint tabular-nums">
                           <Download className="size-3 shrink-0" />
                           {downloads}
                         </span>
