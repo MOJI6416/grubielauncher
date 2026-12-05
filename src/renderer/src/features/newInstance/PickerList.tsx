@@ -71,16 +71,16 @@ export function PickerList({
   return (
     <section
       className={cn(
-        "flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface-1",
+        "flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-surface-2",
         isDisabled && "opacity-60",
       )}
     >
-      <header className="flex h-9 shrink-0 items-center gap-2 border-b border-border pr-1.5 pl-2.5">
-        <span className="shrink-0 text-2xs font-semibold tracking-[0.08em] text-faint uppercase">
+      <header className="flex h-10 shrink-0 items-center gap-2 pr-2 pl-3">
+        <span className="shrink-0 text-sm font-semibold text-foreground">
           {label}
         </span>
         {typeof total === "number" && total > 0 && (
-          <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
+          <span className="shrink-0 text-xs text-faint tabular-nums">
             {total}
           </span>
         )}
@@ -88,20 +88,20 @@ export function PickerList({
           <Loader2 className="size-3.5 shrink-0 animate-spin text-faint" />
         )}
         <div className="relative ml-auto min-w-0 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2 size-3 -translate-y-1/2 text-faint" />
+          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
           <input
             value={query}
             disabled={isDisabled}
             aria-label={`${label}: ${t("common.search")}`}
             placeholder={t("common.search")}
             onChange={(event) => onQueryChange(event.target.value)}
-            className="h-6 w-full min-w-0 rounded-md bg-surface-2 pr-2 pl-6 font-mono text-2xs text-foreground placeholder:font-sans placeholder:text-faint focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed"
+            className="h-7 w-full min-w-0 rounded-md bg-surface-3 pr-2 pl-8 text-xs text-foreground placeholder:text-faint focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed"
           />
         </div>
       </header>
 
       {filters && (
-        <div className="flex shrink-0 items-center gap-1 border-b border-border px-1.5 py-1.5">
+        <div className="flex shrink-0 items-center gap-1 px-2 pb-1.5">
           {filters}
         </div>
       )}
@@ -114,7 +114,7 @@ export function PickerList({
           <ListSkeleton rows={10} rowClassName="h-7.5" iconClassName="hidden" />
         ) : items.length === 0 ? (
           <Empty className="h-full gap-2 p-4">
-            <EmptyDescription className="text-xs">{emptyText}</EmptyDescription>
+            <EmptyDescription>{emptyText}</EmptyDescription>
             {emptyAction}
           </Empty>
         ) : (
@@ -158,7 +158,7 @@ export function PickerList({
                   {item.badge && (
                     <span
                       className={cn(
-                        "shrink-0 rounded px-1 py-px text-3xs leading-4",
+                        "shrink-0 rounded-md px-1.5 py-px text-xs",
                         item.tone === "warning"
                           ? "bg-warning/15 text-warning"
                           : "bg-surface-3 text-faint",
@@ -171,7 +171,7 @@ export function PickerList({
                   {item.meta && (
                     <span
                       className={cn(
-                        "ml-auto shrink-0 text-3xs tabular-nums",
+                        "ml-auto shrink-0 text-xs tabular-nums",
                         item.metaTone === "warning"
                           ? "text-warning"
                           : "text-faint",
