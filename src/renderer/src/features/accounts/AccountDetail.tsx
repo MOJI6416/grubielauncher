@@ -338,7 +338,7 @@ export function AccountDetail({
 
       <section className="grid gap-2">
         <h3 className="text-sm font-semibold">{t("accounts.capabilities")}</h3>
-        <div className="grid grid-cols-3 gap-x-4 gap-y-1">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-1">
           {providerFeatures(account.type).map((feature) => (
             <span
               key={feature.key}
