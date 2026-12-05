@@ -9,13 +9,9 @@
   "components": {
     "uppercase": 3,
     "tracking": 4,
-    "fontMono": 21,
+    "fontMono": 18,
     "gradient": 2,
     "microText": 3
-  },
-  "components/ui": {
-    "tracking": 1,
-    "microText": 1
   },
   "features/accounts": {
     "fontMono": 1
@@ -42,10 +38,7 @@
     "microText": 17
   },
   "features/dataLocation": {
-    "fontMono": 3
-  },
-  "features/editMenu": {
-    "fontMono": 1
+    "fontMono": 2
   },
   "features/friends": {
     "fontMono": 2
@@ -67,9 +60,6 @@
   },
   "features/launcherImport": {
     "fontMono": 1
-  },
-  "features/logoPicker": {
-    "microText": 1
   },
   "features/logs": {
     "fontMono": 3
@@ -129,13 +119,13 @@
   },
   "_total": {
     "uppercase": 14,
-    "tracking": 19,
-    "fontMono": 202,
+    "tracking": 18,
+    "fontMono": 197,
     "bigRadius": 8,
     "gradient": 21,
     "backdropBlur": 1,
     "borderDashed": 15,
-    "microText": 89,
+    "microText": 87,
     "settingDescription": 0
   }
 }
