@@ -94,11 +94,20 @@ function changeText(
     case "modsRemoved":
       return `${t(`${key}.modsRemoved`, { count: change.count })}: ${change.titles.join(", ")}${change.count > change.titles.length ? "…" : ""}`;
     case "memory":
-      return t(`${key}.memory`, { from: memory(change.from), to: memory(change.to) });
+      return t(`${key}.memory`, {
+        from: memory(change.from),
+        to: memory(change.to),
+      });
     case "java":
-      return t(`${key}.java`, { from: change.from ?? "?", to: change.to ?? "?" });
+      return t(`${key}.java`, {
+        from: change.from ?? "?",
+        to: change.to ?? "?",
+      });
     case "loader":
-      return t(`${key}.loader`, { from: change.from ?? "?", to: change.to ?? "?" });
+      return t(`${key}.loader`, {
+        from: change.from ?? "?",
+        to: change.to ?? "?",
+      });
     case "minecraft":
       return t(`${key}.minecraft`, { from: change.from, to: change.to });
     case "optimizedJvm":
@@ -119,7 +128,9 @@ function SessionHint({
 
   return (
     <div className="flex flex-col gap-0.5 text-xs">
-      <span className="font-medium">{formatDay(new Date(session.endedAt))}</span>
+      <span className="font-medium">
+        {formatDay(new Date(session.endedAt))}
+      </span>
       {resources.heapPeakMb !== undefined && (
         <span>
           {t("versionStatistics.resources.hintHeap", {
@@ -141,12 +152,22 @@ function SessionHint({
   );
 }
 
-export function InstanceResourcesView({ sessions }: { sessions: IVersionSession[] }) {
+export function InstanceResourcesView({
+  sessions,
+}: {
+  sessions: IVersionSession[];
+}) {
   const format = useFormatters();
   const { t, memory, seconds, signed, units } = format;
   const [totalMb, setTotalMb] = useState(0);
-  const measured = useMemo(() => measuredSessions(sessions, CHART_SLOTS), [sessions]);
-  const advice = useMemo(() => usageAdvice(measured, totalMb), [measured, totalMb]);
+  const measured = useMemo(
+    () => measuredSessions(sessions, CHART_SLOTS),
+    [sessions],
+  );
+  const advice = useMemo(
+    () => usageAdvice(measured, totalMb),
+    [measured, totalMb],
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -169,20 +190,24 @@ export function InstanceResourcesView({ sessions }: { sessions: IVersionSession[
             <Gauge />
           </EmptyMedia>
           <EmptyTitle>{t("versionStatistics.resources.empty")}</EmptyTitle>
-          <EmptyDescription>{t("versionStatistics.resources.emptyHint")}</EmptyDescription>
+          <EmptyDescription>
+            {t("versionStatistics.resources.emptyHint")}
+          </EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
   }
 
   const latest = measured[measured.length - 1];
-  const previous = measured.length > 1 ? measured[measured.length - 2] : undefined;
+  const previous =
+    measured.length > 1 ? measured[measured.length - 2] : undefined;
   const current = latest.resources;
   const allocated = latest.config?.xmxMb;
   const pauses = current.pauses;
 
   const memoryDelta = (value: number) => signed(value, memory(value));
-  const secondsDelta = (value: number) => signed(value, seconds(Math.abs(value)));
+  const secondsDelta = (value: number) =>
+    signed(value, seconds(Math.abs(value)));
 
   const scale = Math.max(
     1,
@@ -194,15 +219,27 @@ export function InstanceResourcesView({ sessions }: { sessions: IVersionSession[
       ),
     ),
   );
-  const loadPeak = Math.max(1, ...measured.map((session) => session.resources.loadSec ?? 0));
+  const loadPeak = Math.max(
+    1,
+    ...measured.map((session) => session.resources.loadSec ?? 0),
+  );
   const changed = measured
-    .map((session, index) => ({ session, before: index > 0 ? measured[index - 1] : undefined }))
+    .map((session, index) => ({
+      session,
+      before: index > 0 ? measured[index - 1] : undefined,
+    }))
     .filter((item) => item.session.changes.length > 0)
     .reverse();
 
-  const emptySlots = Array.from({ length: Math.max(0, CHART_SLOTS - measured.length) }, (_, index) => (
-    <span key={`empty-${index}`} className="h-[3px] min-w-0 flex-1 self-end rounded-sm bg-surface-3" />
-  ));
+  const emptySlots = Array.from(
+    { length: Math.max(0, CHART_SLOTS - measured.length) },
+    (_, index) => (
+      <span
+        key={`empty-${index}`}
+        className="h-[3px] min-w-0 flex-1 self-end rounded-sm bg-surface-3"
+      />
+    ),
+  );
 
   const percent = (value: number | undefined, max: number) =>
     `${Math.max(0, Math.min(100, ((value ?? 0) / max) * 100))}%`;
@@ -217,7 +254,10 @@ export function InstanceResourcesView({ sessions }: { sessions: IVersionSession[
           hint={t("versionStatistics.resources.heapHint")}
           note={
             <DeltaNote
-              value={delta(current.heapTypicalMb, previous?.resources.heapTypicalMb)}
+              value={delta(
+                current.heapTypicalMb,
+                previous?.resources.heapTypicalMb,
+              )}
               format={memoryDelta}
               minimum={NOTICEABLE_MB}
             />
@@ -230,7 +270,9 @@ export function InstanceResourcesView({ sessions }: { sessions: IVersionSession[
           note={
             allocated && current.heapPeakMb !== undefined ? (
               <span className="text-faint">
-                {t("versionStatistics.resources.ofAllocated", { allocated: memory(allocated) })}
+                {t("versionStatistics.resources.ofAllocated", {
+                  allocated: memory(allocated),
+                })}
               </span>
             ) : undefined
           }
@@ -242,7 +284,10 @@ export function InstanceResourcesView({ sessions }: { sessions: IVersionSession[
           hint={t("versionStatistics.resources.processHint")}
           note={
             <DeltaNote
-              value={delta(current.processPeakMb, previous?.resources.processPeakMb)}
+              value={delta(
+                current.processPeakMb,
+                previous?.resources.processPeakMb,
+              )}
               format={memoryDelta}
               minimum={NOTICEABLE_MB}
             />
@@ -318,19 +363,32 @@ export function InstanceResourcesView({ sessions }: { sessions: IVersionSession[
         >
           <div className="flex h-full items-end gap-1 px-3 pt-4 pb-2">
             {measured.map((session) => (
-              <Hint key={session.id} content={<SessionHint session={session} format={format} />}>
+              <Hint
+                key={session.id}
+                content={<SessionHint session={session} format={format} />}
+              >
                 <span className="relative h-full min-w-0 flex-1">
                   <span
                     className="absolute inset-x-0 bottom-0 rounded-sm bg-surface-3"
-                    style={{ height: percent(session.config?.xmxMb ?? session.resources.heapCapacityMb, scale) }}
+                    style={{
+                      height: percent(
+                        session.config?.xmxMb ??
+                          session.resources.heapCapacityMb,
+                        scale,
+                      ),
+                    }}
                   />
                   <span
                     className="absolute inset-x-0 bottom-0 rounded-sm bg-chart-2/30"
-                    style={{ height: percent(session.resources.heapPeakMb, scale) }}
+                    style={{
+                      height: percent(session.resources.heapPeakMb, scale),
+                    }}
                   />
                   <span
                     className="absolute inset-x-0 bottom-0 rounded-sm bg-chart-2/75"
-                    style={{ height: percent(session.resources.heapTypicalMb, scale) }}
+                    style={{
+                      height: percent(session.resources.heapTypicalMb, scale),
+                    }}
                   />
                   {session.changes.length > 0 && (
                     <span className="absolute -top-2.5 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-foreground/70" />
@@ -351,7 +409,9 @@ export function InstanceResourcesView({ sessions }: { sessions: IVersionSession[
             {!advice
               ? t("versionStatistics.resources.adviceNone")
               : advice.kind === "pauses"
-                ? t("versionStatistics.resources.advicePauses", { count: advice.long })
+                ? t("versionStatistics.resources.advicePauses", {
+                    count: advice.long,
+                  })
                 : t(`versionStatistics.resources.advice.${advice.kind}`, {
                     peak: memory(advice.peakMb),
                     allocated: memory(advice.xmxMb),
@@ -362,11 +422,13 @@ export function InstanceResourcesView({ sessions }: { sessions: IVersionSession[
                   })}
           </p>
           {advice && (
-            <p className="text-2xs text-faint">
-              {t("versionStatistics.resources.basedOn", { count: advice.sessions })}
+            <p className="text-xs text-faint">
+              {t("versionStatistics.resources.basedOn", {
+                count: advice.sessions,
+              })}
             </p>
           )}
-          <p className="mt-auto text-2xs leading-snug text-faint">
+          <p className="mt-auto text-xs leading-snug text-faint">
             {t("versionStatistics.resources.about")}
           </p>
         </Panel>
@@ -386,31 +448,69 @@ export function InstanceResourcesView({ sessions }: { sessions: IVersionSession[
             </Empty>
           ) : (
             changed.map(({ session, before }) => {
-              const rawHeap = delta(session.resources.heapTypicalMb, before?.resources.heapTypicalMb);
-              const rawLoad = delta(session.resources.loadSec, before?.resources.loadSec);
-              const heap = rawHeap !== null && Math.abs(rawHeap) >= NOTICEABLE_MB ? rawHeap : null;
-              const load = rawLoad !== null && Math.abs(rawLoad) >= NOTICEABLE_SEC ? rawLoad : null;
+              const rawHeap = delta(
+                session.resources.heapTypicalMb,
+                before?.resources.heapTypicalMb,
+              );
+              const rawLoad = delta(
+                session.resources.loadSec,
+                before?.resources.loadSec,
+              );
+              const heap =
+                rawHeap !== null && Math.abs(rawHeap) >= NOTICEABLE_MB
+                  ? rawHeap
+                  : null;
+              const load =
+                rawLoad !== null && Math.abs(rawLoad) >= NOTICEABLE_SEC
+                  ? rawLoad
+                  : null;
               return (
-                <div key={session.id} className="flex gap-3 px-3 py-1.5 text-xs">
-                  <span className="min-w-18 shrink-0 font-mono text-2xs whitespace-nowrap text-faint tabular-nums">
+                <div
+                  key={session.id}
+                  className="flex gap-3 px-3 py-1.5 text-xs"
+                >
+                  <span className="min-w-18 shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
                     {formatDay(new Date(session.endedAt))}
                   </span>
                   <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                     {session.changes.map((change, index) => (
-                      <Hint key={index} variant="text" content={changeText(change, t, memory)} truncatedOnly>
-                        <span className="truncate text-foreground">{changeText(change, t, memory)}</span>
+                      <Hint
+                        key={index}
+                        variant="text"
+                        content={changeText(change, t, memory)}
+                        truncatedOnly
+                      >
+                        <span className="truncate text-foreground">
+                          {changeText(change, t, memory)}
+                        </span>
                       </Hint>
                     ))}
                     {(heap !== null || load !== null) && (
-                      <span className="flex flex-wrap gap-x-2 text-2xs text-muted-foreground tabular-nums">
+                      <span className="flex flex-wrap gap-x-2 text-xs text-muted-foreground tabular-nums">
                         {heap !== null && (
-                          <span className={cn(heap > 0 ? "text-warning" : heap < 0 && "text-success")}>
-                            {t("versionStatistics.resources.effectHeap", { value: memoryDelta(heap) })}
+                          <span
+                            className={cn(
+                              heap > 0
+                                ? "text-warning"
+                                : heap < 0 && "text-success",
+                            )}
+                          >
+                            {t("versionStatistics.resources.effectHeap", {
+                              value: memoryDelta(heap),
+                            })}
                           </span>
                         )}
                         {load !== null && (
-                          <span className={cn(load > 0 ? "text-warning" : load < 0 && "text-success")}>
-                            {t("versionStatistics.resources.effectLoad", { value: secondsDelta(load) })}
+                          <span
+                            className={cn(
+                              load > 0
+                                ? "text-warning"
+                                : load < 0 && "text-success",
+                            )}
+                          >
+                            {t("versionStatistics.resources.effectLoad", {
+                              value: secondsDelta(load),
+                            })}
                           </span>
                         )}
                       </span>
@@ -436,9 +536,16 @@ export function InstanceResourcesView({ sessions }: { sessions: IVersionSession[
                 <span
                   className={cn(
                     "min-h-[3px] min-w-0 flex-1 rounded-sm",
-                    session.resources.loadSec ? "bg-chart-2/75" : "bg-surface-3",
+                    session.resources.loadSec
+                      ? "bg-chart-2/75"
+                      : "bg-surface-3",
                   )}
-                  style={{ height: percent(session.resources.loadSec ?? loadPeak * 0.03, loadPeak) }}
+                  style={{
+                    height: percent(
+                      session.resources.loadSec ?? loadPeak * 0.03,
+                      loadPeak,
+                    ),
+                  }}
                 />
               </Hint>
             ))}

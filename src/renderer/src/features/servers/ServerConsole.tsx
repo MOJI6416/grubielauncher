@@ -68,7 +68,7 @@ export function ServerConsole({
   };
 
   return (
-    <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card">
+    <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
       <div className="flex shrink-0 items-center gap-2 border-b px-3 py-2">
         <Terminal className="size-3.5 text-faint" />
         <Hint content={t("serverManager.console")} variant="text" truncatedOnly>
@@ -76,9 +76,7 @@ export function ServerConsole({
             {t("serverManager.console")}
           </p>
         </Hint>
-        <span className="font-mono text-2xs text-faint tabular-nums">
-          {lines.length}
-        </span>
+        <span className="text-xs text-faint tabular-nums">{lines.length}</span>
         <Hint content={lines.length ? t("serverManager.copyLog") : undefined}>
           <Button
             variant="ghost"

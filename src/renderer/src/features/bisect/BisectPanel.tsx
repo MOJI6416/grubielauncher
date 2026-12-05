@@ -41,7 +41,11 @@ import { showFailureToast } from "@renderer/utilities/failures";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { onRadioKeyDown } from "@renderer/utilities/radioKeys";
 import { BisectFileList, type BisectFileItem } from "./BisectFileList";
-import { bisectCandidates, fileDependencies, type BisectCandidate } from "./bisectInputs";
+import {
+  bisectCandidates,
+  fileDependencies,
+  type BisectCandidate,
+} from "./bisectInputs";
 import { estimateTotalRuns } from "./bisectPlan";
 import {
   answerSession,
@@ -103,7 +107,7 @@ function StatLine({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="flex items-center justify-between gap-2 text-xs">
       <span className="min-w-0 truncate text-muted-foreground">{label}</span>
-      <span className="shrink-0 font-mono whitespace-nowrap tabular-nums text-foreground">
+      <span className="shrink-0 whitespace-nowrap tabular-nums text-foreground">
         {value}
       </span>
     </div>
@@ -203,7 +207,9 @@ function SetupView({
       files.has(value) ? value : byLabel.get(value.toLowerCase());
     if (request.candidates) {
       const only = new Set(
-        request.candidates.map(resolve).filter((file): file is string => !!file),
+        request.candidates
+          .map(resolve)
+          .filter((file): file is string => !!file),
       );
       if (only.size > 0)
         setKept(new Set([...files].filter((file) => !only.has(file))));
@@ -258,7 +264,8 @@ function SetupView({
         ),
       });
       const result = await beginBisect(versionPath, draft);
-      if (feedback(result, t("bisect.failed"))) countFeature("mods.bisectStart");
+      if (feedback(result, t("bisect.failed")))
+        countFeature("mods.bisectStart");
     } catch (error) {
       showFailureToast(t("bisect.failed"), error, { channels: ["bisect:"] });
     } finally {
@@ -269,7 +276,7 @@ function SetupView({
   return (
     <div className="grid h-full min-h-0 grid-cols-[minmax(0,1fr)_306px] grid-rows-[minmax(0,1fr)] gap-3">
       <div className="flex min-h-0 flex-col gap-3">
-        <div className="shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
+        <div className="shrink-0 rounded-xl bg-surface-2 px-3.5 py-3">
           <div className="flex items-center gap-2">
             <SquareSplitHorizontal className="size-4 shrink-0 text-faint" />
             <h2 className="text-sm font-medium">{t("bisect.title")}</h2>
@@ -330,7 +337,7 @@ function SetupView({
                           }))
                         }
                         className={cn(
-                          "h-6 rounded-md border px-1.5 font-mono text-2xs transition-colors",
+                          "h-6 rounded-md border px-1.5 font-mono text-xs transition-colors",
                           file.fileName === keeper
                             ? "border-border bg-surface-3 text-foreground"
                             : "border-transparent text-faint hover:bg-row-hover hover:text-foreground",
@@ -352,8 +359,12 @@ function SetupView({
               <span className="shrink-0 text-sm font-medium text-foreground">
                 {t("bisect.setup.keepTitle")}
               </span>
-              <Hint content={t("bisect.setup.keepHint")} variant="text" truncatedOnly>
-                <span className="min-w-0 flex-1 truncate text-2xs text-faint">
+              <Hint
+                content={t("bisect.setup.keepHint")}
+                variant="text"
+                truncatedOnly
+              >
+                <span className="min-w-0 flex-1 truncate text-xs text-faint">
                   {t("bisect.setup.keepHint")}
                 </span>
               </Hint>
@@ -377,7 +388,7 @@ function SetupView({
 
       <div className="flex min-h-0 flex-col gap-3">
         <HowCard />
-        <section className="flex shrink-0 flex-col gap-1.5 rounded-xl border border-border bg-card p-3">
+        <section className="flex shrink-0 flex-col gap-1.5 rounded-xl bg-surface-2 p-3">
           <StatLine label={t("bisect.setup.suspects")} value={suspects} />
           <StatLine label={t("bisect.setup.kept")} value={kept.size} />
           <StatLine label={t("bisect.setup.runs")} value={`≈ ${runs}`} />
@@ -405,7 +416,11 @@ function stepItems(
 ): BisectFileItem[] {
   const on = new Set(session.applied);
   const kept = new Set(session.plan.kept);
-  const files = [...session.plan.kept, ...session.plan.order, ...session.extras];
+  const files = [
+    ...session.plan.kept,
+    ...session.plan.order,
+    ...session.extras,
+  ];
   return files
     .map((file) => ({
       file,
@@ -447,12 +462,17 @@ function ResultView({
   const blocked = isRunning ? t("bisect.closeGame") : undefined;
 
   return (
-    <div className="shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
+    <div className="shrink-0 rounded-xl bg-surface-2 px-3.5 py-3">
       <div className="flex items-center gap-2">
         <Icon
-          className={cn("size-4 shrink-0", good ? "text-success" : "text-warning")}
+          className={cn(
+            "size-4 shrink-0",
+            good ? "text-success" : "text-warning",
+          )}
         />
-        <h2 className="text-sm font-medium">{t(`bisect.result.${kind}.title`)}</h2>
+        <h2 className="text-sm font-medium">
+          {t(`bisect.result.${kind}.title`)}
+        </h2>
       </div>
       <p className="mt-1 text-xs leading-snug text-muted-foreground">
         {t(`bisect.result.${kind}.text`, { count: culprits.length })}
@@ -462,7 +482,7 @@ function ResultView({
           {names.map((name, index) => (
             <li
               key={`${culprits[index]}`}
-              className="flex h-6 max-w-full items-center rounded-md border border-border bg-surface-3 px-2 text-xs text-foreground"
+              className="flex h-6 max-w-full items-center rounded-md bg-surface-3 px-2 text-xs text-foreground"
             >
               <Hint content={culprits[index]} variant="text">
                 <span className="truncate">{name}</span>
@@ -544,7 +564,9 @@ function SessionView({
     for (const mod of mods)
       for (const file of mod.version?.files ?? [])
         map.set(
-          String(file.filename ?? "").replace(/\.disabled$/i, "").toLowerCase(),
+          String(file.filename ?? "")
+            .replace(/\.disabled$/i, "")
+            .toLowerCase(),
           mod.iconUrl,
         );
     return map;
@@ -613,7 +635,7 @@ function SessionView({
             onUndo={() => void save(undoSession(session))}
           />
         ) : (
-          <div className="shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
+          <div className="shrink-0 rounded-xl bg-surface-2 px-3.5 py-3">
             <div className="flex items-center gap-2">
               <SquareSplitHorizontal className="size-4 shrink-0 text-faint" />
               <h2 className="text-sm font-medium">
@@ -695,19 +717,29 @@ function SessionView({
               ariaLabel={t("bisect.title")}
               onChange={setView}
               options={[
-                { value: "off", label: t("bisect.list.off"), count: offItems.length },
-                { value: "on", label: t("bisect.list.on"), count: onItems.length },
+                {
+                  value: "off",
+                  label: t("bisect.list.off"),
+                  count: offItems.length,
+                },
+                {
+                  value: "on",
+                  label: t("bisect.list.on"),
+                  count: onItems.length,
+                },
               ]}
             />
           }
           items={view === "off" ? offItems : onItems}
-          emptyText={t(view === "off" ? "bisect.list.noneOff" : "bisect.list.noneOn")}
+          emptyText={t(
+            view === "off" ? "bisect.list.noneOff" : "bisect.list.noneOn",
+          )}
         />
       </div>
 
       <div className="flex min-h-0 flex-col gap-3">
         <HowCard />
-        <section className="flex shrink-0 flex-col gap-1.5 rounded-xl border border-border bg-card p-3">
+        <section className="flex shrink-0 flex-col gap-1.5 rounded-xl bg-surface-2 p-3">
           <StatLine
             label={t("bisect.session.started")}
             value={formatDate(session.startedAt, i18n.language) ?? "—"}

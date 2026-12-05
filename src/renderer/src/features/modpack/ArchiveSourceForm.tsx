@@ -72,7 +72,7 @@ export function ArchiveSourceForm({
             aria-invalid={invalid || undefined}
             disabled={urlBlocked}
             spellCheck={false}
-            className="h-8 pl-8 font-mono text-xs"
+            className="h-8 pl-8 text-xs"
           />
         </div>
         <Button
@@ -86,7 +86,7 @@ export function ArchiveSourceForm({
         </Button>
       </form>
 
-      <p className="text-2xs leading-snug text-faint">
+      <p className="text-xs leading-snug text-faint">
         {invalid
           ? t("modpack.archive.badUrl")
           : offline && !disabled
@@ -127,7 +127,12 @@ export function ArchiveSourcePopover({
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        collisionPadding={{ top: TITLEBAR_HEIGHT + 8, right: 8, bottom: 8, left: 8 }}
+        collisionPadding={{
+          top: TITLEBAR_HEIGHT + 8,
+          right: 8,
+          bottom: 8,
+          left: 8,
+        }}
         className="w-80 p-3"
       >
         <p className="mb-1 text-sm font-medium text-foreground">

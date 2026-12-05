@@ -24,15 +24,15 @@ export function InstanceUpdateDetails({
       <SubViewHeader
         parent={t("shell.tabs.overview")}
         title={t(
-            isDownloaded
-              ? "versions.update.sectionTitle"
-              : "versions.update.publishSectionTitle",
-          )}
+          isDownloaded
+            ? "versions.update.sectionTitle"
+            : "versions.update.publishSectionTitle",
+        )}
         onBack={onClose}
       />
 
       {(summary.gameVersion || summary.loader || summary.loaderVersion) && (
-        <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1 rounded-xl border border-border bg-surface-2 px-3.5 py-2 text-xs">
+        <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1 rounded-xl bg-surface-2 px-3.5 py-2 text-xs">
           {summary.gameVersion && (
             <span className="flex items-center gap-1.5">
               <span className="text-faint">
@@ -64,7 +64,7 @@ export function InstanceUpdateDetails({
       )}
 
       {isEmptyDiff(summary.diff) ? (
-        <Empty className="min-h-0 flex-1 gap-1.5 border border-border bg-card px-6">
+        <Empty className="min-h-0 flex-1 gap-1.5 rounded-xl bg-surface-2 px-6">
           <EmptyMedia variant="icon">
             <PackageCheck />
           </EmptyMedia>

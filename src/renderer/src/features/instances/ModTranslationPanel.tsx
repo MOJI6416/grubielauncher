@@ -75,7 +75,9 @@ function OverviewIcon({
     return <TriangleAlert className="size-4 shrink-0 text-warning" />;
   }
   if (overview.active) {
-    return <RotateCw className="size-4 shrink-0 animate-spin text-muted-foreground" />;
+    return (
+      <RotateCw className="size-4 shrink-0 animate-spin text-muted-foreground" />
+    );
   }
   if (!enabled) return <Languages className="size-4 shrink-0 text-faint" />;
   if (overview.chips.some((chip) => chip.id === "queue")) {
@@ -113,27 +115,57 @@ function totalsOf(items: ModTranslationItem[]): Totals {
   );
 }
 
-function StateMark({ totals, withLabel }: { totals: Totals; withLabel?: boolean }) {
+function StateMark({
+  totals,
+  withLabel,
+}: {
+  totals: Totals;
+  withLabel?: boolean;
+}) {
   const { t } = useTranslation();
   if (totals.strings === 0) return null;
   const state =
     totals.pending > 0
-      ? { icon: Clock3, tone: "text-info", label: t("modTranslations.panel.state.queued") }
+      ? {
+          icon: Clock3,
+          tone: "text-info",
+          label: t("modTranslations.panel.state.queued"),
+        }
       : totals.failed > 0 && totals.translated === 0
-        ? { icon: TriangleAlert, tone: "text-warning", label: t("modTranslations.panel.state.failed") }
+        ? {
+            icon: TriangleAlert,
+            tone: "text-warning",
+            label: t("modTranslations.panel.state.failed"),
+          }
         : totals.failed > 0
-          ? { icon: TriangleAlert, tone: "text-warning", label: t("modTranslations.panel.state.partial") }
-          : { icon: CircleCheck, tone: "text-success", label: t("modTranslations.panel.state.done") };
+          ? {
+              icon: TriangleAlert,
+              tone: "text-warning",
+              label: t("modTranslations.panel.state.partial"),
+            }
+          : {
+              icon: CircleCheck,
+              tone: "text-success",
+              label: t("modTranslations.panel.state.done"),
+            };
   const Icon = state.icon;
   if (!withLabel) {
     return (
       <Hint content={state.label}>
-        <Icon aria-label={state.label} className={cn("size-3.5 shrink-0", state.tone)} />
+        <Icon
+          aria-label={state.label}
+          className={cn("size-3.5 shrink-0", state.tone)}
+        />
       </Hint>
     );
   }
   return (
-    <span className={cn("flex shrink-0 items-center gap-1 text-2xs whitespace-nowrap", state.tone)}>
+    <span
+      className={cn(
+        "flex shrink-0 items-center gap-1 text-xs whitespace-nowrap",
+        state.tone,
+      )}
+    >
       <Icon className="size-3.5" />
       {state.label}
     </span>
@@ -141,8 +173,10 @@ function StateMark({ totals, withLabel }: { totals: Totals; withLabel?: boolean 
 }
 
 function Meter({ totals }: { totals: Totals }) {
-  const done = totals.strings > 0 ? (totals.translated / totals.strings) * 100 : 0;
-  const failed = totals.strings > 0 ? (totals.failed / totals.strings) * 100 : 0;
+  const done =
+    totals.strings > 0 ? (totals.translated / totals.strings) * 100 : 0;
+  const failed =
+    totals.strings > 0 ? (totals.failed / totals.strings) * 100 : 0;
   return (
     <div className="flex h-1.5 overflow-hidden rounded-full bg-surface-3">
       <div className="bg-success" style={{ width: `${done}%` }} />
@@ -187,8 +221,12 @@ export function ModTranslationPanel({
         onBack={onClose}
       />
 
-      <div className="flex h-11 shrink-0 items-center gap-2.5 rounded-xl border border-border bg-card pr-2 pl-3.5">
-        <OverviewIcon overview={overview} locked={!!lockedReason} enabled={enabled} />
+      <div className="flex h-11 shrink-0 items-center gap-2.5 rounded-xl bg-surface-2 pr-2 pl-3.5">
+        <OverviewIcon
+          overview={overview}
+          locked={!!lockedReason}
+          enabled={enabled}
+        />
         <Hint content={headline} variant="text" truncatedOnly>
           <span
             aria-live="polite"
@@ -205,7 +243,7 @@ export function ModTranslationPanel({
           return (
             <span
               key={chip.id}
-              className="flex h-6 shrink-0 items-center gap-1.5 rounded-md bg-surface-3 px-2 text-2xs whitespace-nowrap text-muted-foreground tabular-nums"
+              className="flex h-6 shrink-0 items-center gap-1.5 rounded-md bg-surface-3 px-2 text-xs whitespace-nowrap text-muted-foreground tabular-nums"
             >
               <Icon className="size-3" />
               {chip.text}
@@ -235,7 +273,7 @@ export function ModTranslationPanel({
       </div>
 
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,280px)_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-3">
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-card">
+        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           <div
             role="radiogroup"
             aria-label={t("modTranslations.panel.parts")}
@@ -265,7 +303,7 @@ export function ModTranslationPanel({
                     <span className="truncate text-sm">
                       {t(`modTranslations.panel.group.${id}`)}
                     </span>
-                    <span className="truncate font-mono text-2xs text-faint tabular-nums">
+                    <span className="truncate text-xs text-faint tabular-nums">
                       {totals.strings > 0
                         ? t("modTranslations.panel.progress", {
                             done: formatNumber(totals.translated),
@@ -284,7 +322,7 @@ export function ModTranslationPanel({
               icon={<Globe className="size-3.5" />}
               label={t("modTranslations.panel.fact.locale")}
               value={
-                <span className="font-mono text-xs text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   {status?.locale ?? "—"}
                 </span>
               }
@@ -293,7 +331,7 @@ export function ModTranslationPanel({
               icon={<Blocks className="size-3.5" />}
               label={t("modTranslations.panel.fact.mods")}
               value={
-                <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                <span className="text-xs text-muted-foreground tabular-nums">
                   {formatNumber(status?.mods ?? 0)}
                 </span>
               }
@@ -302,7 +340,7 @@ export function ModTranslationPanel({
               icon={<Package className="size-3.5" />}
               label={t("modTranslations.panel.fact.packs")}
               value={
-                <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                <span className="text-xs text-muted-foreground tabular-nums">
                   {formatNumber(packs.length)}
                 </span>
               }
@@ -312,17 +350,19 @@ export function ModTranslationPanel({
               label={t("modTranslations.panel.fact.updated")}
               value={
                 <span className="text-xs whitespace-nowrap text-muted-foreground">
-                  {status?.updatedAt ? formatRelative(new Date(status.updatedAt)) : "—"}
+                  {status?.updatedAt
+                    ? formatRelative(new Date(status.updatedAt))
+                    : "—"}
                 </span>
               }
             />
           </FactRows>
           <div className="flex flex-col gap-1.5 border-t border-border px-3 py-2.5">
-            <div className="flex items-center gap-2 text-2xs">
+            <div className="flex items-center gap-2 text-xs">
               <span className="min-w-0 flex-1 truncate text-muted-foreground">
                 {t("modTranslations.panel.total")}
               </span>
-              <span className="shrink-0 font-mono whitespace-nowrap text-faint tabular-nums">
+              <span className="shrink-0 whitespace-nowrap text-faint tabular-nums">
                 {t("modTranslations.panel.progress", {
                   done: formatNumber(all.translated),
                   total: formatNumber(all.strings),
@@ -333,7 +373,7 @@ export function ModTranslationPanel({
           </div>
         </section>
 
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-card">
+        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           <div className="flex shrink-0 flex-col gap-1 border-b border-border px-3.5 py-2.5">
             <div className="flex items-center gap-2">
               <span className="min-w-0 flex-1 truncate text-sm font-medium">
@@ -341,27 +381,29 @@ export function ModTranslationPanel({
               </span>
               <StateMark totals={currentTotals} withLabel />
             </div>
-            <p className="text-2xs leading-snug text-faint">
+            <p className="text-xs leading-snug text-faint">
               {t(`modTranslations.panel.hint.${selected}`)}
             </p>
           </div>
 
           {selected === "mods" && packs.length > 0 && (
             <div className="flex shrink-0 flex-col gap-0.5 border-b border-border px-3.5 py-2">
-              <span className="text-2xs text-faint">
+              <span className="text-xs text-faint">
                 {t("modTranslations.packsHint")}
               </span>
               {packs.map((pack) => (
                 <div key={pack.key} className="flex h-8 items-center gap-2">
                   <Hint content={pack.title} variant="text" truncatedOnly>
-                    <span className="min-w-0 truncate text-sm">{pack.title}</span>
+                    <span className="min-w-0 truncate text-sm">
+                      {pack.title}
+                    </span>
                   </Hint>
                   <Hint
                     content={`${pack.author} · ${pack.license}`}
                     variant="text"
                     truncatedOnly
                   >
-                    <span className="min-w-0 flex-1 truncate text-2xs text-faint">
+                    <span className="min-w-0 flex-1 truncate text-xs text-faint">
                       {pack.author} · {pack.license}
                     </span>
                   </Hint>
@@ -373,7 +415,9 @@ export function ModTranslationPanel({
                       className="shrink-0 text-muted-foreground"
                       aria-label={t("modTranslations.panel.openPack")}
                       onClick={() =>
-                        void api.shell.openExternal(pack.url).catch(ignoreFailure)
+                        void api.shell
+                          .openExternal(pack.url)
+                          .catch(ignoreFailure)
                       }
                     >
                       <ExternalLink />
@@ -391,7 +435,9 @@ export function ModTranslationPanel({
                   <Languages />
                 </EmptyMedia>
                 <EmptyTitle>{t("modTranslations.panel.off")}</EmptyTitle>
-                <EmptyDescription>{t("modTranslations.panel.offHint")}</EmptyDescription>
+                <EmptyDescription>
+                  {t("modTranslations.panel.offHint")}
+                </EmptyDescription>
               </EmptyHeader>
             </Empty>
           ) : current.length === 0 ? (
@@ -399,11 +445,15 @@ export function ModTranslationPanel({
               <EmptyHeader>
                 <EmptyMedia variant="icon">
                   {(() => {
-                    const Icon = GROUPS.find((group) => group.id === selected)!.icon;
+                    const Icon = GROUPS.find(
+                      (group) => group.id === selected,
+                    )!.icon;
                     return <Icon />;
                   })()}
                 </EmptyMedia>
-                <EmptyTitle>{t(`modTranslations.panel.empty.${selected}`)}</EmptyTitle>
+                <EmptyTitle>
+                  {t(`modTranslations.panel.empty.${selected}`)}
+                </EmptyTitle>
               </EmptyHeader>
             </Empty>
           ) : (
@@ -414,14 +464,16 @@ export function ModTranslationPanel({
                   className="flex h-10 items-center gap-2 border-b border-border/60 px-3.5 last:border-b-0"
                 >
                   <Hint content={item.title} variant="text" truncatedOnly>
-                    <span className="min-w-0 flex-1 truncate text-sm">{item.title}</span>
+                    <span className="min-w-0 flex-1 truncate text-sm">
+                      {item.title}
+                    </span>
                   </Hint>
                   {item.format && (
                     <span className="shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 text-xs text-muted-foreground">
                       {FORMAT_LABELS[item.format]}
                     </span>
                   )}
-                  <span className="shrink-0 font-mono text-2xs whitespace-nowrap text-faint tabular-nums">
+                  <span className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
                     {item.pending > 0 || item.failed > 0
                       ? t("modTranslations.panel.progress", {
                           done: formatNumber(item.translated),

@@ -13,7 +13,10 @@ import {
   Users,
   type IconComponent,
 } from "@/components/icons";
-import type { IModpackAnalytics, IModpackAnalyticsBuild } from "@/types/Backend";
+import type {
+  IModpackAnalytics,
+  IModpackAnalyticsBuild,
+} from "@/types/Backend";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -87,7 +90,11 @@ function BuildRow({
       count: build.activePlayers,
     }),
     ...(build.since
-      ? [t("packAuthor.analytics.buildSince", { date: formatDay(utcDay(build.since)) })]
+      ? [
+          t("packAuthor.analytics.buildSince", {
+            date: formatDay(utcDay(build.since)),
+          }),
+        ]
       : []),
   ].join(" · ");
 
@@ -114,7 +121,7 @@ function BuildRow({
         </span>
         <span
           className={cn(
-            "shrink-0 text-right font-mono text-2xs whitespace-nowrap tabular-nums",
+            "shrink-0 text-right text-xs whitespace-nowrap tabular-nums",
             reliable ? LEVEL_TEXT[level] : "text-faint",
           )}
         >
@@ -122,7 +129,7 @@ function BuildRow({
             ? percentLabel(rate)
             : t("packAuthor.analytics.fewSessions")}
         </span>
-        <span className="flex shrink-0 items-center gap-1 text-2xs whitespace-nowrap text-muted-foreground tabular-nums">
+        <span className="flex shrink-0 items-center gap-1 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
           <Users className="size-3 text-faint" />
           {formatNumber(build.activePlayers)}
         </span>
@@ -187,7 +194,9 @@ function AnalyticsBody({ analytics }: { analytics: IModpackAnalytics }) {
       icon: ShieldAlert,
       label: t("packAuthor.analytics.crashRate"),
       value:
-        overallRate != null && overallReliable ? percentLabel(overallRate) : "—",
+        overallRate != null && overallReliable
+          ? percentLabel(overallRate)
+          : "—",
       hint: t("packAuthor.analytics.crashRateHint"),
     },
   ];
@@ -220,8 +229,14 @@ function AnalyticsBody({ analytics }: { analytics: IModpackAnalytics }) {
               ariaLabel={t("packAuthor.analytics.metricLabel")}
               options={[
                 { value: "players", label: t("packAuthor.analytics.players") },
-                { value: "installs", label: t("packAuthor.analytics.installs") },
-                { value: "playSeconds", label: t("packAuthor.analytics.hours") },
+                {
+                  value: "installs",
+                  label: t("packAuthor.analytics.installs"),
+                },
+                {
+                  value: "playSeconds",
+                  label: t("packAuthor.analytics.hours"),
+                },
               ]}
             />
           </div>
@@ -269,7 +284,7 @@ function AnalyticsBody({ analytics }: { analytics: IModpackAnalytics }) {
         </Panel>
       </div>
 
-      <p className="flex shrink-0 items-center gap-1.5 text-2xs leading-snug text-faint">
+      <p className="flex shrink-0 items-center gap-1.5 text-xs leading-snug text-faint">
         <Info className="size-3 shrink-0" />
         {analytics.since
           ? t("packAuthor.analytics.since", {

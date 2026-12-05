@@ -60,7 +60,7 @@ export function OptiFineSettingsRow({
       >
         <span
           className={cn(
-            "min-w-0 flex-1 truncate text-2xs",
+            "min-w-0 flex-1 truncate text-xs",
             choice ? "font-mono text-muted-foreground" : "text-faint",
           )}
         >

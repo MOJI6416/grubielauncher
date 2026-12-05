@@ -81,7 +81,7 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-xl border bg-card">
+    <section className="rounded-xl bg-surface-2">
       <header className="flex items-center justify-between gap-3 border-b px-3 py-1.5">
         <span className="flex min-w-0 items-center gap-2">
           <span className="text-faint">{icon}</span>
@@ -99,7 +99,7 @@ function Section({
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="grid min-w-0 gap-1">
-      <span className="text-2xs text-muted-foreground">{label}</span>
+      <span className="text-xs text-muted-foreground">{label}</span>
       {children}
     </label>
   );
@@ -130,7 +130,7 @@ function Toggle({
 
 function SectionSkeleton({ rows }: { rows: number[] }) {
   return (
-    <section className="rounded-xl border bg-card">
+    <section className="rounded-xl bg-surface-2">
       <header className="flex items-center justify-between gap-3 border-b px-3 py-1.5">
         <span className="flex items-center gap-2">
           <Skeleton className="size-3.5 rounded" />
@@ -140,7 +140,11 @@ function SectionSkeleton({ rows }: { rows: number[] }) {
       </header>
       <div className="grid gap-2 p-3">
         {rows.map((height, index) => (
-          <Skeleton key={index} className="w-full rounded-lg" style={{ height }} />
+          <Skeleton
+            key={index}
+            className="w-full rounded-lg"
+            style={{ height }}
+          />
         ))}
       </div>
     </section>
@@ -164,7 +168,7 @@ function ServerSettingsSkeleton() {
         </div>
       </div>
 
-      <div className="flex h-13 shrink-0 items-center gap-2 rounded-xl border bg-card px-3">
+      <div className="flex h-13 shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3">
         <Skeleton className="h-2.5 w-40 rounded" />
         <Skeleton className="ml-auto h-8 w-24 rounded-lg" />
         <Skeleton className="h-8 w-28 rounded-lg" />
@@ -416,7 +420,7 @@ export function ServerSettingsPanel({
 
   if (readError) {
     return (
-      <Empty className="h-full border bg-card">
+      <Empty className="h-full rounded-xl bg-surface-2">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <TriangleAlert />
@@ -476,7 +480,7 @@ export function ServerSettingsPanel({
             title={t("settings.memory")}
             icon={<MemoryStick className="size-3.5" />}
             action={
-              <span className="font-mono text-xs tabular-nums">
+              <span className="text-xs tabular-nums">
                 {draft.memory} {t("settings.mb")}
               </span>
             }
@@ -495,7 +499,9 @@ export function ServerSettingsPanel({
               label={t("versions.aikarFlags")}
               checked={draft.aikarFlags}
               onChange={(value) =>
-                setDraft((prev) => (prev ? { ...prev, aikarFlags: value } : prev))
+                setDraft((prev) =>
+                  prev ? { ...prev, aikarFlags: value } : prev,
+                )
               }
             />
           </Section>
@@ -515,7 +521,7 @@ export function ServerSettingsPanel({
             {javaState && JavaStateIcon ? (
               <p
                 className={cn(
-                  "flex items-start gap-1.5 text-2xs leading-snug",
+                  "flex items-start gap-1.5 text-xs leading-snug",
                   JAVA_STATUS_TONE[javaState.tone],
                 )}
               >
@@ -523,7 +529,7 @@ export function ServerSettingsPanel({
                 {javaState.text}
               </p>
             ) : (
-              <p className="text-2xs text-faint">
+              <p className="text-xs text-faint">
                 {t("serverSettings.javaHint")}
               </p>
             )}
@@ -537,7 +543,7 @@ export function ServerSettingsPanel({
               <Field label="IP">
                 <Input
                   className={cn(
-                    "h-8 font-mono text-xs",
+                    "h-8 text-xs",
                     redact.active && "streamer-mask",
                   )}
                   value={settings.serverIp}
@@ -552,7 +558,7 @@ export function ServerSettingsPanel({
                   type="number"
                   min={1}
                   max={65535}
-                  className="h-8 font-mono text-xs"
+                  className="h-8 text-xs"
                   value={settings.serverPort}
                   onChange={(event) =>
                     patch({
@@ -567,7 +573,7 @@ export function ServerSettingsPanel({
               </Field>
             </div>
             {portInUse && (
-              <p className="text-2xs text-warning">
+              <p className="text-xs text-warning">
                 {t("serverSettings.portInUse", { port: settings.serverPort })}
               </p>
             )}
@@ -579,7 +585,6 @@ export function ServerSettingsPanel({
               />
             </Field>
           </Section>
-
         </div>
 
         <div className="grid content-start gap-3">
@@ -628,7 +633,7 @@ export function ServerSettingsPanel({
                 <Input
                   type="number"
                   min={1}
-                  className="h-8 font-mono text-xs"
+                  className="h-8 text-xs"
                   value={settings.maxPlayers}
                   onChange={(event) =>
                     patch({
@@ -646,7 +651,7 @@ export function ServerSettingsPanel({
                 <Input
                   type="number"
                   min={0}
-                  className="h-8 font-mono text-xs"
+                  className="h-8 text-xs"
                   value={settings.spawnProtection}
                   onChange={(event) =>
                     patch({
@@ -704,7 +709,7 @@ export function ServerSettingsPanel({
 
             <Field label="URL">
               <Input
-                className="h-8 font-mono text-xs"
+                className="h-8 text-xs"
                 disabled={!settings.requireResourcePack}
                 value={settings.resourcePack}
                 onChange={(event) =>
@@ -747,32 +752,32 @@ export function ServerSettingsPanel({
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 rounded-xl border bg-card px-3 py-2">
+      <div className="flex shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3 py-2">
         <Hint content={statusText} variant="text" truncatedOnly>
-        <span
-          role="status"
-          className={cn(
-            "min-w-0 flex-1 truncate text-xs",
-            isDirty ? "text-warning" : "text-muted-foreground",
-          )}
-        >
-          {isDirty ? (
-            t("serverManager.pendingChanges", { total: changed.length })
-          ) : isSavedShown ? (
-            <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-              <CircleCheck className="size-3.5 text-success" />
-              {t("versions.savedInline")}
-            </span>
-          ) : (
-            t("serverManager.noChanges")
-          )}
-          {runningPort !== undefined && (
-            <span className="text-faint">
-              {" · "}
-              {t("serverManager.applyAfterRestart")}
-            </span>
-          )}
-        </span>
+          <span
+            role="status"
+            className={cn(
+              "min-w-0 flex-1 truncate text-xs",
+              isDirty ? "text-warning" : "text-muted-foreground",
+            )}
+          >
+            {isDirty ? (
+              t("serverManager.pendingChanges", { total: changed.length })
+            ) : isSavedShown ? (
+              <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+                <CircleCheck className="size-3.5 text-success" />
+                {t("versions.savedInline")}
+              </span>
+            ) : (
+              t("serverManager.noChanges")
+            )}
+            {runningPort !== undefined && (
+              <span className="text-faint">
+                {" · "}
+                {t("serverManager.applyAfterRestart")}
+              </span>
+            )}
+          </span>
         </Hint>
 
         <Button

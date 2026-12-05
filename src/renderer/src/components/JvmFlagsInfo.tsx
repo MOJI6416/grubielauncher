@@ -43,7 +43,12 @@ export function JvmFlagsInfo({
       {hint ? <Hint content={hint}>{trigger}</Hint> : trigger}
       <PopoverContent
         align="start"
-        collisionPadding={{ top: TITLEBAR_HEIGHT + 8, right: 8, bottom: 8, left: 8 }}
+        collisionPadding={{
+          top: TITLEBAR_HEIGHT + 8,
+          right: 8,
+          bottom: 8,
+          left: 8,
+        }}
         className="max-h-[min(28rem,var(--radix-popover-content-available-height))] w-96 p-0"
       >
         <div className="p-3 select-text">
@@ -62,7 +67,7 @@ export function JvmFlagsInfo({
               <dl className="mt-1.5 grid gap-2">
                 {group.flags.map((note) => (
                   <div key={note.id}>
-                    <dt className="font-mono text-2xs text-foreground">
+                    <dt className="font-mono text-xs text-foreground">
                       {note.flag}
                     </dt>
                     <dd className="text-xs leading-snug text-muted-foreground">

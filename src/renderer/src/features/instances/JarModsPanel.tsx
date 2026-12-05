@@ -236,7 +236,7 @@ export function JarModsPanel({
           action={
             <>
               {mods.length > 0 && (
-                <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
+                <span className="shrink-0 text-xs tabular-nums text-faint">
                   {activeCount}/{mods.length}
                 </span>
               )}
@@ -274,7 +274,7 @@ export function JarModsPanel({
                   key={mod.file}
                   className="flex h-10 min-w-0 items-center gap-2.5 rounded-md px-2 transition-colors hover:bg-row-hover"
                 >
-                  <span className="w-5 shrink-0 text-right font-mono text-2xs tabular-nums text-faint">
+                  <span className="w-5 shrink-0 text-right text-xs tabular-nums text-faint">
                     {index + 1}
                   </span>
                   <Switch
@@ -302,7 +302,7 @@ export function JarModsPanel({
                     </span>
                   </Hint>
                   {isMissing(mod) && (
-                    <span className="flex shrink-0 items-center gap-1 text-2xs text-destructive">
+                    <span className="flex shrink-0 items-center gap-1 text-xs text-destructive">
                       <FileX className="size-3" />
                       {t("jarMods.list.missing")}
                     </span>
@@ -381,7 +381,7 @@ export function JarModsPanel({
                   variant="text"
                   truncatedOnly
                 >
-                  <span className="truncate text-2xs text-muted-foreground">
+                  <span className="truncate text-xs text-muted-foreground">
                     {mainJar
                       ? isMissing(mainJar)
                         ? t("jarMods.list.missing")

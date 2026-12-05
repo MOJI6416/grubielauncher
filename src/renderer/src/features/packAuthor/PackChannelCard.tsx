@@ -130,7 +130,7 @@ export function PackChannelCard({
               <>
                 <Server className="size-3.5 shrink-0 text-faint" />
                 <Hint content={channel.server} variant="text" truncatedOnly>
-                  <span className="min-w-0 truncate font-mono text-xs">
+                  <span className="min-w-0 truncate text-xs">
                     {channel.server}
                   </span>
                 </Hint>

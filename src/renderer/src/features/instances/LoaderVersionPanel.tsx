@@ -222,7 +222,9 @@ export function LoaderVersionPanel({
   ) : !scan ? (
     <span className="text-faint">—</span>
   ) : scan.scanned === 0 ? (
-    <span className="text-muted-foreground">{t("loaderUpdate.mods.empty")}</span>
+    <span className="text-muted-foreground">
+      {t("loaderUpdate.mods.empty")}
+    </span>
   ) : conflicts.length > 0 ? (
     <span className="text-warning">
       {t("loaderUpdate.mods.blocked", { count: conflicts.length })}
@@ -356,19 +358,23 @@ export function LoaderVersionPanel({
         />
 
         <div className="flex min-h-0 flex-col gap-3">
-          <section className="shrink-0 overflow-hidden rounded-xl border border-border bg-card">
+          <section className="shrink-0 overflow-hidden rounded-xl bg-surface-2">
             <div className="flex items-center gap-3 px-3.5 py-3">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-2">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-3">
                 <LoaderIcon loader={loader} className="size-6" />
               </span>
 
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <Hint content={`${info.name} · Minecraft ${conf.version.id}`} variant="text" truncatedOnly>
+                <Hint
+                  content={`${info.name} · Minecraft ${conf.version.id}`}
+                  variant="text"
+                  truncatedOnly
+                >
                   <span className="truncate text-xs text-muted-foreground">
                     {info.name} · Minecraft {conf.version.id}
                   </span>
                 </Hint>
-                <span className="flex min-w-0 items-center gap-2 font-mono text-lg leading-tight font-semibold tabular-nums">
+                <span className="flex min-w-0 items-center gap-2 text-lg leading-tight font-semibold tabular-nums">
                   <span
                     className={cn(
                       "shrink-0",
@@ -433,9 +439,9 @@ export function LoaderVersionPanel({
             {(["stage", "verify", "swap"] as const).map((step, index) => (
               <li
                 key={step}
-                className="flex min-w-0 items-center gap-2 rounded-lg border border-border bg-surface-2 px-2.5 py-2 text-2xs text-muted-foreground"
+                className="flex min-w-0 items-center gap-2 rounded-lg bg-surface-2 px-2.5 py-2 text-xs text-muted-foreground"
               >
-                <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-surface-3 font-mono text-xs text-foreground tabular-nums">
+                <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-surface-3 text-xs text-foreground tabular-nums">
                   {index + 1}
                 </span>
                 <Hint
@@ -451,16 +457,20 @@ export function LoaderVersionPanel({
             ))}
           </ol>
 
-          <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card">
+          <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
             <header className="flex h-8 shrink-0 items-center gap-2 border-b border-border px-3">
               <ListChecks className="size-3.5 shrink-0 text-faint" />
-              <Hint content={t("loaderUpdate.requirements.title")} variant="text" truncatedOnly>
+              <Hint
+                content={t("loaderUpdate.requirements.title")}
+                variant="text"
+                truncatedOnly
+              >
                 <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
                   {t("loaderUpdate.requirements.title")}
                 </span>
               </Hint>
               {requirementRows.length > 0 && (
-                <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
+                <span className="shrink-0 text-xs tabular-nums text-faint">
                   {requirementRows.length}
                 </span>
               )}
@@ -511,7 +521,7 @@ export function LoaderVersionPanel({
                       </Hint>
                       <span
                         className={cn(
-                          "shrink-0 font-mono text-2xs",
+                          "shrink-0 font-mono text-xs",
                           isBlocked ? "text-warning" : "text-faint",
                         )}
                       >
