@@ -53,7 +53,7 @@ function Row({
             {title}
           </p>
           {description && (
-            <p className="mt-0.5 text-2xs leading-4 text-muted-foreground">
+            <p className="mt-0.5 text-xs leading-4 text-muted-foreground">
               {description}
             </p>
           )}

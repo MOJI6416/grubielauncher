@@ -78,7 +78,7 @@ export function VoiceParticipantChip({
           <span
             className={cn(
               "block truncate",
-              compact ? "text-2xs leading-4" : "text-xs leading-4",
+              compact ? "text-xs leading-4" : "text-xs leading-4",
               isSpeaking ? "text-foreground" : "text-muted-foreground",
             )}
           >

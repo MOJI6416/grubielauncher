@@ -137,7 +137,7 @@ export function SharedSettingsCard({
             size="sm"
             variant="ghost"
             disabled={locked}
-            className="h-6 px-2 text-2xs text-faint"
+            className="h-6 px-2 text-xs text-faint"
             onClick={() => {
               countFeature("sharedSettings.disconnect");
               void configure(
@@ -199,14 +199,14 @@ export function SharedSettingsCard({
             })}
           </div>
           {status.pending && (
-            <p className="px-3 pt-0.5 text-2xs text-faint">
+            <p className="px-3 pt-0.5 text-xs text-faint">
               {t("sharedSettings.pending")}
             </p>
           )}
         </div>
       ) : (
         <div className="flex items-center gap-3 px-3 py-2.5">
-          <p className="min-w-0 flex-1 text-2xs leading-snug text-faint">
+          <p className="min-w-0 flex-1 text-xs leading-snug text-faint">
             {t("sharedSettings.offHint")}
           </p>
           <Button

@@ -60,7 +60,7 @@ export function CommunityPackCard({
           )}
         </div>
 
-        <div className="flex min-w-0 items-center gap-1.5 text-2xs text-muted-foreground">
+        <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
           <AuthorLink
             author={{
               id: pack.owner.id || null,
@@ -113,7 +113,7 @@ export function CommunityPackCard({
         )}
 
         {(downloads || updated) && (
-          <span className="flex shrink-0 flex-col items-end gap-0.5 text-2xs whitespace-nowrap text-faint">
+          <span className="flex shrink-0 flex-col items-end gap-0.5 text-xs whitespace-nowrap text-faint">
             {downloads && (
               <Hint content={t("addVersion.preview.installs")}>
                 <span className="flex items-center gap-1 tabular-nums">

@@ -98,7 +98,7 @@ export function InstanceLoaderCard({
               · {minecraftVersion}
             </span>
           </span>
-          <span className="text-2xs">{status}</span>
+          <span className="text-xs">{status}</span>
         </div>
 
         <Button

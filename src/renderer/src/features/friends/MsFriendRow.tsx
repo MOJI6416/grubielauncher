@@ -60,7 +60,7 @@ function MsFriendRowComponent({
               </span>
             </span>
             <Hint content={detail} variant="text" truncatedOnly>
-              <span className="min-w-0 truncate text-2xs leading-4 text-muted-foreground">
+              <span className="min-w-0 truncate text-xs leading-4 text-muted-foreground">
                 {detail}
               </span>
             </Hint>

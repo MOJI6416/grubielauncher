@@ -95,7 +95,7 @@ export function DiscordActivityPreview({
           </span>
         )}
       </div>
-      <p className="text-2xs leading-4 text-faint">
+      <p className="text-xs leading-4 text-faint">
         {!enabled
           ? t("settings.discordPreview.hidden")
           : hideServer

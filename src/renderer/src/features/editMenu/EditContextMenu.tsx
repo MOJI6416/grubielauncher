@@ -208,7 +208,7 @@ export function EditContextMenu() {
             <Icon className="size-4 shrink-0 text-muted-foreground" />
             <span className="flex-1 whitespace-nowrap">{label}</span>
             {item.kind === "command" && (
-              <span className="shrink-0 pl-4 font-mono text-2xs text-faint">
+              <span className="shrink-0 pl-4 text-xs text-faint">
                 {MODIFIER}
                 {COMMAND_KEYS[item.command]}
               </span>

@@ -142,7 +142,7 @@ export function DataLocationWindow() {
               </Hint>
             </span>
             {!counting && (
-              <span className="shrink-0 font-mono tabular-nums">
+              <span className="shrink-0 tabular-nums">
                 {percent.toFixed(0)}%
               </span>
             )}
@@ -179,7 +179,7 @@ export function DataLocationWindow() {
           </p>
           {state.detail && (
             <Hint content={state.detail} variant="text" truncatedOnly>
-              <p className="line-clamp-3 font-mono text-2xs break-all text-faint select-text">
+              <p className="line-clamp-3 font-mono text-xs break-all text-faint select-text">
                 {state.detail}
               </p>
             </Hint>

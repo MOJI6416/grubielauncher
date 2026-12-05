@@ -430,7 +430,7 @@ export function AiCrashAnalysis({
                           {fact.label}
                         </dt>
                         <Hint content={fact.value} variant="text" truncatedOnly>
-                          <dd className="min-w-0 truncate font-mono text-xs tabular-nums">
+                          <dd className="min-w-0 truncate text-xs tabular-nums">
                             {fact.value}
                           </dd>
                         </Hint>
@@ -526,7 +526,7 @@ export function AiCrashAnalysis({
                           </Hint>
                         </>
                       ) : (
-                        <span className="text-2xs text-faint">
+                        <span className="text-xs text-faint">
                           {t("aiCrash.feedbackSent")}
                         </span>
                       )
@@ -543,7 +543,7 @@ export function AiCrashAnalysis({
                   <ol className="grid min-w-0 gap-1.5">
                     {analysis.steps.map((step, index) => (
                       <li key={index} className="flex min-w-0 gap-2">
-                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-border font-mono text-xs tabular-nums text-faint">
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-border text-xs tabular-nums text-faint">
                           {index + 1}
                         </span>
                         <span className="min-w-0 flex-1 text-sm leading-snug [overflow-wrap:anywhere] hyphens-auto">
@@ -555,7 +555,7 @@ export function AiCrashAnalysis({
                 </div>
               )}
 
-              <p className="shrink-0 text-2xs text-faint">
+              <p className="shrink-0 text-xs text-faint">
                 {t("aiCrash.disclaimer")}
               </p>
             </>
@@ -569,7 +569,7 @@ export function AiCrashAnalysis({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-7 px-1.5 text-2xs text-faint"
+                  className="h-7 px-1.5 text-xs text-faint"
                   onClick={() => setShowLog((value) => !value)}
                 >
                   <FileText className="size-3.5" />
@@ -585,7 +585,7 @@ export function AiCrashAnalysis({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-7 px-1.5 text-2xs text-faint"
+                  className="h-7 px-1.5 text-xs text-faint"
                   onClick={() => void api.shell.openPath(request.reportPath!)}
                 >
                   <FileText className="size-3.5" />
@@ -597,7 +597,7 @@ export function AiCrashAnalysis({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-7 px-1.5 text-2xs text-faint"
+                  className="h-7 px-1.5 text-xs text-faint"
                   onClick={handOverToAgent}
                 >
                   <Sparkles className="size-3.5" />

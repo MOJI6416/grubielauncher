@@ -78,7 +78,7 @@ export function ModTranslationRow({
         <Hint variant="text" truncatedOnly content={line.text}>
           <span
             className={cn(
-              "min-w-0 flex-1 truncate text-2xs",
+              "min-w-0 flex-1 truncate text-xs",
               line.tone === "warning" ? "text-warning" : "text-faint",
             )}
           >

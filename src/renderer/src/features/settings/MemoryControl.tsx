@@ -213,7 +213,7 @@ export function MemoryControl({
 
       {totalMemoryMb > 0 &&
         (compact ? (
-          <div className="flex items-center gap-2 text-2xs text-muted-foreground">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span className="flex shrink-0 items-center gap-1.5">
               <span className="size-1.5 shrink-0 rounded-[2px] bg-info" />
               {t("settings.game.splitGame")}

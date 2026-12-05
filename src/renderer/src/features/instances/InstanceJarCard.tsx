@@ -53,7 +53,7 @@ export function InstanceJarCard({
             variant="text"
             truncatedOnly
           >
-            <span className="truncate text-2xs text-muted-foreground">
+            <span className="truncate text-xs text-muted-foreground">
               {total > 0
                 ? t("jarMods.card.count", { active, total })
                 : t("jarMods.card.none")}
@@ -104,7 +104,7 @@ export function JarModsRow({
       )}
       <span className="shrink-0 text-xs font-medium">{t("jarMods.title")}</span>
       <Hint content={summary} variant="text" truncatedOnly>
-        <span className="min-w-0 flex-1 truncate text-2xs text-muted-foreground">
+        <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
           {summary}
         </span>
       </Hint>

@@ -51,7 +51,7 @@ export function MsRequestRow({
           </span>
         </span>
         <Hint content={detail} variant="text" truncatedOnly>
-          <span className="truncate text-2xs leading-4 text-muted-foreground">
+          <span className="truncate text-xs leading-4 text-muted-foreground">
             {detail}
           </span>
         </Hint>

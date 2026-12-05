@@ -35,7 +35,7 @@ export function DriveChoices({
     <span
       className={cn("flex min-w-0 flex-wrap items-center gap-1", className)}
     >
-      <span className="text-2xs text-faint">
+      <span className="text-xs text-faint">
         {t("dataLocation.otherDrives")}
       </span>
       <span className="flex flex-wrap items-center gap-1">
