@@ -3,23 +3,13 @@ import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
   Activity,
-  ArrowUp,
   CalendarDays,
   Clock,
-  Flame,
-  Footprints,
-  Gem,
-  Globe2,
   History,
-  Rocket,
   Server,
   ShieldCheck,
-  Skull,
-  Swords,
-  TrendingUp,
   TriangleAlert,
   Users,
-  type IconComponent,
 } from "@/components/icons";
 import { IVersionSession, IVersionStatistics } from "@/types/VersionStatistics";
 import { IWorldStatsAggregate } from "@/types/World";
@@ -37,12 +27,20 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
-import { FactRow, FactRows } from "@renderer/components/FactRows";
+import {
+  KeyValue,
+  type KeyValueItem,
+} from "@renderer/components/layout/KeyValue";
+import { Panel as LayoutPanel } from "@renderer/components/layout/Panel";
+import {
+  StatGroup,
+  type StatItem,
+} from "@renderer/components/layout/StatGroup";
 import { formatDay } from "@renderer/utilities/date";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { formatNumber } from "@renderer/utilities/numbers";
 import { readInstanceStatistics } from "./stats";
-import { Fact, Panel } from "./statisticsParts";
+import { Panel } from "./statisticsParts";
 import { InstanceResourcesView } from "./InstanceResourcesView";
 import { dailyPlaytime, recentSessions } from "./instanceOverview";
 import { useInstanceDataRevision } from "./instanceRevision";
@@ -60,19 +58,6 @@ import { PackAnalyticsView } from "@renderer/features/packAuthor/PackAnalyticsVi
 import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
-
-function JournalRow({ label, value }: { label: string; value: string }) {
-  return (
-    <FactRow
-      label={label}
-      value={
-        <Hint content={value} variant="text" truncatedOnly>
-          <span className="min-w-0 truncate tabular-nums">{value}</span>
-        </Hint>
-      }
-    />
-  );
-}
 
 function BucketList({
   buckets,
@@ -306,34 +291,50 @@ export function InstanceStatisticsPanel({
     0,
   );
 
-  const facts: { icon: IconComponent; label: string; value: string }[] = [
+  const journal: KeyValueItem[] = [
     {
-      icon: Clock,
+      id: "first",
+      label: t("versionStatistics.firstLaunch"),
+      value: statistics.firstLaunched
+        ? formatDay(new Date(statistics.firstLaunched))
+        : "—",
+    },
+    {
+      id: "last",
+      label: t("versionStatistics.lastLaunch"),
+      value: statistics.lastLaunched
+        ? formatDay(new Date(statistics.lastLaunched))
+        : "—",
+    },
+    {
+      id: "crashes",
+      label: t("versionStatistics.crashes"),
+      value: formatNumber(crashes),
+    },
+  ];
+
+  const facts: StatItem[] = [
+    {
       label: t("versionStatistics.playTime"),
       value: format(playTime),
     },
     {
-      icon: Rocket,
       label: t("home.stats.launches"),
       value: formatNumber(launches),
     },
     {
-      icon: Activity,
       label: t("versionStatistics.averageSession"),
       value: format(average),
     },
     {
-      icon: TrendingUp,
       label: t("home.stats.longestSession"),
       value: format(statistics.longestSessionSec || 0),
     },
     {
-      icon: ShieldCheck,
       label: t("versionStatistics.cleanRate"),
       value: cleanRate === null ? "—" : `${cleanRate}%`,
     },
     {
-      icon: Flame,
       label: t("versionStatistics.streak"),
       value: t("versionStatistics.days", { count: streak }),
     },
@@ -342,7 +343,6 @@ export function InstanceStatisticsPanel({
   if (worldStats && worldStats.worlds > 0) {
     facts.push(
       {
-        icon: Globe2,
         label: t("versionStatistics.worlds"),
         value: !contents.ready
           ? "…"
@@ -351,27 +351,22 @@ export function InstanceStatisticsPanel({
             : formatNumber(contents.worlds),
       },
       {
-        icon: Skull,
         label: t("versionStatistics.deaths"),
         value: formatNumber(worldStats.deaths),
       },
       {
-        icon: Swords,
         label: t("versionStatistics.mobKills"),
         value: formatNumber(worldStats.mobKills),
       },
       {
-        icon: Gem,
         label: t("versionStatistics.blocksMined"),
         value: formatNumber(worldStats.blocksMined),
       },
       {
-        icon: Footprints,
         label: t("versionStatistics.distance"),
         value: `${formatNumber(Math.round(worldStats.distanceCm / 100000))} ${t("versionStatistics.km")}`,
       },
       {
-        icon: ArrowUp,
         label: t("versionStatistics.jumps"),
         value: formatNumber(worldStats.jumps),
       },
@@ -386,16 +381,12 @@ export function InstanceStatisticsPanel({
         <InstanceResourcesView sessions={sessions} />
       ) : (
         <>
-          <div className="grid shrink-0 grid-cols-6 gap-2">
-            {facts.map((fact) => (
-              <Fact
-                key={fact.label}
-                icon={fact.icon}
-                label={fact.label}
-                value={fact.value}
-              />
-            ))}
-          </div>
+          <LayoutPanel className="shrink-0" bodyClassName="p-4">
+            <StatGroup
+              className="grid grid-cols-6 gap-x-6 gap-y-3"
+              items={facts}
+            />
+          </LayoutPanel>
 
           {sessionsTotal === 0 ? (
             <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
@@ -404,36 +395,7 @@ export function InstanceStatisticsPanel({
                 icon={History}
                 bodyClassName="flex flex-col"
               >
-                <FactRows surface="card">
-                  <JournalRow
-                    label={t("versionStatistics.firstLaunch")}
-                    value={
-                      statistics.firstLaunched
-                        ? formatDay(new Date(statistics.firstLaunched))
-                        : "—"
-                    }
-                  />
-                  <JournalRow
-                    label={t("versionStatistics.lastLaunch")}
-                    value={
-                      statistics.lastLaunched
-                        ? formatDay(new Date(statistics.lastLaunched))
-                        : "—"
-                    }
-                  />
-                  <JournalRow
-                    label={t("home.stats.launches")}
-                    value={formatNumber(launches)}
-                  />
-                  <JournalRow
-                    label={t("versionStatistics.playTime")}
-                    value={format(playTime)}
-                  />
-                  <JournalRow
-                    label={t("versionStatistics.crashes")}
-                    value={formatNumber(crashes)}
-                  />
-                </FactRows>
+                <KeyValue className="px-4 pb-3" items={journal} />
 
                 {isSessionsLoaded ? (
                   <Empty className="min-h-0 gap-1.5 p-4">
@@ -546,36 +508,7 @@ export function InstanceStatisticsPanel({
                   className="max-h-[240px]"
                   bodyClassName="overflow-y-auto"
                 >
-                  <FactRows surface="card">
-                    <JournalRow
-                      label={t("versionStatistics.firstLaunch")}
-                      value={
-                        statistics.firstLaunched
-                          ? formatDay(new Date(statistics.firstLaunched))
-                          : "—"
-                      }
-                    />
-                    <JournalRow
-                      label={t("versionStatistics.lastLaunch")}
-                      value={
-                        statistics.lastLaunched
-                          ? formatDay(new Date(statistics.lastLaunched))
-                          : "—"
-                      }
-                    />
-                    <JournalRow
-                      label={t("home.stats.launches")}
-                      value={formatNumber(launches)}
-                    />
-                    <JournalRow
-                      label={t("versionStatistics.crashes")}
-                      value={formatNumber(crashes)}
-                    />
-                    <JournalRow
-                      label={t("home.stats.longestSession")}
-                      value={format(statistics.longestSessionSec || 0)}
-                    />
-                  </FactRows>
+                  <KeyValue className="px-4 pb-3" items={journal} />
                 </Panel>
 
                 <Panel
