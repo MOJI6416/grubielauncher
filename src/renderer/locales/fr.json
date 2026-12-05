@@ -499,7 +499,7 @@
     "friendCodeReset": "Code ami réinitialisé",
     "friendCodeSaveError": "Impossible de mettre à jour les réglages du code ami.",
     "resetFriendCode": "Réinitialiser le code",
-    "resetFriendCodeConfirm": "L’ancien code cessera de fonctionner : les personnes à qui vous l’avez déjà donné ne pourront plus vous ajouter tant que vous ne leur aurez pas envoyé le nouveau.",
+    "resetFriendCodeConfirm": "L’ancien code ne marchera plus — les nouveaux amis auront besoin du nouveau.",
     "friendRequestsEnabledTitle": "Autoriser les demandes d’ami",
     "operationErrors": {
       "invalid_user": "Vérifiez le code ami.",
@@ -515,12 +515,12 @@
       "not_member": "Vous n’êtes plus membre de ce groupe.",
       "offline": "Pas de connexion au serveur Grubie — réessayez quand la liaison sera rétablie.",
       "timeout": "Le serveur n’a pas répondu. Réessayez.",
-      "rate_limited": "Vous allez trop vite. Ralentissez un peu.",
+      "rate_limited": "Trop souvent — patientez un peu.",
       "unknown": "Impossible d’effectuer l’action.",
       "not_in_voice": "Vous n’êtes pas dans le salon vocal de ce groupe.",
       "recipient_not_member": "Ce joueur ne fait plus partie du groupe.",
       "invalid_recipient": "Impossible d’identifier le destinataire.",
-      "server_error": "Erreur du serveur. Rien n’a été perdu — réessayez.",
+      "server_error": "Erreur serveur — réessayez.",
       "voice_unavailable": "Le serveur vocal est injoignable pour le moment. Réessayez plus tard.",
       "voice_disabled": "Le vocal est actuellement désactivé."
     },
@@ -547,7 +547,7 @@
     "chatAttachModpack": "Modpack",
     "chatGroupInvite": "Invitation de groupe",
     "chatGroupInviteJoin": "Rejoindre",
-    "chatExternalLinkWarning": "Vous êtes sur le point d’ouvrir un lien externe. N’ouvrez que les liens auxquels vous faites confiance.",
+    "chatExternalLinkWarning": "N’ouvrez les liens externes que si vous leur faites confiance.",
     "chatExternalLinkOpen": "Ouvrir",
     "incomingRequests": "Reçues",
     "outgoingRequests": "Envoyées",
@@ -594,9 +594,9 @@
         "Relancez l’instance et invitez votre ami — il recevra exactement les mêmes fichiers."
       ],
       "worldLanTitle": "Ouvrez le monde à vos amis",
-      "worldLanDescription": "Si vous êtes dans un monde solo, ouvrez le menu du jeu de Minecraft, choisissez Ouvrir au LAN, puis Ouvrir au réseau local. Une fois le monde trouvé par le launcher, ouvrez l’accès à vos amis et invitez à nouveau.",
+      "worldLanDescription": "En jeu, appuyez sur Échap → Ouvrir au LAN → Ouvrir au réseau local, puis réinvitez.",
       "worldReadyTitle": "Monde trouvé",
-      "worldReadyDescription": "Le launcher a trouvé votre monde en réseau local. Ouvrez le panneau d’accès, appuyez sur Démarrer, attendez Accès ouvert, puis invitez à nouveau votre ami.",
+      "worldReadyDescription": "Monde trouvé — ouvrez l’accès dans Jouer ensemble et réinvitez.",
       "shareStartingTitle": "Ouverture de l’accès au monde",
       "shareStartingDescription": "Attendez que l’état de l’accès passe à Accès ouvert, puis renvoyez l’invitation."
     },
@@ -618,13 +618,13 @@
       "connecting": "Connexion au monde de {{nickname}}…",
       "installFirst": "Installation préalable de l’instance de votre ami — la connexion reprendra automatiquement ensuite",
       "syncing": "Mise à jour de l’instance vers la version de l’hôte…",
-      "blockedMods": "L’instance a été mise à jour, mais certains mods doivent être téléchargés manuellement — la connexion reprendra juste après.",
+      "blockedMods": "Certains mods sont à télécharger à la main — la connexion reprendra ensuite seule.",
       "blockedCancelled": "Connexion annulée — les mods requis par l’instance de votre ami n’ont pas été téléchargés.",
       "launching": "Lancement du jeu — vous rejoindrez automatiquement le monde de {{nickname}}",
       "addedToServers": "Le monde a été épinglé en haut de votre liste de serveurs — ouvrez Multijoueur et sélectionnez-le",
       "serverEntryName": "Monde de {{nickname}}",
       "serverEntryFailed": "Impossible d’ajouter le monde de votre ami à la liste des serveurs — connectez-vous manuellement à {{address}}",
-      "ownServersLost": "Impossible de restaurer vos propres serveurs dans cette instance — après la synchronisation, seuls les serveurs de votre ami restent dans la liste.",
+      "ownServersLost": "Vos serveurs de ce modpack n’ont pas été restaurés — seuls ceux de l’ami restent.",
       "openFriends": "Amis",
       "alreadyRunning": "Le jeu est déjà lancé — le monde a été épinglé dans votre liste de serveurs, ouvrez Multijoueur",
       "failed": "Impossible de rejoindre le monde de votre ami"
@@ -671,7 +671,7 @@
     "chatDeleteConfirm": "Le message disparaîtra pour vous deux.",
     "pickGroup": "Choisissez un groupe",
     "pickGroupHint": "Chaque groupe a son propre chat et son salon vocal — ouvrez-en un à gauche.",
-    "deleteLoss": "Rejoindre le monde de l’autre, les appels et les invitations ne fonctionneront plus tant que l’un de vous n’aura pas envoyé une nouvelle demande d’ami.",
+    "deleteLoss": "Rejoindre les mondes, appels et invitations s’arrêtent jusqu’à ce que vous vous rajoutiez.",
     "deleteAction": "Retirer des amis",
     "acceptRequest": "Accepter la demande",
     "declineRequest": "Refuser la demande",
@@ -715,7 +715,7 @@
       },
       "remove": "Retirer des amis Microsoft",
       "removeQuestion": "Retirer {{nickname}} de vos amis Microsoft ?",
-      "removeAlert": "{{nickname}} disparaîtra de vos amis Minecraft sur tous les appareils. Vous pourrez renvoyer une demande.",
+      "removeAlert": "{{nickname}} quittera vos amis Minecraft sur tous les appareils.",
       "wantsToBeFriend": "Demande d'ami Minecraft",
       "requestSent": "Demande Minecraft envoyée",
       "incoming": "Demandes Microsoft",
@@ -1504,7 +1504,7 @@
     "speakingCount_other": "{{count}} parlent",
     "deviceSwitchFailed": "Impossible de changer de périphérique",
     "pttPermission": "Autorisez Grubie Launcher dans Accessibilité",
-    "pttPermissionHint": "macOS n’autorise les apps à lire les raccourcis hors de leur fenêtre qu’avec cette autorisation. Activez Grubie Launcher dans Confidentialité et sécurité → Accessibilité, puis attribuez de nouveau la touche.",
+    "pttPermissionHint": "Activez Grubie Launcher dans Confidentialité et sécurité → Accessibilité, puis réattribuez la touche.",
     "allSettings": "Tous les réglages vocaux"
   },
   "groups": {
@@ -1560,7 +1560,7 @@
     "inviteToGame": "Inviter à jouer",
     "gameInvitesSent": "Invitations à jouer envoyées",
     "gameInvitesPartial": "{{sent}} invités sur {{total}}",
-    "footerHint": "Un groupe a son propre chat et son salon vocal. Le code permet à vos amis d’entrer.",
+    "footerHint": "Chaque groupe a son chat et son salon vocal.",
     "joinByCodeShort": "Par code",
     "createShort": "Créer",
     "inviteFriend": "Inviter un ami",
@@ -1595,7 +1595,7 @@
     "leaveLoss": "Le groupe reste pour tous les autres, et il vous faudra un nouveau code d’invitation pour revenir.",
     "resetCodeConfirm": "Le groupe reçoit un tout nouveau code d’invitation.",
     "resetCodeLoss": "Les codes et liens déjà partagés ne permettront plus d’entrer.",
-    "transferLoss": "Vous redevenez simple membre : le renommage, la réinitialisation du code, les bannissements et la suppression passent au nouveau propriétaire.",
+    "transferLoss": "Vous deviendrez simple membre et le nouveau propriétaire gérera le groupe.",
     "kickConfirm": "{{nickname}} quitte « {{group}} » immédiatement.",
     "kickLoss": "Le chat et le salon vocal lui sont fermés, mais le code d’invitation fonctionne toujours.",
     "banLoss": "Vous pouvez lever le bannissement dans la liste « Bannis » ci-dessous.",
@@ -1623,7 +1623,7 @@
       "clear": "Retirer le modpack"
     },
     "overview": {
-      "noGroupsHint": "Un groupe a son propre chat et son salon vocal. Créez-en un ou rejoignez-en un par code à gauche."
+      "noGroupsHint": "Créez un groupe ou rejoignez-en un par code — avec chat et vocal partagés."
     }
   },
   "voiceCall": {
@@ -1641,7 +1641,7 @@
     "offline": "Ce joueur est hors ligne",
     "error": "L’appel a échoué",
     "tooSoon": "Patientez un instant avant de rappeler ce joueur",
-    "rateLimited": "Trop d’appels. Ralentissez un peu.",
+    "rateLimited": "Trop d’appels — patientez un peu.",
     "notificationTitle": "Appel entrant",
     "notificationBody": "{{nickname}} vous appelle",
     "peerPlaying": "Joue à {{version}}",
@@ -3226,7 +3226,7 @@
   },
   "selectPaths": {
     "purpose": "Ces fichiers accompagnent le pack et arrivent dans le dossier du joueur.",
-    "purposeHint": "Les mods, packs de ressources, paramètres du jeu, serveurs et le logo sont publiés séparément — inutile de les choisir ici.",
+    "purposeHint": "Mods, packs de ressources, réglages et serveurs partent à part, inutile de les choisir ici.",
     "up": "Remonter d’un niveau",
     "search": "Rechercher",
     "searchEmpty": "Aucune correspondance",
@@ -3265,7 +3265,7 @@
     "nameTaken": "Le dossier contient déjà un fichier portant ce nom — le launcher ajoutera une date au nouveau.",
     "success": "Instance exportée",
     "error": "Erreur lors de l’exportation de l’instance",
-    "contents": "Cochez ce qui doit aller dans l’archive. Votre liste de serveurs, l'historique des commandes du chat, les captures, les journaux, les rapports de plantage, les statistiques de jeu et les notes restent sur cet ordinateur.",
+    "contents": "Serveurs, journaux, captures et statistiques restent hors de l’archive.",
     "stageCopying": "Copie des fichiers de l’instance",
     "stageArchiving": "Création de l’archive",
     "formatLabel": "Format de l’archive",
@@ -3274,7 +3274,7 @@
       "mrpack": "Modrinth (.mrpack)"
     },
     "mrpackUnsupported": "Le format Modrinth ne prend pas en charge le chargeur {{loader}}",
-    "mrpackNote": "Les mods de Modrinth sont ajoutés au fichier sous forme de liens, il est donc plus léger. Modrinth App, Prism Launcher et d'autres launchers peuvent l'ouvrir, le reste est placé dans l’archive.",
+    "mrpackNote": "Les mods Modrinth partent en liens — Modrinth App, Prism et d’autres launchers l’ouvrent.",
     "items": {
       "config": "Configurations",
       "defaultconfigs": "Configurations par défaut",
@@ -3379,13 +3379,12 @@
     },
     "description": {
       "label": "Description pour les joueurs",
-      "placeholder": "De quoi parle cette instance, quoi lancer en premier, à quoi ne pas toucher.",
-      "hint": "Affichée avant l’installation et sur la carte du catalogue."
+      "placeholder": "De quoi parle cette instance, quoi lancer en premier, à quoi ne pas toucher."
     },
     "catalogPublic": "Afficher dans le catalogue du site",
-    "catalogPublicDescription": "Tout le monde peut découvrir l’instance. Le lien de partage fonctionne dans tous les cas.",
-    "catalogPublicBanned": "La publication dans le catalogue est restreinte par un administrateur. Vous pouvez toujours partager le lien.",
-    "downloadedOtherFilesHint": "Cette instance contient des mods ou un modpack téléchargés, souvent livrés avec des fichiers de config déjà réglés — ouvrez le sélecteur de fichiers supplémentaires et choisissez tous les fichiers du dossier pour qu’ils soient publiés aussi.",
+    "catalogPublicDescription": "Tous les joueurs le trouveront, le lien marche dans tous les cas.",
+    "catalogPublicBanned": "Un admin vous a fermé le catalogue, le partage par lien reste possible.",
+    "downloadedOtherFilesHint": "Les mods téléchargés apportent souvent leurs configs — cochez-les dans les fichiers supplémentaires.",
     "panel": {
       "start": "Ouvrir l’accès",
       "starting": "Ouverture de l’accès…",
@@ -3401,7 +3400,7 @@
       "stage": {
         "accountUnsupported": {
           "title": "Connexion requise",
-          "description": "Un pseudo hors ligne ne peut pas héberger de monde. Connectez-vous avec Microsoft, Ely.by, LittleSkin ou Discord."
+          "description": "Un pseudo hors ligne ne peut pas partager de monde — connectez-vous avec Microsoft, Ely.by, LittleSkin ou Discord."
         },
         "offline": {
           "title": "Pas de connexion",
@@ -3417,7 +3416,7 @@
         },
         "ready": {
           "title": "Monde trouvé",
-          "description": "L’accès est encore fermé. Vos amis ne peuvent pas entrer tant que vous ne l’ouvrez pas."
+          "description": "Vos amis pourront entrer dès que vous ouvrez l’accès."
         },
         "starting": {
           "title": "Ouverture de l’accès",
@@ -3442,7 +3441,7 @@
         },
         "serverReady": {
           "title": "Serveur lancé",
-          "description": "Ouvrez l’accès : vos amis entrent sans redirection de ports ni VPN, et le pack s’installe chez eux tout seul."
+          "description": "Ouvrez l’accès — vos amis entrent sans redirection de ports et le modpack s’installe seul."
         }
       },
       "hint": {
@@ -3468,7 +3467,7 @@
         "friendsHint": "Seuls vos amis peuvent entrer, directement depuis leur launcher.",
         "publicHint": "Un monde en réseau ne vérifie pas les comptes : quiconque connaît l’adresse peut entrer sous n’importe quel pseudo.",
         "invite": "Sur invitation",
-        "inviteHint": "Seules les personnes de votre liste peuvent entrer. La liste est gardée pour ce monde ou ce serveur.",
+        "inviteHint": "Seuls les amis de la liste entrent — elle est gardée pour ce monde.",
         "publicShort": "Public"
       },
       "address": {
@@ -3517,18 +3516,18 @@
       },
       "members": {
         "title": "Invités",
-        "empty": "La liste est vide. Ajoutez des amis ci-dessous : eux seuls pourront entrer.",
+        "empty": "Ajoutez des amis ci-dessous — eux seuls pourront entrer.",
         "remove": "Retirer {{name}} de la liste",
         "playing": "En jeu",
         "removed": "{{name}} n’est plus sur la liste",
         "added": "{{name}} est sur la liste des invités",
         "add": "Ajouter",
         "collectHint": "Préparez la liste à l’avance : une fois l’accès ouvert, seuls ces amis entreront.",
-        "localOnly": "Le serveur Grubie ne connaît pas encore la liste : d’autres amis verront la partie, mais votre launcher ne les laissera pas entrer."
+        "localOnly": "Grubie n’a pas encore la liste — le launcher ne laissera pas entrer vos amis pour l’instant."
       },
       "target": {
         "server": "Serveur de « {{name}} »",
-        "allowlistOn": "La liste blanche du serveur est active : un ami n’entre que si son pseudo y figure (onglet Joueurs)."
+        "allowlistOn": "Le serveur a une liste blanche : un ami n’entre que si son pseudo y figure."
       },
       "otherAccount": {
         "title": "Un autre compte partage le monde",
@@ -3560,9 +3559,9 @@
         "visibility": "visibilité dans le catalogue",
         "loader": "version du chargeur"
       },
-      "worldPrivacyHint": "Le monde est publié sans votre progression : les données du joueur, les statistiques, les progrès et la position du joueur dans level.dat restent sur votre ordinateur.",
+      "worldPrivacyHint": "Le monde part sans votre progression : inventaire, statistiques et progrès restent chez vous.",
       "worldWillBeRemoved": "Le monde n’est pas coché, il sera donc retiré du pack publié.",
-      "worldLinksHint": "Les cartes CurseForge ({{value}}) partent sous forme de lien vers l’original : les joueurs reçoivent la carte d’origine sans vos modifications. Si le fichier n’est plus sur CurseForge, la carte part dans l’archive.",
+      "worldLinksHint": "Les cartes CurseForge ({{value}}) partent en lien vers l’original, sans vos modifications.",
       "whatTitle": "Contenu du modpack"
     },
     "refused": {

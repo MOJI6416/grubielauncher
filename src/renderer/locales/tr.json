@@ -499,7 +499,7 @@
     "friendCodeReset": "Arkadaş kodu sıfırlandı",
     "friendCodeSaveError": "Arkadaş kodu ayarları güncellenemedi.",
     "resetFriendCode": "Kodu sıfırla",
-    "resetFriendCodeConfirm": "Eski kod çalışmayı bırakır: onu verdiğiniz herkes, yenisini gönderene kadar sizi ekleyemez.",
+    "resetFriendCodeConfirm": "Eski kod çalışmayı bırakacak — yeni arkadaşlar yeni kodu kullanmalı.",
     "friendRequestsEnabledTitle": "Arkadaşlık isteklerine izin ver",
     "operationErrors": {
       "invalid_user": "Arkadaş kodunu kontrol edin.",
@@ -515,12 +515,12 @@
       "not_member": "Artık bu grubun üyesi değilsiniz.",
       "offline": "Grubie sunucusuyla bağlantı yok — bağlantı geri gelince tekrar deneyin.",
       "timeout": "Sunucu yanıt vermedi. Tekrar deneyin.",
-      "rate_limited": "Bunu çok hızlı yapıyorsunuz. Lütfen biraz yavaşlayın.",
+      "rate_limited": "Çok sık — biraz bekleyin.",
       "unknown": "İşlem tamamlanamadı.",
       "not_in_voice": "Bu grubun ses odasında değilsiniz.",
       "recipient_not_member": "Bu oyuncu artık grupta değil.",
       "invalid_recipient": "Alıcı belirlenemedi.",
-      "server_error": "Sunucuda hata oluştu. Hiçbir şey kaybolmadı — tekrar deneyin.",
+      "server_error": "Sunucu hatası — yeniden deneyin.",
       "voice_unavailable": "Ses sunucusuna şu anda ulaşılamıyor. Daha sonra tekrar deneyin.",
       "voice_disabled": "Ses şu anda kapalı."
     },
@@ -546,7 +546,7 @@
     "chatAttachModpack": "Mod paketi",
     "chatGroupInvite": "Grup daveti",
     "chatGroupInviteJoin": "Katıl",
-    "chatExternalLinkWarning": "Harici bir bağlantıyı açmak üzeresiniz. Yalnızca güvendiğiniz bağlantıları açın.",
+    "chatExternalLinkWarning": "Dış bağlantıları yalnızca güveniyorsanız açın.",
     "chatExternalLinkOpen": "Aç",
     "incomingRequests": "Gelen",
     "outgoingRequests": "Gönderilen",
@@ -593,9 +593,9 @@
         "Kurulumu yeniden başlatıp arkadaşınızı davet edin — tamamen aynı dosyaları alır."
       ],
       "worldLanTitle": "Dünyayı arkadaşlara açın",
-      "worldLanDescription": "Tek oyunculu bir dünyadaysanız Minecraft duraklatma menüsünü açın, Yerel Ağda Paylaş’ı, ardından Yerel Ağ Dünyası Başlat’ı seçin. Başlatıcı dünyayı bulduktan sonra arkadaşlar için erişimi açıp yeniden davet edin.",
+      "worldLanDescription": "Oyunda Esc → Yerel Ağda Paylaş → Yerel Ağ Dünyası Başlat’a basın ve yeniden davet edin.",
       "worldReadyTitle": "Dünya bulundu",
-      "worldReadyDescription": "Başlatıcı yerel ağ dünyanızı buldu. Erişim panelini açın, Başlat’a basın, Erişim açık durumunu bekleyin ve arkadaşınızı yeniden davet edin.",
+      "worldReadyDescription": "Dünya bulundu — Birlikte oyna sekmesinde erişimi açın ve yeniden davet edin.",
       "shareStartingTitle": "Dünya erişimi başlatılıyor",
       "shareStartingDescription": "Erişim durumu Erişim açık olana kadar bekleyin, ardından daveti yeniden gönderin."
     },
@@ -617,13 +617,13 @@
       "connecting": "{{nickname}} adlı oyuncunun dünyasına bağlanılıyor…",
       "installFirst": "Önce arkadaşınızın kurulumu kuruluyor — katılma işlemi ardından otomatik olarak sürecek",
       "syncing": "Kurulum, ev sahibinin sürümüne güncelleniyor…",
-      "blockedMods": "Kurulum güncellendi, ancak bazı modların elle indirilmesi gerekiyor — katılma işlemi hemen ardından sürecek.",
+      "blockedMods": "Bazı modları elle indirmek gerekiyor — sonra katılım kendiliğinden sürer.",
       "blockedCancelled": "Katılma iptal edildi — arkadaşınızın kurulumunun ihtiyaç duyduğu modlar indirilmedi.",
       "launching": "Oyun başlatılıyor — {{nickname}} adlı oyuncunun dünyasına otomatik olarak katılacaksınız",
       "addedToServers": "Dünya, sunucu listenizin en üstüne sabitlendi — Çok Oyunculu’yu açıp onu seçin",
       "serverEntryName": "Dünya: {{nickname}}",
       "serverEntryFailed": "Arkadaşınızın dünyası sunucu listesine eklenemedi — {{address}} adresine elle bağlanın",
-      "ownServersLost": "Bu kurulumdaki kendi sunucularınız geri yüklenemedi — eşitlemeden sonra listede yalnızca arkadaşınızın sunucuları kaldı.",
+      "ownServersLost": "Bu paketteki sunucularınız geri yüklenemedi — listede yalnızca arkadaşın sunucuları var.",
       "openFriends": "Arkadaşlar",
       "alreadyRunning": "Oyun zaten çalışıyor — dünya sunucu listenize sabitlendi, Çok Oyunculu’yu açın",
       "failed": "Arkadaşınızın dünyasına katılınamadı"
@@ -670,7 +670,7 @@
     "chatDeleteConfirm": "Mesaj ikiniz için de silinir.",
     "pickGroup": "Bir grup seçin",
     "pickGroupHint": "Her grubun kendi sohbeti ve ses odası vardır — soldan birini açın.",
-    "deleteLoss": "Birinizden biri yeni bir arkadaşlık isteği gönderene kadar birbirinizin dünyalarına katılma, aramalar ve davetler çalışmaz.",
+    "deleteLoss": "Birbirinizi yeniden ekleyene kadar dünyalara katılma, aramalar ve davetler durur.",
     "deleteAction": "Arkadaşlardan çıkar",
     "acceptRequest": "İsteği kabul et",
     "declineRequest": "İsteği reddet",
@@ -714,7 +714,7 @@
       },
       "remove": "Microsoft arkadaşlarından çıkar",
       "removeQuestion": "{{nickname}} Microsoft arkadaşlarından çıkarılsın mı?",
-      "removeAlert": "{{nickname}} tüm cihazlarda Minecraft arkadaşlarından kaybolacak. Daha sonra yeniden istek gönderebilirsin.",
+      "removeAlert": "{{nickname}} tüm cihazlarda Minecraft arkadaşlarınızdan çıkacak.",
       "wantsToBeFriend": "Minecraft arkadaşlık isteği",
       "requestSent": "Minecraft isteği gönderildi",
       "incoming": "Microsoft istekleri",
@@ -1484,7 +1484,7 @@
     "speakingCount_other": "{{count}} kişi konuşuyor",
     "deviceSwitchFailed": "Cihaz değiştirilemedi",
     "pttPermission": "Grubie Launcher'a Erişilebilirlik izni verin",
-    "pttPermissionHint": "macOS, uygulamaların pencereleri dışındaki kısayolları yalnızca bu izinle okumasına izin verir. Gizlilik ve Güvenlik → Erişilebilirlik bölümünde Grubie Launcher'ı açın ve tuşu yeniden atayın.",
+    "pttPermissionHint": "Grubie Launcher’ı Gizlilik ve Güvenlik → Erişilebilirlik’te açın ve tuşu yeniden atayın.",
     "allSettings": "Tüm ses ayarları"
   },
   "groups": {
@@ -1540,7 +1540,7 @@
     "inviteToGame": "Oyuna davet et",
     "gameInvitesSent": "Oyun davetleri gönderildi",
     "gameInvitesPartial": "{{total}} kişiden {{sent}} kişi davet edildi",
-    "footerHint": "Grubun kendi sohbeti ve ses odası vardır. Kod, arkadaşlarınızın katılmasını sağlar.",
+    "footerHint": "Her grubun kendi sohbeti ve ses odası var.",
     "joinByCodeShort": "Kodla",
     "createShort": "Oluştur",
     "inviteFriend": "Arkadaş davet et",
@@ -1574,7 +1574,7 @@
     "leaveLoss": "Grup diğer herkes için kalır; geri dönmek için yeni bir davet koduna ihtiyacınız olur.",
     "resetCodeConfirm": "Grup yepyeni bir davet kodu alır.",
     "resetCodeLoss": "Daha önce paylaştığınız tüm kodlar ve bağlantılar artık kimseyi içeri almaz.",
-    "transferLoss": "Sıradan bir üye olarak kalırsınız: yeniden adlandırma, kod sıfırlama, yasaklar ve silme yeni sahibe geçer.",
+    "transferLoss": "Sıradan üye olursunuz, grubu yeni sahip yönetir.",
     "kickConfirm": "{{nickname}}, “{{group}}” grubundan hemen çıkar.",
     "kickLoss": "Sohbet ve ses odası onun için kapanır, ancak davet kodu hâlâ çalışır.",
     "banLoss": "Yasağı aşağıdaki “Yasaklılar” listesinden kaldırabilirsiniz.",
@@ -1602,7 +1602,7 @@
       "clear": "Mod paketini kaldır"
     },
     "overview": {
-      "noGroupsHint": "Grubun kendi sohbeti ve ses odası var. Soldan bir grup oluşturun veya kodla katılın."
+      "noGroupsHint": "Grup oluşturun veya kodla katılın — ortak sohbet ve ses gelir."
     }
   },
   "voiceCall": {
@@ -1620,7 +1620,7 @@
     "offline": "Bu oyuncu çevrim dışı",
     "error": "Arama başarısız",
     "tooSoon": "Bu oyuncuyu tekrar aramadan önce lütfen biraz bekleyin",
-    "rateLimited": "Çok fazla arama. Lütfen biraz yavaşlayın.",
+    "rateLimited": "Çok fazla arama — biraz bekleyin.",
     "notificationTitle": "Gelen arama",
     "notificationBody": "{{nickname}} sizi arıyor",
     "peerPlaying": "{{version}} oynuyor",
@@ -3192,7 +3192,7 @@
   },
   "selectPaths": {
     "purpose": "Bu dosyalar paketle birlikte gider ve oyuncunun klasörüne yerleşir.",
-    "purposeHint": "Modlar, kaynak paketleri, oyun ayarları, sunucular ve logo ayrıca yayımlanır — onları burada seçmenize gerek yok.",
+    "purposeHint": "Modlar, kaynak paketleri, ayarlar ve sunucular ayrı gider, burada seçmeniz gerekmez.",
     "up": "Bir üst düzey",
     "search": "Ara",
     "searchEmpty": "Eşleşen bir şey yok",
@@ -3231,7 +3231,7 @@
     "nameTaken": "Klasörde aynı adda bir dosya zaten var — başlatıcı yenisine tarih ekleyecek.",
     "success": "Kurulum başarıyla dışa aktarıldı",
     "error": "Kurulum dışa aktarma hatası",
-    "contents": "Arşive nelerin gireceğini işaretleyin. Sunucu listeniz, sohbet komut geçmişi, ekran görüntüleri, günlükler, çökme raporları, oyun istatistikleri ve notlar bu bilgisayarda kalır.",
+    "contents": "Sunucular, günlükler, ekran görüntüleri ve istatistikler arşive girmez.",
     "stageCopying": "Kurulum dosyaları kopyalanıyor",
     "stageArchiving": "Arşiv paketleniyor",
     "formatLabel": "Arşiv biçimi",
@@ -3240,7 +3240,7 @@
       "mrpack": "Modrinth (.mrpack)"
     },
     "mrpackUnsupported": "Modrinth biçimi {{loader}} yükleyicisini desteklemiyor",
-    "mrpackNote": "Modrinth'teki modlar dosyaya bağlantı olarak eklenir, bu yüzden dosya daha küçüktür. Modrinth App, Prism Launcher ve diğer başlatıcılar onu açabilir, geri kalan her şey arşivin içine konur.",
+    "mrpackNote": "Modrinth modları bağlantı olarak gider — dosyayı Modrinth App, Prism ve diğer başlatıcılar açar.",
     "items": {
       "config": "Yapılandırmalar",
       "defaultconfigs": "Varsayılan yapılandırmalar",
@@ -3345,13 +3345,12 @@
     },
     "description": {
       "label": "Oyuncular için açıklama",
-      "placeholder": "Bu kurulum ne hakkında, önce ne başlatılmalı, neye dokunulmamalı.",
-      "hint": "Kurulumdan önce ve katalog kartında gösterilir."
+      "placeholder": "Bu kurulum ne hakkında, önce ne başlatılmalı, neye dokunulmamalı."
     },
     "catalogPublic": "Site kataloğunda göster",
-    "catalogPublicDescription": "Kurulumu herkes keşfedebilir. Paylaşım bağlantısı her durumda çalışır.",
-    "catalogPublicBanned": "Kataloğa yayımlama bir yönetici tarafından kısıtlandı. Bağlantıyı yine de paylaşabilirsiniz.",
-    "downloadedOtherFilesHint": "Bu kurulumda indirilmiş modlar veya bir mod paketi var; bunlar genellikle önceden yapılandırılmış dosyalarla gelir — ek dosyalar seçicisini açın ve onların da yayımlanması için tüm klasör dosyalarını seçin.",
+    "catalogPublicDescription": "Tüm oyuncular paketi bulabilir; bağlantı her durumda çalışır.",
+    "catalogPublicBanned": "Bir yönetici kataloğu size kapattı; bağlantı paylaşmaya devam edebilirsiniz.",
+    "downloadedOtherFilesHint": "İndirilen modlar çoğu zaman kendi ayarlarını getirir — bunları ek dosyalarda işaretleyin.",
     "panel": {
       "start": "Erişimi aç",
       "starting": "Erişim açılıyor…",
@@ -3367,7 +3366,7 @@
       "stage": {
         "accountUnsupported": {
           "title": "Giriş gerekli",
-          "description": "Çevrim dışı bir kullanıcı adı dünya barındıramaz. Microsoft, Ely.by, LittleSkin veya Discord ile giriş yapın."
+          "description": "Çevrimdışı adla dünya paylaşılamaz — Microsoft, Ely.by, LittleSkin veya Discord ile giriş yapın."
         },
         "offline": {
           "title": "Bağlantı yok",
@@ -3383,7 +3382,7 @@
         },
         "ready": {
           "title": "Dünya bulundu",
-          "description": "Erişim hâlâ kapalı. Siz açana kadar arkadaşlar katılamaz."
+          "description": "Erişimi açtığınızda arkadaşlar katılabilir."
         },
         "starting": {
           "title": "Erişim açılıyor",
@@ -3408,7 +3407,7 @@
         },
         "serverReady": {
           "title": "Sunucu çalışıyor",
-          "description": "Erişimi açın: arkadaşlarınız port yönlendirme ya da VPN olmadan girer, paket onlarda kendiliğinden kurulur."
+          "description": "Erişimi açın — arkadaşlar port yönlendirmeden katılır, paket kendiliğinden kurulur."
         }
       },
       "hint": {
@@ -3434,7 +3433,7 @@
         "friendsHint": "Yalnızca arkadaşlarınız, doğrudan kendi başlatıcılarından katılabilir.",
         "publicHint": "Ağ dünyası hesapları denetlemez: adresi öğrenen herkes herhangi bir kullanıcı adıyla girebilir.",
         "invite": "Davetle",
-        "inviteHint": "Yalnızca listeye eklediğiniz kişiler katılabilir. Liste bu dünya ya da sunucu için saklanır.",
+        "inviteHint": "Yalnızca listedeki arkadaşlar katılır — liste bu dünya için saklanır.",
         "publicShort": "Herkese açık"
       },
       "address": {
@@ -3482,22 +3481,22 @@
       },
       "members": {
         "title": "Davetliler",
-        "empty": "Liste boş. Aşağıdan arkadaş ekleyin — yalnızca onlar girebilir.",
+        "empty": "Aşağıdan arkadaş ekleyin — yalnızca onlar katılır.",
         "remove": "{{name}} adlı kişiyi listeden çıkar",
         "playing": "Oyunda",
         "removed": "{{name}} listeden çıkarıldı",
         "added": "{{name}} davet listesinde",
         "add": "Ekle",
         "collectHint": "Listeyi önceden hazırlayın: erişim açıldığında yalnızca bu arkadaşlar girebilir.",
-        "localOnly": "Grubie sunucusu listeyi henüz bilmiyor: diğer arkadaşlar oyunu görecek ama başlatıcınız onları içeri almayacak."
+        "localOnly": "Grubie listeyi henüz almadı — başlatıcı şimdilik arkadaşları içeri almaz."
       },
       "target": {
         "server": "“{{name}}” sunucusu",
-        "allowlistOn": "Sunucuda izin listesi açık: arkadaşınız yalnızca adı listedeyse girebilir (Oyuncular sekmesi)."
+        "allowlistOn": "Sunucuda beyaz liste var: arkadaş yalnızca adı listedeyse girer."
       },
       "otherAccount": {
         "title": "Dünyayı başka bir hesap paylaşıyor",
-        "description": "Erişimi açan hesaba geç."
+        "description": "Erişimi açan hesaba geçin."
       },
       "stopTitle": "Dünyaya erişim kapatılsın mı?",
       "stopText": "Misafirler dünyadan hemen çıkarılır."
@@ -3525,9 +3524,9 @@
         "visibility": "katalog görünürlüğü",
         "loader": "yükleyici sürümü"
       },
-      "worldPrivacyHint": "Dünya ilerlemeniz olmadan yayımlanır: oyuncu verileri, istatistikler, gelişimler ve level.dat’taki oyuncu konumu bilgisayarınızda kalır.",
+      "worldPrivacyHint": "Dünya ilerlemeniz olmadan gider: envanter, istatistikler ve başarımlar sizde kalır.",
       "worldWillBeRemoved": "Dünya işaretli değil, bu yüzden yayımlanan paketten kaldırılacak.",
-      "worldLinksHint": "CurseForge haritaları ({{value}}) orijinale bağlantı olarak gider: oyuncular değişiklikleriniz olmadan orijinal haritayı alır. Dosya artık CurseForge’da yoksa harita arşivle gider.",
+      "worldLinksHint": "CurseForge haritaları ({{value}}) orijinale bağlantı olarak, değişiklikleriniz olmadan gider.",
       "whatTitle": "Pakete neler girecek"
     },
     "refused": {

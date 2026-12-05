@@ -1560,22 +1560,17 @@ export function Share({
             className="shrink-0"
             bodyClassName="flex flex-col gap-3 px-4 pb-4"
           >
-            <div className="flex flex-col gap-1.5">
-              <Textarea
-                id="publish-description"
-                aria-label={t("share.description.label")}
-                value={description}
-                disabled={isLoading}
-                maxLength={MODPACK_DESCRIPTION_MAX_CHARS}
-                spellCheck={false}
-                placeholder={t("share.description.placeholder")}
-                onChange={(event) => setDescription(event.target.value)}
-                className="max-h-24 min-h-16 resize-none text-sm"
-              />
-              <p className="text-xs text-muted-foreground">
-                {t("share.description.hint")}
-              </p>
-            </div>
+            <Textarea
+              id="publish-description"
+              aria-label={t("share.description.label")}
+              value={description}
+              disabled={isLoading}
+              maxLength={MODPACK_DESCRIPTION_MAX_CHARS}
+              spellCheck={false}
+              placeholder={t("share.description.placeholder")}
+              onChange={(event) => setDescription(event.target.value)}
+              className="max-h-24 min-h-16 resize-none text-sm"
+            />
 
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
