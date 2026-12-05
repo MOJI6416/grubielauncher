@@ -33,6 +33,7 @@ import {
 import type { IServerConf } from "@/types/Server";
 import { Version } from "@renderer/classes/Version";
 import { Hint } from "@renderer/components/Hint";
+import { KeyValue } from "@renderer/components/layout/KeyValue";
 import { openNewInstance } from "@renderer/features/instances/newInstance";
 import { formatDate } from "@renderer/features/mods/format";
 import { formatCompactNumber, formatNumber } from "@renderer/utilities/numbers";
@@ -88,19 +89,6 @@ function Chip({
     >
       {children}
     </span>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string | null }) {
-  return (
-    <Hint content={`${label}: ${value ?? "—"}`} variant="text" truncatedOnly>
-      <div className="flex min-w-0 flex-col-reverse gap-0.5 rounded-lg bg-surface-3 px-2.5 py-1.5">
-        <p className="truncate text-xs text-muted-foreground">{label}</p>
-        <p className="truncate text-sm font-medium tabular-nums">
-          {value ?? "—"}
-        </p>
-      </div>
-    </Hint>
   );
 }
 
@@ -527,28 +515,34 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
               </Hint>
             )}
 
-            <div className="mt-2.5 grid grid-cols-2 gap-1.5">
-              <Stat
-                label={t("modpack.stats.downloads")}
-                value={formatCompactNumber(project?.stats?.downloads, lang)}
-              />
-              <Stat
-                label={t("modpack.stats.versions")}
-                value={
-                  state.versions.length
+            <KeyValue
+              className="mt-2"
+              items={[
+                {
+                  id: "downloads",
+                  label: t("modpack.stats.downloads"),
+                  value:
+                    formatCompactNumber(project?.stats?.downloads, lang) ?? "—",
+                },
+                {
+                  id: "versions",
+                  label: t("modpack.stats.versions"),
+                  value: state.versions.length
                     ? formatNumber(state.versions.length)
-                    : null
-                }
-              />
-              <Stat
-                label={t("modpack.stats.updated")}
-                value={formatDate(project?.stats?.dateModified, lang)}
-              />
-              <Stat
-                label={t("modpack.stats.created")}
-                value={formatDate(project?.stats?.dateCreated, lang)}
-              />
-            </div>
+                    : "—",
+                },
+                {
+                  id: "updated",
+                  label: t("modpack.stats.updated"),
+                  value: formatDate(project?.stats?.dateModified, lang) ?? "—",
+                },
+                {
+                  id: "created",
+                  label: t("modpack.stats.created"),
+                  value: formatDate(project?.stats?.dateCreated, lang) ?? "—",
+                },
+              ]}
+            />
 
             <div className="mt-2.5 flex items-center gap-1">
               <Hint content={t("modpack.copyIds")} variant="text">

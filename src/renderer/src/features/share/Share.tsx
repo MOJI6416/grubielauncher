@@ -9,6 +9,7 @@ import {
   hasPublishedWorld,
   splitWorldPaths,
 } from "@/shared/worldPrivacy";
+import { HelpHint } from "@renderer/components/layout/HelpHint";
 import { Panel } from "@renderer/components/layout/Panel";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { SubViewHeader } from "@renderer/features/settings/SettingsPrimitives";
@@ -1576,12 +1577,17 @@ export function Share({
 
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-sm">{t("share.catalogPublic")}</p>
-                <p className="text-xs text-muted-foreground">
-                  {isPublishBanned
-                    ? t("share.catalogPublicBanned")
-                    : t("share.catalogPublicDescription")}
-                </p>
+                <div className="flex items-center gap-1.5">
+                  <p className="text-sm">{t("share.catalogPublic")}</p>
+                  {!isPublishBanned && (
+                    <HelpHint content={t("share.catalogPublicDescription")} />
+                  )}
+                </div>
+                {isPublishBanned && (
+                  <p className="text-xs text-muted-foreground">
+                    {t("share.catalogPublicBanned")}
+                  </p>
+                )}
                 {isPublishBanned && publishBanReason && (
                   <p className="text-xs text-warning">
                     {t("ownModpacks.publishBanReason", {

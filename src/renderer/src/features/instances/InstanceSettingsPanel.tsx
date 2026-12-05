@@ -396,7 +396,7 @@ export function InstanceSettingsPanel({
                   value={overrides?.java}
                   requiredMajor={requiredJavaMajor}
                   disabled={disabled}
-                  className="w-48"
+                  className="min-w-48"
                   onChange={(java) =>
                     onChange(
                       java
