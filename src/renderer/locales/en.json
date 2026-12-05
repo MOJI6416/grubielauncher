@@ -1193,7 +1193,7 @@
       "errorUnsupported": "Supported: .mrpack, CurseForge zip packs and exports from Grubie, Prism or MultiMC."
     },
     "dropTitle": "Drop to import the instance",
-    "dropDescription": "Supports .mrpack and .zip (GrubieLauncher, CurseForge, Modrinth, Prism)",
+    "dropDescription": "Supports .mrpack and .zip (Grubie, CurseForge, Modrinth, Prism)",
     "dropUnsupported": "This file does not look like a modpack — .mrpack or .zip expected",
     "dropNoAccount": "Select an account first, then drop the instance again",
     "dropNoPath": "The launcher cannot read this file from where it was dragged — save it to a folder on disk and drop it again",
@@ -1645,7 +1645,7 @@
       "unreachable": "Unreachable",
       "statusPage": "Service status",
       "groups": {
-        "grubie": "GrubieLauncher servers",
+        "grubie": "Grubie servers",
         "minecraft": "Minecraft servers",
         "mirror": "Grubie backup server",
         "mods": "Mods",
@@ -3332,6 +3332,7 @@
     "downloadedOtherFilesHint": "Downloaded mods often bring their own configs — tick them in extra files.",
     "panel": {
       "start": "Open access",
+      "openFor": "How long access has been open",
       "starting": "Opening access…",
       "stop": "Close access",
       "stopConfirm": "Close and disconnect",
@@ -3515,7 +3516,7 @@
       "removed": "{{name}} tried to come back, but you removed them."
     },
     "transport": {
-      "direct": "P2P",
+      "direct": "Direct",
       "turn": "TURN",
       "relay": "Via server",
       "directHint": "Direct connection to your friend, bypassing the Grubie server",
@@ -5778,6 +5779,7 @@
     "versions": "Versions",
     "onlyGame": "Only versions for Minecraft {{version}}",
     "noVersions": "No versions for this loader",
+    "noGameVersions": "No versions for Minecraft {{version}}",
     "current": "Installed",
     "newest": "Update",
     "channel": {
@@ -6193,7 +6195,6 @@
     "latestLoaderVersion": "latest",
     "pickVersionFirst": "Pick a Minecraft version first",
     "logoHint": "Ready-made picture or your PNG/JPG",
-    "nameFromPack": "Taken from the pack, you can change it",
     "changePack": "Another one",
     "fromPack": "from the pack",
     "emptyContent": "The pack carries no content",
@@ -6230,7 +6231,6 @@
     "contentFailedHint": "Check the free space on the disk and try again.",
     "extraFilesFailed": "Instance created, but not every file downloaded",
     "extraFilesFailedHint": "Details are in the error log.",
-    "afterInstallHint": "Content, servers and launch arguments can be changed after installation",
     "modpacksNoneForFilters": "No modpacks for the chosen version and loader — change the filters.",
     "modpacksNoneForAuthor": "This author has no other modpacks here — remove the author filter.",
     "modpacksCatalogEmpty": "{{source}} sent no modpacks — try again in a minute.",

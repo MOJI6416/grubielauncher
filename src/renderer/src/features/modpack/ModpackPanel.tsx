@@ -601,7 +601,9 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
                 <EmptyDescription className="text-xs text-faint">
                   {state.failed
                     ? t("modpack.loadFailed", { site })
-                    : t("modpack.noVersions")}
+                    : rows.length > 0
+                      ? t("modpack.noGameVersions", { version: gameVersion })
+                      : t("modpack.noVersions")}
                 </EmptyDescription>
               </Empty>
             ) : (

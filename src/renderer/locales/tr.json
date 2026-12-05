@@ -1193,7 +1193,7 @@
       "errorUnsupported": "Desteklenenler: .mrpack, CurseForge zip paketleri ve Grubie, Prism ya da MultiMC dışa aktarımları."
     },
     "dropTitle": "Kurulumu içe aktarmak için bırakın",
-    "dropDescription": ".mrpack ve .zip desteklenir (GrubieLauncher, CurseForge, Modrinth, Prism)",
+    "dropDescription": ".mrpack ve .zip desteklenir (Grubie, CurseForge, Modrinth, Prism)",
     "dropUnsupported": "Bu dosya bir mod paketine benzemiyor — .mrpack veya .zip bekleniyor",
     "dropNoAccount": "Önce bir hesap seçin, sonra kurulumu yeniden bırakın",
     "dropNoPath": "Başlatıcı bu dosyayı sürüklendiği yerden okuyamıyor — diskte bir klasöre kaydedip yeniden bırakın",
@@ -1645,7 +1645,7 @@
       "unreachable": "Ulaşılamıyor",
       "statusPage": "Hizmet durumu",
       "groups": {
-        "grubie": "GrubieLauncher sunucuları",
+        "grubie": "Grubie sunucuları",
         "minecraft": "Minecraft sunucuları",
         "mirror": "Grubie yedek sunucusu",
         "mods": "Modlar",
@@ -3332,6 +3332,7 @@
     "downloadedOtherFilesHint": "İndirilen modlar çoğu zaman kendi ayarlarını getirir — bunları ek dosyalarda işaretleyin.",
     "panel": {
       "start": "Erişimi aç",
+      "openFor": "Erişimin açık olduğu süre",
       "starting": "Erişim açılıyor…",
       "stop": "Erişimi kapat",
       "stopConfirm": "Kapat ve bağlantıyı kes",
@@ -3515,7 +3516,7 @@
       "removed": "{{name}} geri dönmeye çalıştı ama onu çıkardınız."
     },
     "transport": {
-      "direct": "P2P",
+      "direct": "Doğrudan",
       "turn": "TURN",
       "relay": "Sunucu üzerinden",
       "directHint": "Arkadaşınızla doğrudan bağlantı, Grubie sunucusunu atlayarak",
@@ -5778,6 +5779,7 @@
     "versions": "Sürümler",
     "onlyGame": "Yalnızca Minecraft {{version}} sürümleri",
     "noVersions": "Bu yükleyici için sürüm yok",
+    "noGameVersions": "Minecraft {{version}} için sürüm yok",
     "current": "Kurulu",
     "newest": "Güncelleme",
     "channel": {
@@ -6193,7 +6195,6 @@
     "latestLoaderVersion": "en son",
     "pickVersionFirst": "Önce bir Minecraft sürümü seçin",
     "logoHint": "Hazır bir görsel veya kendi PNG/JPG dosyanız",
-    "nameFromPack": "Paketten alındı, değiştirebilirsiniz",
     "changePack": "Başka bir tane",
     "fromPack": "paketten",
     "emptyContent": "Pakette içerik yok",
@@ -6230,7 +6231,6 @@
     "contentFailedHint": "Diskteki boş alanı kontrol edip tekrar deneyin.",
     "extraFilesFailed": "Kurulum oluşturuldu, ancak her dosya indirilmedi",
     "extraFilesFailedHint": "Ayrıntılar hata günlüğünde.",
-    "afterInstallHint": "İçerik, sunucular ve başlatma argümanları kurulumdan sonra değiştirilebilir",
     "modpacksNoneForFilters": "Seçilen sürüm ve yükleyici için mod paketi yok — filtreleri değiştirin.",
     "modpacksNoneForAuthor": "Bu yazarın burada başka mod paketi yok — yazar filtresini kaldırın.",
     "modpacksCatalogEmpty": "{{source}} hiç mod paketi döndürmedi — bir dakika sonra yeniden deneyin.",

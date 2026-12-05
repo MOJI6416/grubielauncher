@@ -1225,7 +1225,7 @@
       "errorUnsupported": "Підходять .mrpack, zip-збірки CurseForge та експорт Grubie, Prism або MultiMC."
     },
     "dropTitle": "Відпустіть, щоб імпортувати збірку",
-    "dropDescription": "Підтримуються .mrpack та .zip (GrubieLauncher, CurseForge, Modrinth, Prism)",
+    "dropDescription": "Підтримуються .mrpack та .zip (Grubie, CurseForge, Modrinth, Prism)",
     "dropUnsupported": "Цей файл не схожий на збірку — потрібен .mrpack або .zip",
     "dropNoAccount": "Спочатку виберіть акаунт, потім перетягніть збірку ще раз",
     "dropNoPath": "Лаунчер не може прочитати цей файл там, звідки його перетягнули — збережіть його в папку на диску та перетягніть ще раз",
@@ -1681,7 +1681,7 @@
       "unreachable": "Недоступний",
       "statusPage": "Статус сервісів",
       "groups": {
-        "grubie": "Сервери GrubieLauncher",
+        "grubie": "Сервери Grubie",
         "minecraft": "Сервери Minecraft",
         "mirror": "Резервний сервер Grubie",
         "mods": "Моди",
@@ -3386,6 +3386,7 @@
     "downloadedOtherFilesHint": "Завантажені моди часто мають свої конфіги — позначте їх у додаткових файлах.",
     "panel": {
       "start": "Відкрити доступ",
+      "openFor": "Скільки відкритий доступ",
       "starting": "Відкриваємо доступ…",
       "stop": "Закрити доступ",
       "stopConfirm": "Закрити й від'єднати",
@@ -3571,7 +3572,7 @@
       "removed": "{{name}} намагався повернутися, але ви його прибрали."
     },
     "transport": {
-      "direct": "P2P",
+      "direct": "Напряму",
       "turn": "TURN",
       "relay": "Через сервер",
       "directHint": "Пряме з'єднання з другом, повз сервер Grubie",
@@ -5871,6 +5872,7 @@
     "versions": "Версії",
     "onlyGame": "Лише версії для Minecraft {{version}}",
     "noVersions": "Немає версій для цього завантажувача",
+    "noGameVersions": "Немає версій для Minecraft {{version}}",
     "current": "Встановлено",
     "newest": "Оновлення",
     "channel": {
@@ -6296,7 +6298,6 @@
     "latestLoaderVersion": "остання",
     "pickVersionFirst": "Спочатку виберіть версію Minecraft",
     "logoHint": "Готова картинка або свій PNG/JPG",
-    "nameFromPack": "Узято зі збірки, можна змінити",
     "changePack": "Вибрати іншу",
     "fromPack": "зі збірки",
     "emptyContent": "У збірці немає контенту",
@@ -6333,7 +6334,6 @@
     "contentFailedHint": "Перевірте вільне місце на диску та повторіть.",
     "extraFilesFailed": "Збірку створено, але завантажилися не всі файли",
     "extraFilesFailedHint": "Подробиці — у журналі помилок.",
-    "afterInstallHint": "Контент, сервери й аргументи запуску можна змінити після встановлення",
     "modpacksNoneForFilters": "Для вибраних версії та завантажувача модпаків немає — змініть фільтри.",
     "modpacksNoneForAuthor": "Інших модпаків цього автора тут немає — зніміть фільтр за автором.",
     "modpacksCatalogEmpty": "{{source}} не надіслав модпаків — повторіть за хвилину.",

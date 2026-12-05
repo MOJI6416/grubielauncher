@@ -257,6 +257,16 @@ export function PlayTogether() {
     [friends, inviteQuery, joinedUserIds, sendingInviteIds, sentInviteIds],
   );
 
+  const guestFaces = useMemo(
+    () =>
+      new Map(
+        friends.flatMap((friend) =>
+          friend.user?._id ? [[friend.user._id, friend.user] as const] : [],
+        ),
+      ),
+    [friends],
+  );
+
   const invitableCount = countInvitable(inviteCandidates);
 
   const reportError = useCallback(
@@ -990,6 +1000,7 @@ export function PlayTogether() {
               <ShareGuestList
                 rows={guestRows}
                 removed={removedGuests}
+                faces={guestFaces}
                 nowMs={nowMs}
                 isOpenForGuests={isOpenForGuests}
                 disabled={!shareState.sessionId}

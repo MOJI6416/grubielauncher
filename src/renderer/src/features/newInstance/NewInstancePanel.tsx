@@ -1339,6 +1339,7 @@ export function NewInstancePanel({
                 stage={modpackStage}
                 progressPercent={downloadInfo?.progressPercent ?? 0}
                 extractPercent={extractPercent}
+                pending={catalogPack?.project}
                 onPick={(project, version) =>
                   void pickModpack(project, version)
                 }
@@ -1431,11 +1432,7 @@ export function NewInstancePanel({
                 loader={state.loader}
                 check={nameCheck}
                 canEditImage={state.pack?.kind !== "share"}
-                note={
-                  isLocked && !state.nameEdited
-                    ? { text: t("newInstance.nameFromPack") }
-                    : folderNote
-                }
+                note={isLocked && !state.nameEdited ? undefined : folderNote}
                 aside={serverChip}
                 onNameChange={(value) => dispatch({ type: "setName", value })}
                 onUseSuggestion={(value) =>

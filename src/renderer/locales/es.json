@@ -1210,7 +1210,7 @@
       "errorUnsupported": "Se admiten .mrpack, paquetes .zip de CurseForge y exportaciones de Grubie, Prism o MultiMC."
     },
     "dropTitle": "Suelte para importar la instancia",
-    "dropDescription": "Admite .mrpack y .zip (GrubieLauncher, CurseForge, Modrinth, Prism)",
+    "dropDescription": "Admite .mrpack y .zip (Grubie, CurseForge, Modrinth, Prism)",
     "dropUnsupported": "Este archivo no parece un modpack: se espera un .mrpack o un .zip",
     "dropNoAccount": "Primero seleccione una cuenta y vuelva a soltar la instancia",
     "dropNoPath": "El launcher no puede leer este archivo desde donde se arrastró: guárdelo en una carpeta del disco y vuelva a soltarlo",
@@ -1666,7 +1666,7 @@
       "unreachable": "Inaccesible",
       "statusPage": "Estado de los servicios",
       "groups": {
-        "grubie": "Servidores de GrubieLauncher",
+        "grubie": "Servidores de Grubie",
         "minecraft": "Servidores de Minecraft",
         "mirror": "Servidor alternativo de Grubie",
         "mods": "Mods",
@@ -3366,6 +3366,7 @@
     "downloadedOtherFilesHint": "Los mods descargados suelen traer sus configs: márquelas en archivos adicionales.",
     "panel": {
       "start": "Abrir acceso",
+      "openFor": "Tiempo con el acceso abierto",
       "starting": "Abriendo el acceso…",
       "stop": "Cerrar acceso",
       "stopConfirm": "Cerrar y desconectar",
@@ -3550,7 +3551,7 @@
       "removed": "{{name}} intentó volver, pero lo has quitado."
     },
     "transport": {
-      "direct": "P2P",
+      "direct": "Directa",
       "turn": "TURN",
       "relay": "Vía servidor",
       "directHint": "Conexión directa con tu amigo, sin pasar por el servidor de Grubie",
@@ -5832,6 +5833,7 @@
     "versions": "Versiones",
     "onlyGame": "Solo versiones para Minecraft {{version}}",
     "noVersions": "No hay versiones para este cargador",
+    "noGameVersions": "No hay versiones para Minecraft {{version}}",
     "current": "Instalada",
     "newest": "Actualización",
     "channel": {
@@ -6253,7 +6255,6 @@
     "latestLoaderVersion": "la más reciente",
     "pickVersionFirst": "Primero elija una versión de Minecraft",
     "logoHint": "Una imagen lista o su PNG/JPG",
-    "nameFromPack": "Tomado del paquete, puede cambiarlo",
     "changePack": "Otro",
     "fromPack": "del paquete",
     "emptyContent": "El paquete no trae contenido",
@@ -6290,7 +6291,6 @@
     "contentFailedHint": "Revise el espacio libre en el disco y vuelva a intentarlo.",
     "extraFilesFailed": "La instancia se creó, pero no se descargaron todos los archivos",
     "extraFilesFailedHint": "Los detalles están en el registro de errores.",
-    "afterInstallHint": "El contenido, los servidores y los argumentos de inicio se pueden cambiar después de instalar",
     "modpacksNoneForFilters": "No hay modpacks para la versión y el cargador elegidos: cambie los filtros.",
     "modpacksNoneForAuthor": "Este autor no tiene más modpacks aquí: quite el filtro de autor.",
     "modpacksCatalogEmpty": "{{source}} no devolvió ningún modpack: vuelva a intentarlo en un minuto.",

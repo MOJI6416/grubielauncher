@@ -1710,7 +1710,7 @@ export function Share({
               )}
               {shareType === "new"
                 ? t("share.publish.action")
-                : t("common.update")}
+                : t("versions.publish")}
             </Button>
 
             {shareType === "update" && (
