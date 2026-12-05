@@ -200,7 +200,7 @@ export function Confirmation({
           )}
         </div>
 
-        <AlertDialogFooter className="m-0 min-w-0 shrink-0 gap-2 border-t border-border bg-surface-2 px-4 py-3 sm:flex-wrap">
+        <AlertDialogFooter className="m-0 min-w-0 shrink-0 gap-2 px-4 pt-1 pb-4 sm:flex-wrap">
           {slots.map((slot, position) => {
             return (
               <Button
