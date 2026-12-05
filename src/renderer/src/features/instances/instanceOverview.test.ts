@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { IVersionSession } from "@/types/VersionStatistics";
 import {
   InstanceChangeInput,
+  activityWindow,
   collectChangeKinds,
   collectInstanceChanges,
   dailyPlaytime,
-  isFreshInstance,
   isScreenshotFile,
   recentSessions,
   sameChangeKinds,
@@ -139,36 +139,6 @@ describe("collectInstanceChanges", () => {
   });
 });
 
-describe("isFreshInstance", () => {
-  const empty = {
-    screenshots: 0,
-    contentCount: 0,
-    launches: 0,
-    worlds: 0,
-  };
-
-  it("treats an untouched instance as fresh", () => {
-    expect(isFreshInstance(empty)).toBe(true);
-  });
-
-  it("waits for the screenshot scan before deciding", () => {
-    expect(isFreshInstance({ ...empty, screenshots: null })).toBe(false);
-  });
-
-  it("stops being fresh once any content appears", () => {
-    expect(isFreshInstance({ ...empty, screenshots: 1 })).toBe(false);
-    expect(isFreshInstance({ ...empty, contentCount: 1 })).toBe(false);
-    expect(isFreshInstance({ ...empty, launches: 1 })).toBe(false);
-    expect(isFreshInstance({ ...empty, worlds: 1 })).toBe(false);
-  });
-
-  it("ignores a missing world count", () => {
-    expect(
-      isFreshInstance({ screenshots: 0, contentCount: 0, launches: 0 }),
-    ).toBe(true);
-  });
-});
-
 describe("sortScreenshots", () => {
   it("keeps only images and sorts newest first", () => {
     expect(
@@ -285,5 +255,36 @@ describe("sameOverrides", () => {
     expect(sameOverrides({ java: { major: 17 } }, { java: { major: 17 } })).toBe(true);
     expect(sameOverrides({ java: { major: 17 } }, { java: { major: 21 } })).toBe(false);
     expect(sameOverrides({ java: { home: "/opt/jdk" } }, undefined)).toBe(false);
+  });
+});
+
+describe("activityWindow", () => {
+  it("counts playtime, launches, average and crashes inside the window", () => {
+    const now = new Date(2026, 7, 16, 12, 0, 0);
+    const crashed = {
+      ...session(new Date(2026, 7, 15, 9, 0, 0).toISOString(), 600),
+      crashed: true,
+    };
+    const result = activityWindow(
+      [
+        session(new Date(2026, 7, 16, 8, 0, 0).toISOString(), 1200),
+        crashed,
+        session(new Date(2026, 6, 1, 9, 0, 0).toISOString(), 9999),
+        session("not-a-date", 50),
+      ],
+      30,
+      now,
+    );
+
+    expect(result.seconds).toBe(1800);
+    expect(result.launches).toBe(2);
+    expect(result.average).toBe(900);
+    expect(result.crashes).toBe(1);
+    expect(result.days).toHaveLength(30);
+  });
+
+  it("keeps the average at zero without sessions", () => {
+    const result = activityWindow([], 30, new Date(2026, 7, 16));
+    expect(result).toMatchObject({ seconds: 0, launches: 0, average: 0 });
   });
 });

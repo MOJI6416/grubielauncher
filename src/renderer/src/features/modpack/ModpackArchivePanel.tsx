@@ -109,14 +109,14 @@ export function ModpackArchivePanel(props: ModpackPanelProps) {
       )
     ) : (
       <>
-        <div className="shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
+        <div className="shrink-0 rounded-xl bg-surface-2 px-3.5 py-3">
           <div className="flex min-w-0 items-center gap-2">
             <Hint content={currentLabel} variant="text" truncatedOnly>
               <span className="min-w-0 truncate font-mono text-base font-medium">
                 {currentLabel}
               </span>
             </Hint>
-            <span className="flex h-5 shrink-0 items-center rounded-md border border-success/30 bg-success/12 px-1.5 text-3xs font-medium whitespace-nowrap text-success">
+            <span className="flex h-5 shrink-0 items-center rounded-md border border-success/30 bg-success/12 px-1.5 text-xs font-medium whitespace-nowrap text-success">
               {t("modpack.current")}
             </span>
           </div>
@@ -147,7 +147,7 @@ export function ModpackArchivePanel(props: ModpackPanelProps) {
         />
 
         {state.rollback && (
-          <div className="flex h-11 shrink-0 items-center gap-2 rounded-xl border border-border bg-card px-3.5">
+          <div className="flex h-11 shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3.5">
             <History className="size-3.5 shrink-0 text-faint" />
             <Hint content={rollbackSummary} variant="text" truncatedOnly>
               <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
@@ -182,7 +182,7 @@ export function ModpackArchivePanel(props: ModpackPanelProps) {
         <div className="flex min-h-0 flex-col gap-3">{leftColumn}</div>
 
         <div className="flex min-h-0 flex-col gap-3">
-          <section className="shrink-0 rounded-xl border border-border bg-card p-3">
+          <section className="shrink-0 rounded-xl bg-surface-2 p-3">
             <div className="flex items-center gap-3">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-surface-3">
                 <Archive className="size-5 text-faint" />
@@ -191,7 +191,9 @@ export function ModpackArchivePanel(props: ModpackPanelProps) {
                 <Hint content={title} variant="text" truncatedOnly>
                   <p className="truncate text-sm font-medium">{title}</p>
                 </Hint>
-                <p className="text-xs text-faint">{t("modpack.archive.source")}</p>
+                <p className="text-xs text-faint">
+                  {t("modpack.archive.source")}
+                </p>
               </div>
             </div>
           </section>

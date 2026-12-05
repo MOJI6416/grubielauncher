@@ -90,7 +90,7 @@ function Row({
         {children}
       </div>
       {note && (
-        <div className="px-2.5 pb-2 text-2xs leading-snug text-muted-foreground">
+        <div className="px-2.5 pb-2 text-xs leading-snug text-muted-foreground">
           {note}
         </div>
       )}
@@ -113,7 +113,9 @@ export function OptiFineCreateRow({
 
   const builds = useMemo(
     () =>
-      minecraft ? optifineBuildsFor(catalog.builds, minecraft, state.loader) : [],
+      minecraft
+        ? optifineBuildsFor(catalog.builds, minecraft, state.loader)
+        : [],
     [catalog.builds, minecraft, state.loader],
   );
   const selected = builds.find((build) => build.file === state.optifine?.file);
@@ -156,7 +158,11 @@ export function OptiFineCreateRow({
       return (
         <div className="flex h-9 items-center gap-2 border-t border-border/60 px-2.5 text-xs">
           <CircleCheck className="size-3.5 shrink-0 text-success" />
-          <Hint content={t("optifine.create.sodiumAdded")} variant="text" truncatedOnly>
+          <Hint
+            content={t("optifine.create.sodiumAdded")}
+            variant="text"
+            truncatedOnly
+          >
             <span className="min-w-0 truncate text-muted-foreground">
               {t("optifine.create.sodiumAdded")}
             </span>
@@ -184,7 +190,7 @@ export function OptiFineCreateRow({
         type="button"
         size="xs"
         variant="ghost"
-        className="h-5 px-1.5 text-2xs"
+        className="h-5 px-1.5 text-xs"
         onClick={catalog.reload}
       >
         <RotateCw />
@@ -242,7 +248,7 @@ export function OptiFineCreateRow({
             <SelectItem key={build.file} value={build.file}>
               <span className="font-mono">{optifineLabel(build.edition)}</span>
               {build.date && (
-                <span className="ml-1.5 font-mono text-2xs text-faint">
+                <span className="ml-1.5 font-mono text-xs text-faint">
                   {build.date}
                 </span>
               )}

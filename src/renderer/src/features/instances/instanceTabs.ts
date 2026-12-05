@@ -24,69 +24,69 @@ export interface InstanceTabsInput {
   isBisectActive?: boolean;
 }
 
+export const PRIMARY_TABS: readonly InstanceTab[] = [
+  "overview",
+  "content",
+  "worlds",
+  "servers",
+  "settings",
+];
+
+export const MORE_TABS: readonly InstanceTab[] = [
+  "modpack",
+  "server",
+  "configs",
+  "statistics",
+  "logs",
+  "bisect",
+];
+
 export function buildInstanceTabs(input: InstanceTabsInput): InstanceTabItem[] {
   const tabs: InstanceTabItem[] = [
     { id: "overview" },
-    ...(input.hasModpack
-      ? [{ id: "modpack" as const, alert: input.hasModpackUpdate === true }]
-      : []),
     { id: "content", count: input.contentCount },
+    { id: "worlds", count: input.worldCount },
   ];
 
-  if (input.hasBisect)
-    tabs.push({ id: "bisect", alert: input.isBisectActive === true });
-
-  tabs.push({ id: "worlds", count: input.worldCount });
   if (input.hasServerManager) {
     tabs.push({ id: "servers", count: input.serverCount });
   }
+
+  tabs.push({
+    id: "settings",
+    alert:
+      input.hasUnsavedSettings === true || input.hasUnsavedArguments === true,
+  });
+
+  if (input.hasModpack) {
+    tabs.push({ id: "modpack", alert: input.hasModpackUpdate === true });
+  }
   if (input.hasOwnServer || input.canCreateServer) tabs.push({ id: "server" });
   if (input.hasConfigs || input.isModded) tabs.push({ id: "configs" });
-
-  tabs.push({ id: "settings", alert: input.hasUnsavedSettings === true });
-  tabs.push({ id: "arguments", alert: input.hasUnsavedArguments === true });
-
   if (input.hasStatistics) tabs.push({ id: "statistics" });
-
   tabs.push({ id: "logs" });
+  if (input.hasBisect) {
+    tabs.push({ id: "bisect", alert: input.isBisectActive === true });
+  }
 
   return tabs;
+}
+
+export function splitInstanceTabs(tabs: InstanceTabItem[]): {
+  primary: InstanceTabItem[];
+  more: InstanceTabItem[];
+} {
+  return {
+    primary: tabs.filter((tab) => PRIMARY_TABS.includes(tab.id)),
+    more: tabs.filter((tab) => MORE_TABS.includes(tab.id)),
+  };
 }
 
 export function resolveActiveTab(
   tabs: InstanceTabItem[],
   requested: InstanceTab | undefined,
 ): InstanceTab {
-  if (requested && tabs.some((tab) => tab.id === requested)) return requested;
+  const wanted = requested === "arguments" ? "settings" : requested;
+  if (wanted && tabs.some((tab) => tab.id === wanted)) return wanted;
   return "overview";
-}
-
-export function fitTabs(
-  widths: number[],
-  activeIndex: number,
-  available: number,
-  moreWidth: number,
-): number[] {
-  const all = widths.map((_, index) => index);
-  const total = widths.reduce((sum, width) => sum + width, 0);
-  if (total <= available) return all;
-
-  const room = available - moreWidth;
-  const shown: number[] = [];
-  let used = 0;
-  for (const index of all) {
-    if (used + widths[index] > room) break;
-    shown.push(index);
-    used += widths[index];
-  }
-
-  if (activeIndex < 0 || activeIndex >= widths.length) return shown;
-  if (shown.includes(activeIndex)) return shown;
-
-  while (shown.length > 0 && used + widths[activeIndex] > room) {
-    const last = shown.pop();
-    if (last === undefined) break;
-    used -= widths[last];
-  }
-  return [...shown, activeIndex];
 }

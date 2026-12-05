@@ -262,20 +262,4 @@ describe("the same menu on the instance screen", () => {
     expect(tools.onCopyRunCommand).toHaveBeenNthCalledWith(2, true);
     expect(tools.onCreateShortcut).toHaveBeenCalledTimes(1);
   });
-
-  it("picks overview tiles in the requested order", async () => {
-    const { buildInstanceActions, pickActions, OVERVIEW_TILE_IDS } =
-      await loadActions();
-    const tiles = pickActions(
-      buildInstanceActions(context({ screen: screen() })),
-      OVERVIEW_TILE_IDS,
-    );
-
-    expect(tiles.map((action) => action.id)).toEqual([
-      "folder",
-      "integrity",
-      "export",
-      "shortcut",
-    ]);
-  });
 });

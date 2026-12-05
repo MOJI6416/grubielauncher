@@ -101,7 +101,7 @@ export function RunRail({
                 </p>
               </Hint>
               <Hint content={detail} variant="text" truncatedOnly>
-                <p className="truncate text-3xs text-faint">{detail}</p>
+                <p className="truncate text-xs text-faint">{detail}</p>
               </Hint>
             </div>
 

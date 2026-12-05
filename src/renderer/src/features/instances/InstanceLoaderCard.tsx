@@ -94,7 +94,7 @@ export function InstanceLoaderCard({
                 {currentId ?? "—"}
               </span>
             </Hint>
-            <span className="shrink-0 font-mono text-2xs text-faint">
+            <span className="shrink-0 font-mono text-xs text-faint">
               · {minecraftVersion}
             </span>
           </span>

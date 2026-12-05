@@ -34,7 +34,6 @@ import {
   HardDriveDownload,
   Loader2,
   RotateCcw,
-  ServerCog,
   TriangleAlert,
 } from "@/components/icons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -236,7 +235,9 @@ export function CreateServer({
       const hasMods = selectedVersion.version.loader.mods.length > 0;
       const plan: VersionInstallStage[] = [
         ...SERVER_FILE_STAGES,
-        ...(hasMods ? contentPlan(selectedVersion.version.loader.mods, conf) : []),
+        ...(hasMods
+          ? contentPlan(selectedVersion.version.loader.mods, conf)
+          : []),
       ];
 
       await serverGame.install({ keepProgressOpen: hasMods, plan });
@@ -345,16 +346,12 @@ export function CreateServer({
         {
           id: "content",
           label: t("addVersion.preview.content"),
-          value: <span className="font-mono tabular-nums">{modCount}</span>,
+          value: <span className="tabular-nums">{modCount}</span>,
         },
         {
           id: "java",
           label: t("versions.facts.java"),
-          value: (
-            <span className="font-mono">
-              {javaMajor ? `Java ${javaMajor}` : "—"}
-            </span>
-          ),
+          value: <span>{javaMajor ? `Java ${javaMajor}` : "—"}</span>,
         },
         ...(step === "confirm"
           ? [
@@ -367,7 +364,7 @@ export function CreateServer({
                     variant="text"
                     truncatedOnly
                   >
-                    <span className="truncate font-mono">
+                    <span className="truncate">
                       {selectedServerCore?.core ?? "—"}
                     </span>
                   </Hint>
@@ -377,7 +374,7 @@ export function CreateServer({
                 id: "memory",
                 label: t("settings.memory"),
                 value: (
-                  <span className="font-mono tabular-nums">
+                  <span className="tabular-nums">
                     {memory} {t("settings.mb")}
                   </span>
                 ),
@@ -436,18 +433,9 @@ export function CreateServer({
           if (isLoading) event.preventDefault();
         }}
       >
-        <DialogHeader className="min-w-0 gap-1.5">
-          <DialogTitle className="flex min-w-0 items-center gap-2">
-            <ServerCog className="size-5 shrink-0" />
-            <Hint
-              content={t("versions.createingServer")}
-              variant="text"
-              truncatedOnly
-            >
-              <span className="truncate">{t("versions.createingServer")}</span>
-            </Hint>
-          </DialogTitle>
-          <DialogDescription className="text-xs leading-snug">
+        <DialogHeader className="min-w-0">
+          <DialogTitle>{t("versions.createingServer")}</DialogTitle>
+          <DialogDescription>
             {step === "confirm"
               ? t("versions.serverSetup.confirmLead")
               : t("versions.serverSetup.description")}
@@ -461,15 +449,18 @@ export function CreateServer({
         </FactRows>
 
         {step === "confirm" ? (
-          <ul className="grid divide-y divide-border/60 overflow-hidden rounded-lg border border-border bg-card">
+          <ul className="grid divide-y divide-border/60 overflow-hidden rounded-lg bg-surface-2">
             {effects.map((effect) => (
-              <li key={effect.id} className="flex items-start gap-2 px-2.5 py-2">
+              <li
+                key={effect.id}
+                className="flex items-start gap-2 px-2.5 py-2"
+              >
                 <effect.icon className="mt-0.5 size-3.5 shrink-0 text-faint" />
                 <span className="grid min-w-0 gap-0.5">
                   <span className="text-xs leading-snug">{effect.text}</span>
                   {effect.detail && (
                     <Hint content={effect.detail} variant="text" truncatedOnly>
-                      <span className="truncate font-mono text-2xs text-faint">
+                      <span className="truncate font-mono text-xs text-faint">
                         {effect.detail}
                       </span>
                     </Hint>
@@ -499,7 +490,7 @@ export function CreateServer({
                 ))}
               </SelectContent>
             </Select>
-            <p className="text-2xs leading-snug text-faint">
+            <p className="text-xs leading-snug text-faint">
               {t("versions.serverSetup.coreHint")}
             </p>
           </div>
@@ -515,7 +506,7 @@ export function CreateServer({
             <div className="grid gap-1.5">
               <div className="flex items-center justify-between gap-3">
                 <Label className="text-xs">{t("settings.memory")}</Label>
-                <span className="font-mono text-xs tabular-nums text-foreground">
+                <span className="text-xs tabular-nums text-foreground">
                   {memory} {t("settings.mb")}
                 </span>
               </div>
@@ -529,7 +520,7 @@ export function CreateServer({
                   if (typeof value === "number") setMemory(value);
                 }}
               />
-              <p className="text-2xs leading-snug text-faint">
+              <p className="text-xs leading-snug text-faint">
                 {totalMemory
                   ? t("versions.serverSetup.memoryHint", {
                       recommended,
@@ -566,18 +557,18 @@ export function CreateServer({
         )}
 
         {step === "confirm" ? (
-          <p className="flex items-center gap-1.5 text-2xs text-faint">
+          <p className="flex items-center gap-1.5 text-xs text-faint">
             <RotateCcw className="size-3 shrink-0" />
             {t("versions.serverSetup.reversible")}
           </p>
         ) : (
-          <p className="text-2xs leading-snug text-faint">
+          <p className="text-xs leading-snug text-faint">
             {t("versions.serverSetup.afterInstall")}
           </p>
         )}
 
         {blockedReason && !isLoading && (
-          <p className="text-right text-2xs leading-snug text-warning">
+          <p className="text-right text-xs leading-snug text-warning">
             {blockedReason}
           </p>
         )}
@@ -586,7 +577,7 @@ export function CreateServer({
           {step === "confirm" ? (
             <>
               <Button
-                variant="secondary"
+                variant="outline"
                 disabled={isLoading}
                 onClick={() => setStep("setup")}
               >
@@ -608,7 +599,7 @@ export function CreateServer({
           ) : (
             <>
               <Button
-                variant="secondary"
+                variant="outline"
                 disabled={isLoading}
                 onClick={() => close()}
               >

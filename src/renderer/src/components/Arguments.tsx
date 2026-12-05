@@ -2,15 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   AlertCircle,
-  ChevronDown,
-  Cpu,
   Lock,
   Plus,
-  Save,
   ShieldAlert,
   TriangleAlert,
   X,
-  Zap,
 } from "@/components/icons";
 import { IArguments } from "@/types/IArguments";
 import { useAtom } from "jotai";
@@ -27,27 +23,23 @@ import {
   ArgSeverity,
   CatalogEntry,
   parseArgs,
-  serializeArgs,
 } from "@renderer/utilities/jvmArguments";
 import {
-  hasArgumentChanges,
   moveArgument,
   readArguments,
   summarizeDroppedArguments,
   withArgumentText,
   withArgumentTokens,
 } from "@renderer/features/instances/launchArguments";
-import { buildMemoryArguments, OPTIMIZED_GC_FLAGS } from "@/shared/jvmDefaults";
+import { OPTIMIZED_GC_FLAGS } from "@/shared/jvmDefaults";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
   PopoverAnchor,
   PopoverContent,
 } from "@/components/ui/popover";
-import { ArgumentsShell } from "./ArgumentsShell";
-import { Confirmation } from "./Modals/Confirmation";
+import { Panel } from "./layout/Panel";
 import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { Hint } from "./Hint";
@@ -80,7 +72,6 @@ function ArgEditor({
   isInstanceMemory,
   canEdit,
   rawMode,
-  showPreviewBlock,
   escapeHandlers,
   onTokens,
   onRaw,
@@ -94,7 +85,6 @@ function ArgEditor({
   isInstanceMemory: boolean;
   canEdit: boolean;
   rawMode: boolean;
-  showPreviewBlock: boolean;
   escapeHandlers?: Set<() => boolean>;
   onTokens: (tokens: string[]) => void;
   onRaw: (value: string) => void;
@@ -104,7 +94,6 @@ function ArgEditor({
   const [draft, setDraft] = useState("");
   const [focused, setFocused] = useState(false);
   const [highlight, setHighlight] = useState(0);
-  const [showPreview, setShowPreview] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const anchorRef = useRef<SuggestionAnchor>({
@@ -182,20 +171,9 @@ function ArgEditor({
     });
   }, [diagnostics]);
 
-  const inheritedArgs = buildMemoryArguments(
-    settings.xmx,
-    settings.optimizedJvm,
-  );
   const memoryLabel = settings.optimizedJvm
     ? `-Xms${settings.xmx}M -Xmx${settings.xmx}M`
     : `-Xms1G -Xmx${settings.xmx}M`;
-  const previewCommand = (
-    kind === "jvm"
-      ? `java ${serializeArgs(inheritedArgs)} ${serializeArgs(tokens)} -jar minecraft.jar`
-      : `--username … --uuid … ${serializeArgs(tokens)}`
-  )
-    .replace(/\s+/g, " ")
-    .trim();
 
   const dropdownOpen = canEdit && !rawMode && focused && suggestions.length > 0;
 
@@ -218,10 +196,9 @@ function ArgEditor({
   });
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-2.5">
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
       {kind === "jvm" && (
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-          <Cpu className="size-3.5 shrink-0" />
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-body text-muted-foreground">
           <span>
             {t(
               isInstanceMemory
@@ -229,29 +206,32 @@ function ArgEditor({
                 : "arguments.fromSettings",
             )}
           </span>
-          <code className="rounded bg-surface-3 px-1 py-0.5 font-mono text-foreground/80">
+          <code className="font-mono text-xs text-foreground">
             {memoryLabel}
           </code>
+          <span aria-hidden className="text-faint">
+            ·
+          </span>
           {settings.optimizedJvm ? (
             <JvmFlagsInfo hint={t("arguments.optimizedHint")}>
-              <Badge asChild variant="secondary" className="gap-1">
-                <button type="button">
-                  <Zap className="size-3" />
-                  {t("arguments.optimizedOn", {
-                    count: OPTIMIZED_GC_FLAGS.length,
-                  })}
-                </button>
-              </Badge>
+              <button
+                type="button"
+                className="rounded-sm text-foreground underline decoration-dotted underline-offset-4 transition-colors hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              >
+                {t("arguments.optimizedOn", {
+                  count: OPTIMIZED_GC_FLAGS.length,
+                })}
+              </button>
             </JvmFlagsInfo>
           ) : (
-            <span>· {t("arguments.optimizedOff")}</span>
+            <span>{t("arguments.optimizedOff")}</span>
           )}
         </div>
       )}
 
       {canEdit && !rawMode && presets.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs text-muted-foreground">
+          <span className="text-body text-muted-foreground">
             {t("arguments.presets")}
           </span>
           {presets.map((preset) => (
@@ -292,7 +272,7 @@ function ArgEditor({
                 <span className="text-xs text-muted-foreground">
                   {t("arguments.empty")}
                 </span>
-                <span className="text-2xs text-faint">
+                <span className="text-xs text-faint">
                   {t("arguments.readOnly")}
                 </span>
               </span>
@@ -368,7 +348,7 @@ function ArgEditor({
 
             {canEdit && tokens.length === 0 && (
               <div className="mt-1 flex w-full min-w-0 basis-full flex-col gap-1">
-                <span className="text-2xs text-faint">
+                <span className="text-xs text-faint">
                   {t("arguments.catalogTitle")}
                 </span>
                 <div className="grid min-w-0 gap-0.5">
@@ -389,11 +369,11 @@ function ArgEditor({
                           variant="text"
                           truncatedOnly
                         >
-                          <span className="w-60 shrink-0 truncate font-mono text-2xs text-muted-foreground">
+                          <span className="w-60 shrink-0 truncate font-mono text-xs text-muted-foreground">
                             {entry.value}
                           </span>
                         </Hint>
-                        <span className="min-w-0 flex-1 text-2xs leading-4 text-faint">
+                        <span className="min-w-0 flex-1 text-xs leading-4 text-faint">
                           {t(`arguments.catalog.${entry.id}`)}
                         </span>
                       </button>
@@ -433,7 +413,7 @@ function ArgEditor({
                   <span className="font-mono text-xs leading-4 break-all text-foreground">
                     {entry.value}
                   </span>
-                  <span className="text-2xs leading-4 text-muted-foreground">
+                  <span className="text-xs leading-4 text-muted-foreground">
                     {t(`arguments.catalog.${entry.id}`)}
                   </span>
                 </button>
@@ -485,60 +465,21 @@ function ArgEditor({
         </div>
       )}
 
-      {showPreviewBlock && (
-        <div className="shrink-0 rounded-lg border border-border bg-surface-1">
-          <button
-            type="button"
-            className="flex w-full items-center justify-between px-3 py-1.5 text-xs font-medium text-muted-foreground"
-            onClick={() => setShowPreview((value) => !value)}
-          >
-            <span className="flex items-center gap-1.5">
-              <ChevronDown
-                className={cn(
-                  "size-3.5 transition-transform",
-                  showPreview && "rotate-180",
-                )}
-              />
-              {t("arguments.preview")}
-            </span>
-          </button>
-          {showPreview && (
-            <div className="border-t px-3 py-2">
-              <code className="block max-h-20 overflow-y-auto break-all font-mono text-2xs leading-relaxed text-muted-foreground">
-                {previewCommand}
-              </code>
-              <p className="mt-1.5 text-2xs text-muted-foreground/70">
-                {t(
-                  kind === "jvm"
-                    ? "arguments.previewNoteJvm"
-                    : "arguments.previewNoteGame",
-                )}
-              </p>
-            </div>
-          )}
-        </div>
-      )}
     </div>
   );
 }
 
 export function Arguments({
-  onClose,
   runArguments,
   setArguments,
-  embedded = false,
   settings: instanceSettings,
 }: {
-  onClose: () => void;
   runArguments?: IArguments;
   setArguments: (args: IArguments) => void;
-  embedded?: boolean;
   settings?: TSettings;
 }) {
   const { t } = useTranslation();
 
-  const [buffer, setBuffer] = useState(() => readArguments(runArguments));
-  const [isDiscardOpen, setDiscardOpen] = useState(false);
   const escapeHandlers = useRef(new Set<() => boolean>()).current;
   const [activeTab, setActiveTab] = useState<ArgKind>("jvm");
   const [rawMode, setRawMode] = useState(false);
@@ -551,9 +492,7 @@ export function Arguments({
     settings.optimizedJvm !== globalSettings.optimizedJvm;
 
   const canEdit = !isDownloadedVersion;
-
-  const value = embedded ? readArguments(runArguments) : buffer;
-  const commit = embedded ? setArguments : setBuffer;
+  const value = readArguments(runArguments);
 
   const jvmTokens = useMemo(() => parseArgs(value.jvm), [value.jvm]);
   const gameTokens = useMemo(() => parseArgs(value.game), [value.game]);
@@ -571,211 +510,137 @@ export function Arguments({
     () => summarizeDroppedArguments(jvmTokens, gameTokens),
     [jvmTokens, gameTokens],
   );
-
-  const isChanged = useMemo(
-    () => hasArgumentChanges(value, runArguments),
-    [value, runArguments],
-  );
+  const droppedTokens = dropped.flatMap((entry) => entry.tokens);
+  const droppedLine = droppedTokens.slice(0, 6).join(" ");
 
   const setText = (kind: ArgKind, text: string) => {
-    commit(withArgumentText(value, kind, text));
+    setArguments(withArgumentText(value, kind, text));
   };
 
   const setTokens = (kind: ArgKind, tokens: string[]) => {
-    commit(withArgumentTokens(value, kind, tokens));
-  };
-
-  const save = () => {
-    setArguments({ jvm: value.jvm.trim(), game: value.game.trim() });
-  };
-
-  const requestClose = () => {
-    if (embedded || !isChanged || !canEdit) {
-      onClose();
-      return;
-    }
-    setDiscardOpen(true);
+    setArguments(withArgumentTokens(value, kind, tokens));
   };
 
   const moveToken = (fromKind: ArgKind) => (index: number) => {
     const next = moveArgument(value, fromKind, index);
     if (next === value) return;
 
-    commit(next);
+    setArguments(next);
     setActiveTab(fromKind === "jvm" ? "game" : "jvm");
   };
 
+  const tabCount = (count: number, hasError: boolean) => (
+    <>
+      <span className="text-xs font-normal text-faint tabular-nums">
+        {count}
+      </span>
+      {hasError && <span className="size-1.5 rounded-full bg-destructive" />}
+    </>
+  );
+
   return (
-    <ArgumentsShell
-      embedded={embedded}
-      title={t("arguments.title")}
-      subtitle={t("arguments.subtitle")}
-      onClose={requestClose}
-      onEscape={() => [...escapeHandlers].some((handler) => handler())}
-      headerAction={
-        canEdit ? (
-          <Label className="flex shrink-0 items-center gap-2 text-2xs text-faint">
-            {t("arguments.rawMode")}
-            <Switch size="sm" checked={rawMode} onCheckedChange={setRawMode} />
-          </Label>
-        ) : undefined
-      }
-      footer={
-        canEdit && !embedded ? (
-          <div className="m-0 flex shrink-0 justify-end border-t border-border bg-surface-1 px-4 py-3">
-            <Button onClick={save} disabled={!isChanged}>
-              <Save className="size-4" />
-              {t("common.save")}
-            </Button>
-          </div>
-        ) : undefined
-      }
+    <Panel
+      className="h-full"
+      bodyClassName="flex min-h-0 flex-col gap-3 p-4"
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        if ([...escapeHandlers].some((handler) => handler())) {
+          event.stopPropagation();
+        }
+      }}
     >
-      <div
-        className={cn(
-          "flex min-h-0 flex-1 flex-col gap-2.5",
-          embedded ? "p-3" : "px-4 pb-4",
-        )}
+      {!canEdit && dropped.length > 0 && (
+        <div className="flex shrink-0 items-start gap-2">
+          <ShieldAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <span className="text-body font-medium text-destructive">
+              {t("arguments.dropped.title", { count: droppedTokens.length })}
+            </span>
+            <Hint content={droppedLine} variant="text" truncatedOnly>
+              <span className="truncate font-mono text-xs text-muted-foreground">
+                {droppedLine}
+              </span>
+            </Hint>
+            <span className="text-xs text-muted-foreground">
+              {t("arguments.dropped.hint")}
+            </span>
+          </div>
+        </div>
+      )}
+
+      <Tabs
+        value={activeTab}
+        onValueChange={(next) => setActiveTab(next as ArgKind)}
+        className="flex min-h-0 flex-1 flex-col gap-3"
       >
-        {!embedded && canEdit && (
-          <div className="flex shrink-0 items-center gap-2 rounded-lg border border-warning/40 bg-surface-2 px-2.5 py-2 text-xs text-muted-foreground">
-            <TriangleAlert className="size-3.5 shrink-0 text-warning" />
-            {t("arguments.alert")}
-          </div>
-        )}
-
-        {!canEdit && dropped.length > 0 && (
-          <div className="flex shrink-0 items-start gap-2 rounded-lg border border-destructive/40 bg-surface-2 px-2.5 py-2">
-            <ShieldAlert className="mt-0.5 size-3.5 shrink-0 text-destructive" />
-            <div className="flex min-w-0 flex-col gap-0.5">
-              <span className="text-xs font-medium text-destructive">
-                {t("arguments.dropped.title", {
-                  count: dropped.reduce(
-                    (total, entry) => total + entry.tokens.length,
-                    0,
-                  ),
-                })}
-              </span>
-              <Hint
-                content={dropped
-                  .flatMap((entry) => entry.tokens)
-                  .slice(0, 6)
-                  .join(" ")}
-                variant="text"
-                truncatedOnly
-              >
-                <span className="truncate font-mono text-2xs text-muted-foreground">
-                  {dropped
-                    .flatMap((entry) => entry.tokens)
-                    .slice(0, 6)
-                    .join(" ")}
-                </span>
-              </Hint>
-              <span className="text-2xs text-muted-foreground">
-                {t("arguments.dropped.hint")}
-              </span>
-            </div>
-          </div>
-        )}
-
-        <Tabs
-          value={activeTab}
-          onValueChange={(value) => setActiveTab(value as ArgKind)}
-          className="flex min-h-0 flex-1 flex-col gap-2.5"
-        >
+        <div className="flex h-9 shrink-0 items-center gap-3 border-b border-border">
           <TabsList
             variant="line"
-            className="h-9 w-full shrink-0 justify-start gap-0 border-b border-border p-0"
+            className="h-9 shrink-0 justify-start gap-0 p-0"
           >
             <TabsTrigger value="jvm">
               {t("arguments.jvm")}
-              <Badge variant="secondary" className="px-1.5">
-                {jvmTokens.length}
-              </Badge>
-              {jvmDiags.some((item) => item.severity === "error") && (
-                <span className="size-1.5 rounded-full bg-destructive" />
+              {tabCount(
+                jvmTokens.length,
+                jvmDiags.some((item) => item.severity === "error"),
               )}
             </TabsTrigger>
             <TabsTrigger value="game">
               {t("arguments.game")}
-              <Badge variant="secondary" className="px-1.5">
-                {gameTokens.length}
-              </Badge>
-              {gameDiags.some((item) => item.severity === "error") && (
-                <span className="size-1.5 rounded-full bg-destructive" />
+              {tabCount(
+                gameTokens.length,
+                gameDiags.some((item) => item.severity === "error"),
               )}
             </TabsTrigger>
           </TabsList>
+          {canEdit && (
+            <Label className="ml-auto flex shrink-0 items-center gap-2 text-body font-normal text-muted-foreground">
+              {t("arguments.rawMode")}
+              <Switch size="sm" checked={rawMode} onCheckedChange={setRawMode} />
+            </Label>
+          )}
+        </div>
 
-          <TabsContent
-            value="jvm"
-            className="flex min-h-0 flex-1 flex-col data-[state=inactive]:hidden"
-          >
-            <ArgEditor
-              kind="jvm"
-              text={value.jvm}
-              tokens={jvmTokens}
-              diagnostics={jvmDiags}
-              settings={settings}
-              isInstanceMemory={isInstanceMemory}
-              canEdit={canEdit}
-              rawMode={rawMode}
-              showPreviewBlock={!embedded}
-              escapeHandlers={escapeHandlers}
-              onTokens={(tokens) => setTokens("jvm", tokens)}
-              onRaw={(text) => setText("jvm", text)}
-              onMove={moveToken("jvm")}
-            />
-          </TabsContent>
+        <TabsContent
+          value="jvm"
+          className="flex min-h-0 flex-1 flex-col data-[state=inactive]:hidden"
+        >
+          <ArgEditor
+            kind="jvm"
+            text={value.jvm}
+            tokens={jvmTokens}
+            diagnostics={jvmDiags}
+            settings={settings}
+            isInstanceMemory={isInstanceMemory}
+            canEdit={canEdit}
+            rawMode={rawMode}
+            escapeHandlers={escapeHandlers}
+            onTokens={(tokens) => setTokens("jvm", tokens)}
+            onRaw={(text) => setText("jvm", text)}
+            onMove={moveToken("jvm")}
+          />
+        </TabsContent>
 
-          <TabsContent
-            value="game"
-            className="flex min-h-0 flex-1 flex-col data-[state=inactive]:hidden"
-          >
-            <ArgEditor
-              kind="game"
-              text={value.game}
-              tokens={gameTokens}
-              diagnostics={gameDiags}
-              settings={settings}
-              isInstanceMemory={isInstanceMemory}
-              canEdit={canEdit}
-              rawMode={rawMode}
-              showPreviewBlock={!embedded}
-              escapeHandlers={escapeHandlers}
-              onTokens={(tokens) => setTokens("game", tokens)}
-              onRaw={(text) => setText("game", text)}
-              onMove={moveToken("game")}
-            />
-          </TabsContent>
-        </Tabs>
-      </div>
-
-      {isDiscardOpen && (
-        <Confirmation
-          title={t("versions.notSavedAsk")}
-          content={[{ text: t("arguments.notSavedHint") }]}
-          buttons={[
-            {
-              text: t("versions.discardChanges"),
-              onClick: () => {
-                setDiscardOpen(false);
-                onClose();
-              },
-            },
-            {
-              text: t("common.save"),
-              color: "primary",
-              onClick: () => {
-                save();
-                setDiscardOpen(false);
-                onClose();
-              },
-            },
-          ]}
-          onClose={() => setDiscardOpen(false)}
-        />
-      )}
-    </ArgumentsShell>
+        <TabsContent
+          value="game"
+          className="flex min-h-0 flex-1 flex-col data-[state=inactive]:hidden"
+        >
+          <ArgEditor
+            kind="game"
+            text={value.game}
+            tokens={gameTokens}
+            diagnostics={gameDiags}
+            settings={settings}
+            isInstanceMemory={isInstanceMemory}
+            canEdit={canEdit}
+            rawMode={rawMode}
+            escapeHandlers={escapeHandlers}
+            onTokens={(tokens) => setTokens("game", tokens)}
+            onRaw={(text) => setText("game", text)}
+            onMove={moveToken("game")}
+          />
+        </TabsContent>
+      </Tabs>
+    </Panel>
   );
 }

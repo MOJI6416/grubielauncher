@@ -2638,8 +2638,7 @@
     "copyShareLink": "Clique para copiar o link",
     "ownerTooltip": "Dono: {{nickname}}",
     "ownerUpdatesHint": "Instância de {{nickname}}, as atualizações vêm do autor",
-    "synchronizeDescription": "Baixar a versão mais recente da instância do servidor",
-    "syncReplacesFiles": "Sincronizar substitui os arquivos da instância pelos publicados — edições locais em configs e mundos são perdidas.",
+    "syncReplacesFiles": "Suas edições em configs e mundos serão perdidas",
     "syncInterrupted": "A sincronização não terminou",
     "syncInterruptedHint": "Alguns arquivos da instância já foram substituídos. Use “Reparar” para deixar a instância de acordo com o pacote dela.",
     "syncServers": {
@@ -2695,9 +2694,6 @@
       "empty": "Ainda não há tags",
       "add": "Adicione uma tag e pressione Enter",
       "remove": "Remover tag"
-    },
-    "sections": {
-      "publishing": "Publicação e servidor"
     },
     "playAnotherInstance": "Iniciar outra instância",
     "playAnotherShort": "Iniciar outra",
@@ -2755,8 +2751,6 @@
       "title": "Descartar as alterações não salvas?",
       "body": "A instância volta ao estado salvo. Serão descartados: {{kinds}}."
     },
-    "launchProfileLegend": "violeta — seus próprios argumentos",
-    "removeLogo": "Remover logo",
     "repair": "Reparar",
     "repairHint": "Faltam arquivos do jogo — o launcher vai baixá-los de novo.",
     "integrityHint": "Baixa de novo arquivos do jogo e de mods ausentes ou corrompidos",
@@ -2769,24 +2763,23 @@
       "installing": "O servidor já está sendo instalado — espere terminar.",
       "offline": "É preciso conexão com a internet para baixar o núcleo do servidor."
     },
-    "launchProfileHint": "É assim que a inicialização fica com as configurações e argumentos atuais.",
     "facts": {
       "title": "Detalhes",
       "modpack": "Modpack",
       "java": "Java",
       "diskUsage": "No disco",
-      "launchProfile": "Perfil de inicialização",
       "javaNotInstalled": "O Java {{major}} ainda não foi baixado — o launcher baixa ao iniciar.",
       "javaProblem": {
         "missing": "não encontrada",
         "untrusted": "fora da lista do launcher",
         "not_installed": "ainda não baixada"
-      }
+      },
+      "folder": "Pasta",
+      "link": "Link"
     },
     "screenshots": {
       "title": "Capturas de tela",
       "empty": "Ainda não há capturas de tela",
-      "emptyHint": "Pressione F2 no jogo — as capturas vão aparecer aqui.",
       "copy": "Copiar imagem",
       "showInFolder": "Mostrar na pasta",
       "openExternal": "Abrir no visualizador do sistema",
@@ -2802,14 +2795,7 @@
     "readOnlyHint": "Esta instância pertence a outro jogador: você pode jogar e renomeá-la, mas não alterar o conteúdo.",
     "chip": {
       "offline": "Offline",
-      "installing": "Instalando",
       "readOnly": "Somente leitura"
-    },
-    "activity": {
-      "title": "Por onde começar",
-      "contentHint": "Mods, pacotes de recursos, shaders e pacotes de dados",
-      "serversHint": "Adicione um servidor — ele vai aparecer no jogo",
-      "settingsHint": "Memória e argumentos de inicialização desta instância"
     },
     "notes": {
       "title": "Notas",
@@ -2876,7 +2862,6 @@
     },
     "updateLoader": "Atualizar versão do loader",
     "legacyLoaders": "Para versões antigas",
-    "launchProfileDropped": "Não será passado na inicialização",
     "savedInline": "Alterações salvas",
     "viewLabel": "Visualização",
     "emptyNoAccount": "Adicione uma conta primeiro.",
@@ -2893,7 +2878,28 @@
       "saveAndPlay": "Salvar e jogar"
     },
     "renamed": "Instância renomeada para “{{name}}”",
-    "renameApply": "Renomear"
+    "renameApply": "Renomear",
+    "overview": {
+      "attention": "Requer atenção",
+      "details": "Detalhes",
+      "modpackUpdate": "Atualização do modpack",
+      "loaderUpdate": "Atualização do {{loader}}",
+      "modUpdates_one": "{{count}} mod pode ser atualizado",
+      "modUpdates_many": "{{count}} mods podem ser atualizados",
+      "modUpdates_other": "{{count}} mods podem ser atualizados",
+      "show": "Mostrar",
+      "continue": "Continuar",
+      "continueEmpty": "Mundos e servidores aparecem aqui depois de jogar",
+      "online": "{{players}} online",
+      "quickUnsupportedServer": "Esta versão do jogo não consegue entrar em um servidor diretamente",
+      "open": "Abrir",
+      "join": "Entrar",
+      "activity": "Últimos {{days}} dias",
+      "allStatistics": "Todas as estatísticas"
+    },
+    "meta": {
+      "memory": "{{value}} GB de RAM"
+    }
   },
   "port": {
     "title": "Passar “{{name}}” para outra versão",
@@ -3177,7 +3183,7 @@
     "playTime": "Tempo de jogo",
     "lastLaunch": "Última inicialização",
     "firstLaunch": "Primeira inicialização",
-    "crashes": "Crashes",
+    "crashes": "Falhas",
     "dailyPlaytime": "Tempo de jogo por dia",
     "lastDays": "{{days}} d",
     "noSessionsHint": "Jogue uma sessão — gráficos por dia, hora e servidor vão aparecer aqui.",
@@ -3283,21 +3289,14 @@
     "unavailableHint": "Ele precisa de uma conta on-line e de uma conexão ativa com os serviços do Grubie Launcher."
   },
   "arguments": {
-    "title": "Argumentos de inicialização",
-    "subtitle": "Adicionados por cima da memória e das flags das Configurações",
-    "notSavedHint": "Os argumentos de inicialização não foram salvos. Fechar a janela os descarta.",
     "jvm": "Argumentos da JVM",
     "game": "Argumentos do jogo",
-    "alert": "Mudar os argumentos pode fazer o jogo funcionar mal",
     "presets": "Predefinições:",
     "catalogTitle": "Flags mais usadas",
     "readOnly": "O autor da instância define estes argumentos",
     "rawMode": "Modo texto",
     "addPlaceholder": "Adicione uma flag e pressione Enter",
     "empty": "Nenhum argumento definido",
-    "preview": "Comando efetivo",
-    "previewNoteJvm": "A memória e o coletor de lixo vêm das Configurações",
-    "previewNoteGame": "O launcher preenche login, UUID e caminhos",
     "fromSettings": "Das Configurações:",
     "fromInstance": "Da instância:",
     "optimizedOff": "coletor de lixo padrão",
@@ -5737,9 +5736,9 @@
       "modpack": "Modpack",
       "content": "Conteúdo",
       "worlds": "Mundos",
-      "servers": "Lista de servidores",
+      "servers": "Servidores",
       "settings": "Configurações",
-      "server": "Servidor da instância",
+      "server": "Servidor",
       "logs": "Logs",
       "statistics": "Estatísticas",
       "configs": "Configs",
@@ -5766,10 +5765,8 @@
       "newer": "Mais novo que o recomendado (Java {{major}}) — geralmente funciona",
       "legacyRisk": "Esta versão espera o Java 8 — com mods, pode não iniciar",
       "tooOld": "Precisa do Java {{major}} ou mais novo — com este não vai iniciar",
-      "missing": "Este Java não foi mais encontrado — escolha outro",
-      "manual": "manual"
+      "missing": "Este Java não foi mais encontrado — escolha outro"
     },
-    "resetToGlobal": "Voltar ao valor do launcher",
     "groups": {
       "performance": "Memória e desempenho",
       "compatibility": "Java e gráficos",
@@ -6035,7 +6032,6 @@
     "downloadFailedHint": "A nova versão não foi baixada do {{site}}. Verifique a conexão e tente de novo.",
     "downloadsCount": "Downloads: {{value}}",
     "upToDate": "Você tem a versão mais recente do modpack.",
-    "updateAvailable": "{{title}}: a versão {{version}} está disponível",
     "updateTo": "Atualizar para {{version}}",
     "switchTo": "Trocar para {{version}}",
     "newInstance": "Nova instância com {{version}}",
@@ -7680,8 +7676,7 @@
       "announcements": "Avisos",
       "noAnnouncements": "Ainda não há avisos",
       "remove": "Excluir aviso",
-      "removeTitle": "Excluir este aviso?",
-      "removeText": "Os jogadores do modpack não vão mais vê-lo."
+      "removeTitle": "Excluir este aviso?"
     },
     "errors": {
       "invalidServer": "Informe um endereço como play.example.com ou play.example.com:25565.",

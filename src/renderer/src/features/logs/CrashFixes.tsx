@@ -310,7 +310,7 @@ export function CrashFixes({
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-6 px-1.5 text-2xs text-muted-foreground"
+                      className="h-6 px-1.5 text-xs text-muted-foreground"
                       disabled={state.phase === "undoing"}
                       onClick={() => void undo(fix, state)}
                     >

@@ -89,11 +89,13 @@ export function ModpackUpdatePreview({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
-      <div className="flex shrink-0 items-center gap-3 rounded-xl border border-border bg-card px-3.5 py-3">
+      <div className="flex shrink-0 items-center gap-3 rounded-xl bg-surface-2 px-3.5 py-3">
         <div className="min-w-0 flex-1">
           <p className="flex min-w-0 items-center gap-2 font-mono text-sm font-medium">
             <Hint content={currentLabel} variant="text" truncatedOnly>
-              <span className="truncate text-muted-foreground">{currentLabel}</span>
+              <span className="truncate text-muted-foreground">
+                {currentLabel}
+              </span>
             </Hint>
             <ArrowRight className="size-3.5 shrink-0 text-faint" />
             <Hint content={targetLabel} variant="text" truncatedOnly>
@@ -101,7 +103,9 @@ export function ModpackUpdatePreview({
             </Hint>
           </p>
           <p className="mt-0.5 text-xs text-faint">
-            {t(isOlder ? "modpack.preview.olderTitle" : "modpack.preview.title")}
+            {t(
+              isOlder ? "modpack.preview.olderTitle" : "modpack.preview.title",
+            )}
           </p>
         </div>
         <Button
@@ -126,13 +130,13 @@ export function ModpackUpdatePreview({
       </div>
 
       {isOlder && (
-        <p className="flex shrink-0 items-start gap-2 rounded-xl border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-warning">
+        <p className="flex shrink-0 items-start gap-2 rounded-xl bg-warning/10 px-3 py-2 text-xs text-warning">
           <TriangleAlert className="mt-px size-3.5 shrink-0" />
           {t("modpack.preview.olderWarning")}
         </p>
       )}
 
-      <ul className="shrink-0 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+      <ul className="shrink-0 divide-y divide-border overflow-hidden rounded-xl bg-surface-2">
         {update.loaderTarget && (
           <Note icon={Layers}>
             {t("modpack.preview.loader", { version: update.loaderTarget })}
@@ -211,7 +215,7 @@ export function ModpackUpdatePreview({
       )}
 
       {isEmptyDiff(diff) ? (
-        <Empty className="min-h-0 flex-1 border border-border bg-card px-6">
+        <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2 px-6">
           <EmptyDescription className="text-xs">
             {t("modpack.preview.sameMods")}
           </EmptyDescription>

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Loader2, Megaphone, Send, Trash2 } from "@/components/icons";
+import { Loader2, Send, Trash2 } from "@/components/icons";
 import type { IModpackAnnouncement, IModpackChannel } from "@/types/Backend";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -17,7 +18,6 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
-import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { formatDate } from "@renderer/utilities/date";
 import { formatNumber } from "@renderer/utilities/numbers";
 import { showFailureToast } from "@renderer/utilities/failures";
@@ -30,7 +30,10 @@ import { freshAccessToken, useSetPackChannel } from "./usePackAuthor";
 
 const api = window.api;
 
-type FieldError = { field: "server" | "discord" | "text" | "form"; key: string };
+type FieldError = {
+  field: "server" | "discord" | "text" | "form";
+  key: string;
+};
 
 function errorField(code: string): FieldError["field"] {
   if (code === "invalid_server") return "server";
@@ -41,9 +44,15 @@ function errorField(code: string): FieldError["field"] {
 
 function AnnouncementList({
   items,
+  confirming,
+  onAskRemove,
+  onCancelRemove,
   onRemove,
 }: {
   items: IModpackAnnouncement[];
+  confirming?: string | null;
+  onAskRemove?: (item: IModpackAnnouncement) => void;
+  onCancelRemove?: () => void;
   onRemove?: (item: IModpackAnnouncement) => void;
 }) {
   const { t } = useTranslation();
@@ -59,32 +68,60 @@ function AnnouncementList({
   }
 
   return (
-    <ul className="flex max-h-56 flex-col gap-2 overflow-y-auto pr-1">
+    <ul className="flex flex-col gap-2">
       {items.map((item) => (
         <li
           key={item.id}
-          className="flex min-w-0 items-start gap-2 rounded-lg border border-border bg-surface-2 px-3 py-2"
+          className="flex min-w-0 flex-col gap-2 rounded-lg bg-surface-2 px-3 py-2"
         >
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="text-3xs whitespace-nowrap text-faint tabular-nums">
-              {formatDate(new Date(item.createdAt))}
-            </span>
-            <p className="text-xs leading-snug break-words whitespace-pre-wrap">
-              {item.text}
-            </p>
+          <div className="flex min-w-0 items-start gap-2">
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+                {formatDate(new Date(item.createdAt))}
+              </span>
+              <p className="text-body leading-snug break-words whitespace-pre-wrap">
+                {item.text}
+              </p>
+            </div>
+            {onAskRemove && confirming !== item.id && (
+              <Hint content={t("packAuthor.channel.remove")}>
+                <Button
+                  type="button"
+                  size="icon-xs"
+                  variant="ghost"
+                  aria-label={t("packAuthor.channel.remove")}
+                  onClick={() => onAskRemove(item)}
+                >
+                  <Trash2 />
+                </Button>
+              </Hint>
+            )}
           </div>
-          {onRemove && (
-            <Hint content={t("packAuthor.channel.remove")}>
+          {confirming === item.id && onRemove && onCancelRemove && (
+            <div
+              role="alert"
+              className="flex min-w-0 items-center gap-2 text-body"
+            >
+              <span className="min-w-0 flex-1 text-foreground">
+                {t("packAuthor.channel.removeTitle")}
+              </span>
               <Button
                 type="button"
-                size="icon-xs"
-                variant="ghost"
-                aria-label={t("packAuthor.channel.remove")}
+                size="sm"
+                variant="outline"
+                onClick={onCancelRemove}
+              >
+                {t("common.cancel")}
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="destructive"
                 onClick={() => onRemove(item)}
               >
-                <Trash2 />
+                {t("common.delete")}
               </Button>
-            </Hint>
+            </div>
           )}
         </li>
       ))}
@@ -134,7 +171,10 @@ export function PackChannelDialog({
         return;
       }
       if (!result.ok) {
-        setError({ field: errorField(result.code), key: channelErrorKey(result.code) });
+        setError({
+          field: errorField(result.code),
+          key: channelErrorKey(result.code),
+        });
         return;
       }
       setChannel(() => result.value);
@@ -165,7 +205,10 @@ export function PackChannelDialog({
         return;
       }
       if (!result.ok) {
-        setError({ field: errorField(result.code), key: channelErrorKey(result.code) });
+        setError({
+          field: errorField(result.code),
+          key: channelErrorKey(result.code),
+        });
         return;
       }
       setChannel((current) => ({
@@ -214,23 +257,20 @@ export function PackChannelDialog({
   };
 
   return (
-    <>
-      <Dialog open onOpenChange={(open) => !open && onClose()}>
-        <DialogContent className="sm:max-w-lg">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Megaphone className="size-5 shrink-0" />
-              {t("packAuthor.channel.title")}
-            </DialogTitle>
-            <DialogDescription>
-              {t(
-                isAuthor
-                  ? "packAuthor.channel.authorHint"
-                  : "packAuthor.channel.readerHint",
-              )}
-            </DialogDescription>
-          </DialogHeader>
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent framed className="max-h-[85vh] sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>{t("packAuthor.channel.title")}</DialogTitle>
+          <DialogDescription>
+            {t(
+              isAuthor
+                ? "packAuthor.channel.authorHint"
+                : "packAuthor.channel.readerHint",
+            )}
+          </DialogDescription>
+        </DialogHeader>
 
+        <DialogBody className="flex flex-col gap-4">
           {isAuthor && (
             <form
               className="flex flex-col gap-3"
@@ -253,7 +293,7 @@ export function PackChannelDialog({
                     onChange={(event) => setServer(event.target.value)}
                   />
                   {error?.field === "server" && (
-                    <span className="text-2xs text-destructive">
+                    <span className="text-xs text-destructive">
                       {t(error.key)}
                     </span>
                   )}
@@ -271,7 +311,7 @@ export function PackChannelDialog({
                     onChange={(event) => setDiscord(event.target.value)}
                   />
                   {error?.field === "discord" && (
-                    <span className="text-2xs text-destructive">
+                    <span className="text-xs text-destructive">
                       {t(error.key)}
                     </span>
                   )}
@@ -279,7 +319,7 @@ export function PackChannelDialog({
               </div>
               <div className="flex items-center justify-end gap-2">
                 {error?.field === "form" && (
-                  <span className="min-w-0 flex-1 text-2xs text-destructive">
+                  <span className="min-w-0 flex-1 text-xs text-destructive">
                     {t(error.key)}
                   </span>
                 )}
@@ -312,10 +352,10 @@ export function PackChannelDialog({
                 onChange={(event) => setText(event.target.value)}
               />
               <div className="flex items-center gap-2">
-                <span className="min-w-0 flex-1 text-2xs text-destructive">
+                <span className="min-w-0 flex-1 text-xs text-destructive">
                   {error?.field === "text" ? t(error.key) : ""}
                 </span>
-                <span className="shrink-0 text-3xs whitespace-nowrap text-faint tabular-nums">
+                <span className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
                   {`${formatNumber(text.length)} / ${formatNumber(ANNOUNCEMENT_MAX_CHARS)}`}
                 </span>
                 <Button
@@ -333,39 +373,26 @@ export function PackChannelDialog({
 
           <div className="flex min-h-0 flex-col gap-1.5">
             {isAuthor && (
-              <span className="text-2xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
+              <span className="text-sm font-medium text-foreground">
                 {t("packAuthor.channel.announcements")}
               </span>
             )}
             <AnnouncementList
               items={channel.announcements}
-              onRemove={isAuthor ? setRemoving : undefined}
+              confirming={removing?.id ?? null}
+              onAskRemove={isAuthor ? setRemoving : undefined}
+              onCancelRemove={() => setRemoving(null)}
+              onRemove={isAuthor ? (item) => void remove(item) : undefined}
             />
           </div>
+        </DialogBody>
 
-          <DialogFooter>
-            <Button type="button" variant="secondary" onClick={onClose}>
-              {t("common.close")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      {removing && (
-        <Confirmation
-          title={t("packAuthor.channel.removeTitle")}
-          onClose={() => setRemoving(null)}
-          content={[{ text: t("packAuthor.channel.removeText") }]}
-          buttons={[
-            { text: t("common.cancel"), onClick: () => setRemoving(null) },
-            {
-              text: t("common.delete"),
-              color: "danger",
-              onClick: () => remove(removing),
-            },
-          ]}
-        />
-      )}
-    </>
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={onClose}>
+            {t("common.close")}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

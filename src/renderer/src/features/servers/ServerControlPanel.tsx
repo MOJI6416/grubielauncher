@@ -560,7 +560,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
   return (
     <>
       <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
-        <header className="flex shrink-0 items-center gap-3 rounded-xl border bg-card px-3 py-2.5">
+        <header className="flex shrink-0 items-center gap-3 rounded-xl bg-surface-2 px-3 py-2.5">
           <LogoPicker
             outputSize={64}
             hasImage={Boolean(logo)}
@@ -607,22 +607,21 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                 </span>
               </Hint>
               {isRunning && startedAt !== null && (
-                <span className="font-mono text-xs whitespace-nowrap text-faint tabular-nums">
+                <span className="text-xs whitespace-nowrap text-faint tabular-nums">
                   {formatClock(uptime)}
                 </span>
               )}
               {(live?.result?.players || admin.snapshot.mode !== "none") && (
-                <span className="flex items-center gap-1 font-mono text-xs text-muted-foreground tabular-nums">
+                <span className="flex items-center gap-1 text-xs text-muted-foreground tabular-nums">
                   <Users className="size-3" />
                   {admin.snapshot.mode !== "none"
                     ? admin.snapshot.players.length
                     : live?.result?.players?.online}
-                  /
-                  {live?.result?.players?.max ?? settings?.maxPlayers ?? "?"}
+                  /{live?.result?.players?.max ?? settings?.maxPlayers ?? "?"}
                 </span>
               )}
             </div>
-            <div className="flex min-w-0 items-center gap-2 text-2xs text-faint">
+            <div className="flex min-w-0 items-center gap-2 text-xs text-faint">
               {identity.map((fact) => {
                 const Icon = fact.icon;
                 return (
@@ -644,10 +643,12 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
             <SegmentedControl
               value={view}
               ariaLabel={t("serverManager.viewLabel")}
-              options={(["console", "players", "settings"] as const).map((value) => ({
-                value,
-                label: t(`serverManager.view.${value}`),
-              }))}
+              options={(["console", "players", "settings"] as const).map(
+                (value) => ({
+                  value,
+                  label: t(`serverManager.view.${value}`),
+                }),
+              )}
               onChange={setView}
             />
 
@@ -682,14 +683,22 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                   <Play className="size-4" />
                 )}
                 <span className="grid justify-items-center">
-                  <span aria-hidden className="invisible col-start-1 row-start-1">
+                  <span
+                    aria-hidden
+                    className="invisible col-start-1 row-start-1"
+                  >
                     {t("serverManager.start")}
                   </span>
-                  <span aria-hidden className="invisible col-start-1 row-start-1">
+                  <span
+                    aria-hidden
+                    className="invisible col-start-1 row-start-1"
+                  >
                     {t("serverManager.stop")}
                   </span>
                   <span className="col-start-1 row-start-1">
-                    {isRunning ? t("serverManager.stop") : t("serverManager.start")}
+                    {isRunning
+                      ? t("serverManager.stop")
+                      : t("serverManager.start")}
                   </span>
                 </span>
               </Button>
@@ -727,7 +736,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
               onSend={sendCommand}
             />
 
-            <aside className="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card">
+            <aside className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
               <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3">
                 <div className="grid gap-1.5">
                   <span className="text-xs font-medium text-muted-foreground">
@@ -741,7 +750,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                       className="group flex min-w-0 items-center gap-2 rounded-lg border px-2.5 py-1 text-left transition-colors hover:bg-row-hover"
                     >
                       <span className="min-w-0 flex-1">
-                        <span className="block text-3xs text-faint">
+                        <span className="block text-xs text-faint">
                           {entry.label}
                         </span>
                         <Hint
@@ -753,7 +762,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                           variant="text"
                           truncatedOnly
                         >
-                          <span className="block truncate font-mono text-xs">
+                          <span className="block truncate text-xs">
                             {entry.private
                               ? redact.value(entry.value)
                               : entry.value}
@@ -773,7 +782,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                     className="group flex min-w-0 items-center gap-2 rounded-lg border px-2.5 py-1 text-left transition-colors hover:bg-row-hover disabled:pointer-events-none disabled:opacity-60"
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block text-3xs text-faint">
+                      <span className="block text-xs text-faint">
                         {t("serverManager.addressFriends")}
                       </span>
                       <Hint
@@ -812,7 +821,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                       <Radio className="size-3 shrink-0 text-faint" />
                     )}
                   </button>
-                  <p className="text-3xs text-faint">
+                  <p className="text-xs text-faint">
                     {t("serverManager.shareHint")}
                   </p>
                 </div>
@@ -841,7 +850,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 justify-self-start px-2 text-2xs"
+                      className="h-7 justify-self-start px-2 text-xs"
                       onClick={() => void readSettings()}
                     >
                       <RefreshCw className="size-3" />
@@ -855,18 +864,18 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                     <span className="text-xs font-medium text-muted-foreground">
                       {t("serverSettings.sections.game")}
                     </span>
-                    <div className="grid gap-px overflow-hidden rounded-lg border bg-border">
+                    <div className="grid gap-px overflow-hidden rounded-lg bg-border">
                       {facts.map((fact) => (
                         <div
                           key={fact.label}
-                          className="flex items-center justify-between gap-2 bg-card px-2.5 py-1"
+                          className="flex items-center justify-between gap-2 bg-surface-2 px-2.5 py-1"
                         >
                           <Hint
                             content={fact.label}
                             variant="text"
                             truncatedOnly
                           >
-                            <span className="truncate text-2xs text-muted-foreground">
+                            <span className="truncate text-xs text-muted-foreground">
                               {fact.label}
                             </span>
                           </Hint>
@@ -875,7 +884,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                             variant="text"
                             truncatedOnly
                           >
-                            <span className="min-w-0 truncate text-2xs">
+                            <span className="min-w-0 truncate text-xs">
                               {fact.value}
                             </span>
                           </Hint>
@@ -899,7 +908,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                           variant="text"
                           truncatedOnly
                         >
-                          <span className="max-w-full truncate rounded-md bg-surface-3 px-1.5 py-0.5 font-mono text-2xs">
+                          <span className="max-w-full truncate rounded-md bg-surface-3 px-1.5 py-0.5 text-xs">
                             {player.name}
                           </span>
                         </Hint>
@@ -919,7 +928,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                           variant="text"
                           truncatedOnly
                         >
-                          <span className="max-w-full truncate rounded-md bg-surface-3 px-1.5 py-0.5 font-mono text-2xs">
+                          <span className="max-w-full truncate rounded-md bg-surface-3 px-1.5 py-0.5 text-xs">
                             {stripMotd(player.name)}
                           </span>
                         </Hint>
@@ -934,13 +943,13 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                       <TriangleAlert className="size-3.5 shrink-0" />
                       {t("serverManager.repairTitle")}
                     </span>
-                    <p className="text-2xs leading-snug text-muted-foreground">
+                    <p className="text-xs leading-snug text-muted-foreground">
                       {t("serverManager.repairHint")}
                     </p>
                     <Button
                       variant="secondary"
                       size="sm"
-                      className="h-7 justify-self-start px-2 text-2xs"
+                      className="h-7 justify-self-start px-2 text-xs"
                       disabled={
                         isRepairing || isRunning || isInstallActive || !account
                       }
@@ -962,13 +971,13 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                       <TriangleAlert className="size-3.5 shrink-0" />
                       {t("serverManager.foreignTitle")}
                     </span>
-                    <p className="text-2xs leading-snug text-muted-foreground">
+                    <p className="text-xs leading-snug text-muted-foreground">
                       {t("serverManager.foreignHint")}
                     </p>
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 justify-self-start px-2 text-2xs"
+                      className="h-7 justify-self-start px-2 text-xs"
                       onClick={() => setStatusToken((value) => value + 1)}
                     >
                       <RefreshCw className="size-3" />
@@ -978,7 +987,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                 )}
 
                 {!runtime && (
-                  <p className="rounded-lg border border-warning/40 bg-surface-2 px-2.5 py-2 text-2xs text-warning">
+                  <p className="rounded-lg border border-warning/40 bg-surface-2 px-2.5 py-2 text-xs text-warning">
                     {t("serverManager.runtimeMissing")}
                   </p>
                 )}

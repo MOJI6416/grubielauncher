@@ -2613,8 +2613,7 @@
     "copyShareLink": "Bağlantıyı kopyalamak için tıklayın",
     "ownerTooltip": "Sahibi: {{nickname}}",
     "ownerUpdatesHint": "{{nickname}} kurulumu, güncellemeler yazardan gelir",
-    "synchronizeDescription": "Kurulumun en son sürümünü sunucudan indir",
-    "syncReplacesFiles": "Eşitleme, kurulum dosyalarını yayımlananlarla değiştirir — yapılandırmalarda ve dünyalarda yaptığınız yerel düzenlemeler kaybolur.",
+    "syncReplacesFiles": "Yapılandırmalarda ve dünyalarda yaptığın düzenlemeler kaybolacak",
     "syncInterrupted": "Eşitleme tamamlanmadı",
     "syncInterruptedHint": "Bazı kurulum dosyaları zaten değiştirildi. Kurulumu yapısıyla yeniden uyumlu hâle getirmek için «Onar»ı çalıştırın.",
     "syncServers": {
@@ -2670,9 +2669,6 @@
       "empty": "Henüz etiket yok",
       "add": "Bir etiket ekleyip Enter’a basın",
       "remove": "Etiketi kaldır"
-    },
-    "sections": {
-      "publishing": "Yayın ve sunucu"
     },
     "playAnotherInstance": "Başka bir kurulum başlat",
     "playAnotherShort": "Başkasını başlat",
@@ -2730,8 +2726,6 @@
       "title": "Kaydedilmemiş değişiklikler atılsın mı?",
       "body": "Kurulum kayıtlı hâline döner. Atılacaklar: {{kinds}}."
     },
-    "launchProfileLegend": "mor — kendi argümanlarınız",
-    "removeLogo": "Logoyu kaldır",
     "repair": "Onar",
     "repairHint": "Oyun dosyaları eksik — başlatıcı onları yeniden indirecek.",
     "integrityHint": "Eksik ve bozuk oyun ve mod dosyalarını yeniden indirir",
@@ -2744,24 +2738,23 @@
       "installing": "Sunucu zaten kuruluyor — bitmesini bekleyin.",
       "offline": "Sunucu çekirdeğini indirmek için internet bağlantısı gerekir."
     },
-    "launchProfileHint": "Geçerli ayarlar ve argümanlarla başlatma böyle görünür.",
     "facts": {
       "title": "Ayrıntılar",
       "modpack": "Mod paketi",
       "java": "Java",
       "diskUsage": "Diskte",
-      "launchProfile": "Başlatma profili",
       "javaNotInstalled": "Java {{major}} henüz indirilmedi — başlatıcı onu açılışta indirir.",
       "javaProblem": {
         "missing": "bulunamadı",
         "untrusted": "launcher listesinde yok",
         "not_installed": "henüz indirilmedi"
-      }
+      },
+      "folder": "Klasör",
+      "link": "Bağlantı"
     },
     "screenshots": {
       "title": "Ekran görüntüleri",
       "empty": "Henüz ekran görüntüsü yok",
-      "emptyHint": "Oyunda F2’ye basın — görüntüler burada görünecek.",
       "copy": "Görseli kopyala",
       "showInFolder": "Klasörde göster",
       "openExternal": "Sistem görüntüleyicisinde aç",
@@ -2777,14 +2770,7 @@
     "readOnlyHint": "Bu kurulum başka bir oyuncuya ait: oynayabilir ve yeniden adlandırabilirsiniz, ancak içeriğini değiştiremezsiniz.",
     "chip": {
       "offline": "Çevrim dışı",
-      "installing": "Kuruluyor",
       "readOnly": "Salt okunur"
-    },
-    "activity": {
-      "title": "Nereden başlamalı",
-      "contentHint": "Modlar, kaynak paketleri, gölgelendiriciler ve veri paketleri",
-      "serversHint": "Bir sunucu ekleyin — oyunda görünecek",
-      "settingsHint": "Bu kurulum için bellek ve başlatma argümanları"
     },
     "notes": {
       "title": "Notlar",
@@ -2851,7 +2837,6 @@
     },
     "updateLoader": "Yükleyici sürümünü güncelle",
     "legacyLoaders": "Eski sürümler için",
-    "launchProfileDropped": "Başlatmada iletilmeyecek",
     "savedInline": "Değişiklikler kaydedildi",
     "viewLabel": "Görünüm",
     "emptyNoAccount": "Önce bir hesap ekleyin.",
@@ -2868,7 +2853,27 @@
       "saveAndPlay": "Kaydet ve oyna"
     },
     "renamed": "Kurulumun adı «{{name}}» olarak değiştirildi",
-    "renameApply": "Yeniden adlandır"
+    "renameApply": "Yeniden adlandır",
+    "overview": {
+      "attention": "İlgilenmen gerekenler",
+      "details": "Ayrıntılar",
+      "modpackUpdate": "Mod paketi güncellemesi",
+      "loaderUpdate": "{{loader}} güncellemesi",
+      "modUpdates_one": "{{count}} mod güncellenebilir",
+      "modUpdates_other": "{{count}} mod güncellenebilir",
+      "show": "Göster",
+      "continue": "Devam et",
+      "continueEmpty": "Dünyalar ve sunucular oynadıktan sonra burada görünür",
+      "online": "{{players}} çevrimiçi",
+      "quickUnsupportedServer": "Bu oyun sürümü bir sunucuya doğrudan bağlanamıyor",
+      "open": "Aç",
+      "join": "Katıl",
+      "activity": "Son {{days}} gün",
+      "allStatistics": "Tüm istatistikler"
+    },
+    "meta": {
+      "memory": "{{value}} GB RAM"
+    }
   },
   "port": {
     "title": "“{{name}}” kurulumunu taşı",
@@ -3252,21 +3257,14 @@
     "unavailableHint": "Çevrim içi bir hesap ve Grubie Launcher hizmetlerine etkin bir bağlantı gerekir."
   },
   "arguments": {
-    "title": "Başlatma argümanları",
-    "subtitle": "Ayarlar’daki bellek ve bayrakların üzerine eklenir",
-    "notSavedHint": "Başlatma argümanları kaydedilmedi. Pencereyi kapatmak onları atar.",
     "jvm": "JVM argümanları",
     "game": "Oyun argümanları",
-    "alert": "Argümanları değiştirmek oyunun hatalı çalışmasına neden olabilir",
     "presets": "Hazır ayarlar:",
     "catalogTitle": "Sık kullanılan bayraklar",
     "readOnly": "Bu argümanları kurulumun yazarı belirler",
     "rawMode": "Metin modu",
     "addPlaceholder": "Bir bayrak ekleyip Enter’a basın",
     "empty": "Argüman belirlenmedi",
-    "preview": "Geçerli komut",
-    "previewNoteJvm": "Bellek ve çöp toplayıcı Ayarlar’dan gelir",
-    "previewNoteGame": "Başlatıcı giriş bilgilerini, UUID’yi ve yolları doldurur",
     "fromSettings": "Ayarlar’dan:",
     "fromInstance": "Kurulumdan:",
     "optimizedOff": "standart çöp toplayıcı",
@@ -5686,9 +5684,9 @@
       "modpack": "Mod paketi",
       "content": "İçerik",
       "worlds": "Dünyalar",
-      "servers": "Sunucu listesi",
+      "servers": "Sunucular",
       "settings": "Ayarlar",
-      "server": "Kurulum sunucusu",
+      "server": "Sunucu",
       "logs": "Günlükler",
       "statistics": "İstatistikler",
       "configs": "Yapılandırma",
@@ -5715,10 +5713,8 @@
       "newer": "Önerilenden yeni (Java {{major}}) — genellikle çalışır",
       "legacyRisk": "Bu sürüm Java 8 bekliyor — modlarla açılmayabilir",
       "tooOld": "Java {{major}} veya daha yenisi gerekiyor — bununla açılmaz",
-      "missing": "Bu Java artık bulunamıyor — başka birini seçin",
-      "manual": "elle"
+      "missing": "Bu Java artık bulunamıyor — başka birini seçin"
     },
-    "resetToGlobal": "Başlatıcı değerine dön",
     "groups": {
       "performance": "Bellek ve performans",
       "compatibility": "Java ve grafik",
@@ -5982,7 +5978,6 @@
     "downloadFailedHint": "Yeni sürüm {{site}} sitesinden indirilmedi. Bağlantınızı kontrol edip tekrar deneyin.",
     "downloadsCount": "İndirmeler: {{value}}",
     "upToDate": "Mod paketinin en son sürümüne sahipsiniz.",
-    "updateAvailable": "{{title}}: {{version}} sürümü mevcut",
     "updateTo": "{{version}} sürümüne güncelle",
     "switchTo": "{{version}} sürümüne geç",
     "newInstance": "{{version}} ile yeni kurulum",
@@ -7601,8 +7596,7 @@
       "announcements": "Duyurular",
       "noAnnouncements": "Henüz duyuru yok",
       "remove": "Duyuruyu sil",
-      "removeTitle": "Bu duyuru silinsin mi?",
-      "removeText": "Mod paketinin oyuncuları artık onu görmeyecek."
+      "removeTitle": "Bu duyuru silinsin mi?"
     },
     "errors": {
       "invalidServer": "play.example.com veya play.example.com:25565 gibi bir adres girin.",

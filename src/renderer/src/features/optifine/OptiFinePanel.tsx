@@ -49,6 +49,7 @@ import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { installedOptiFine } from "./OptiFineSettingsRow";
 import { useOptiFineBuilds, useOptiFineStored } from "./useOptiFineBuilds";
 import { optifineErrorKey, pickOptiFineFile } from "./optifineActions";
+import { SubViewHeader } from "@renderer/features/settings/SettingsPrimitives";
 
 const api = window.api;
 
@@ -120,7 +121,8 @@ export function OptiFinePanel({
   const selectedChoice = selected ? toOptiFineChoice(selected) : null;
   const stored = useOptiFineStored(selectedChoice, revision);
   const isCurrent = !!selected && selected.file === installed?.file;
-  const fit = selected && loader === "forge" ? forgeFit(selected, forgeVersion) : "ok";
+  const fit =
+    selected && loader === "forge" ? forgeFit(selected, forgeVersion) : "ok";
 
   const blocked =
     lockedReason ??
@@ -155,7 +157,9 @@ export function OptiFinePanel({
           ? ("warning" as const)
           : undefined,
       badge:
-        build.file === installed?.file ? t("optifine.list.installed") : undefined,
+        build.file === installed?.file
+          ? t("optifine.list.installed")
+          : undefined,
     }));
 
   async function apply(
@@ -179,12 +183,19 @@ export function OptiFinePanel({
         .install(account, settings, [], { operation: "install" })
         .catch(ignoreFailure);
 
-      if (error instanceof Error && error.message === VERSION_INSTALL_CANCELLED) {
+      if (
+        error instanceof Error &&
+        error.message === VERSION_INSTALL_CANCELLED
+      ) {
         toast(t("optifine.toast.cancelled"));
       } else {
         const key = optifineErrorKey(error);
         showFailureToast(
-          t(mode === "remove" ? "optifine.toast.removeFailed" : "optifine.toast.failed"),
+          t(
+            mode === "remove"
+              ? "optifine.toast.removeFailed"
+              : "optifine.toast.failed",
+          ),
           error,
           key ? { description: t(key) } : undefined,
         );
@@ -199,7 +210,9 @@ export function OptiFinePanel({
       if (await apply(choice, "install")) {
         countFeature("optifine.install");
         toast.success(
-          t("optifine.toast.installed", { edition: optifineLabel(choice.edition) }),
+          t("optifine.toast.installed", {
+            edition: optifineLabel(choice.edition),
+          }),
         );
       }
     } finally {
@@ -343,31 +356,23 @@ export function OptiFinePanel({
         : isCurrent
           ? t("optifine.actions.installed")
           : selected
-            ? t(stored ? "optifine.actions.install" : "optifine.actions.download", {
-                edition: optifineLabel(selected.edition),
-              })
+            ? t(
+                stored
+                  ? "optifine.actions.install"
+                  : "optifine.actions.download",
+                {
+                  edition: optifineLabel(selected.edition),
+                },
+              )
             : t("optifine.actions.pick");
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
-      <div className="flex h-7 shrink-0 items-center gap-2">
-        <Gauge className="size-3.5 shrink-0 text-faint" />
-        <Hint content={t("optifine.title")} variant="text" truncatedOnly>
-          <span className="min-w-0 flex-1 truncate text-2xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-            {t("optifine.title")}
-          </span>
-        </Hint>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="h-6 px-2 text-2xs text-faint"
-          onClick={onClose}
-        >
-          <X />
-          {t("common.close")}
-        </Button>
-      </div>
+      <SubViewHeader
+        parent={t("shell.tabs.settings")}
+        title={t("optifine.title")}
+        onBack={onClose}
+      />
 
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,300px)_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-3">
         <PickerList
@@ -404,7 +409,7 @@ export function OptiFinePanel({
         />
 
         <div className="flex min-h-0 flex-col gap-3">
-          <section className="shrink-0 overflow-hidden rounded-xl border border-border bg-card">
+          <section className="shrink-0 overflow-hidden rounded-xl bg-surface-2">
             <div className="flex items-center gap-3 px-3.5 py-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-2">
                 <Gauge className="size-5 text-muted-foreground" />
@@ -414,7 +419,7 @@ export function OptiFinePanel({
                 <span className="truncate text-xs text-muted-foreground">
                   OptiFine · Minecraft {minecraft}
                 </span>
-                <span className="flex min-w-0 items-center gap-2 font-mono text-lg leading-tight font-semibold tabular-nums">
+                <span className="flex min-w-0 items-center gap-2 text-lg leading-tight font-semibold tabular-nums">
                   <span
                     className={cn(
                       "shrink-0",
@@ -440,7 +445,7 @@ export function OptiFinePanel({
             {facts}
           </section>
 
-          <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card">
+          <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
             <ul className="grid gap-2 overflow-y-auto px-3 py-2.5">{notes}</ul>
           </section>
 
@@ -470,7 +475,11 @@ export function OptiFinePanel({
                 disabled={!!blocked || isWorking}
                 onClick={() => void remove()}
               >
-                {busy === "remove" ? <Loader2 className="animate-spin" /> : <X />}
+                {busy === "remove" ? (
+                  <Loader2 className="animate-spin" />
+                ) : (
+                  <X />
+                )}
                 {t("optifine.actions.remove")}
               </Button>
             )}

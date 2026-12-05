@@ -1,477 +1,515 @@
-import { ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
+import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import {
-  ArrowUp,
-  Boxes,
-  Cpu,
-  Info,
-  Layers,
-  Loader2,
-  MemoryStick,
-  NotebookPen,
-  PackageOpen,
-  Server,
-  SquareTerminal,
-  type IconComponent,
-} from "@/components/icons";
-import { Version } from "@renderer/classes/Version";
-import { Provider } from "@/types/ModManager";
-import { IVersionStatistics } from "@/types/VersionStatistics";
-import type { InstanceTab } from "@renderer/navigation/routes";
-import { formatRelative } from "@renderer/utilities/date";
-import { formatBytes } from "@renderer/utilities/file";
+import { Compass, ImageOff, Skull } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import { Collapse } from "@/components/ui/collapse";
+import { Version } from "@renderer/classes/Version";
 import { Hint } from "@renderer/components/Hint";
-import { FactRow, FactRows } from "@renderer/components/FactRows";
-import { javaLabel } from "@renderer/features/java/javaChoices";
-import { SectionCard } from "./SectionCard";
+import { Panel } from "@renderer/components/layout/Panel";
+import { StatGroup } from "@renderer/components/layout/StatGroup";
+import { accountAtom, isRunningAtom } from "@renderer/stores/atoms";
+import type { InstanceTab } from "@renderer/navigation/routes";
+import { navigate } from "@renderer/navigation/navigate";
+import { formatDay, formatRelative } from "@renderer/utilities/date";
+import { formatDuration } from "@renderer/utilities/duration";
+import { formatNumber } from "@renderer/utilities/numbers";
+import { resolveLocalImage } from "@renderer/utilities/localMedia";
+import type { RunGameParams } from "@renderer/features/launch/types";
+import { countFeature } from "@renderer/features/usage/usage";
+import { useRedact } from "@renderer/features/streamer/streamerMode";
+import { useThumbnail } from "@renderer/features/screenshots/thumbnails";
 import {
-  ActivityHint,
-  HintsCard,
-  ScreenshotsCard,
-  SessionsCard,
-} from "./InstanceActivityCard";
-import type { InstanceNameCheck } from "@renderer/features/newInstance/nameValidation";
-import { InstanceIdentityCard, IdentityStat } from "./InstanceIdentityCard";
+  ServerFavicon,
+  StatusDot,
+} from "@renderer/features/servers/ServerVisuals";
+import { useServerStatuses } from "@renderer/features/servers/useServerStatuses";
+import { describePingError } from "@renderer/features/servers/ping";
+import {
+  ContinueServer,
+  ContinueTab,
+  ContinueTabs,
+  ContinueTarget,
+  continueAllTab,
+  continueListTab,
+} from "./continueTargets";
+import { useContinueTargets } from "./useContinueTargets";
 import { InstanceNotes } from "./InstanceNotes";
-import { instanceLastLaunch } from "./contentCounts";
-import { isFreshInstance } from "./instanceOverview";
+import { ScreenshotViewer } from "./ScreenshotViewer";
+import { activityWindow, screenshotLabel } from "./instanceOverview";
 import {
-  useInstanceContents,
-  useInstanceDiskUsage,
+  InstanceScreenshot,
   useInstanceScreenshots,
   useInstanceSessions,
 } from "./useInstanceInsights";
-import { isSlotHidden, slotId } from "@renderer/features/layout/layout";
-import { useLayout } from "@renderer/features/layout/useLayout";
-import { formatDuration } from "@renderer/utilities/duration";
-import { formatNumber } from "@renderer/utilities/numbers";
-import { formatGigabytes } from "@renderer/features/settings/memory";
-import { navigate } from "@renderer/navigation/navigate";
 import { instanceKey } from "./selectors";
 
-export interface OverviewAction {
-  id: string;
-  label: string;
-  icon: IconComponent;
-  disabled?: boolean;
-  busy?: boolean;
-  hint?: string;
-  blockedReason?: string;
-  onSelect: () => void;
-}
+const ACTIVITY_DAYS = 30;
 
-function ActionTile({ action }: { action: OverviewAction }) {
-  const Icon = action.icon;
-  const reason =
-    action.disabled && !action.busy ? action.blockedReason : undefined;
+function ContinuePanel({
+  instance,
+  runGame,
+  onOpenTab,
+}: {
+  instance: Version;
+  runGame: (params: RunGameParams) => Promise<void>;
+  onOpenTab: (tab: InstanceTab) => void;
+}) {
+  const { t } = useTranslation();
+  const redact = useRedact();
+  const account = useAtomValue(accountAtom);
+  const isLaunching = useAtomValue(isRunningAtom);
+  const { status, targets, worlds, hasSaves, servers } = useContinueTargets(
+    instance,
+    3,
+  );
+
+  const addresses = useMemo(
+    () =>
+      targets
+        .filter((target): target is ContinueServer => target.kind === "server")
+        .map((target) => target.address),
+    [targets],
+  );
+  const serverStatuses = useServerStatuses(addresses, status === "ready");
+
+  const tabs: ContinueTabs = {
+    worlds: hasSaves,
+    servers: !!instance.version.version.serverManager,
+  };
+  const allTab = continueAllTab({ worlds, servers }, tabs);
+
+  const canQuick = (target: ContinueTarget) =>
+    target.kind === "world"
+      ? instance.isQuickPlaySingleplayer
+      : instance.isQuickPlayMultiplayer;
+
+  const destinationOf = (
+    target: ContinueTarget,
+  ): ContinueTab | "quick" | null =>
+    canQuick(target) && account && !isLaunching
+      ? "quick"
+      : continueListTab(target.kind, tabs);
+
+  const activate = (target: ContinueTarget) => {
+    const destination = destinationOf(target);
+    if (!destination) return;
+
+    if (destination !== "quick") {
+      onOpenTab(destination);
+      return;
+    }
+
+    countFeature("instance.continue");
+    countFeature(target.kind === "world" ? "launch.world" : "launch.server");
+    void runGame({
+      version: instance,
+      quick:
+        target.kind === "world"
+          ? { single: target.folderName }
+          : { multiplayer: target.address },
+    });
+  };
 
   return (
-    <Hint
-      content={action.disabled ? undefined : (action.hint ?? action.label)}
-      variant="text"
-      truncatedOnly={!action.hint}
+    <Panel
+      title={t("versions.overview.continue")}
+      className="shrink-0"
+      bodyClassName="px-4 pb-3"
+      action={
+        allTab ? (
+          <Button
+            type="button"
+            size="xs"
+            variant="ghost"
+            className="text-muted-foreground"
+            onClick={() => onOpenTab(allTab)}
+          >
+            {t("screenshots.feed.showAll")}
+          </Button>
+        ) : undefined
+      }
     >
+      {status === "loading" ? (
+        <div className="flex flex-col gap-2">
+          <Skeleton className="h-11 w-full rounded-lg" />
+          <Skeleton className="h-11 w-full rounded-lg" />
+        </div>
+      ) : targets.length === 0 ? (
+        <p className="flex h-11 items-center text-body text-muted-foreground">
+          {t("versions.overview.continueEmpty")}
+        </p>
+      ) : (
+        <ul className="flex flex-col">
+          {targets.map((target) => {
+            const quick = canQuick(target);
+            const destination = destinationOf(target);
+            const ping =
+              target.kind === "server"
+                ? serverStatuses[target.address]
+                : undefined;
+            const subtitle =
+              target.kind === "world"
+                ? [
+                    target.gameMode
+                      ? t(`worlds.gameModes.${target.gameMode}`, {
+                          defaultValue: "",
+                        })
+                      : "",
+                    target.lastPlayed > 0
+                      ? formatRelative(new Date(target.lastPlayed))
+                      : t("worlds.neverPlayed"),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")
+                : redact.value(target.address);
+            const players =
+              ping?.state === "online" && ping.players
+                ? t("versions.overview.online", {
+                    players: formatNumber(ping.players.online),
+                  })
+                : "";
+            const notFound =
+              ping?.state === "offline" &&
+              describePingError(ping.result?.error) === "dns";
+            const icon = target.kind === "world" ? resolveLocalImage(target.icon) : "";
+
+            return (
+              <li
+                key={target.id}
+                className="flex h-12 min-w-0 items-center gap-3"
+              >
+                {target.kind === "world" ? (
+                  <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-3">
+                    {icon ? (
+                      <img
+                        src={icon}
+                        alt=""
+                        draggable={false}
+                        loading="lazy"
+                        className="size-full object-cover [image-rendering:pixelated]"
+                      />
+                    ) : (
+                      <Compass className="size-4 text-faint" />
+                    )}
+                  </span>
+                ) : (
+                  <ServerFavicon
+                    icon={ping?.result?.favicon ?? target.icon}
+                    size={36}
+                    className="rounded-lg"
+                  />
+                )}
+
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    {target.kind === "world" && target.hardcore && (
+                      <Hint content={t("worlds.hardcore")}>
+                        <Skull className="size-3.5 shrink-0 text-destructive" />
+                      </Hint>
+                    )}
+                    <Hint content={target.name} variant="text" truncatedOnly>
+                      <span className="truncate text-sm font-medium text-foreground">
+                        {target.name}
+                      </span>
+                    </Hint>
+                  </span>
+                  <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+                    {target.kind === "server" && (
+                      <StatusDot state={ping?.state ?? "pending"} />
+                    )}
+                    <span className="min-w-0 truncate">
+                      {players ? `${players} · ${subtitle}` : subtitle}
+                    </span>
+                    {notFound && (
+                      <span className="shrink-0">
+                        {t("servers.statusNotFound")}
+                      </span>
+                    )}
+                  </span>
+                </span>
+
+                <Hint
+                  content={
+                    quick
+                      ? undefined
+                      : target.kind === "world"
+                        ? t("worlds.quickPlayUnsupported")
+                        : t("versions.overview.quickUnsupportedServer")
+                  }
+                >
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    aria-disabled={!destination}
+                    disabled={!destination}
+                    onClick={() => activate(target)}
+                  >
+                    {destination === "quick"
+                      ? t("versions.overview.join")
+                      : t("versions.overview.open")}
+                  </Button>
+                </Hint>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Panel>
+  );
+}
+
+function ActivityPanel({
+  instance,
+  hasStatistics,
+  onOpenTab,
+  className,
+}: {
+  instance: Version;
+  hasStatistics: boolean;
+  onOpenTab: (tab: InstanceTab) => void;
+  className?: string;
+}) {
+  const { t } = useTranslation();
+  const sessions = useInstanceSessions(instance.versionPath);
+  const activity = useMemo(
+    () => activityWindow(sessions, ACTIVITY_DAYS),
+    [sessions],
+  );
+  const peak = Math.max(1, ...activity.days.map((day) => day.seconds));
+  const todayKey = activity.days.at(-1)?.day;
+
+  return (
+    <Panel
+      title={t("versions.overview.activity", { days: ACTIVITY_DAYS })}
+      className={className}
+      bodyClassName="flex min-h-0 flex-col gap-4 px-4 pb-4"
+      action={
+        hasStatistics ? (
+          <Button
+            type="button"
+            size="xs"
+            variant="ghost"
+            className="text-muted-foreground"
+            onClick={() => onOpenTab("statistics")}
+          >
+            {t("versions.overview.allStatistics")}
+          </Button>
+        ) : undefined
+      }
+    >
+      <StatGroup
+        items={[
+          {
+            id: "time",
+            label: t("versionStatistics.playTime"),
+            value: activity.seconds > 0 ? formatDuration(activity.seconds) : "0",
+          },
+          {
+            id: "launches",
+            label: t("home.stats.launches"),
+            value: formatNumber(activity.launches),
+          },
+          {
+            id: "average",
+            label: t("versionStatistics.averageSession"),
+            value:
+              activity.average > 0 ? formatDuration(activity.average) : "—",
+          },
+          {
+            id: "crashes",
+            label: t("versionStatistics.crashes"),
+            value: formatNumber(activity.crashes),
+          },
+        ]}
+      />
+      <div
+        aria-hidden
+        className="grid min-h-12 flex-1 grid-cols-[repeat(30,minmax(0,1fr))] items-end gap-1"
+      >
+        {activity.days.map((day) => (
+          <Hint
+            key={day.day}
+            content={`${formatDay(new Date(`${day.day}T00:00:00`))} — ${
+              day.seconds > 0 ? formatDuration(day.seconds) : "0"
+            }`}
+          >
+            <span
+              className={cn(
+                "block min-h-1 rounded-sm",
+                day.seconds === 0
+                  ? "bg-surface-3"
+                  : day.day === todayKey
+                    ? "bg-foreground"
+                    : "bg-muted-foreground/60",
+              )}
+              style={{
+                height: `${Math.max(4, (day.seconds / peak) * 100)}%`,
+              }}
+            />
+          </Hint>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+function ShotThumb({
+  shot,
+  onOpen,
+}: {
+  shot: InstanceScreenshot;
+  onOpen: () => void;
+}) {
+  const { url, failed } = useThumbnail(shot.path);
+  const label = screenshotLabel(shot.name);
+
+  return (
+    <Hint content={label} variant="text">
       <button
         type="button"
-        disabled={action.disabled}
-        onClick={action.onSelect}
-        className="flex min-w-0 items-center gap-2.5 rounded-xl border border-border bg-surface-2 px-3 py-2.5 text-left transition-colors enabled:hover:border-input enabled:hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-45"
+        aria-label={label}
+        onClick={onOpen}
+        className="relative aspect-video min-w-0 overflow-hidden rounded-lg bg-surface-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       >
-        {action.busy ? (
-          <Loader2 className="size-4 shrink-0 animate-spin text-muted-foreground" />
+        {url ? (
+          <img
+            src={url}
+            alt=""
+            draggable={false}
+            className="size-full object-cover"
+          />
+        ) : failed ? (
+          <span className="flex size-full items-center justify-center text-faint">
+            <ImageOff className="size-4" />
+          </span>
         ) : (
-          <Icon className="size-4 shrink-0 text-muted-foreground" />
+          <Skeleton className="size-full rounded-none" />
         )}
-        <span className="flex min-w-0 flex-col">
-          <span className="truncate text-xs font-medium">{action.label}</span>
-          {reason && (
-            <span className="line-clamp-2 text-3xs leading-tight text-faint">
-              {reason}
-            </span>
-          )}
-        </span>
       </button>
     </Hint>
   );
 }
 
-export interface InstanceOverviewProps {
+function ScreenshotStrip({
+  instance,
+  onUseAsCover,
+}: {
   instance: Version;
-  image: string;
-  versionName: string;
-  editName: boolean;
-  nameCheck: InstanceNameCheck;
-  isLoading: boolean;
-  canRename: boolean;
-  canEditLogo: boolean;
-  contentCount: number;
-  argumentCount: number;
-  statistics: IVersionStatistics | null;
-  memoryMb: number;
-  loaderFact?: { currentId?: string; update?: string };
-  onOpenLoader?: () => void;
-  modpackFact?: {
-    title: string;
-    version: string;
-    provider: Provider;
-    update?: string;
-  };
-  actions: OverviewAction[];
-  statuses?: ReactNode;
-  banner?: ReactNode;
-  updateDetails?: ReactNode;
-  publishing?: ReactNode;
-  channel?: ReactNode;
-  onOpenTab: (tab: InstanceTab) => void;
-  onNameChange: (value: string) => void;
-  onStartRename: () => void;
-  onCancelRename: () => void;
-  onCommitRename: () => void;
-  onPickLogo: () => void;
-  onApplyLogo: (blob: Blob) => void;
-  onUseScreenshotAsCover?: (file: string) => void;
-  onRemoveLogo: () => void;
-}
-
-export function InstanceOverviewTab(props: InstanceOverviewProps) {
-  return (
-    <div className="flex h-full min-h-0 flex-col">
-      <Collapse show={Boolean(props.banner)}>
-        {props.banner ? <div className="mb-3">{props.banner}</div> : null}
-      </Collapse>
-
-      {props.updateDetails ? (
-        <div className="min-h-0 flex-1">{props.updateDetails}</div>
-      ) : (
-        <InstanceOverviewBody {...props} />
-      )}
-    </div>
-  );
-}
-
-function InstanceOverviewBody(props: InstanceOverviewProps) {
+  onUseAsCover?: (file: string) => void;
+}) {
   const { t } = useTranslation();
-  const layout = useLayout();
-  const { instance, statistics } = props;
-
-  const { size, isUnknown: isSizeUnknown } = useInstanceDiskUsage(
-    instance.versionPath,
-  );
   const { screenshots, folder } = useInstanceScreenshots(
     instance.versionPath,
-    8,
+    3,
   );
-  const sessions = useInstanceSessions(instance.versionPath);
-  const contents = useInstanceContents(instance.versionPath);
+  const [viewing, setViewing] = useState<string | null>(null);
 
-  const sizeUnits = [
-    t("sizes.0"),
-    t("sizes.1"),
-    t("sizes.2"),
-    t("sizes.3"),
-    t("sizes.4"),
-  ];
-  const format = (seconds: number) => formatDuration(seconds);
-  const lastLaunchedAt = instanceLastLaunch(
-    instance.version.lastLaunch,
-    statistics,
-  );
-  const hasScreenshots = screenshots === null || screenshots.length > 0;
-  const javaProblem = instance.java?.problem;
-  const javaProblemHint = !javaProblem
-    ? undefined
-    : javaProblem === "not_installed"
-      ? t("versions.facts.javaNotInstalled", {
-          major: instance.java?.major ?? instance.javaMajorVersion,
-        })
-      : t(`java.launch.${javaProblem}`);
-  const isFresh = isFreshInstance({
-    screenshots: screenshots === null ? null : screenshots.length,
-    contentCount: props.contentCount,
-    launches: statistics?.launches ?? 0,
-    worlds: contents.worlds,
-  });
-
-  const stats: IdentityStat[] = [
-    {
-      id: "playtime",
-      label: t("versionStatistics.playTime"),
-      value: statistics?.playTime ? format(statistics.playTime) : "—",
-      onSelect: () => props.onOpenTab("statistics"),
-    },
-    {
-      id: "launches",
-      label: t("home.stats.launches"),
-      value: statistics ? formatNumber(statistics.launches || 0) : "—",
-      onSelect: () => props.onOpenTab("statistics"),
-    },
-    {
-      id: "last",
-      label: t("versionStatistics.lastLaunch"),
-      value: lastLaunchedAt
-        ? formatRelative(lastLaunchedAt)
-        : t("versions.never"),
-    },
-    {
-      id: "size",
-      label: t("versions.facts.diskUsage"),
-      value: isSizeUnknown
-        ? "?"
-        : size === null
-          ? "…"
-          : formatBytes(size, sizeUnits, 1),
-    },
-  ];
-
-  const hints: ActivityHint[] = [
-    {
-      id: "content",
-      label: t("shell.tabs.content"),
-      description: t("versions.activity.contentHint"),
-      icon: Boxes,
-      onSelect: () => props.onOpenTab("content"),
-    },
-    ...(instance.version.version.serverManager
-      ? [
-          {
-            id: "servers",
-            label: t("shell.tabs.servers"),
-            description: t("versions.activity.serversHint"),
-            icon: Server,
-            onSelect: () => props.onOpenTab("servers"),
-          },
-        ]
-      : []),
-    {
-      id: "settings",
-      label: t("shell.tabs.settings"),
-      description: t("versions.activity.settingsHint"),
-      icon: MemoryStick,
-      onSelect: () => props.onOpenTab("settings"),
-    },
-  ];
-
-  const showScreenshots = !isSlotHidden(layout, slotId.card("screenshots"));
-  const showNotes = !isSlotHidden(layout, slotId.card("notes"));
-  const showSessions = !isSlotHidden(layout, slotId.card("sessions"));
-  const screenshotsShown = showScreenshots && hasScreenshots;
-  const leftFill = isFresh
-    ? null
-    : screenshotsShown
-      ? "screenshots"
-      : showSessions
-        ? "sessions"
-        : null;
-  const sessionsRight = showSessions && leftFill === "screenshots";
+  if (screenshots !== null && screenshots.length === 0) return null;
 
   return (
-    <>
-      <div className="mb-3 shrink-0">
-        <InstanceIdentityCard
+    <Panel
+      title={t("versions.screenshots.title")}
+      className="shrink-0"
+      bodyClassName="grid grid-cols-3 gap-2 px-4 pb-4"
+      action={
+        <Button
+          type="button"
+          size="xs"
+          variant="ghost"
+          className="text-muted-foreground"
+          onClick={() =>
+            navigate({ name: "screenshots", instance: instanceKey(instance) })
+          }
+        >
+          {t("screenshots.feed.showAll")}
+        </Button>
+      }
+    >
+      {screenshots === null
+        ? [0, 1, 2].map((index) => (
+            <Skeleton key={index} className="aspect-video min-w-0 rounded-lg" />
+          ))
+        : screenshots.map((shot) => (
+            <ShotThumb
+              key={shot.path}
+              shot={shot}
+              onOpen={() => {
+                countFeature("screenshots.view");
+                setViewing(shot.path);
+              }}
+            />
+          ))}
+      {viewing && (
+        <ScreenshotViewer
+          folder={folder}
+          initialPath={viewing}
+          onClose={() => setViewing(null)}
+          onUseAsCover={onUseAsCover}
+        />
+      )}
+    </Panel>
+  );
+}
+
+export function InstanceOverviewTab({
+  instance,
+  runGame,
+  hasStatistics,
+  attention,
+  channel,
+  updateDetails,
+  onOpenTab,
+  onUseScreenshotAsCover,
+}: {
+  instance: Version;
+  runGame: (params: RunGameParams) => Promise<void>;
+  hasStatistics: boolean;
+  attention?: ReactNode;
+  channel?: ReactNode;
+  updateDetails?: ReactNode;
+  onOpenTab: (tab: InstanceTab) => void;
+  onUseScreenshotAsCover?: (file: string) => void;
+}) {
+  const { t } = useTranslation();
+
+  if (updateDetails) {
+    return <div className="h-full min-h-0">{updateDetails}</div>;
+  }
+
+  return (
+    <div className="grid h-full min-h-0 grid-cols-[minmax(0,1fr)_320px] grid-rows-[minmax(0,1fr)] gap-3">
+      <div className="flex min-h-0 min-w-0 flex-col gap-3">
+        <ContinuePanel
           instance={instance}
-          image={props.image}
-          versionName={props.versionName}
-          editName={props.editName}
-          nameCheck={props.nameCheck}
-          isLoading={props.isLoading}
-          canRename={props.canRename}
-          canEditLogo={props.canEditLogo}
-          statuses={props.statuses}
-          stats={stats}
-          onNameChange={props.onNameChange}
-          onStartRename={props.onStartRename}
-          onCancelRename={props.onCancelRename}
-          onCommitRename={props.onCommitRename}
-          onPickLogo={props.onPickLogo}
-          onApplyLogo={props.onApplyLogo}
-          onRemoveLogo={props.onRemoveLogo}
+          runGame={runGame}
+          onOpenTab={onOpenTab}
+        />
+        <ActivityPanel
+          instance={instance}
+          hasStatistics={hasStatistics}
+          onOpenTab={onOpenTab}
+          className="min-h-0 flex-1"
         />
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_306px] grid-rows-[minmax(0,1fr)] gap-3">
-        <div className="flex min-h-0 flex-col gap-3">
-          <div
-            className={cn(
-              "grid shrink-0 gap-2",
-              props.actions.length > 4 ? "grid-cols-3" : "grid-cols-2",
-            )}
-          >
-            {props.actions.map((action) => (
-              <ActionTile key={action.id} action={action} />
-            ))}
-          </div>
-
-          {props.channel}
-
-          {isFresh ? (
-            <HintsCard className="shrink-0" hints={hints} />
-          ) : (
-            leftFill === "screenshots" && (
-              <ScreenshotsCard
-                className="min-h-[150px] flex-1"
-                screenshots={screenshots}
-                folder={folder}
-                onUseAsCover={props.onUseScreenshotAsCover}
-                onShowAll={() =>
-                  navigate({
-                    name: "screenshots",
-                    instance: instanceKey(instance),
-                  })
-                }
-              />
-            )
-          )}
-
-          {leftFill === "sessions" && (
-            <SessionsCard className="min-h-[96px] flex-1" sessions={sessions} />
-          )}
-        </div>
-
-        <div className="flex min-h-0 flex-col gap-3">
-          <SectionCard
-            title={t("versions.facts.title")}
-            icon={Info}
-            className="shrink-0"
-          >
-            <FactRows surface="card">
-              {props.modpackFact && (
-                <FactRow
-                  icon={<PackageOpen className="size-3.5" />}
-                  label={t("versions.facts.modpack")}
-                  value={
-                    <span className="flex min-w-0 items-center gap-1.5">
-                      <span className="truncate font-mono">
-                        {props.modpackFact.version}
-                      </span>
-                      {props.modpackFact.update && (
-                        <span className="flex shrink-0 items-center gap-0.5 font-mono text-warning">
-                          <ArrowUp className="size-3" />
-                          {props.modpackFact.update}
-                        </span>
-                      )}
-                    </span>
-                  }
-                  hint={
-                    props.modpackFact.update
-                      ? t("modpack.updateAvailable", {
-                          title: props.modpackFact.title,
-                          version: props.modpackFact.update,
-                        })
-                      : `${props.modpackFact.title} · ${
-                          props.modpackFact.provider === Provider.CURSEFORGE
-                            ? "CurseForge"
-                            : "Modrinth"
-                        }`
-                  }
-                  onSelect={() => props.onOpenTab("modpack")}
-                />
-              )}
-              {props.loaderFact && (
-                <FactRow
-                  icon={<Layers className="size-3.5" />}
-                  label={t("versions.loader")}
-                  value={
-                    <span className="flex min-w-0 items-center gap-1.5">
-                      <span className="truncate font-mono">
-                        {props.loaderFact.currentId ?? "—"}
-                      </span>
-                      {props.loaderFact.update && (
-                        <span className="flex shrink-0 items-center gap-0.5 font-mono text-warning">
-                          <ArrowUp className="size-3" />
-                          {props.loaderFact.update}
-                        </span>
-                      )}
-                    </span>
-                  }
-                  hint={
-                    props.loaderFact.update
-                      ? t("loaderUpdate.available", {
-                          version: props.loaderFact.update,
-                        })
-                      : props.loaderFact.currentId
-                  }
-                  onSelect={props.onOpenLoader}
-                />
-              )}
-              <FactRow
-                icon={<Cpu className="size-3.5" />}
-                label={t("versions.facts.java")}
-                value={
-                  <span className="flex min-w-0 items-center gap-1.5">
-                    {instance.java?.via === "instance" && (
-                      <span className="shrink-0 text-faint">
-                        {t("instanceSettings.java.manual")}
-                      </span>
-                    )}
-                    <span className="shrink-0 font-mono">
-                      {instance.java
-                        ? `Java ${javaLabel(instance.java)}`
-                        : instance.javaMajorVersion
-                          ? `Java ${instance.javaMajorVersion}`
-                          : "—"}
-                    </span>
-                    {javaProblem && (
-                      <span
-                        className={cn(
-                          "truncate",
-                          javaProblem === "not_installed"
-                            ? "text-warning"
-                            : "text-destructive",
-                        )}
-                      >
-                        {t(`versions.facts.javaProblem.${javaProblem}`)}
-                      </span>
-                    )}
-                  </span>
-                }
-                hint={javaProblemHint}
-                onSelect={() => props.onOpenTab("settings")}
-              />
-              <FactRow
-                icon={<MemoryStick className="size-3.5" />}
-                label={t("settings.memory")}
-                value={
-                  <span className="font-mono tabular-nums">
-                    {formatGigabytes(props.memoryMb)} {t("settings.game.gb")}
-                  </span>
-                }
-                onSelect={() => props.onOpenTab("settings")}
-              />
-              <FactRow
-                icon={<SquareTerminal className="size-3.5" />}
-                label={t("addVersion.preview.arguments")}
-                value={
-                  <span className="font-mono tabular-nums">
-                    {props.argumentCount || "—"}
-                  </span>
-                }
-                onSelect={() => props.onOpenTab("arguments")}
-              />
-            </FactRows>
-          </SectionCard>
-
-          {props.publishing}
-
-          {showNotes && (
-            <SectionCard
-              title={t("versions.notes.title")}
-              icon={NotebookPen}
-              className={
-                sessionsRight
-                  ? "h-28 shrink-0 focus-within:min-h-28 focus-within:flex-1"
-                  : "min-h-28 flex-1"
-              }
-            >
-              <InstanceNotes versionPath={instance.versionPath} />
-            </SectionCard>
-          )}
-          {sessionsRight && (
-            <SessionsCard className="min-h-[72px] flex-1" sessions={sessions} />
-          )}
-        </div>
+      <div className="flex min-h-0 flex-col gap-3">
+        {attention}
+        {channel}
+        <Panel
+          title={t("versions.notes.title")}
+          className="min-h-28 flex-1"
+          bodyClassName="flex min-h-0 flex-col"
+        >
+          <InstanceNotes versionPath={instance.versionPath} />
+        </Panel>
+        <ScreenshotStrip
+          instance={instance}
+          onUseAsCover={onUseScreenshotAsCover}
+        />
       </div>
-    </>
+    </div>
   );
 }

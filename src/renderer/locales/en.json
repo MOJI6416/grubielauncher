@@ -2613,8 +2613,7 @@
     "copyShareLink": "Click to copy the link",
     "ownerTooltip": "Owner: {{nickname}}",
     "ownerUpdatesHint": "{{nickname}}'s instance, updates come from the author",
-    "synchronizeDescription": "Download the latest instance version from the server",
-    "syncReplacesFiles": "Synchronising replaces the instance files with the published ones — local edits to configs and worlds are lost.",
+    "syncReplacesFiles": "Your edits to configs and worlds will be lost",
     "syncInterrupted": "Synchronisation did not finish",
     "syncInterruptedHint": "Some instance files have already been replaced. Run «Repair» to bring the instance back in line with its build.",
     "syncServers": {
@@ -2670,9 +2669,6 @@
       "empty": "No tags yet",
       "add": "Add a tag and press Enter",
       "remove": "Remove tag"
-    },
-    "sections": {
-      "publishing": "Publishing & server"
     },
     "playAnotherInstance": "Launch another instance",
     "playAnotherShort": "Launch another",
@@ -2730,8 +2726,6 @@
       "title": "Discard unsaved changes?",
       "body": "The instance returns to its saved state. Will be discarded: {{kinds}}."
     },
-    "launchProfileLegend": "violet — your own arguments",
-    "removeLogo": "Remove logo",
     "repair": "Repair",
     "repairHint": "Game files are missing — the launcher will download them again.",
     "integrityHint": "Re-downloads missing and broken game and mod files",
@@ -2744,24 +2738,23 @@
       "installing": "The server is already being installed — wait until it finishes.",
       "offline": "An internet connection is required to download the server core."
     },
-    "launchProfileHint": "This is how the launch looks with the current settings and arguments.",
     "facts": {
       "title": "Details",
       "modpack": "Modpack",
       "java": "Java",
       "diskUsage": "On disk",
-      "launchProfile": "Launch profile",
       "javaNotInstalled": "Java {{major}} is not downloaded yet — the launcher downloads it on launch.",
       "javaProblem": {
         "missing": "not found",
         "untrusted": "not in the launcher's list",
         "not_installed": "not downloaded yet"
-      }
+      },
+      "folder": "Folder",
+      "link": "Link"
     },
     "screenshots": {
       "title": "Screenshots",
       "empty": "No screenshots yet",
-      "emptyHint": "Press F2 in game — the shots will show up here.",
       "copy": "Copy image",
       "showInFolder": "Show in folder",
       "openExternal": "Open in system viewer",
@@ -2777,14 +2770,7 @@
     "readOnlyHint": "This instance belongs to another player: you can play and rename it, but not change its contents.",
     "chip": {
       "offline": "Offline",
-      "installing": "Installing",
       "readOnly": "Read-only"
-    },
-    "activity": {
-      "title": "Where to start",
-      "contentHint": "Mods, resource packs, shaders and datapacks",
-      "serversHint": "Add a server — it will show up in game",
-      "settingsHint": "Memory and launch arguments for this instance"
     },
     "notes": {
       "title": "Notes",
@@ -2851,7 +2837,6 @@
     },
     "updateLoader": "Update loader version",
     "legacyLoaders": "For old versions",
-    "launchProfileDropped": "Will not be passed at launch",
     "savedInline": "Changes saved",
     "viewLabel": "View",
     "emptyNoAccount": "Add an account first.",
@@ -2868,7 +2853,27 @@
       "saveAndPlay": "Save and play"
     },
     "renamed": "Instance renamed to “{{name}}”",
-    "renameApply": "Rename"
+    "renameApply": "Rename",
+    "overview": {
+      "attention": "Needs attention",
+      "details": "Details",
+      "modpackUpdate": "Modpack update",
+      "loaderUpdate": "{{loader}} update",
+      "modUpdates_one": "{{count}} mod can be updated",
+      "modUpdates_other": "{{count}} mods can be updated",
+      "show": "Show",
+      "continue": "Continue",
+      "continueEmpty": "Worlds and servers show up here after you play",
+      "online": "{{players}} online",
+      "quickUnsupportedServer": "This game version cannot join a server directly",
+      "open": "Open",
+      "join": "Join",
+      "activity": "Last {{days}} days",
+      "allStatistics": "All statistics"
+    },
+    "meta": {
+      "memory": "{{value}} GB RAM"
+    }
   },
   "port": {
     "title": "Move “{{name}}”",
@@ -3252,21 +3257,14 @@
     "unavailableHint": "It needs an online account and an active connection to the Grubie Launcher services."
   },
   "arguments": {
-    "title": "Launch arguments",
-    "subtitle": "Added on top of the memory and flags from Settings",
-    "notSavedHint": "The launch arguments are not saved. Closing the window discards them.",
     "jvm": "JVM arguments",
     "game": "Game arguments",
-    "alert": "Changing arguments may cause the game to malfunction",
     "presets": "Presets:",
     "catalogTitle": "Frequently used flags",
     "readOnly": "The instance author sets these arguments",
     "rawMode": "Text mode",
     "addPlaceholder": "Add a flag and press Enter",
     "empty": "No arguments set",
-    "preview": "Effective command",
-    "previewNoteJvm": "Memory and garbage collector come from Settings",
-    "previewNoteGame": "The launcher fills in login, UUID, and paths",
     "fromSettings": "From Settings:",
     "fromInstance": "From instance:",
     "optimizedOff": "standard garbage collector",
@@ -5686,9 +5684,9 @@
       "modpack": "Modpack",
       "content": "Content",
       "worlds": "Worlds",
-      "servers": "Server list",
+      "servers": "Servers",
       "settings": "Settings",
-      "server": "Instance server",
+      "server": "Server",
       "logs": "Logs",
       "statistics": "Statistics",
       "configs": "Configs",
@@ -5715,10 +5713,8 @@
       "newer": "Newer than recommended (Java {{major}}) — usually works",
       "legacyRisk": "This version expects Java 8 — with mods it may not start",
       "tooOld": "Needs Java {{major}} or newer — it will not start with this one",
-      "missing": "This Java is no longer found — pick another",
-      "manual": "manual"
+      "missing": "This Java is no longer found — pick another"
     },
-    "resetToGlobal": "Use launcher value",
     "groups": {
       "performance": "Memory and performance",
       "compatibility": "Java and graphics",
@@ -5982,7 +5978,6 @@
     "downloadFailedHint": "The new version did not download from {{site}}. Check your connection and try again.",
     "downloadsCount": "Downloads: {{value}}",
     "upToDate": "You have the latest version of the modpack.",
-    "updateAvailable": "{{title}}: version {{version}} is available",
     "updateTo": "Update to {{version}}",
     "switchTo": "Switch to {{version}}",
     "newInstance": "New instance with {{version}}",
@@ -7601,8 +7596,7 @@
       "announcements": "Announcements",
       "noAnnouncements": "No announcements yet",
       "remove": "Delete announcement",
-      "removeTitle": "Delete this announcement?",
-      "removeText": "Players of the modpack will no longer see it."
+      "removeTitle": "Delete this announcement?"
     },
     "errors": {
       "invalidServer": "Enter an address like play.example.com or play.example.com:25565.",

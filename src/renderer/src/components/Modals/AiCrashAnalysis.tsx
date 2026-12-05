@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -39,7 +40,6 @@ import { askAgent } from "@renderer/features/agent/openAgent";
 import { agentBlockReason } from "@renderer/navigation/access";
 import { Hint } from "@renderer/components/Hint";
 import { CrashCard } from "@renderer/features/logs/CrashCard";
-import { CrashFixes } from "@renderer/features/logs/CrashFixes";
 import { describeExitCode } from "@renderer/features/logs/runs";
 import { formatBytes } from "@renderer/utilities/file";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
@@ -381,55 +381,41 @@ export function AiCrashAnalysis({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="flex max-h-[85vh] flex-col gap-0 overflow-hidden p-0 sm:max-w-lg">
-        <DialogHeader className="shrink-0 gap-0 border-b border-border bg-surface-1 px-4 py-3 text-left">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <div className="grid size-9 shrink-0 place-items-center rounded-lg border border-destructive/35 bg-destructive/10 text-destructive">
-              <TriangleAlert className="size-4" />
-            </div>
-
-            <div className="min-w-0 flex-1">
-              <Hint content={t("aiCrash.title")} variant="text" truncatedOnly>
-                <DialogTitle className="truncate text-sm">
-                  {t("aiCrash.title")}
-                </DialogTitle>
-              </Hint>
-
-              <div className="mt-0.5 flex min-w-0 items-center gap-1.5 pr-10">
-                <Hint content={versionName} variant="text" truncatedOnly>
-                  <DialogDescription className="min-w-0 truncate text-xs">
-                    {versionName}
-                  </DialogDescription>
-                </Hint>
-
-                {stage === "result" && analysis && (
-                  <Badge
-                    variant="outline"
-                    className={cn(
-                      "shrink-0 text-3xs font-normal",
-                      CONFIDENCE_TONE[analysis.confidence],
-                    )}
-                  >
-                    {t(`aiCrash.confidence.${analysis.confidence}`)}
-                  </Badge>
+      <DialogContent framed className="max-h-[85vh] sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>{t("aiCrash.title")}</DialogTitle>
+          <div className="flex min-w-0 items-center gap-2">
+            <Hint content={versionName} variant="text" truncatedOnly>
+              <DialogDescription className="min-w-0 truncate">
+                {versionName}
+              </DialogDescription>
+            </Hint>
+            {stage === "result" && analysis && (
+              <Badge
+                variant="outline"
+                className={cn(
+                  "shrink-0 text-xs font-normal",
+                  CONFIDENCE_TONE[analysis.confidence],
                 )}
-              </div>
-            </div>
+              >
+                {t(`aiCrash.confidence.${analysis.confidence}`)}
+              </Badge>
+            )}
           </div>
         </DialogHeader>
 
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2.5 overflow-x-hidden overflow-y-auto px-4 py-3">
+        <DialogBody className="flex flex-col gap-3 overflow-x-hidden">
           {stage === "consent" && (
             <>
-              <div className="flex shrink-0 items-start gap-2.5 rounded-xl border border-border bg-surface-2 p-3">
+              <div className="flex shrink-0 items-start gap-2.5 rounded-xl bg-surface-2 p-3">
                 <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" />
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   {t("aiCrash.consentDescription")}
                 </p>
               </div>
 
-              <div className="shrink-0 rounded-xl border border-border bg-surface-2 p-3">
-                <h3 className="mb-2 text-2xs font-medium tracking-wide text-faint uppercase">
+              <div className="shrink-0 rounded-xl bg-surface-2 p-3">
+                <h3 className="mb-2 text-sm font-medium text-foreground">
                   {t("aiCrash.sentItems")}
                 </h3>
 
@@ -477,7 +463,7 @@ export function AiCrashAnalysis({
           )}
 
           {stage === "error" && (
-            <div className="flex shrink-0 items-start gap-2.5 rounded-xl border border-destructive/40 bg-surface-2 p-3">
+            <div className="flex shrink-0 items-start gap-2.5 rounded-xl bg-surface-2 p-3">
               <TriangleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
               <div className="grid min-w-0 gap-1">
                 <p className="text-sm leading-snug text-foreground">
@@ -502,13 +488,7 @@ export function AiCrashAnalysis({
                 title={analysis.cause}
                 exit={exit}
                 culprits={analysis.suspects}
-                fixes={
-                  <CrashFixes
-                    versionName={versionName}
-                    ruleId={null}
-                    culprits={analysis.suspects}
-                  />
-                }
+                versionName={versionName}
                 actions={
                   <>
                     <Hint content={t("aiCrash.copyAnalysis")}>
@@ -556,14 +536,14 @@ export function AiCrashAnalysis({
               />
 
               {analysis.steps.length > 0 && (
-                <div className="grid min-w-0 shrink-0 gap-2 rounded-xl border border-border bg-surface-2 p-3">
-                  <h3 className="text-2xs font-medium tracking-wide text-faint uppercase">
+                <div className="grid min-w-0 shrink-0 gap-2 rounded-xl bg-surface-2 p-3">
+                  <h3 className="text-sm font-medium text-foreground">
                     {t("aiCrash.steps")}
                   </h3>
                   <ol className="grid min-w-0 gap-1.5">
                     {analysis.steps.map((step, index) => (
                       <li key={index} className="flex min-w-0 gap-2">
-                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-border font-mono text-3xs tabular-nums text-faint">
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-border font-mono text-xs tabular-nums text-faint">
                           {index + 1}
                         </span>
                         <span className="min-w-0 flex-1 text-sm leading-snug [overflow-wrap:anywhere] hyphens-auto">
@@ -630,23 +610,22 @@ export function AiCrashAnalysis({
           {request && stage !== "loading" && (
             <>
               {showLog && (
-                <pre className="max-h-44 shrink-0 overflow-auto rounded-lg border border-border bg-surface-1 p-2.5 font-mono text-3xs leading-relaxed break-all whitespace-pre-wrap text-muted-foreground">
+                <pre className="max-h-44 shrink-0 overflow-auto rounded-lg bg-surface-1 p-2.5 font-mono text-xs leading-relaxed break-all whitespace-pre-wrap text-muted-foreground">
                   {redact.text(request.log)}
                 </pre>
               )}
             </>
           )}
-        </div>
+        </DialogBody>
 
-        <DialogFooter className="m-0 shrink-0 flex-row flex-wrap items-center justify-end gap-2 border-t border-border bg-surface-1 px-4 py-3">
+        <DialogFooter>
           <div className="flex items-center gap-2">
-            <Button variant="secondary" className="min-w-24" onClick={onClose}>
+            <Button variant="outline" onClick={onClose}>
               {t("common.close")}
             </Button>
 
             {stage === "consent" && (
               <Button
-                className="min-w-24"
                 disabled={!versionPath}
                 onClick={() => void retry()}
               >
@@ -656,7 +635,7 @@ export function AiCrashAnalysis({
             )}
 
             {stage === "loading" && (
-              <Button className="min-w-24" disabled>
+              <Button disabled>
                 <Loader2 className="size-3.5 animate-spin" />
                 {t("aiCrash.analyzeAction")}
               </Button>
@@ -664,7 +643,6 @@ export function AiCrashAnalysis({
 
             {stage === "error" && errorReason !== "unauthorized" && (
               <Button
-                className="min-w-24"
                 disabled={!request && !versionPath}
                 onClick={() => void retry()}
               >
@@ -674,7 +652,7 @@ export function AiCrashAnalysis({
             )}
 
             {stage === "result" && versionName && !agentBlocked && (
-              <Button className="min-w-24" onClick={handOverToAgent}>
+              <Button onClick={handOverToAgent}>
                 <Sparkles className="size-3.5" />
                 {t("aiCrash.askAgent")}
               </Button>

@@ -84,6 +84,7 @@ export function useInstancePanelPreload() {
         LazyDeleteVersion.preload,
         LazyWorlds.preload,
         LazyLogs.preload,
+        LazyBisect.preload,
       ],
       900,
     );

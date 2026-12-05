@@ -33,10 +33,10 @@ function Bucket({
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex items-center gap-1.5 text-2xs font-medium tracking-wide uppercase">
+      <div className="flex items-center gap-1.5 text-xs font-medium">
         <Icon className={`size-3 ${tone}`} />
         <span className={tone}>{label}</span>
-        <span className="font-mono text-faint">{entries.length}</span>
+        <span className="text-faint tabular-nums">{entries.length}</span>
       </div>
 
       <div className="flex flex-col gap-0.5 pl-4">
@@ -49,7 +49,7 @@ function Bucket({
               <span className="truncate text-foreground">{entry.title}</span>
             </Hint>
             {entry.fromVersion && entry.toVersion && (
-              <span className="shrink-0 font-mono text-3xs text-faint">
+              <span className="shrink-0 font-mono text-xs text-faint">
                 {entry.fromVersion} → {entry.toVersion}
               </span>
             )}
@@ -99,7 +99,7 @@ export function ModpackDiffPanel({
   return (
     <div
       className={cn(
-        "rounded-xl border bg-card p-3",
+        "rounded-xl bg-surface-2 p-3",
         fill && "flex h-full min-h-0 flex-col",
       )}
     >
@@ -134,7 +134,7 @@ export function ModpackDiffPanel({
       </ScrollArea>
 
       <div className="mt-2 flex shrink-0 items-center gap-2">
-        <span className="text-2xs text-faint">
+        <span className="text-xs text-faint">
           {t("modpackDiff.unchanged", { count: diff.unchanged })}
         </span>
       </div>

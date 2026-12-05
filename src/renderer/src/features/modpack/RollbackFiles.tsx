@@ -9,11 +9,7 @@ import {
 import type { ModpackRollbackInfo } from "@/types/ModpackSource";
 import { Hint } from "@renderer/components/Hint";
 
-export function RollbackFiles({
-  rollback,
-}: {
-  rollback: ModpackRollbackInfo;
-}) {
+export function RollbackFiles({ rollback }: { rollback: ModpackRollbackInfo }) {
   const { t } = useTranslation();
   const files = rollback.restores ?? [];
   const removes = rollback.removes ?? 0;
@@ -42,7 +38,7 @@ export function RollbackFiles({
             {files.map((file) => (
               <li key={file} className="flex min-w-0 px-2.5">
                 <Hint content={file} variant="text" truncatedOnly>
-                  <span className="min-w-0 truncate py-0.5 font-mono text-2xs text-muted-foreground">
+                  <span className="min-w-0 truncate py-0.5 font-mono text-xs text-muted-foreground">
                     {file}
                   </span>
                 </Hint>

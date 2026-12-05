@@ -60,7 +60,7 @@ export function BisectFileList({
   });
 
   return (
-    <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-surface-1">
+    <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
       <header className="flex h-9 shrink-0 items-center gap-2 border-b border-border pr-1.5 pl-2.5">
         {header}
       </header>
@@ -84,7 +84,10 @@ export function BisectFileList({
         </div>
       )}
 
-      <div ref={setScrollElement} className="min-h-0 flex-1 overflow-y-auto p-1">
+      <div
+        ref={setScrollElement}
+        className="min-h-0 flex-1 overflow-y-auto p-1"
+      >
         {isLoading ? (
           <ListSkeleton
             rows={8}
@@ -132,7 +135,7 @@ export function BisectFileList({
                     />
                   )}
 
-                  <span className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-surface-2">
+                  <span className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface-3">
                     {item.iconUrl ? (
                       <img
                         src={item.iconUrl}
@@ -161,7 +164,7 @@ export function BisectFileList({
                   </Hint>
 
                   {item.note && (
-                    <span className="shrink-0 text-3xs whitespace-nowrap text-faint">
+                    <span className="shrink-0 text-xs whitespace-nowrap text-faint">
                       {item.note}
                     </span>
                   )}

@@ -42,7 +42,6 @@ import { redactNickname, redactSecrets } from "@/shared/logSanitizer";
 import { Hint } from "@renderer/components/Hint";
 import type { RunGameParams } from "@renderer/features/launch/types";
 import { CrashCard, CrashTone } from "./CrashCard";
-import { CrashFixes } from "./CrashFixes";
 import { LogSource, LogViewer, visibleLogText } from "./LogViewer";
 import { RunRail } from "./RunRail";
 import {
@@ -421,7 +420,7 @@ export function LogsPanel({
 
   if (!loading && runs.length === 0) {
     return (
-      <Empty className="h-full border border-dashed border-border bg-card">
+      <Empty className="h-full rounded-xl bg-surface-2">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <ScrollText />
@@ -443,9 +442,9 @@ export function LogsPanel({
 
   return (
     <div className="grid h-full min-h-0 grid-cols-[13.5rem_minmax(0,1fr)] gap-3">
-      <aside className="flex min-h-0 flex-col gap-1.5 rounded-xl border border-border bg-card p-2">
+      <aside className="flex min-h-0 flex-col gap-1.5 rounded-xl bg-surface-2 p-2">
         <div className="flex shrink-0 items-center justify-between gap-2 pl-1">
-          <span className="text-2xs font-medium tracking-wide text-muted-foreground uppercase">
+          <span className="text-sm font-medium text-foreground">
             {t("logs.runs")}
           </span>
           <Hint content={t("logs.refresh")}>
@@ -501,13 +500,8 @@ export function LogsPanel({
                 : null
             }
             culprits={analysis?.culprits ?? []}
-            fixes={
-              <CrashFixes
-                versionName={versionName}
-                ruleId={analysis?.ruleId ?? null}
-                culprits={analysis?.culprits ?? []}
-              />
-            }
+            versionName={versionName}
+            ruleId={analysis?.ruleId ?? null}
             actions={
               <>
                 {reportPath && (
@@ -558,16 +552,6 @@ export function LogsPanel({
                     </Button>
                   </Hint>
                 )}
-                <Hint content={t("supportReport.openAction")}>
-                  <Button
-                    size="icon-sm"
-                    variant="outline"
-                    aria-label={t("supportReport.openAction")}
-                    onClick={() => openSupportReport("crash", versionName)}
-                  >
-                    <LifeBuoy className="size-3.5" />
-                  </Button>
-                </Hint>
               </>
             }
           />
@@ -599,20 +583,14 @@ export function LogsPanel({
           }
           emptyAction={
             content.failed ? (
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={() => setReadNonce((value) => value + 1)}
-                >
-                  <RefreshCw className="size-3.5" />
-                  {t("common.retry")}
-                </Button>
-                <Button size="sm" variant="ghost" onClick={openFolder}>
-                  <FolderOpen className="size-3.5" />
-                  {t("logs.openFolder")}
-                </Button>
-              </div>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => setReadNonce((value) => value + 1)}
+              >
+                <RefreshCw className="size-3.5" />
+                {t("common.retry")}
+              </Button>
             ) : null
           }
           actions={
@@ -642,7 +620,7 @@ export function LogsPanel({
                     </Button>
                   </DropdownMenuTrigger>
                 </Hint>
-                <DropdownMenuContent align="end">
+                <DropdownMenuContent align="end" className="min-w-56">
                   <DropdownMenuItem
                     disabled={entries.length === 0}
                     onSelect={() => void copyLog()}
@@ -651,7 +629,12 @@ export function LogsPanel({
                     {t("logs.copyLog")}
                   </DropdownMenuItem>
                   <DropdownMenuItem
-                    onSelect={() => openSupportReport("logs", versionName)}
+                    onSelect={() =>
+                      openSupportReport(
+                        tone === "crash" ? "crash" : "logs",
+                        versionName,
+                      )
+                    }
                   >
                     <LifeBuoy className="size-3.5" />
                     {t("supportReport.openAction")}

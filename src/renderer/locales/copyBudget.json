@@ -48,10 +48,10 @@
     "multiSentence": 3
   },
   "arguments": {
-    "chars": 2129,
-    "explanatory": 6,
+    "chars": 1843,
+    "explanatory": 2,
     "long": 4,
-    "multiSentence": 4
+    "multiSentence": 3
   },
   "bigMode": {
     "chars": 132,
@@ -252,7 +252,7 @@
     "multiSentence": 0
   },
   "instanceSettings": {
-    "chars": 479,
+    "chars": 455,
     "explanatory": 4,
     "long": 0,
     "multiSentence": 0
@@ -390,7 +390,7 @@
     "multiSentence": 2
   },
   "modpack": {
-    "chars": 3488,
+    "chars": 3450,
     "explanatory": 11,
     "long": 3,
     "multiSentence": 6
@@ -450,7 +450,7 @@
     "multiSentence": 0
   },
   "packAuthor": {
-    "chars": 1988,
+    "chars": 1953,
     "explanatory": 10,
     "long": 1,
     "multiSentence": 4
@@ -546,7 +546,7 @@
     "multiSentence": 6
   },
   "shell": {
-    "chars": 619,
+    "chars": 604,
     "explanatory": 4,
     "long": 0,
     "multiSentence": 0
@@ -636,15 +636,15 @@
     "multiSentence": 0
   },
   "versionStatistics": {
-    "chars": 3222,
+    "chars": 3217,
     "explanatory": 9,
     "long": 13,
     "multiSentence": 12
   },
   "versions": {
-    "chars": 10055,
-    "explanatory": 56,
-    "long": 23,
+    "chars": 9993,
+    "explanatory": 51,
+    "long": 22,
     "multiSentence": 31
   },
   "voice": {
@@ -708,9 +708,9 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 198807,
-    "explanatory": 851,
-    "long": 347,
-    "multiSentence": 498
+    "chars": 198342,
+    "explanatory": 842,
+    "long": 346,
+    "multiSentence": 497
   }
 }

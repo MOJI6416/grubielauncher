@@ -177,8 +177,8 @@ export function InstanceNotes({ versionPath }: { versionPath: string }) {
         <span
           className={
             status === "failed"
-              ? "pointer-events-none absolute right-2 bottom-1.5 text-3xs text-destructive"
-              : "pointer-events-none absolute right-2 bottom-1.5 text-3xs text-faint"
+              ? "pointer-events-none absolute right-2 bottom-1.5 text-xs text-destructive"
+              : "pointer-events-none absolute right-2 bottom-1.5 text-xs text-faint"
           }
         >
           {t(

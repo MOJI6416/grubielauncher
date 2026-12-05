@@ -242,7 +242,7 @@ export function LogViewer({
   const activeMatch = cursor >= 0 ? view.matches[cursor] : -1;
 
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
       <div className="flex min-w-0 shrink-0 items-center gap-2 border-b border-border px-2 py-1.5">
         {sources.length > 0 && (
           <SegmentedControl
@@ -283,7 +283,7 @@ export function LogViewer({
 
           {search.trim().length > 0 && (
             <div className="absolute top-1/2 right-1 flex -translate-y-1/2 items-center gap-0.5">
-              <span className="font-mono text-3xs tabular-nums text-faint">
+              <span className="text-xs tabular-nums text-faint">
                 {total === 0
                   ? t("logs.noMatches")
                   : `${cursor + 1 || 1}/${total}`}
@@ -377,16 +377,14 @@ export function LogViewer({
           aria-pressed={allLevels}
           onClick={() => setLevels(ALL_LEVELS)}
           className={cn(
-            "rounded-md px-2 py-1 text-2xs font-medium transition-colors",
+            "rounded-md px-2 py-1 text-xs font-medium transition-colors",
             allLevels
               ? "bg-surface-3 text-foreground"
               : "text-muted-foreground hover:text-foreground",
           )}
         >
           {t("logs.levels.all")}
-          <span className="ml-1 font-mono tabular-nums text-faint">
-            {counts.all}
-          </span>
+          <span className="ml-1 tabular-nums text-faint">{counts.all}</span>
         </button>
 
         {LOG_LEVELS.map((level) => (
@@ -397,7 +395,7 @@ export function LogViewer({
             aria-pressed={!allLevels && levels.includes(level)}
             onClick={() => toggleLevel(level)}
             className={cn(
-              "flex items-center gap-1.5 rounded-md px-2 py-1 text-2xs font-medium transition-colors disabled:opacity-40",
+              "flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-colors disabled:opacity-40",
               !allLevels && levels.includes(level)
                 ? "bg-surface-3 text-foreground"
                 : "text-muted-foreground hover:text-foreground",
@@ -405,14 +403,12 @@ export function LogViewer({
           >
             <span className={cn("size-1.5 rounded-full", LEVEL_DOT[level])} />
             {t(`logs.levels.${level}`)}
-            <span className="font-mono tabular-nums text-faint">
-              {counts[level]}
-            </span>
+            <span className="tabular-nums text-faint">{counts[level]}</span>
           </button>
         ))}
 
         <div className="ml-auto flex shrink-0 items-center gap-1">
-          <span className="font-mono text-3xs tabular-nums text-faint">
+          <span className="text-xs tabular-nums text-faint">
             {truncated
               ? t("logs.truncated")
               : t("logs.shownLines", { count: view.entries.length })}
@@ -423,7 +419,7 @@ export function LogViewer({
               <Button
                 size="sm"
                 variant="ghost"
-                className="h-6 gap-1 px-1.5 text-3xs text-destructive"
+                className="h-6 gap-1 px-1.5 text-xs text-destructive"
                 onClick={() => {
                   const target = nextProblem(problems, problemCursor, 1);
                   if (target < 0) return;
@@ -549,7 +545,7 @@ export function LogViewer({
                       <Hint
                         variant="text"
                         truncatedOnly
-                        className="line-clamp-6 max-w-96 font-mono text-2xs break-all"
+                        className="line-clamp-6 max-w-96 font-mono text-xs break-all"
                         content={wrap ? undefined : entry.text}
                       >
                         <span
@@ -567,7 +563,7 @@ export function LogViewer({
                             </span>
                           )}
                           {entry.repeat > 1 && (
-                            <span className="mr-1.5 rounded-sm bg-surface-3 px-1 text-3xs text-muted-foreground tabular-nums">
+                            <span className="mr-1.5 rounded-sm bg-surface-3 px-1 text-xs text-muted-foreground tabular-nums">
                               ×{entry.repeat}
                             </span>
                           )}
@@ -600,7 +596,7 @@ export function LogViewer({
                                 new Set(current).add(entry.id),
                               )
                             }
-                            className="mt-0.5 text-3xs text-faint transition-colors hover:text-muted-foreground"
+                            className="mt-0.5 text-xs text-faint transition-colors hover:text-muted-foreground"
                           >
                             {t("logs.expand", { count: entry.extra.length })}
                           </button>

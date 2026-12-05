@@ -80,10 +80,10 @@ function Chip({
   return (
     <span
       className={cn(
-        "flex h-5 shrink-0 items-center rounded-md border px-1.5 text-3xs font-medium whitespace-nowrap",
-        tone === "success" && "border-success/30 bg-success/12 text-success",
-        tone === "warning" && "border-warning/30 bg-warning/12 text-warning",
-        tone === "muted" && "border-border bg-surface-3 text-muted-foreground",
+        "flex h-5 shrink-0 items-center rounded-md px-1.5 text-xs font-medium whitespace-nowrap",
+        tone === "success" && "bg-success/12 text-success",
+        tone === "warning" && "bg-warning/12 text-warning",
+        tone === "muted" && "bg-surface-3 text-muted-foreground",
       )}
     >
       {children}
@@ -94,11 +94,11 @@ function Chip({
 function Stat({ label, value }: { label: string; value: string | null }) {
   return (
     <Hint content={`${label}: ${value ?? "—"}`} variant="text" truncatedOnly>
-      <div className="min-w-0 rounded-lg bg-surface-2 px-2.5 py-1.5">
-        <p className="truncate font-mono text-xs font-medium tabular-nums">
+      <div className="flex min-w-0 flex-col-reverse gap-0.5 rounded-lg bg-surface-3 px-2.5 py-1.5">
+        <p className="truncate text-xs text-muted-foreground">{label}</p>
+        <p className="truncate text-sm font-medium tabular-nums">
           {value ?? "—"}
         </p>
-        <p className="truncate text-3xs text-faint">{label}</p>
       </div>
     </Hint>
   );
@@ -258,7 +258,9 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
         size="sm"
         variant={selected.relation === "newer" ? "secondary" : "outline"}
         disabled={!!actionBlocked || !project || !props.account}
-        onClick={() => project && void flow.startPrepare(project, selected.version)}
+        onClick={() =>
+          project && void flow.startPrepare(project, selected.version)
+        }
       >
         {phase === "preparing" ? (
           <Loader2 className="animate-spin" />
@@ -309,12 +311,14 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
       )
     ) : (
       <>
-        <div className="shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
+        <div className="shrink-0 rounded-xl bg-surface-2 px-3.5 py-3">
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
               <div className="flex min-w-0 items-center gap-2">
                 <Hint
-                  content={selectedVersion ? selectedVersion.name : currentLabel}
+                  content={
+                    selectedVersion ? selectedVersion.name : currentLabel
+                  }
                   variant="text"
                   truncatedOnly
                 >
@@ -324,10 +328,14 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
                       : currentLabel}
                   </span>
                 </Hint>
-                {selected ? relationChip(selected) : <Chip tone="success">{t("modpack.current")}</Chip>}
+                {selected ? (
+                  relationChip(selected)
+                ) : (
+                  <Chip tone="success">{t("modpack.current")}</Chip>
+                )}
                 {selectedVersion && typeChip(selectedVersion)}
               </div>
-              <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-faint">
+              <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
                 {selectedVersion?.gameVersions?.length ? (
                   <span className="font-mono">
                     MC {selectedVersion.gameVersions.slice(0, 3).join(", ")}
@@ -342,7 +350,10 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
                   <span>
                     {t("modpack.downloadsCount", {
                       count: selectedVersion.downloads,
-                      value: formatCompactNumber(selectedVersion.downloads, lang),
+                      value: formatCompactNumber(
+                        selectedVersion.downloads,
+                        lang,
+                      ),
                     })}
                   </span>
                 )}
@@ -432,7 +443,7 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
         </SectionCard>
 
         {state.rollback && canFollowModpack(conf) && (
-          <div className="flex h-11 shrink-0 items-center gap-2 rounded-xl border border-border bg-card px-3.5">
+          <div className="flex h-11 shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3.5">
             <History className="size-3.5 shrink-0 text-faint" />
             <Hint content={rollbackSummary} variant="text" truncatedOnly>
               <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
@@ -467,7 +478,7 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
         <div className="flex min-h-0 flex-col gap-3">{leftColumn}</div>
 
         <div className="flex min-h-0 flex-col gap-3">
-          <section className="shrink-0 rounded-xl border border-border bg-card p-3">
+          <section className="shrink-0 rounded-xl bg-surface-2 p-3">
             <div className="flex items-center gap-3">
               {project?.iconUrl ? (
                 <img
@@ -477,7 +488,10 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
                 />
               ) : (
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-surface-3">
-                  <ContentProviderIcon provider={provider} className="size-5 text-faint" />
+                  <ContentProviderIcon
+                    provider={provider}
+                    className="size-5 text-faint"
+                  />
                 </span>
               )}
               <div className="min-w-0 flex-1">
@@ -496,7 +510,9 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
                   variant="ghost"
                   aria-label={t("modpack.openSite", { site })}
                   disabled={!projectUrl}
-                  onClick={() => projectUrl && api.shell.openExternal(projectUrl)}
+                  onClick={() =>
+                    projectUrl && api.shell.openExternal(projectUrl)
+                  }
                 >
                   <ExternalLink />
                 </Button>
@@ -539,7 +555,7 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
                 <button
                   type="button"
                   onClick={() => void copyIds()}
-                  className="flex min-w-0 items-center gap-1.5 rounded-md px-1 py-0.5 font-mono text-2xs text-faint transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  className="flex min-w-0 items-center gap-1.5 rounded-md px-1 py-0.5 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
                   <Copy className="size-3 shrink-0" />
                   <span className="truncate">
@@ -553,7 +569,11 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
                   void flow.startFromFile(project ?? undefined, state.versions)
                 }
                 onSubmitUrl={(url) =>
-                  void flow.startFromUrl(url, project ?? undefined, state.versions)
+                  void flow.startFromUrl(
+                    url,
+                    project ?? undefined,
+                    state.versions,
+                  )
                 }
               />
             </div>
@@ -565,7 +585,7 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
             className="min-h-0 flex-1"
             bodyClassName="overflow-y-auto py-1"
             action={
-              <label className="flex shrink-0 items-center gap-1.5 text-2xs text-faint">
+              <label className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
                 <span className="font-mono">{gameVersion}</span>
                 <Switch
                   size="sm"
@@ -606,7 +626,10 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
                   if (target === null) return;
                   event.preventDefault();
                   setSelectedId(visibleRows[target].version.id);
-                  event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="option"]').item(target)?.focus();
+                  event.currentTarget
+                    .querySelectorAll<HTMLButtonElement>('[role="option"]')
+                    .item(target)
+                    ?.focus();
                 }}
               >
                 {visibleRows.map((row) => {
@@ -642,7 +665,7 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
                         {relationChip(row)}
                         {typeChip(row.version)}
                         {!row.sameGame && (
-                          <span className="shrink-0 font-mono text-3xs text-faint">
+                          <span className="shrink-0 font-mono text-xs text-faint">
                             {row.version.gameVersions?.[0]}
                           </span>
                         )}

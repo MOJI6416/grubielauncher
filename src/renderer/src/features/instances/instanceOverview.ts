@@ -81,24 +81,6 @@ export function screenshotLabel(name: string): string {
   return `${day}.${month}.${year} ${hour}:${minute}`;
 }
 
-export interface FreshInstanceInput {
-  screenshots: number | null;
-  contentCount: number;
-  launches: number;
-  worlds?: number;
-}
-
-export function isFreshInstance(input: FreshInstanceInput): boolean {
-  if (input.screenshots === null) return false;
-
-  return (
-    input.screenshots === 0 &&
-    input.contentCount === 0 &&
-    input.launches === 0 &&
-    (input.worlds ?? 0) === 0
-  );
-}
-
 export interface DayBucket {
   day: string;
   seconds: number;
@@ -164,4 +146,44 @@ export function shortenPath(versionPath: string, segments = 3): string {
   const separator = versionPath.includes("\\") ? "\\" : "/";
 
   return `…${separator}${parts.slice(-segments).join(separator)}`;
+}
+
+export interface ActivityWindow {
+  seconds: number;
+  launches: number;
+  average: number;
+  crashes: number;
+  days: DayBucket[];
+}
+
+export function activityWindow(
+  sessions: IVersionSession[],
+  days: number,
+  now = new Date(),
+): ActivityWindow {
+  const buckets = dailyPlaytime(sessions, days, now);
+  const from = new Date(`${buckets[0]?.day ?? ""}T00:00:00`).getTime();
+  let seconds = 0;
+  let launches = 0;
+  let crashes = 0;
+
+  for (const session of sessions) {
+    const started = new Date(session.startedAt).getTime();
+    if (Number.isNaN(started) || started < from || started > now.getTime()) {
+      continue;
+    }
+    launches += 1;
+    if (session.crashed) crashes += 1;
+    if (Number.isFinite(session.durationSec) && session.durationSec > 0) {
+      seconds += session.durationSec;
+    }
+  }
+
+  return {
+    seconds,
+    launches,
+    average: launches > 0 ? Math.round(seconds / launches) : 0,
+    crashes,
+    days: buckets,
+  };
 }

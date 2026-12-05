@@ -1,19 +1,7 @@
 import { ReactNode } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import {
-  Coffee,
-  Cpu,
-  Gauge,
-  Languages,
-  Lock,
-  MemoryStick,
-  Monitor,
-  SquareTerminal,
-  Zap,
-} from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Collapse } from "@/components/ui/collapse";
 import { Switch } from "@/components/ui/switch";
 import {
   Popover,
@@ -25,6 +13,12 @@ import { cn } from "@/lib/utils";
 import { settingsAtom } from "@renderer/stores/atoms";
 import { AskAgentButton } from "@renderer/features/agent/AskAgentButton";
 import { Hint } from "@renderer/components/Hint";
+import { KeyValue, type KeyValueItem } from "@renderer/components/layout/KeyValue";
+import { Panel } from "@renderer/components/layout/Panel";
+import {
+  LockedNote,
+  SettingRow,
+} from "@renderer/features/settings/SettingsPrimitives";
 import {
   JAVA_STATUS_TONE,
   JavaPicker,
@@ -57,7 +51,6 @@ import {
   useLinuxLaunchTools,
   type LinuxLaunchValues,
 } from "@renderer/features/launch/LaunchSettingsControls";
-import { SectionCard } from "./SectionCard";
 
 const LINUX_KEYS = [
   "gameMode",
@@ -110,74 +103,6 @@ function clearKeys(
   return next;
 }
 
-function SettingLine({
-  icon: Icon,
-  title,
-  hint,
-  overridden,
-  disabled,
-  onReset,
-  control,
-  children,
-}: {
-  icon: typeof Gauge;
-  title: string;
-  hint?: ReactNode;
-  overridden: boolean;
-  disabled?: boolean;
-  onReset?: () => void;
-  control?: ReactNode;
-  children?: ReactNode;
-}) {
-  const { t } = useTranslation();
-  const showReset = overridden && !!onReset;
-  const reset = showReset && (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onReset}
-      className="shrink-0 rounded-sm text-2xs whitespace-nowrap text-info underline-offset-2 transition-colors hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
-    >
-      {t("instanceSettings.resetToGlobal")}
-    </button>
-  );
-
-  return (
-    <div className="flex flex-col gap-1.5 px-3 py-2">
-      <div className="flex min-h-7 items-center gap-2">
-        <Icon
-          className={cn(
-            "size-4 shrink-0",
-            overridden ? "text-info" : "text-faint",
-          )}
-        />
-        <Hint content={title} variant="text" truncatedOnly>
-          <span className="min-w-0 flex-1 truncate text-sm">{title}</span>
-        </Hint>
-        {!hint && reset}
-        {control && <div className="flex shrink-0 items-center">{control}</div>}
-      </div>
-
-      {hint && (
-        <div className="flex min-w-0 items-center gap-2 pl-6 text-2xs">
-          {typeof hint === "string" ? (
-            <Hint content={hint} variant="text" truncatedOnly>
-              <span className="min-w-0 flex-1 truncate text-faint">{hint}</span>
-            </Hint>
-          ) : (
-            <span className="min-w-0 flex-1 overflow-hidden text-faint">
-              {hint}
-            </span>
-          )}
-          {reset}
-        </div>
-      )}
-
-      {children && <div className="pl-6">{children}</div>}
-    </div>
-  );
-}
-
 function GroupReset({
   overrides,
   keys,
@@ -195,14 +120,35 @@ function GroupReset({
   return (
     <Button
       type="button"
-      size="sm"
+      size="xs"
       variant="ghost"
       disabled={disabled}
-      className="h-6 px-2 text-2xs text-faint"
+      className="text-muted-foreground"
       onClick={() => onChange(clearKeys(overrides, keys))}
     >
       {t("instanceSettings.resetAll")}
     </Button>
+  );
+}
+
+function SettingsCard({
+  title,
+  action,
+  lockedReason,
+  children,
+}: {
+  title: string;
+  action?: ReactNode;
+  lockedReason?: string;
+  children: ReactNode;
+}) {
+  return (
+    <Panel title={title} action={action} className="shrink-0">
+      {lockedReason && (
+        <LockedNote reason={lockedReason} className="px-4 pb-2" />
+      )}
+      <div className="divide-y divide-border">{children}</div>
+    </Panel>
   );
 }
 
@@ -216,8 +162,10 @@ export function InstanceSettingsPanel({
   shaderLoader = false,
   loaderCard,
   languageRow,
-  profileCard,
   sharedCard,
+  facts,
+  argumentCount,
+  onOpenArguments,
 }: {
   overrides: InstanceSettingsOverrides | undefined;
   onChange: (next: InstanceSettingsOverrides | undefined) => void;
@@ -228,8 +176,10 @@ export function InstanceSettingsPanel({
   shaderLoader?: boolean;
   loaderCard?: ReactNode;
   languageRow?: ReactNode;
-  profileCard?: ReactNode;
   sharedCard?: ReactNode;
+  facts: KeyValueItem[];
+  argumentCount: number;
+  onOpenArguments: () => void;
 }) {
   const { t } = useTranslation();
   const global = useAtomValue(settingsAtom);
@@ -266,36 +216,19 @@ export function InstanceSettingsPanel({
     onChange(next);
   };
 
-  const languageCard = languageRow ? (
-    <SectionCard
-      title={t("instanceSettings.groups.language")}
-      icon={Languages}
-      className="shrink-0"
-    >
-      {languageRow}
-    </SectionCard>
-  ) : null;
-
-  const lockNote = (
-    <Collapse show={Boolean(hint)}>
-      {hint ? (
-        <p className="flex items-start gap-2 border-b border-border/60 px-3 py-2 text-2xs leading-snug text-faint">
-          <Lock className="mt-0.5 size-3 shrink-0" />
-          {hint}
-        </p>
-      ) : null}
-    </Collapse>
-  );
+  const rowState = (key: OverridableKey) => ({
+    changed: isOverridden(overrides, key),
+    onReset: disabled ? undefined : () => reset(key),
+  });
 
   return (
     <div className="grid h-full min-h-0 grid-cols-2 grid-rows-[minmax(0,1fr)] gap-3">
       <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
         {loaderCard}
 
-        <SectionCard
+        <SettingsCard
           title={t("instanceSettings.groups.performance")}
-          icon={MemoryStick}
-          className="shrink-0"
+          lockedReason={hint}
           action={
             <>
               <GroupReset
@@ -306,7 +239,7 @@ export function InstanceSettingsPanel({
               />
               <AskAgentButton
                 variant="ghost"
-                className="size-6 text-faint"
+                className="size-7 text-muted-foreground"
                 prompt={t("agent.prompts.instanceSettings", {
                   memory: resolved.xmx,
                 })}
@@ -314,155 +247,122 @@ export function InstanceSettingsPanel({
             </>
           }
         >
-          {lockNote}
-          <div className="divide-y divide-border/60">
-            <SettingLine
-              icon={MemoryStick}
-              title={t("settings.memory")}
-              overridden={isOverridden(overrides, "xmx")}
+          <SettingRow title={t("settings.memory")} {...rowState("xmx")}>
+            <MemoryControl
+              compact
+              value={resolved.xmx}
+              totalMemoryMb={totalMemoryMb}
+              optimizedJvm={resolved.optimizedJvm}
               disabled={disabled}
-              onReset={() => reset("xmx")}
-            >
-              <MemoryControl
-                compact
-                value={resolved.xmx}
-                totalMemoryMb={totalMemoryMb}
-                optimizedJvm={resolved.optimizedJvm}
-                disabled={disabled}
-                onChange={(xmx) => set("xmx", xmx)}
-              />
-            </SettingLine>
+              onChange={(xmx) => set("xmx", xmx)}
+            />
+          </SettingRow>
 
-            <SettingLine
-              icon={Zap}
-              title={t("settings.optimizedJvm")}
-              overridden={isOverridden(overrides, "optimizedJvm")}
-              disabled={disabled}
-              onReset={() => reset("optimizedJvm")}
-              hint={
-                <JvmFlagsInfo
-                  hint={t("instanceSettings.optimizedHint", {
-                    flags: OPTIMIZED_GC_FLAGS.length,
-                  })}
-                >
-                  <button
-                    type="button"
-                    className="max-w-full truncate rounded-sm underline decoration-dotted underline-offset-4 transition-colors hover:text-muted-foreground"
-                  >
-                    {t("instanceSettings.optimizedHint", {
-                      flags: OPTIMIZED_GC_FLAGS.length,
-                    })}
-                  </button>
-                </JvmFlagsInfo>
-              }
-              control={
+          <SettingRow
+            title={t("settings.optimizedJvm")}
+            hint={t("instanceSettings.optimizedHint", {
+              flags: OPTIMIZED_GC_FLAGS.length,
+            })}
+            {...rowState("optimizedJvm")}
+            control={
+              <span className="flex items-center gap-3">
+                <JvmFlagsInfo />
                 <Switch
                   aria-label={t("settings.optimizedJvm")}
                   disabled={disabled}
                   checked={resolved.optimizedJvm}
                   onCheckedChange={(checked) => set("optimizedJvm", checked)}
                 />
+              </span>
+            }
+          />
+
+          {PLATFORM === "win32" && (
+            <SettingRow
+              title={t("settings.highPriority")}
+              hint={t("instanceSettings.priorityHint")}
+              {...rowState("highPriority")}
+              control={
+                <Switch
+                  aria-label={t("settings.highPriority")}
+                  disabled={disabled}
+                  checked={resolved.highPriority}
+                  onCheckedChange={(checked) => set("highPriority", checked)}
+                />
               }
             />
+          )}
 
-            {PLATFORM === "win32" && (
-              <SettingLine
-                icon={Gauge}
-                title={t("settings.highPriority")}
-                hint={t("instanceSettings.priorityHint")}
-                overridden={isOverridden(overrides, "highPriority")}
-                disabled={disabled}
-                onReset={() => reset("highPriority")}
-                control={
-                  <Switch
-                    aria-label={t("settings.highPriority")}
-                    disabled={disabled}
-                    checked={resolved.highPriority}
-                    onCheckedChange={(checked) => set("highPriority", checked)}
-                  />
-                }
-              />
-            )}
+          {supportsGpuPreference(PLATFORM) && (
+            <SettingRow
+              title={t("launchSettings.gpu.title")}
+              lockedReason={gpuLocked ? t("settings.portable.gpu") : undefined}
+              {...rowState("gpuPreference")}
+              control={
+                <GpuPreferenceControl
+                  value={resolved.gpuPreference}
+                  disabled={disabled || gpuLocked}
+                  onChange={(gpuPreference) =>
+                    set("gpuPreference", gpuPreference)
+                  }
+                />
+              }
+            />
+          )}
 
-            {supportsGpuPreference(PLATFORM) && (
-              <SettingLine
-                icon={Cpu}
-                title={t("launchSettings.gpu.title")}
-                hint={gpuLocked ? t("settings.portable.gpu") : undefined}
-                overridden={isOverridden(overrides, "gpuPreference")}
-                disabled={disabled || gpuLocked}
-                onReset={() => reset("gpuPreference")}
-                control={
-                  <GpuPreferenceControl
-                    value={resolved.gpuPreference}
-                    disabled={disabled || gpuLocked}
-                    onChange={(gpuPreference) =>
-                      set("gpuPreference", gpuPreference)
-                    }
-                  />
-                }
-              />
-            )}
-
-            {isLinux && (
-              <SettingLine
-                icon={SquareTerminal}
-                title={t("launchSettings.linux.title")}
-                hint={linuxSummary(resolved, t)}
-                overridden={linuxOverridden}
-                disabled={disabled}
-                onReset={() => onChange(clearKeys(overrides, LINUX_KEYS))}
-                control={
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        className="h-7"
-                      >
-                        {t("launchSettings.linux.configure")}
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent
-                      align="end"
-                      collisionPadding={{
-                        top: TITLEBAR_HEIGHT + 8,
-                        right: 8,
-                        bottom: 8,
-                        left: 8,
-                      }}
-                      className="max-h-[min(34rem,var(--radix-popover-content-available-height))] w-[26rem] overflow-y-auto p-3"
-                    >
-                      <LinuxLaunchFields
-                        idPrefix="instance-linux"
-                        values={resolved}
-                        tools={linuxTools}
-                        disabled={disabled}
-                        onChange={patchLinux}
-                        footer={
-                          !linuxOverridden ? (
-                            <p className="text-xs text-faint">
-                              {t("launchSettings.linux.inheritedHint")}
-                            </p>
-                          ) : undefined
-                        }
-                      />
-                    </PopoverContent>
-                  </Popover>
-                }
-              />
-            )}
-          </div>
-        </SectionCard>
-
+          {isLinux && (
+            <SettingRow
+              title={t("launchSettings.linux.title")}
+              hint={linuxSummary(resolved, t)}
+              changed={linuxOverridden}
+              onReset={
+                disabled
+                  ? undefined
+                  : () => onChange(clearKeys(overrides, LINUX_KEYS))
+              }
+              control={
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button type="button" size="sm" variant="outline">
+                      {t("launchSettings.linux.configure")}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent
+                    align="end"
+                    collisionPadding={{
+                      top: TITLEBAR_HEIGHT + 8,
+                      right: 8,
+                      bottom: 8,
+                      left: 8,
+                    }}
+                    className="max-h-[min(34rem,var(--radix-popover-content-available-height))] w-[26rem] overflow-y-auto p-3"
+                  >
+                    <LinuxLaunchFields
+                      idPrefix="instance-linux"
+                      values={resolved}
+                      tools={linuxTools}
+                      disabled={disabled}
+                      onChange={patchLinux}
+                      footer={
+                        !linuxOverridden ? (
+                          <p className="text-xs text-muted-foreground">
+                            {t("launchSettings.linux.inheritedHint")}
+                          </p>
+                        ) : undefined
+                      }
+                    />
+                  </PopoverContent>
+                </Popover>
+              }
+            />
+          )}
+        </SettingsCard>
       </div>
 
       <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
-        <SectionCard
+        <SettingsCard
           title={t("instanceSettings.groups.compatibility")}
-          icon={Coffee}
-          className="shrink-0"
+          lockedReason={hint}
           action={
             <GroupReset
               overrides={overrides}
@@ -472,87 +372,109 @@ export function InstanceSettingsPanel({
             />
           }
         >
-          <div className="divide-y divide-border/60">
-            <SettingLine
-              icon={Coffee}
-              title={t("instanceSettings.java.title")}
-              overridden={isOverridden(overrides, "java")}
-              disabled={disabled}
-              onReset={() => reset("java")}
+          <SettingRow
+            title={t("instanceSettings.java.title")}
+            {...rowState("java")}
+            control={
+              <span className="flex items-center gap-1">
+                {javaState && JavaStatusIcon && (
+                  <Hint content={javaState.text}>
+                    <span
+                      data-slot="java-status"
+                      role="img"
+                      aria-label={javaState.text}
+                      className={cn(
+                        "flex size-7 shrink-0 items-center justify-center",
+                        JAVA_STATUS_TONE[javaState.tone],
+                      )}
+                    >
+                      <JavaStatusIcon className="size-4" />
+                    </span>
+                  </Hint>
+                )}
+                <JavaPicker
+                  value={overrides?.java}
+                  requiredMajor={requiredJavaMajor}
+                  disabled={disabled}
+                  className="w-48"
+                  onChange={(java) =>
+                    onChange(
+                      java
+                        ? setOverride(overrides, "java", java)
+                        : clearOverride(overrides, "java"),
+                    )
+                  }
+                />
+              </span>
+            }
+          />
+
+          {showGraphics && (
+            <SettingRow
+              title={t("launchSettings.backend.title")}
+              hint={
+                shaderLoader
+                  ? t("launchSettings.backend.shaders")
+                  : backend
+                    ? t("launchSettings.backend.forcedHint")
+                    : t("launchSettings.backend.gameHint")
+              }
+              changed={Boolean(backend) && !shaderLoader}
               control={
-                <>
-                  {javaState && JavaStatusIcon && (
-                    <Hint content={javaState.text}>
-                      <span
-                        data-slot="java-status"
-                        role="img"
-                        aria-label={javaState.text}
-                        className={cn(
-                          "flex size-6 shrink-0 items-center justify-center",
-                          JAVA_STATUS_TONE[javaState.tone],
-                        )}
-                      >
-                        <JavaStatusIcon className="size-3.5" />
-                      </span>
-                    </Hint>
-                  )}
-                  <JavaPicker
-                    value={overrides?.java}
-                    requiredMajor={requiredJavaMajor}
-                    disabled={disabled}
-                    className="w-48"
-                    onChange={(java) =>
-                      onChange(
-                        java
-                          ? setOverride(overrides, "java", java)
-                          : clearOverride(overrides, "java"),
-                      )
-                    }
-                  />
-                </>
+                <GraphicsBackendControl
+                  value={backend}
+                  disabled={disabled}
+                  forcedByShaders={shaderLoader}
+                  onChange={(next) =>
+                    onChange(
+                      next
+                        ? setOverride(overrides, "graphicsBackend", next)
+                        : clearOverride(overrides, "graphicsBackend"),
+                    )
+                  }
+                />
               }
             />
+          )}
 
-            {showGraphics && (
-              <SettingLine
-                icon={Monitor}
-                title={t("launchSettings.backend.title")}
-                hint={
-                  shaderLoader
-                    ? t("launchSettings.backend.shaders")
-                    : backend
-                      ? t("launchSettings.backend.forcedHint")
-                      : t("launchSettings.backend.gameHint")
-                }
-                overridden={Boolean(backend) && !shaderLoader}
-                control={
-                  <GraphicsBackendControl
-                    value={backend}
-                    disabled={disabled}
-                    forcedByShaders={shaderLoader}
-                    onChange={(next) =>
-                      onChange(
-                        next
-                          ? setOverride(overrides, "graphicsBackend", next)
-                          : clearOverride(overrides, "graphicsBackend"),
-                      )
-                    }
-                  />
-                }
-              />
-            )}
-          </div>
-        </SectionCard>
+          <SettingRow
+            title={t("shell.tabs.arguments")}
+            control={
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={onOpenArguments}
+              >
+                {argumentCount > 0 ? t("common.edit") : t("common.add")}
+                {argumentCount > 0 && (
+                  <span className="text-muted-foreground tabular-nums">
+                    {argumentCount}
+                  </span>
+                )}
+              </Button>
+            }
+          />
+        </SettingsCard>
 
-        {languageCard}
+        {languageRow && (
+          <Panel
+            title={t("instanceSettings.groups.language")}
+            className="shrink-0"
+          >
+            {languageRow}
+          </Panel>
+        )}
 
         {sharedCard}
 
-        {profileCard && (
-          <div className="flex min-h-[132px] flex-1 flex-col">
-            {profileCard}
-          </div>
-        )}
+        <Panel
+          title={t("versions.facts.title")}
+          className="shrink-0"
+          bodyClassName="px-4 pb-3"
+        >
+          <KeyValue items={facts} />
+        </Panel>
       </div>
     </div>
   );

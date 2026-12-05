@@ -3,23 +3,13 @@ import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
   Activity,
-  ArrowUp,
   CalendarDays,
   Clock,
-  Flame,
-  Footprints,
-  Gem,
-  Globe2,
   History,
-  Rocket,
   Server,
   ShieldCheck,
-  Skull,
-  Swords,
-  TrendingUp,
   TriangleAlert,
   Users,
-  type IconComponent,
 } from "@/components/icons";
 import { IVersionSession, IVersionStatistics } from "@/types/VersionStatistics";
 import { IWorldStatsAggregate } from "@/types/World";
@@ -37,12 +27,20 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
-import { FactRow, FactRows } from "@renderer/components/FactRows";
+import {
+  KeyValue,
+  type KeyValueItem,
+} from "@renderer/components/layout/KeyValue";
+import { Panel as LayoutPanel } from "@renderer/components/layout/Panel";
+import {
+  StatGroup,
+  type StatItem,
+} from "@renderer/components/layout/StatGroup";
 import { formatDay } from "@renderer/utilities/date";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { formatNumber } from "@renderer/utilities/numbers";
 import { readInstanceStatistics } from "./stats";
-import { Fact, Panel } from "./statisticsParts";
+import { Panel } from "./statisticsParts";
 import { InstanceResourcesView } from "./InstanceResourcesView";
 import { dailyPlaytime, recentSessions } from "./instanceOverview";
 import { useInstanceDataRevision } from "./instanceRevision";
@@ -60,21 +58,6 @@ import { PackAnalyticsView } from "@renderer/features/packAuthor/PackAnalyticsVi
 import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
-
-function JournalRow({ label, value }: { label: string; value: string }) {
-  return (
-    <FactRow
-      label={label}
-      value={
-        <Hint content={value} variant="text" truncatedOnly>
-          <span className="min-w-0 truncate tabular-nums">
-            {value}
-          </span>
-        </Hint>
-      }
-    />
-  );
-}
 
 function BucketList({
   buckets,
@@ -114,7 +97,7 @@ function BucketList({
               }}
             />
           </span>
-          <span className="shrink-0 text-right font-mono text-2xs whitespace-nowrap text-muted-foreground tabular-nums">
+          <span className="shrink-0 text-right text-xs whitespace-nowrap text-muted-foreground tabular-nums">
             {format(bucket.seconds)}
           </span>
         </div>
@@ -252,7 +235,7 @@ export function InstanceStatisticsPanel({
     return (
       <div className="flex h-full min-h-0 flex-col gap-3">
         {authorCode && viewSwitch}
-        <Empty className="min-h-0 flex-1 border border-dashed border-border bg-card">
+        <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               {loadFailed ? <TriangleAlert /> : <Activity />}
@@ -308,34 +291,50 @@ export function InstanceStatisticsPanel({
     0,
   );
 
-  const facts: { icon: IconComponent; label: string; value: string }[] = [
+  const journal: KeyValueItem[] = [
     {
-      icon: Clock,
+      id: "first",
+      label: t("versionStatistics.firstLaunch"),
+      value: statistics.firstLaunched
+        ? formatDay(new Date(statistics.firstLaunched))
+        : "—",
+    },
+    {
+      id: "last",
+      label: t("versionStatistics.lastLaunch"),
+      value: statistics.lastLaunched
+        ? formatDay(new Date(statistics.lastLaunched))
+        : "—",
+    },
+    {
+      id: "crashes",
+      label: t("versionStatistics.crashes"),
+      value: formatNumber(crashes),
+    },
+  ];
+
+  const facts: StatItem[] = [
+    {
       label: t("versionStatistics.playTime"),
       value: format(playTime),
     },
     {
-      icon: Rocket,
       label: t("home.stats.launches"),
       value: formatNumber(launches),
     },
     {
-      icon: Activity,
       label: t("versionStatistics.averageSession"),
       value: format(average),
     },
     {
-      icon: TrendingUp,
       label: t("home.stats.longestSession"),
       value: format(statistics.longestSessionSec || 0),
     },
     {
-      icon: ShieldCheck,
       label: t("versionStatistics.cleanRate"),
       value: cleanRate === null ? "—" : `${cleanRate}%`,
     },
     {
-      icon: Flame,
       label: t("versionStatistics.streak"),
       value: t("versionStatistics.days", { count: streak }),
     },
@@ -344,7 +343,6 @@ export function InstanceStatisticsPanel({
   if (worldStats && worldStats.worlds > 0) {
     facts.push(
       {
-        icon: Globe2,
         label: t("versionStatistics.worlds"),
         value: !contents.ready
           ? "…"
@@ -353,27 +351,22 @@ export function InstanceStatisticsPanel({
             : formatNumber(contents.worlds),
       },
       {
-        icon: Skull,
         label: t("versionStatistics.deaths"),
         value: formatNumber(worldStats.deaths),
       },
       {
-        icon: Swords,
         label: t("versionStatistics.mobKills"),
         value: formatNumber(worldStats.mobKills),
       },
       {
-        icon: Gem,
         label: t("versionStatistics.blocksMined"),
         value: formatNumber(worldStats.blocksMined),
       },
       {
-        icon: Footprints,
         label: t("versionStatistics.distance"),
         value: `${formatNumber(Math.round(worldStats.distanceCm / 100000))} ${t("versionStatistics.km")}`,
       },
       {
-        icon: ArrowUp,
         label: t("versionStatistics.jumps"),
         value: formatNumber(worldStats.jumps),
       },
@@ -387,256 +380,200 @@ export function InstanceStatisticsPanel({
       {shownView === "resources" ? (
         <InstanceResourcesView sessions={sessions} />
       ) : (
-      <>
-      <div className="grid shrink-0 grid-cols-6 gap-2">
-        {facts.map((fact) => (
-          <Fact
-            key={fact.label}
-            icon={fact.icon}
-            label={fact.label}
-            value={fact.value}
-          />
-        ))}
-      </div>
-
-      {sessionsTotal === 0 ? (
-        <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
-          <Panel
-            title={t("versionStatistics.journal")}
-            icon={History}
-            bodyClassName="flex flex-col"
-          >
-            <FactRows surface="card">
-              <JournalRow
-                label={t("versionStatistics.firstLaunch")}
-                value={
-                  statistics.firstLaunched
-                    ? formatDay(new Date(statistics.firstLaunched))
-                    : "—"
-                }
-              />
-              <JournalRow
-                label={t("versionStatistics.lastLaunch")}
-                value={
-                  statistics.lastLaunched
-                    ? formatDay(new Date(statistics.lastLaunched))
-                    : "—"
-                }
-              />
-              <JournalRow
-                label={t("home.stats.launches")}
-                value={formatNumber(launches)}
-              />
-              <JournalRow
-                label={t("versionStatistics.playTime")}
-                value={format(playTime)}
-              />
-              <JournalRow
-                label={t("versionStatistics.crashes")}
-                value={formatNumber(crashes)}
-              />
-            </FactRows>
-
-            {isSessionsLoaded ? (
-              <Empty className="min-h-0 gap-1.5 p-4">
-                <EmptyHeader className="gap-1">
-                  <EmptyMedia variant="icon" className="mb-1">
-                    <CalendarDays />
-                  </EmptyMedia>
-                  <EmptyTitle className="text-xs">
-                    {t("versionStatistics.noSessions")}
-                  </EmptyTitle>
-                  <EmptyDescription className="max-w-xs text-2xs leading-snug text-faint">
-                    {t("versionStatistics.noSessionsHint")}
-                  </EmptyDescription>
-                </EmptyHeader>
-              </Empty>
-            ) : (
-              <Skeleton className="m-3 min-h-0 flex-1 rounded-lg" />
-            )}
-          </Panel>
-
-          <Panel
-            title={t("versionStatistics.about.title")}
-            icon={ShieldCheck}
-            bodyClassName="flex flex-col gap-2 p-3"
-          >
-            {[
-              { icon: Clock, text: t("versionStatistics.about.time") },
-              { icon: Activity, text: t("versionStatistics.about.crashes") },
-              { icon: Server, text: t("versionStatistics.about.servers") },
-              { icon: Users, text: t("versionStatistics.about.accounts") },
-            ].map((row) => (
-              <div key={row.text} className="flex items-start gap-2.5">
-                <row.icon className="mt-0.5 size-3.5 shrink-0 text-faint" />
-                <span className="min-w-0 text-xs leading-snug text-muted-foreground">
-                  {row.text}
-                </span>
-              </div>
-            ))}
-
-            <p className="mt-auto text-2xs leading-snug text-faint">
-              {t("versionStatistics.about.local")}
-            </p>
-          </Panel>
-        </div>
-      ) : (
         <>
-          <div className="grid min-h-[150px] flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
-            <Panel
-              title={t("versionStatistics.dailyPlaytime")}
-              icon={CalendarDays}
-              hint={t("versionStatistics.lastDays", { days: days.length })}
-            >
-              <div className="flex h-full items-end gap-[3px] px-3 pt-3 pb-2">
-                {days.map((day) => (
-                  <Hint
-                    key={day.day}
-                    content={`${formatDay(new Date(`${day.day}T00:00:00`))} — ${format(day.seconds)}`}
-                  >
-                    <span
-                      className={cn(
-                        "min-h-[3px] min-w-0 flex-1 rounded-sm",
-                        day.seconds > 0 ? "bg-chart-2/75" : "bg-surface-3",
-                      )}
-                      style={{
-                        height: `${Math.max(3, (day.seconds / daysPeak) * 100)}%`,
-                      }}
-                    />
-                  </Hint>
-                ))}
-              </div>
-            </Panel>
+          <LayoutPanel className="shrink-0" bodyClassName="p-4">
+            <StatGroup
+              className="grid grid-cols-6 gap-x-6 gap-y-3"
+              items={facts}
+            />
+          </LayoutPanel>
 
-            <Panel
-              title={t("versionStatistics.byHour")}
-              icon={Clock}
-              hint={
-                hoursPeak > 0
-                  ? t("versionStatistics.peakHour", { hour: peakHour })
-                  : undefined
-              }
-            >
-              <div className="flex h-full items-end gap-[2px] px-3 pt-3 pb-2">
-                {hours.map((value, hour) => (
-                  <Hint key={hour} content={`${hour}:00 — ${format(value)}`}>
-                    <span
-                      className={cn(
-                        "min-h-[3px] min-w-0 flex-1 rounded-sm",
-                        value > 0 ? "bg-chart-2/75" : "bg-surface-3",
-                      )}
-                      style={{
-                        height: `${Math.max(3, hoursPeak > 0 ? (value / hoursPeak) * 100 : 0)}%`,
-                      }}
-                    />
-                  </Hint>
-                ))}
-              </div>
-            </Panel>
-          </div>
+          {sessionsTotal === 0 ? (
+            <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
+              <Panel
+                title={t("versionStatistics.journal")}
+                icon={History}
+                bodyClassName="flex flex-col"
+              >
+                <KeyValue className="px-4 pb-3" items={journal} />
 
-          <div className="grid shrink-0 grid-cols-4 items-start gap-3">
-            <Panel
-              title={t("versionStatistics.journal")}
-              icon={History}
-              className="max-h-[240px]"
-              bodyClassName="overflow-y-auto"
-            >
-              <FactRows surface="card">
-                <JournalRow
-                  label={t("versionStatistics.firstLaunch")}
-                  value={
-                    statistics.firstLaunched
-                      ? formatDay(new Date(statistics.firstLaunched))
-                      : "—"
-                  }
-                />
-                <JournalRow
-                  label={t("versionStatistics.lastLaunch")}
-                  value={
-                    statistics.lastLaunched
-                      ? formatDay(new Date(statistics.lastLaunched))
-                      : "—"
-                  }
-                />
-                <JournalRow
-                  label={t("home.stats.launches")}
-                  value={formatNumber(launches)}
-                />
-                <JournalRow
-                  label={t("versionStatistics.crashes")}
-                  value={formatNumber(crashes)}
-                />
-                <JournalRow
-                  label={t("home.stats.longestSession")}
-                  value={format(statistics.longestSessionSec || 0)}
-                />
-              </FactRows>
-            </Panel>
+                {isSessionsLoaded ? (
+                  <Empty className="min-h-0 gap-1.5 p-4">
+                    <EmptyHeader className="gap-1">
+                      <EmptyMedia variant="icon" className="mb-1">
+                        <CalendarDays />
+                      </EmptyMedia>
+                      <EmptyTitle className="text-xs">
+                        {t("versionStatistics.noSessions")}
+                      </EmptyTitle>
+                      <EmptyDescription className="max-w-xs text-xs leading-snug text-faint">
+                        {t("versionStatistics.noSessionsHint")}
+                      </EmptyDescription>
+                    </EmptyHeader>
+                  </Empty>
+                ) : (
+                  <Skeleton className="m-3 min-h-0 flex-1 rounded-lg" />
+                )}
+              </Panel>
 
-            <Panel
-              title={t("versionStatistics.byServer")}
-              icon={Server}
-              className="max-h-[240px]"
-            >
-              <BucketList
-                buckets={servers}
-                total={sessionsTotal}
-                format={format}
-                emptyLabel={t("versionStatistics.noSessions")}
-              />
-            </Panel>
-
-            <Panel
-              title={t("versionStatistics.byAccount")}
-              icon={Users}
-              className="max-h-[240px]"
-            >
-              <BucketList
-                buckets={accounts}
-                total={sessionsTotal}
-                format={format}
-                emptyLabel={t("versionStatistics.noSessions")}
-              />
-            </Panel>
-
-            <Panel
-              title={t("versionStatistics.recentSessions")}
-              icon={Activity}
-              className="max-h-[240px]"
-              bodyClassName="overflow-y-auto py-1"
-            >
-              {latest.map((session) => (
-                <Hint
-                  key={session.id}
-                  variant="text"
-                  content={`${
-                    session.server?.trim() ||
-                    t("versionStatistics.singleplayer")
-                  } · ${formatDay(new Date(session.startedAt))}`}
-                >
-                  <div className="flex items-center gap-2 px-3 py-1 text-2xs">
-                    <span
-                      className={cn(
-                        "size-1.5 shrink-0 rounded-full",
-                        session.crashed ? "bg-destructive" : "bg-success",
-                      )}
-                    />
-                    <span className="min-w-0 flex-1 truncate text-muted-foreground">
-                      {session.server?.trim() ||
-                        t("versionStatistics.singleplayer")}
-                    </span>
-                    <span className="min-w-16 shrink-0 text-right font-mono whitespace-nowrap tabular-nums">
-                      {format(session.durationSec || 0)}
+              <Panel
+                title={t("versionStatistics.about.title")}
+                icon={ShieldCheck}
+                bodyClassName="flex flex-col gap-2 p-3"
+              >
+                {[
+                  { icon: Clock, text: t("versionStatistics.about.time") },
+                  {
+                    icon: Activity,
+                    text: t("versionStatistics.about.crashes"),
+                  },
+                  { icon: Server, text: t("versionStatistics.about.servers") },
+                  { icon: Users, text: t("versionStatistics.about.accounts") },
+                ].map((row) => (
+                  <div key={row.text} className="flex items-start gap-2.5">
+                    <row.icon className="mt-0.5 size-3.5 shrink-0 text-faint" />
+                    <span className="min-w-0 text-xs leading-snug text-muted-foreground">
+                      {row.text}
                     </span>
                   </div>
-                </Hint>
-              ))}
-            </Panel>
-          </div>
+                ))}
+
+                <p className="mt-auto text-xs leading-snug text-faint">
+                  {t("versionStatistics.about.local")}
+                </p>
+              </Panel>
+            </div>
+          ) : (
+            <>
+              <div className="grid min-h-[150px] flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
+                <Panel
+                  title={t("versionStatistics.dailyPlaytime")}
+                  icon={CalendarDays}
+                  hint={t("versionStatistics.lastDays", { days: days.length })}
+                >
+                  <div className="flex h-full items-end gap-[3px] px-3 pt-3 pb-2">
+                    {days.map((day) => (
+                      <Hint
+                        key={day.day}
+                        content={`${formatDay(new Date(`${day.day}T00:00:00`))} — ${format(day.seconds)}`}
+                      >
+                        <span
+                          className={cn(
+                            "min-h-[3px] min-w-0 flex-1 rounded-sm",
+                            day.seconds > 0 ? "bg-chart-2/75" : "bg-surface-3",
+                          )}
+                          style={{
+                            height: `${Math.max(3, (day.seconds / daysPeak) * 100)}%`,
+                          }}
+                        />
+                      </Hint>
+                    ))}
+                  </div>
+                </Panel>
+
+                <Panel
+                  title={t("versionStatistics.byHour")}
+                  icon={Clock}
+                  hint={
+                    hoursPeak > 0
+                      ? t("versionStatistics.peakHour", { hour: peakHour })
+                      : undefined
+                  }
+                >
+                  <div className="flex h-full items-end gap-[2px] px-3 pt-3 pb-2">
+                    {hours.map((value, hour) => (
+                      <Hint
+                        key={hour}
+                        content={`${hour}:00 — ${format(value)}`}
+                      >
+                        <span
+                          className={cn(
+                            "min-h-[3px] min-w-0 flex-1 rounded-sm",
+                            value > 0 ? "bg-chart-2/75" : "bg-surface-3",
+                          )}
+                          style={{
+                            height: `${Math.max(3, hoursPeak > 0 ? (value / hoursPeak) * 100 : 0)}%`,
+                          }}
+                        />
+                      </Hint>
+                    ))}
+                  </div>
+                </Panel>
+              </div>
+
+              <div className="grid shrink-0 grid-cols-4 items-start gap-3">
+                <Panel
+                  title={t("versionStatistics.journal")}
+                  icon={History}
+                  className="max-h-[240px]"
+                  bodyClassName="overflow-y-auto"
+                >
+                  <KeyValue className="px-4 pb-3" items={journal} />
+                </Panel>
+
+                <Panel
+                  title={t("versionStatistics.byServer")}
+                  icon={Server}
+                  className="max-h-[240px]"
+                >
+                  <BucketList
+                    buckets={servers}
+                    total={sessionsTotal}
+                    format={format}
+                    emptyLabel={t("versionStatistics.noSessions")}
+                  />
+                </Panel>
+
+                <Panel
+                  title={t("versionStatistics.byAccount")}
+                  icon={Users}
+                  className="max-h-[240px]"
+                >
+                  <BucketList
+                    buckets={accounts}
+                    total={sessionsTotal}
+                    format={format}
+                    emptyLabel={t("versionStatistics.noSessions")}
+                  />
+                </Panel>
+
+                <Panel
+                  title={t("versionStatistics.recentSessions")}
+                  icon={Activity}
+                  className="max-h-[240px]"
+                  bodyClassName="overflow-y-auto py-1"
+                >
+                  {latest.map((session) => (
+                    <Hint
+                      key={session.id}
+                      variant="text"
+                      content={`${
+                        session.server?.trim() ||
+                        t("versionStatistics.singleplayer")
+                      } · ${formatDay(new Date(session.startedAt))}`}
+                    >
+                      <div className="flex items-center gap-2 px-3 py-1 text-xs">
+                        <span
+                          className={cn(
+                            "size-1.5 shrink-0 rounded-full",
+                            session.crashed ? "bg-destructive" : "bg-success",
+                          )}
+                        />
+                        <span className="min-w-0 flex-1 truncate text-muted-foreground">
+                          {session.server?.trim() ||
+                            t("versionStatistics.singleplayer")}
+                        </span>
+                        <span className="min-w-16 shrink-0 text-right whitespace-nowrap tabular-nums">
+                          {format(session.durationSec || 0)}
+                        </span>
+                      </div>
+                    </Hint>
+                  ))}
+                </Panel>
+              </div>
+            </>
+          )}
         </>
-      )}
-      </>
       )}
     </div>
   );

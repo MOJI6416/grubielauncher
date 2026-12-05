@@ -22,7 +22,7 @@ export function ServerCreateEmpty({
   const { t } = useTranslation();
 
   return (
-    <Empty className="h-full border border-dashed border-border bg-card">
+    <Empty className="h-full rounded-xl bg-surface-2">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <ServerCog />

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Tag, X } from "@/components/icons";
+import { X } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -72,8 +72,7 @@ export function TagsDialog({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader className="min-w-0">
-          <DialogTitle className="flex min-w-0 items-center gap-2">
-            <Tag className="size-5 shrink-0" />
+          <DialogTitle className="min-w-0">
             <Hint
               content={t("versions.tags.title", { name })}
               variant="text"
@@ -143,7 +142,7 @@ export function TagsDialog({
         )}
 
         <DialogFooter>
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="outline" onClick={onClose}>
             {t("common.close")}
           </Button>
         </DialogFooter>

@@ -1,20 +1,21 @@
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { translationPanelRequestAtom } from "@renderer/features/instances/translationActivity";
 import { useTranslation } from "react-i18next";
 import {
   CircleCheck,
-  CircleUserRound,
   Ellipsis,
+  Link,
   Loader2,
-  Lock,
+  Pencil,
   Play,
   RotateCcw,
   Save,
-  WifiOff,
+  Share2,
+  Upload,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Collapse, CollapseInline } from "@/components/ui/collapse";
+import { Collapse } from "@/components/ui/collapse";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,28 +36,21 @@ import { ServerCreateEmpty } from "@renderer/features/servers/ServerCreateEmpty"
 import { isRunningAtom, pathsAtom, versionsAtom } from "@renderer/stores/atoms";
 import { hasShaderLoader } from "@/shared/shaderLoaders";
 import { navigate } from "@renderer/navigation/navigate";
-import { openAccounts } from "@renderer/features/accounts/addAccountRequest";
 import { getBlockingIds } from "@renderer/navigation/guards";
 import { currentRouteAtom } from "@renderer/navigation/store";
 import type { InstanceTab } from "@renderer/navigation/routes";
 import type { RunGameParams } from "@renderer/features/launch/types";
 import { ConfigsPanel } from "@renderer/features/configs/ConfigsPanel";
-import {
-  InstanceBanner,
-  hasInstanceBanner,
-} from "@renderer/features/instances/InstanceBanner";
-import { InstanceLaunchProfileCard } from "@renderer/features/instances/InstanceLaunchProfileCard";
+import { useInstanceFacts } from "@renderer/features/instances/useInstanceFacts";
 import { duplicateInstance } from "@renderer/features/instances/duplicateInstance";
 import { openPortDialog } from "@renderer/features/port/portStore";
 import { InstanceOverviewTab } from "@renderer/features/instances/InstanceOverviewTab";
 import {
-  OVERVIEW_TILE_IDS,
   buildInstanceActions,
-  pickActions,
+  type InstanceAction,
 } from "@renderer/features/instances/instanceActions";
 import { TagsDialog } from "@renderer/features/instances/TagsDialog";
 import { instanceKey } from "@renderer/features/instances/selectors";
-import { InstancePublishingCard } from "@renderer/features/instances/InstancePublishingCard";
 import { InstanceSettingsPanel } from "@renderer/features/instances/InstanceSettingsPanel";
 import { SharedSettingsCard } from "@renderer/features/sharedSettings/SharedSettingsCard";
 import { PackChannelCard } from "@renderer/features/packAuthor/PackChannelCard";
@@ -67,23 +61,23 @@ import {
   canTranslateMods,
 } from "@renderer/features/instances/ModTranslationRow";
 import { CompanionModRow } from "@renderer/features/companion/CompanionModRow";
-import {
-  effectiveJava,
-  instanceRequiredJava,
-  javaLabel,
-} from "@renderer/features/java/javaChoices";
-import { useJavaRuntimes } from "@renderer/features/java/useJavaRuntimes";
+import { instanceRequiredJava } from "@renderer/features/java/javaChoices";
 import { InstanceStatisticsPanel } from "@renderer/features/instances/InstanceStatisticsPanel";
-import { InstanceStatusChip } from "@renderer/features/instances/InstanceStatusChip";
+import { InstanceHeader } from "@renderer/features/instances/InstanceHeader";
+import { InstanceAttention } from "@renderer/features/instances/InstanceAttention";
+import { attentionKinds } from "@renderer/features/instances/attentionKinds";
+import { useModUpdateCount } from "@renderer/features/instances/useModUpdateCount";
 import { InstanceTabBar } from "@renderer/features/instances/InstanceTabBar";
 import { InstanceUpdateDetails } from "@renderer/features/instances/InstanceUpdateDetails";
-import { countContent } from "@renderer/features/instances/contentCounts";
+import {
+  countContent,
+  instanceLastLaunch,
+} from "@renderer/features/instances/contentCounts";
 import { clearLauncherTemp } from "@renderer/features/instances/launcherTemp";
 import {
   buildInstanceTabs,
   resolveActiveTab,
 } from "@renderer/features/instances/instanceTabs";
-import { resolveInstanceStatuses } from "@renderer/features/instances/instanceStatus";
 import { hasUpdateDetails } from "@renderer/features/instances/updateSummary";
 import { useInstanceContents } from "@renderer/features/instances/useInstanceInsights";
 import { useInstanceEditor } from "@renderer/features/instances/useInstanceEditor";
@@ -139,6 +133,11 @@ import {
 import { useLayout } from "@renderer/features/layout/useLayout";
 import { useBisectSession } from "@renderer/features/bisect/bisectStore";
 import { parseVersionOwner } from "@renderer/utilities/versionPure";
+import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
+import { buildPackShareUrl } from "@renderer/utilities/packShare";
+import { usePackShortCode } from "@renderer/utilities/packShortCode";
+import { getLoaderInfo } from "@renderer/components/Loaders";
+import { SubViewHeader } from "@renderer/features/settings/SettingsPrimitives";
 
 const api = window.api;
 
@@ -392,26 +391,14 @@ export function InstanceScreen({
 
   const readOnlyHint = t("versions.readOnlyHint");
 
-  const statuses = version
-    ? resolveInstanceStatuses({
-        running: isVersionRunning,
-        installed: version.hasManifest,
-        update: share.versionDiffence === "old" ? "behind" : undefined,
-      })
-    : [];
-
-  const identityStatuses = (
-    <span className="flex shrink-0 items-center gap-1.5">
-      {isForeignInstance && (
-        <Hint content={readOnlyHint}>
-          <span className="flex h-5 shrink-0 items-center gap-1.5 rounded-md border border-border bg-surface-3 px-1.5 text-3xs font-medium whitespace-nowrap text-muted-foreground">
-            <Lock className="size-3 shrink-0" />
-            {t("versions.chip.readOnly")}
-          </span>
-        </Hint>
-      )}
-    </span>
+  const packShortCode = usePackShortCode(
+    version?.version.shareCode || undefined,
+    version?.version.shortCode,
   );
+  const sharedLink =
+    version?.version.downloadedVersion && version.version.shareCode
+      ? packShortCode || version.version.shareCode
+      : undefined;
 
   const actionGroups = version
     ? buildInstanceActions({
@@ -442,71 +429,232 @@ export function InstanceScreen({
       })
     : [];
 
-  const menuGroups = actionGroups
-    .map((group) =>
-      group.filter(
-        (action) => action.id !== "play" && action.id !== "play-another",
-      ),
-    )
-    .filter((group) => group.length > 0);
+  const canRename = flags.canRenameVersion && !isVersionRunning;
 
-  const overviewActions = pickActions(actionGroups, OVERVIEW_TILE_IDS);
+  const startRename = () => {
+    countFeature("manage.rename");
+    draft.setEditName(true);
+  };
 
-  const banner = version &&
-  hasInstanceBanner({
-    versionDiffence: share.versionDiffence,
-    hasManifest: version.hasManifest,
-  }) ? (
-    <InstanceBanner
-      instance={version}
-      versionDiffence={share.versionDiffence}
-      updateSummary={updateDetails.summary}
-      isUpdateDetailsOpen={updateDetails.isOpen}
-      onToggleUpdateDetails={updateDetails.toggle}
-      isSyncing={isLoading && loadingType === "sync"}
-      canSync={!changes.hasChanges && !isLoading && isNetwork}
-      onSync={() => void syncGuard.requestSync()}
-      isChecking={isLoading && loadingType === "check"}
-      canRepair={!isLoading && isInternetOnline && !isVersionRunning}
-      onRepair={() => void editor.runIntegrityCheck()}
-    />
-  ) : null;
+  const menuGroups: InstanceAction[][] = [
+    [
+      {
+        id: "rename",
+        label: t("common.rename"),
+        icon: Pencil,
+        disabled: !canRename || isLoading,
+        onSelect: startRename,
+      },
+    ],
+    ...actionGroups
+      .map((group) =>
+        group.filter(
+          (action) => action.id !== "play" && action.id !== "play-another",
+        ),
+      )
+      .filter((group) => group.length > 0),
+  ];
 
-  const publishing = version ? (
-    <InstancePublishingCard
-      flags={flags}
-      shareBlockedReason={shareBlockedReason}
-      canShare={
-        !changes.hasChanges &&
-        !isLoading &&
-        !isForeignInstance &&
-        isNetwork &&
-        account?.type !== "plain"
-      }
-      canManageShare={
-        !changes.hasChanges && !isLoading && isNetwork && isOwnerVersion
-      }
-      canSync={!changes.hasChanges && !isLoading && isNetwork}
-      serverBlockedReason={serverBlockedReason}
-      canInstallServer={!serverBlockedReason}
-      hasServer={!!server}
-      isCheckingDiff={isLoading && loadingType === "check_diff"}
-      isSyncing={isLoading && loadingType === "sync"}
-      isInstallingServer={
-        (isLoading && loadingType === "server") ||
-        (editor.isServerCreate && isInstallActive)
-      }
-      onShare={() => {
-        share.setShareType("new");
-        share.setShareModal(true);
-      }}
-      onManageShare={share.openShareManagement}
-      onSync={() => void syncGuard.requestSync()}
-      onInstallServer={() =>
-        void editor.installServer(() => setActiveTab("server"))
-      }
-    />
-  ) : null;
+  const canShare =
+    !changes.hasChanges &&
+    !isLoading &&
+    !isForeignInstance &&
+    isNetwork &&
+    account?.type !== "plain";
+  const canManageShare =
+    !changes.hasChanges && !isLoading && isNetwork && isOwnerVersion;
+
+  const shareButton = (
+    label: string,
+    icon: ReactNode,
+    onClick: () => void,
+    disabled: boolean,
+    hint?: string,
+  ) => (
+    <Hint content={hint}>
+      <Button
+        type="button"
+        size="lg"
+        variant="outline"
+        disabled={disabled}
+        onClick={() => {
+          countFeature("manage.share");
+          onClick();
+        }}
+      >
+        {icon}
+        {label}
+      </Button>
+    </Hint>
+  );
+
+  const shareAction = !version
+    ? null
+    : flags.showPublishActions
+      ? shareButton(
+          t("versions.publish"),
+          isLoading && loadingType === "check_diff" ? (
+            <Loader2 className="animate-spin" />
+          ) : (
+            <Upload />
+          ),
+          share.openShareManagement,
+          !canManageShare,
+          canManageShare ? undefined : shareBlockedReason,
+        )
+      : flags.showShareManagementAction
+        ? shareButton(
+            t("versions.share"),
+            <Share2 />,
+            share.openShareManagement,
+            !canManageShare,
+            canManageShare ? undefined : shareBlockedReason,
+          )
+        : flags.showShareAction
+          ? shareButton(
+              t("versions.share"),
+              <Share2 />,
+              () => {
+                share.setShareType("new");
+                share.setShareModal(true);
+              },
+              !canShare,
+              canShare ? undefined : shareBlockedReason,
+            )
+          : sharedLink
+            ? shareButton(
+                t("versions.share"),
+                <Link />,
+                () => void copyWithFeedback(buildPackShareUrl(sharedLink)),
+                false,
+                t("versions.copyShareLink"),
+              )
+            : null;
+
+  const headerActions = (
+    <>
+      {shareAction}
+
+      <DropdownMenu>
+        <Hint content={t("common.more")}>
+          <DropdownMenuTrigger asChild>
+            <Button
+              type="button"
+              size="icon-lg"
+              variant="outline"
+              aria-label={t("common.more")}
+            >
+              <Ellipsis />
+            </Button>
+          </DropdownMenuTrigger>
+        </Hint>
+        <DropdownMenuContent
+          align="end"
+          className="min-w-60"
+          onCloseAutoFocus={(event) => event.preventDefault()}
+        >
+          {menuGroups.map((group, index) => (
+            <div key={group[0]?.id ?? index}>
+              {index > 0 && <DropdownMenuSeparator />}
+              {group.map((action) => (
+                <DropdownMenuItem
+                  key={action.id}
+                  variant={action.destructive ? "destructive" : "default"}
+                  disabled={action.disabled}
+                  onSelect={action.onSelect}
+                >
+                  <action.icon />
+                  <span>{action.label}</span>
+                </DropdownMenuItem>
+              ))}
+            </div>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <Hint
+        content={
+          playBlockedReason ??
+          (isVersionRunning && !isLaunching
+            ? t("versions.playAnotherInstance")
+            : undefined)
+        }
+      >
+        <Button
+          type="button"
+          size="lg"
+          className="min-w-32"
+          disabled={
+            !account || isInstallActive || isLaunching || content.isApplying
+          }
+          onClick={editor.requestPlay}
+        >
+          {isLaunching || content.isApplying ? (
+            <Loader2 className="animate-spin" />
+          ) : (
+            <Play />
+          )}
+          {isVersionRunning && !isLaunching
+            ? t("versions.playAnotherShort")
+            : t("nav.play")}
+        </Button>
+      </Hint>
+    </>
+  );
+
+  const modUpdates = useModUpdateCount(
+    version,
+    content.mods,
+    isInternetOnline && activeTab === "overview" && !isForeignInstance,
+  );
+
+  const attention = version
+    ? attentionKinds({
+        hasManifest: version.hasManifest,
+        versionDiffence: share.versionDiffence,
+        isDownloaded: !!version.version.downloadedVersion,
+        hasModpackUpdate: !!modpackState.update,
+        hasLoaderUpdate: isModded && !!loaderUpdate,
+        modUpdates,
+      })
+    : [];
+
+  const attentionPanel =
+    version && attention.length > 0 ? (
+      <InstanceAttention
+        kinds={attention}
+        handlers={{
+          updateSummary: updateDetails.summary,
+          isUpdateDetailsOpen: updateDetails.isOpen,
+          onToggleUpdateDetails: updateDetails.toggle,
+          isSyncing: isLoading && loadingType === "sync",
+          canSync: !changes.hasChanges && !isLoading && isNetwork,
+          onSync: () => void syncGuard.requestSync(),
+          isRepairing: isLoading && loadingType === "check",
+          canRepair: !isLoading && isInternetOnline && !isVersionRunning,
+          onRepair: () => void editor.runIntegrityCheck(),
+          modpackUpdate: modpackState.update
+            ? {
+                from: version.version.modpack?.versionNumber ?? "—",
+                to:
+                  modpackState.update.versionNumber ??
+                  modpackState.update.name,
+              }
+            : undefined,
+          onOpenModpack: () => setActiveTab("modpack"),
+          loaderUpdate: loaderUpdate
+            ? {
+                loader: getLoaderInfo(loaderName).name,
+                from: version.version.loader.version?.id,
+                to: loaderUpdate,
+              }
+            : undefined,
+          onOpenLoader: openLoaderPanel,
+          modUpdates,
+          onOpenContent: () => setActiveTab("content"),
+        }}
+      />
+    ) : null;
 
   const channelCard =
     version && packCode && isChannelShown ? (
@@ -525,132 +673,77 @@ export function InstanceScreen({
     ) : null;
 
   const resolved = resolveInstanceSettings(settings, draft.overrides);
-  const javaRuntimes = useJavaRuntimes();
+  const facts = useInstanceFacts({
+    instance: version,
+    onOpenModpack: () => setActiveTab("modpack"),
+  });
+  const isArgumentsView = routeTab === "arguments" && activeTab === "settings";
 
   return (
     <>
       <section className="flex h-full min-h-0 flex-col overflow-hidden">
-        <div className="flex h-13 shrink-0 items-center gap-1 border-b border-border">
+        {version && (
+          <InstanceHeader
+            instance={version}
+            rename={{
+              value: draft.name,
+              editing: draft.editName,
+              check: nameCheck,
+              busy: isLoading,
+              allowed: canRename,
+              onChange: draft.setName,
+              onStart: startRename,
+              onCancel: editor.cancelRename,
+              onCommit: () => void editor.renameInstance(),
+            }}
+            logo={{
+              image: draft.image,
+              editable: flags.canEditLogo,
+              busy: isLoading,
+              onPickFile: async () => {
+                const filePaths = await api.other.openFileDialog();
+                if (!filePaths || filePaths.length === 0) return;
+                setCroppedImage(filePaths[0]);
+                setIsCropping(true);
+              },
+              onApply: (blob) => {
+                const url = URL.createObjectURL(blob);
+                draft.setImage((prev) => revokePreviousBlobUrl(prev, url) ?? "");
+                draft.setIsLogoChanged(true);
+              },
+              onRemove: () => {
+                draft.setImage("");
+                draft.setIsLogoChanged(true);
+              },
+            }}
+            modsCount={countContent(content.mods)}
+            memoryMb={resolved.xmx}
+            lastLaunchedAt={instanceLastLaunch(
+              version.version.lastLaunch,
+              editor.statistics,
+            )}
+            isRunning={isVersionRunning}
+            hasUpdate={share.versionDiffence === "old"}
+            isOffline={!isInternetOnline}
+            needsAccount={!account}
+            isReadOnly={isForeignInstance}
+            actions={headerActions}
+          />
+        )}
+
+        <div className="mt-2 shrink-0">
           <InstanceTabBar
             items={shownTabs}
             active={activeTab}
             onSelect={setActiveTab}
           />
-
-          <div className="flex shrink-0 items-center pl-2">
-            <CollapseInline show={isInstallActive}>
-              {isInstallActive ? (
-                <Hint content={t("versions.installBusy")}>
-                  <span className="mr-2 flex h-5 shrink-0 items-center gap-1.5 rounded-md border border-border bg-surface-3 px-1.5 text-3xs font-medium whitespace-nowrap text-muted-foreground">
-                    <Loader2 className="size-3 shrink-0 animate-spin" />
-                    {t("versions.chip.installing")}
-                  </span>
-                </Hint>
-              ) : null}
-            </CollapseInline>
-
-            <CollapseInline show={!isInternetOnline}>
-              {!isInternetOnline ? (
-                <Hint content={t("versions.offlineHint")}>
-                  <span className="mr-2 flex h-5 shrink-0 items-center gap-1.5 rounded-md border border-warning/30 bg-warning/12 px-1.5 text-3xs font-medium whitespace-nowrap text-warning">
-                    <WifiOff className="size-3 shrink-0" />
-                    {t("versions.chip.offline")}
-                  </span>
-                </Hint>
-              ) : null}
-            </CollapseInline>
-
-            {(["running", "update"] as const).map((kind) => (
-              <CollapseInline key={kind} show={statuses.includes(kind)}>
-                {statuses.includes(kind) ? (
-                  <InstanceStatusChip kind={kind} className="mr-2" />
-                ) : null}
-              </CollapseInline>
-            ))}
-
-            <CollapseInline show={!account}>
-              {!account ? (
-                <Hint content={playBlockedReason}>
-                  <button
-                    type="button"
-                    onClick={openAccounts}
-                    className="mr-2 flex h-5 shrink-0 items-center gap-1.5 rounded-md border border-warning/30 bg-warning/12 px-1.5 text-3xs font-medium whitespace-nowrap text-warning transition-colors hover:bg-warning/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                  >
-                    <CircleUserRound className="size-3 shrink-0" />
-                    {t("accounts.signIn")}
-                  </button>
-                </Hint>
-              ) : null}
-            </CollapseInline>
-
-            <Hint
-              content={
-                playBlockedReason ??
-                (isVersionRunning && !isLaunching
-                  ? t("versions.playAnotherInstance")
-                  : undefined)
-              }
-            >
-              <Button
-                type="button"
-                className="h-11 px-5"
-                disabled={
-                  !account || isInstallActive || isLaunching || content.isApplying
-                }
-                onClick={editor.requestPlay}
-              >
-                {isLaunching || content.isApplying ? (
-                  <Loader2 className="animate-spin" />
-                ) : (
-                  <Play />
-                )}
-                {isVersionRunning && !isLaunching
-                  ? t("versions.playAnotherShort")
-                  : t("nav.play")}
-              </Button>
-            </Hint>
-
-            <DropdownMenu>
-              <Hint content={t("common.more")}>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="ghost"
-                    className="ml-1"
-                    aria-label={t("common.more")}
-                  >
-                    <Ellipsis />
-                  </Button>
-                </DropdownMenuTrigger>
-              </Hint>
-              <DropdownMenuContent align="end" className="w-60">
-                {menuGroups.map((group, index) => (
-                  <div key={group[0]?.id ?? index}>
-                    {index > 0 && <DropdownMenuSeparator />}
-                    {group.map((action) => (
-                      <DropdownMenuItem
-                        key={action.id}
-                        variant={action.destructive ? "destructive" : "default"}
-                        disabled={action.disabled}
-                        onSelect={action.onSelect}
-                      >
-                        <action.icon />
-                        <span>{action.label}</span>
-                      </DropdownMenuItem>
-                    ))}
-                  </div>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
         </div>
 
         <div
           id="instance-tabpanel"
           role="tabpanel"
           aria-labelledby={`instance-tab-${activeTab}`}
-          className="min-h-0 flex-1 overflow-hidden pt-3"
+          className="min-h-0 flex-1 overflow-hidden pt-4"
         >
           {activeTab === "modpack" && version ? (
             <ModpackPanel
@@ -714,6 +807,23 @@ export function InstanceScreen({
                 (isLaunching ? t("packAuthor.channel.launching") : undefined)
               }
             />
+          ) : isArgumentsView && version ? (
+            <div className="flex h-full min-h-0 flex-col">
+              <SubViewHeader
+                parent={t("shell.tabs.settings")}
+                title={t("shell.tabs.arguments")}
+                onBack={() => setActiveTab("settings")}
+              />
+              <div className="min-h-0 flex-1">
+                <Suspense fallback={<PanelFallback variant="card" />}>
+                  <LazyArguments
+                    settings={resolved}
+                    runArguments={draft.runArguments}
+                    setArguments={draft.setRunArguments}
+                  />
+                </Suspense>
+              </div>
+            </div>
           ) : activeTab === "settings" && version && isOptiFinePanelOpen ? (
             <OptiFinePanel
               instance={version}
@@ -876,33 +986,13 @@ export function InstanceScreen({
                   disabled={isLoading || isVersionRunning || isForeignInstance}
                 />
               }
-              profileCard={
-                <InstanceLaunchProfileCard
-                  runArguments={draft.runArguments}
-                  memoryMb={resolved.xmx}
-                  optimizedJvm={resolved.optimizedJvm}
-                  java={javaLabel(
-                    effectiveJava(
-                      draft.overrides?.java,
-                      instanceRequiredJava(version),
-                      javaRuntimes.list,
-                    ),
-                  )}
-                  canCopy={!isLoading && !!account}
-                  onCopy={() => void editor.copyRunCommand(false)}
-                />
+              facts={facts}
+              argumentCount={
+                parseArgs(draft.runArguments.jvm).length +
+                parseArgs(draft.runArguments.game).length
               }
+              onOpenArguments={() => setActiveTab("arguments")}
             />
-          ) : activeTab === "arguments" && version ? (
-            <Suspense fallback={<PanelFallback variant="card" />}>
-              <LazyArguments
-                embedded
-                settings={resolved}
-                runArguments={draft.runArguments}
-                onClose={() => setActiveTab("overview")}
-                setArguments={draft.setRunArguments}
-              />
-            </Suspense>
           ) : activeTab === "servers" && version ? (
             editor.isServersReady ? (
               <Suspense fallback={<PanelFallback variant="master-detail" />}>
@@ -949,45 +1039,10 @@ export function InstanceScreen({
           ) : version ? (
             <InstanceOverviewTab
               instance={version}
-              image={draft.image}
-              versionName={draft.name}
-              editName={draft.editName}
-              nameCheck={nameCheck}
-              isLoading={isLoading}
-              canRename={flags.canRenameVersion && !isVersionRunning}
-              canEditLogo={flags.canEditLogo}
-              contentCount={countContent(content.mods)}
-              argumentCount={
-                parseArgs(draft.runArguments.jvm).length +
-                parseArgs(draft.runArguments.game).length
-              }
-              statistics={editor.statistics}
-              memoryMb={resolved.xmx}
-              loaderFact={
-                isModded
-                  ? {
-                      currentId: version.version.loader.version?.id,
-                      update: loaderUpdate,
-                    }
-                  : undefined
-              }
-              onOpenLoader={openLoaderPanel}
-              modpackFact={
-                version.version.modpack
-                  ? {
-                      title: version.version.modpack.title,
-                      version: version.version.modpack.versionNumber,
-                      provider: version.version.modpack.provider,
-                      update: modpackState.update
-                        ? (modpackState.update.versionNumber ??
-                          modpackState.update.name)
-                        : undefined,
-                    }
-                  : undefined
-              }
-              actions={overviewActions}
-              statuses={identityStatuses}
-              banner={banner}
+              runGame={runGame}
+              hasStatistics={tabs.some((tab) => tab.id === "statistics")}
+              attention={attentionPanel}
+              channel={channelCard}
               updateDetails={
                 updateDetails.isOpen &&
                 updateDetails.summary &&
@@ -999,28 +1054,7 @@ export function InstanceScreen({
                   />
                 ) : null
               }
-              publishing={publishing}
-              channel={channelCard}
               onOpenTab={setActiveTab}
-              onNameChange={draft.setName}
-              onStartRename={() => draft.setEditName(true)}
-              onCancelRename={editor.cancelRename}
-              onCommitRename={() => void editor.renameInstance()}
-              onPickLogo={async () => {
-                const filePaths = await api.other.openFileDialog();
-                if (!filePaths || filePaths.length === 0) return;
-                setCroppedImage(filePaths[0]);
-                setIsCropping(true);
-              }}
-              onApplyLogo={(blob) => {
-                const url = URL.createObjectURL(blob);
-                draft.setImage((prev) => revokePreviousBlobUrl(prev, url) ?? "");
-                draft.setIsLogoChanged(true);
-              }}
-              onRemoveLogo={() => {
-                draft.setImage("");
-                draft.setIsLogoChanged(true);
-              }}
               onUseScreenshotAsCover={(file) => {
                 setCroppedImage(file);
                 setIsCropping(true);

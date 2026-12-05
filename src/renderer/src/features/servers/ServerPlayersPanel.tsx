@@ -51,8 +51,12 @@ type PlayersTab = "online" | "operators" | "bans";
 function Initials({ name }: { name: string }) {
   return (
     <Avatar className="size-6 shrink-0">
-      <AvatarFallback className="text-3xs">
-        {name ? name.slice(0, 2).toUpperCase() : <UserRound className="size-3" />}
+      <AvatarFallback className="text-xs">
+        {name ? (
+          name.slice(0, 2).toUpperCase()
+        ) : (
+          <UserRound className="size-3" />
+        )}
       </AvatarFallback>
     </Avatar>
   );
@@ -78,7 +82,9 @@ function IconAction({
         variant="ghost"
         aria-label={label}
         disabled={disabled}
-        className={danger ? "text-muted-foreground hover:text-destructive" : undefined}
+        className={
+          danger ? "text-muted-foreground hover:text-destructive" : undefined
+        }
         onClick={onClick}
       >
         {children}
@@ -100,11 +106,13 @@ function PlayerRow({
     <li className="flex h-9 items-center gap-2.5 rounded-lg px-1.5 hover:bg-row-hover">
       <Initials name={player.name} />
       <Hint content={player.name} variant="text" truncatedOnly>
-        <span className="min-w-0 flex-1 truncate font-mono text-sm">{player.name}</span>
+        <span className="min-w-0 flex-1 truncate text-sm">{player.name}</span>
       </Hint>
       {meta && (
         <Hint content={meta} variant="text" truncatedOnly>
-          <span className="max-w-32 shrink truncate text-xs text-faint">{meta}</span>
+          <span className="max-w-32 shrink truncate text-xs text-faint">
+            {meta}
+          </span>
         </Hint>
       )}
       <span className="flex shrink-0 items-center gap-0.5">{children}</span>
@@ -127,13 +135,14 @@ function RuleRow({
     if (draft === null) return;
     const value = Number(draft);
     setDraft(null);
-    if (Number.isFinite(value) && Math.trunc(value) !== rule.value) onChange(Math.trunc(value));
+    if (Number.isFinite(value) && Math.trunc(value) !== rule.value)
+      onChange(Math.trunc(value));
   };
 
   return (
     <li className="flex h-9 items-center gap-2 rounded-lg px-1.5 hover:bg-row-hover">
       <Hint content={rule.key} variant="text" truncatedOnly>
-        <span className="min-w-0 flex-1 truncate font-mono text-xs">{label}</span>
+        <span className="min-w-0 flex-1 truncate text-xs">{label}</span>
       </Hint>
       {rule.type === "boolean" ? (
         <Switch
@@ -155,7 +164,7 @@ function RuleRow({
             if (event.key === "Enter") commit();
             if (event.key === "Escape") setDraft(null);
           }}
-          className="h-7 w-20 shrink-0 font-mono text-xs tabular-nums"
+          className="h-7 w-20 shrink-0 text-xs tabular-nums"
         />
       )}
     </li>
@@ -183,7 +192,9 @@ export function ServerPlayersPanel({
   const rules = useMemo(() => {
     const needle = ruleQuery.trim().toLowerCase();
     return needle
-      ? snapshot.gamerules.filter((rule) => rule.key.toLowerCase().includes(needle))
+      ? snapshot.gamerules.filter((rule) =>
+          rule.key.toLowerCase().includes(needle),
+        )
       : snapshot.gamerules;
   }, [ruleQuery, snapshot.gamerules]);
 
@@ -220,14 +231,16 @@ export function ServerPlayersPanel({
 
   if (!isRunning || snapshot.mode === "none") {
     return (
-      <div className="flex min-h-0 items-center justify-center rounded-xl border bg-card">
+      <div className="flex min-h-0 items-center justify-center rounded-xl bg-surface-2">
         <Empty className="border-0 bg-transparent">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <Users />
             </EmptyMedia>
             <EmptyTitle>{t("serverAdmin.stoppedTitle")}</EmptyTitle>
-            <EmptyDescription>{t("serverAdmin.stoppedDescription")}</EmptyDescription>
+            <EmptyDescription>
+              {t("serverAdmin.stoppedDescription")}
+            </EmptyDescription>
           </EmptyHeader>
         </Empty>
       </div>
@@ -245,25 +258,27 @@ export function ServerPlayersPanel({
 
   return (
     <div className="grid min-h-0 grid-cols-2 gap-3">
-      <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card">
+      <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
         <div className="flex shrink-0 items-center gap-2 border-b px-3 py-2">
           <SegmentedControl
             value={tab}
             ariaLabel={t("serverAdmin.listsLabel")}
-            options={(["online", "operators", "bans"] as const).map((value) => ({
-              value,
-              label: `${t(`serverAdmin.tabs.${value}`)} ${
-                value === "online"
-                  ? snapshot.players.length
-                  : value === "operators"
-                    ? snapshot.operators.length
-                    : snapshot.bans.length
-              }`,
-            }))}
+            options={(["online", "operators", "bans"] as const).map(
+              (value) => ({
+                value,
+                label: `${t(`serverAdmin.tabs.${value}`)} ${
+                  value === "online"
+                    ? snapshot.players.length
+                    : value === "operators"
+                      ? snapshot.operators.length
+                      : snapshot.bans.length
+                }`,
+              }),
+            )}
             onChange={setTab}
           />
           <Hint content={t(adminModeHintKey(snapshot))} className="max-w-64">
-            <span className="ml-auto shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 text-2xs whitespace-nowrap text-muted-foreground">
+            <span className="ml-auto shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 text-xs whitespace-nowrap text-muted-foreground">
               {t(adminModeLabelKey(snapshot))}
             </span>
           </Hint>
@@ -272,7 +287,9 @@ export function ServerPlayersPanel({
         {list.length === 0 ? (
           <Empty className="flex-1 border-0 bg-transparent">
             <EmptyHeader>
-              <EmptyDescription>{t(`serverAdmin.empty.${tab}`)}</EmptyDescription>
+              <EmptyDescription>
+                {t(`serverAdmin.empty.${tab}`)}
+              </EmptyDescription>
             </EmptyHeader>
           </Empty>
         ) : (
@@ -291,7 +308,10 @@ export function ServerPlayersPanel({
                         }
                         disabled={disabled}
                         onClick={() =>
-                          void run({ type: operator ? "deop" : "op", name: player.name })
+                          void run({
+                            type: operator ? "deop" : "op",
+                            name: player.name,
+                          })
                         }
                       >
                         {operator ? <ShieldOff /> : <ShieldCheck />}
@@ -332,14 +352,18 @@ export function ServerPlayersPanel({
                     player={player}
                     meta={
                       player.permissionLevel
-                        ? t("serverAdmin.level", { level: player.permissionLevel })
+                        ? t("serverAdmin.level", {
+                            level: player.permissionLevel,
+                          })
                         : undefined
                     }
                   >
                     <IconAction
                       label={t("serverAdmin.deop", { name: player.name })}
                       disabled={disabled}
-                      onClick={() => void run({ type: "deop", name: player.name })}
+                      onClick={() =>
+                        void run({ type: "deop", name: player.name })
+                      }
                     >
                       <ShieldOff />
                     </IconAction>
@@ -348,11 +372,17 @@ export function ServerPlayersPanel({
 
               {tab === "bans" &&
                 snapshot.bans.map((player) => (
-                  <PlayerRow key={player.id ?? player.name} player={player} meta={player.reason}>
+                  <PlayerRow
+                    key={player.id ?? player.name}
+                    player={player}
+                    meta={player.reason}
+                  >
                     <IconAction
                       label={t("serverAdmin.pardon", { name: player.name })}
                       disabled={disabled}
-                      onClick={() => void run({ type: "pardon", name: player.name })}
+                      onClick={() =>
+                        void run({ type: "pardon", name: player.name })
+                      }
                     >
                       <Undo2 />
                     </IconAction>
@@ -364,7 +394,7 @@ export function ServerPlayersPanel({
       </section>
 
       <div className="grid min-h-0 grid-rows-[minmax(0,2fr)_minmax(0,3fr)] gap-3">
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card">
+        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           <div className="flex shrink-0 items-center gap-2 border-b px-3 py-2">
             <span className="min-w-0 flex-1 truncate text-sm font-medium">
               {t("serverAdmin.allowlist.title")}
@@ -374,7 +404,9 @@ export function ServerPlayersPanel({
               <Switch
                 checked={snapshot.allowlistEnabled === true}
                 disabled={disabled || snapshot.allowlistEnabled === null}
-                onCheckedChange={(enabled) => void run({ type: "allowlistEnabled", enabled })}
+                onCheckedChange={(enabled) =>
+                  void run({ type: "allowlistEnabled", enabled })
+                }
               />
             </label>
           </div>
@@ -391,7 +423,7 @@ export function ServerPlayersPanel({
               placeholder={t("serverAdmin.allowlist.placeholder")}
               aria-label={t("serverAdmin.allowlist.placeholder")}
               onChange={(event) => setNewName(event.target.value)}
-              className="h-8 flex-1 font-mono text-xs"
+              className="h-8 flex-1 text-xs"
             />
             <Button
               type="submit"
@@ -409,7 +441,9 @@ export function ServerPlayersPanel({
                 {t("serverAdmin.allowlist.emptyOn")}
               </p>
             ) : (
-              <p className="px-3 pb-2 text-xs text-faint">{t("serverAdmin.allowlist.empty")}</p>
+              <p className="px-3 pb-2 text-xs text-faint">
+                {t("serverAdmin.allowlist.empty")}
+              </p>
             )
           ) : (
             <ScrollArea className="min-h-0 flex-1">
@@ -417,9 +451,13 @@ export function ServerPlayersPanel({
                 {snapshot.allowlist.map((player) => (
                   <PlayerRow key={player.id ?? player.name} player={player}>
                     <IconAction
-                      label={t("serverAdmin.allowlist.remove", { name: player.name })}
+                      label={t("serverAdmin.allowlist.remove", {
+                        name: player.name,
+                      })}
                       disabled={disabled}
-                      onClick={() => void run({ type: "allowlistRemove", name: player.name })}
+                      onClick={() =>
+                        void run({ type: "allowlistRemove", name: player.name })
+                      }
                     >
                       <X />
                     </IconAction>
@@ -430,7 +468,7 @@ export function ServerPlayersPanel({
           )}
         </section>
 
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card">
+        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           <div className="flex shrink-0 items-center gap-2 border-b px-3 py-2">
             <span className="min-w-0 flex-1 truncate text-sm font-medium">
               {t("serverAdmin.rules.title")}
@@ -459,7 +497,9 @@ export function ServerPlayersPanel({
                     void refresh(true).finally(() => setLoadingRules(false));
                   }}
                 >
-                  <RefreshCw className={loadingRules ? "animate-spin" : undefined} />
+                  <RefreshCw
+                    className={loadingRules ? "animate-spin" : undefined}
+                  />
                 </Button>
               </Hint>
             )}
@@ -467,7 +507,9 @@ export function ServerPlayersPanel({
           {!snapshot.gamerulesLoaded ? (
             <Empty className="flex-1 border-0 bg-transparent">
               <EmptyHeader>
-                <EmptyDescription>{t("serverAdmin.rules.notLoaded")}</EmptyDescription>
+                <EmptyDescription>
+                  {t("serverAdmin.rules.notLoaded")}
+                </EmptyDescription>
               </EmptyHeader>
               <Button
                 size="sm"
@@ -478,12 +520,16 @@ export function ServerPlayersPanel({
                   void refresh(true).finally(() => setLoadingRules(false));
                 }}
               >
-                <RefreshCw className={loadingRules ? "animate-spin" : undefined} />
+                <RefreshCw
+                  className={loadingRules ? "animate-spin" : undefined}
+                />
                 {t("serverAdmin.rules.load")}
               </Button>
             </Empty>
           ) : rules.length === 0 ? (
-            <p className="px-3 py-2 text-xs text-faint">{t("serverAdmin.rules.notFound")}</p>
+            <p className="px-3 py-2 text-xs text-faint">
+              {t("serverAdmin.rules.notFound")}
+            </p>
           ) : (
             <ScrollArea className="min-h-0 flex-1">
               <ul className="grid gap-0.5 p-1.5">
@@ -492,7 +538,9 @@ export function ServerPlayersPanel({
                     key={rule.key}
                     rule={rule}
                     disabled={disabled}
-                    onChange={(value) => void run({ type: "gamerule", key: rule.key, value })}
+                    onChange={(value) =>
+                      void run({ type: "gamerule", key: rule.key, value })
+                    }
                   />
                 ))}
               </ul>
