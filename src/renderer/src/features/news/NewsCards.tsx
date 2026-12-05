@@ -81,7 +81,7 @@ function KindChip({ card }: { card: NewsCard }) {
         <span className="truncate">{t(`news.kinds.${card.kind}`)}</span>
       </Hint>
       {card.version && (
-        <span className="shrink-0 font-mono font-normal tabular-nums text-faint">
+        <span className="shrink-0 font-normal tabular-nums text-faint">
           {card.version}
         </span>
       )}
@@ -185,7 +185,7 @@ function Cover({
             large ? "size-12" : "size-7",
           )}
         />
-        <span className="font-mono text-xs tabular-nums text-faint">
+        <span className="text-xs tabular-nums text-faint">
           {card.release.version}
         </span>
       </span>

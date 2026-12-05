@@ -347,7 +347,7 @@ function UnpublishedPanel({
                 >
                   {candidate.loader}
                 </span>
-                <span className="shrink-0 font-mono text-xs text-faint">
+                <span className="shrink-0 text-xs text-faint tabular-nums">
                   {candidate.mc}
                 </span>
                 <ChevronRight className="size-3.5 shrink-0 text-faint" />
@@ -459,7 +459,7 @@ function ModpackRow({
               >
                 {loader}
               </span>
-              <span className="shrink-0 font-mono">
+              <span className="shrink-0 tabular-nums">
                 {modpack.conf.version?.id}
               </span>
               <Hint

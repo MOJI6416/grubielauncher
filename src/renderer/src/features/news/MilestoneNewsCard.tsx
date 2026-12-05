@@ -37,7 +37,7 @@ export function MilestoneNewsCard({
               {release.title}
             </span>
           </Hint>
-          <span className="shrink-0 font-mono text-xs tabular-nums text-faint">
+          <span className="shrink-0 text-xs tabular-nums text-faint">
             {release.version}
           </span>
         </span>
