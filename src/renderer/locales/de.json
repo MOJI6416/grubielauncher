@@ -2545,7 +2545,7 @@
       "body": "Verloren gehen: {{kinds}}."
     },
     "repair": "Reparieren",
-    "repairHint": "Spieldateien fehlen – der Launcher lädt sie erneut herunter.",
+    "repairHint": "Spieldateien fehlen – sie werden neu geladen.",
     "integrityHint": "Lädt fehlende und beschädigte Spiel- und Mod-Dateien neu",
     "integrityBlocked": {
       "noAccount": "Wählen Sie ein Konto, um die Dateien zu prüfen.",

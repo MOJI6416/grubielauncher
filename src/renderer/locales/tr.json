@@ -2545,7 +2545,7 @@
       "body": "Kaybolacak: {{kinds}}."
     },
     "repair": "Onar",
-    "repairHint": "Oyun dosyaları eksik — başlatıcı onları yeniden indirecek.",
+    "repairHint": "Oyun dosyaları eksik — yeniden indirilecek.",
     "integrityHint": "Eksik ve bozuk oyun ve mod dosyalarını yeniden indirir",
     "integrityBlocked": {
       "noAccount": "Dosyaları denetlemek için bir hesap seçin.",

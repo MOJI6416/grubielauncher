@@ -2570,7 +2570,7 @@
       "body": "Será perdido: {{kinds}}."
     },
     "repair": "Reparar",
-    "repairHint": "Faltam arquivos do jogo — o launcher vai baixá-los de novo.",
+    "repairHint": "Faltam arquivos do jogo — serão baixados de novo.",
     "integrityHint": "Baixa de novo arquivos do jogo e de mods ausentes ou corrompidos",
     "integrityBlocked": {
       "noAccount": "Escolha uma conta para verificar os arquivos.",

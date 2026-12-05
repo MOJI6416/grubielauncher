@@ -2592,7 +2592,7 @@
       "body": "Przepadnie: {{kinds}}."
     },
     "repair": "Napraw",
-    "repairHint": "Brakuje plików gry — launcher pobierze je ponownie.",
+    "repairHint": "Brakuje plików gry — zostaną pobrane ponownie.",
     "integrityHint": "Pobiera ponownie brakujące i uszkodzone pliki gry i modów",
     "integrityBlocked": {
       "noAccount": "Wybierz konto, aby sprawdzić pliki.",

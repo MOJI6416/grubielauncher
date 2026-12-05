@@ -2545,7 +2545,7 @@
       "body": "Will be lost: {{kinds}}."
     },
     "repair": "Repair",
-    "repairHint": "Game files are missing — the launcher will download them again.",
+    "repairHint": "Game files are missing — they will download again.",
     "integrityHint": "Re-downloads missing and broken game and mod files",
     "integrityBlocked": {
       "noAccount": "Pick an account to check the files.",

@@ -373,7 +373,7 @@ export function ModpackBrowser({
             setLoader(value === "any" ? undefined : (value as Loader))
           }
         >
-          <SelectTrigger size="sm" className="w-40 shrink-0">
+          <SelectTrigger size="sm" className="min-w-40 shrink-0">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

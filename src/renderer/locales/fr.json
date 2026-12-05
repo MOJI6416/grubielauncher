@@ -2570,7 +2570,7 @@
       "body": "Sera perdu : {{kinds}}."
     },
     "repair": "Réparer",
-    "repairHint": "Des fichiers du jeu manquent — le launcher va les retélécharger.",
+    "repairHint": "Fichiers du jeu manquants — ils seront retéléchargés.",
     "integrityHint": "Retélécharge les fichiers du jeu et des mods manquants ou abîmés",
     "integrityBlocked": {
       "noAccount": "Choisissez un compte pour vérifier les fichiers.",
