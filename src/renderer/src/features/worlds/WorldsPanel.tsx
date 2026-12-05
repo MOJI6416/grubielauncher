@@ -111,7 +111,9 @@ export function Worlds({
   const [sort, setSort] = useState<WorldSort>("recent");
   const [chunksReturn] = useState(() => {
     const next = forwardRoute(getDefaultStore().get(historyAtom));
-    return next?.name === "chunks" && version && next.id === instanceKey(version)
+    return next?.name === "chunks" &&
+      version &&
+      next.id === instanceKey(version)
       ? next.world
       : null;
   });
@@ -325,7 +327,11 @@ export function Worlds({
         }
       } catch (error) {
         showFailureToast(t("worlds.importError"), error, {
-          channels: ["file:download", "worlds:import", "modManager:getVersions"],
+          channels: [
+            "file:download",
+            "worlds:import",
+            "modManager:getVersions",
+          ],
         });
       } finally {
         setCatalogBusy(null);
@@ -709,7 +715,7 @@ export function Worlds({
           <Button
             variant="ghost"
             size="sm"
-            className="min-w-0 flex-1 justify-start px-2 text-muted-foreground"
+            className="min-w-0 flex-auto justify-start px-2 text-muted-foreground"
             disabled={isImporting || Boolean(importBlockedReason)}
             onClick={() => void handleImport()}
           >
@@ -723,7 +729,7 @@ export function Worlds({
             variant="ghost"
             size="sm"
             className={cn(
-              "min-w-0 flex-1 justify-start px-2 text-muted-foreground",
+              "min-w-0 flex-auto justify-start px-2 text-muted-foreground",
               catalogOpen && "bg-row-selected text-foreground",
             )}
             disabled={Boolean(importBlockedReason)}
@@ -754,9 +760,7 @@ export function Worlds({
       </div>
 
       {catalogOpen ? (
-        <div className="min-h-0 rounded-xl bg-surface-2 p-3">
-          {catalogNode}
-        </div>
+        <div className="min-h-0 rounded-xl bg-surface-2 p-3">{catalogNode}</div>
       ) : selectedWorld ? (
         <WorldDetail
           key={selectedWorld.path}
