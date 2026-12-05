@@ -49,7 +49,7 @@ export function ArchiveSourceForm({
         {t("modpack.archive.pickFile")}
       </Button>
 
-      <div className="flex items-center gap-2 text-3xs tracking-[0.08em] text-faint uppercase">
+      <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <span className="h-px flex-1 bg-border" />
         {t("modpack.archive.orUrl")}
         <span className="h-px flex-1 bg-border" />

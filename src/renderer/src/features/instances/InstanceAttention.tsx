@@ -197,7 +197,8 @@ export function InstanceAttention({
               <Row
                 key={kind}
                 tone="warning"
-                title={t("versions.overview.modpackUpdate", handlers.modpackUpdate)}
+                title={t("versions.overview.modpackUpdate")}
+                detail={`${handlers.modpackUpdate.from} → ${handlers.modpackUpdate.to}`}
               >
                 <Button
                   type="button"
@@ -218,9 +219,8 @@ export function InstanceAttention({
                 tone="warning"
                 title={t("versions.overview.loaderUpdate", {
                   loader: handlers.loaderUpdate.loader,
-                  from: handlers.loaderUpdate.from ?? "—",
-                  to: handlers.loaderUpdate.to,
                 })}
+                detail={`${handlers.loaderUpdate.from ?? "—"} → ${handlers.loaderUpdate.to}`}
               >
                 <Button
                   type="button"

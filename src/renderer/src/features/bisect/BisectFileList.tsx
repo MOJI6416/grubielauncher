@@ -161,7 +161,7 @@ export function BisectFileList({
                   </Hint>
 
                   {item.note && (
-                    <span className="shrink-0 text-3xs whitespace-nowrap text-faint">
+                    <span className="shrink-0 text-xs whitespace-nowrap text-faint">
                       {item.note}
                     </span>
                   )}

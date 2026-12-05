@@ -49,6 +49,7 @@ import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { installedOptiFine } from "./OptiFineSettingsRow";
 import { useOptiFineBuilds, useOptiFineStored } from "./useOptiFineBuilds";
 import { optifineErrorKey, pickOptiFineFile } from "./optifineActions";
+import { SubViewHeader } from "@renderer/features/settings/SettingsPrimitives";
 
 const api = window.api;
 
@@ -350,24 +351,11 @@ export function OptiFinePanel({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
-      <div className="flex h-7 shrink-0 items-center gap-2">
-        <Gauge className="size-3.5 shrink-0 text-faint" />
-        <Hint content={t("optifine.title")} variant="text" truncatedOnly>
-          <span className="min-w-0 flex-1 truncate text-2xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-            {t("optifine.title")}
-          </span>
-        </Hint>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="h-6 px-2 text-2xs text-faint"
-          onClick={onClose}
-        >
-          <X />
-          {t("common.close")}
-        </Button>
-      </div>
+      <SubViewHeader
+        parent={t("shell.tabs.settings")}
+        title={t("optifine.title")}
+        onBack={onClose}
+      />
 
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,300px)_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-3">
         <PickerList

@@ -12,7 +12,6 @@ import {
   Replace,
   Trash2,
   Undo2,
-  X,
   type IconComponent,
 } from "@/components/icons";
 import type { IJarMod } from "@/types/IVersion";
@@ -30,6 +29,7 @@ import { SectionCard } from "./SectionCard";
 import { bumpInstanceDataRevision } from "./instanceRevision";
 import { moveJarMod, setJarModEnabled, withoutJarMod } from "./jarMods";
 import { Empty, EmptyDescription, EmptyMedia } from "@/components/ui/empty";
+import { SubViewHeader } from "@renderer/features/settings/SettingsPrimitives";
 
 const api = window.api;
 
@@ -223,24 +223,11 @@ export function JarModsPanel({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
-      <div className="flex h-7 shrink-0 items-center gap-2">
-        <FileArchive className="size-3.5 shrink-0 text-faint" />
-        <Hint content={t("jarMods.title")} variant="text" truncatedOnly>
-          <span className="min-w-0 flex-1 truncate text-2xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-            {t("jarMods.title")}
-          </span>
-        </Hint>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="h-6 px-2 text-2xs text-faint"
-          onClick={onClose}
-        >
-          <X />
-          {t("common.close")}
-        </Button>
-      </div>
+      <SubViewHeader
+        parent={t("shell.tabs.settings")}
+        title={t("jarMods.title")}
+        onBack={onClose}
+      />
 
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,320px)] grid-rows-[minmax(0,1fr)] gap-3">
         <SectionCard

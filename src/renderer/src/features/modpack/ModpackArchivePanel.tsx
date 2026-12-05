@@ -116,7 +116,7 @@ export function ModpackArchivePanel(props: ModpackPanelProps) {
                 {currentLabel}
               </span>
             </Hint>
-            <span className="flex h-5 shrink-0 items-center rounded-md border border-success/30 bg-success/12 px-1.5 text-3xs font-medium whitespace-nowrap text-success">
+            <span className="flex h-5 shrink-0 items-center rounded-md border border-success/30 bg-success/12 px-1.5 text-xs font-medium whitespace-nowrap text-success">
               {t("modpack.current")}
             </span>
           </div>

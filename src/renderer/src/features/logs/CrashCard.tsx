@@ -4,6 +4,7 @@ import { CircleCheck, HelpCircle, TriangleAlert } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Hint } from "@renderer/components/Hint";
+import { CrashFixes } from "./CrashFixes";
 import { ExitCodeInfo } from "./runs";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 
@@ -16,7 +17,8 @@ export function CrashCard({
   exit,
   culprits,
   actions,
-  fixes,
+  versionName,
+  ruleId = null,
 }: {
   tone: CrashTone;
   title: string;
@@ -24,7 +26,8 @@ export function CrashCard({
   exit: { code: number | null; info: ExitCodeInfo } | null;
   culprits: string[];
   actions: ReactNode;
-  fixes?: ReactNode;
+  versionName: string | null | undefined;
+  ruleId?: string | null;
 }) {
   const { t } = useTranslation();
   const redact = useRedact();
@@ -37,14 +40,7 @@ export function CrashCard({
         : CircleCheck;
 
   return (
-    <div
-      className={cn(
-        "flex shrink-0 flex-col gap-2 rounded-xl border p-3",
-        tone === "crash" && "border-destructive/40 bg-card",
-        tone === "unknown" && "border-warning/40 bg-card",
-        tone === "clean" && "border-border bg-card",
-      )}
-    >
+    <div className="flex shrink-0 flex-col gap-3 rounded-xl bg-surface-2 p-4">
       <div className="flex min-w-0 items-start gap-2.5">
         <Icon
           className={cn(
@@ -81,10 +77,10 @@ export function CrashCard({
             <Hint content={`${t("logs.exitCode")} ${exit.code}`}>
               <Badge
                 variant="outline"
-                className="shrink-0 gap-1 whitespace-nowrap text-3xs font-normal text-muted-foreground"
+                className="shrink-0 gap-1 whitespace-nowrap text-xs font-normal text-muted-foreground"
               >
                 {t(`logs.exit.${exit.info.verdict}`)}
-                <span className="font-mono text-faint">
+                <span className="text-faint tabular-nums">
                   {exit.info.hex ?? exit.code}
                 </span>
               </Badge>
@@ -100,7 +96,7 @@ export function CrashCard({
                 <Badge
                   key={culprit}
                   variant="outline"
-                  className="max-w-full min-w-0 border-destructive/40 font-mono text-3xs font-normal"
+                  className="max-w-full min-w-0 border-destructive/40 font-mono text-xs font-normal"
                 >
                   <Hint content={culprit} variant="text" truncatedOnly>
                     <span className="min-w-0 truncate">{culprit}</span>
@@ -114,7 +110,11 @@ export function CrashCard({
         <div className="flex shrink-0 items-center gap-1.5">{actions}</div>
       </div>
 
-      {fixes}
+      <CrashFixes
+        versionName={versionName}
+        ruleId={ruleId}
+        culprits={culprits}
+      />
     </div>
   );
 }

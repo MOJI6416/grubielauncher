@@ -14,7 +14,6 @@ import {
   ScrollText,
   Sparkles,
   TriangleAlert,
-  X,
   type IconComponent,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -44,6 +43,7 @@ import {
   type TranslationChipId,
   type TranslationOverview,
 } from "./useModTranslationStatus";
+import { SubViewHeader } from "@renderer/features/settings/SettingsPrimitives";
 
 const api = window.api;
 
@@ -181,24 +181,11 @@ export function ModTranslationPanel({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
-      <div className="flex h-7 shrink-0 items-center gap-2">
-        <Languages className="size-3.5 shrink-0 text-faint" />
-        <Hint content={t("modTranslations.panel.title")} variant="text" truncatedOnly>
-          <span className="min-w-0 flex-1 truncate text-2xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-            {t("modTranslations.panel.title")}
-          </span>
-        </Hint>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="h-6 px-2 text-2xs text-faint"
-          onClick={onClose}
-        >
-          <X />
-          {t("common.close")}
-        </Button>
-      </div>
+      <SubViewHeader
+        parent={t("shell.tabs.settings")}
+        title={t("modTranslations.panel.title")}
+        onBack={onClose}
+      />
 
       <div className="flex h-11 shrink-0 items-center gap-2.5 rounded-xl border border-border bg-card pr-2 pl-3.5">
         <OverviewIcon overview={overview} locked={!!lockedReason} enabled={enabled} />
@@ -430,7 +417,7 @@ export function ModTranslationPanel({
                     <span className="min-w-0 flex-1 truncate text-sm">{item.title}</span>
                   </Hint>
                   {item.format && (
-                    <span className="shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 text-3xs text-muted-foreground">
+                    <span className="shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 text-xs text-muted-foreground">
                       {FORMAT_LABELS[item.format]}
                     </span>
                   )}

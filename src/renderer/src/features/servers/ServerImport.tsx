@@ -8,12 +8,13 @@ import {
   readSelectionGesture,
 } from "@renderer/utilities/rangeSelection";
 import { useAtomValue } from "jotai";
-import { Download, Server as ServerIcon } from "@/components/icons";
+import { Server as ServerIcon } from "@/components/icons";
 import { IServer } from "@/types/ServersList";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -117,20 +118,20 @@ export function ServerImport({
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent
+        framed
         aria-describedby={undefined}
-        className="overflow-hidden p-0 sm:max-w-md"
+        className="max-h-[85vh] sm:max-w-md"
       >
-        <DialogHeader className="border-b px-5 py-4 pr-12">
-          <DialogTitle className="flex items-center gap-2 text-base">
-            <Download className="size-4" />
-            {t("servers.importTitle")}
-          </DialogTitle>
+        <DialogHeader>
+          <DialogTitle>{t("servers.importTitle")}</DialogTitle>
         </DialogHeader>
+
+        <DialogBody className="-mx-2">
 
         {candidates === null ? (
           <div
             aria-busy
-            className="flex flex-col gap-1 px-3 py-2 [&_[data-slot=skeleton]]:bg-surface-1"
+            className="flex flex-col gap-1 [&_[data-slot=skeleton]]:bg-surface-1"
           >
             {[0, 1, 2, 3].map((row) => (
               <div
@@ -159,7 +160,7 @@ export function ServerImport({
           </Empty>
         ) : (
           <ScrollArea className="max-h-72">
-            <div className="flex flex-col gap-1 px-3 py-2">
+            <div className="flex flex-col gap-1">
               {candidates.map((entry) => (
                 <label
                   key={entry.key}
@@ -187,13 +188,13 @@ export function ServerImport({
                       variant="text"
                       truncatedOnly
                     >
-                      <span className="block truncate font-mono text-2xs text-faint">
+                      <span className="block truncate text-xs text-muted-foreground">
                         {redact.value(entry.server.ip)}
                       </span>
                     </Hint>
                   </span>
                   <Hint content={entry.instance} variant="text" truncatedOnly>
-                    <span className="max-w-28 shrink-0 truncate text-2xs text-muted-foreground">
+                    <span className="max-w-28 shrink-0 truncate text-xs text-muted-foreground">
                       {entry.instance}
                     </span>
                   </Hint>
@@ -203,17 +204,18 @@ export function ServerImport({
           </ScrollArea>
         )}
 
-        <DialogFooter className="m-0 items-center border-t bg-surface-1 px-5 py-3">
+        </DialogBody>
+
+        <DialogFooter className="items-center">
           {candidates?.length && !chosen.length ? (
-            <p className="mr-auto text-2xs text-faint">
+            <p className="mr-auto text-xs text-muted-foreground">
               {t("servers.importPick")}
             </p>
           ) : null}
-          <Button variant="ghost" size="sm" onClick={onClose}>
+          <Button variant="outline" onClick={onClose}>
             {t("common.cancel")}
           </Button>
           <Button
-            size="sm"
             disabled={!chosen.length}
             onClick={() =>
               onImport(
@@ -226,7 +228,6 @@ export function ServerImport({
               )
             }
           >
-            <Download className="size-3.5" />
             {t("servers.importAction", { count: chosen.length })}
           </Button>
         </DialogFooter>

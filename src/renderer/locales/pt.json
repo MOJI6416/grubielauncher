@@ -2883,8 +2883,8 @@
     "overview": {
       "attention": "Requer atenção",
       "details": "Detalhes",
-      "modpackUpdate": "Atualização do modpack: {{from}} → {{to}}",
-      "loaderUpdate": "Atualização do {{loader}}: {{from}} → {{to}}",
+      "modpackUpdate": "Atualização do modpack",
+      "loaderUpdate": "Atualização do {{loader}}",
       "modUpdates_one": "{{count}} mod pode ser atualizado",
       "modUpdates_many": "{{count}} mods podem ser atualizados",
       "modUpdates_other": "{{count}} mods podem ser atualizados",
@@ -7677,8 +7677,7 @@
       "announcements": "Avisos",
       "noAnnouncements": "Ainda não há avisos",
       "remove": "Excluir aviso",
-      "removeTitle": "Excluir este aviso?",
-      "removeText": "Os jogadores do modpack não vão mais vê-lo."
+      "removeTitle": "Excluir este aviso?"
     },
     "errors": {
       "invalidServer": "Informe um endereço como play.example.com ou play.example.com:25565.",

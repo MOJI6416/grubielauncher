@@ -2899,8 +2899,8 @@
     "overview": {
       "attention": "Требует внимания",
       "details": "Подробнее",
-      "modpackUpdate": "Обновление модпака: {{from}} → {{to}}",
-      "loaderUpdate": "Обновление {{loader}}: {{from}} → {{to}}",
+      "modpackUpdate": "Обновление модпака",
+      "loaderUpdate": "Обновление {{loader}}",
       "modUpdates_one": "{{count}} мод можно обновить",
       "modUpdates_few": "{{count}} мода можно обновить",
       "modUpdates_many": "{{count}} модов можно обновить",
@@ -7740,8 +7740,7 @@
       "announcements": "Объявления",
       "noAnnouncements": "Объявлений пока нет",
       "remove": "Удалить объявление",
-      "removeTitle": "Удалить объявление?",
-      "removeText": "Игроки сборки его больше не увидят."
+      "removeTitle": "Удалить объявление?"
     },
     "errors": {
       "invalidServer": "Укажите адрес вида play.example.com или play.example.com:25565.",

@@ -14,7 +14,6 @@ import {
   ShieldCheck,
   TriangleAlert,
   Undo2,
-  X,
   type IconComponent,
 } from "@/components/icons";
 import type { LoaderVersion } from "@/types/VersionsService";
@@ -38,6 +37,7 @@ import {
   resolveLoaderChangeBlock,
 } from "./loaderUpdate";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
+import { SubViewHeader } from "@renderer/features/settings/SettingsPrimitives";
 
 type LoaderBlockInput = Omit<
   Parameters<typeof resolveLoaderChangeBlock>[0],
@@ -300,24 +300,11 @@ export function LoaderVersionPanel({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
-      <div className="flex h-7 shrink-0 items-center gap-2">
-        <Layers className="size-3.5 shrink-0 text-faint" />
-        <Hint content={t("versions.loaderVersion")} variant="text" truncatedOnly>
-          <span className="min-w-0 flex-1 truncate text-2xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-            {t("versions.loaderVersion")}
-          </span>
-        </Hint>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="h-6 px-2 text-2xs text-faint"
-          onClick={onClose}
-        >
-          <X />
-          {t("common.close")}
-        </Button>
-      </div>
+      <SubViewHeader
+        parent={t("shell.tabs.settings")}
+        title={t("versions.loaderVersion")}
+        onBack={onClose}
+      />
 
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,300px)_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-3">
         <PickerList
@@ -406,7 +393,7 @@ export function LoaderVersionPanel({
               {selected && (
                 <span
                   className={cn(
-                    "flex h-5 shrink-0 items-center rounded-md border px-1.5 text-3xs font-medium whitespace-nowrap",
+                    "flex h-5 shrink-0 items-center rounded-md border px-1.5 text-xs font-medium whitespace-nowrap",
                     DIRECTION_TONE[selected.direction],
                   )}
                 >
@@ -448,7 +435,7 @@ export function LoaderVersionPanel({
                 key={step}
                 className="flex min-w-0 items-center gap-2 rounded-lg border border-border bg-surface-2 px-2.5 py-2 text-2xs text-muted-foreground"
               >
-                <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-surface-3 font-mono text-3xs text-foreground tabular-nums">
+                <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-surface-3 font-mono text-xs text-foreground tabular-nums">
                   {index + 1}
                 </span>
                 <Hint
@@ -468,7 +455,7 @@ export function LoaderVersionPanel({
             <header className="flex h-8 shrink-0 items-center gap-2 border-b border-border px-3">
               <ListChecks className="size-3.5 shrink-0 text-faint" />
               <Hint content={t("loaderUpdate.requirements.title")} variant="text" truncatedOnly>
-                <span className="min-w-0 flex-1 truncate text-2xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
+                <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
                   {t("loaderUpdate.requirements.title")}
                 </span>
               </Hint>

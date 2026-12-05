@@ -297,7 +297,7 @@ export function InstanceHeader({
   );
 
   return (
-    <section className="group/banner relative flex h-36 shrink-0 overflow-hidden rounded-xl bg-surface-2">
+    <section className="group/banner relative flex h-32 shrink-0 overflow-hidden rounded-xl bg-surface-2">
       {picture && (
         <>
           <img

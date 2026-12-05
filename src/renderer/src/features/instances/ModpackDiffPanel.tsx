@@ -33,7 +33,7 @@ function Bucket({
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex items-center gap-1.5 text-2xs font-medium tracking-wide uppercase">
+      <div className="flex items-center gap-1.5 text-xs font-medium">
         <Icon className={`size-3 ${tone}`} />
         <span className={tone}>{label}</span>
         <span className="font-mono text-faint">{entries.length}</span>
@@ -49,7 +49,7 @@ function Bucket({
               <span className="truncate text-foreground">{entry.title}</span>
             </Hint>
             {entry.fromVersion && entry.toVersion && (
-              <span className="shrink-0 font-mono text-3xs text-faint">
+              <span className="shrink-0 font-mono text-xs text-faint">
                 {entry.fromVersion} → {entry.toVersion}
               </span>
             )}

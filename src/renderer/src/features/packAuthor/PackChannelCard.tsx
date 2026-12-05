@@ -93,7 +93,7 @@ export function PackChannelCard({
         action={
           <span className="flex shrink-0 items-center gap-1">
             {isNew && (
-              <span className="flex h-5 items-center rounded-md bg-info/12 px-1.5 text-3xs font-medium whitespace-nowrap text-info">
+              <span className="flex h-5 items-center rounded-md bg-info/12 px-1.5 text-xs font-medium whitespace-nowrap text-info">
                 {t("packAuthor.channel.new")}
               </span>
             )}
@@ -176,7 +176,7 @@ export function PackChannelCard({
 
         {latest ? (
           <div className="flex min-w-0 items-start gap-2">
-            <span className="shrink-0 pt-px text-3xs whitespace-nowrap text-faint tabular-nums">
+            <span className="shrink-0 pt-px text-xs whitespace-nowrap text-faint tabular-nums">
               {formatDay(new Date(latest.createdAt))}
             </span>
             <Hint content={latest.text} variant="text" truncatedOnly>

@@ -2858,8 +2858,8 @@
     "overview": {
       "attention": "İlgilenmen gerekenler",
       "details": "Ayrıntılar",
-      "modpackUpdate": "Mod paketi güncellemesi: {{from}} → {{to}}",
-      "loaderUpdate": "{{loader}} güncellemesi: {{from}} → {{to}}",
+      "modpackUpdate": "Mod paketi güncellemesi",
+      "loaderUpdate": "{{loader}} güncellemesi",
       "modUpdates_one": "{{count}} mod güncellenebilir",
       "modUpdates_other": "{{count}} mod güncellenebilir",
       "show": "Göster",
@@ -7597,8 +7597,7 @@
       "announcements": "Duyurular",
       "noAnnouncements": "Henüz duyuru yok",
       "remove": "Duyuruyu sil",
-      "removeTitle": "Bu duyuru silinsin mi?",
-      "removeText": "Mod paketinin oyuncuları artık onu görmeyecek."
+      "removeTitle": "Bu duyuru silinsin mi?"
     },
     "errors": {
       "invalidServer": "play.example.com veya play.example.com:25565 gibi bir adres girin.",

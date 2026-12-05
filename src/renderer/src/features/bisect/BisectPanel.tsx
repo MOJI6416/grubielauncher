@@ -349,7 +349,7 @@ function SetupView({
         <BisectFileList
           header={
             <>
-              <span className="shrink-0 text-2xs font-semibold tracking-[0.08em] text-faint uppercase">
+              <span className="shrink-0 text-sm font-medium text-foreground">
                 {t("bisect.setup.keepTitle")}
               </span>
               <Hint content={t("bisect.setup.keepHint")} variant="text" truncatedOnly>

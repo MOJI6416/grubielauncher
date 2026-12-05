@@ -163,7 +163,7 @@ export function InstanceResourcesView({ sessions }: { sessions: IVersionSession[
 
   if (measured.length === 0) {
     return (
-      <Empty className="min-h-0 flex-1 border border-dashed border-border bg-card">
+      <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <Gauge />

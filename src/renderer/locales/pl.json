@@ -2905,8 +2905,8 @@
     "overview": {
       "attention": "Wymaga uwagi",
       "details": "Szczegóły",
-      "modpackUpdate": "Aktualizacja modpacka: {{from}} → {{to}}",
-      "loaderUpdate": "Aktualizacja {{loader}}: {{from}} → {{to}}",
+      "modpackUpdate": "Aktualizacja modpacka",
+      "loaderUpdate": "Aktualizacja {{loader}}",
       "modUpdates_one": "{{count}} mod można zaktualizować",
       "modUpdates_few": "{{count}} mody można zaktualizować",
       "modUpdates_many": "{{count}} modów można zaktualizować",
@@ -7762,8 +7762,7 @@
       "announcements": "Ogłoszenia",
       "noAnnouncements": "Na razie brak ogłoszeń",
       "remove": "Usuń ogłoszenie",
-      "removeTitle": "Usunąć to ogłoszenie?",
-      "removeText": "Gracze modpacka już go nie zobaczą."
+      "removeTitle": "Usunąć to ogłoszenie?"
     },
     "errors": {
       "invalidServer": "Podaj adres w stylu play.example.com lub play.example.com:25565.",

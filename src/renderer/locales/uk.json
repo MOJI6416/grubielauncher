@@ -2899,8 +2899,8 @@
     "overview": {
       "attention": "Потребує уваги",
       "details": "Докладніше",
-      "modpackUpdate": "Оновлення модпака: {{from}} → {{to}}",
-      "loaderUpdate": "Оновлення {{loader}}: {{from}} → {{to}}",
+      "modpackUpdate": "Оновлення модпака",
+      "loaderUpdate": "Оновлення {{loader}}",
       "modUpdates_one": "{{count}} мод можна оновити",
       "modUpdates_few": "{{count}} моди можна оновити",
       "modUpdates_many": "{{count}} модів можна оновити",
@@ -7740,8 +7740,7 @@
       "announcements": "Оголошення",
       "noAnnouncements": "Оголошень поки немає",
       "remove": "Видалити оголошення",
-      "removeTitle": "Видалити оголошення?",
-      "removeText": "Гравці збірки більше його не побачать."
+      "removeTitle": "Видалити оголошення?"
     },
     "errors": {
       "invalidServer": "Вкажіть адресу виду play.example.com або play.example.com:25565.",

@@ -222,7 +222,7 @@ export function DeleteVersion({
         </DialogHeader>
 
         <div className="space-y-3">
-          <div className="min-w-0 rounded-md border bg-card px-3 py-2">
+          <div className="min-w-0 rounded-lg bg-surface-2 px-3 py-2">
             <p className="text-xs text-muted-foreground">
               {t("versions.version")}
             </p>
@@ -346,7 +346,7 @@ export function DeleteVersion({
         <DialogFooter>
           <Button
             ref={cancelRef}
-            variant="secondary"
+            variant="outline"
             disabled={isLoading}
             onClick={() => close()}
           >

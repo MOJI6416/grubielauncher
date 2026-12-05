@@ -80,7 +80,7 @@ function Chip({
   return (
     <span
       className={cn(
-        "flex h-5 shrink-0 items-center rounded-md border px-1.5 text-3xs font-medium whitespace-nowrap",
+        "flex h-5 shrink-0 items-center rounded-md border px-1.5 text-xs font-medium whitespace-nowrap",
         tone === "success" && "border-success/30 bg-success/12 text-success",
         tone === "warning" && "border-warning/30 bg-warning/12 text-warning",
         tone === "muted" && "border-border bg-surface-3 text-muted-foreground",
@@ -98,7 +98,7 @@ function Stat({ label, value }: { label: string; value: string | null }) {
         <p className="truncate font-mono text-xs font-medium tabular-nums">
           {value ?? "—"}
         </p>
-        <p className="truncate text-3xs text-faint">{label}</p>
+        <p className="truncate text-xs text-faint">{label}</p>
       </div>
     </Hint>
   );
@@ -642,7 +642,7 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
                         {relationChip(row)}
                         {typeChip(row.version)}
                         {!row.sameGame && (
-                          <span className="shrink-0 font-mono text-3xs text-faint">
+                          <span className="shrink-0 font-mono text-xs text-faint">
                             {row.version.gameVersions?.[0]}
                           </span>
                         )}

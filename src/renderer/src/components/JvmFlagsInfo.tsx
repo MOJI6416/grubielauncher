@@ -56,7 +56,7 @@ export function JvmFlagsInfo({
 
           {GROUPS.map((group) => (
             <section key={group.id} className="mt-3">
-              <h4 className="text-2xs font-medium tracking-wide text-faint uppercase">
+              <h4 className="text-sm font-medium text-foreground">
                 {t(`jvmFlags.groups.${group.id}`)}
               </h4>
               <dl className="mt-1.5 grid gap-2">

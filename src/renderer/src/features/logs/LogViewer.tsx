@@ -283,7 +283,7 @@ export function LogViewer({
 
           {search.trim().length > 0 && (
             <div className="absolute top-1/2 right-1 flex -translate-y-1/2 items-center gap-0.5">
-              <span className="font-mono text-3xs tabular-nums text-faint">
+              <span className="font-mono text-xs tabular-nums text-faint">
                 {total === 0
                   ? t("logs.noMatches")
                   : `${cursor + 1 || 1}/${total}`}
@@ -412,7 +412,7 @@ export function LogViewer({
         ))}
 
         <div className="ml-auto flex shrink-0 items-center gap-1">
-          <span className="font-mono text-3xs tabular-nums text-faint">
+          <span className="font-mono text-xs tabular-nums text-faint">
             {truncated
               ? t("logs.truncated")
               : t("logs.shownLines", { count: view.entries.length })}
@@ -423,7 +423,7 @@ export function LogViewer({
               <Button
                 size="sm"
                 variant="ghost"
-                className="h-6 gap-1 px-1.5 text-3xs text-destructive"
+                className="h-6 gap-1 px-1.5 text-xs text-destructive"
                 onClick={() => {
                   const target = nextProblem(problems, problemCursor, 1);
                   if (target < 0) return;
@@ -567,7 +567,7 @@ export function LogViewer({
                             </span>
                           )}
                           {entry.repeat > 1 && (
-                            <span className="mr-1.5 rounded-sm bg-surface-3 px-1 text-3xs text-muted-foreground tabular-nums">
+                            <span className="mr-1.5 rounded-sm bg-surface-3 px-1 text-xs text-muted-foreground tabular-nums">
                               ×{entry.repeat}
                             </span>
                           )}
@@ -600,7 +600,7 @@ export function LogViewer({
                                 new Set(current).add(entry.id),
                               )
                             }
-                            className="mt-0.5 text-3xs text-faint transition-colors hover:text-muted-foreground"
+                            className="mt-0.5 text-xs text-faint transition-colors hover:text-muted-foreground"
                           >
                             {t("logs.expand", { count: entry.extra.length })}
                           </button>

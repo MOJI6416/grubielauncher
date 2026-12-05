@@ -741,7 +741,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                       className="group flex min-w-0 items-center gap-2 rounded-lg border px-2.5 py-1 text-left transition-colors hover:bg-row-hover"
                     >
                       <span className="min-w-0 flex-1">
-                        <span className="block text-3xs text-faint">
+                        <span className="block text-xs text-faint">
                           {entry.label}
                         </span>
                         <Hint
@@ -773,7 +773,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                     className="group flex min-w-0 items-center gap-2 rounded-lg border px-2.5 py-1 text-left transition-colors hover:bg-row-hover disabled:pointer-events-none disabled:opacity-60"
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block text-3xs text-faint">
+                      <span className="block text-xs text-faint">
                         {t("serverManager.addressFriends")}
                       </span>
                       <Hint
@@ -812,7 +812,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                       <Radio className="size-3 shrink-0 text-faint" />
                     )}
                   </button>
-                  <p className="text-3xs text-faint">
+                  <p className="text-xs text-faint">
                     {t("serverManager.shareHint")}
                   </p>
                 </div>

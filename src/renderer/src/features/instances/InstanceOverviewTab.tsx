@@ -342,8 +342,8 @@ function ActivityPanel({
                 day.seconds === 0
                   ? "bg-surface-3"
                   : day.day === todayKey
-                    ? "bg-muted-foreground"
-                    : "bg-chart-2/70",
+                    ? "bg-foreground"
+                    : "bg-muted-foreground/60",
               )}
               style={{
                 height: `${Math.max(4, (day.seconds / peak) * 100)}%`,
@@ -372,7 +372,7 @@ function ShotThumb({
         type="button"
         aria-label={label}
         onClick={onOpen}
-        className="relative aspect-video min-w-0 flex-1 overflow-hidden rounded-lg bg-surface-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        className="relative aspect-video min-w-0 overflow-hidden rounded-lg bg-surface-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       >
         {url ? (
           <img
@@ -413,7 +413,7 @@ function ScreenshotStrip({
     <Panel
       title={t("versions.screenshots.title")}
       className="shrink-0"
-      bodyClassName="flex gap-2 px-4 pb-4"
+      bodyClassName="grid grid-cols-3 gap-2 px-4 pb-4"
       action={
         <Button
           type="button"
@@ -430,10 +430,7 @@ function ScreenshotStrip({
     >
       {screenshots === null
         ? [0, 1, 2].map((index) => (
-            <Skeleton
-              key={index}
-              className="aspect-video min-w-0 flex-1 rounded-lg"
-            />
+            <Skeleton key={index} className="aspect-video min-w-0 rounded-lg" />
           ))
         : screenshots.map((shot) => (
             <ShotThumb

@@ -252,7 +252,7 @@ export function InstanceStatisticsPanel({
     return (
       <div className="flex h-full min-h-0 flex-col gap-3">
         {authorCode && viewSwitch}
-        <Empty className="min-h-0 flex-1 border border-dashed border-border bg-card">
+        <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               {loadFailed ? <TriangleAlert /> : <Activity />}

@@ -51,7 +51,7 @@ type PlayersTab = "online" | "operators" | "bans";
 function Initials({ name }: { name: string }) {
   return (
     <Avatar className="size-6 shrink-0">
-      <AvatarFallback className="text-3xs">
+      <AvatarFallback className="text-xs">
         {name ? name.slice(0, 2).toUpperCase() : <UserRound className="size-3" />}
       </AvatarFallback>
     </Avatar>

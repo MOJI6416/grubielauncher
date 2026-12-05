@@ -99,7 +99,7 @@ function BuildRow({
             {label}
           </span>
           {isCurrent && (
-            <span className="flex h-4 items-center rounded bg-surface-3 px-1 text-4xs font-medium whitespace-nowrap text-muted-foreground uppercase">
+            <span className="flex h-5 items-center rounded-md bg-surface-3 px-1.5 text-xs whitespace-nowrap text-muted-foreground">
               {t("packAuthor.analytics.current")}
             </span>
           )}
@@ -307,7 +307,7 @@ export function PackAnalyticsView({ code }: { code: string }) {
   const isFailed = query.isError || isOffline;
 
   return (
-    <Empty className="min-h-0 flex-1 border border-dashed border-border bg-card">
+    <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           {isFailed ? <TriangleAlert /> : <Users />}

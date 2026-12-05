@@ -34,7 +34,6 @@ import {
   HardDriveDownload,
   Loader2,
   RotateCcw,
-  ServerCog,
   TriangleAlert,
 } from "@/components/icons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -436,18 +435,9 @@ export function CreateServer({
           if (isLoading) event.preventDefault();
         }}
       >
-        <DialogHeader className="min-w-0 gap-1.5">
-          <DialogTitle className="flex min-w-0 items-center gap-2">
-            <ServerCog className="size-5 shrink-0" />
-            <Hint
-              content={t("versions.createingServer")}
-              variant="text"
-              truncatedOnly
-            >
-              <span className="truncate">{t("versions.createingServer")}</span>
-            </Hint>
-          </DialogTitle>
-          <DialogDescription className="text-xs leading-snug">
+        <DialogHeader className="min-w-0">
+          <DialogTitle>{t("versions.createingServer")}</DialogTitle>
+          <DialogDescription>
             {step === "confirm"
               ? t("versions.serverSetup.confirmLead")
               : t("versions.serverSetup.description")}
@@ -586,7 +576,7 @@ export function CreateServer({
           {step === "confirm" ? (
             <>
               <Button
-                variant="secondary"
+                variant="outline"
                 disabled={isLoading}
                 onClick={() => setStep("setup")}
               >
@@ -608,7 +598,7 @@ export function CreateServer({
           ) : (
             <>
               <Button
-                variant="secondary"
+                variant="outline"
                 disabled={isLoading}
                 onClick={() => close()}
               >

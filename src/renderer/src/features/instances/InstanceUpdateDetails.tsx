@@ -1,12 +1,11 @@
 import { useTranslation } from "react-i18next";
-import { CloudDownload, PackageCheck, X } from "@/components/icons";
-import { Button } from "@/components/ui/button";
+import { PackageCheck } from "@/components/icons";
 import { isEmptyDiff } from "@/shared/modpackDiff";
 import { getLoaderInfo } from "@renderer/components/Loaders";
 import { ModpackDiffPanel } from "./ModpackDiffPanel";
 import { UpdateSummary, invertUpdateSummary } from "./updateSummary";
-import { Hint } from "@renderer/components/Hint";
 import { Empty, EmptyDescription, EmptyMedia } from "@/components/ui/empty";
+import { SubViewHeader } from "@renderer/features/settings/SettingsPrimitives";
 
 export function InstanceUpdateDetails({
   summary: incoming,
@@ -22,36 +21,15 @@ export function InstanceUpdateDetails({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
-      <div className="flex h-7 shrink-0 items-center gap-2">
-        <CloudDownload className="size-3.5 shrink-0 text-warning" />
-        <Hint
-          content={t(
+      <SubViewHeader
+        parent={t("shell.tabs.overview")}
+        title={t(
             isDownloaded
               ? "versions.update.sectionTitle"
               : "versions.update.publishSectionTitle",
           )}
-          variant="text"
-          truncatedOnly
-        >
-          <span className="min-w-0 flex-1 truncate text-2xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-            {t(
-              isDownloaded
-                ? "versions.update.sectionTitle"
-                : "versions.update.publishSectionTitle",
-            )}
-          </span>
-        </Hint>
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="h-6 px-2 text-2xs text-faint"
-          onClick={onClose}
-        >
-          <X />
-          {t("common.close")}
-        </Button>
-      </div>
+        onBack={onClose}
+      />
 
       {(summary.gameVersion || summary.loader || summary.loaderVersion) && (
         <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1 rounded-xl border border-border bg-surface-2 px-3.5 py-2 text-xs">

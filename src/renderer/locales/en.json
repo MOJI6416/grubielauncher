@@ -2858,8 +2858,8 @@
     "overview": {
       "attention": "Needs attention",
       "details": "Details",
-      "modpackUpdate": "Modpack update: {{from}} → {{to}}",
-      "loaderUpdate": "{{loader}} update: {{from}} → {{to}}",
+      "modpackUpdate": "Modpack update",
+      "loaderUpdate": "{{loader}} update",
       "modUpdates_one": "{{count}} mod can be updated",
       "modUpdates_other": "{{count}} mods can be updated",
       "show": "Show",
@@ -7597,8 +7597,7 @@
       "announcements": "Announcements",
       "noAnnouncements": "No announcements yet",
       "remove": "Delete announcement",
-      "removeTitle": "Delete this announcement?",
-      "removeText": "Players of the modpack will no longer see it."
+      "removeTitle": "Delete this announcement?"
     },
     "errors": {
       "invalidServer": "Enter an address like play.example.com or play.example.com:25565.",
