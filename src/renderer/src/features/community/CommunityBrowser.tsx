@@ -171,7 +171,7 @@ export function CommunityBrowser({
                     </span>
                   </Hint>
                   {hasVersionCounts && (
-                    <span className="ml-auto shrink-0 font-mono text-faint tabular-nums">
+                    <span className="ml-auto shrink-0 text-faint tabular-nums">
                       {option.count}
                     </span>
                   )}
@@ -201,7 +201,7 @@ export function CommunityBrowser({
                 <span className="flex min-w-0 flex-1 items-center gap-2">
                   <LoaderLabel loader={option.value} />
                   {hasLoaderCounts && (
-                    <span className="ml-auto shrink-0 font-mono text-faint tabular-nums">
+                    <span className="ml-auto shrink-0 text-faint tabular-nums">
                       {option.count}
                     </span>
                   )}

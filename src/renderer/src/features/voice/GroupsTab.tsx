@@ -129,10 +129,10 @@ function GroupRow({
       <ContextMenuTrigger asChild>
         <div
           className={cn(
-            "group/row flex min-w-0 flex-col rounded-lg border transition-colors",
+            "group/row flex min-w-0 flex-col rounded-xl transition-colors",
             isActiveRoom
-              ? "border-success/40 bg-success/10"
-              : "border-transparent bg-surface-2 hover:border-border data-[state=open]:border-border",
+              ? "bg-success/10"
+              : "hover:bg-row-hover data-[state=open]:bg-row-hover",
           )}
         >
           <div className="flex h-13 min-w-0 items-center gap-2 pr-1.5 pl-2">
@@ -142,13 +142,13 @@ function GroupRow({
               className="flex h-full min-w-0 flex-1 items-center gap-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span className="relative shrink-0">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-surface-3 text-2xs font-semibold text-muted-foreground">
+                <span className="flex size-9 items-center justify-center rounded-lg bg-surface-3 text-xs font-semibold text-muted-foreground">
                   {groupInitials(group.name)}
                 </span>
                 {unread > 0 && (
                   <span
                     className={cn(
-                      "absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 font-mono text-4xs leading-none tabular-nums",
+                      "absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-2xs leading-none tabular-nums",
                       isMuted
                         ? "bg-surface-3 text-muted-foreground"
                         : "bg-info/15 text-info",
@@ -163,7 +163,7 @@ function GroupRow({
               <span className="min-w-0 flex-1">
                 <span className="flex min-w-0 items-center gap-1.5">
                   <Hint content={group.name} variant="text" truncatedOnly>
-                    <span className="min-w-0 truncate text-[13px] font-medium">
+                    <span className="min-w-0 truncate text-sm font-medium">
                       {group.name}
                     </span>
                   </Hint>
@@ -173,11 +173,9 @@ function GroupRow({
                     </Hint>
                   )}
                 </span>
-                <span className="flex min-w-0 items-center gap-1 text-2xs leading-4 text-muted-foreground">
+                <span className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
                   <Users className="size-3 shrink-0 text-faint" />
-                  <span className="font-mono tabular-nums">
-                    {group.members.length}
-                  </span>
+                  <span className="tabular-nums">{group.members.length}</span>
                   {voiceCount > 0 && (
                     <>
                       <span className="text-faint">·</span>
@@ -206,12 +204,12 @@ function GroupRow({
                           key={member._id}
                           account={faceOf(member)}
                           size={20}
-                          className="ring-2 ring-card"
+                          className="ring-2 ring-surface-2"
                         />
                       ),
                   )}
                   {avatars.hidden > 0 && (
-                    <span className="flex size-5 items-center justify-center rounded-md bg-surface-3 font-mono text-4xs tabular-nums text-muted-foreground ring-2 ring-card">
+                    <span className="flex size-5 items-center justify-center rounded-md bg-surface-3 text-2xs text-muted-foreground tabular-nums ring-2 ring-surface-2">
                       +{avatars.hidden}
                     </span>
                   )}
@@ -490,20 +488,13 @@ export function GroupsTab({
           if (!open) setCreateName("");
         }}
       >
-        <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-sm">
-          <DialogHeader className="flex-row items-center gap-2 border-b border-border px-4 py-3 pr-12">
-            <Plus className="size-4 shrink-0 text-faint" />
-            <Hint content={t("groups.create")} variant="text" truncatedOnly>
-              <DialogTitle className="min-w-0 flex-1 truncate pr-0 text-sm">
-                {t("groups.create")}
-              </DialogTitle>
-            </Hint>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle>{t("groups.create")}</DialogTitle>
+            <DialogDescription>{t("groups.createHint")}</DialogDescription>
           </DialogHeader>
 
-          <div className="grid gap-2 px-4 py-3">
-            <DialogDescription className="text-xs leading-4">
-              {t("groups.createHint")}
-            </DialogDescription>
+          <div className="grid gap-2">
             <Input
               value={createName}
               onChange={(event) => setCreateName(event.target.value)}
@@ -516,8 +507,8 @@ export function GroupsTab({
             />
           </div>
 
-          <DialogFooter className="m-0 px-4 py-3">
-            <Button variant="secondary" onClick={() => setCreateOpen(false)}>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setCreateOpen(false)}>
               {t("common.cancel")}
             </Button>
             <Button
@@ -538,20 +529,13 @@ export function GroupsTab({
           if (!open) setJoinCode("");
         }}
       >
-        <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-sm">
-          <DialogHeader className="flex-row items-center gap-2 border-b border-border px-4 py-3 pr-12">
-            <KeyRound className="size-4 shrink-0 text-faint" />
-            <Hint content={t("groups.joinByCode")} variant="text" truncatedOnly>
-              <DialogTitle className="min-w-0 flex-1 truncate pr-0 text-sm">
-                {t("groups.joinByCode")}
-              </DialogTitle>
-            </Hint>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle>{t("groups.joinByCode")}</DialogTitle>
+            <DialogDescription>{t("groups.joinByCodeHint")}</DialogDescription>
           </DialogHeader>
 
-          <div className="grid gap-2 px-4 py-3">
-            <DialogDescription className="text-xs leading-4">
-              {t("groups.joinByCodeHint")}
-            </DialogDescription>
+          <div className="grid gap-2">
             <Input
               value={joinCode}
               onChange={(event) =>
@@ -563,14 +547,14 @@ export function GroupsTab({
                 if (event.key === "Enter") void handleJoinByCode();
               }}
               placeholder={t("groups.codePlaceholder")}
-              className="font-mono tracking-[0.14em]"
+              className="font-mono"
               maxLength={64}
               autoFocus
             />
           </div>
 
-          <DialogFooter className="m-0 px-4 py-3">
-            <Button variant="secondary" onClick={() => setJoinOpen(false)}>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setJoinOpen(false)}>
               {t("common.cancel")}
             </Button>
             <Button
@@ -653,7 +637,7 @@ export function GroupsTab({
         <ListSkeleton
           rows={5}
           rowClassName="h-13"
-          iconClassName="size-8 rounded-lg"
+          iconClassName="size-9 rounded-lg"
           className="min-h-0 flex-1 gap-1.5"
         />
       ) : entries.length === 0 ? (
@@ -712,14 +696,14 @@ export function GroupsTab({
       ) : (
         <>
           {hasLoadFailed && (
-            <div className="flex shrink-0 items-center gap-2 rounded-lg border border-warning/40 bg-surface-2 px-2.5 py-1.5">
+            <div className="flex shrink-0 items-center gap-2 rounded-lg bg-warning/10 px-2.5 py-1.5">
               <TriangleAlert className="size-3.5 shrink-0 text-warning" />
               <Hint
                 content={t("groups.loadFailed")}
                 variant="text"
                 truncatedOnly
               >
-                <span className="min-w-0 flex-1 truncate text-2xs text-muted-foreground">
+                <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
                   {t("groups.loadFailed")}
                 </span>
               </Hint>
@@ -752,7 +736,7 @@ export function GroupsTab({
             </Empty>
           ) : (
             <ScrollArea className="-mx-1 min-h-0 flex-1 px-1">
-              <div className="flex flex-col gap-1.5 pb-1">
+              <div className="flex flex-col gap-0.5 pb-1">
                 <RemovalList sourceKeys={groupKeys}>
                   {visible.map((entry) => (
                     <RemovalItem
@@ -787,9 +771,7 @@ export function GroupsTab({
       )}
 
       <div className="flex shrink-0 flex-col gap-1.5 border-t border-border pt-2">
-        <p className="px-0.5 text-2xs leading-4 text-faint">
-          {t("groups.footerHint")}
-        </p>
+        <p className="px-0.5 text-xs text-faint">{t("groups.footerHint")}</p>
         <div className="flex items-center gap-1.5">
           <Button
             size="sm"

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { INITIAL_VOICE_SESSION, IVoiceParticipantState } from "@/types/Voice";
 import {
-  isVoiceDockVisible,
+  dmPeerId,
   shouldShowVoiceMiniPanel,
   speakingCount,
   voiceMiniTone,
@@ -25,31 +25,21 @@ function participant(
 
 describe("voice mini panel", () => {
   it("stays hidden while disconnected", () => {
-    expect(shouldShowVoiceMiniPanel({ state: "disconnected" }, "home")).toBe(
-      false,
-    );
+    expect(shouldShowVoiceMiniPanel({ state: "disconnected" })).toBe(false);
   });
 
-  it("shows on every screen except the one with the full dock", () => {
-    expect(shouldShowVoiceMiniPanel({ state: "connected" }, "home")).toBe(true);
-    expect(shouldShowVoiceMiniPanel({ state: "connected" }, "instance")).toBe(
-      true,
-    );
-    expect(shouldShowVoiceMiniPanel({ state: "connected" }, "people")).toBe(
-      false,
-    );
+  it("shows on every screen while in a room", () => {
+    expect(shouldShowVoiceMiniPanel({ state: "connected" })).toBe(true);
+    expect(shouldShowVoiceMiniPanel({ state: "connecting" })).toBe(true);
+    expect(shouldShowVoiceMiniPanel({ state: "reconnecting" })).toBe(true);
   });
 
-  it("shows while still connecting so the user can leave", () => {
-    expect(shouldShowVoiceMiniPanel({ state: "connecting" }, "news")).toBe(true);
-    expect(shouldShowVoiceMiniPanel({ state: "reconnecting" }, "news")).toBe(
-      true,
-    );
-  });
-
-  it("knows where the full dock lives", () => {
-    expect(isVoiceDockVisible("people")).toBe(true);
-    expect(isVoiceDockVisible("home")).toBe(false);
+  it("finds the other person in a direct call room", () => {
+    expect(dmPeerId("dm_a1_b2", "a1")).toBe("b2");
+    expect(dmPeerId("dm_a1_b2", "b2")).toBe("a1");
+    expect(dmPeerId("dm_a1_b2", "c3")).toBeUndefined();
+    expect(dmPeerId("group123", "a1")).toBeUndefined();
+    expect(dmPeerId(undefined, "a1")).toBeUndefined();
   });
 
   it("counts only unmuted speakers", () => {

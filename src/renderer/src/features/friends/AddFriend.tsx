@@ -80,7 +80,7 @@ export function FriendCodeLine({
       </span>
 
       {value ? (
-        <span className="shrink-0 font-mono text-sm font-semibold tracking-[0.14em] select-all">
+        <span className="shrink-0 font-mono text-sm font-semibold select-all">
           {redact.value(value)}
         </span>
       ) : code.isLoading ? (
@@ -91,7 +91,7 @@ export function FriendCodeLine({
           variant="text"
           truncatedOnly
         >
-          <span className="min-w-0 truncate text-2xs text-muted-foreground">
+          <span className="min-w-0 truncate text-xs text-muted-foreground">
             {t("friends.friendCodeUnavailable")}
           </span>
         </Hint>
@@ -99,7 +99,7 @@ export function FriendCodeLine({
 
       {value && !code.isEnabled && (
         <Hint content={t("friends.code.off")} variant="text" truncatedOnly>
-          <span className="min-w-0 truncate text-2xs text-warning">
+          <span className="min-w-0 truncate text-xs text-warning">
             {t("friends.code.off")}
           </span>
         </Hint>
@@ -137,7 +137,7 @@ export function FriendCodeLine({
               </Button>
             </DropdownMenuTrigger>
           </Hint>
-          <DropdownMenuContent align="end" className="w-64">
+          <DropdownMenuContent align="end" className="min-w-64">
             <DropdownMenuCheckboxItem
               checked={code.isEnabled}
               onCheckedChange={(checked) =>
@@ -341,20 +341,20 @@ function AddFriendForm({
             value={lookupValue}
             placeholder="ABCD-1234"
             aria-label={t("friends.friendId")}
-            className="h-9 font-mono tracking-[0.14em] uppercase"
+            className="h-9 font-mono"
             onChange={(event) => onLookupChange(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Enter" && canSend) onSend();
             }}
           />
           {isSignedOut ? (
-            <p className="text-2xs leading-4 text-warning">
+            <p className="text-xs leading-4 text-warning">
               {t("friends.sessionLostHint")}
             </p>
           ) : (
             lookupProblem &&
             lookupProblem !== "empty" && (
-              <p className="text-2xs leading-4 text-warning">
+              <p className="text-xs leading-4 text-warning">
                 {t(`friends.lookupErrors.${lookupProblem}`)}
               </p>
             )
@@ -398,9 +398,9 @@ function AddFriendForm({
 
       {sentKeys.size > 0 && (
         <div className="flex flex-col gap-1">
-          <p className="flex items-center gap-1.5 px-0.5 text-3xs font-medium tracking-wide text-faint uppercase">
+          <p className="flex items-center gap-1.5 px-0.5 text-xs font-medium text-muted-foreground">
             {t("friends.outgoingRequests")}
-            <span className="font-mono tabular-nums">{sentKeys.size}</span>
+            <span className="text-faint tabular-nums">{sentKeys.size}</span>
           </p>
           <div className="max-h-36 overflow-x-hidden overflow-y-auto">
             <RemovalList sourceKeys={sentKeys}>

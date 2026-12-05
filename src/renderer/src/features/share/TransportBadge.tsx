@@ -23,7 +23,7 @@ export function TransportBadge({
     <Hint content={t(transportHintKey(transport))}>
       <span
         className={cn(
-          "shrink-0 font-mono text-2xs whitespace-nowrap tabular-nums",
+          "shrink-0 text-xs whitespace-nowrap tabular-nums",
           transport === "relay" ? "text-faint" : "text-success",
           className,
         )}

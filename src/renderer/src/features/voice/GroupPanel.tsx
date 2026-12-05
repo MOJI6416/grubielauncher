@@ -13,7 +13,6 @@ import {
   Link2,
   Loader2,
   MessageSquare,
-  Pencil,
   RotateCcw,
   UserPlus,
   UserX,
@@ -35,6 +34,7 @@ import {
 } from "@/components/ui/context-menu";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -101,13 +101,11 @@ function SectionLabel({
 }) {
   return (
     <div className="flex h-6 shrink-0 items-center gap-1.5 px-1">
-      <span className="text-3xs font-medium tracking-wide text-faint uppercase">
+      <span className="text-xs font-medium text-muted-foreground">
         {children}
       </span>
       {count !== undefined && (
-        <span className="font-mono text-3xs tabular-nums text-faint">
-          {count}
-        </span>
+        <span className="text-xs text-faint tabular-nums">{count}</span>
       )}
       {action && <span className="ml-auto flex items-center">{action}</span>}
     </div>
@@ -146,7 +144,10 @@ function MemberRow({
         size={28}
         badge={
           <HeadDot
-            className={cn("ring-card", isOnline ? "bg-success" : "bg-faint")}
+            className={cn(
+              "ring-surface-2",
+              isOnline ? "bg-success" : "bg-faint",
+            )}
           />
         }
       />
@@ -154,9 +155,7 @@ function MemberRow({
       <span className="min-w-0 flex-1">
         <span className="flex min-w-0 items-center gap-1.5">
           <Hint content={member.nickname} variant="text" truncatedOnly>
-            <span className="min-w-0 truncate text-[13px]">
-              {member.nickname}
-            </span>
+            <span className="min-w-0 truncate text-sm">{member.nickname}</span>
           </Hint>
           {isOwner && <Crown className="size-3 shrink-0 text-warning" />}
         </span>
@@ -166,7 +165,7 @@ function MemberRow({
             variant="text"
             truncatedOnly
           >
-            <span className="block truncate text-2xs leading-4 text-muted-foreground">
+            <span className="block truncate text-xs text-muted-foreground">
               {isInVoice ? t("voice.inVoiceNow") : t("voice.you")}
             </span>
           </Hint>
@@ -314,8 +313,7 @@ export function GroupPanel({
       if (!recipientId || !inviteTimersRef.current.has(recipientId)) return;
 
       clearInviteTimer(recipientId);
-      const delivered =
-        result.ok === true || result.code === "invite_exists";
+      const delivered = result.ok === true || result.code === "invite_exists";
 
       setInviteStates((prev) => {
         if (prev[recipientId] === undefined) return prev;
@@ -541,7 +539,7 @@ export function GroupPanel({
           </Button>
         </Hint>
 
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-3 text-2xs font-semibold text-muted-foreground">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-3 text-xs font-semibold text-muted-foreground">
           {groupInitials(group.name)}
         </span>
 
@@ -561,7 +559,7 @@ export function GroupPanel({
             variant="text"
             truncatedOnly
           >
-            <span className="block truncate text-2xs leading-4 text-muted-foreground">
+            <span className="block truncate text-xs text-muted-foreground">
               {group.isOwner
                 ? t("groups.youAreOwner")
                 : t("groups.youAreMember")}
@@ -594,7 +592,7 @@ export function GroupPanel({
               </Button>
             </DropdownMenuTrigger>
           </Hint>
-          <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuContent align="end" className="min-w-56">
             <GroupMenuItems
               menu="dropdown"
               group={group}
@@ -643,7 +641,7 @@ export function GroupPanel({
             variant="text"
             truncatedOnly
           >
-            <span className="min-w-0 flex-1 truncate text-[13px]">
+            <span className="min-w-0 flex-1 truncate text-sm">
               {voiceCount > 0
                 ? t("voice.inVoiceCount", { count: voiceCount })
                 : t("voice.nobodyInVoice")}
@@ -660,14 +658,14 @@ export function GroupPanel({
               >
                 <AccountHead account={faceOf(member)} size={16} />
                 <Hint content={member.nickname} variant="text" truncatedOnly>
-                  <span className="min-w-0 truncate text-2xs">
+                  <span className="min-w-0 truncate text-xs">
                     {member.nickname}
                   </span>
                 </Hint>
               </span>
             ))}
             {voiceUnnamed > 0 && (
-              <span className="flex shrink-0 items-center rounded-md bg-surface-3 px-1.5 py-0.5 text-2xs text-muted-foreground">
+              <span className="flex shrink-0 items-center rounded-md bg-surface-3 px-1.5 py-0.5 text-xs text-muted-foreground">
                 {t("voice.moreParticipants", { count: voiceUnnamed })}
               </span>
             )}
@@ -685,9 +683,9 @@ export function GroupPanel({
 
       <div className="shrink-0">
         <SectionLabel>{t("groups.inviteCode")}</SectionLabel>
-        <div className="flex items-center gap-1 rounded-lg border border-border bg-surface-2 py-1 pr-1 pl-2.5">
+        <div className="flex items-center gap-1 rounded-lg bg-surface-3 py-1 pr-1 pl-3">
           <Hint content={redact.value(group.code)} variant="text" truncatedOnly>
-            <span className="min-w-0 flex-1 truncate font-mono text-[13px] tracking-[0.14em] select-all">
+            <span className="min-w-0 flex-1 truncate font-mono text-sm select-all">
               {redact.value(group.code)}
             </span>
           </Hint>
@@ -781,14 +779,14 @@ export function GroupPanel({
                         variant="text"
                         truncatedOnly
                       >
-                        <span className="min-w-0 flex-1 truncate text-[13px] text-muted-foreground">
+                        <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">
                           {banned.nickname}
                         </span>
                       </Hint>
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="h-7 shrink-0 text-2xs"
+                        className="h-7 shrink-0 text-xs"
                         onClick={() =>
                           void runAction(
                             api.backend.groupUnbanMember(
@@ -828,39 +826,26 @@ export function GroupPanel({
           setRenameValue(null);
         }}
       >
-        <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-sm">
-          <DialogHeader className="flex-row items-center gap-2 border-b border-border px-4 py-3 pr-12">
-            <Pencil className="size-4 shrink-0 text-faint" />
-            <Hint
-              content={t("groups.renameTitle")}
-              variant="text"
-              truncatedOnly
-            >
-              <DialogTitle className="min-w-0 flex-1 truncate pr-0 text-sm">
-                {t("groups.renameTitle")}
-              </DialogTitle>
-            </Hint>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle>{t("groups.renameTitle")}</DialogTitle>
+            <DialogDescription>{t("groups.renameHint")}</DialogDescription>
           </DialogHeader>
 
-          <div className="grid gap-2 px-4 py-3">
-            <DialogDescription className="text-xs leading-4">
-              {t("groups.renameHint")}
-            </DialogDescription>
-            <Input
-              value={renameValue ?? ""}
-              onChange={(event) => setRenameValue(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") void handleRename();
-              }}
-              disabled={isRenaming}
-              maxLength={48}
-              autoFocus
-            />
-          </div>
+          <Input
+            value={renameValue ?? ""}
+            onChange={(event) => setRenameValue(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") void handleRename();
+            }}
+            disabled={isRenaming}
+            maxLength={48}
+            autoFocus
+          />
 
-          <DialogFooter className="m-0 px-4 py-3">
+          <DialogFooter>
             <Button
-              variant="secondary"
+              variant="outline"
               disabled={isRenaming}
               onClick={() => setRenameValue(null)}
             >
@@ -878,25 +863,18 @@ export function GroupPanel({
       </Dialog>
 
       <Dialog open={isInviteOpen} onOpenChange={setInviteOpen}>
-        <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-sm">
-          <DialogHeader className="flex-row items-center gap-2 border-b border-border px-4 py-3 pr-12">
-            <UserPlus className="size-4 shrink-0 text-faint" />
-            <Hint
-              content={t("groups.inviteTitle", { group: group.name })}
-              variant="text"
-              truncatedOnly
-            >
-              <DialogTitle className="min-w-0 flex-1 truncate pr-0 text-sm">
-                {t("groups.inviteTitle", { group: group.name })}
-              </DialogTitle>
-            </Hint>
+        <DialogContent
+          framed
+          className="max-h-[min(36rem,calc(100%-2rem))] sm:max-w-sm"
+        >
+          <DialogHeader>
+            <DialogTitle>
+              {t("groups.inviteTitle", { group: group.name })}
+            </DialogTitle>
+            <DialogDescription>{t("groups.inviteHint")}</DialogDescription>
           </DialogHeader>
 
-          <div className="grid gap-2 px-4 py-3">
-            <DialogDescription className="text-xs leading-4">
-              {t("groups.inviteHint")}
-            </DialogDescription>
-
+          <DialogBody className="pb-5">
             {invitableFriends.length === 0 ? (
               <Empty className="flex-none gap-2 p-4">
                 <EmptyHeader>
@@ -909,62 +887,60 @@ export function GroupPanel({
                 </EmptyHeader>
               </Empty>
             ) : (
-              <ScrollArea className="-mx-1 max-h-72 px-1">
-                <div className="flex flex-col gap-0.5">
-                  {invitableFriends.map((friend) => {
-                    const inviteState = inviteStates[friend.user._id];
+              <div className="-mx-2 flex flex-col gap-0.5">
+                {invitableFriends.map((friend) => {
+                  const inviteState = inviteStates[friend.user._id];
 
-                    return (
-                      <div
-                        key={friend.user._id}
-                        className="flex h-11 min-w-0 items-center gap-2 rounded-lg px-1.5 hover:bg-row-hover"
+                  return (
+                    <div
+                      key={friend.user._id}
+                      className="flex h-11 min-w-0 items-center gap-3 rounded-lg px-2 hover:bg-row-hover"
+                    >
+                      <PlayerHead
+                        user={friend.user}
+                        size={28}
+                        badge={
+                          <HeadDot
+                            className={cn(
+                              "ring-popover",
+                              friend.isOnline ? "bg-success" : "bg-faint",
+                            )}
+                          />
+                        }
+                      />
+                      <Hint
+                        content={friend.user.nickname}
+                        variant="text"
+                        truncatedOnly
                       >
-                        <PlayerHead
-                          user={friend.user}
-                          size={28}
-                          badge={
-                            <HeadDot
-                              className={cn(
-                                "ring-popover",
-                                friend.isOnline ? "bg-success" : "bg-faint",
-                              )}
-                            />
-                          }
-                        />
-                        <Hint
-                          content={friend.user.nickname}
-                          variant="text"
-                          truncatedOnly
-                        >
-                          <span className="min-w-0 flex-1 truncate text-[13px]">
-                            {friend.user.nickname}
-                          </span>
-                        </Hint>
-                        <Button
-                          size="sm"
-                          variant={inviteState ? "ghost" : "secondary"}
-                          className="h-7 shrink-0 text-2xs"
-                          disabled={Boolean(inviteState) || !socket?.connected}
-                          onClick={() =>
-                            startInvite(friend.user._id, friend.user.nickname)
-                          }
-                        >
-                          {inviteState === "sending" && (
-                            <Loader2 className="size-3 animate-spin" />
-                          )}
-                          {inviteState === "sent"
-                            ? t("groups.inviteSentShort")
-                            : inviteState === "sending"
-                              ? t("groups.inviteSending")
-                              : t("groups.invite")}
-                        </Button>
-                      </div>
-                    );
-                  })}
-                </div>
-              </ScrollArea>
+                        <span className="min-w-0 flex-1 truncate text-sm">
+                          {friend.user.nickname}
+                        </span>
+                      </Hint>
+                      <Button
+                        size="sm"
+                        variant={inviteState ? "ghost" : "secondary"}
+                        className="h-7 shrink-0 text-xs"
+                        disabled={Boolean(inviteState) || !socket?.connected}
+                        onClick={() =>
+                          startInvite(friend.user._id, friend.user.nickname)
+                        }
+                      >
+                        {inviteState === "sending" && (
+                          <Loader2 className="size-3 animate-spin" />
+                        )}
+                        {inviteState === "sent"
+                          ? t("groups.inviteSentShort")
+                          : inviteState === "sending"
+                            ? t("groups.inviteSending")
+                            : t("groups.invite")}
+                      </Button>
+                    </div>
+                  );
+                })}
+              </div>
             )}
-          </div>
+          </DialogBody>
         </DialogContent>
       </Dialog>
 

@@ -52,7 +52,7 @@ function spriteStyle(sprite: EmojiSprite, index: number): CSSProperties {
 
 function SectionLabel({ children }: { children: string }) {
   return (
-    <p className="px-1 pt-2 pb-1 text-3xs font-medium tracking-wide text-faint uppercase first:pt-0">
+    <p className="px-1 pt-2 pb-1 text-xs font-medium text-muted-foreground first:pt-0">
       {children}
     </p>
   );
@@ -267,7 +267,7 @@ export function ExpressionPicker({
                 {t("friends.chatStickersOffline")}
               </p>
             )}
-            <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-1.5 text-3xs text-faint">
+            <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-1.5 text-xs text-faint">
               <Hint
                 content={t("friends.stickerCredit")}
                 variant="text"
