@@ -4967,7 +4967,7 @@
     "stepVersionDescription": "Ein fertiges Modpack, Vanilla-Minecraft oder ein Dateiimport",
     "go": "Los",
     "skip": "Überspringen",
-    "stepVersionLocked": "Verfügbar, nachdem Sie ein Konto hinzugefügt haben",
+    "stepVersionLocked": "Erst ein Konto hinzufügen",
     "skipHint": "Das können Sie später erledigen",
     "stepData": "Datenordner",
     "stepDataDescription": "Hier liegen Instanzen, Java und Welten",

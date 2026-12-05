@@ -5046,7 +5046,7 @@
     "stepVersionDescription": "Готовый модпак, чистый Minecraft или импорт из файла",
     "go": "Начать",
     "skip": "Пропустить",
-    "stepVersionLocked": "Будет доступно после добавления аккаунта",
+    "stepVersionLocked": "Сначала добавьте аккаунт",
     "skipHint": "Это можно сделать позже",
     "stepData": "Папка данных",
     "stepDataDescription": "Здесь будут сборки, Java и миры",

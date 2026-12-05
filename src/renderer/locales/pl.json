@@ -5058,7 +5058,7 @@
     "stepVersionDescription": "Gotowy modpack, czysty Minecraft lub import z pliku",
     "go": "Dalej",
     "skip": "Pomiń",
-    "stepVersionLocked": "Dostępne po dodaniu konta",
+    "stepVersionLocked": "Najpierw dodaj konto",
     "skipHint": "Można to zrobić później",
     "stepData": "Folder danych",
     "stepDataDescription": "Tu trafią instancje, Java i światy",

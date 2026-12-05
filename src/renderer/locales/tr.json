@@ -4967,7 +4967,7 @@
     "stepVersionDescription": "Hazır bir mod paketi, vanilla Minecraft veya dosyadan içe aktarma",
     "go": "Başla",
     "skip": "Atla",
-    "stepVersionLocked": "Hesap ekledikten sonra kullanılabilir",
+    "stepVersionLocked": "Önce bir hesap ekleyin",
     "skipHint": "Bunu daha sonra yapabilirsiniz",
     "stepData": "Veri klasörü",
     "stepDataDescription": "Kurulumlar, Java ve dünyalar burada durur",

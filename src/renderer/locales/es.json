@@ -5014,7 +5014,7 @@
     "stepVersionDescription": "Un modpack listo, Minecraft vanilla o una importación desde archivo",
     "go": "Ir",
     "skip": "Omitir",
-    "stepVersionLocked": "Disponible después de agregar una cuenta",
+    "stepVersionLocked": "Primero añada una cuenta",
     "skipHint": "Puede hacerlo más tarde",
     "stepData": "Carpeta de datos",
     "stepDataDescription": "Aquí van las instancias, Java y los mundos",

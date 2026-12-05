@@ -4967,7 +4967,7 @@
     "stepVersionDescription": "A ready modpack, vanilla Minecraft or a file import",
     "go": "Go",
     "skip": "Skip",
-    "stepVersionLocked": "Available after you add an account",
+    "stepVersionLocked": "Add an account first",
     "skipHint": "You can do this later",
     "stepData": "Data folder",
     "stepDataDescription": "Instances, Java and worlds live here",
