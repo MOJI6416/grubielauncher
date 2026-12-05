@@ -137,6 +137,7 @@ export function GameSection({
 
         {visible("gpuPreference") && supportsGpuPreference(PLATFORM) && (
           <SettingRow
+            entry="gpuPreference"
             title={t("launchSettings.gpu.title")}
             description={t("launchSettings.gpu.description")}
             lockedReason={gpuLocked ? t("settings.portable.gpu") : undefined}
