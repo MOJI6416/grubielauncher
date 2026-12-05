@@ -98,9 +98,9 @@ export function AgentEmptyState({
               type="button"
               disabled={disabled}
               onClick={() => onPickSuggestion(text)}
-              className="flex h-11 items-center gap-2.5 rounded-lg border border-border bg-surface-2 px-3 text-left text-xs text-muted-foreground transition-colors hover:border-input hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+              className="group flex h-11 items-center gap-2.5 rounded-xl bg-surface-3 px-3 text-left text-xs text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
             >
-              <Icon className="size-4 shrink-0 text-faint" />
+              <Icon className="size-4 shrink-0 text-faint transition-colors group-hover:text-muted-foreground" />
               <Hint content={redact.text(text)} variant="text" truncatedOnly>
                 <span className="min-w-0 flex-1 truncate">
                   {redact.text(text)}
@@ -111,7 +111,7 @@ export function AgentEmptyState({
         })}
       </EmptyContent>
 
-      <p className="text-3xs text-faint">
+      <p className="text-xs text-faint">
         {t("agent.emptyContext", {
           instances: t("agent.emptyContextInstances", { count: instanceCount }),
           tools: t("agent.emptyContextTools", { count: toolCount }),

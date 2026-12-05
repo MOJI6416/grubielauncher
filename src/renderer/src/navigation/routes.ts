@@ -22,6 +22,8 @@ export type PeopleSection = "friends" | "groups" | "requests";
 
 export type WardrobeView = "catalog";
 
+export type AgentView = "providers";
+
 export type Route =
   | { name: "home" }
   | { name: "instance"; id: string; tab?: InstanceTab }
@@ -34,7 +36,7 @@ export type Route =
     }
   | { name: "people"; section?: PeopleSection; peerId?: string }
   | { name: "news" }
-  | { name: "agent"; chatId?: string }
+  | { name: "agent"; chatId?: string; view?: AgentView }
   | { name: "profile"; userId: string; tab?: ProfileTab }
   | { name: "wardrobe"; view?: WardrobeView }
   | { name: "accounts" }
@@ -68,7 +70,7 @@ export function routeKey(route: Route): string {
     case "wardrobe":
       return route.view ? `wardrobe:${route.view}` : "wardrobe";
     case "agent":
-      return route.chatId ? `agent:${route.chatId}` : "agent";
+      return ["agent", route.chatId, route.view].filter(Boolean).join(":");
     default:
       return route.name;
   }

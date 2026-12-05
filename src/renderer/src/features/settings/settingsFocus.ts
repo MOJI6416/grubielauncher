@@ -13,7 +13,7 @@ export const FOCUS_TTL_MS = 15_000;
 export const FLASH_MS = 1800;
 
 export function openSettingsEntry(id: SettingsEntryId): boolean {
-  if (entryDef(id)?.link === "agent") return navigate({ name: "agent" });
+  if (entryDef(id)?.link === "agent") return navigate({ name: "agent", view: "providers" });
   getDefaultStore().set(settingsFocusAtom, { id, at: Date.now() });
   return navigate({ name: "settings", section: entrySection(id) });
 }

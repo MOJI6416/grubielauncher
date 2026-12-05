@@ -149,8 +149,8 @@ export function AgentHistoryRail({
   };
 
   return (
-    <div className="flex h-full min-h-0 w-52 shrink-0 flex-col rounded-xl border border-border bg-surface-1">
-      <div className="space-y-2 border-b border-border p-2">
+    <div className="flex h-full min-h-0 w-52 shrink-0 flex-col rounded-xl bg-surface-2">
+      <div className="space-y-2 p-2">
         <Button
           variant="outline"
           size="sm"
@@ -178,9 +178,9 @@ export function AgentHistoryRail({
           <button
             type="button"
             onClick={() => void syncChats()}
-            className="flex w-full items-start gap-1.5 rounded-md px-1.5 py-1 text-left text-3xs leading-snug text-warning transition-colors hover:bg-row-hover"
+            className="flex w-full items-start gap-1.5 rounded-lg px-1.5 py-1 text-left text-xs text-warning transition-colors hover:bg-row-hover"
           >
-            <CloudOff className="mt-px size-3 shrink-0" />
+            <CloudOff className="mt-px size-3.5 shrink-0" />
             <span className="min-w-0 flex-1">{t("agent.syncFailed")}</span>
           </button>
         )}
@@ -201,7 +201,7 @@ export function AgentHistoryRail({
         ) : (
           buckets.map((bucket) => (
             <div key={bucket.id} className="mb-1.5 flex flex-col">
-              <span className="block px-2 pb-1 text-3xs font-semibold tracking-[0.09em] text-faint uppercase">
+              <span className="block px-2 pb-1 text-xs font-medium text-muted-foreground">
                 {t(`agent.history.${bucket.id}`)}
               </span>
 
@@ -283,7 +283,7 @@ export function AgentHistoryRail({
                                 </Hint>
                                 <DropdownMenuContent
                                   align="end"
-                                  className="w-44"
+                                  className="min-w-44"
                                 >
                                   <ChatMenuItems
                                     menu="dropdown"

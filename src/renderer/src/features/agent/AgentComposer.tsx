@@ -39,7 +39,7 @@ function BuiltinQuota({ status }: { status: AgentBuiltinStatus | null }) {
     >
       <span
         className={cn(
-          "shrink-0 font-mono text-3xs tabular-nums",
+          "shrink-0 text-xs whitespace-nowrap tabular-nums",
           status.remaining === 0 ? "text-warning" : "text-faint",
         )}
       >
@@ -103,24 +103,24 @@ export function AgentComposer({
   return (
     <div className="shrink-0 border-t border-border px-4 py-2.5">
       {running && (
-        <div className="mb-2 flex items-center gap-2 rounded-lg bg-surface-2 px-2.5 py-1.5">
+        <div className="mb-2 flex items-center gap-2 rounded-lg bg-surface-3 px-2.5 py-1.5">
           <Loader2 className="size-3.5 shrink-0 animate-spin text-info" />
           <Hint content={status} variant="text" truncatedOnly>
             <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
               {status}
             </span>
           </Hint>
-          <span className="shrink-0 font-mono text-3xs whitespace-nowrap tabular-nums text-faint">
+          <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
             {chat.steps}/{MAX_STEPS}
           </span>
-          <span className="shrink-0 text-3xs text-faint">
+          <span className="shrink-0 text-xs whitespace-nowrap text-faint">
             {t("agent.stopHint")}
           </span>
         </div>
       )}
 
       {locked && (
-        <div className="mb-2 flex items-center gap-2 rounded-lg border border-info/40 bg-info/10 px-2.5 py-1.5">
+        <div className="mb-2 flex items-center gap-2 rounded-lg bg-info/10 px-2.5 py-1.5">
           <Heart className="size-3.5 shrink-0 text-info" />
           <span className="min-w-0 flex-1 text-xs text-foreground">
             {t("agent.builtin.locked")}
@@ -151,7 +151,7 @@ export function AgentComposer({
       )}
 
       {!hasKey && !locked && (
-        <div className="mb-2 flex items-center gap-2 rounded-lg border border-warning/40 bg-surface-2 px-2.5 py-1.5">
+        <div className="mb-2 flex items-center gap-2 rounded-lg bg-warning/10 px-2.5 py-1.5">
           <KeyRound className="size-3.5 shrink-0 text-warning" />
           <span className="min-w-0 flex-1 text-xs text-warning">
             {t("agent.noProviderShort")}
@@ -215,14 +215,14 @@ export function AgentComposer({
           <AgentModelPicker provider={provider} disabled={running} />
         )}
         <Hint content={t("agent.toolsReady", { count: toolCount })}>
-          <span className="flex shrink-0 items-center gap-1 text-3xs text-faint">
-            <Wrench className="size-3" />
-            <span className="font-mono tabular-nums">{toolCount}</span>
+          <span className="flex shrink-0 items-center gap-1 text-xs whitespace-nowrap text-faint">
+            <Wrench className="size-3.5" />
+            <span className="tabular-nums">{toolCount}</span>
           </span>
         </Hint>
         {provider?.builtin && <BuiltinQuota status={builtinStatus} />}
         <Hint content={t("agent.sendHint")} variant="text" truncatedOnly>
-          <span className="ml-auto min-w-0 truncate text-3xs text-faint">
+          <span className="ml-auto min-w-0 truncate text-xs text-faint">
             {t("agent.sendHint")}
           </span>
         </Hint>

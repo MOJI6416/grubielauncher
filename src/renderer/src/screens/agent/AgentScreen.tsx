@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useAtom, useAtomValue } from "jotai";
+import { getDefaultStore, useAtom, useAtomValue } from "jotai";
 import {
   ClipboardCopy,
   CircleAlert,
@@ -8,12 +8,21 @@ import {
   PanelRightOpen,
   RefreshCw,
   RotateCcw,
-  Settings2,
+  KeyRound,
   Sparkles,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
+import { PageHeader } from "@renderer/components/layout/PageHeader";
 import {
   leaveRunningChat,
   retryLastTurn,
@@ -40,7 +49,13 @@ import {
   internetAtom,
   versionsAtom,
 } from "@renderer/stores/atoms";
-import { navigate } from "@renderer/navigation/navigate";
+import { goBack, navigate } from "@renderer/navigation/navigate";
+import { historyAtom } from "@renderer/navigation/store";
+import {
+  isSameRoute,
+  type AgentView,
+  type Route,
+} from "@renderer/navigation/routes";
 import { openConnectivityCheck } from "@renderer/features/install/installUi";
 import { pendingInteraction } from "@renderer/features/agent/timelineGroups";
 import type { AgentErrorRecovery } from "@renderer/features/agent/providerErrors";
@@ -51,7 +66,7 @@ import { AgentTimeline } from "@renderer/features/agent/AgentTimeline";
 import { AgentComposer } from "@renderer/features/agent/AgentComposer";
 import { AgentHistoryRail } from "@renderer/features/agent/AgentHistoryRail";
 import { AgentContextRail } from "@renderer/features/agent/AgentContextRail";
-import { AgentProvidersModal } from "@renderer/features/agent/AgentProvidersModal";
+import { AgentProvidersView } from "@renderer/features/agent/AgentProvidersView";
 import { AgentEmptyState } from "@renderer/features/agent/AgentEmptyState";
 import {
   isBuiltinLocked,
@@ -62,7 +77,13 @@ import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
 
-export function AgentScreen({ chatId }: { chatId?: string }) {
+export function AgentScreen({
+  chatId,
+  view,
+}: {
+  chatId?: string;
+  view?: AgentView;
+}) {
   const { t } = useTranslation();
   const chat = useAtomValue(agentChatAtom);
   const [providers, setProviders] = useAtom(agentProvidersAtom);
@@ -74,7 +95,6 @@ export function AgentScreen({ chatId }: { chatId?: string }) {
   const versions = useAtomValue(versionsAtom);
   const chats = useAtomValue(agentChatsAtom);
   const [draft, setDraft] = useState("");
-  const [isProvidersOpen, setIsProvidersOpen] = useState(false);
   const [providersFailed, setProvidersFailed] = useState(false);
   const [isRailOpen, toggleRail] = useRailPreference();
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -138,9 +158,17 @@ export function AgentScreen({ chatId }: { chatId?: string }) {
     chats.find((entry) => entry.id === currentChatId)?.title ??
     t("agent.newChat");
 
-  const reloadProviders = useCallback(() => {
-    void loadProviders();
-  }, [loadProviders]);
+  const openProviders = useCallback(() => {
+    navigate({ name: "agent", chatId, view: "providers" });
+  }, [chatId]);
+
+  const closeProviders = useCallback(() => {
+    const target: Route = { name: "agent", chatId };
+    const history = getDefaultStore().get(historyAtom);
+    const previous = history.entries[history.index - 1]?.route;
+    if (previous && isSameRoute(previous, target)) goBack();
+    else navigate(target, { replace: true });
+  }, [chatId]);
 
   const submit = useCallback(async () => {
     if (!active || !canUse || chat.running || draft.trim() === "") return;
@@ -175,7 +203,7 @@ export function AgentScreen({ chatId }: { chatId?: string }) {
   const recover = useCallback(
     (recovery: AgentErrorRecovery) => {
       if (recovery === "providers") {
-        setIsProvidersOpen(true);
+        openProviders();
         return;
       }
       if (recovery === "connectivity") {
@@ -211,59 +239,100 @@ export function AgentScreen({ chatId }: { chatId?: string }) {
           ?.click();
       }
     },
-    [active, chat.timeline, model, newChat],
+    [active, chat.timeline, model, newChat, openProviders],
+  );
+
+
+  if (view === "providers") {
+    return (
+      <AgentProvidersView onBack={closeProviders} onChange={setProviders} />
+    );
+  }
+
+  const header = (
+    <PageHeader
+      title={t("agent.title")}
+      actions={
+        <>
+          <Button variant="ghost" size="sm" onClick={openProviders}>
+            <KeyRound />
+            {t("agent.providers.title")}
+          </Button>
+          <Hint content={t("agent.rail.toggle")}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={t("agent.rail.toggle")}
+              aria-pressed={isRailOpen}
+              onClick={toggleRail}
+            >
+              {isRailOpen ? <PanelRightClose /> : <PanelRightOpen />}
+            </Button>
+          </Hint>
+        </>
+      }
+    />
   );
 
   if (!providers) {
     if (providersFailed) {
       return (
-        <div className="flex h-full items-center justify-center">
-          <div className="flex max-w-md flex-col items-center gap-2 text-center">
-            <CircleAlert className="size-6 text-destructive" />
-            <p className="text-sm font-medium text-foreground">
-              {t("agent.providers.loadFailed")}
-            </p>
-            <p className="text-xs leading-5 text-muted-foreground">
-              {t("agent.providers.loadFailedHint")}
-            </p>
-            <Button
-              variant="outline"
-              size="sm"
-              className="mt-1"
-              onClick={() => {
-                setProvidersFailed(false);
-                void loadProviders();
-              }}
-            >
-              <RefreshCw className="size-3.5" />
-              {t("common.retry")}
-            </Button>
-          </div>
+        <div className="flex h-full min-h-0 flex-col gap-3">
+          {header}
+          <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <CircleAlert />
+              </EmptyMedia>
+              <EmptyTitle>{t("agent.providers.loadFailed")}</EmptyTitle>
+              <EmptyDescription>
+                {t("agent.providers.loadFailedHint")}
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setProvidersFailed(false);
+                  void loadProviders();
+                }}
+              >
+                <RefreshCw />
+                {t("common.retry")}
+              </Button>
+            </EmptyContent>
+          </Empty>
         </div>
       );
     }
 
     return (
-      <div className="flex h-full gap-3">
-        <Skeleton className="h-full w-52 rounded-xl" />
-        <Skeleton className="h-full flex-1 rounded-xl" />
+      <div className="flex h-full min-h-0 flex-col gap-3">
+        {header}
+        <div className="flex min-h-0 flex-1 gap-3">
+          <Skeleton className="h-full w-52 rounded-xl" />
+          <Skeleton className="h-full flex-1 rounded-xl" />
+        </div>
       </div>
     );
   }
 
   return (
-    <>
-      <div className="flex h-full min-h-0 gap-3">
+    <div className="flex h-full min-h-0 flex-col gap-3">
+      {header}
+
+      <div className="flex min-h-0 flex-1 gap-3">
         <AgentHistoryRail
           onNewChat={() => void newChat()}
           onOpenChat={(id) => navigate({ name: "agent", chatId: id })}
         />
 
-        <section className="flex min-h-0 min-w-0 flex-1 flex-col rounded-xl border border-border bg-surface-1">
-          <header className="flex h-9 shrink-0 items-center gap-2 border-b border-border px-3">
+        <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
+          <header className="flex h-10 shrink-0 items-center gap-2 px-4">
             <Sparkles className="size-4 shrink-0 text-faint" />
             <Hint content={chatTitle} variant="text" truncatedOnly>
-              <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
+              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
                 {chatTitle}
               </span>
             </Hint>
@@ -298,28 +367,6 @@ export function AgentScreen({ chatId }: { chatId?: string }) {
                 </Hint>
               </>
             )}
-
-            <Hint content={t("agent.providers.settingsRowOpen")}>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                aria-label={t("agent.providers.settingsRowOpen")}
-                onClick={() => setIsProvidersOpen(true)}
-              >
-                <Settings2 />
-              </Button>
-            </Hint>
-
-            <Hint content={t("agent.rail.toggle")}>
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                aria-label={t("agent.rail.toggle")}
-                onClick={toggleRail}
-              >
-                {isRailOpen ? <PanelRightClose /> : <PanelRightOpen />}
-              </Button>
-            </Hint>
           </header>
 
           {chat.timeline.length === 0 ? (
@@ -345,7 +392,7 @@ export function AgentScreen({ chatId }: { chatId?: string }) {
             draft={draft}
             onDraftChange={setDraft}
             onSubmit={() => void submit()}
-            onOpenProviders={() => setIsProvidersOpen(true)}
+            onOpenProviders={openProviders}
             inputRef={inputRef}
             provider={active}
             blocked={blocked}
@@ -361,15 +408,6 @@ export function AgentScreen({ chatId }: { chatId?: string }) {
           />
         )}
       </div>
-
-      {isProvidersOpen && (
-        <AgentProvidersModal
-          onClose={() => {
-            setIsProvidersOpen(false);
-            reloadProviders();
-          }}
-        />
-      )}
-    </>
+    </div>
   );
 }
