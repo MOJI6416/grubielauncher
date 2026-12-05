@@ -32,6 +32,7 @@ import { useNewsFeed } from "@renderer/features/news/useNewsFeed";
 import { showMilestoneInFeed } from "@renderer/features/whatsNew/milestone";
 import { useCurrentRelease } from "@renderer/features/whatsNew/useCurrentRelease";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
+import { PageHeader } from "@renderer/components/layout/PageHeader";
 
 export function NewsScreen() {
   const { t } = useTranslation();
@@ -91,7 +92,7 @@ export function NewsScreen() {
   });
 
   const body = !isNetwork ? (
-    <Empty className="h-full border border-dashed border-border bg-card">
+    <Empty className="h-full rounded-xl bg-surface-2">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <CloudOff />
@@ -103,7 +104,7 @@ export function NewsScreen() {
   ) : isLoading && !cards.length ? (
     <NewsBodySkeleton />
   ) : !cards.length ? (
-    <Empty className="h-full border border-dashed border-border bg-card">
+    <Empty className="h-full rounded-xl bg-surface-2">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <Newspaper />
@@ -116,7 +117,7 @@ export function NewsScreen() {
         </EmptyDescription>
       </EmptyHeader>
       {hasError && (
-        <Button variant="secondary" onClick={() => void refresh()}>
+        <Button variant="outline" onClick={() => void refresh()}>
           <RefreshCcw />
           {t("news.retry")}
         </Button>
@@ -157,13 +158,8 @@ export function NewsScreen() {
 
       {canLoadMore && autoLoadStalled && !isLoadingMore && !loadMoreFailed && (
         <div className="mt-3 flex h-9 items-center justify-center">
-          <Button
-            size="sm"
-            variant="ghost"
-            className="h-7 px-2.5 text-xs"
-            onClick={() => void loadMore()}
-          >
-            <RefreshCcw className="size-3.5" />
+          <Button size="xs" variant="ghost" onClick={() => void loadMore()}>
+            <RefreshCcw />
             {t("news.loadEarlier")}
           </Button>
         </div>
@@ -185,12 +181,12 @@ export function NewsScreen() {
                 </span>
               </Hint>
               <Button
-                size="sm"
+                size="xs"
                 variant="ghost"
-                className="h-7 shrink-0 px-2 text-xs"
+                className="shrink-0"
                 onClick={() => void loadMore()}
               >
-                <RefreshCcw className="size-3.5" />
+                <RefreshCcw />
                 {t("common.retry")}
               </Button>
             </>
@@ -200,89 +196,91 @@ export function NewsScreen() {
     </div>
   );
 
+  const updatedLabel =
+    updatedAt > 0
+      ? t("news.updated", { value: formatRelative(new Date(updatedAt)) })
+      : "";
+
   return (
     <section className="flex h-full min-h-0 flex-col gap-3 overflow-hidden">
-      <header className="flex h-8 shrink-0 items-center gap-2">
-        {unread > 0 && (
-          <span className="flex h-6 shrink-0 items-center rounded-md bg-info/15 px-2 text-2xs font-medium text-info">
-            {t("news.unread", { count: unread })}
-          </span>
-        )}
-
-        {showSource && (
-          <SegmentedControl
-            value={source}
-            ariaLabel={t("news.sourceFilter")}
-            options={(["all", ...sources] as const).map((value) => ({
-              value,
-              label:
-                value === "all"
-                  ? t("news.sources.all")
-                  : t(`news.sources.${value}`),
-            }))}
-            onChange={setSource}
-          />
-        )}
-
-        {partialError ? (
-          <Hint content={t("news.loadFailedSource")}>
-            <span className="flex h-6 min-w-0 items-center gap-1 rounded-md bg-warning/15 px-2 text-2xs font-medium text-warning">
-              <CircleAlert className="size-3 shrink-0" />
-              <span className="min-w-0 truncate">
-                {t("news.partialFailed")}
+      <PageHeader
+        title={t("news.title")}
+        meta={
+          <>
+            {unread > 0 && (
+              <span className="flex h-5 shrink-0 items-center rounded-md bg-info/15 px-1.5 text-xs font-medium text-info">
+                {t("news.unread", { count: unread })}
               </span>
-            </span>
-          </Hint>
-        ) : (
-          updatedAt > 0 && (
-            <Hint
-              content={t("news.updated", {
-                value: formatRelative(new Date(updatedAt)),
-              })}
-              variant="text"
-              truncatedOnly
-            >
-              <span className="min-w-0 truncate text-2xs text-faint">
-                {t("news.updated", {
-                  value: formatRelative(new Date(updatedAt)),
-                })}
-              </span>
-            </Hint>
-          )
-        )}
+            )}
+            {partialError ? (
+              <Hint content={t("news.loadFailedSource")}>
+                <span className="flex min-w-0 items-center gap-1 text-xs text-warning">
+                  <CircleAlert className="size-3.5 shrink-0" />
+                  <span className="min-w-0 truncate">
+                    {t("news.partialFailed")}
+                  </span>
+                </span>
+              </Hint>
+            ) : (
+              updatedLabel && (
+                <Hint content={updatedLabel} variant="text" truncatedOnly>
+                  <span className="min-w-0 truncate text-xs text-faint">
+                    {updatedLabel}
+                  </span>
+                </Hint>
+              )
+            )}
+          </>
+        }
+        actions={
+          <>
+            {showSource && (
+              <SegmentedControl
+                value={source}
+                ariaLabel={t("news.sourceFilter")}
+                options={(["all", ...sources] as const).map((value) => ({
+                  value,
+                  label:
+                    value === "all"
+                      ? t("news.sources.all")
+                      : t(`news.sources.${value}`),
+                }))}
+                onChange={setSource}
+              />
+            )}
 
-        <span className="ml-auto flex shrink-0 items-center gap-1">
-          {hiddenSponsoredAdIds.length > 0 && (
-            <Hint content={t("app.restoreHiddenAds")}>
+            {hiddenSponsoredAdIds.length > 0 && (
+              <Hint content={t("app.restoreHiddenAds")}>
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  disabled={isLoading}
+                  onClick={restoreHiddenSponsoredAds}
+                  aria-label={t("app.restoreHiddenAds")}
+                >
+                  <Undo2 className="size-4" />
+                </Button>
+              </Hint>
+            )}
+
+            <Hint content={t("news.refresh")}>
               <Button
                 size="icon"
-                variant="ghost"
-                disabled={isLoading}
-                onClick={restoreHiddenSponsoredAds}
-                aria-label={t("app.restoreHiddenAds")}
+                variant="outline"
+                disabled={isLoading || !isNetwork}
+                onClick={() => void refresh()}
+                aria-label={t("news.refresh")}
               >
-                <Undo2 className="size-4" />
+                {isLoading ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <RefreshCcw className="size-4" />
+                )}
               </Button>
             </Hint>
-          )}
-
-          <Hint content={t("news.refresh")}>
-            <Button
-              size="icon"
-              variant="secondary"
-              disabled={isLoading || !isNetwork}
-              onClick={() => void refresh()}
-              aria-label={t("news.refresh")}
-            >
-              {isLoading ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <RefreshCcw className="size-4" />
-              )}
-            </Button>
-          </Hint>
-        </span>
-      </header>
+          </>
+        }
+      />
 
       {currentRelease && showMilestoneInFeed(currentRelease) && (
         <MilestoneNewsCard release={currentRelease} />

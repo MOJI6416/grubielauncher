@@ -7363,7 +7363,7 @@
   "catalogInstall": {
     "title": "“{{title}}” yükle",
     "loadingTitle": "Bağlantı açılıyor…",
-    "description": "Bir kurulum seçin: Minecraft sürümüne ve yükleyicisine uygun sürüm, gerekli bağımlılıklarla birlikte kendiliğinden seçilir.",
+    "description": "Sürüm ve bağımlılıklar kendiliğinden seçilir.",
     "notFound": "Bağlantı açılamadı",
     "notFoundHint": "Modrinth veya CurseForge yanıt vermedi ya da bağlantıda bir şey yok. Daha sonra tekrar deneyin.",
     "noInstances": "Henüz değiştirebileceğiniz bir kurulum yok",
@@ -7382,8 +7382,7 @@
     "anyVersion": "Herhangi bir sürüm",
     "anyLoader": "Herhangi bir yükleyici",
     "offline": "Katalog için internet bağlantısı gerekir",
-    "failed": "{{source}} yanıt vermedi",
-    "installTo": "Şuraya yükle…"
+    "failed": "{{source}} yanıt vermedi"
   },
   "packAuthor": {
     "channel": {

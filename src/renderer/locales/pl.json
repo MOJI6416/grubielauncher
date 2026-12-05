@@ -7528,7 +7528,7 @@
   "catalogInstall": {
     "title": "Zainstaluj „{{title}}”",
     "loadingTitle": "Otwieramy link…",
-    "description": "Wybierz instancję: wersja pod jej Minecraft i loader zostanie dobrana sama, razem z potrzebnymi zależnościami.",
+    "description": "Wersja i zależności dobiorą się same.",
     "notFound": "Nie udało się otworzyć linku",
     "notFoundHint": "Modrinth lub CurseForge nie odpowiedział albo pod linkiem nic nie ma. Spróbuj później.",
     "noInstances": "Brak instancji, które można zmieniać",
@@ -7547,8 +7547,7 @@
     "anyVersion": "Dowolna wersja",
     "anyLoader": "Dowolny loader",
     "offline": "Katalog wymaga połączenia z internetem",
-    "failed": "{{source}} nie odpowiedział",
-    "installTo": "Zainstaluj w…"
+    "failed": "{{source}} nie odpowiedział"
   },
   "packAuthor": {
     "channel": {

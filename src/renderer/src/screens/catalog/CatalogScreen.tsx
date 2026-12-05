@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Download, Package, Search } from "@/components/icons";
+import {
+  CloudOff,
+  Download,
+  Package,
+  RefreshCcw,
+  Search,
+  SearchX,
+} from "@/components/icons";
 import { PROJECT_TYPE_ICONS } from "@renderer/features/mods/contentManagerParts";
 import { IProject, ProjectType, Provider } from "@/types/ModManager";
 import type { IVersion } from "@/types/IVersion";
@@ -16,7 +23,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Empty, EmptyDescription, EmptyTitle } from "@/components/ui/empty";
+import {
+  Empty,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PageHeader } from "@renderer/components/layout/PageHeader";
 import { Hint } from "@renderer/components/Hint";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
@@ -145,39 +159,53 @@ export function CatalogScreen() {
     openCatalogInstall({ kind: "project", project });
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2.5 p-[18px]">
-      <div className="flex shrink-0 flex-wrap items-center gap-2">
-        <SegmentedControl<Provider>
-          iconOnly
-          ariaLabel={t("modManager.source")}
-          value={provider}
-          onChange={setProvider}
-          options={PROVIDERS.map((item) => ({
-            value: item,
-            label: item === Provider.MODRINTH ? "Modrinth" : "CurseForge",
-            icon: <ContentProviderIcon provider={item} className="size-4" />,
-          }))}
-        />
-        <SegmentedControl<ProjectType>
-          iconOnly="inactive"
-          ariaLabel={t("modManager.contentType")}
-          value={projectType}
-          onChange={setProjectType}
-          options={TYPES.map((type) => {
+    <div className="flex h-full min-h-0 flex-col gap-3">
+      <PageHeader
+        title={t("shell.nav.catalog")}
+        actions={
+          <SegmentedControl<Provider>
+            ariaLabel={t("modManager.source")}
+            value={provider}
+            onChange={setProvider}
+            options={PROVIDERS.map((item) => ({
+              value: item,
+              label: item === Provider.MODRINTH ? "Modrinth" : "CurseForge",
+              icon: <ContentProviderIcon provider={item} className="size-4" />,
+            }))}
+          />
+        }
+      />
+
+      <Tabs
+        value={projectType}
+        onValueChange={(value) => setProjectType(value as ProjectType)}
+        className="shrink-0 gap-0 border-b border-border"
+      >
+        <TabsList
+          variant="line"
+          aria-label={t("modManager.contentType")}
+          className="h-10 gap-0 p-0"
+        >
+          {TYPES.map((type) => {
             const Icon = PROJECT_TYPE_ICONS[type] ?? Package;
-            return {
-              value: type,
-              label: t(`modManager.projectTypes.${type}`),
-              icon: <Icon className="size-4" />,
-            };
+            return (
+              <TabsTrigger key={type} value={type}>
+                <Icon />
+                {t(`modManager.projectTypes.${type}`)}
+              </TabsTrigger>
+            );
           })}
-        />
+        </TabsList>
+      </Tabs>
+
+      <div className="flex shrink-0 items-center gap-2">
         <div className="relative min-w-40 flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
           <Input
             value={rawQuery}
             className="h-8 pl-8"
             placeholder={t("catalog.searchPlaceholder")}
+            aria-label={t("catalog.searchPlaceholder")}
             onChange={(event) => setRawQuery(event.target.value)}
           />
         </div>
@@ -225,30 +253,39 @@ export function CatalogScreen() {
         />
       </div>
 
-      <div ref={setScroller} className="min-h-0 flex-1 overflow-y-auto pr-1">
+      <div ref={setScroller} className="-mr-1 min-h-0 flex-1 overflow-y-auto pr-1">
         {!isOnline ? (
-          <Empty className="mt-6 gap-2">
-            <EmptyTitle className="text-sm">{t("catalog.offline")}</EmptyTitle>
+          <Empty className="h-full rounded-xl bg-surface-2">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <CloudOff />
+              </EmptyMedia>
+              <EmptyTitle>{t("catalog.offline")}</EmptyTitle>
+            </EmptyHeader>
           </Empty>
         ) : catalog.isLoading || !meta.isReady ? (
           <ListSkeleton rows={9} />
         ) : catalog.error && catalog.items.length === 0 ? (
-          <Empty className="mt-6 gap-2">
-            <EmptyTitle className="text-sm">
-              {t("catalog.failed", { source: sourceName })}
-            </EmptyTitle>
+          <Empty className="h-full rounded-xl bg-surface-2">
+            <EmptyHeader>
+              <EmptyTitle>{t("catalog.failed", { source: sourceName })}</EmptyTitle>
+            </EmptyHeader>
             <Button size="sm" variant="outline" onClick={catalog.reload}>
+              <RefreshCcw />
               {t("common.retry")}
             </Button>
           </Empty>
         ) : catalog.items.length === 0 ? (
-          <Empty className="mt-6 gap-2">
-            <EmptyDescription className="text-xs">
-              {t("common.notFound")}
-            </EmptyDescription>
+          <Empty className="h-full rounded-xl bg-surface-2">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <SearchX />
+              </EmptyMedia>
+              <EmptyTitle>{t("common.notFound")}</EmptyTitle>
+            </EmptyHeader>
           </Empty>
         ) : (
-          <div className={isWave ? "result-wave flex flex-col gap-0.5" : "flex flex-col gap-0.5"}>
+          <div className={isWave ? "result-wave flex flex-col gap-1" : "flex flex-col gap-1"}>
             {catalog.items.map((project, index) => {
               const title = displayTitle(project.title);
               const downloads = formatCompactNumber(project.stats?.downloads, lang);
@@ -256,41 +293,46 @@ export function CatalogScreen() {
                 <div
                   key={`${project.provider}:${project.id}`}
                   data-wave-row={index}
-                  className="group flex h-14 min-w-0 items-center gap-2.5 rounded-lg px-2 transition-colors hover:bg-row-hover"
+                  className="group flex min-h-16 min-w-0 items-center gap-3 rounded-xl px-3 py-2 transition-colors hover:bg-row-hover"
                 >
-                  <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-surface-1 text-faint">
-                    <ProjectIcon src={project.iconUrl} size={36} />
+                  <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-3 text-faint">
+                    <ProjectIcon src={project.iconUrl} size={40} />
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="flex min-w-0 items-center gap-2">
+                    <span className="flex min-w-0 items-baseline gap-2">
                       <Hint content={project.title} variant="text" truncatedOnly={title === project.title}>
-                        <span className="truncate text-sm leading-4 text-foreground">{title}</span>
+                        <span className="truncate text-sm font-medium text-foreground">{title}</span>
                       </Hint>
                       {project.author?.name && (
-                        <span className="max-w-32 shrink-0 truncate text-xs text-faint">
+                        <span className="max-w-40 shrink-0 truncate text-xs text-faint">
                           {project.author.name}
                         </span>
                       )}
                     </span>
-                    <Hint content={project.description} variant="text" truncatedOnly>
-                      <span className="truncate text-xs leading-4 text-muted-foreground">
-                        {project.description}
-                      </span>
-                    </Hint>
+                    {project.description && (
+                      <Hint content={project.description} variant="text" truncatedOnly>
+                        <span className="line-clamp-2 text-xs leading-4 text-muted-foreground">
+                          {project.description}
+                        </span>
+                      </Hint>
+                    )}
                   </div>
                   {downloads && (
-                    <span className="flex shrink-0 items-center gap-1 text-xs whitespace-nowrap text-faint tabular-nums">
-                      <Download className="size-3" />
-                      {downloads}
-                    </span>
+                    <Hint content={t("modManager.facts.downloads")}>
+                      <span className="flex w-20 shrink-0 items-center justify-end gap-1 text-xs whitespace-nowrap text-faint tabular-nums">
+                        <Download className="size-3.5" />
+                        {downloads}
+                      </span>
+                    </Hint>
                   )}
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-7 shrink-0 px-2.5 text-xs"
+                    className="shrink-0"
                     onClick={() => open(project)}
                   >
-                    {t("catalog.installTo")}
+                    <Download />
+                    {t("catalogInstall.install")}
                   </Button>
                 </div>
               );
