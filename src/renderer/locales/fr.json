@@ -2467,7 +2467,7 @@
     "serverInstallError": "Impossible d’installer le serveur",
     "completeRemovalInfo": "Le launcher supprimera les bibliothèques et ressources inutilisées.",
     "shareOptions": "Options de partage",
-    "shareGameSettings": "Partager les paramètres du jeu",
+    "shareGameSettings": "Paramètres du jeu",
     "copyRelativePath": "Copier la commande avec un chemin relatif",
     "copyShareLink": "Cliquez pour copier le lien",
     "ownerTooltip": "Propriétaire : {{nickname}}",
@@ -2481,16 +2481,16 @@
       "ask": "Synchroniser et remplacer la liste des serveurs ?"
     },
     "synchronize": "Synchroniser",
-    "shareMods": "Partager le contenu",
-    "shareServers": "Partager les serveurs",
+    "shareMods": "Contenu",
+    "shareServers": "Serveurs",
     "updateName": "Mettre à jour le nom",
     "updateMods": "Mettre à jour le contenu",
     "updateServers": "Mettre à jour les serveurs",
     "updateGameSettings": "Mettre à jour les paramètres du jeu",
-    "shareArguments": "Partager les arguments de lancement",
+    "shareArguments": "Arguments de lancement",
     "updateArguments": "Mettre à jour les arguments de lancement",
-    "shareWorld": "Partager le monde",
-    "shareOtherFiles": "Partager d’autres fichiers",
+    "shareWorld": "Monde",
+    "shareOtherFiles": "Autres fichiers",
     "updateWorld": "Mettre à jour le monde",
     "updateOtherFiles": "Mettre à jour les autres fichiers",
     "updateLogo": "Mettre à jour le logo",
@@ -3404,7 +3404,7 @@
         },
         "noGame": {
           "title": "Le jeu n’est pas lancé",
-          "description": "Lancez une instance et entrez dans un monde — le launcher le détecte de lui-même."
+          "description": "Lancez d'abord une instance."
         },
         "needsWorld": {
           "title": "Le monde n’est pas ouvert au réseau",
@@ -3558,7 +3558,8 @@
       "worldPrivacyHint": "Le monde part sans votre progression : inventaire, statistiques et progrès restent chez vous.",
       "worldWillBeRemoved": "Le monde n’est pas coché, il sera donc retiré du pack publié.",
       "worldLinksHint": "Les cartes CurseForge ({{value}}) partent en lien vers l’original, sans vos modifications.",
-      "whatTitle": "Contenu du modpack"
+      "whatTitle": "Contenu du modpack",
+      "action": "Publier"
     },
     "refused": {
       "full": "{{name}} n’a pas pu entrer : toutes les places sont prises.",

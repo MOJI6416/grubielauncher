@@ -763,11 +763,6 @@ export function Export({
         </DialogBody>
 
         <DialogFooter className="sm:flex-col sm:items-stretch sm:justify-start">
-          {!stage && !folderPath && (
-            <p className="text-xs text-muted-foreground">
-              {t("export.selectFolder")}
-            </p>
-          )}
           {stage && (
             <p className="flex items-center gap-2 text-xs text-muted-foreground">
               <Loader2 className="size-3.5 animate-spin" />

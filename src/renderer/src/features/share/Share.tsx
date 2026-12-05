@@ -1549,7 +1549,9 @@ export function Share({
                 </p>
               )}
           </Panel>
+        </div>
 
+        <div className="flex min-h-0 w-[320px] shrink-0 flex-col gap-4">
           <Panel
             title={t("share.description.label")}
             action={
@@ -1596,139 +1598,141 @@ export function Share({
               />
             </div>
           </Panel>
-        </div>
 
-        <Panel
-          className="w-[320px] shrink-0 self-start"
-          bodyClassName="flex flex-col gap-3 p-4"
-        >
-          <p className="text-sm text-muted-foreground">
-            {!isNetwork ? (
-              t("app.backendUnavailable")
-            ) : readiness === "noChanges" ? (
-              t("share.publish.noChanges")
-            ) : readiness === "nothingSelected" ? (
-              t("share.publish.pickWhatToUpdate")
-            ) : summary.length === 0 ? (
-              t("share.publish.onlyPack")
-            ) : (
-              <>
-                {t("share.publish.willSend")}{" "}
-                <span className="text-foreground">
-                  {summary.map(partLabel).join(" · ")}
-                </span>
-              </>
-            )}
-          </p>
-
-          {shareUrl && (
-            <div className="flex h-9 items-center gap-2 rounded-lg bg-surface-3 px-3">
-              <Link2 className="size-4 shrink-0 text-faint" />
-              <Hint
-                content={redact.value(shareUrl)}
-                variant="text"
-                truncatedOnly
-              >
-                <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
-                  {redact.value(shareUrl)}
-                </span>
-              </Hint>
-              <Hint content={t("common.copy")}>
-                <Button
-                  size="icon-xs"
-                  variant="ghost"
-                  aria-label={t("common.copy")}
-                  onClick={async () => {
-                    await copyWithFeedback(shareUrl);
-                  }}
-                >
-                  <Copy />
-                </Button>
-              </Hint>
-            </div>
-          )}
-
-          <Collapse show={isPublishing || !!publishProgress}>
-            {isPublishing || publishProgress ? (
-              <div ref={progressRef} className="grid gap-1.5">
-                <div className="flex items-center justify-between gap-3 text-xs">
-                  <span
-                    className={
-                      publishProgress?.stage === "error"
-                        ? "text-destructive"
-                        : "text-muted-foreground"
-                    }
-                  >
-                    {publishProgress
-                      ? stageText(publishProgress.stage)
-                      : t("share.publishProgress.starting")}
+          <Panel className="shrink-0" bodyClassName="flex flex-col gap-3 p-4">
+            <p className="text-sm text-muted-foreground">
+              {!isNetwork ? (
+                t("app.backendUnavailable")
+              ) : readiness === "noChanges" ? (
+                t("share.publish.noChanges")
+              ) : readiness === "nothingSelected" ? (
+                t("share.publish.pickWhatToUpdate")
+              ) : summary.length === 0 ? (
+                t("share.publish.onlyPack")
+              ) : (
+                <>
+                  {t("share.publish.willSend")}{" "}
+                  <span className="text-foreground">
+                    {summary.map(partLabel).join(" · ")}
                   </span>
-                  {publishProgress?.stage === "uploadingOther" &&
-                  typeof publishProgress.loaded === "number" &&
-                  typeof publishProgress.total === "number" ? (
-                    <span className="shrink-0 text-faint tabular-nums">
-                      {formatBytes(publishProgress.loaded, sizeLabels)}
-                      {" / "}
-                      {formatBytes(publishProgress.total, sizeLabels)}
-                    </span>
-                  ) : (
-                    <span className="shrink-0 text-faint tabular-nums">
+                </>
+              )}
+            </p>
+
+            {shareUrl && (
+              <div className="flex h-9 items-center gap-2 rounded-lg bg-surface-3 px-3">
+                <Link2 className="size-4 shrink-0 text-faint" />
+                <Hint
+                  content={redact.value(shareUrl)}
+                  variant="text"
+                  truncatedOnly
+                >
+                  <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
+                    {redact.value(shareUrl)}
+                  </span>
+                </Hint>
+                <Hint content={t("common.copy")}>
+                  <Button
+                    size="icon-xs"
+                    variant="ghost"
+                    aria-label={t("common.copy")}
+                    onClick={async () => {
+                      await copyWithFeedback(shareUrl);
+                    }}
+                  >
+                    <Copy />
+                  </Button>
+                </Hint>
+              </div>
+            )}
+
+            <Collapse show={isPublishing || !!publishProgress}>
+              {isPublishing || publishProgress ? (
+                <div ref={progressRef} className="grid gap-1.5">
+                  <div className="flex items-center justify-between gap-3 text-xs">
+                    <span
+                      className={
+                        publishProgress?.stage === "error"
+                          ? "text-destructive"
+                          : "text-muted-foreground"
+                      }
+                    >
                       {publishProgress
-                        ? `${Math.min(100, Math.max(0, publishProgress.percent))}%`
-                        : "…"}
+                        ? stageText(publishProgress.stage)
+                        : t("share.publishProgress.starting")}
                     </span>
+                    {publishProgress?.stage === "uploadingOther" &&
+                    typeof publishProgress.loaded === "number" &&
+                    typeof publishProgress.total === "number" ? (
+                      <span className="shrink-0 text-faint tabular-nums">
+                        {formatBytes(publishProgress.loaded, sizeLabels)}
+                        {" / "}
+                        {formatBytes(publishProgress.total, sizeLabels)}
+                      </span>
+                    ) : (
+                      <span className="shrink-0 text-faint tabular-nums">
+                        {publishProgress
+                          ? `${Math.min(100, Math.max(0, publishProgress.percent))}%`
+                          : "…"}
+                      </span>
+                    )}
+                  </div>
+                  <Progress
+                    className={cn(
+                      !publishProgress && "progress-sweep",
+                      publishProgress?.stage === "error" &&
+                        "bg-destructive/20 [&>[data-slot=progress-indicator]]:bg-destructive",
+                    )}
+                    value={
+                      publishProgress
+                        ? Math.min(100, Math.max(0, publishProgress.percent))
+                        : 100
+                    }
+                  />
+                  {publishProgress?.stage === "error" && (
+                    <p className="whitespace-pre-line text-xs text-destructive">
+                      {publishProgress.errorDetail ||
+                        publishErrorText(
+                          publishProgress.errorCode || "generic",
+                        )}
+                      {publishProgress.failedStage
+                        ? ` (${stageText(publishProgress.failedStage)})`
+                        : ""}
+                    </p>
                   )}
                 </div>
-                <Progress
-                  className={cn(
-                    !publishProgress && "progress-sweep",
-                    publishProgress?.stage === "error" &&
-                      "bg-destructive/20 [&>[data-slot=progress-indicator]]:bg-destructive",
-                  )}
-                  value={
-                    publishProgress
-                      ? Math.min(100, Math.max(0, publishProgress.percent))
-                      : 100
-                  }
-                />
-                {publishProgress?.stage === "error" && (
-                  <p className="whitespace-pre-line text-xs text-destructive">
-                    {publishProgress.errorDetail ||
-                      publishErrorText(publishProgress.errorCode || "generic")}
-                    {publishProgress.failedStage
-                      ? ` (${stageText(publishProgress.failedStage)})`
-                      : ""}
-                  </p>
-                )}
-              </div>
-            ) : null}
-          </Collapse>
+              ) : null}
+            </Collapse>
 
-          <Button
-            className="w-full"
-            disabled={isPublishDisabled}
-            onClick={() => void handlePublish()}
-          >
-            {isLoading && loadingType === "share" ? (
-              <Loader2 className="animate-spin" />
-            ) : (
-              <ArrowUpFromLine />
-            )}
-            {shareType === "new" ? t("versions.share") : t("common.update")}
-          </Button>
-
-          {shareType === "update" && (
             <Button
-              variant="ghost"
-              className="w-full text-destructive hover:text-destructive"
-              disabled={isLoading}
-              onClick={() => setIsConfirmingDelete(true)}
+              variant="secondary"
+              className="w-full"
+              disabled={isPublishDisabled}
+              onClick={() => void handlePublish()}
             >
-              <Trash />
-              {t("ownModpacks.deleteAction")}
+              {isLoading && loadingType === "share" ? (
+                <Loader2 className="animate-spin" />
+              ) : (
+                <ArrowUpFromLine />
+              )}
+              {shareType === "new"
+                ? t("share.publish.action")
+                : t("common.update")}
             </Button>
-          )}
-        </Panel>
+
+            {shareType === "update" && (
+              <Button
+                variant="ghost"
+                className="w-full text-destructive hover:text-destructive"
+                disabled={isLoading}
+                onClick={() => setIsConfirmingDelete(true)}
+              >
+                <Trash />
+                {t("ownModpacks.deleteAction")}
+              </Button>
+            )}
+          </Panel>
+        </div>
       </div>
 
       {isConfirmingDelete && (

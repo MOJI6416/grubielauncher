@@ -2442,7 +2442,7 @@
     "serverInstallError": "Failed to install server",
     "completeRemovalInfo": "The launcher will remove unused libraries and assets.",
     "shareOptions": "Share options",
-    "shareGameSettings": "Share game settings",
+    "shareGameSettings": "Game settings",
     "copyRelativePath": "Copy command with relative path",
     "copyShareLink": "Click to copy the link",
     "ownerTooltip": "Owner: {{nickname}}",
@@ -2456,16 +2456,16 @@
       "ask": "Sync and replace the server list?"
     },
     "synchronize": "Synchronize",
-    "shareMods": "Share content",
-    "shareServers": "Share servers",
+    "shareMods": "Content",
+    "shareServers": "Servers",
     "updateName": "Update name",
     "updateMods": "Update content",
     "updateServers": "Update servers",
     "updateGameSettings": "Update game settings",
-    "shareArguments": "Share launch arguments",
+    "shareArguments": "Launch arguments",
     "updateArguments": "Update launch arguments",
-    "shareWorld": "Share world",
-    "shareOtherFiles": "Share other files",
+    "shareWorld": "World",
+    "shareOtherFiles": "Other files",
     "updateWorld": "Update world",
     "updateOtherFiles": "Update other files",
     "updateLogo": "Update logo",
@@ -3370,7 +3370,7 @@
         },
         "noGame": {
           "title": "Game is not running",
-          "description": "Launch an instance and enter a world — the launcher picks it up on its own."
+          "description": "Launch an instance first."
         },
         "needsWorld": {
           "title": "World is not open to the network",
@@ -3523,7 +3523,8 @@
       "worldPrivacyHint": "The world goes without your progress: inventory, stats and advancements stay with you.",
       "worldWillBeRemoved": "The world is not ticked, so it will be removed from the published pack.",
       "worldLinksHint": "CurseForge maps ({{value}}) go as links to the original, without your changes.",
-      "whatTitle": "What goes into the pack"
+      "whatTitle": "What goes into the pack",
+      "action": "Publish"
     },
     "refused": {
       "full": "{{name}} could not join: all seats are taken.",

@@ -2442,7 +2442,7 @@
     "serverInstallError": "Server konnte nicht installiert werden",
     "completeRemovalInfo": "Der Launcher entfernt ungenutzte Bibliotheken und Assets.",
     "shareOptions": "Optionen zum Teilen",
-    "shareGameSettings": "Spieleinstellungen teilen",
+    "shareGameSettings": "Spieleinstellungen",
     "copyRelativePath": "Befehl mit relativem Pfad kopieren",
     "copyShareLink": "Klicken, um den Link zu kopieren",
     "ownerTooltip": "Besitzer: {{nickname}}",
@@ -2456,16 +2456,16 @@
       "ask": "Synchronisieren und die Serverliste ersetzen?"
     },
     "synchronize": "Synchronisieren",
-    "shareMods": "Inhalte teilen",
-    "shareServers": "Server teilen",
+    "shareMods": "Inhalte",
+    "shareServers": "Server",
     "updateName": "Namen aktualisieren",
     "updateMods": "Inhalte aktualisieren",
     "updateServers": "Server aktualisieren",
     "updateGameSettings": "Spieleinstellungen aktualisieren",
-    "shareArguments": "Startargumente teilen",
+    "shareArguments": "Startargumente",
     "updateArguments": "Startargumente aktualisieren",
-    "shareWorld": "Welt teilen",
-    "shareOtherFiles": "Weitere Dateien teilen",
+    "shareWorld": "Welt",
+    "shareOtherFiles": "Weitere Dateien",
     "updateWorld": "Welt aktualisieren",
     "updateOtherFiles": "Weitere Dateien aktualisieren",
     "updateLogo": "Logo aktualisieren",
@@ -3370,7 +3370,7 @@
         },
         "noGame": {
           "title": "Spiel läuft nicht",
-          "description": "Starten Sie eine Instanz und betreten Sie eine Welt – der Launcher erkennt sie von selbst."
+          "description": "Starten Sie zuerst eine Instanz."
         },
         "needsWorld": {
           "title": "Welt ist nicht für das Netzwerk geöffnet",
@@ -3523,7 +3523,8 @@
       "worldPrivacyHint": "Die Welt geht ohne Ihren Fortschritt raus: Inventar, Statistiken und Erfolge bleiben bei Ihnen.",
       "worldWillBeRemoved": "Die Welt ist nicht angehakt und wird daher aus dem veröffentlichten Paket entfernt.",
       "worldLinksHint": "CurseForge-Karten ({{value}}) gehen als Link zum Original, ohne Ihre Änderungen.",
-      "whatTitle": "Was ins Modpack kommt"
+      "whatTitle": "Was ins Modpack kommt",
+      "action": "Veröffentlichen"
     },
     "refused": {
       "full": "{{name}} konnte nicht beitreten: alle Plätze sind belegt.",

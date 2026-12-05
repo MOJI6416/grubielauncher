@@ -2442,7 +2442,7 @@
     "serverInstallError": "Sunucu kurulamadı",
     "completeRemovalInfo": "Başlatıcı kullanılmayan kütüphaneleri ve varlık dosyalarını kaldıracak.",
     "shareOptions": "Paylaşım seçenekleri",
-    "shareGameSettings": "Oyun ayarlarını paylaş",
+    "shareGameSettings": "Oyun ayarları",
     "copyRelativePath": "Göreli yollu komutu kopyala",
     "copyShareLink": "Bağlantıyı kopyalamak için tıklayın",
     "ownerTooltip": "Sahibi: {{nickname}}",
@@ -2456,16 +2456,16 @@
       "ask": "Eşitlenip sunucu listesi değiştirilsin mi?"
     },
     "synchronize": "Eşitle",
-    "shareMods": "İçeriği paylaş",
-    "shareServers": "Sunucuları paylaş",
+    "shareMods": "İçerik",
+    "shareServers": "Sunucular",
     "updateName": "Adı güncelle",
     "updateMods": "İçeriği güncelle",
     "updateServers": "Sunucuları güncelle",
     "updateGameSettings": "Oyun ayarlarını güncelle",
-    "shareArguments": "Başlatma argümanlarını paylaş",
+    "shareArguments": "Başlatma argümanları",
     "updateArguments": "Başlatma argümanlarını güncelle",
-    "shareWorld": "Dünyayı paylaş",
-    "shareOtherFiles": "Diğer dosyaları paylaş",
+    "shareWorld": "Dünya",
+    "shareOtherFiles": "Diğer dosyalar",
     "updateWorld": "Dünyayı güncelle",
     "updateOtherFiles": "Diğer dosyaları güncelle",
     "updateLogo": "Logoyu güncelle",
@@ -3370,7 +3370,7 @@
         },
         "noGame": {
           "title": "Oyun çalışmıyor",
-          "description": "Bir kurulum başlatıp bir dünyaya girin — başlatıcı onu kendisi algılar."
+          "description": "Önce bir kurulum başlatın."
         },
         "needsWorld": {
           "title": "Dünya ağa açık değil",
@@ -3523,7 +3523,8 @@
       "worldPrivacyHint": "Dünya ilerlemeniz olmadan gider: envanter, istatistikler ve başarımlar sizde kalır.",
       "worldWillBeRemoved": "Dünya işaretli değil, bu yüzden yayımlanan paketten kaldırılacak.",
       "worldLinksHint": "CurseForge haritaları ({{value}}) orijinale bağlantı olarak, değişiklikleriniz olmadan gider.",
-      "whatTitle": "Pakete neler girecek"
+      "whatTitle": "Pakete neler girecek",
+      "action": "Yayınla"
     },
     "refused": {
       "full": "{{name}} katılamadı: tüm yerler dolu.",

@@ -198,16 +198,16 @@
     "multiSentence": 6
   },
   "export": {
-    "chars": 895,
+    "chars": 722,
     "explanatory": 1,
-    "long": 2,
-    "multiSentence": 2
+    "long": 0,
+    "multiSentence": 0
   },
   "friends": {
-    "chars": 8914,
-    "explanatory": 20,
-    "long": 9,
-    "multiSentence": 9
+    "chars": 8145,
+    "explanatory": 17,
+    "long": 2,
+    "multiSentence": 3
   },
   "game": {
     "chars": 8,
@@ -228,10 +228,10 @@
     "multiSentence": 0
   },
   "groups": {
-    "chars": 3192,
-    "explanatory": 12,
-    "long": 1,
-    "multiSentence": 4
+    "chars": 2989,
+    "explanatory": 10,
+    "long": 0,
+    "multiSentence": 2
   },
   "home": {
     "chars": 447,
@@ -498,9 +498,9 @@
     "multiSentence": 2
   },
   "selectPaths": {
-    "chars": 763,
+    "chars": 743,
     "explanatory": 5,
-    "long": 1,
+    "long": 0,
     "multiSentence": 0
   },
   "serverAdmin": {
@@ -534,10 +534,10 @@
     "multiSentence": 7
   },
   "share": {
-    "chars": 8674,
+    "chars": 8301,
     "explanatory": 28,
-    "long": 20,
-    "multiSentence": 37
+    "long": 13,
+    "multiSentence": 29
   },
   "sharedSettings": {
     "chars": 1840,
@@ -642,22 +642,22 @@
     "multiSentence": 12
   },
   "versions": {
-    "chars": 9993,
+    "chars": 9914,
     "explanatory": 51,
     "long": 22,
     "multiSentence": 31
   },
   "voice": {
-    "chars": 1913,
+    "chars": 1822,
     "explanatory": 10,
     "long": 1,
-    "multiSentence": 2
+    "multiSentence": 1
   },
   "voiceCall": {
-    "chars": 435,
+    "chars": 430,
     "explanatory": 1,
     "long": 0,
-    "multiSentence": 1
+    "multiSentence": 0
   },
   "webLogin": {
     "chars": 482,
@@ -708,9 +708,9 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 186061,
-    "explanatory": 704,
-    "long": 279,
-    "multiSentence": 428
+    "chars": 184348,
+    "explanatory": 699,
+    "long": 261,
+    "multiSentence": 408
   }
 }

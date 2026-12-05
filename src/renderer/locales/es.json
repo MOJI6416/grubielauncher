@@ -2467,7 +2467,7 @@
     "serverInstallError": "No se pudo instalar el servidor",
     "completeRemovalInfo": "El launcher eliminará las bibliotecas y los recursos que no se usen.",
     "shareOptions": "Opciones para compartir",
-    "shareGameSettings": "Compartir las opciones del juego",
+    "shareGameSettings": "Opciones del juego",
     "copyRelativePath": "Copiar el comando con ruta relativa",
     "copyShareLink": "Haga clic para copiar el enlace",
     "ownerTooltip": "Dueño: {{nickname}}",
@@ -2481,16 +2481,16 @@
       "ask": "¿Sincronizar y reemplazar la lista de servidores?"
     },
     "synchronize": "Sincronizar",
-    "shareMods": "Compartir el contenido",
-    "shareServers": "Compartir los servidores",
+    "shareMods": "Contenido",
+    "shareServers": "Servidores",
     "updateName": "Actualizar el nombre",
     "updateMods": "Actualizar el contenido",
     "updateServers": "Actualizar los servidores",
     "updateGameSettings": "Actualizar las opciones del juego",
-    "shareArguments": "Compartir los argumentos de inicio",
+    "shareArguments": "Argumentos de inicio",
     "updateArguments": "Actualizar los argumentos de inicio",
-    "shareWorld": "Compartir el mundo",
-    "shareOtherFiles": "Compartir otros archivos",
+    "shareWorld": "Mundo",
+    "shareOtherFiles": "Otros archivos",
     "updateWorld": "Actualizar el mundo",
     "updateOtherFiles": "Actualizar otros archivos",
     "updateLogo": "Actualizar el logo",
@@ -3404,7 +3404,7 @@
         },
         "noGame": {
           "title": "El juego no está abierto",
-          "description": "Inicie una instancia y entre a un mundo: el launcher lo detectará solo."
+          "description": "Primero inicie una instancia."
         },
         "needsWorld": {
           "title": "El mundo no está abierto a la red",
@@ -3558,7 +3558,8 @@
       "worldPrivacyHint": "El mundo se publica sin su progreso: inventario, estadísticas y logros se quedan con usted.",
       "worldWillBeRemoved": "El mundo no está marcado, así que se quitará del paquete publicado.",
       "worldLinksHint": "Los mapas de CurseForge ({{value}}) van como enlace al original, sin sus cambios.",
-      "whatTitle": "Qué incluye el modpack"
+      "whatTitle": "Qué incluye el modpack",
+      "action": "Publicar"
     },
     "refused": {
       "full": "{{name}} no pudo entrar: no quedan plazas.",

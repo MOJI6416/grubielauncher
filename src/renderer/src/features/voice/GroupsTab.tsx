@@ -16,8 +16,6 @@ import {
   Users,
   X,
 } from "@/components/icons";
-import { AccountHead } from "@renderer/features/accounts/AccountHead";
-import { useFaceLookup } from "@renderer/features/accounts/faceDirectory";
 import { Hint } from "@renderer/components/Hint";
 import { Button } from "@/components/ui/button";
 import {
@@ -74,7 +72,6 @@ import {
   loadGroups,
 } from "@renderer/features/friends/groups";
 import { accountIdentity } from "@renderer/features/accounts/identity";
-import { splitOverflow } from "@renderer/features/voice/participants";
 import { groupPanelIdAtom } from "@renderer/features/voice/state";
 import { useGroupGameInvite } from "@renderer/features/voice/useGroupGameInvite";
 import { voiceDisconnect } from "@renderer/utilities/voiceClient";
@@ -94,7 +91,6 @@ import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
 const SEARCH_THRESHOLD = 5;
-const MAX_ROW_AVATARS = 4;
 
 function GroupRow({
   entry,
@@ -112,17 +108,7 @@ function GroupRow({
   };
   t: TFunction;
 }) {
-  const { group, voiceCount, voiceIdentities, isActiveRoom, isMuted, unread } =
-    entry;
-  const faceOf = useFaceLookup();
-  const avatars = splitOverflow(
-    voiceIdentities
-      .map((identity) =>
-        group.members.find((member) => member._id === identity),
-      )
-      .filter(Boolean),
-    MAX_ROW_AVATARS,
-  );
+  const { group, voiceCount, isActiveRoom, isMuted, unread } = entry;
 
   return (
     <ContextMenu>
@@ -195,27 +181,6 @@ function GroupRow({
             </button>
 
             <span className="flex shrink-0 items-center gap-0.5">
-              {voiceCount > 0 && (
-                <span className="mr-0.5 flex -space-x-1.5">
-                  {avatars.visible.map(
-                    (member) =>
-                      member && (
-                        <AccountHead
-                          key={member._id}
-                          account={faceOf(member)}
-                          size={20}
-                          className="ring-2 ring-surface-2"
-                        />
-                      ),
-                  )}
-                  {avatars.hidden > 0 && (
-                    <span className="flex size-5 items-center justify-center rounded-md bg-surface-3 text-2xs text-muted-foreground tabular-nums ring-2 ring-surface-2">
-                      +{avatars.hidden}
-                    </span>
-                  )}
-                </span>
-              )}
-
               <VoiceJoinButton
                 compact
                 isActiveRoom={isActiveRoom}
