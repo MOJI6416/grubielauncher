@@ -22,7 +22,6 @@
     "choose": "Escolher",
     "select": "Selecionar",
     "delete": "Excluir",
-    "deletion": "Exclusão",
     "install": "Instalar",
     "update": "Atualizar",
     "copy": "Copiar",
@@ -1222,7 +1221,6 @@
       "gameSettings": "Configurações do jogo",
       "extraFiles": "Arquivos extras",
       "arguments": "Argumentos de inicialização",
-      "author": "Autor do pacote",
       "installs": "Instalações",
       "folder": "Pasta"
     },
@@ -2992,7 +2990,6 @@
     }
   },
   "versionStatistics": {
-    "title": "Estatísticas",
     "averageSession": "Sessão média",
     "cleanRate": "Inicializações sem crash",
     "streak": "Sequência",
@@ -4811,7 +4808,6 @@
     "hideLog": "Ocultar o log",
     "loading": "Analisando o log…",
     "analyzeAction": "Analisar com IA",
-    "showResult": "Mostrar a análise da IA",
     "retry": "Tentar de novo",
     "suspects": "Prováveis culpados",
     "steps": "O que tentar",
@@ -5580,7 +5576,6 @@
     "sidebarExpand": "Expandir barra lateral"
   },
   "instanceSettings": {
-    "title": "Configurações da instância",
     "resetAll": "Usar os valores do launcher",
     "optimizedHint": "Adiciona {{flags}} flags do coletor de lixo",
     "priorityHint": "O jogo recebe mais tempo do processador",
@@ -5623,7 +5618,6 @@
     "errorInternal": "Não foi possível atualizar a tradução",
     "toggleFailed": "Não foi possível alternar a tradução de mods",
     "packsHint": "Os pacotes da comunidade ficam acima da tradução com IA e abaixo dos seus pacotes de recursos:",
-    "packLine": "{{title}} — {{author}}, {{license}}",
     "panel": {
       "fact": {
         "locale": "Idioma do jogo",

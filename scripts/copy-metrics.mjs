@@ -50,6 +50,8 @@ const JARGON_STEMS = [
   "инстанс",
 ];
 
+const JARGON_ACCEPTED = ["загрузчик"];
+
 const JARGON = new RegExp(
   `(?<!\\p{L})(?:(?:${JARGON_ACRONYMS.join("|")})s?(?![\\p{L}\\p{N}])|(?:${JARGON_STEMS.join("|")})\\p{L}*)`,
   "giu",
@@ -103,7 +105,10 @@ export function isMultiSentence(text) {
 
 export function jargonHits(text) {
   const plain = text.replace(PLACEHOLDER, "");
-  return [...new Set(plain.match(JARGON) ?? [])];
+  return [...new Set(plain.match(JARGON) ?? [])].filter(
+    (hit) =>
+      !JARGON_ACCEPTED.some((stem) => hit.toLowerCase().startsWith(stem)),
+  );
 }
 
 export function measureEntry({ key, value }) {

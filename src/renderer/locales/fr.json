@@ -22,7 +22,6 @@
     "choose": "Choisir",
     "select": "Sélectionner",
     "delete": "Supprimer",
-    "deletion": "Suppression",
     "install": "Installer",
     "update": "Mettre à jour",
     "copy": "Copier",
@@ -1222,7 +1221,6 @@
       "gameSettings": "Paramètres du jeu",
       "extraFiles": "Fichiers supplémentaires",
       "arguments": "Arguments de lancement",
-      "author": "Auteur du pack",
       "installs": "Installations",
       "folder": "Dossier"
     },
@@ -2992,7 +2990,6 @@
     }
   },
   "versionStatistics": {
-    "title": "Statistiques",
     "averageSession": "Session moyenne",
     "cleanRate": "Lancements sans plantage",
     "streak": "Série",
@@ -4811,7 +4808,6 @@
     "hideLog": "Masquer le journal",
     "loading": "Analyse du journal…",
     "analyzeAction": "Analyser avec l’IA",
-    "showResult": "Afficher l’analyse de l’IA",
     "retry": "Réessayer",
     "suspects": "Coupables probables",
     "steps": "Que tenter",
@@ -5580,7 +5576,6 @@
     "sidebarExpand": "Déployer la barre latérale"
   },
   "instanceSettings": {
-    "title": "Paramètres de l’instance",
     "resetAll": "Utiliser les valeurs du launcher",
     "optimizedHint": "Ajoute {{flags}} flags du ramasse-miettes",
     "priorityHint": "Le jeu obtient plus de temps processeur",
@@ -5623,7 +5618,6 @@
     "errorInternal": "Impossible de mettre à jour la traduction",
     "toggleFailed": "Impossible de changer la traduction des mods",
     "packsHint": "Les packs de la communauté passent au-dessus de la traduction par IA et sous vos propres packs de ressources :",
-    "packLine": "{{title}} — {{author}}, {{license}}",
     "panel": {
       "fact": {
         "locale": "Langue du jeu",

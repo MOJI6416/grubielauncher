@@ -22,7 +22,6 @@
     "choose": "Wählen",
     "select": "Auswählen",
     "delete": "Löschen",
-    "deletion": "Löschen",
     "install": "Installieren",
     "update": "Aktualisieren",
     "copy": "Kopieren",
@@ -1205,7 +1204,6 @@
       "gameSettings": "Spieleinstellungen",
       "extraFiles": "Zusätzliche Dateien",
       "arguments": "Startargumente",
-      "author": "Autor des Pakets",
       "installs": "Installationen",
       "folder": "Ordner"
     },
@@ -2965,7 +2963,6 @@
     }
   },
   "versionStatistics": {
-    "title": "Statistiken",
     "averageSession": "Durchschnittliche Sitzung",
     "cleanRate": "Saubere Starts",
     "streak": "Serie",
@@ -4764,7 +4761,6 @@
     "hideLog": "Log verbergen",
     "loading": "Log wird analysiert…",
     "analyzeAction": "Mit KI analysieren",
-    "showResult": "KI-Analyse zeigen",
     "retry": "Erneut versuchen",
     "suspects": "Wahrscheinliche Ursachen",
     "steps": "Was Sie versuchen können",
@@ -5528,7 +5524,6 @@
     "sidebarExpand": "Seitenleiste ausklappen"
   },
   "instanceSettings": {
-    "title": "Instanzeinstellungen",
     "resetAll": "Launcher-Werte verwenden",
     "optimizedHint": "Fügt {{flags}} Flags für den Garbage Collector hinzu",
     "priorityHint": "Das Spiel bekommt mehr Prozessorzeit",
@@ -5569,7 +5564,6 @@
     "errorInternal": "Die Übersetzung konnte nicht aktualisiert werden",
     "toggleFailed": "Die Mod-Übersetzung konnte nicht umgeschaltet werden",
     "packsHint": "Community-Pakete liegen über der KI-Übersetzung und unter Ihren eigenen Ressourcenpaketen:",
-    "packLine": "{{title}} — {{author}}, {{license}}",
     "panel": {
       "fact": {
         "locale": "Spielsprache",

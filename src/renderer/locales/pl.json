@@ -22,7 +22,6 @@
     "choose": "Wybierz",
     "select": "Wybierz",
     "delete": "Usuń",
-    "deletion": "Usuwanie",
     "install": "Zainstaluj",
     "update": "Aktualizuj",
     "copy": "Kopiuj",
@@ -1239,7 +1238,6 @@
       "gameSettings": "Ustawienia gry",
       "extraFiles": "Dodatkowe pliki",
       "arguments": "Argumenty uruchamiania",
-      "author": "Autor paczki",
       "installs": "Instalacje",
       "folder": "Folder"
     },
@@ -3016,7 +3014,6 @@
     }
   },
   "versionStatistics": {
-    "title": "Statystyki",
     "averageSession": "Średnia sesja",
     "cleanRate": "Udane uruchomienia",
     "streak": "Seria",
@@ -4855,7 +4852,6 @@
     "hideLog": "Ukryj log",
     "loading": "Analizowanie logu…",
     "analyzeAction": "Analizuj przez AI",
-    "showResult": "Pokaż analizę AI",
     "retry": "Spróbuj ponownie",
     "suspects": "Prawdopodobni winowajcy",
     "steps": "Co spróbować",
@@ -5629,7 +5625,6 @@
     "sidebarExpand": "Rozwiń panel"
   },
   "instanceSettings": {
-    "title": "Ustawienia instancji",
     "resetAll": "Użyj wartości launchera",
     "optimizedHint": "Dodaje flagi odśmiecacza pamięci ({{flags}})",
     "priorityHint": "Gra dostaje więcej czasu procesora",
@@ -5674,7 +5669,6 @@
     "errorInternal": "Nie udało się odświeżyć tłumaczenia",
     "toggleFailed": "Nie udało się przełączyć tłumaczenia modów",
     "packsHint": "Paczki społeczności są nad tłumaczeniem AI i pod Twoimi paczkami zasobów:",
-    "packLine": "{{title}} — {{author}}, {{license}}",
     "panel": {
       "fact": {
         "locale": "Język gry",

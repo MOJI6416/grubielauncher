@@ -22,7 +22,6 @@
     "choose": "Seç",
     "select": "Seç",
     "delete": "Sil",
-    "deletion": "Silme",
     "install": "Kur",
     "update": "Güncelle",
     "copy": "Kopyala",
@@ -1205,7 +1204,6 @@
       "gameSettings": "Oyun ayarları",
       "extraFiles": "Ek dosyalar",
       "arguments": "Başlatma argümanları",
-      "author": "Paket yazarı",
       "installs": "Kurulum sayısı",
       "folder": "Klasör"
     },
@@ -2965,7 +2963,6 @@
     }
   },
   "versionStatistics": {
-    "title": "İstatistikler",
     "averageSession": "Ortalama oturum",
     "cleanRate": "Sorunsuz başlatmalar",
     "streak": "Seri",
@@ -4764,7 +4761,6 @@
     "hideLog": "Günlüğü gizle",
     "loading": "Günlük analiz ediliyor…",
     "analyzeAction": "Yapay zekâ ile analiz et",
-    "showResult": "Yapay zekâ analizini göster",
     "retry": "Tekrar dene",
     "suspects": "Olası suçlular",
     "steps": "Ne denenmeli",
@@ -5528,7 +5524,6 @@
     "sidebarExpand": "Kenar çubuğunu genişlet"
   },
   "instanceSettings": {
-    "title": "Kurulum ayarları",
     "resetAll": "Başlatıcı değerlerini kullan",
     "optimizedHint": "{{flags}} çöp toplayıcı bayrağı ekler",
     "priorityHint": "Oyun daha fazla işlemci zamanı alır",
@@ -5569,7 +5564,6 @@
     "errorInternal": "Çeviri güncellenemedi",
     "toggleFailed": "Mod çevirisi açılıp kapatılamadı",
     "packsHint": "Topluluk paketleri yapay zekâ çevirisinin üstünde, kendi kaynak paketlerinizin altında durur:",
-    "packLine": "{{title}} — {{author}}, {{license}}",
     "panel": {
       "fact": {
         "locale": "Oyun dili",

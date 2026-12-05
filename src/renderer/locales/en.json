@@ -22,7 +22,6 @@
     "choose": "Choose",
     "select": "Select",
     "delete": "Delete",
-    "deletion": "Deletion",
     "install": "Install",
     "update": "Update",
     "copy": "Copy",
@@ -1205,7 +1204,6 @@
       "gameSettings": "Game settings",
       "extraFiles": "Extra files",
       "arguments": "Launch arguments",
-      "author": "Pack author",
       "installs": "Installs",
       "folder": "Folder"
     },
@@ -2965,7 +2963,6 @@
     }
   },
   "versionStatistics": {
-    "title": "Statistics",
     "averageSession": "Average session",
     "cleanRate": "Clean launches",
     "streak": "Streak",
@@ -4764,7 +4761,6 @@
     "hideLog": "Hide the log",
     "loading": "Analyzing the log…",
     "analyzeAction": "Analyze with AI",
-    "showResult": "Show the AI analysis",
     "retry": "Try again",
     "suspects": "Likely culprits",
     "steps": "What to try",
@@ -5528,7 +5524,6 @@
     "sidebarExpand": "Expand sidebar"
   },
   "instanceSettings": {
-    "title": "Instance settings",
     "resetAll": "Use launcher values",
     "optimizedHint": "Adds {{flags}} garbage collector flags",
     "priorityHint": "The game gets more processor time",
@@ -5569,7 +5564,6 @@
     "errorInternal": "Couldn't update the translation",
     "toggleFailed": "Couldn't switch mod translation",
     "packsHint": "Community packs sit above the AI translation and below your own resource packs:",
-    "packLine": "{{title}} — {{author}}, {{license}}",
     "panel": {
       "fact": {
         "locale": "Game language",
