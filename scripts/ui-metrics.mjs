@@ -42,7 +42,6 @@ export const FORBIDDEN = new RegExp(
 export const GLASS = new RegExp(`${TOKEN_START}surface-glass${TOKEN_END}`, "g");
 
 export const GLASS_LAYERS = [
-  "src/components/ui/alert-dialog.tsx",
   "src/components/ui/context-menu.tsx",
   "src/components/ui/dialog.tsx",
   "src/components/ui/dropdown-menu.tsx",

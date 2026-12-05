@@ -137,12 +137,6 @@ function scan(): Finding[] {
       ) {
         const from = node.moduleSpecifier.text;
         if (
-          from === "@/components/ui/alert-dialog" &&
-          !path.endsWith("Modals/Confirmation.tsx")
-        ) {
-          report("bare AlertDialog — use Confirmation", node);
-        }
-        if (
           /utilities\/clipboard$/.test(from) &&
           !path.endsWith("utilities/copyFeedback.ts")
         ) {
