@@ -114,10 +114,9 @@ function StackedPanel() {
 
 function CardPanel() {
   return (
-    <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-card">
-      <header className="flex h-8 shrink-0 items-center gap-2 border-b border-border px-3">
-        <Skeleton className="size-3.5 shrink-0 rounded" />
-        <Skeleton className="h-2.5 w-32 rounded" />
+    <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+      <header className="flex h-10 shrink-0 items-center gap-2 px-4">
+        <Skeleton className="h-3.5 w-32 rounded" />
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col gap-2.5 p-3">

@@ -6,6 +6,8 @@ import { Label } from "@/components/ui/label";
 import { Hint } from "@renderer/components/Hint";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 import { highlightParts } from "./search";
+import { Panel } from "@renderer/components/layout/Panel";
+import { HelpHint } from "@renderer/components/layout/HelpHint";
 
 export function Highlighted({ text, query }: { text: string; query: string }) {
   if (!query) return <>{text}</>;
@@ -71,10 +73,14 @@ export function SubViewHeader({
       </button>
       <ChevronRight aria-hidden className="size-3.5 shrink-0 text-faint" />
       <Hint content={title} variant="text" truncatedOnly>
-        <h3 className="min-w-0 truncate text-sm font-medium text-foreground">{title}</h3>
+        <h3 className="min-w-0 truncate text-sm font-medium text-foreground">
+          {title}
+        </h3>
       </Hint>
       {aside && (
-        <div className="ml-auto flex min-w-0 shrink items-center gap-2 pl-3">{aside}</div>
+        <div className="ml-auto flex min-w-0 shrink items-center gap-2 pl-3">
+          {aside}
+        </div>
       )}
     </div>
   );
@@ -98,44 +104,39 @@ export function SettingsGroup({
   if (Children.toArray(children).length === 0) return null;
 
   return (
-    <section
+    <Panel
       data-settings-entry={entry}
+      title={
+        title ? (
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="truncate">{title}</span>
+            {hint && <HelpHint content={hint} />}
+          </span>
+        ) : undefined
+      }
       className={cn(
-        "min-w-0 scroll-my-3 data-[flash]:[&>.settings-card]:ring-2 data-[flash]:[&>.settings-card]:ring-primary/50",
+        "shrink-0 scroll-my-3 transition-shadow data-[flash]:ring-2 data-[flash]:ring-primary/50",
         className,
       )}
     >
-      {title && (
-        <div className="mb-1.5 flex items-baseline gap-2 px-0.5">
-          <h3 className="text-2xs font-medium tracking-wide text-muted-foreground uppercase">
-            {title}
-          </h3>
-          {hint && (
-            <Hint content={hint} variant="text" truncatedOnly>
-              <span className="truncate text-xs text-faint">{hint}</span>
-            </Hint>
-          )}
-        </div>
-      )}
       {lockedReason && (
-        <LockedNote reason={lockedReason} className="mb-1.5 px-0.5" />
+        <LockedNote reason={lockedReason} className="px-4 pb-2" />
       )}
       <div
         inert={Boolean(lockedReason)}
-        className={cn(
-          "settings-card divide-y divide-border overflow-hidden rounded-xl border border-border bg-card transition-shadow",
-          lockedReason && "opacity-60",
-        )}
+        className={cn("divide-y divide-border", lockedReason && "opacity-60")}
       >
         {children}
       </div>
-    </section>
+    </Panel>
   );
 }
 
 export function SettingRow({
   title,
+  hint,
   description,
+  danger,
   htmlFor,
   control,
   changed,
@@ -147,7 +148,9 @@ export function SettingRow({
   children,
 }: {
   title: string;
+  hint?: string;
   description?: string;
+  danger?: string;
   htmlFor?: string;
   control?: ReactNode;
   changed?: boolean;
@@ -160,16 +163,17 @@ export function SettingRow({
 }) {
   const { t } = useTranslation();
   const locked = Boolean(lockedReason);
+  const help = hint ?? description;
 
   return (
     <div
       data-settings-entry={entry}
       className={cn(
-        "group/row scroll-my-3 px-3.5 py-2.5 transition-colors data-[flash]:bg-primary-soft",
+        "group/row scroll-my-3 px-4 py-2.5 transition-colors data-[flash]:bg-primary-soft",
         disabled && "opacity-60",
       )}
     >
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex min-h-8 items-center justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
             {changed && (
@@ -188,6 +192,7 @@ export function SettingRow({
                 <Highlighted text={title} query={query} />
               </span>
             </Label>
+            {help && <HelpHint content={help} />}
             {changed && onReset && (
               <Hint content={t("settings.resetOne")}>
                 <button
@@ -201,9 +206,9 @@ export function SettingRow({
               </Hint>
             )}
           </div>
-          {description && (
-            <p className="mt-0.5 text-xs leading-snug text-muted-foreground">
-              <Highlighted text={description} query={query} />
+          {danger && (
+            <p className="mt-0.5 text-xs leading-snug text-destructive">
+              {danger}
             </p>
           )}
           {lockedReason && (
@@ -211,7 +216,10 @@ export function SettingRow({
           )}
         </div>
         {control && (
-          <div inert={locked} className={cn("shrink-0", locked && "opacity-50")}>
+          <div
+            inert={locked}
+            className={cn("shrink-0", locked && "opacity-50")}
+          >
             {control}
           </div>
         )}
@@ -244,7 +252,7 @@ export function PathRow({
         type="button"
         onClick={onOpen}
         disabled={!path}
-        className="flex w-full items-center gap-3 px-3.5 py-2 text-left transition-colors hover:bg-row-hover disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex w-full items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-row-hover disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span className="w-24 shrink-0 text-sm text-foreground">{label}</span>
         <span className="min-w-0 flex-1 truncate font-mono text-xs text-faint">

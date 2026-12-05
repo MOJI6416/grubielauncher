@@ -7,6 +7,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Hint } from "@renderer/components/Hint";
+import { Panel } from "@renderer/components/layout/Panel";
 
 export function ArgumentsShell({
   embedded,
@@ -29,20 +30,15 @@ export function ArgumentsShell({
 }) {
   if (embedded) {
     return (
-      <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-card">
-        <header className="flex h-8 shrink-0 items-center gap-2 border-b border-border px-3">
-          <SquareTerminal className="size-3.5 shrink-0 text-faint" />
-          <Hint content={title} variant="text" truncatedOnly>
-            <span className="min-w-0 flex-1 truncate text-2xs font-medium tracking-[0.08em] text-muted-foreground uppercase">
-              {title}
-            </span>
-          </Hint>
-          {headerAction}
-        </header>
-
+      <Panel
+        title={title}
+        action={headerAction}
+        className="h-full"
+        bodyClassName="flex flex-col"
+      >
         <div className="flex min-h-0 flex-1 flex-col">{children}</div>
         {footer}
-      </section>
+      </Panel>
     );
   }
 
