@@ -50,7 +50,7 @@ function Row({
       />
       <span className="flex min-w-0 flex-1 flex-col">
         <Hint content={title} variant="text" truncatedOnly>
-          <span className="truncate text-body text-foreground">{title}</span>
+          <span className="line-clamp-2 text-body text-foreground">{title}</span>
         </Hint>
         {detail && (
           <Hint content={detail} variant="text" truncatedOnly>
