@@ -1228,7 +1228,7 @@
     },
     "help": {
       "fromServer": {
-        "1": "Der Paketcode ist das Ende eines grubielauncher.com/pack/…-Links – der Link selbst funktioniert auch."
+        "1": "Der Paketcode ist das Ende eines Links grubielauncher.com/pack/… – der Link geht auch."
       },
       "fromFile": {
         "2": "Sie können die Datei einfach auf das Launcher-Fenster ziehen – der Import startet von selbst."
@@ -7306,10 +7306,10 @@
   "packContent": {
     "optional": "Optional",
     "optionalShort": "optional",
-    "optionalHint": "Der Autor hat diese Dateien als optional markiert. Dateien ohne Häkchen werden deaktiviert heruntergeladen – Sie können sie später im Inhalt der Instanz aktivieren.",
+    "optionalHint": "Vom Autor als optional markiert. Ohne Häkchen wird die Datei deaktiviert geladen.",
     "optionalFooter": "Dateien ohne Häkchen werden deaktiviert heruntergeladen – später im Inhalt aktivierbar",
     "unknown": "Nicht gefunden",
-    "unknownHint": "Diese JAR-Dateien gibt es weder auf CurseForge noch auf Modrinth, niemand hat sie geprüft. Nur abgehakte Dateien werden installiert – haken Sie eine Datei nur an, wenn Sie dem Autor des Pakets vertrauen.",
+    "unknownHint": "Diese Dateien fehlen auf CurseForge und Modrinth. Haken Sie nur an, wem Sie vertrauen.",
     "unknownRow": "Weder auf CurseForge noch auf Modrinth gefunden",
     "uncheckedRow": "Konnte auf CurseForge und Modrinth nicht geprüft werden",
     "unknownFooter": "Nicht abgehakte Dateien, die es nicht auf CurseForge oder Modrinth gibt, werden nicht installiert",
@@ -7447,7 +7447,7 @@
     "emptyTitle": "Keine anderen Launcher gefunden",
     "emptyDescription": "Liegt Ihr Launcher woanders, wählen Sie seinen Ordner.",
     "shared": "Gemeinsamer Ordner",
-    "sharedHint": "Diese Version speichert Mods, Welten und Einstellungen im gemeinsamen Ordner .minecraft – zusammen mit anderen Versionen.",
+    "sharedHint": "Mods, Welten und Einstellungen liegen im gemeinsamen Ordner .minecraft mit anderen Versionen.",
     "imported": "Bereits übernommen",
     "partsTitle": "Übernehmen",
     "parts": {

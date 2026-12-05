@@ -1228,7 +1228,7 @@
     },
     "help": {
       "fromServer": {
-        "1": "Paket kodu, grubielauncher.com/pack/… bağlantısının sonundaki kısımdır — bağlantının kendisi de çalışır."
+        "1": "Paket kodu, grubielauncher.com/pack/… bağlantısının sonudur — bağlantı da çalışır."
       },
       "fromFile": {
         "2": "Dosyayı başlatıcı penceresine bırakmanız yeterli — içe aktarma kendiliğinden başlar."
@@ -7306,10 +7306,10 @@
   "packContent": {
     "optional": "İsteğe bağlı",
     "optionalShort": "isteğe bağlı",
-    "optionalHint": "Yazar bu dosyaları isteğe bağlı olarak işaretledi. İşaretsiz dosyalar kapalı olarak indirilir; bunları daha sonra kurulumun içeriğinden açabilirsiniz.",
+    "optionalHint": "Yazar bunları isteğe bağlı işaretledi. İşaretsiz dosyalar kapalı indirilir.",
     "optionalFooter": "İşaretsiz dosyalar kapalı indirilir; daha sonra İçerik bölümünden açabilirsiniz",
     "unknown": "Bulunamadı",
-    "unknownHint": "Bu jar dosyaları CurseForge’da veya Modrinth’te yok, yani kimse onları kontrol etmedi. Yalnızca işaretli dosyalar kurulur — bir dosyayı yalnızca paketin yazarına güveniyorsanız işaretleyin.",
+    "unknownHint": "Bu dosyalar CurseForge ve Modrinth'te yok. Yalnızca güvendiğiniz yazarınkileri işaretleyin.",
     "unknownRow": "CurseForge’da ve Modrinth’te bulunamadı",
     "uncheckedRow": "CurseForge ve Modrinth’te kontrol edilemedi",
     "unknownFooter": "CurseForge’da veya Modrinth’te olmayan işaretsiz dosyalar kurulmaz",
@@ -7447,7 +7447,7 @@
     "emptyTitle": "Başka launcher bulunamadı",
     "emptyDescription": "Launcher'ınız başka bir yerdeyse klasörünü seçin.",
     "shared": "Ortak klasör",
-    "sharedHint": "Bu sürüm modları, dünyaları ve ayarları diğer sürümlerle birlikte ortak .minecraft klasöründe tutar.",
+    "sharedHint": "Modlar, dünyalar ve ayarlar diğer sürümlerle ortak .minecraft klasöründe durur.",
     "imported": "Zaten taşındı",
     "partsTitle": "Taşınacaklar",
     "parts": {

@@ -7439,10 +7439,10 @@
   "packContent": {
     "optional": "Opcjonalne",
     "optionalShort": "opcjonalny",
-    "optionalHint": "Autor oznaczył te pliki jako opcjonalne. Pliki bez zaznaczenia zostaną pobrane jako wyłączone — możesz je włączyć później w zawartości instancji.",
+    "optionalHint": "Autor oznaczył je jako opcjonalne. Bez zaznaczenia plik pobierze się wyłączony.",
     "optionalFooter": "Pliki bez zaznaczenia są pobierane jako wyłączone — włączysz je później w Zawartości",
     "unknown": "Nie znaleziono",
-    "unknownHint": "Tych plików jar nie ma na CurseForge ani Modrinth, więc nikt ich nie sprawdzał. Zainstalują się tylko zaznaczone — zaznaczaj plik tylko wtedy, gdy ufasz autorowi paczki.",
+    "unknownHint": "Tych plików nie ma na CurseForge i Modrinth. Zaznaczaj tylko te od zaufanych autorów.",
     "unknownRow": "Nie znaleziono na CurseForge ani Modrinth",
     "uncheckedRow": "Nie udało się sprawdzić na CurseForge i Modrinth",
     "unknownFooter": "Niezaznaczone pliki, których nie ma na CurseForge ani Modrinth, nie zostaną zainstalowane",
@@ -7596,7 +7596,7 @@
     "emptyTitle": "Nie znaleziono innych launcherów",
     "emptyDescription": "Jeśli launcher jest gdzie indziej, wskaż jego folder.",
     "shared": "Wspólny folder",
-    "sharedHint": "Ta wersja trzyma mody, światy i ustawienia we wspólnym folderze .minecraft — razem z innymi wersjami.",
+    "sharedHint": "Mody, światy i ustawienia leżą we wspólnym folderze .minecraft z innymi wersjami.",
     "imported": "Już przeniesiona",
     "partsTitle": "Co przenieść",
     "parts": {

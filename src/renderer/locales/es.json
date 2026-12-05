@@ -1245,7 +1245,7 @@
     },
     "help": {
       "fromServer": {
-        "1": "El código del paquete es la parte final de un enlace grubielauncher.com/pack/…; el enlace completo también sirve."
+        "1": "El código es el final de un enlace grubielauncher.com/pack/…; el enlace también sirve."
       },
       "fromFile": {
         "2": "Puede simplemente soltar el archivo en la ventana del launcher: la importación empieza sola."
@@ -7370,10 +7370,10 @@
   "packContent": {
     "optional": "Opcionales",
     "optionalShort": "opcional",
-    "optionalHint": "El autor marcó estos archivos como opcionales. Los que no estén marcados se descargarán desactivados; podrá activarlos después en el contenido de la instancia.",
+    "optionalHint": "El autor los marcó como opcionales. Sin marcar, el archivo se descarga desactivado.",
     "optionalFooter": "Los archivos sin marcar se descargan desactivados; puede activarlos después en Contenido",
     "unknown": "No encontrados",
-    "unknownHint": "Estos archivos jar no están en CurseForge ni en Modrinth, así que nadie los ha revisado. Solo se instalan los marcados: marque un archivo solo si confía en el autor del paquete.",
+    "unknownHint": "Estos archivos no están en CurseForge ni Modrinth. Marque solo los de autores de confianza.",
     "unknownRow": "No está en CurseForge ni en Modrinth",
     "uncheckedRow": "No se pudo comprobar en CurseForge y Modrinth",
     "unknownFooter": "Los archivos sin marcar que no están en CurseForge ni en Modrinth no se instalarán",
@@ -7519,7 +7519,7 @@
     "emptyTitle": "No se encontraron otros launchers",
     "emptyDescription": "Si el suyo está en otro lugar, elija su carpeta.",
     "shared": "Carpeta compartida",
-    "sharedHint": "Esta versión guarda mods, mundos y ajustes en la carpeta compartida .minecraft, junto con otras versiones.",
+    "sharedHint": "Mods, mundos y ajustes están en la carpeta compartida .minecraft con otras versiones.",
     "imported": "Ya traída",
     "partsTitle": "Qué traer",
     "parts": {

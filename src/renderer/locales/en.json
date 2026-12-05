@@ -7306,10 +7306,10 @@
   "packContent": {
     "optional": "Optional",
     "optionalShort": "optional",
-    "optionalHint": "The author marked these files as optional. Unchecked files are downloaded turned off — you can turn them on later in the instance's content.",
+    "optionalHint": "The author marked these as optional. Unticked files download turned off.",
     "optionalFooter": "Unchecked files are downloaded turned off — you can turn them on later in Content",
     "unknown": "Not found",
-    "unknownHint": "These jar files are not on CurseForge or Modrinth, so nobody has checked them. Only ticked files are installed — tick a file only if you trust the pack’s author.",
+    "unknownHint": "These files are not on CurseForge or Modrinth. Tick only the ones whose author you trust.",
     "unknownRow": "Not found on CurseForge or Modrinth",
     "uncheckedRow": "Could not be checked on CurseForge and Modrinth",
     "unknownFooter": "Unticked files that are not on CurseForge or Modrinth will not be installed",
@@ -7447,7 +7447,7 @@
     "emptyTitle": "No other launchers found",
     "emptyDescription": "If yours lives somewhere else, choose its folder.",
     "shared": "Shared folder",
-    "sharedHint": "This version keeps mods, worlds and settings in the shared .minecraft folder together with other versions.",
+    "sharedHint": "Mods, worlds and settings live in the shared .minecraft folder with other versions.",
     "imported": "Already moved",
     "partsTitle": "What to move",
     "parts": {

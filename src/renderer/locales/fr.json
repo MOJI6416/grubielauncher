@@ -7374,10 +7374,10 @@
   "packContent": {
     "optional": "Facultatifs",
     "optionalShort": "facultatif",
-    "optionalHint": "L’auteur a marqué ces fichiers comme facultatifs. Les fichiers non cochés sont téléchargés désactivés : vous pourrez les activer plus tard dans le contenu de l’instance.",
+    "optionalHint": "L’auteur les a marqués facultatifs. Non cochés, ils sont téléchargés désactivés.",
     "optionalFooter": "Les fichiers non cochés sont téléchargés désactivés : activez-les plus tard dans Contenu",
     "unknown": "Introuvables",
-    "unknownHint": "Ces fichiers jar ne sont ni sur CurseForge ni sur Modrinth : personne ne les a vérifiés. Seuls les fichiers cochés sont installés — ne cochez un fichier que si vous faites confiance à l’auteur du pack.",
+    "unknownHint": "Ces fichiers ne sont ni sur CurseForge ni sur Modrinth. Cochez seulement ceux de confiance.",
     "unknownRow": "Introuvable sur CurseForge et Modrinth",
     "uncheckedRow": "Impossible de vérifier sur CurseForge et Modrinth",
     "unknownFooter": "Les fichiers non cochés absents de CurseForge et Modrinth ne seront pas installés",
@@ -7523,7 +7523,7 @@
     "emptyTitle": "Aucun autre launcher trouvé",
     "emptyDescription": "Si le vôtre est ailleurs, choisissez son dossier.",
     "shared": "Dossier partagé",
-    "sharedHint": "Cette version range ses mods, mondes et réglages dans le dossier partagé .minecraft, avec d’autres versions.",
+    "sharedHint": "Mods, mondes et réglages sont dans le dossier partagé .minecraft avec d’autres versions.",
     "imported": "Déjà transférée",
     "partsTitle": "À transférer",
     "parts": {

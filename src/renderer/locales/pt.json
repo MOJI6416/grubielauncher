@@ -7370,10 +7370,10 @@
   "packContent": {
     "optional": "Opcionais",
     "optionalShort": "opcional",
-    "optionalHint": "O autor marcou esses arquivos como opcionais. Os desmarcados são baixados desativados — você pode ativá-los depois no conteúdo da instância.",
+    "optionalHint": "O autor marcou como opcionais. Sem marcar, o arquivo é baixado desativado.",
     "optionalFooter": "Arquivos desmarcados são baixados desativados — ative-os depois em Conteúdo",
     "unknown": "Não encontrados",
-    "unknownHint": "Estes arquivos jar não estão no CurseForge nem no Modrinth, então ninguém os verificou. Só os marcados são instalados — marque um arquivo só se você confia no autor do pacote.",
+    "unknownHint": "Estes arquivos não estão no CurseForge nem no Modrinth. Marque só os de autores confiáveis.",
     "unknownRow": "Não encontrado no CurseForge nem no Modrinth",
     "uncheckedRow": "Não foi possível verificar no CurseForge e no Modrinth",
     "unknownFooter": "Arquivos desmarcados que não estão no CurseForge nem no Modrinth não serão instalados",
@@ -7519,7 +7519,7 @@
     "emptyTitle": "Nenhum outro launcher encontrado",
     "emptyDescription": "Se o seu estiver em outro lugar, escolha a pasta dele.",
     "shared": "Pasta compartilhada",
-    "sharedHint": "Esta versão guarda mods, mundos e configurações na pasta compartilhada .minecraft, junto com outras versões.",
+    "sharedHint": "Mods, mundos e configurações ficam na pasta compartilhada .minecraft com outras versões.",
     "imported": "Já trazida",
     "partsTitle": "O que trazer",
     "parts": {
