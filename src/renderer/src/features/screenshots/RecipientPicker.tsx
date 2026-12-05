@@ -19,7 +19,10 @@ import {
   isFriendsConnectedAtom,
 } from "@renderer/stores/atoms";
 import { onRadioKeyDown, radioFocusIndex } from "@renderer/utilities/radioKeys";
-import { presenceDotColor, friendPresence } from "@renderer/features/friends/presence";
+import {
+  presenceDotColor,
+  friendPresence,
+} from "@renderer/features/friends/presence";
 import {
   type ChatTarget,
   chatTargetKey,
@@ -46,7 +49,8 @@ export function RecipientPicker({
 
   const options = useMemo<Option[]>(() => {
     const needle = query.trim().toLowerCase();
-    const matches = (text: string) => !needle || text.toLowerCase().includes(needle);
+    const matches = (text: string) =>
+      !needle || text.toLowerCase().includes(needle);
 
     const friendOptions = [...friends]
       .sort(
@@ -65,7 +69,9 @@ export function RecipientPicker({
             user={friend.user}
             size={24}
             badge={
-              <HeadDot className={presenceDotColor(friendPresence(friend).kind)} />
+              <HeadDot
+                className={presenceDotColor(friendPresence(friend).kind)}
+              />
             }
           />
         ),
@@ -144,12 +150,13 @@ export function RecipientPicker({
             const selected = key === current;
             const isGroup = option.target.kind === "group";
             const startsGroups =
-              isGroup && (index === 0 || options[index - 1].target.kind !== "group");
+              isGroup &&
+              (index === 0 || options[index - 1].target.kind !== "group");
 
             return (
               <div key={key} className="flex flex-col">
                 {startsGroups && (
-                  <p className="px-2 pt-2 pb-1 text-3xs font-medium tracking-wide text-faint uppercase">
+                  <p className="px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground">
                     {t("screenshots.send.groups")}
                   </p>
                 )}
@@ -166,7 +173,9 @@ export function RecipientPicker({
                 >
                   {option.render()}
                   <Hint content={option.label} variant="text" truncatedOnly>
-                    <span className="min-w-0 flex-1 truncate">{option.label}</span>
+                    <span className="min-w-0 flex-1 truncate">
+                      {option.label}
+                    </span>
                   </Hint>
                 </button>
               </div>
