@@ -38,14 +38,16 @@ export function OfflineAccountForm({
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col items-center justify-center gap-5 px-10">
-      <span className="flex size-16 items-center justify-center rounded-2xl border border-border bg-surface-3 text-foreground">
-        <WifiOff className="size-7" />
+    <div className="flex h-full min-h-0 flex-col items-center justify-center gap-4 overflow-y-auto px-6">
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-surface-3 text-foreground">
+        <WifiOff className="size-6" />
       </span>
 
-      <div className="grid max-w-md gap-2 text-center">
-        <h2 className="text-lg font-semibold">{t("accounts.offlineTitle")}</h2>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+      <div className="grid max-w-md gap-1 text-center">
+        <h2 className="text-base font-semibold">
+          {t("accounts.offlineTitle")}
+        </h2>
+        <p className="text-body text-muted-foreground">
           {t("accounts.offlineHint")}
         </p>
       </div>
@@ -72,13 +74,16 @@ export function OfflineAccountForm({
       </div>
 
       <div className="flex items-center gap-2">
-        <Button disabled={Boolean(issue) || pending} onClick={() => void submit()}>
-          <UserPlus className="size-4" />
-          {t("common.add")}
-        </Button>
         <Button variant="ghost" onClick={onCancel}>
-          <X className="size-4" />
+          <X />
           {t("common.cancel")}
+        </Button>
+        <Button
+          disabled={Boolean(issue) || pending}
+          onClick={() => void submit()}
+        >
+          <UserPlus />
+          {t("common.add")}
         </Button>
       </div>
     </div>
