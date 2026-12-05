@@ -32,6 +32,7 @@ import {
 } from "@/shared/themes";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { Hint } from "@renderer/components/Hint";
+import { HelpHint } from "@renderer/components/layout/HelpHint";
 import { pickBackdrop } from "./themesStore";
 import { BackdropFramer } from "./BackdropFramer";
 import { countFeature } from "@renderer/features/usage/usage";
@@ -67,7 +68,7 @@ function ColorField({
   const disabled = optional && !own;
 
   return (
-    <div className="flex min-w-0 items-center gap-2 rounded-lg border border-border bg-surface-1 px-2 py-1.5">
+    <div className="flex min-w-0 items-center gap-2 rounded-lg bg-surface-3/60 px-2 py-1.5">
       {optional && (
         <Hint content={t("theme.editor.ownColor", { name: label })}>
           <Checkbox
@@ -83,13 +84,13 @@ function ColorField({
         disabled={disabled}
         aria-label={label}
         onChange={(event) => onChange(event.target.value)}
-        className="size-7 shrink-0 cursor-pointer rounded-md border border-border bg-transparent p-0 disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-color-swatch]:rounded-[5px] [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0"
+        className="size-7 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent p-0 disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-color-swatch]:rounded-[5px] [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0"
       />
       <span className={cn("grid min-w-0", disabled && "opacity-60")}>
         <Hint content={label} variant="text" truncatedOnly>
           <span className="truncate text-xs text-foreground">{label}</span>
         </Hint>
-        <span className="font-mono text-3xs text-faint uppercase">{value}</span>
+        <span className="font-mono text-xs text-faint">{value.toUpperCase()}</span>
       </span>
     </div>
   );
@@ -116,7 +117,7 @@ function BackdropSlider({
         <Hint content={label} variant="text" truncatedOnly>
           <span className="min-w-0 truncate text-muted-foreground">{label}</span>
         </Hint>
-        <span className="shrink-0 font-mono tabular-nums text-foreground">
+        <span className="shrink-0 tabular-nums text-foreground">
           {value}
           {suffix}
         </span>
@@ -135,27 +136,25 @@ function BackdropSlider({
 
 function Block({
   title,
-  description,
+  hint,
   control,
   htmlFor,
   children,
 }: {
   title: string;
-  description?: string;
+  hint?: string;
   control?: ReactNode;
   htmlFor?: string;
   children?: ReactNode;
 }) {
   return (
-    <div className="px-3.5 py-2.5">
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
+    <div className="px-4 py-3">
+      <div className="flex min-h-8 items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-1.5">
           <Label htmlFor={htmlFor} className="text-sm font-medium text-foreground">
             {title}
           </Label>
-          {description && (
-            <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{description}</p>
-          )}
+          {hint && <HelpHint content={hint} />}
         </div>
         {control && <div className="shrink-0">{control}</div>}
       </div>
@@ -241,8 +240,8 @@ export function ThemeEditor({
 
   return (
     <div className="flex min-w-0 flex-col">
-      <div className="grid grid-cols-2 divide-x divide-border rounded-t-xl border border-border bg-card">
-        <div className="flex min-w-0 flex-col divide-y divide-border">
+      <div className="grid grid-cols-2 gap-4">
+        <div className="flex min-w-0 flex-col rounded-xl bg-surface-2 py-1">
           <Block
             title={t("theme.editor.name")}
             htmlFor="theme-editor-name"
@@ -259,7 +258,7 @@ export function ThemeEditor({
 
           <Block
             title={t("theme.editor.mode")}
-            description={t("theme.editor.modeDescription")}
+            hint={t("theme.editor.modeDescription")}
             control={
               <SegmentedControl<ThemeMode>
                 ariaLabel={t("theme.editor.mode")}
@@ -288,7 +287,7 @@ export function ThemeEditor({
 
           <Block
             title={t("theme.editor.ownColors")}
-            description={t("theme.editor.ownColorsDescription")}
+            hint={t("theme.editor.ownColorsDescription")}
           >
             <div className="grid grid-cols-2 gap-1.5">
               {OWN_COLORS.map((key) => {
@@ -308,10 +307,10 @@ export function ThemeEditor({
           </Block>
         </div>
 
-        <div className="flex min-w-0 flex-col divide-y divide-border">
+        <div className="flex min-w-0 flex-col rounded-xl bg-surface-2 py-1">
           <Block
             title={t("theme.editor.picture")}
-            description={t("theme.editor.pictureDescription")}
+            hint={t("theme.editor.pictureDescription")}
             control={
               <div className="flex items-center gap-1">
                 <Button variant="secondary" size="sm" onClick={() => void choosePicture()}>
@@ -378,7 +377,7 @@ export function ThemeEditor({
                     }))}
                   />
                 </div>
-                <p className="text-2xs leading-snug text-faint">
+                <p className="text-xs text-faint">
                   {t(`theme.editor.fitHints.${draft.backdrop.fit}`)}
                 </p>
               </div>
@@ -387,7 +386,7 @@ export function ThemeEditor({
 
           <Block
             title={t("theme.editor.readability")}
-            description={t("theme.editor.readabilityDescription")}
+            hint={t("theme.editor.readabilityDescription")}
           >
             <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
               {report.map((check) => (
@@ -406,7 +405,7 @@ export function ThemeEditor({
                   </Hint>
                   <span
                     className={cn(
-                      "shrink-0 font-mono whitespace-nowrap tabular-nums",
+                      "shrink-0 whitespace-nowrap tabular-nums",
                       check.level === "fail" ? "text-destructive" : "text-faint",
                     )}
                   >
@@ -419,7 +418,7 @@ export function ThemeEditor({
         </div>
       </div>
 
-      <div className="sticky bottom-0 z-10 flex min-w-0 items-center gap-2 rounded-b-xl border border-t-0 border-border bg-card px-3.5 py-2 backdrop-blur-md">
+      <div className="sticky bottom-0 z-10 mt-4 flex min-w-0 items-center gap-2 rounded-xl bg-surface-2 px-4 py-2">
         {!isNew && (
           <Button variant="ghost" size="sm" className="text-destructive" onClick={onDelete}>
             <Trash2 />

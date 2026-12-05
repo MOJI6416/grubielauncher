@@ -1,4 +1,3 @@
-import { useId } from "react";
 import { cn } from "@/lib/utils";
 import {
   mixHex,
@@ -28,7 +27,6 @@ export function ThemeMiniature({
   imageUrl?: string;
   className?: string;
 }) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const palette = themePalette(theme, accent);
   const { background, surface, foreground } = theme.colors;
   const backdrop = theme.backdrop;
@@ -79,31 +77,6 @@ export function ThemeMiniature({
         preserveAspectRatio="xMidYMid slice"
         className="absolute inset-0 size-full"
       >
-        <defs>
-          <radialGradient
-            id={`${uid}-glow`}
-            gradientUnits="userSpaceOnUse"
-            cx={141}
-            cy={-56}
-            r={416}
-            gradientTransform="translate(141 -56) scale(1 0.46) translate(-141 56)"
-          >
-            <stop offset="0" stopColor={palette.primary} stopOpacity={0.11} />
-            <stop offset="0.66" stopColor={palette.primary} stopOpacity={0} />
-          </radialGradient>
-          <radialGradient
-            id={`${uid}-vignette`}
-            gradientUnits="userSpaceOnUse"
-            cx={WIDTH / 2}
-            cy={0}
-            r={510}
-            gradientTransform={`translate(${WIDTH / 2} 0) scale(0.89 1) translate(${-WIDTH / 2} 0)`}
-          >
-            <stop offset="0" stopColor={background} stopOpacity={0} />
-            <stop offset="0.78" stopColor={background} stopOpacity={0.66} />
-          </radialGradient>
-        </defs>
-
         {backdrop && (
           <rect
             width={WIDTH}
@@ -112,8 +85,6 @@ export function ThemeMiniature({
             fillOpacity={backdrop.dim / 100}
           />
         )}
-        <rect width={WIDTH} height={HEIGHT} fill={`url(#${uid}-glow)`} />
-        <rect width={WIDTH} height={HEIGHT} fill={`url(#${uid}-vignette)`} />
 
         <rect width={WIDTH} height={18} fill={top.color} />
         <rect y={17.4} width={WIDTH} height={0.6} {...topBorder} />
