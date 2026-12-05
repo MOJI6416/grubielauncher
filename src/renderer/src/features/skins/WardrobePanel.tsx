@@ -1,11 +1,4 @@
-import {
-  ReactNode,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue, useSetAtom } from "jotai";
 import { toast } from "sonner";
@@ -27,7 +20,8 @@ import {
   Shirt,
   Star,
   Trash2,
-  Wand2,
+  ScanSearch,
+  LayoutGrid,
   X,
 } from "@/components/icons";
 import { ICape, ISkinEntry, SkinsData } from "@/types/SkinManager";
@@ -52,6 +46,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import {
   Empty,
+  EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
@@ -65,7 +60,7 @@ import { Hint } from "@renderer/components/Hint";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { SortMenu } from "@renderer/components/SortMenu";
-import { FactRow, FactRows } from "@renderer/components/FactRows";
+import { KeyValue } from "@renderer/components/layout/KeyValue";
 import { Collapse } from "@/components/ui/collapse";
 import { pathsAtom, rpcSkinVersionAtom } from "@renderer/stores/atoms";
 import { resolveLocalImage } from "@renderer/utilities/localMedia";
@@ -157,7 +152,7 @@ function SkinTile({
 
   return (
     <ContextMenu>
-      <Hint content={skin.name} variant="text">
+      <Hint content={skin.name} variant="text" truncatedOnly={!generated}>
         <ContextMenuTrigger asChild disabled={disabled}>
           <button
             type="button"
@@ -167,10 +162,8 @@ function SkinTile({
             onClick={() => onSelect(skin.id)}
             onDoubleClick={() => onApply(skin.id)}
             className={cn(
-              "relative flex flex-col items-center gap-1 rounded-xl border border-border bg-surface-2 p-2 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60",
-              isSelected
-                ? "border-primary/60 bg-row-selected"
-                : "hover:border-border hover:bg-surface-3",
+              "relative flex flex-col items-center gap-1 rounded-lg p-2 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60",
+              isSelected ? "bg-row-selected" : "hover:bg-surface-3",
             )}
           >
             {skin.character ? (
@@ -190,7 +183,7 @@ function SkinTile({
 
             <span
               className={cn(
-                "w-full truncate text-center text-2xs leading-4",
+                "w-full truncate text-center text-xs leading-4",
                 generated ? "font-mono text-faint" : "text-muted-foreground",
               )}
             >
@@ -199,7 +192,7 @@ function SkinTile({
 
             {isActive ? (
               <span
-                className="absolute top-1.5 right-1.5 size-2 rounded-full bg-success ring-2 ring-surface-2"
+                className="absolute top-1.5 right-1.5 size-2 rounded-full bg-success"
                 aria-hidden="true"
               />
             ) : null}
@@ -249,7 +242,7 @@ export function WardrobePanel({
   authData,
   isInternetOnline,
   canUseSkinService,
-  modeSwitch,
+  onOpenCatalog,
 }: {
   data: SkinsData;
   setData: (next: SkinsData) => void;
@@ -258,7 +251,7 @@ export function WardrobePanel({
   authData: IAuth;
   isInternetOnline: boolean;
   canUseSkinService: boolean;
-  modeSwitch: ReactNode;
+  onOpenCatalog: () => void;
 }) {
   const { t } = useTranslation();
   const paths = useAtomValue(pathsAtom);
@@ -746,9 +739,7 @@ export function WardrobePanel({
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
       <div className="flex shrink-0 items-center gap-2">
-        {modeSwitch}
-
-        <div className="relative ml-auto w-52">
+        <div className="relative min-w-40 flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={query}
@@ -816,7 +807,7 @@ export function WardrobePanel({
 
       <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_300px]">
         {list.length === 0 ? (
-          <Empty className="min-h-0 rounded-xl border border-dashed border-border bg-surface-1">
+          <Empty className="min-h-0 rounded-xl bg-surface-2">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <Shirt />
@@ -833,14 +824,20 @@ export function WardrobePanel({
               </EmptyDescription>
             </EmptyHeader>
             {skins.length === 0 ? (
-              <Button variant="secondary" onClick={() => setIsAddOpen(true)}>
-                <Plus />
-                {t("manageSkins.addSkin")}
-              </Button>
+              <EmptyContent className="flex-row justify-center">
+                <Button size="sm" onClick={() => setIsAddOpen(true)}>
+                  <Plus />
+                  {t("manageSkins.addSkin")}
+                </Button>
+                <Button size="sm" variant="outline" onClick={onOpenCatalog}>
+                  <LayoutGrid />
+                  {t("manageSkins.openCatalog")}
+                </Button>
+              </EmptyContent>
             ) : null}
           </Empty>
         ) : (
-          <ScrollArea className="min-h-0 rounded-xl border border-border bg-surface-1">
+          <ScrollArea className="min-h-0 rounded-xl bg-surface-2">
             <div
               role="listbox"
               aria-label={t("manageSkins.tabMine")}
@@ -864,7 +861,10 @@ export function WardrobePanel({
                       hasCape={Boolean(skin.capeId)}
                       disabled={isBusy}
                       canApply={
-                        canUseSkinService && !isElyby && !isLittleSkin && !isYggdrasil
+                        canUseSkinService &&
+                        !isElyby &&
+                        !isLittleSkin &&
+                        !isYggdrasil
                       }
                       canDelete={canDeleteSkin(skin, {
                         activeSkin: data.activeSkin,
@@ -890,15 +890,18 @@ export function WardrobePanel({
           minHeight={240}
           badges={
             <>
-              <Badge variant="secondary" className="tabular-nums">
+              <Badge
+                variant="secondary"
+                className="rounded-lg bg-surface-3 text-muted-foreground"
+              >
                 {selected?.model === "slim"
                   ? t("manageSkins.slim")
                   : t("manageSkins.classic")}
               </Badge>
               {texture.status === "ready" && texture.texture.info.legacy ? (
                 <Badge
-                  variant="outline"
-                  className="border-warning/40 text-warning"
+                  variant="secondary"
+                  className="rounded-lg bg-surface-3 text-warning tabular-nums"
                 >
                   {t("manageSkins.legacyFormat")}
                 </Badge>
@@ -907,14 +910,20 @@ export function WardrobePanel({
           }
         />
 
-        <div className="flex min-h-0 flex-col gap-2 overflow-hidden rounded-xl border border-border bg-surface-2 p-3">
+        <div className="flex min-h-0 flex-col gap-2 overflow-hidden rounded-xl bg-surface-2 p-3">
           <div className="flex min-w-0 items-center gap-1">
             {renameValue === null ? (
               <>
-                <Hint content={selected?.name} variant="text">
+                <Hint
+                  content={selected?.name}
+                  variant="text"
+                  truncatedOnly={
+                    !selected || !isGeneratedSkinName(selected.name)
+                  }
+                >
                   <p
                     className={cn(
-                      "min-w-0 flex-1 truncate text-sm font-medium",
+                      "min-w-0 flex-1 truncate text-sm font-semibold",
                       selected && isGeneratedSkinName(selected.name)
                         ? "font-mono text-muted-foreground"
                         : null,
@@ -980,7 +989,7 @@ export function WardrobePanel({
           </div>
 
           <div className="grid gap-1.5">
-            <span className="text-xs text-muted-foreground">
+            <span className="text-xs font-medium text-muted-foreground">
               {t("manageSkins.model")}
             </span>
             <div className="flex items-center gap-1.5">
@@ -998,13 +1007,13 @@ export function WardrobePanel({
               />
               <Hint content={t("manageSkins.detectModel")}>
                 <Button
-                  size="icon"
+                  size="icon-sm"
                   variant="ghost"
                   disabled={!selected || isBusy}
                   aria-label={t("manageSkins.detectModel")}
                   onClick={() => void handleDetectModel()}
                 >
-                  <Wand2 />
+                  <ScanSearch />
                 </Button>
               </Hint>
             </div>
@@ -1014,7 +1023,7 @@ export function WardrobePanel({
             type="button"
             aria-expanded={isDetailsOpen}
             onClick={() => setIsDetailsOpen((open) => !open)}
-            className="flex h-6 shrink-0 items-center gap-1 self-start rounded-md text-xs text-muted-foreground transition-colors hover:text-foreground"
+            className="flex h-6 shrink-0 items-center gap-1 self-start rounded-lg text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             {t("manageSkins.details")}
             <ChevronDown
@@ -1026,59 +1035,54 @@ export function WardrobePanel({
           </button>
 
           <Collapse show={isDetailsOpen}>
-            <FactRows surface="card" framed className="shrink-0">
-              <FactRow
-                label={t("manageSkins.metaResolution")}
-                value={
-                  <span className="font-mono tabular-nums">
-                    {texture.status === "ready"
-                      ? `${texture.texture.info.width}×${texture.texture.info.height}`
-                      : "—"}
-                  </span>
-                }
-              />
-              <FactRow
-                label={t("manageSkins.metaFormat")}
-                value={
-                  texture.status === "ready"
-                    ? texture.texture.info.legacy
-                      ? t("manageSkins.metaFormatLegacy")
-                      : t("manageSkins.metaFormatModern")
-                    : "—"
-                }
-              />
-              <FactRow
-                label={t("manageSkins.metaId")}
-                value={
-                  <Hint content={t("common.copy")}>
-                    <button
-                      type="button"
-                      disabled={!selected}
-                      aria-label={t("common.copy")}
-                      onClick={async () => {
-                        if (!selected) return;
-                        await copyWithFeedback(selected.hash);
-                      }}
-                      className="font-mono text-faint transition-colors hover:text-foreground"
-                    >
-                      {selected ? selected.hash.slice(0, 12) : "—"}
-                    </button>
-                  </Hint>
-                }
-              />
-            </FactRows>
+            <KeyValue
+              className="shrink-0"
+              items={[
+                {
+                  id: "resolution",
+                  label: t("manageSkins.metaResolution"),
+                  value: (
+                    <span className="whitespace-nowrap tabular-nums">
+                      {texture.status === "ready"
+                        ? `${texture.texture.info.width}×${texture.texture.info.height}`
+                        : "—"}
+                    </span>
+                  ),
+                },
+                {
+                  id: "format",
+                  label: t("manageSkins.metaFormat"),
+                  value:
+                    texture.status === "ready"
+                      ? texture.texture.info.legacy
+                        ? t("manageSkins.metaFormatLegacy")
+                        : t("manageSkins.metaFormatModern")
+                      : "—",
+                },
+                {
+                  id: "hash",
+                  label: t("manageSkins.metaId"),
+                  value: selected ? selected.hash.slice(0, 12) : "—",
+                  mono: Boolean(selected),
+                  hint: selected ? t("common.copy") : undefined,
+                  onSelect: selected
+                    ? () => void copyWithFeedback(selected.hash)
+                    : undefined,
+                },
+              ]}
+            />
           </Collapse>
 
           <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-1.5">
             <div className="flex shrink-0 items-center justify-between gap-2">
-              <span className="text-xs text-muted-foreground">
+              <span className="text-xs font-medium text-muted-foreground">
                 {t("manageSkins.cape")}
               </span>
-              <span className="text-2xs text-faint tabular-nums">
+              <span className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
                 {data.capes.length}
               </span>
             </div>
-            <div className="grid min-h-0 min-w-0 flex-1 grid-cols-[repeat(auto-fill,minmax(44px,1fr))] content-start gap-1.5 overflow-y-auto rounded-lg border border-border bg-surface-1 p-1.5">
+            <div className="grid min-h-0 min-w-0 flex-1 grid-cols-[repeat(auto-fill,minmax(44px,1fr))] content-start gap-1.5 overflow-y-auto">
               <Hint content={t("manageSkins.noCape")}>
                 <button
                   type="button"
@@ -1086,10 +1090,10 @@ export function WardrobePanel({
                   aria-label={t("manageSkins.noCape")}
                   onClick={() => void handleCape(undefined)}
                   className={cn(
-                    "flex h-16 w-full items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors disabled:opacity-50",
+                    "flex h-16 w-full items-center justify-center rounded-lg text-muted-foreground transition-colors disabled:opacity-50",
                     selectedCape
-                      ? "hover:bg-surface-3"
-                      : "border-primary/60 bg-row-selected text-foreground",
+                      ? "bg-surface-3 hover:bg-accent"
+                      : "bg-row-selected text-foreground",
                   )}
                 >
                   <X className="size-4" />
@@ -1107,10 +1111,10 @@ export function WardrobePanel({
                     aria-label={capeLabel(cape, t("manageSkins.cape"))}
                     onClick={() => void handleCape(cape.id)}
                     className={cn(
-                      "h-16 w-full overflow-hidden rounded-lg border border-border p-0.5 transition-colors disabled:opacity-50",
+                      "h-16 w-full overflow-hidden rounded-lg p-0.5 transition-colors disabled:opacity-50",
                       cape.id === selectedCape?.id
-                        ? "border-primary/60 bg-row-selected"
-                        : "hover:bg-surface-3",
+                        ? "bg-row-selected"
+                        : "bg-surface-3 hover:bg-accent",
                     )}
                   >
                     <img
@@ -1126,7 +1130,7 @@ export function WardrobePanel({
           </div>
 
           {!isApplied && activeSkin && selected ? (
-            <div className="flex shrink-0 items-center gap-2 rounded-lg border border-border bg-surface-1 px-2 py-1.5">
+            <div className="flex shrink-0 items-center gap-2 rounded-lg bg-surface-3 px-2 py-1.5">
               <SkinHead url={activeSkin.url} size={28} />
               <ArrowRight className="size-3.5 shrink-0 text-faint" />
               <SkinHead url={selected.url} size={28} />
@@ -1137,7 +1141,7 @@ export function WardrobePanel({
                 variant="text"
                 truncatedOnly
               >
-                <span className="min-w-0 flex-1 truncate text-2xs leading-4 text-muted-foreground">
+                <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
                   {changes
                     .map((change) => t(`manageSkins.change_${change}`))
                     .join(" · ")}
@@ -1148,7 +1152,7 @@ export function WardrobePanel({
 
           <div className="grid shrink-0 gap-2">
             {isElyby || isLittleSkin || isYggdrasil ? (
-              <div className="grid gap-1.5 rounded-lg border border-border bg-surface-1 p-2.5">
+              <div className="grid gap-1.5 rounded-lg bg-surface-3 p-2.5">
                 <p className="text-xs text-muted-foreground">
                   {t(
                     isYggdrasil
@@ -1186,8 +1190,8 @@ export function WardrobePanel({
                 )}
               </div>
             ) : isApplied ? (
-              <div className="flex h-8 items-center justify-center gap-1.5 rounded-lg border border-success/40 bg-surface-1 text-xs font-medium text-foreground">
-                <Check className="size-3.5 text-success" />
+              <div className="flex h-9 items-center justify-center gap-1.5 rounded-lg bg-surface-3 text-sm font-medium text-foreground">
+                <Check className="size-4 text-success" />
                 {t("manageSkins.applied")}
               </div>
             ) : (
@@ -1202,7 +1206,7 @@ export function WardrobePanel({
                   {t("manageSkins.apply")}
                 </Button>
                 {canUseSkinService ? null : (
-                  <p className="text-2xs leading-4 text-warning">
+                  <p className="text-xs text-warning">
                     {t("manageSkins.applyUnavailable")}
                   </p>
                 )}
@@ -1211,7 +1215,7 @@ export function WardrobePanel({
 
             <div className="flex gap-1.5">
               <Button
-                variant="secondary"
+                variant="outline"
                 size="sm"
                 className="flex-1"
                 disabled={
@@ -1310,6 +1314,10 @@ export function WardrobePanel({
         busy={busy === "import"}
         playerSkinUrl={activeSkin?.url}
         onSubmit={handleImport}
+        onOpenCatalog={() => {
+          setIsAddOpen(false);
+          onOpenCatalog();
+        }}
       />
 
       <PublishSkinDialog

@@ -3826,7 +3826,8 @@
     "removeFromGalleryQuestion": "Убрать «{{name}}» из галереи?",
     "deleteCapeQuestion": "Удалить плащ «{{name}}»?",
     "deleteSkinQuestion": "Удалить скин «{{name}}»?",
-    "deleteSkinLoss": "Текстура будет убрана из лаунчера вместе с файлом."
+    "deleteSkinLoss": "Текстура будет убрана из лаунчера вместе с файлом.",
+    "openCatalog": "Открыть каталог"
   },
   "blockedMods": {
     "title": "Найдены заблокированные моды",

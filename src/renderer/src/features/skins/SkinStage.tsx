@@ -82,7 +82,7 @@ export function SkinStage({
   return (
     <div
       className={cn(
-        "flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-surface-1",
+        "flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2",
         className,
       )}
     >
@@ -126,7 +126,7 @@ export function SkinStage({
         ) : null}
 
         {failedTexture === "cape" && skinUrl ? (
-          <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-md bg-destructive/15 px-1.5 py-0.5 text-3xs font-medium text-destructive">
+          <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-lg bg-surface-3 px-2 py-0.5 text-xs font-medium text-destructive">
             <TriangleAlert className="size-3" />
             {t("skinStage.textureError_cape")}
           </span>
@@ -136,19 +136,19 @@ export function SkinStage({
       </div>
 
       {unavailable ? (
-        <div className="flex h-9 shrink-0 items-center justify-center border-t border-border bg-surface-2 px-3">
+        <div className="flex h-9 shrink-0 items-center justify-center px-3">
           <Hint
             content={t(`skinStage.unavailable.${unavailable}`)}
             variant="text"
             truncatedOnly
           >
-            <span className="truncate text-2xs text-muted-foreground">
+            <span className="truncate text-xs text-muted-foreground">
               {t(`skinStage.unavailable.${unavailable}`)}
             </span>
           </Hint>
         </div>
       ) : (
-        <div className="flex shrink-0 flex-wrap items-center justify-center gap-0.5 border-t border-border bg-surface-2 px-1.5 py-1">
+        <div className="flex shrink-0 flex-wrap items-center justify-center gap-0.5 px-1.5 py-1">
           <DropdownMenu>
             <Hint content={t("skinStage.animation")}>
               <DropdownMenuTrigger asChild>

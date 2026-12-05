@@ -3837,7 +3837,8 @@
     "removeFromGalleryQuestion": "Usunąć „{{name}}” z galerii?",
     "deleteCapeQuestion": "Usunąć pelerynę „{{name}}”?",
     "deleteSkinQuestion": "Usunąć skin „{{name}}”?",
-    "deleteSkinLoss": "Tekstura zostanie usunięta z launchera razem z plikiem."
+    "deleteSkinLoss": "Tekstura zostanie usunięta z launchera razem z plikiem.",
+    "openCatalog": "Otwórz katalog"
   },
   "blockedMods": {
     "title": "Znaleziono zablokowane mody",

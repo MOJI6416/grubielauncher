@@ -3770,7 +3770,8 @@
     "removeFromGalleryQuestion": "Remove “{{name}}” from the gallery?",
     "deleteCapeQuestion": "Delete the cape “{{name}}”?",
     "deleteSkinQuestion": "Delete the skin “{{name}}”?",
-    "deleteSkinLoss": "The texture will be removed from the launcher together with its file."
+    "deleteSkinLoss": "The texture will be removed from the launcher together with its file.",
+    "openCatalog": "Open the catalog"
   },
   "blockedMods": {
     "title": "Blocked mods found",

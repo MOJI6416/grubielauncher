@@ -3770,7 +3770,8 @@
     "removeFromGalleryQuestion": "„{{name}}“ aus der Galerie entfernen?",
     "deleteCapeQuestion": "Umhang „{{name}}“ löschen?",
     "deleteSkinQuestion": "Skin „{{name}}“ löschen?",
-    "deleteSkinLoss": "Die Textur wird samt Datei aus dem Launcher entfernt."
+    "deleteSkinLoss": "Die Textur wird samt Datei aus dem Launcher entfernt.",
+    "openCatalog": "Katalog öffnen"
   },
   "blockedMods": {
     "title": "Gesperrte Mods gefunden",

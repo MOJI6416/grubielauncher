@@ -3805,7 +3805,8 @@
     "removeFromGalleryQuestion": "Remover “{{name}}” da galeria?",
     "deleteCapeQuestion": "Excluir a capa “{{name}}”?",
     "deleteSkinQuestion": "Excluir a skin “{{name}}”?",
-    "deleteSkinLoss": "A textura será removida do launcher junto com o arquivo."
+    "deleteSkinLoss": "A textura será removida do launcher junto com o arquivo.",
+    "openCatalog": "Abrir o catálogo"
   },
   "blockedMods": {
     "title": "Mods bloqueados encontrados",
