@@ -440,7 +440,7 @@ export function VoiceCallBar({ className }: { className?: string }) {
             )}
           </div>
         ) : (
-          <div className="flex h-full min-w-0 flex-1 flex-wrap content-center items-center gap-1.5 overflow-hidden">
+          <div className="flex h-full min-w-0 flex-1 items-center gap-1.5 overflow-x-auto overflow-y-hidden">
             {roster.visible.map((participant) => (
               <VoiceParticipantChip
                 key={participant.identity}

@@ -3422,7 +3422,6 @@
         "publicShort": "Public"
       },
       "address": {
-        "friends": "Friends join from the launcher — no address to type.",
         "copy": "Copy address",
         "reveal": "Show address",
         "hide": "Hide address",

@@ -3422,7 +3422,6 @@
         "publicShort": "Herkese açık"
       },
       "address": {
-        "friends": "Arkadaşlar başlatıcıdan katılır — adres yazmaya gerek yok.",
         "copy": "Adresi kopyala",
         "reveal": "Adresi göster",
         "hide": "Adresi gizle",

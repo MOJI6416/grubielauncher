@@ -915,9 +915,11 @@ export function PlayTogether() {
               {t("share.panel.target.allowlistOn")}
             </p>
           )}
-          {isOpenForGuests && accessMode !== "invite" && (
-            <div className="flex min-w-0 items-center gap-2">
-              {visibility.effective === "public" && address ? (
+          {isOpenForGuests &&
+            accessMode !== "invite" &&
+            visibility.effective === "public" &&
+            address && (
+              <div className="flex min-w-0 items-center gap-2">
                 <Hint
                   content={
                     isAddressRevealed && !redact.active
@@ -933,14 +935,9 @@ export function PlayTogether() {
                       : address.masked}
                   </span>
                 </Hint>
-              ) : (
-                <p className="min-w-0 flex-1 text-xs text-muted-foreground">
-                  {t("share.panel.address.friends")}
-                </p>
-              )}
-              {addressActions}
-            </div>
-          )}
+                {addressActions}
+              </div>
+            )}
         </Panel>
       </div>
 

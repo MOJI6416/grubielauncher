@@ -3456,7 +3456,6 @@
         "publicShort": "Público"
       },
       "address": {
-        "friends": "Sus amigos entran desde el launcher: no hace falta escribir una dirección.",
         "copy": "Copiar dirección",
         "reveal": "Mostrar dirección",
         "hide": "Ocultar dirección",
