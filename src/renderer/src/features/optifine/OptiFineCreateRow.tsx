@@ -1,7 +1,13 @@
 import { Dispatch, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { CircleCheck, Gauge, Loader2, RotateCw } from "@/components/icons";
+import {
+  CircleCheck,
+  Gauge,
+  Loader2,
+  RotateCw,
+  TriangleAlert,
+} from "@/components/icons";
 import {
   forgeFit,
   optifineBuildsFor,
@@ -18,6 +24,7 @@ import {
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
+import { HelpHint } from "@renderer/components/layout/HelpHint";
 import { countFeature } from "@renderer/features/usage/usage";
 import { takeNewInstancePreset } from "@renderer/features/instances/newInstance";
 import type {
@@ -71,29 +78,19 @@ export function useNewInstancePreset(dispatch: Dispatch<NewInstanceAction>) {
   }, []);
 }
 
-function Row({
-  children,
-  note,
-}: {
-  children: React.ReactNode;
-  note?: React.ReactNode;
-}) {
+const CELL =
+  "flex h-9 min-w-0 flex-1 basis-64 items-center gap-2 rounded-lg bg-surface-2 pr-1 pl-3";
+
+function Cell({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
 
   return (
-    <div className="border-t border-border/60">
-      <div className="flex min-h-9 items-center gap-2 px-2.5 py-1.5">
-        <Gauge className="size-3.5 shrink-0 text-faint" />
-        <span className="shrink-0 text-xs text-muted-foreground">
-          {t("optifine.title")}
-        </span>
-        {children}
-      </div>
-      {note && (
-        <div className="px-2.5 pb-2 text-xs leading-snug text-muted-foreground">
-          {note}
-        </div>
-      )}
+    <div className={CELL}>
+      <Gauge className="size-4 shrink-0 text-faint" />
+      <span className="shrink-0 text-body text-muted-foreground">
+        {t("optifine.title")}
+      </span>
+      {children}
     </div>
   );
 }
@@ -125,16 +122,13 @@ export function OptiFineCreateRow({
 
   if (offer === "sodium") {
     return (
-      <Row
-        note={
-          <>
-            <span className="block text-foreground first-letter:uppercase">
-              {t("optifine.sodium.better")}
-            </span>
-            {t("optifine.sodium.why")}
-          </>
-        }
-      >
+      <Cell>
+        <Hint content={t("optifine.sodium.better")} variant="text" truncatedOnly>
+          <span className="min-w-0 truncate text-body text-foreground">
+            {t("optifine.sodium.better")}
+          </span>
+        </Hint>
+        <HelpHint content={t("optifine.sodium.why")} />
         <Button
           type="button"
           size="xs"
@@ -147,23 +141,23 @@ export function OptiFineCreateRow({
           }}
         >
           {sodium.isResolving && <Loader2 className="animate-spin" />}
-          {t("optifine.create.sodiumAction")}
+          {t("optifine.sodium.action")}
         </Button>
-      </Row>
+      </Cell>
     );
   }
 
   if (offer !== "optifine") {
     if (state.loader === "fabric" && hasSodiumIris(state.mods)) {
       return (
-        <div className="flex h-9 items-center gap-2 border-t border-border/60 px-2.5 text-xs">
-          <CircleCheck className="size-3.5 shrink-0 text-success" />
+        <div className={CELL}>
+          <CircleCheck className="size-4 shrink-0 text-success" />
           <Hint
             content={t("optifine.create.sodiumAdded")}
             variant="text"
             truncatedOnly
           >
-            <span className="min-w-0 truncate text-muted-foreground">
+            <span className="min-w-0 truncate text-body text-muted-foreground">
               {t("optifine.create.sodiumAdded")}
             </span>
           </Hint>
@@ -178,55 +172,71 @@ export function OptiFineCreateRow({
       ? forgeFit(selected, state.loaderVersion?.id)
       : "ok";
 
-  const note = catalog.isLoading ? (
-    <span className="flex items-center gap-1.5">
-      <Loader2 className="size-3 animate-spin" />
-      {t("optifine.list.loading")}
-    </span>
-  ) : catalog.failed ? (
-    <span className="flex items-center gap-1.5">
-      {t("optifine.list.siteFailed")}
-      <Button
-        type="button"
-        size="xs"
-        variant="ghost"
-        className="h-5 px-1.5 text-xs"
-        onClick={catalog.reload}
-      >
-        <RotateCw />
-        {t("common.retry")}
-      </Button>
-    </span>
-  ) : builds.length === 0 ? (
-    t(
-      state.loader === "forge"
-        ? "optifine.list.emptyForge"
-        : "optifine.list.empty",
+  if (catalog.isLoading) {
+    return (
+      <Cell>
+        <Loader2 className="ml-auto size-4 shrink-0 animate-spin text-faint" />
+      </Cell>
+    );
+  }
+
+  if (catalog.failed) {
+    return (
+      <Cell>
+        <Hint content={t("optifine.list.siteFailed")} variant="text" truncatedOnly>
+          <span className="min-w-0 truncate text-body text-muted-foreground">
+            {t("optifine.list.siteFailed")}
+          </span>
+        </Hint>
+        <Button
+          type="button"
+          size="xs"
+          variant="ghost"
+          className="ml-auto shrink-0"
+          onClick={catalog.reload}
+        >
+          <RotateCw />
+          {t("common.retry")}
+        </Button>
+      </Cell>
+    );
+  }
+
+  if (builds.length === 0) {
+    const empty = t(
+      state.loader === "forge" ? "optifine.list.emptyForge" : "optifine.list.empty",
       { version: minecraft },
-    )
-  ) : selected ? (
-    <>
-      {fit === "older" && (
-        <span className="block text-warning">
-          {t("optifine.notes.forgeOlder", { version: selected.forge })}
-        </span>
-      )}
-      {stored ? (
-        <span className="flex items-center gap-1.5">
-          <CircleCheck className="size-3 text-success" />
-          {t("optifine.create.stored")}
-        </span>
-      ) : (
-        t("optifine.create.willDownload")
-      )}
-    </>
-  ) : null;
+    );
+    return (
+      <Cell>
+        <Hint content={empty} variant="text" truncatedOnly>
+          <span className="ml-auto min-w-0 truncate pr-2 text-body text-faint">
+            {empty}
+          </span>
+        </Hint>
+      </Cell>
+    );
+  }
 
   return (
-    <Row note={note}>
+    <Cell>
+      {selected &&
+        (fit === "older" ? (
+          <Hint
+            content={t("optifine.notes.forgeOlder", { version: selected.forge })}
+            className="max-w-72"
+          >
+            <TriangleAlert className="size-4 shrink-0 text-warning" />
+          </Hint>
+        ) : stored ? (
+          <Hint content={t("optifine.create.stored")}>
+            <CircleCheck className="size-4 shrink-0 text-success" />
+          </Hint>
+        ) : (
+          <HelpHint content={t("optifine.create.willDownload")} />
+        ))}
       <Select
         value={selected?.file ?? NONE}
-        disabled={builds.length === 0}
         onValueChange={(value) => {
           const build = builds.find((item) => item.file === value);
           dispatch({
@@ -248,7 +258,7 @@ export function OptiFineCreateRow({
             <SelectItem key={build.file} value={build.file}>
               <span className="font-mono">{optifineLabel(build.edition)}</span>
               {build.date && (
-                <span className="ml-1.5 font-mono text-xs text-faint">
+                <span className="ml-1.5 text-xs text-faint tabular-nums">
                   {build.date}
                 </span>
               )}
@@ -256,6 +266,6 @@ export function OptiFineCreateRow({
           ))}
         </SelectContent>
       </Select>
-    </Row>
+    </Cell>
   );
 }

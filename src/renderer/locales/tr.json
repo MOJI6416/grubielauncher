@@ -26,7 +26,6 @@
     "install": "Kur",
     "update": "Güncelle",
     "copy": "Kopyala",
-    "logo": "Logo",
     "editingLogo": "Logo düzenleniyor",
     "description": "Açıklama",
     "searching": "Aranıyor...",
@@ -6319,31 +6318,13 @@
   },
   "newInstance": {
     "sources": {
-      "custom": "Özel kurulum",
-      "community": "Topluluk",
+      "custom": "Sıfırdan",
+      "community": "Grubie oyuncularından",
       "catalog": "Mod paketleri",
       "code": "Paket kodu",
       "file": "Dosyadan",
       "server": "Sunucu için",
-      "launchers": "Launcher'dan"
-    },
-    "sourceHints": {
-      "custom": "Yükleyici ve sürüm",
-      "community": "Grubie oyuncularından",
-      "catalog": "CurseForge, Modrinth",
-      "code": "Kod veya bağlantı",
-      "file": ".zip veya .mrpack",
-      "launchers": "Prism, TLauncher vb.",
-      "server": "Adresten sürüm"
-    },
-    "pickHint": {
-      "custom": "Bir yükleyici ve Minecraft sürümü seçin.",
-      "community": "Başka bir oyuncunun paylaştığı bir paketi seçin — bütün olarak kurulur.",
-      "catalog": "Bir mod paketi seçin — başlatıcı onu indirip okuyacak.",
-      "code": "Paket kodunu veya bağlantısını yapıştırın.",
-      "file": "Bir .zip veya .mrpack dosyası seçin ya da pencereye bırakın.",
-      "server": "Sunucu adresini girin — başlatıcı sürümünü okuyacak.",
-      "serverCatalog": "Modrinth’te bir sunucu seçin — mod paketi ve sürüm sizin için doldurulur."
+      "launchers": "Başka launcher'dan"
     },
     "blockers": {
       "account": "Önce bir hesap seçin.",
@@ -6402,15 +6383,9 @@
       "clear": "Sunucuyu kaldır"
     },
     "minecraftVersion": "Minecraft sürümü",
-    "allVersions": "Tümü",
+    "allVersions": "Tüm sürümler",
     "latestLoaderVersion": "en son",
     "pickVersionFirst": "Önce bir Minecraft sürümü seçin",
-    "notChosen": "seçilmedi",
-    "releasedOn": "Çıkış",
-    "ownServer": "Kurulum sunucusu",
-    "serverSupported": "destekleniyor",
-    "serverUnsupported": "desteklenmiyor",
-    "vanillaNote": "Modsuz, temiz bir oyun. Mod istiyorsanız bir yükleyici seçin — kurulum her zaman yeniden oluşturulabilir.",
     "logoHint": "Hazır bir görsel veya kendi PNG/JPG dosyanız",
     "nameFromPack": "Paketten alındı, değiştirebilirsiniz",
     "changePack": "Başka bir tane",
@@ -6424,14 +6399,13 @@
     "modpackVersionsFailed": "Mod paketi sürüm listesi yüklenemedi.",
     "useModpack": "Bu mod paketini al",
     "create": "Kurulum oluştur",
-    "readyHint": "Her şey hazır.",
     "installHint": "Bu ekranı kapatırsanız kurulum arka planda devam eder.",
     "minimize": "Görevlere taşı",
     "cancelInstall": "Kurulumu iptal et",
     "cancellingInstall": "İptal ediliyor…",
     "queuedBehind": "«{{name}}» arkasında sırada",
     "loaderNeedsBackend": "Grubie sunucusu kullanılamıyor",
-    "similar": "Zaten sahip olduklarınız",
+    "similar": "Zaten var: {{names}}",
     "ownPacks": "Yayımladığınız paketler",
     "alreadyInstalled": "kurulu",
     "openInstalled": "Zaten kurulu — kurulumu açın",
@@ -6453,7 +6427,12 @@
     "afterInstallHint": "İçerik, sunucular ve başlatma argümanları kurulumdan sonra değiştirilebilir",
     "modpacksNoneForFilters": "Seçilen sürüm ve yükleyici için mod paketi yok — filtreleri değiştirin.",
     "modpacksNoneForAuthor": "Bu yazarın burada başka mod paketi yok — yazar filtresini kaldırın.",
-    "modpacksCatalogEmpty": "{{source}} hiç mod paketi döndürmedi. Bir dakika sonra yeniden deneyin."
+    "modpacksCatalogEmpty": "{{source}} hiç mod paketi döndürmedi. Bir dakika sonra yeniden deneyin.",
+    "vanilla": "Modsuz",
+    "findVersion": "Sürüm ara",
+    "loaderVersionOf": "{{loader}} sürümü",
+    "noOwnServer": "kendi sunucusu yok",
+    "similarBadge": "zaten var"
   },
   "community": {
     "search": "Paket adına göre ara",
@@ -7829,16 +7808,15 @@
     "row": {
       "none": "kurulu değil",
       "add": "Kur",
-      "change": "Değiştir",
-      "sodiumAction": "Sodium + Iris ile kurulum"
+      "change": "Değiştir"
     },
     "sodium": {
-      "better": "bu sürümde Sodium + Iris daha iyi",
-      "why": "Yeni sürümler için OptiFine kapalı kaynaklıdır ve modlarla iyi geçinmez. Sodium daha hızlıdır, Iris ise OptiFine biçimindeki gölgelendiricileri yükler."
+      "better": "Bu sürümde Sodium + Iris daha iyi",
+      "why": "Yeni sürümlerde OptiFine modlarla anlaşamaz. Sodium daha hızlı, Iris aynı shader'ları kullanır.",
+      "action": "Sodium'a geç"
     },
     "list": {
       "title": "OptiFine sürümleri",
-      "loading": "Liste optifine.net’ten yükleniyor",
       "siteFailed": "OptiFine sitesine ulaşılamıyor",
       "empty": "OptiFine sitesinde Minecraft {{version}} için sürüm yok",
       "emptyForge": "Minecraft {{version}} için Forge destekli OptiFine sürümü yok",
@@ -7898,7 +7876,6 @@
       "stored": "Dosya zaten indirildi",
       "willDownload": "Kurulum oluşturulurken resmi optifine.net sitesinden indirilecek",
       "skipped": "Kurulum OptiFine olmadan oluşturuldu: dosya indirilmedi. Kurulum ayarlarından ekleyebilirsiniz.",
-      "sodiumAction": "Fabric + Sodium + Iris",
       "sodiumAdded": "Sodium ve Iris kurulacak",
       "sodiumFailed": "Bu sürüm için Sodium ve Iris bulunamadı"
     }

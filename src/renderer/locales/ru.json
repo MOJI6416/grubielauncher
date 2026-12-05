@@ -26,7 +26,6 @@
     "install": "Установить",
     "update": "Обновить",
     "copy": "Скопировать",
-    "logo": "Логотип",
     "editingLogo": "Изменение логотипа",
     "description": "Описание",
     "searching": "Идет поиск...",
@@ -6422,31 +6421,13 @@
   },
   "newInstance": {
     "sources": {
-      "custom": "Своя сборка",
-      "community": "Сообщество",
+      "custom": "С нуля",
+      "community": "От игроков Grubie",
       "catalog": "Модпаки",
       "code": "По коду",
       "file": "Из файла",
       "server": "Под сервер",
-      "launchers": "Из лаунчера"
-    },
-    "sourceHints": {
-      "custom": "Загрузчик и версия",
-      "community": "От игроков Grubie",
-      "catalog": "CurseForge, Modrinth",
-      "code": "Код или ссылка",
-      "file": ".zip или .mrpack",
-      "launchers": "Prism, TLauncher и др.",
-      "server": "Версия по адресу"
-    },
-    "pickHint": {
-      "custom": "Выберите загрузчик и версию Minecraft.",
-      "community": "Выберите сборку другого игрока — она поставится целиком.",
-      "catalog": "Выберите модпак — лаунчер скачает и разберёт его.",
-      "code": "Вставьте код сборки или ссылку на неё.",
-      "file": "Выберите файл .zip или .mrpack либо перетащите его в окно.",
-      "server": "Введите адрес сервера — лаунчер узнает его версию.",
-      "serverCatalog": "Выберите сервер на Modrinth — модпак и версия подставятся сами."
+      "launchers": "Из другого лаунчера"
     },
     "blockers": {
       "account": "Сначала выберите аккаунт.",
@@ -6505,15 +6486,9 @@
       "clear": "Убрать сервер"
     },
     "minecraftVersion": "Версия Minecraft",
-    "allVersions": "Все",
+    "allVersions": "Все версии",
     "latestLoaderVersion": "последняя",
     "pickVersionFirst": "Сначала выберите версию Minecraft",
-    "notChosen": "не выбрана",
-    "releasedOn": "Вышла",
-    "ownServer": "Сервер сборки",
-    "serverSupported": "поддерживается",
-    "serverUnsupported": "не поддерживается",
-    "vanillaNote": "Чистая игра без модов. Если моды нужны — выберите загрузчик, сборку всегда можно создать заново.",
     "logoHint": "Готовая картинка или свой PNG/JPG",
     "nameFromPack": "Взято из сборки, можно изменить",
     "changePack": "Выбрать другую",
@@ -6527,14 +6502,13 @@
     "modpackVersionsFailed": "Не удалось получить список версий модпака.",
     "useModpack": "Взять этот модпак",
     "create": "Создать сборку",
-    "readyHint": "Всё готово.",
     "installHint": "Установка продолжится в фоне, если закрыть этот экран.",
     "minimize": "Свернуть в задачи",
     "cancelInstall": "Отменить установку",
     "cancellingInstall": "Отменяем…",
     "queuedBehind": "В очереди за «{{name}}»",
     "loaderNeedsBackend": "Сервер Grubie недоступен",
-    "similar": "Уже есть на этой версии",
+    "similar": "Уже есть: {{names}}",
     "ownPacks": "Ваши опубликованные сборки",
     "alreadyInstalled": "уже есть",
     "openInstalled": "Уже установлена — открыть сборку",
@@ -6556,7 +6530,12 @@
     "afterInstallHint": "Контент, серверы и аргументы запуска можно изменить после установки",
     "modpacksNoneForFilters": "Под выбранные версию и загрузчик модпаков нет — смените фильтры.",
     "modpacksNoneForAuthor": "Других модпаков у этого автора здесь нет — снимите фильтр по автору.",
-    "modpacksCatalogEmpty": "{{source}} не прислал ни одного модпака. Повторите через минуту."
+    "modpacksCatalogEmpty": "{{source}} не прислал ни одного модпака. Повторите через минуту.",
+    "vanilla": "Без модов",
+    "findVersion": "Найти версию",
+    "loaderVersionOf": "Версия {{loader}}",
+    "noOwnServer": "без своего сервера",
+    "similarBadge": "уже есть"
   },
   "community": {
     "search": "Поиск по названию сборки",
@@ -7995,16 +7974,15 @@
     "row": {
       "none": "не установлен",
       "add": "Установить",
-      "change": "Изменить",
-      "sodiumAction": "Сборка с Sodium + Iris"
+      "change": "Изменить"
     },
     "sodium": {
-      "better": "на этой версии лучше Sodium + Iris",
-      "why": "OptiFine для новых версий закрыт и плохо уживается с модами. Sodium быстрее, а Iris загружает шейдеры в формате OptiFine."
+      "better": "На этой версии лучше Sodium + Iris",
+      "why": "На новых версиях OptiFine плохо уживается с модами. Sodium быстрее, Iris берёт те же шейдеры.",
+      "action": "Перейти на Sodium"
     },
     "list": {
       "title": "Версии OptiFine",
-      "loading": "Загружаем список с optifine.net",
       "siteFailed": "Сайт OptiFine недоступен",
       "empty": "Для Minecraft {{version}} на сайте OptiFine нет сборок",
       "emptyForge": "Для Minecraft {{version}} нет сборок OptiFine с поддержкой Forge",
@@ -8064,7 +8042,6 @@
       "stored": "Файл уже скачан",
       "willDownload": "Скачается с официального сайта optifine.net при создании",
       "skipped": "Сборка создана без OptiFine: файл не скачан. Поставить его можно в настройках сборки.",
-      "sodiumAction": "Fabric + Sodium + Iris",
       "sodiumAdded": "Sodium и Iris будут установлены",
       "sodiumFailed": "Не удалось подобрать Sodium и Iris для этой версии"
     }

@@ -26,7 +26,6 @@
     "install": "Installer",
     "update": "Mettre à jour",
     "copy": "Copier",
-    "logo": "Logo",
     "editingLogo": "Modification du logo",
     "description": "Description",
     "searching": "Recherche…",
@@ -6383,31 +6382,13 @@
   },
   "newInstance": {
     "sources": {
-      "custom": "Instance perso",
-      "community": "Communauté",
+      "custom": "De zéro",
+      "community": "Des joueurs Grubie",
       "catalog": "Modpacks",
       "code": "Code du pack",
       "file": "Depuis un fichier",
       "server": "Pour un serveur",
-      "launchers": "D’un launcher"
-    },
-    "sourceHints": {
-      "custom": "Chargeur et version",
-      "community": "Par des joueurs Grubie",
-      "catalog": "CurseForge, Modrinth",
-      "code": "Code ou lien",
-      "file": ".zip ou .mrpack",
-      "launchers": "Prism, TLauncher, etc.",
-      "server": "Version d’une adresse"
-    },
-    "pickHint": {
-      "custom": "Choisissez un chargeur et une version de Minecraft.",
-      "community": "Choisissez un pack partagé par un autre joueur — il s’installe en entier.",
-      "catalog": "Choisissez un modpack — le launcher le téléchargera et le lira.",
-      "code": "Collez le code du pack ou son lien.",
-      "file": "Choisissez un fichier .zip ou .mrpack, ou déposez-le dans la fenêtre.",
-      "server": "Saisissez l’adresse du serveur — le launcher lira sa version.",
-      "serverCatalog": "Choisissez un serveur sur Modrinth — le modpack et la version sont renseignés pour vous."
+      "launchers": "D’un autre launcher"
     },
     "blockers": {
       "account": "Choisissez d’abord un compte.",
@@ -6466,15 +6447,9 @@
       "clear": "Retirer le serveur"
     },
     "minecraftVersion": "Version de Minecraft",
-    "allVersions": "Toutes",
+    "allVersions": "Toutes les versions",
     "latestLoaderVersion": "la plus récente",
     "pickVersionFirst": "Choisissez d’abord une version de Minecraft",
-    "notChosen": "non choisi",
-    "releasedOn": "Sortie",
-    "ownServer": "Serveur de l’instance",
-    "serverSupported": "pris en charge",
-    "serverUnsupported": "non pris en charge",
-    "vanillaNote": "Le jeu de base, sans mods. Choisissez un chargeur si vous voulez des mods — l’instance peut toujours être recréée.",
     "logoHint": "Image toute prête ou votre PNG/JPG",
     "nameFromPack": "Repris du pack, vous pouvez le changer",
     "changePack": "Un autre",
@@ -6488,14 +6463,13 @@
     "modpackVersionsFailed": "Impossible de charger la liste des versions du modpack.",
     "useModpack": "Prendre ce modpack",
     "create": "Créer l’instance",
-    "readyHint": "Tout est prêt.",
     "installHint": "L’installation continue en arrière-plan si vous fermez cet écran.",
     "minimize": "Passer aux tâches",
     "cancelInstall": "Annuler l’installation",
     "cancellingInstall": "Annulation…",
     "queuedBehind": "En file d’attente après « {{name}} »",
     "loaderNeedsBackend": "Le serveur Grubie est indisponible",
-    "similar": "Vous avez déjà",
+    "similar": "Déjà là : {{names}}",
     "ownPacks": "Vos packs publiés",
     "alreadyInstalled": "installé",
     "openInstalled": "Déjà installé — ouvrir l’instance",
@@ -6517,7 +6491,12 @@
     "afterInstallHint": "Le contenu, les serveurs et les arguments de lancement peuvent être modifiés après l’installation",
     "modpacksNoneForFilters": "Aucun modpack pour la version et le chargeur choisis — changez les filtres.",
     "modpacksNoneForAuthor": "Cet auteur n’a pas d’autres modpacks ici — retirez le filtre d’auteur.",
-    "modpacksCatalogEmpty": "{{source}} n’a renvoyé aucun modpack. Réessayez dans une minute."
+    "modpacksCatalogEmpty": "{{source}} n’a renvoyé aucun modpack. Réessayez dans une minute.",
+    "vanilla": "Sans mods",
+    "findVersion": "Chercher une version",
+    "loaderVersionOf": "Version de {{loader}}",
+    "noOwnServer": "sans serveur propre",
+    "similarBadge": "déjà là"
   },
   "community": {
     "search": "Rechercher par nom de pack",
@@ -7927,16 +7906,15 @@
     "row": {
       "none": "non installé",
       "add": "Installer",
-      "change": "Changer",
-      "sodiumAction": "Instance avec Sodium + Iris"
+      "change": "Changer"
     },
     "sodium": {
       "better": "Sodium + Iris conviennent mieux à cette version",
-      "why": "OptiFine pour les nouvelles versions est fermé et s’entend mal avec les mods. Sodium est plus rapide, et Iris charge les shaders au format OptiFine."
+      "why": "Sur les versions récentes, OptiFine gêne les mods. Sodium est plus rapide, Iris lit ses shaders.",
+      "action": "Passer à Sodium"
     },
     "list": {
       "title": "Versions d’OptiFine",
-      "loading": "Chargement de la liste depuis optifine.net",
       "siteFailed": "Le site d’OptiFine est indisponible",
       "empty": "Le site d’OptiFine n’a aucune version pour Minecraft {{version}}",
       "emptyForge": "Aucune version d’OptiFine compatible Forge pour Minecraft {{version}}",
@@ -7996,7 +7974,6 @@
       "stored": "Fichier déjà téléchargé",
       "willDownload": "Sera téléchargé depuis le site officiel optifine.net à la création",
       "skipped": "L’instance a été créée sans OptiFine : le fichier n’a pas été téléchargé. Vous pouvez l’ajouter dans les paramètres de l’instance.",
-      "sodiumAction": "Fabric + Sodium + Iris",
       "sodiumAdded": "Sodium et Iris seront installés",
       "sodiumFailed": "Sodium et Iris introuvables pour cette version"
     }

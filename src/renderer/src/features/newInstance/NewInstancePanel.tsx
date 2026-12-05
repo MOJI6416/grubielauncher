@@ -11,17 +11,11 @@ import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import {
-  ArrowRightLeft,
-  FolderInput,
   HardDriveDownload,
-  Layers3,
   Loader2,
-  PencilLine,
   Radar,
-  Server,
   Signal,
-  Ticket,
-  Users,
+  TriangleAlert,
   X,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -138,6 +132,8 @@ import { useInstanceFolderNames } from "./useInstanceFolders";
 import { useVersionCatalog } from "./useVersionCatalog";
 import { versionKind } from "./versionCatalog";
 import { useSlidingIndicator } from "@renderer/utilities/useSlidingIndicator";
+import { PageHeader } from "@renderer/components/layout/PageHeader";
+import { shortenPath } from "@renderer/features/instances/instanceOverview";
 import { SlidingIndicator } from "@renderer/components/SlidingIndicator";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 import { ContentProviderIcon } from "@renderer/components/ContentProviderIcon";
@@ -175,15 +171,15 @@ const CREATE_FEATURES: Partial<Record<NewInstanceSource, UsageFeature>> = {
   server: "newInstance.server",
 };
 
-const SOURCE_ICONS = {
-  custom: PencilLine,
-  community: Users,
-  catalog: Layers3,
-  code: Ticket,
-  file: FolderInput,
-  launchers: ArrowRightLeft,
-  server: Server,
-} as const;
+const SOURCES: NewInstanceSource[] = [
+  "custom",
+  "catalog",
+  "community",
+  "code",
+  "file",
+  "launchers",
+  "server",
+];
 
 export function NewInstancePanel({
   closeModal,
@@ -204,7 +200,7 @@ export function NewInstancePanel({
 }) {
   const { t } = useTranslation();
   const redact = useRedact();
-  const sourceIndicator = useSlidingIndicator<HTMLElement>();
+  const sourceIndicator = useSlidingIndicator<HTMLDivElement>();
   const [state, dispatch] = useReducer(
     newInstanceReducer,
     source ?? (modpack ? "code" : catalogPack ? "catalog" : "custom"),
@@ -963,20 +959,14 @@ export function NewInstancePanel({
   const separator = paths.minecraft.includes("\\") ? "\\" : "/";
   const folderPath = `${paths.minecraft}${separator}versions${separator}${state.name.trim()}`;
 
-  const similarInstances = useMemo(() => {
-    const targetId = state.minecraftVersion?.id;
-    if (!targetId) return [];
-
-    return versions
-      .filter((item) => item.version.version.id === targetId)
-      .slice(0, 4)
-      .map((item) => ({
-        key: instanceKey(item),
-        name: item.version.name,
-        loader: item.version.loader.name,
-        loaderVersion: item.version.loader.version?.id,
-      }));
-  }, [state.minecraftVersion?.id, versions]);
+  const owned = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const item of versions) {
+      const id = item.version.version.id;
+      map.set(id, [...(map.get(id) ?? []), item.version.name]);
+    }
+    return map;
+  }, [versions]);
 
   const unavailableLoaders = useMemo(() => {
     if (isBackendOnline) return {};
@@ -1134,16 +1124,6 @@ export function NewInstancePanel({
     }
   }, [beginInstall, isInstallActive, paths.minecraft, runCreate, state, t]);
 
-  const sources: NewInstanceSource[] = [
-    "custom",
-    "community",
-    "catalog",
-    "code",
-    "file",
-    "launchers",
-    "server",
-  ];
-
   const offlineReason = !isInternetOnline
     ? t("newInstance.blockers.internet")
     : null;
@@ -1171,17 +1151,50 @@ export function NewInstancePanel({
     dispatch({ type: "clearPack" });
   };
 
+  const openInstalled = (key: string) => {
+    closeModal();
+    navigate({ name: "instance", id: key }, { force: true, replace: true });
+  };
+
+  const sourceEnabled = SOURCES.map(
+    (source) => !isInstalling && (!modpack || source === state.source),
+  );
+
+  const javaMajor = state.minecraftVersion
+    ? instanceJavaMajor(
+        state.minecraftVersion.id,
+        state.loader,
+        undefined,
+        state.loaderVersion?.id,
+      )
+    : null;
+
+  const summary = state.minecraftVersion
+    ? [
+        `Minecraft ${state.minecraftVersion.id}`,
+        state.loader === "vanilla"
+          ? t("newInstance.vanilla")
+          : [loaders[state.loader].name, state.loaderVersion?.id]
+              .filter(Boolean)
+              .join(" "),
+        javaMajor ? `Java ${javaMajor}` : "",
+        state.minecraftVersion.serverManager || state.pack
+          ? ""
+          : t("newInstance.noOwnServer"),
+      ]
+        .filter(Boolean)
+        .join(" · ")
+    : "";
+
   const blockerLabel = blockers.length
     ? t(`newInstance.blockers.${blockers[0]}`)
     : "";
 
-  const footerHint = isPicking
-    ? t(
-        state.source === "server" && serverMode === "modrinth"
-          ? "newInstance.pickHint.serverCatalog"
-          : `newInstance.pickHint.${state.source}`,
-      )
-    : blockerLabel || t("newInstance.readyHint");
+  const folderNote = {
+    text: shortenPath(redact.path(folderPath), 2),
+    title: redact.path(folderPath),
+    mono: true,
+  };
 
   const serverSwitch = (
     <DiscoverSwitch
@@ -1209,318 +1222,299 @@ export function NewInstancePanel({
     />
   );
 
+  const serverChip = state.serverTarget && (
+    <div className="flex h-9 min-w-0 shrink items-center gap-2 rounded-lg bg-surface-2 pr-1 pl-3">
+      <Signal className="size-4 shrink-0 text-success" />
+      <Hint
+        content={t("newInstance.server.applied", {
+          address: redact.value(state.serverTarget.address),
+        })}
+        variant="text"
+        truncatedOnly
+      >
+        <span className="min-w-0 truncate text-body text-muted-foreground">
+          {t("newInstance.server.applied", {
+            address: redact.value(state.serverTarget.address),
+          })}
+        </span>
+      </Hint>
+      <Hint content={t("newInstance.server.clear")}>
+        <Button
+          variant="ghost"
+          size="icon-xs"
+          aria-label={t("newInstance.server.clear")}
+          onClick={() => {
+            setPinnedServer(undefined);
+            if (state.pack) dropPack();
+            else dispatch({ type: "clearServer" });
+          }}
+        >
+          <X />
+        </Button>
+      </Hint>
+    </div>
+  );
+
   return (
     <>
-      <section
-        data-add-version-screen="true"
-        className="flex h-full min-h-0 overflow-hidden rounded-xl border border-border bg-card"
-      >
-        <nav
-          ref={sourceIndicator.containerRef}
-          className="relative flex w-44 shrink-0 flex-col gap-0.5 border-r border-border bg-surface-1 p-2"
-        >
-          <SlidingIndicator
-            indicator={sourceIndicator}
-            variant="fill"
-            className="rounded-lg bg-row-selected"
-          />
-          <span className="px-2.5 pt-1 pb-2 text-3xs font-semibold tracking-[0.09em] text-faint uppercase">
-            {t("addVersion.sourceTitle")}
-          </span>
+      <section className="flex h-full min-h-0 flex-col gap-4">
+        <div className="flex shrink-0 flex-col gap-1">
+          <PageHeader title={t("versions.create")} />
+          <div
+            ref={sourceIndicator.containerRef}
+            role="tablist"
+            aria-label={t("addVersion.sourceTitle")}
+            className="relative flex h-10 shrink-0 items-center gap-6 border-b border-border"
+            onKeyDown={(event) => {
+              const step =
+                event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+              if (!step) return;
+              event.preventDefault();
+              const from = SOURCES.indexOf(state.source);
+              for (let offset = 1; offset <= SOURCES.length; offset += 1) {
+                const index =
+                  (from + step * offset + SOURCES.length) % SOURCES.length;
+                if (!sourceEnabled[index]) continue;
+                changeSource(SOURCES[index]);
+                event.currentTarget
+                  .querySelectorAll<HTMLElement>('[role="tab"]')
+                  .item(index)
+                  ?.focus();
+                return;
+              }
+            }}
+          >
+            {SOURCES.map((source, index) => {
+              const selected = state.source === source;
 
-          {sources.map((source) => {
-            const Icon = SOURCE_ICONS[source];
-
-            return (
-              <button
-                key={source}
-                type="button"
-                disabled={
-                  isInstalling || (!!modpack && source !== state.source)
-                }
-                aria-current={state.source === source ? "page" : undefined}
-                data-indicator-active={state.source === source}
-                onClick={() => changeSource(source)}
-                className="group relative flex h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm text-muted-foreground transition-colors not-aria-[current=page]:hover:bg-row-hover hover:text-foreground aria-[current=page]:text-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
-              >
-                <Icon className="size-4 shrink-0 text-faint" />
-                <Hint
-                  content={
-                    <span className="flex flex-col gap-0.5">
-                      <span className="font-medium">
-                        {t(`newInstance.sources.${source}`)}
-                      </span>
-                      <span>{t(`newInstance.sourceHints.${source}`)}</span>
-                    </span>
-                  }
-                  variant="text"
-                  truncatedOnly
+              return (
+                <button
+                  key={source}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  data-indicator-active={selected}
+                  tabIndex={selected ? 0 : -1}
+                  disabled={!sourceEnabled[index]}
+                  onClick={() => changeSource(source)}
+                  className={cn(
+                    "relative flex h-10 shrink-0 items-center text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40",
+                    selected
+                      ? "text-foreground"
+                      : "text-muted-foreground enabled:hover:text-foreground",
+                  )}
                 >
-                  <span className="flex min-w-0 flex-col">
-                    <span className="truncate leading-tight">
-                      {t(`newInstance.sources.${source}`)}
-                    </span>
-                    <span className="truncate text-3xs leading-tight text-faint">
-                      {t(`newInstance.sourceHints.${source}`)}
-                    </span>
-                  </span>
-                </Hint>
-              </button>
-            );
-          })}
-
-          <div className="mt-auto flex items-start gap-2 rounded-lg border border-dashed border-border p-2.5">
-            <FolderInput className="mt-0.5 size-3.5 shrink-0 text-faint" />
-            <span className="min-w-0 text-2xs leading-snug text-faint">
-              {t("addVersion.dropDescription")}
-            </span>
+                  {t(`newInstance.sources.${source}`)}
+                </button>
+              );
+            })}
+            <SlidingIndicator indicator={sourceIndicator} variant="underline" />
           </div>
-        </nav>
+        </div>
 
-        <div className="flex min-w-0 flex-1 flex-col">
-          <div className="flex min-h-0 flex-1 flex-col gap-3 px-4 pt-3.5 pb-3">
-            {state.source === "launchers" ? (
-              <LauncherImportBody
-                wizard={launcherImport}
-                onOpenInstance={(key) => openImportedInstance(key, closeModal)}
+        <div role="tabpanel" className="flex min-h-0 flex-1 flex-col gap-4">
+          {state.source === "launchers" ? (
+            <LauncherImportBody
+              wizard={launcherImport}
+              onOpenInstance={(key) => openImportedInstance(key, closeModal)}
+            />
+          ) : isInstalling ? (
+            <InstallView
+              name={state.name.trim()}
+              loader={state.loader}
+              onCancel={() => installAbortRef.current?.abort()}
+            />
+          ) : isPicking ? (
+            state.source === "community" ? (
+              <CommunityBrowser
+                isBusy={busy !== null}
+                offlineProblem={communityOfflineProblem}
+                onPick={(shared) => applySharedModpack(shared)}
+                onOpenInstalled={openInstalled}
               />
-            ) : isInstalling ? (
-              <InstallView
-                name={state.name.trim()}
-                loader={state.loader}
-                onCancel={() => installAbortRef.current?.abort()}
+            ) : state.source === "catalog" ? (
+              <ModpackBrowser
+                isBusy={busy === "modpack"}
+                offlineReason={offlineReason}
+                stage={modpackStage}
+                progressPercent={downloadInfo?.progressPercent ?? 0}
+                extractPercent={extractPercent}
+                onPick={(project, version) =>
+                  void pickModpack(project, version)
+                }
               />
-            ) : isPicking ? (
-              state.source === "community" ? (
-                <CommunityBrowser
-                  isBusy={busy !== null}
-                  offlineProblem={communityOfflineProblem}
-                  onPick={(shared) => applySharedModpack(shared)}
-                  onOpenInstalled={(key) => {
-                    closeModal();
-                    navigate(
-                      { name: "instance", id: key },
-                      { force: true, replace: true },
-                    );
-                  }}
-                />
-              ) : state.source === "catalog" ? (
-                <ModpackBrowser
-                  isBusy={busy === "modpack"}
-                  offlineReason={offlineReason}
-                  stage={modpackStage}
-                  progressPercent={downloadInfo?.progressPercent ?? 0}
-                  extractPercent={extractPercent}
-                  onPick={(project, version) =>
-                    void pickModpack(project, version)
-                  }
-                />
-              ) : state.source === "code" ? (
-                <CodeSource
-                  value={shareCode}
-                  own={ownModpacks}
-                  isBusy={busy === "code"}
-                  isBackendOnline={isBackendOnline && isInternetOnline}
-                  offlineReason={offlineReason}
-                  onChange={(value) => setShareCode(parsePackShareCode(value))}
-                  onSearch={() => void searchByCode()}
-                  onPickOwn={(pack) => applySharedModpack(pack, true)}
-                  onOpenInstalled={(key) => {
-                    closeModal();
-                    navigate(
-                      { name: "instance", id: key },
-                      { force: true, replace: true },
-                    );
-                  }}
-                />
-              ) : state.source === "file" ? (
-                <FileSource
-                  isBusy={busy === "file"}
-                  progressPercent={extractPercent}
-                  onPick={async () => {
-                    const filePaths = await api.other.openFileDialog(false, [
-                      { name: "Modpack", extensions: ["zip", "mrpack"] },
-                    ]);
-                    if (!filePaths.length) return;
-                    await importFromFile(filePaths[0]);
-                  }}
-                />
-              ) : serverMode === "modrinth" ? (
-                <ServerDiscovery
-                  leading={serverSwitch}
-                  initialServer={pinnedServer}
-                  isBusy={busy === "modpack"}
-                  offlineReason={offlineReason}
-                  renderActions={(server) =>
-                    busy === "modpack" && modpackStage ? (
-                      <PackStageProgress
-                        stage={modpackStage}
-                        progressPercent={downloadInfo?.progressPercent ?? 0}
-                        extractPercent={extractPercent}
-                      />
-                    ) : (
-                      <Button
-                        type="button"
-                        className="h-9 w-full min-w-0"
-                        disabled={busy !== null}
-                        onClick={() => void pickModrinthServer(server)}
+            ) : state.source === "code" ? (
+              <CodeSource
+                value={shareCode}
+                own={ownModpacks}
+                isBusy={busy === "code"}
+                isBackendOnline={isBackendOnline && isInternetOnline}
+                offlineReason={offlineReason}
+                onChange={(value) => setShareCode(parsePackShareCode(value))}
+                onSearch={() => void searchByCode()}
+                onPickOwn={(pack) => applySharedModpack(pack, true)}
+                onOpenInstalled={openInstalled}
+              />
+            ) : state.source === "file" ? (
+              <FileSource
+                isBusy={busy === "file"}
+                progressPercent={extractPercent}
+                onPick={async () => {
+                  const filePaths = await api.other.openFileDialog(false, [
+                    { name: "Modpack", extensions: ["zip", "mrpack"] },
+                  ]);
+                  if (!filePaths.length) return;
+                  await importFromFile(filePaths[0]);
+                }}
+              />
+            ) : serverMode === "modrinth" ? (
+              <ServerDiscovery
+                leading={serverSwitch}
+                initialServer={pinnedServer}
+                isBusy={busy === "modpack"}
+                offlineReason={offlineReason}
+                renderActions={(server) =>
+                  busy === "modpack" && modpackStage ? (
+                    <PackStageProgress
+                      stage={modpackStage}
+                      progressPercent={downloadInfo?.progressPercent ?? 0}
+                      extractPercent={extractPercent}
+                    />
+                  ) : (
+                    <Button
+                      type="button"
+                      className="h-9 w-full min-w-0"
+                      disabled={busy !== null}
+                      onClick={() => void pickModrinthServer(server)}
+                    >
+                      {busy === "modpack" ? (
+                        <Loader2 className="animate-spin" />
+                      ) : (
+                        <HardDriveDownload />
+                      )}
+                      <Hint
+                        content={t("servers.discover.pick")}
+                        variant="text"
+                        truncatedOnly
                       >
-                        {busy === "modpack" ? (
-                          <Loader2 className="animate-spin" />
-                        ) : (
-                          <HardDriveDownload />
-                        )}
-                        <Hint
-                          content={t("servers.discover.pick")}
-                          variant="text"
-                          truncatedOnly
-                        >
-                          <span className="min-w-0 truncate">
-                            {t("servers.discover.pick")}
-                          </span>
-                        </Hint>
-                      </Button>
-                    )
-                  }
-                />
-              ) : (
-                <div className="flex min-h-0 flex-1 flex-col gap-2.5">
-                  <div className="flex shrink-0 items-center gap-2">
-                    {serverSwitch}
-                  </div>
-                  <ServerSource
-                    value={state.serverAddress}
-                    probe={probe.probe}
-                    known={knownServers}
-                    isBusy={probe.probe.status === "probing"}
-                    onChange={(value) =>
-                      dispatch({ type: "setServerAddress", value })
-                    }
-                    onProbe={() => void probe.run(state.serverAddress)}
-                    onUse={useServer}
-                  />
-                </div>
-              )
+                        <span className="min-w-0 truncate">
+                          {t("servers.discover.pick")}
+                        </span>
+                      </Hint>
+                    </Button>
+                  )
+                }
+              />
             ) : (
-              <>
-                <IdentityFields
-                  name={state.name}
-                  image={state.image}
-                  check={nameCheck}
-                  canEditImage={state.pack?.kind !== "share"}
-                  hint={isLocked ? t("newInstance.nameFromPack") : undefined}
-                  onNameChange={(value) => dispatch({ type: "setName", value })}
-                  onUseSuggestion={(value) =>
-                    dispatch({ type: "setName", value })
+              <div className="flex min-h-0 flex-1 flex-col gap-4">
+                <div className="flex shrink-0 items-center gap-2">
+                  {serverSwitch}
+                </div>
+                <ServerSource
+                  value={state.serverAddress}
+                  probe={probe.probe}
+                  known={knownServers}
+                  isBusy={probe.probe.status === "probing"}
+                  onChange={(value) =>
+                    dispatch({ type: "setServerAddress", value })
                   }
-                  onSubmit={() => {
-                    if (blockers.length > 0) return;
-                    void handleCreate();
-                  }}
-                  onPickImage={async () => {
-                    const filePaths = await api.other.openFileDialog();
-                    if (!filePaths.length) return;
-                    setCropSource(filePaths[0]);
-                  }}
-                  onApplyImage={(blob) =>
-                    dispatch({
-                      type: "setImage",
-                      value:
-                        revokePreviousBlobUrl(
-                          state.image,
-                          URL.createObjectURL(blob),
-                        ) ?? "",
+                  onProbe={() => void probe.run(state.serverAddress)}
+                  onUse={useServer}
+                />
+              </div>
+            )
+          ) : (
+            <>
+              <IdentityFields
+                name={state.name}
+                image={state.image}
+                loader={state.loader}
+                check={nameCheck}
+                canEditImage={state.pack?.kind !== "share"}
+                note={
+                  isLocked && !state.nameEdited
+                    ? { text: t("newInstance.nameFromPack") }
+                    : folderNote
+                }
+                aside={serverChip}
+                onNameChange={(value) => dispatch({ type: "setName", value })}
+                onUseSuggestion={(value) =>
+                  dispatch({ type: "setName", value })
+                }
+                onSubmit={() => {
+                  if (blockers.length > 0) return;
+                  void handleCreate();
+                }}
+                onPickImage={async () => {
+                  const filePaths = await api.other.openFileDialog();
+                  if (!filePaths.length) return;
+                  setCropSource(filePaths[0]);
+                }}
+                onApplyImage={(blob) =>
+                  dispatch({
+                    type: "setImage",
+                    value:
+                      revokePreviousBlobUrl(
+                        state.image,
+                        URL.createObjectURL(blob),
+                      ) ?? "",
+                  })
+                }
+                onClearImage={() => dispatch({ type: "setImage", value: "" })}
+              />
+
+              {isLocked ? (
+                <PackConfirm
+                  state={state}
+                  folderPath={folderPath}
+                  warnings={warnings}
+                  isBusy={busy !== null}
+                  onRetryVersions={
+                    state.pack?.importModpack
+                      ? () => void retryPackVersions()
+                      : undefined
+                  }
+                  onChangePack={modpack ? undefined : dropPack}
+                  unknownJars={jarCheck.unknown}
+                  installUnknown={installUnknown}
+                  checkingJars={jarCheck.checking}
+                  onToggleInstall={(key, install) =>
+                    setInstallUnknown((current) => {
+                      const next = new Set(current);
+                      if (install) next.add(key);
+                      else next.delete(key);
+                      return next;
                     })
                   }
-                  onClearImage={() => dispatch({ type: "setImage", value: "" })}
+                  onToggleOptional={(key, enabled) =>
+                    dispatch({
+                      type: "setMods",
+                      mods: setOptionalEnabled(
+                        state.mods,
+                        state.pack?.importModpack?.optional ?? [],
+                        [key],
+                        enabled,
+                      ),
+                    })
+                  }
+                  onSelectLoaderVersion={(id) => {
+                    const version = state.loaderVersions.find(
+                      (item) => item.id === id,
+                    );
+                    if (version) {
+                      dispatch({ type: "selectLoaderVersion", version });
+                    }
+                  }}
                 />
-
-                {state.serverTarget && (
-                  <div className="flex h-9 shrink-0 items-center gap-2.5 rounded-lg border border-border bg-surface-1 pr-1 pl-3">
-                    <Signal className="size-4 shrink-0 text-success" />
-                    <Hint
-                      content={t("newInstance.server.applied", {
-                        address: redact.value(state.serverTarget.address),
-                      })}
-                      variant="text"
-                      truncatedOnly
-                    >
-                      <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
-                        {t("newInstance.server.applied", {
-                          address: redact.value(state.serverTarget.address),
-                        })}
-                      </span>
-                    </Hint>
-                    <Hint content={t("newInstance.server.clear")}>
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={t("newInstance.server.clear")}
-                        onClick={() => {
-                          setPinnedServer(undefined);
-                          if (state.pack) dropPack();
-                          else dispatch({ type: "clearServer" });
-                        }}
-                      >
-                        <X />
-                      </Button>
-                    </Hint>
-                  </div>
-                )}
-
-                {isLocked ? (
-                  <PackConfirm
-                    state={state}
-                    folderPath={folderPath}
-                    warnings={warnings}
-                    isBusy={busy !== null}
-                    onRetryVersions={
-                      state.pack?.importModpack
-                        ? () => void retryPackVersions()
-                        : undefined
-                    }
-                    onChangePack={modpack ? undefined : dropPack}
-                    unknownJars={jarCheck.unknown}
-                    installUnknown={installUnknown}
-                    checkingJars={jarCheck.checking}
-                    onToggleInstall={(key, install) =>
-                      setInstallUnknown((current) => {
-                        const next = new Set(current);
-                        if (install) next.add(key);
-                        else next.delete(key);
-                        return next;
-                      })
-                    }
-                    onToggleOptional={(key, enabled) =>
-                      dispatch({
-                        type: "setMods",
-                        mods: setOptionalEnabled(
-                          state.mods,
-                          state.pack?.importModpack?.optional ?? [],
-                          [key],
-                          enabled,
-                        ),
-                      })
-                    }
-                    onSelectLoaderVersion={(id) => {
-                      const version = state.loaderVersions.find(
-                        (item) => item.id === id,
-                      );
-                      if (version) {
-                        dispatch({ type: "selectLoaderVersion", version });
-                      }
-                    }}
-                  />
-                ) : (
+              ) : (
+                <>
                   <CustomForm
                     state={state}
                     dispatch={dispatch}
                     catalog={catalog}
                     unavailableLoaders={unavailableLoaders}
-                    folderPath={folderPath}
                     language={settings.lang || "en"}
-                    warnings={warnings}
-                    similar={similarInstances}
+                    owned={owned}
                     unavailableReason={
                       offlineReason ??
                       (!isBackendOnline && loaderRequiresBackend(state.loader)
@@ -1528,71 +1522,86 @@ export function NewInstancePanel({
                         : null)
                     }
                   />
-                )}
-              </>
-            )}
-          </div>
-
-          <footer className="flex h-14 shrink-0 items-center gap-2 border-t border-border px-4">
-            {state.source === "launchers" ? (
-              <LauncherImportFooter wizard={launcherImport} onClose={closeModal} />
-            ) : isInstalling ? (
-              <>
-                <Hint
-                  content={t("newInstance.installHint")}
-                  variant="text"
-                  truncatedOnly
-                >
-                  <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
-                    {t("newInstance.installHint")}
-                  </span>
-                </Hint>
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    openTaskCenter();
-                    closeModal();
-                  }}
-                >
-                  {t("newInstance.minimize")}
-                </Button>
-              </>
-            ) : (
-              <>
-                <Hint content={footerHint} variant="text" truncatedOnly>
-                  <span
-                    className={cn(
-                      "min-w-0 flex-1 truncate text-xs",
-                      blockerLabel && !isPicking
-                        ? "text-muted-foreground"
-                        : "text-faint",
-                    )}
-                  >
-                    {footerHint}
-                  </span>
-                </Hint>
-
-                <Button variant="ghost" onClick={closeModal}>
-                  {t("common.cancel")}
-                </Button>
-
-                {!isPicking && (
-                  <Button
-                    disabled={blockers.length > 0}
-                    onClick={() => void handleCreate()}
-                  >
-                    {busy ? (
-                      <Loader2 className="animate-spin" />
-                    ) : (
-                      <HardDriveDownload />
-                    )}
-                    {t("newInstance.create")}
-                  </Button>
-                )}
-              </>
-            )}
-          </footer>
+                  {warnings.length > 0 && (
+                    <ul className="flex shrink-0 flex-col gap-1">
+                      {warnings.map((warning) => (
+                        <li
+                          key={warning}
+                          className="flex min-w-0 items-center gap-2 text-body text-muted-foreground"
+                        >
+                          <TriangleAlert className="size-4 shrink-0 text-warning" />
+                          <Hint content={warning} variant="text" truncatedOnly>
+                            <span className="min-w-0 truncate">{warning}</span>
+                          </Hint>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              )}
+            </>
+          )}
         </div>
+
+        <footer className="flex shrink-0 items-center gap-2 border-t border-border pt-3">
+          {state.source === "launchers" ? (
+            <LauncherImportFooter wizard={launcherImport} onClose={closeModal} />
+          ) : isInstalling ? (
+            <>
+              <Hint
+                content={t("newInstance.installHint")}
+                variant="text"
+                truncatedOnly
+              >
+                <span className="min-w-0 flex-1 truncate text-body text-muted-foreground">
+                  {t("newInstance.installHint")}
+                </span>
+              </Hint>
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => {
+                  openTaskCenter();
+                  closeModal();
+                }}
+              >
+                {t("newInstance.minimize")}
+              </Button>
+            </>
+          ) : (
+            <>
+              <Hint
+                content={(!isPicking && (blockerLabel || summary)) || undefined}
+                variant="text"
+                truncatedOnly
+              >
+                <span
+                  className={cn(
+                    "min-w-0 flex-1 truncate text-body",
+                    blockerLabel ? "text-muted-foreground" : "text-faint",
+                  )}
+                >
+                  {!isPicking && (blockerLabel || summary)}
+                </span>
+              </Hint>
+
+              <Button variant="ghost" size="lg" onClick={closeModal}>
+                {t("common.cancel")}
+              </Button>
+
+              {!isPicking && (
+                <Button
+                  size="lg"
+                  disabled={blockers.length > 0}
+                  onClick={() => void handleCreate()}
+                >
+                  {busy && <Loader2 className="animate-spin" />}
+                  {t("newInstance.create")}
+                </Button>
+              )}
+            </>
+          )}
+        </footer>
       </section>
 
       {cropSource && (

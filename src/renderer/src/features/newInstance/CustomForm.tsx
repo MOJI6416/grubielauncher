@@ -1,46 +1,37 @@
-import { Dispatch, useMemo, useState } from "react";
+import { Dispatch, type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Coffee,
-  FolderTree,
-  Package,
-  RotateCw,
-  Server,
-  Tag,
-} from "@/components/icons";
+import { RotateCw, Search } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import { VirtualizedSelect } from "@/components/ui/virtualized-select";
 import type { Loader } from "@/types/Loader";
-import { instanceJavaMajor } from "@/shared/javaVersions";
-import { LoaderIcon, LoaderPicker } from "@renderer/components/Loaders";
-import { Hint } from "@renderer/components/Hint";
-import { SegmentedControl } from "@renderer/components/SegmentedControl";
-import { shortenPath } from "@renderer/features/instances/instanceOverview";
-import { PickerList } from "./PickerList";
-import { SummaryCard } from "./CreationSummary";
-import {
-  VersionKind,
-  countVersionKinds,
-  filterVersionEntries,
-  formatReleaseDate,
-  toVersionEntries,
-} from "./versionCatalog";
-import type { NewInstanceAction, NewInstanceState } from "./state";
-import type { VersionCatalogState } from "./useVersionCatalog";
-import { useRedact } from "@renderer/features/streamer/streamerMode";
+import { LoaderIcon, LoaderPicker, getLoaderInfo } from "@renderer/components/Loaders";
 import { ModSetPicker } from "@renderer/features/modSets/ModSetPicker";
+import { useModSets } from "@renderer/features/modSets/modSetsStore";
 import {
   OptiFineCreateRow,
   useNewInstancePreset,
 } from "@renderer/features/optifine/OptiFineCreateRow";
+import { VersionGrid } from "./VersionGrid";
+import {
+  countVersionKinds,
+  filterVersionEntries,
+  toVersionEntries,
+  type VersionKind,
+} from "./versionCatalog";
+import type { NewInstanceAction, NewInstanceState } from "./state";
+import type { VersionCatalogState } from "./useVersionCatalog";
 
-const KIND_FILTERS: VersionKind[] = ["release", "snapshot", "old"];
+const ALL_KINDS: VersionKind[] = ["release", "snapshot", "old"];
+const RELEASES: VersionKind[] = ["release"];
 
-export interface SimilarInstance {
-  key: string;
-  name: string;
-  loader: Loader;
-  loaderVersion?: string;
+function Label({ children }: { children: ReactNode }) {
+  return (
+    <span className="shrink-0 text-xs font-medium text-muted-foreground">
+      {children}
+    </span>
+  );
 }
 
 export function CustomForm({
@@ -48,27 +39,21 @@ export function CustomForm({
   dispatch,
   catalog,
   unavailableLoaders,
-  folderPath,
   language,
-  warnings,
-  similar,
+  owned,
   unavailableReason,
 }: {
   state: NewInstanceState;
   dispatch: Dispatch<NewInstanceAction>;
   catalog: VersionCatalogState;
   unavailableLoaders: Partial<Record<Loader, string>>;
-  folderPath: string;
   language: string;
-  warnings: string[];
-  similar: SimilarInstance[];
+  owned: ReadonlyMap<string, string[]>;
   unavailableReason: string | null;
 }) {
   const { t } = useTranslation();
-  const redact = useRedact();
-  const [versionQuery, setVersionQuery] = useState("");
-  const [loaderQuery, setLoaderQuery] = useState("");
-  const [kinds, setKinds] = useState<VersionKind[]>(KIND_FILTERS);
+  const [query, setQuery] = useState("");
+  const modSets = useModSets();
   useNewInstancePreset(dispatch);
 
   const entries = useMemo(
@@ -76,135 +61,82 @@ export function CustomForm({
     [state.versions],
   );
   const counts = useMemo(() => countVersionKinds(entries), [entries]);
-  // Babric/BTA and FoxLoader offer only b1.7.3: with no releases there is
-  // nothing to filter, so the list shows everything and the filters are hidden.
   const hasNoReleases = entries.length > 0 && counts.release === 0;
-  const activeKinds = useMemo(
-    () =>
-      hasNoReleases
-        ? KIND_FILTERS
-        : state.showSnapshots
-          ? kinds
-          : ["release" as VersionKind],
-    [hasNoReleases, kinds, state.showSnapshots],
-  );
+  const hasOthers = counts.snapshot + counts.old > 0;
 
-  const visibleEntries = useMemo(
+  const visible = useMemo(
     () =>
       filterVersionEntries(entries, {
-        query: versionQuery,
-        kinds: activeKinds,
+        query,
+        kinds: hasNoReleases || state.showSnapshots ? ALL_KINDS : RELEASES,
       }),
-    [activeKinds, entries, versionQuery],
+    [entries, hasNoReleases, query, state.showSnapshots],
   );
 
-  const versionItems = useMemo(
-    () =>
-      visibleEntries.map((entry) => ({
-        id: entry.id,
-        label: entry.id,
-        meta: formatReleaseDate(entry.releaseTime, language),
-        badge:
-          entry.kind === "release"
-            ? undefined
-            : t(`newInstance.versionKind.${entry.kind}`),
-        tone: entry.kind === "snapshot" ? ("warning" as const) : undefined,
-      })),
-    [language, t, visibleEntries],
-  );
-
-  const loaderItems = useMemo(() => {
-    const needle = loaderQuery.trim().toLowerCase();
-
-    return state.loaderVersions
-      .filter((item) => !needle || item.id.toLowerCase().includes(needle))
-      .map((item, index) => ({
-        id: item.id,
-        label: item.id,
-        badge:
-          index === 0 && !needle
-            ? t("newInstance.latestLoaderVersion")
-            : undefined,
-      }));
-  }, [loaderQuery, state.loaderVersions, t]);
-
-  const selected = state.minecraftVersion;
-  const selectedEntry = entries.find((entry) => entry.id === selected?.id);
-  const javaMajor = selected
-    ? instanceJavaMajor(
-        selected.id,
-        state.loader,
-        undefined,
-        state.loaderVersion?.id,
-      )
-    : null;
-
-  const summaryRows = [
-    {
-      key: "version",
-      icon: <Tag className="size-3.5" />,
-      label: t("versions.version"),
-      value: selected ? (
-        <span className="font-mono">{selected.id}</span>
-      ) : (
-        <span className="text-faint">{t("newInstance.notChosen")}</span>
-      ),
-    },
-    {
-      key: "kind",
-      icon: <Package className="size-3.5" />,
-      label: t("newInstance.releasedOn"),
-      value: selectedEntry?.releaseTime
-        ? formatReleaseDate(selectedEntry.releaseTime, language)
-        : "—",
-    },
-    {
-      key: "java",
-      icon: <Coffee className="size-3.5" />,
-      label: "Java",
-      value: javaMajor ? `Java ${javaMajor}` : "—",
-    },
-    {
-      key: "server",
-      icon: <Server className="size-3.5" />,
-      label: t("newInstance.ownServer"),
-      value: !selected
-        ? "—"
-        : selected.serverManager
-          ? t("newInstance.serverSupported")
-          : t("newInstance.serverUnsupported"),
-    },
-    {
-      key: "folder",
-      icon: <FolderTree className="size-3.5" />,
-      label: t("addVersion.preview.folder"),
-      value: (
-        <span className="font-mono">
-          {shortenPath(redact.path(folderPath), 2)}
-        </span>
-      ),
-      title: redact.path(folderPath),
-    },
-  ];
+  const retry =
+    !unavailableReason ? (
+      <Button size="sm" variant="outline" onClick={catalog.reload}>
+        <RotateCw />
+        {t("common.retry")}
+      </Button>
+    ) : undefined;
 
   const isModded = state.loader !== "vanilla";
+  const loaderName = getLoaderInfo(state.loader).name;
+  const hasModSets = isModded && !!modSets && modSets.length > 0;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <LoaderPicker
-        value={state.loader}
-        unavailable={unavailableLoaders}
-        onSelect={(loader) => dispatch({ type: "selectLoader", loader })}
-      />
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
+      <div className="flex shrink-0 flex-col gap-2">
+        <Label>{t("versions.loader")}</Label>
+        <LoaderPicker
+          value={state.loader}
+          unavailable={unavailableLoaders}
+          onSelect={(loader) => dispatch({ type: "selectLoader", loader })}
+        />
+      </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_19rem] gap-3">
-        <PickerList
+      <div className="flex min-h-0 flex-1 flex-col gap-2">
+        <div className="flex h-8 shrink-0 items-center gap-4">
+          <span className="min-w-0 flex-1">
+            <Label>{t("newInstance.minecraftVersion")}</Label>
+          </span>
+          {!hasNoReleases && hasOthers && (
+            <label className="flex shrink-0 cursor-pointer items-center gap-2 text-body text-muted-foreground">
+              <Switch
+                checked={state.showSnapshots}
+                onCheckedChange={(value) =>
+                  dispatch({ type: "setSnapshots", value })
+                }
+              />
+              {t("newInstance.allVersions")}
+            </label>
+          )}
+          <div className="relative w-56 shrink-0">
+            <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
+            <Input
+              value={query}
+              aria-label={t("newInstance.findVersion")}
+              placeholder={t("newInstance.findVersion")}
+              className="h-8 pl-8"
+              spellCheck={false}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Escape" && query) {
+                  event.stopPropagation();
+                  setQuery("");
+                }
+              }}
+            />
+          </div>
+        </div>
+
+        <VersionGrid
+          entries={visible}
+          value={state.minecraftVersion?.id}
+          owned={owned}
+          language={language}
           label={t("newInstance.minecraftVersion")}
-          items={versionItems}
-          total={visibleEntries.length}
-          value={selected?.id}
-          query={versionQuery}
-          onQueryChange={setVersionQuery}
           isLoading={catalog.isLoadingVersions}
           emptyText={
             unavailableReason ??
@@ -212,175 +144,78 @@ export function CustomForm({
               ? t("versions.listLoadError")
               : t("common.notFound"))
           }
-          emptyAction={
-            catalog.versionsFailed && !unavailableReason ? (
-              <Button size="sm" variant="outline" onClick={catalog.reload}>
+          emptyAction={catalog.versionsFailed ? retry : undefined}
+          onSelect={(entry) =>
+            dispatch({ type: "selectVersion", version: entry.version })
+          }
+        />
+      </div>
+
+      <div className="flex shrink-0 flex-wrap items-stretch gap-2 empty:hidden">
+        {isModded && (
+          <div className="flex h-9 min-w-0 flex-1 basis-64 items-center gap-2 rounded-lg bg-surface-2 pr-1 pl-3">
+            <LoaderIcon loader={state.loader} className="size-4 shrink-0" />
+            <span className="min-w-0 truncate text-body text-muted-foreground">
+              {t("newInstance.loaderVersionOf", { loader: loaderName })}
+            </span>
+            {catalog.loaderVersionsFailed && !unavailableReason ? (
+              <Button
+                size="xs"
+                variant="ghost"
+                className="ml-auto"
+                onClick={catalog.reload}
+              >
                 <RotateCw />
                 {t("common.retry")}
               </Button>
-            ) : undefined
-          }
-          onSelect={(id) => {
-            const entry = entries.find((item) => item.id === id);
-            if (entry)
-              dispatch({ type: "selectVersion", version: entry.version });
-          }}
-          filters={
-            hasNoReleases ? undefined : (
-              <>
-                <SegmentedControl
-                  value={state.showSnapshots ? "all" : "release"}
-                  ariaLabel={t("newInstance.minecraftVersion")}
-                  options={[
-                    {
-                      value: "release",
-                      label: t("newInstance.versionKind.release"),
-                      count: counts.release,
-                    },
-                    {
-                      value: "all",
-                      label: t("newInstance.allVersions"),
-                      count: state.showSnapshots
-                        ? counts.release + counts.snapshot + counts.old
-                        : undefined,
-                    },
-                  ]}
-                  onChange={(kind) =>
-                    dispatch({ type: "setSnapshots", value: kind === "all" })
-                  }
-                />
-
-                {state.showSnapshots && (
-                  <div className="ml-auto flex items-center gap-1">
-                    {KIND_FILTERS.filter((kind) => counts[kind] > 0).map(
-                      (kind) => (
-                        <button
-                          key={kind}
-                          type="button"
-                          aria-pressed={activeKinds.includes(kind)}
-                          onClick={() =>
-                            setKinds((prev) =>
-                              prev.includes(kind)
-                                ? prev.length === 1
-                                  ? prev
-                                  : prev.filter((item) => item !== kind)
-                                : [...prev, kind],
-                            )
-                          }
-                          className={cn(
-                            "flex h-6 items-center rounded-md px-1.5 text-3xs transition-colors",
-                            activeKinds.includes(kind)
-                              ? "bg-surface-3 text-foreground"
-                              : "text-faint hover:text-muted-foreground",
-                          )}
-                        >
-                          {t(`newInstance.versionKind.${kind}`)}
-                        </button>
-                      ),
-                    )}
-                  </div>
-                )}
-              </>
-            )
-          }
-        />
-
-        <div className="flex min-h-0 flex-col gap-3">
-          {isModded && (
-            <PickerList
-              label={t("versions.loaderVersion")}
-              items={loaderItems}
-              total={state.loaderVersions.length}
-              value={state.loaderVersion?.id}
-              query={loaderQuery}
-              onQueryChange={setLoaderQuery}
-              isLoading={catalog.isLoadingLoaderVersions}
-              isDisabled={!selected}
-              emptyText={
-                unavailableReason ??
-                (catalog.loaderVersionsFailed
-                  ? t("versions.loaderListLoadError")
-                  : t("newInstance.pickVersionFirst"))
-              }
-              emptyAction={
-                catalog.loaderVersionsFailed && !unavailableReason ? (
-                  <Button size="sm" variant="outline" onClick={catalog.reload}>
-                    <RotateCw />
-                    {t("common.retry")}
-                  </Button>
-                ) : undefined
-              }
-              onSelect={(id) => {
-                const version = state.loaderVersions.find(
-                  (item) => item.id === id,
-                );
-                if (version) {
-                  dispatch({ type: "selectLoaderVersion", version });
+            ) : (
+              <VirtualizedSelect
+                className="ml-auto w-44 min-w-0"
+                size="sm"
+                aria-label={t("newInstance.loaderVersionOf", {
+                  loader: loaderName,
+                })}
+                value={state.loaderVersion?.id ?? ""}
+                placeholder={
+                  !state.minecraftVersion
+                    ? t("newInstance.pickVersionFirst")
+                    : t("versions.loaderVersion")
                 }
-              }}
-            />
-          )}
-
-          <SummaryCard
-            title={t("addVersion.preview.title")}
-            rows={summaryRows}
-            warnings={warnings}
-            className={isModded ? "max-h-[60%] shrink-0" : "min-h-0 flex-1"}
-          >
-            <OptiFineCreateRow state={state} dispatch={dispatch} />
-
-            {isModded && (
-              <ModSetPicker
-                minecraftVersion={selected?.id}
-                loader={state.loader}
-                onMods={(mods) => dispatch({ type: "setMods", mods })}
+                searchPlaceholder={t("common.search")}
+                emptyText={t("common.notFound")}
+                disabled={
+                  !state.minecraftVersion ||
+                  catalog.isLoadingLoaderVersions ||
+                  state.loaderVersions.length === 0
+                }
+                options={state.loaderVersions.map((item, index) => ({
+                  value: item.id,
+                  label: item.id,
+                  secondaryLabel:
+                    index === 0 ? t("newInstance.latestLoaderVersion") : undefined,
+                }))}
+                onValueChange={(id) => {
+                  const version = state.loaderVersions.find(
+                    (item) => item.id === id,
+                  );
+                  if (version) dispatch({ type: "selectLoaderVersion", version });
+                }}
               />
             )}
+          </div>
+        )}
 
-            {!isModded && (
-              <>
-                <p className="border-t border-border/60 p-2.5 text-2xs leading-snug text-muted-foreground">
-                  {t("newInstance.vanillaNote")}
-                </p>
+        {hasModSets && (
+          <div className="min-w-0 flex-1 basis-64 rounded-lg bg-surface-2 [&>div]:border-t-0">
+            <ModSetPicker
+              minecraftVersion={state.minecraftVersion?.id}
+              loader={state.loader}
+              onMods={(mods) => dispatch({ type: "setMods", mods })}
+            />
+          </div>
+        )}
 
-                {similar.length > 0 && (
-                  <div className="border-t border-border/60 p-2.5">
-                    <p className="pb-1.5 text-3xs font-semibold tracking-[0.08em] text-faint uppercase">
-                      {t("newInstance.similar")}
-                    </p>
-                    <ul className="grid gap-1">
-                      {similar.map((instance) => (
-                        <li
-                          key={instance.key}
-                          className="flex min-w-0 items-center gap-1.5 text-xs"
-                        >
-                          <LoaderIcon
-                            loader={instance.loader}
-                            className="size-3 shrink-0"
-                          />
-                          <Hint
-                            content={instance.name}
-                            variant="text"
-                            truncatedOnly
-                          >
-                            <span className="min-w-0 flex-1 truncate text-muted-foreground">
-                              {instance.name}
-                            </span>
-                          </Hint>
-                          {instance.loaderVersion && (
-                            <span className="shrink-0 font-mono text-3xs text-faint">
-                              {instance.loaderVersion}
-                            </span>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </>
-            )}
-          </SummaryCard>
-        </div>
+        <OptiFineCreateRow state={state} dispatch={dispatch} />
       </div>
     </div>
   );
