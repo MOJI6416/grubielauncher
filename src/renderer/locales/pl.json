@@ -1213,7 +1213,23 @@
       "done_other": "{{count}} zbędnej kopii w koszu",
       "doneHint": "Można je przywrócić z kosza na dole biblioteki",
       "failed": "Nie udało się usunąć kopii"
-    }
+    },
+    "fromDisk": "Z dysku",
+    "facts": {
+      "version": "Wersja",
+      "side": "Potrzebny na",
+      "origin": "Skąd",
+      "dependents": "Wymagany przez",
+      "size": "Rozmiar",
+      "file": "Plik",
+      "downloads": "Pobrania",
+      "follows": "Obserwujący"
+    },
+    "updateTo": "Zaktualizuj do {{version}}",
+    "overviewTab": "Przegląd",
+    "disabledState": "Wyłączony",
+    "findCulprit": "Znajdź winowajcę",
+    "showFile": "Pokaż w folderze"
   },
   "nav": {
     "play": "Graj"

@@ -2,27 +2,18 @@ import { PointerEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import {
-  Ban,
   ChevronLeft,
+  ChevronRight,
   CircleAlert,
   CircleArrowUp,
-  CircleHelp,
-  Download,
-  ExternalLink,
-  Heart,
-  History,
+  Ellipsis,
   Languages,
   Loader2,
   Package,
   PackageCheck,
-  Pin,
-  PinOff,
   Plus,
   Trash2,
-  UserRound,
   X,
-  Star,
-  CopyPlus,
 } from "@/components/icons";
 import {
   DependencyType,
@@ -35,40 +26,59 @@ import {
 } from "@/types/ModManager";
 import { Button } from "@/components/ui/button";
 import { Collapse } from "@/components/ui/collapse";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { Progress } from "@/components/ui/progress";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Hint } from "@renderer/components/Hint";
+import {
+  KeyValue,
+  type KeyValueItem,
+} from "@renderer/components/layout/KeyValue";
+import { formatBytes } from "@renderer/utilities/file";
+import { formatCompactNumber } from "@renderer/utilities/numbers";
 import { ModRelationsView } from "./ModRelationsView";
 import type { ModRelations } from "./modRelations";
-import { Hint } from "@renderer/components/Hint";
 import { ContentEntry } from "./entries";
+import type { ContentOrigin } from "./filters";
 import { formatDate } from "./format";
-import { formatCompactNumber } from "@renderer/utilities/numbers";
 import { ProjectBody } from "./ProjectBody";
 import { ProjectGallery } from "./ProjectGallery";
 import { ProjectIcon } from "./ProjectIcon";
 import { TranslateToggle } from "./TranslateToggle";
 import { useTranslatableText, useVersionChangelog } from "./changelog";
-import { Skeleton } from "@/components/ui/skeleton";
-import { ContentProviderIcon } from "@renderer/components/ContentProviderIcon";
-
-const api = window.api;
+import { displayTitle, installedVersionLabel } from "./titles";
+import {
+  ContentMenuItems,
+  type ContentAction,
+  type ContentActionSections,
+} from "./contentActions";
 
 const VERSION_ROW_HEIGHT = 52;
 
 function releaseTypeClass(type: VersionReleaseType | undefined): string {
-  if (type === "release") return "bg-success/15 text-success";
-  if (type === "beta") return "bg-warning/15 text-warning";
-  if (type === "alpha") return "bg-destructive/15 text-destructive";
-  return "bg-surface-3 text-muted-foreground";
+  if (type === "beta") return "text-warning";
+  if (type === "alpha") return "text-destructive";
+  return "text-muted-foreground";
 }
 
 function dependencyClass(type: DependencyType): string {
-  if (type === DependencyType.REQUIRED) return "bg-warning/15 text-warning";
-  if (type === DependencyType.EMBEDDED) return "bg-success/15 text-success";
-  if (type === DependencyType.INCOMPATIBLE)
-    return "bg-destructive/15 text-destructive";
-  return "bg-surface-3 text-muted-foreground";
+  if (type === DependencyType.REQUIRED) return "text-warning";
+  if (type === DependencyType.EMBEDDED) return "text-success";
+  if (type === DependencyType.INCOMPATIBLE) return "text-destructive";
+  return "text-muted-foreground";
 }
 
 function dependencyLabelKey(type: DependencyType): string {
@@ -85,6 +95,11 @@ export interface DetailProgress {
   percent: number | null;
 }
 
+const PROVIDER_LABELS: Partial<Record<Provider, string>> = {
+  [Provider.CURSEFORGE]: "CurseForge",
+  [Provider.MODRINTH]: "Modrinth",
+};
+
 export function ContentDetails({
   entry,
   project,
@@ -100,11 +115,22 @@ export function ContentDetails({
   canGoBack,
   isModpacks,
   lang,
+  sizeUnits,
+  gameVersion,
   progress,
   canTranslate,
   isTranslating,
   deletionBlockers,
   alsoRemoves,
+  origin,
+  dependentCount,
+  latestVersion,
+  isEnabled,
+  canToggle,
+  onToggleEnabled,
+  onUpdate,
+  moreActions,
+  onMenuAction,
   findInstalled,
   onBack,
   onClose,
@@ -119,12 +145,6 @@ export function ContentDetails({
   clampWidth,
   onResizeEnd,
   onResetWidth,
-  isPinned = false,
-  canPin = false,
-  onTogglePin,
-  isFavorite = false,
-  onToggleFavorite,
-  onInstallElsewhere,
   relations = null,
   relationsScanning = false,
   onLoadRelations,
@@ -145,22 +165,27 @@ export function ContentDetails({
   canGoBack: boolean;
   isModpacks: boolean;
   lang: string;
+  sizeUnits: string[];
+  gameVersion?: string;
   progress: DetailProgress | null;
   canTranslate: boolean;
   isTranslating: boolean;
   deletionBlockers: ILocalProject[];
   alsoRemoves: ILocalProject[];
+  origin?: ContentOrigin;
+  dependentCount?: number;
+  latestVersion: ModVersion | null;
+  isEnabled: boolean;
+  canToggle: boolean;
+  onToggleEnabled: (enabled: boolean) => void;
+  onUpdate: () => void;
+  moreActions: ContentActionSections;
+  onMenuAction: (action: ContentAction) => void;
   findInstalled: (project: IProject) => ILocalProject | undefined;
   width: number;
   clampWidth: (width: number) => number;
   onResizeEnd: (width: number) => void;
   onResetWidth: () => void;
-  isPinned?: boolean;
-  canPin?: boolean;
-  onTogglePin?: () => void;
-  isFavorite?: boolean;
-  onToggleFavorite?: () => void;
-  onInstallElsewhere?: () => void;
   relations?: ModRelations | null;
   relationsScanning?: boolean;
   onLoadRelations?: () => void;
@@ -180,9 +205,9 @@ export function ContentDetails({
   const [tab, setTab] = useState("about");
 
   const detail = project ?? entry.project;
-  const title = detail?.title ?? entry.title;
+  const title = displayTitle(detail?.title ?? entry.title);
   const description = detail?.description ?? entry.description;
-  const body = (detail?.body || description || "").trim();
+  const body = (detail?.body || "").trim();
   const gallery = useMemo(
     () => (detail?.gallery ?? []).filter((image) => !!image?.url),
     [detail],
@@ -240,9 +265,12 @@ export function ContentDetails({
     handle.addEventListener("pointercancel", onEnd);
   };
 
-  const isInstalled = Boolean(entry.installed);
+  const installed = entry.installed;
+  const isInstalled = Boolean(installed);
   const isCurrentInstalled =
     isInstalled && selectedVersion?.id === installedVersionId;
+  const providerLabel =
+    PROVIDER_LABELS[entry.provider] ?? t("modManager.fromDisk");
 
   const downloads = formatCompactNumber(stats?.downloads, lang);
   const follows =
@@ -250,116 +278,262 @@ export function ContentDetails({
       ? formatCompactNumber(stats?.follows, lang)
       : null;
   const updated = formatDate(stats?.dateModified, lang);
+  const versionLabel = installed
+    ? (installedVersionLabel(installed, gameVersion) ??
+      installed.version?.id ??
+      null)
+    : null;
+  const latestLabel = latestVersion
+    ? latestVersion.versionNumber || latestVersion.name
+    : null;
 
-  const primaryLabel = isModpacks
-    ? t("common.install")
-    : !isInstalled
-      ? t("common.install")
-      : isCurrentInstalled
-        ? t("modManager.installed")
-        : t("common.update");
+  const facts: KeyValueItem[] = isInstalled
+    ? [
+        ...(versionLabel
+          ? [
+              {
+                id: "version",
+                label: t("modManager.facts.version"),
+                hint: latestLabel ? `${versionLabel} → ${latestLabel}` : versionLabel,
+                value: latestLabel ? (
+                  <span className="flex min-w-0 items-center justify-end gap-1">
+                    <span className="truncate">{versionLabel}</span>
+                    <span className="shrink-0 text-warning">→ {latestLabel}</span>
+                  </span>
+                ) : (
+                  versionLabel
+                ),
+              },
+            ]
+          : []),
+        {
+          id: "side",
+          label: t("modManager.facts.side"),
+          value: t(`modManager.sides.${entry.side}`),
+        },
+        ...(origin
+          ? [
+              {
+                id: "origin",
+                label: t("modManager.facts.origin"),
+                value: t(`modManager.origin.${origin}`),
+                hint: t(`modManager.origin.${origin}Hint`),
+              },
+            ]
+          : []),
+        ...(dependentCount !== undefined && dependentCount > 0
+          ? [
+              {
+                id: "dependents",
+                label: t("modManager.facts.dependents"),
+                value: t("modManager.modsCount", { count: dependentCount }),
+              },
+            ]
+          : []),
+        ...(entry.size > 0
+          ? [
+              {
+                id: "size",
+                label: t("modManager.facts.size"),
+                value: formatBytes(entry.size, sizeUnits, 1),
+              },
+            ]
+          : []),
+        ...(entry.fileName
+          ? [
+              {
+                id: "file",
+                label: t("modManager.facts.file"),
+                value: entry.fileName,
+                mono: true,
+              },
+            ]
+          : []),
+      ]
+    : [
+        ...(downloads
+          ? [
+              {
+                id: "downloads",
+                label: t("modManager.facts.downloads"),
+                value: downloads,
+              },
+            ]
+          : []),
+        ...(follows
+          ? [
+              {
+                id: "follows",
+                label: t("modManager.facts.follows"),
+                value: follows,
+              },
+            ]
+          : []),
+        ...(updated
+          ? [
+              {
+                id: "updated",
+                label: t("modManager.statsUpdated"),
+                value: updated,
+              },
+            ]
+          : []),
+      ];
+
+  const deleteHint =
+    lockedHint ??
+    (deletionBlockers.length > 0
+      ? `${t("modManager.requiredBy")}: ${deletionBlockers
+          .map((item) => displayTitle(item.title))
+          .join(", ")}`
+      : alsoRemoves.length > 0
+        ? `${t("modManager.alsoRemoves")}: ${alsoRemoves
+            .map((item) => displayTitle(item.title))
+            .join(", ")}`
+        : undefined);
+
+  const primary =
+    isModpacks || !isInstalled
+      ? {
+          label: t("common.install"),
+          icon: <Plus />,
+          disabled: !selectedVersion,
+          run: () => selectedVersion && onInstall(selectedVersion),
+        }
+      : !isCurrentInstalled && selectedVersion
+        ? {
+            label: t("common.install"),
+            icon: <CircleArrowUp />,
+            disabled: false,
+            run: () => onInstall(selectedVersion),
+          }
+        : latestLabel && !entry.pendingRemoved
+          ? {
+              label: t("modManager.updateTo", { version: latestLabel }),
+              icon: <CircleArrowUp />,
+              disabled: false,
+              run: onUpdate,
+            }
+          : null;
 
   return (
     <aside
       ref={asideRef}
       style={{ width }}
-      className="relative flex shrink-0 flex-col overflow-hidden border-l border-border bg-surface-1"
+      aria-label={title}
+      className="relative flex shrink-0 flex-col overflow-hidden rounded-xl bg-surface-2"
     >
-      <Hint
-        content={t("modManager.detailResizeHint")}
-        side="left"
-        className="max-w-56"
-      >
-        <div
-          role="separator"
-          aria-orientation="vertical"
-          aria-label={t("modManager.detailResize")}
-          tabIndex={0}
-          onPointerDown={startResize}
-          onDoubleClick={onResetWidth}
-          onKeyDown={(event) => {
-            if (event.key === "ArrowLeft") onResizeEnd(width + 24);
-            else if (event.key === "ArrowRight") onResizeEnd(width - 24);
-            else if (event.key === "Home") onResetWidth();
-            else return;
-            event.preventDefault();
-          }}
-          className="absolute inset-y-0 left-0 z-20 w-1.5 cursor-col-resize transition-colors hover:bg-primary/40 focus-visible:bg-primary/40 focus-visible:outline-none"
-        />
-      </Hint>
-      <header className="flex h-11 shrink-0 items-center gap-1 border-b border-border px-2">
+      <div
+        role="separator"
+        aria-orientation="vertical"
+        aria-label={t("modManager.detailResize")}
+        tabIndex={0}
+        onPointerDown={startResize}
+        onDoubleClick={onResetWidth}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") onResizeEnd(width + 24);
+          else if (event.key === "ArrowRight") onResizeEnd(width - 24);
+          else if (event.key === "Home") onResetWidth();
+          else return;
+          event.preventDefault();
+        }}
+        className="absolute inset-y-3 left-0 z-20 w-1.5 cursor-col-resize rounded-full transition-colors hover:bg-primary/40 focus-visible:bg-primary/40 focus-visible:outline-none"
+      />
+
+      <header className="flex shrink-0 items-start gap-3 px-4 pt-4 pb-3">
         {canGoBack && (
           <Hint content={t("shell.back")}>
             <Button
               size="icon-sm"
               variant="ghost"
+              className="-ml-2"
               aria-label={t("shell.back")}
               onClick={onBack}
             >
-              <ChevronLeft className="size-4" />
+              <ChevronLeft />
             </Button>
           </Hint>
         )}
-        <Hint content={title} variant="text" truncatedOnly>
-          <span className="min-w-0 flex-1 truncate px-1 text-sm font-medium select-text">
-            {title}
-          </span>
-        </Hint>
-        {detail?.url ? (
-          <Hint content={t("modManager.goToWebsite")}>
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              aria-label={t("modManager.goToWebsite")}
-              onClick={() => api.shell.openExternal(detail.url)}
-            >
-              <ExternalLink className="size-4" />
-            </Button>
+        <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface-3 text-faint">
+          <ProjectIcon
+            src={entry.iconUrl}
+            size={48}
+            fallback={<Package className="size-5" />}
+          />
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5 pt-0.5">
+          <Hint content={title} variant="text" truncatedOnly>
+            <h2 className="min-w-0 truncate text-base font-semibold text-foreground select-text">
+              {title}
+            </h2>
           </Hint>
-        ) : null}
-        {canTranslate && (
-          <Hint content={t("modManager.translate")}>
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              disabled={isTranslating}
-              aria-label={t("modManager.translate")}
-              onClick={onTranslate}
-            >
-              {isTranslating ? (
-                <Loader2 className="size-4 animate-spin" />
+          <span className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
+            {author &&
+              (onAuthor ? (
+                <Hint
+                  content={t("modManager.authorProjects", {
+                    name: author.name,
+                  })}
+                  className="max-w-64"
+                >
+                  <button
+                    type="button"
+                    className="min-w-0 truncate transition-colors hover:text-foreground"
+                    onClick={() => onAuthor(author)}
+                  >
+                    {author.name}
+                  </button>
+                </Hint>
               ) : (
-                <Languages className="size-4" />
-              )}
-            </Button>
-          </Hint>
+                <Hint content={author.name} variant="text" truncatedOnly>
+                  <span className="min-w-0 truncate">{author.name}</span>
+                </Hint>
+              ))}
+            {author && <span aria-hidden>·</span>}
+            <span className="shrink-0">{providerLabel}</span>
+          </span>
+        </div>
+        {moreActions.length > 0 && (
+          <DropdownMenu>
+            <Hint content={t("common.more")}>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label={t("common.more")}
+                >
+                  <Ellipsis />
+                </Button>
+              </DropdownMenuTrigger>
+            </Hint>
+            <DropdownMenuContent align="end" className="min-w-52">
+              <ContentMenuItems
+                menu="dropdown"
+                sections={moreActions}
+                onAction={onMenuAction}
+              />
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
         <Hint content={t("common.close")}>
           <Button
             size="icon-sm"
             variant="ghost"
+            className="-mr-2"
             aria-label={t("common.close")}
             onClick={onClose}
           >
-            <X className="size-4" />
+            <X />
           </Button>
         </Hint>
       </header>
 
       {isLoading ? (
-        <div
-          aria-hidden
-          className="flex flex-1 flex-col gap-3 overflow-hidden p-4"
-        >
-          <Skeleton className="h-32 w-full shrink-0 rounded-lg" />
-          <div className="flex gap-2">
-            <Skeleton className="h-9 flex-1 rounded-lg" />
-            <Skeleton className="size-9 rounded-lg" />
-          </div>
+        <div aria-hidden className="flex flex-1 flex-col gap-3 overflow-hidden px-4">
           <Skeleton className="h-3 w-11/12 rounded" />
           <Skeleton className="h-3 w-4/5 rounded" />
-          <Skeleton className="h-3 w-5/6 rounded" />
-          <Skeleton className="h-3 w-2/3 rounded" />
+          <Skeleton className="h-9 w-full rounded-lg" />
+          <Skeleton className="h-32 w-full shrink-0 rounded-lg" />
         </div>
       ) : error ? (
         <Empty className="flex-1 gap-3 px-6">
@@ -368,221 +542,77 @@ export function ContentDetails({
               <CircleAlert className="text-destructive" />
             </EmptyMedia>
             <EmptyTitle>{t("modManager.notFoundMod")}</EmptyTitle>
-            <EmptyDescription className="text-xs">
-              {t("modManager.notFoundModHint")}
-            </EmptyDescription>
+            <EmptyDescription>{t("modManager.notFoundModHint")}</EmptyDescription>
           </EmptyHeader>
-          <Button size="sm" variant="outline" onClick={onRetry}>
+          <Button variant="outline" onClick={onRetry}>
             {t("common.retry")}
           </Button>
         </Empty>
       ) : (
         <>
-          <div className="shrink-0 border-b border-border p-3">
-            <div className="flex min-w-0 items-start gap-2.5">
-              <div className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-surface-2 text-faint">
-                <ProjectIcon
-                  src={entry.iconUrl}
-                  size={44}
-                  fallback={<Package className="size-5" />}
-                />
-              </div>
-
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <Hint content={description} variant="text" truncatedOnly>
-                  <p className="line-clamp-2 text-xs leading-4 text-muted-foreground select-text [overflow-wrap:anywhere]">
-                    {description}
-                  </p>
-                </Hint>
-
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-2xs leading-4 text-faint">
-                  <span className="flex items-center gap-1">
-                    <ContentProviderIcon provider={entry.provider} className="size-3" />
-                  </span>
-                  {author &&
-                    (onAuthor ? (
-                      <Hint
-                        content={t("modManager.authorProjects", {
-                          name: author.name,
-                        })}
-                        className="max-w-64"
-                      >
-                        <button
-                          type="button"
-                          className="flex max-w-40 min-w-0 items-center gap-1 rounded-sm transition-colors hover:text-foreground"
-                          onClick={() => onAuthor(author)}
-                        >
-                          <UserRound className="size-3 shrink-0" />
-                          <span className="truncate">{author.name}</span>
-                        </button>
-                      </Hint>
-                    ) : (
-                      <span className="flex max-w-40 min-w-0 items-center gap-1">
-                        <UserRound className="size-3 shrink-0" />
-                        <Hint content={author.name} variant="text" truncatedOnly>
-                          <span className="truncate">{author.name}</span>
-                        </Hint>
-                      </span>
-                    ))}
-                  {downloads && (
-                    <span className="flex items-center gap-1 tabular-nums">
-                      <Download className="size-3" />
-                      {downloads}
-                    </span>
-                  )}
-                  {follows && (
-                    <span className="flex items-center gap-1 tabular-nums">
-                      <Heart className="size-3" />
-                      {follows}
-                    </span>
-                  )}
-                  {updated && (
-                    <Hint content={t("modManager.statsUpdated")} variant="text">
-                      <span className="flex items-center gap-1">
-                        <History className="size-3" />
-                        {updated}
-                      </span>
-                    </Hint>
-                  )}
-                </div>
-              </div>
-            </div>
+          <div className="flex shrink-0 flex-col gap-3 px-4 pb-3">
+            {description && (
+              <Hint content={description} variant="text" truncatedOnly>
+                <p className="line-clamp-2 text-body text-muted-foreground select-text [overflow-wrap:anywhere]">
+                  {description}
+                </p>
+              </Hint>
+            )}
 
             {canEdit && (
-              <div className="mt-3 flex items-center gap-2">
-                <Hint content={lockedHint} wrapperClassName="flex-1">
-                  <Button
-                    className={
-                      isCurrentInstalled && !isModpacks
-                        ? "h-9 flex-1 border-success/40 text-success"
-                        : "h-9 flex-1"
-                    }
-                    variant={
-                      isCurrentInstalled && !isModpacks ? "outline" : "secondary"
-                    }
-                    disabled={
-                      isBusy ||
-                      Boolean(lockedHint) ||
-                      !selectedVersion ||
-                      (!isModpacks && isCurrentInstalled)
-                    }
-                    onClick={() => selectedVersion && onInstall(selectedVersion)}
-                  >
-                    {isBusy ? (
-                      <Loader2 className="size-4 animate-spin" />
-                    ) : isCurrentInstalled ? (
-                      <PackageCheck className="size-4" />
-                    ) : isInstalled ? (
-                      <CircleArrowUp className="size-4" />
-                    ) : (
-                      <Plus className="size-4" />
-                    )}
-                    {primaryLabel}
-                  </Button>
-                </Hint>
-
-                {!isModpacks && onToggleFavorite && (
-                  <Hint
-                    content={t(
-                      isFavorite
-                        ? "modManager.favoriteRemove"
-                        : "modManager.favoriteAdd",
-                    )}
-                  >
+              <div className="flex items-center gap-2">
+                {primary ? (
+                  <Hint content={lockedHint} wrapperClassName="min-w-0 flex-1">
                     <Button
-                      size="icon"
                       variant="outline"
-                      aria-pressed={isFavorite}
-                      className={
-                        isFavorite
-                          ? "size-9 border-info/50 text-info hover:text-info"
-                          : "size-9"
-                      }
-                      aria-label={t(
-                        isFavorite
-                          ? "modManager.favoriteRemove"
-                          : "modManager.favoriteAdd",
-                      )}
-                      onClick={onToggleFavorite}
+                      className="w-full"
+                      disabled={isBusy || Boolean(lockedHint) || primary.disabled}
+                      onClick={primary.run}
                     >
-                      <Star
-                        className={isFavorite ? "size-4 fill-current" : "size-4"}
-                      />
+                      {isBusy ? <Loader2 className="animate-spin" /> : primary.icon}
+                      <span className="truncate">{primary.label}</span>
                     </Button>
                   </Hint>
+                ) : (
+                  <span className="flex h-9 min-w-0 flex-1 items-center gap-1.5 text-body text-success">
+                    <PackageCheck className="size-4 shrink-0" />
+                    <span className="truncate">{t("modManager.installed")}</span>
+                  </span>
                 )}
 
-                {!isModpacks && onInstallElsewhere && (
-                  <Hint content={t("modManager.installElsewhere")}>
-                    <Button
-                      size="icon"
-                      variant="outline"
-                      className="size-9"
-                      disabled={isBusy}
-                      aria-label={t("modManager.installElsewhere")}
-                      onClick={onInstallElsewhere}
-                    >
-                      <CopyPlus className="size-4" />
-                    </Button>
-                  </Hint>
-                )}
-
-                {isInstalled && !isModpacks && canPin && onTogglePin && (
-                  <Hint
-                    content={t(
-                      isPinned ? "modManager.unpinHint" : "modManager.pinHint",
-                    )}
-                    className="max-w-60"
-                  >
-                    <Button
-                      size="icon"
-                      variant="outline"
-                      aria-pressed={isPinned}
-                      className={
-                        isPinned
-                          ? "size-9 border-info/50 text-info hover:text-info"
-                          : "size-9"
-                      }
-                      disabled={isBusy}
-                      aria-label={t(
-                        isPinned ? "modManager.unpin" : "modManager.pin",
-                      )}
-                      onClick={onTogglePin}
-                    >
-                      {isPinned ? (
-                        <PinOff className="size-4" />
-                      ) : (
-                        <Pin className="size-4" />
-                      )}
-                    </Button>
-                  </Hint>
-                )}
-
-                {isInstalled && !isModpacks && (
+                {canToggle && (
                   <Hint
                     content={
                       lockedHint ??
-                      (deletionBlockers.length > 0
-                        ? `${t("modManager.requiredBy")}: ${deletionBlockers
-                            .map((item) => item.title)
-                            .join(", ")}`
-                        : alsoRemoves.length > 0
-                          ? `${t("modManager.alsoRemoves")}: ${alsoRemoves
-                              .map((item) => item.title)
-                              .join(", ")}`
-                          : t("common.delete"))
+                      t(isEnabled ? "modManager.disable" : "modManager.enable")
                     }
-                    className="max-w-56"
+                  >
+                    <Switch
+                      checked={isEnabled}
+                      disabled={isBusy || Boolean(lockedHint)}
+                      aria-label={t(
+                        isEnabled ? "modManager.disable" : "modManager.enable",
+                      )}
+                      className="mx-1"
+                      onCheckedChange={onToggleEnabled}
+                    />
+                  </Hint>
+                )}
+
+                {isInstalled && !isModpacks && !entry.pendingRemoved && (
+                  <Hint
+                    content={deleteHint ?? t("common.delete")}
+                    className="max-w-64"
                   >
                     <Button
                       size="icon"
-                      variant="outline"
-                      className="size-9 border-destructive/40 text-destructive hover:bg-destructive/15 hover:text-destructive"
+                      variant="ghost"
+                      className="text-destructive hover:bg-destructive/15 hover:text-destructive"
                       disabled={isBusy || Boolean(lockedHint)}
                       aria-label={t("common.delete")}
                       onClick={onDelete}
                     >
-                      <Trash2 className="size-4" />
+                      <Trash2 />
                     </Button>
                   </Hint>
                 )}
@@ -591,13 +621,13 @@ export function ContentDetails({
 
             <Collapse show={Boolean(progress)}>
               {progress ? (
-                <div className="mt-3">
-                  <div className="mb-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                     <Hint content={progress.label} variant="text" truncatedOnly>
                       <span className="truncate">{progress.label}</span>
                     </Hint>
                     {progress.percent != null && (
-                      <span className="shrink-0 font-mono tabular-nums">
+                      <span className="shrink-0 tabular-nums">
                         {progress.percent}%
                       </span>
                     )}
@@ -615,15 +645,15 @@ export function ContentDetails({
           >
             <TabsList
               variant="line"
-              className="h-9 w-full shrink-0 justify-start gap-0 border-b border-border p-0 px-1"
+              className="h-9 w-full shrink-0 justify-start gap-0 p-0 px-2"
             >
               <TabsTrigger value="about">
-                {t("common.description")}
+                {t("modManager.overviewTab")}
               </TabsTrigger>
               <TabsTrigger value="versions">
                 {t("modManager.versionsTab")}
                 {versions.length > 0 && (
-                  <span className="ml-1 font-mono text-3xs text-faint">
+                  <span className="ml-1 text-xs text-faint tabular-nums">
                     {versions.length}
                   </span>
                 )}
@@ -634,7 +664,7 @@ export function ContentDetails({
                     ? t("modManager.relations.tab")
                     : t("modManager.dependencies")}
                   {dependencies.length > 0 && (
-                    <span className="ml-1 font-mono text-3xs text-faint">
+                    <span className="ml-1 text-xs text-faint tabular-nums">
                       {dependencies.length}
                     </span>
                   )}
@@ -644,23 +674,32 @@ export function ContentDetails({
 
             <TabsContent
               value="about"
-              className="min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-3"
+              className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pt-3 pb-4"
             >
+              {facts.length > 0 && <KeyValue items={facts} />}
+
               {gallery.length > 0 && (
-                <div className="mb-3">
-                  <ProjectGallery gallery={gallery} title={title} />
-                </div>
+                <ProjectGallery gallery={gallery} title={title} />
               )}
 
               {(changelog.status === "ready" ||
                 changelog.status === "loading") && (
-                <div className="mb-3 rounded-lg border border-border bg-surface-2 p-2.5">
-                  <div className="mb-1 flex min-h-6 items-center gap-1">
-                    <Hint content={`${t("modManager.changelog")}${selectedVersion?.name ? ` · ${selectedVersion.name}` : ""}`} variant="text" truncatedOnly>
-                      <p className="min-w-0 flex-1 truncate text-xs font-medium text-foreground">
+                <section className="flex flex-col gap-1.5">
+                  <div className="flex min-h-6 items-center gap-1">
+                    <Hint
+                      content={`${t("modManager.changelog")}${selectedVersion?.name ? ` · ${selectedVersion.name}` : ""}`}
+                      variant="text"
+                      truncatedOnly
+                    >
+                      <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
                         {t("modManager.changelog")}
-                        {selectedVersion?.name ? ` · ${selectedVersion.name}` : ""}
-                      </p>
+                        {selectedVersion?.name ? (
+                          <span className="font-normal text-faint">
+                            {" "}
+                            · {selectedVersion.name}
+                          </span>
+                        ) : null}
+                      </h3>
                     </Hint>
                     {changelogText.canTranslate && (
                       <TranslateToggle
@@ -686,22 +725,41 @@ export function ContentDetails({
                       />
                     )}
                   </div>
-                </div>
+                </section>
               )}
 
-              {body ? (
-                <ProjectBody
-                  key={`body-${entry.key}-${body.length}`}
-                  body={body}
-                  baseUrl={detail?.url}
-                  onLink={onOpenLink}
-                />
-              ) : (
-                <Empty className="gap-2 rounded-lg border border-dashed border-border px-3 py-6">
-                  <EmptyDescription className="text-xs">
-                    {t("common.notFound")}
-                  </EmptyDescription>
-                </Empty>
+              {body && (
+                <section className="flex flex-col gap-1.5">
+                  <div className="flex min-h-6 items-center gap-1">
+                    <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
+                      {t("common.description")}
+                    </h3>
+                    {canTranslate && (
+                      <Hint content={t("modManager.translate")}>
+                        <Button
+                          size="icon-xs"
+                          variant="ghost"
+                          className="text-faint"
+                          disabled={isTranslating}
+                          aria-label={t("modManager.translate")}
+                          onClick={onTranslate}
+                        >
+                          {isTranslating ? (
+                            <Loader2 className="animate-spin" />
+                          ) : (
+                            <Languages />
+                          )}
+                        </Button>
+                      </Hint>
+                    )}
+                  </div>
+                  <ProjectBody
+                    key={`body-${entry.key}-${body.length}`}
+                    body={body}
+                    baseUrl={detail?.url}
+                    onLink={onOpenLink}
+                  />
+                </section>
               )}
             </TabsContent>
 
@@ -710,11 +768,9 @@ export function ContentDetails({
               className="min-h-0 flex-1 overflow-hidden"
             >
               {versions.length === 0 ? (
-                <Empty className="m-3 w-auto gap-2 rounded-lg border border-dashed border-border px-3 py-6">
-                  <EmptyDescription className="text-xs">
-                    {t("modManager.notFoundMod")}
-                  </EmptyDescription>
-                </Empty>
+                <p className="px-4 py-6 text-center text-body text-muted-foreground">
+                  {t("common.notFound")}
+                </p>
               ) : (
                 <VersionList
                   versions={versions}
@@ -728,7 +784,7 @@ export function ContentDetails({
 
             <TabsContent
               value="deps"
-              className="min-h-0 flex-1 overflow-y-auto px-3 pt-3 pb-3"
+              className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-3 pb-4"
             >
               {relations && (
                 <ModRelationsView
@@ -739,37 +795,33 @@ export function ContentDetails({
               )}
 
               {relations && resolvedDependencies.length > 0 && (
-                <p className="mb-1.5 text-xs font-medium text-muted-foreground">
+                <h3 className="text-sm font-semibold text-foreground">
                   {t("modManager.relations.declared", {
                     version: selectedVersion?.name ?? "",
                   })}
-                </p>
+                </h3>
               )}
 
               {depsError && (
-                <Empty className="mb-2 gap-2 rounded-lg border border-dashed border-border px-3 py-5">
-                  <EmptyMedia variant="icon" className="mb-0">
-                    <CircleAlert className="text-destructive" />
-                  </EmptyMedia>
-                  <EmptyDescription className="text-xs">
+                <div className="flex items-center gap-2 text-body text-muted-foreground">
+                  <CircleAlert className="size-4 shrink-0 text-destructive" />
+                  <span className="min-w-0 flex-1">
                     {t("modManager.dependenciesFailed")}
-                  </EmptyDescription>
-                  <Button size="sm" variant="outline" onClick={onRetry}>
+                  </span>
+                  <Button size="xs" variant="outline" onClick={onRetry}>
                     {t("common.retry")}
                   </Button>
-                </Empty>
+                </div>
               )}
 
               {resolvedDependencies.length === 0 ? (
                 depsError || relations ? null : (
-                  <Empty className="gap-2 rounded-lg border border-dashed border-border px-3 py-6">
-                    <EmptyDescription className="text-xs">
-                      {t("modManager.noDependencies")}
-                    </EmptyDescription>
-                  </Empty>
+                  <p className="py-4 text-center text-body text-muted-foreground">
+                    {t("modManager.noDependencies")}
+                  </p>
                 )
               ) : (
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-0.5">
                   {resolvedDependencies.map((dependency, index) => {
                     const depProject = dependency.project;
                     if (!depProject) return null;
@@ -777,66 +829,56 @@ export function ContentDetails({
                     const depInstalled = findInstalled(depProject);
                     const canOpen =
                       dependency.relationType !== DependencyType.EMBEDDED;
-
-                    return (
-                      <div
-                        key={`${depProject.id}-${index}`}
-                        className="flex min-w-0 items-center gap-2 rounded-lg border border-border bg-surface-2 p-1.5"
-                      >
-                        <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-surface-1 text-faint">
+                    const row = (
+                      <>
+                        <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-3 text-faint">
                           <ProjectIcon src={depProject.iconUrl} size={32} />
                         </div>
-
-                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <div className="flex min-w-0 flex-1 flex-col">
                           <Hint
                             content={depProject.title}
                             variant="text"
                             truncatedOnly
                           >
-                            <span className="truncate text-xs leading-4 text-foreground">
-                              {depProject.title}
+                            <span className="truncate text-body text-foreground">
+                              {displayTitle(depProject.title)}
                             </span>
                           </Hint>
-                          <span className="flex items-center gap-1.5 text-2xs leading-4">
+                          <span className="flex items-center gap-1.5 text-xs">
                             <span
-                              className={`flex items-center gap-1 rounded-sm px-1 py-px ${dependencyClass(dependency.relationType)}`}
+                              className={dependencyClass(dependency.relationType)}
                             >
-                              {dependency.relationType ===
-                              DependencyType.INCOMPATIBLE ? (
-                                <Ban className="size-2.5" />
-                              ) : dependency.relationType ===
-                                DependencyType.EMBEDDED ? (
-                                <PackageCheck className="size-2.5" />
-                              ) : dependency.relationType ===
-                                DependencyType.OPTIONAL ? (
-                                <CircleHelp className="size-2.5" />
-                              ) : (
-                                <CircleAlert className="size-2.5" />
-                              )}
                               {t(dependencyLabelKey(dependency.relationType))}
                             </span>
                             {depInstalled && (
                               <span className="text-success">
-                                {t("modManager.installed")}
+                                · {t("modManager.installed")}
                               </span>
                             )}
                           </span>
                         </div>
-
                         {canOpen && (
-                          <Hint content={isBusy ? undefined : depProject.title}>
-                            <Button
-                              size="icon-sm"
-                              variant="ghost"
-                              className="shrink-0"
-                              disabled={isBusy}
-                              aria-label={depProject.title}
-                              onClick={() => onOpenDependency(depProject)}
-                            >
-                              <ChevronLeft className="size-4 rotate-180" />
-                            </Button>
-                          </Hint>
+                          <ChevronRight className="size-4 shrink-0 text-faint" />
                         )}
+                      </>
+                    );
+
+                    return canOpen ? (
+                      <button
+                        key={`${depProject.id}-${index}`}
+                        type="button"
+                        disabled={isBusy}
+                        className="flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-left transition-colors hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-60"
+                        onClick={() => onOpenDependency(depProject)}
+                      >
+                        {row}
+                      </button>
+                    ) : (
+                      <div
+                        key={`${depProject.id}-${index}`}
+                        className="flex min-w-0 items-center gap-2.5 px-1.5 py-1.5"
+                      >
+                        {row}
                       </div>
                     );
                   })}
@@ -905,18 +947,16 @@ function VersionList({
                 role="option"
                 aria-selected={isSelected}
                 onClick={() => onSelect(version)}
-                className="flex h-12 w-full min-w-0 items-center gap-2 rounded-md px-2 text-left transition-colors hover:bg-row-hover aria-selected:bg-row-selected"
+                className="flex h-12 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left transition-colors hover:bg-surface-3 aria-selected:bg-row-selected"
               >
-                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <div className="flex min-w-0 flex-1 flex-col">
                   <Hint content={version.name} variant="text" truncatedOnly>
-                    <span className="truncate text-xs leading-4 text-foreground">
+                    <span className="truncate text-body text-foreground">
                       {version.name}
                     </span>
                   </Hint>
-                  <span className="flex items-center gap-1.5 text-2xs leading-4 text-faint">
-                    <span
-                      className={`rounded-sm px-1 py-px ${releaseTypeClass(version.releaseType)}`}
-                    >
+                  <span className="flex items-center gap-1.5 text-xs text-faint">
+                    <span className={releaseTypeClass(version.releaseType)}>
                       {version.releaseType
                         ? t(`modManager.releaseTypes.${version.releaseType}`)
                         : t("modManager.releaseTypes.release")}

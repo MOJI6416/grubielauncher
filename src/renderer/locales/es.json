@@ -1196,7 +1196,23 @@
       "done_other": "{{count}} copias sobrantes en la papelera",
       "doneHint": "Puede recuperarlas desde la papelera al final de la biblioteca",
       "failed": "No se pudieron quitar las copias"
-    }
+    },
+    "fromDisk": "Desde el disco",
+    "facts": {
+      "version": "Versión",
+      "side": "Necesario en",
+      "origin": "Origen",
+      "dependents": "Requerido por",
+      "size": "Tamaño",
+      "file": "Archivo",
+      "downloads": "Descargas",
+      "follows": "Seguidores"
+    },
+    "updateTo": "Actualizar a {{version}}",
+    "overviewTab": "Resumen",
+    "disabledState": "Desactivado",
+    "findCulprit": "Buscar al culpable",
+    "showFile": "Mostrar en la carpeta"
   },
   "nav": {
     "play": "Jugar"

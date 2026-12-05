@@ -53,6 +53,7 @@ export const GLASS_LAYERS = [
   "src/renderer/src/assets/main.css",
   "src/renderer/src/features/editMenu/EditContextMenu.tsx",
   "src/renderer/src/features/layout/LayoutEditBar.tsx",
+  "src/renderer/src/features/mods/ContentListPane.tsx",
   "src/renderer/src/features/voice/VoiceCallToast.tsx",
   "src/renderer/src/shell/CommandPalette.tsx",
 ];

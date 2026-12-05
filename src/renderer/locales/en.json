@@ -1179,7 +1179,23 @@
       "done_other": "{{count}} extra copies moved to the trash",
       "doneHint": "You can bring them back from the trash at the bottom of the library",
       "failed": "Could not remove the copies"
-    }
+    },
+    "fromDisk": "From disk",
+    "facts": {
+      "version": "Version",
+      "side": "Needed on",
+      "origin": "Source",
+      "dependents": "Required by",
+      "size": "Size",
+      "file": "File",
+      "downloads": "Downloads",
+      "follows": "Followers"
+    },
+    "updateTo": "Update to {{version}}",
+    "overviewTab": "Overview",
+    "disabledState": "Disabled",
+    "findCulprit": "Find the culprit",
+    "showFile": "Show in folder"
   },
   "nav": {
     "play": "Play"

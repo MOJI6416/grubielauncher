@@ -1179,7 +1179,23 @@
       "done_other": "{{count}} überzählige Kopien im Papierkorb",
       "doneHint": "Sie lassen sich aus dem Papierkorb unten in der Bibliothek zurückholen",
       "failed": "Die Kopien ließen sich nicht entfernen"
-    }
+    },
+    "fromDisk": "Von der Festplatte",
+    "facts": {
+      "version": "Version",
+      "side": "Benötigt auf",
+      "origin": "Herkunft",
+      "dependents": "Benötigt von",
+      "size": "Größe",
+      "file": "Datei",
+      "downloads": "Downloads",
+      "follows": "Follower"
+    },
+    "updateTo": "Auf {{version}} aktualisieren",
+    "overviewTab": "Übersicht",
+    "disabledState": "Deaktiviert",
+    "findCulprit": "Verursacher finden",
+    "showFile": "Im Ordner zeigen"
   },
   "nav": {
     "play": "Spielen"

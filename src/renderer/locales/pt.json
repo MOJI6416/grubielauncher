@@ -1196,7 +1196,23 @@
       "done_other": "{{count}} cópias sobrando na lixeira",
       "doneHint": "Dá para recuperá-las pela lixeira no fim da biblioteca",
       "failed": "Não foi possível remover as cópias"
-    }
+    },
+    "fromDisk": "Do disco",
+    "facts": {
+      "version": "Versão",
+      "side": "Necessário em",
+      "origin": "Origem",
+      "dependents": "Exigido por",
+      "size": "Tamanho",
+      "file": "Arquivo",
+      "downloads": "Downloads",
+      "follows": "Seguidores"
+    },
+    "updateTo": "Atualizar para {{version}}",
+    "overviewTab": "Visão geral",
+    "disabledState": "Desativado",
+    "findCulprit": "Encontrar o culpado",
+    "showFile": "Mostrar na pasta"
   },
   "nav": {
     "play": "Jogar"

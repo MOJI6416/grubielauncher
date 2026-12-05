@@ -1179,7 +1179,23 @@
       "done_other": "{{count}} fazla kopya çöp kutusunda",
       "doneHint": "Onları kütüphanenin altındaki çöp kutusundan geri getirebilirsiniz",
       "failed": "Kopyalar kaldırılamadı"
-    }
+    },
+    "fromDisk": "Diskten",
+    "facts": {
+      "version": "Sürüm",
+      "side": "Gerektiği yer",
+      "origin": "Kaynak",
+      "dependents": "Buna bağlı olanlar",
+      "size": "Boyut",
+      "file": "Dosya",
+      "downloads": "İndirme",
+      "follows": "Takipçi"
+    },
+    "updateTo": "{{version}} sürümüne güncelle",
+    "overviewTab": "Genel bakış",
+    "disabledState": "Devre dışı",
+    "findCulprit": "Suçluyu bul",
+    "showFile": "Klasörde göster"
   },
   "nav": {
     "play": "Oyna"

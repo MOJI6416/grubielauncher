@@ -1196,7 +1196,23 @@
       "done_other": "{{count}} copies en trop mises à la corbeille",
       "doneHint": "Vous pouvez les récupérer depuis la corbeille en bas de la bibliothèque",
       "failed": "Impossible de retirer les copies"
-    }
+    },
+    "fromDisk": "Depuis le disque",
+    "facts": {
+      "version": "Version",
+      "side": "Requis côté",
+      "origin": "Origine",
+      "dependents": "Requis par",
+      "size": "Taille",
+      "file": "Fichier",
+      "downloads": "Téléchargements",
+      "follows": "Abonnés"
+    },
+    "updateTo": "Mettre à jour vers {{version}}",
+    "overviewTab": "Aperçu",
+    "disabledState": "Désactivé",
+    "findCulprit": "Trouver le coupable",
+    "showFile": "Afficher dans le dossier"
   },
   "nav": {
     "play": "Jouer"
