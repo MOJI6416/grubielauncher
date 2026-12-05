@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
+import { HelpHint } from "@renderer/components/layout/HelpHint";
 import { Version } from "@renderer/classes/Version";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
@@ -105,10 +106,9 @@ export function CompanionModRow({
       <Puzzle
         className={cn("size-3.5 shrink-0", enabled ? "text-info" : "text-faint")}
       />
-      <span className="shrink-0 text-xs font-medium">{t("companion.title")}</span>
-      <Hint content={hint} variant="text" truncatedOnly>
-        <span className="min-w-0 flex-1 truncate text-xs text-faint">{hint}</span>
-      </Hint>
+      <span className="min-w-0 truncate text-xs font-medium">{t("companion.title")}</span>
+      <HelpHint content={hint} />
+      <span className="flex-1" />
       <Hint content={t("companion.learnMore")}>
         <Button
           type="button"

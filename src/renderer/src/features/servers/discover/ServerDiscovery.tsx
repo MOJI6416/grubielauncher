@@ -349,7 +349,7 @@ export function ServerDiscovery({
           </SelectContent>
         </Select>
 
-        <div className="w-32 shrink-0">
+        <div className="min-w-32 shrink-0">
           <VirtualizedSelect
             aria-label={t("versions.version")}
             value={
@@ -374,7 +374,7 @@ export function ServerDiscovery({
           />
         </div>
 
-        <div className="w-36 shrink-0">
+        <div className="min-w-36 shrink-0">
           <VirtualizedSelect
             aria-label={t("servers.discover.languages")}
             value={serverLanguage}
