@@ -4784,7 +4784,7 @@
       "unavailable": "Yapay zekâ analizi şu anda kullanılamıyor."
     },
     "askAgent": "Asistana sor",
-    "askAgentPrompt": "“{{name}}” kurulumu çöktü. Çökme günlüğünü okuyun, nedenini bulun ve nasıl düzelteceğimi söyleyin."
+    "askAgentPrompt": "“{{name}}” kurulumu çöktü — çökme günlüğünü oku ve nasıl düzelteceğimi söyle."
   },
   "onboarding": {
     "title": "Grubie Launcher’a hoş geldiniz",
@@ -4948,8 +4948,8 @@
     "title": "Asistan",
     "ask": "Asistana sor",
     "prompts": {
-      "mods": "Bu kurulumun ({{loader}} {{version}}) içeriğiyle ilgili yardım edin: neyi eklemeye değer, ne çakışabilir ve ne güncellenmeli?",
-      "instanceSettings": "Bu kurulumun başlatma ayarlarıyla ilgili yardım edin: bellek {{memory}} MB olarak ayarlı. Neyi değiştirmem gerektiğini ve hangi JVM argümanlarının mantıklı olduğunu söyleyin."
+      "mods": "Bu {{loader}} {{version}} kurulumuna ne eklemeliyim, ne çakışıyor, ne güncellenmeli?",
+      "instanceSettings": "{{memory}} MB ayrıldı — başlatmada neyi değiştirmeliyim, hangi JVM argümanları işe yarar?"
     },
     "newChat": "Yeni sohbet",
     "send": "Gönder",

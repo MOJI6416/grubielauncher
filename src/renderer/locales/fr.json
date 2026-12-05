@@ -4831,7 +4831,7 @@
       "unavailable": "L’analyse par IA est indisponible pour le moment."
     },
     "askAgent": "Demander à l’assistant",
-    "askAgentPrompt": "L’instance « {{name}} » a planté. Lisez le journal du plantage, trouvez la cause et dites-moi comment la corriger."
+    "askAgentPrompt": "L’instance « {{name}} » a planté : lis le journal de crash et dis-moi comment la réparer."
   },
   "onboarding": {
     "title": "Bienvenue dans Grubie Launcher",
@@ -4996,8 +4996,8 @@
     "title": "Assistant",
     "ask": "Demander à l’assistant",
     "prompts": {
-      "mods": "Aidez-moi avec le contenu de cette instance ({{loader}} {{version}}) : ce qui vaut la peine d’être ajouté, ce qui peut entrer en conflit et ce qu’il faut mettre à jour.",
-      "instanceSettings": "Aidez-moi avec les paramètres de lancement de cette instance : la mémoire est réglée sur {{memory}} Mo. Dites-moi quoi changer et quels arguments JVM ont du sens."
+      "mods": "Que faut-il ajouter, qu’est-ce qui entre en conflit et que mettre à jour dans cette instance {{loader}} {{version}} ?",
+      "instanceSettings": "{{memory}} Mo sont alloués : que changer au lancement et quels arguments JVM sont utiles ?"
     },
     "newChat": "Nouveau chat",
     "send": "Envoyer",

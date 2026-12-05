@@ -4831,7 +4831,7 @@
       "unavailable": "El análisis con IA no está disponible ahora."
     },
     "askAgent": "Preguntar al asistente",
-    "askAgentPrompt": "La instancia «{{name}}» falló. Lee el registro del fallo, averigua por qué y dime cómo arreglarlo."
+    "askAgentPrompt": "La instancia «{{name}}» se ha cerrado con error: lee el registro y dime cómo arreglarlo."
   },
   "onboarding": {
     "title": "Le damos la bienvenida a Grubie Launcher",
@@ -4996,8 +4996,8 @@
     "title": "Asistente",
     "ask": "Preguntar al asistente",
     "prompts": {
-      "mods": "Ayúdame con el contenido de esta instancia ({{loader}} {{version}}): qué vale la pena agregar, qué puede entrar en conflicto y qué conviene actualizar.",
-      "instanceSettings": "Ayúdame con la configuración de inicio de esta instancia: la memoria está en {{memory}} MB. Dime qué cambiar y qué argumentos de la JVM tienen sentido."
+      "mods": "¿Qué añadir, qué entra en conflicto y qué actualizar en esta instancia {{loader}} {{version}}?",
+      "instanceSettings": "Hay {{memory}} MB asignados: ¿qué cambio al iniciar y qué argumentos de JVM sirven?"
     },
     "newChat": "Nuevo chat",
     "send": "Enviar",

@@ -4831,7 +4831,7 @@
       "unavailable": "A análise com IA está indisponível agora."
     },
     "askAgent": "Perguntar ao assistente",
-    "askAgentPrompt": "A instância “{{name}}” crashou. Leia o log do crash, descubra o motivo e me diga como resolver."
+    "askAgentPrompt": "A instância “{{name}}” travou — leia o log de crash e diga como corrigir."
   },
   "onboarding": {
     "title": "Bem-vindo ao Grubie Launcher",
@@ -4996,8 +4996,8 @@
     "title": "Assistente",
     "ask": "Perguntar ao assistente",
     "prompts": {
-      "mods": "Me ajude com o conteúdo desta instância ({{loader}} {{version}}): o que vale a pena adicionar, o que pode dar conflito e o que deve ser atualizado.",
-      "instanceSettings": "Me ajude com as configurações de inicialização desta instância: a memória está em {{memory}} MB. Diga o que mudar e quais argumentos da JVM fazem sentido."
+      "mods": "O que adicionar, o que conflita e o que atualizar nesta instância {{loader}} {{version}}?",
+      "instanceSettings": "Há {{memory}} MB alocados — o que mudar na inicialização e quais argumentos da JVM ajudam?"
     },
     "newChat": "Novo chat",
     "send": "Enviar",

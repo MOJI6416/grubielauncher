@@ -4784,7 +4784,7 @@
       "unavailable": "AI analysis is unavailable right now."
     },
     "askAgent": "Ask the assistant",
-    "askAgentPrompt": "The instance “{{name}}” crashed. Read the crash log, work out why, and tell me how to fix it."
+    "askAgentPrompt": "The instance “{{name}}” crashed — read the crash log and tell me how to fix it."
   },
   "onboarding": {
     "title": "Welcome to Grubie Launcher",
@@ -4948,8 +4948,8 @@
     "title": "Assistant",
     "ask": "Ask the assistant",
     "prompts": {
-      "mods": "Help me with the content of this instance ({{loader}} {{version}}): what is worth adding, what may conflict, and what should be updated.",
-      "instanceSettings": "Help me with the launch settings of this instance: memory is set to {{memory}} MB. Tell me what to change and which JVM arguments make sense."
+      "mods": "What should I add, what conflicts and what needs updating in this {{loader}} {{version}} instance?",
+      "instanceSettings": "{{memory}} MB is allocated — what should I change at launch and which JVM arguments help?"
     },
     "newChat": "New chat",
     "send": "Send",

@@ -4875,7 +4875,7 @@
       "unavailable": "Analiza AI jest teraz niedostępna."
     },
     "askAgent": "Zapytaj asystenta",
-    "askAgentPrompt": "Instancja „{{name}}” uległa awarii. Przeczytaj log awarii, ustal przyczynę i powiedz mi, jak to naprawić."
+    "askAgentPrompt": "Paczka „{{name}}” się wysypała — przeczytaj crash log i powiedz, jak to naprawić."
   },
   "onboarding": {
     "title": "Witamy w Grubie Launcher",
@@ -5041,8 +5041,8 @@
     "title": "Asystent",
     "ask": "Zapytaj asystenta",
     "prompts": {
-      "mods": "Pomóż mi z zawartością tej instancji ({{loader}} {{version}}): co warto dodać, co może kolidować i co należy zaktualizować.",
-      "instanceSettings": "Pomóż mi z ustawieniami uruchamiania tej instancji: pamięć jest ustawiona na {{memory}} MB. Powiedz, co zmienić i które argumenty JVM mają sens."
+      "mods": "Co dodać, co się gryzie i co zaktualizować w paczce {{loader}} {{version}}?",
+      "instanceSettings": "Przydzielono {{memory}} MB — co zmienić przy uruchamianiu i jakie argumenty JVM pomogą?"
     },
     "newChat": "Nowy czat",
     "send": "Wyślij",

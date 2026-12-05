@@ -4784,7 +4784,7 @@
       "unavailable": "Die KI-Analyse ist gerade nicht verfügbar."
     },
     "askAgent": "Den Assistenten fragen",
-    "askAgentPrompt": "Die Instanz „{{name}}“ ist abgestürzt. Bitte das Absturzlog lesen, die Ursache herausfinden und erklären, wie ich das behebe."
+    "askAgentPrompt": "Die Instanz „{{name}}“ ist abgestürzt – lies das Absturzlog und sag mir, wie ich es behebe."
   },
   "onboarding": {
     "title": "Willkommen bei Grubie Launcher",
@@ -4948,8 +4948,8 @@
     "title": "Assistent",
     "ask": "Den Assistenten fragen",
     "prompts": {
-      "mods": "Ich brauche Hilfe mit dem Inhalt dieser Instanz ({{loader}} {{version}}): Was lohnt sich hinzuzufügen, was kann kollidieren und was sollte aktualisiert werden?",
-      "instanceSettings": "Ich brauche Hilfe mit den Starteinstellungen dieser Instanz: Der Speicher steht auf {{memory}} MB. Was sollte ich ändern und welche JVM-Argumente sind sinnvoll?"
+      "mods": "Was sollte ich zu dieser {{loader}}-{{version}}-Instanz hinzufügen, was kollidiert und was ist veraltet?",
+      "instanceSettings": "{{memory}} MB sind zugewiesen – was sollte ich beim Start ändern und welche JVM-Argumente helfen?"
     },
     "newChat": "Neuer Chat",
     "send": "Senden",
