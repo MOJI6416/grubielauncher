@@ -681,14 +681,24 @@ export function GroupsTab({
                   {t("common.retry")}
                 </Button>
               ) : (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setCreateOpen(true)}
-                >
-                  <Plus className="size-3.5" />
-                  {t("groups.createShort")}
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setCreateOpen(true)}
+                  >
+                    <Plus className="size-3.5" />
+                    {t("groups.createShort")}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setJoinOpen(true)}
+                  >
+                    <KeyRound className="size-3.5" />
+                    {t("groups.joinByCodeShort")}
+                  </Button>
+                </div>
               )}
             </EmptyContent>
           )}
@@ -770,9 +780,8 @@ export function GroupsTab({
         </>
       )}
 
-      <div className="flex shrink-0 flex-col gap-1.5 border-t border-border pt-2">
-        <p className="px-0.5 text-xs text-faint">{t("groups.footerHint")}</p>
-        <div className="flex items-center gap-1.5">
+      {(isInitialLoading || entries.length > 0) && (
+        <div className="flex shrink-0 items-center gap-1.5 border-t border-border pt-2">
           <Button
             size="sm"
             variant="outline"
@@ -806,7 +815,7 @@ export function GroupsTab({
             </Hint>
           </Button>
         </div>
-      </div>
+      )}
 
       {dialogs}
     </div>

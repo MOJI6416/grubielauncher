@@ -1560,7 +1560,6 @@
     "inviteToGame": "Inviter à jouer",
     "gameInvitesSent": "Invitations à jouer envoyées",
     "gameInvitesPartial": "{{sent}} invités sur {{total}}",
-    "footerHint": "Chaque groupe a son chat et son salon vocal.",
     "joinByCodeShort": "Par code",
     "createShort": "Créer",
     "inviteFriend": "Inviter un ami",
@@ -1621,9 +1620,6 @@
       "choose": "Choisir le modpack du groupe",
       "noChoices": "Publiez un modpack pour le lier au groupe",
       "clear": "Retirer le modpack"
-    },
-    "overview": {
-      "noGroupsHint": "Créez un groupe ou rejoignez-en un par code — avec chat et vocal partagés."
     }
   },
   "voiceCall": {
@@ -3466,7 +3462,7 @@
         "applying": "Application… pour l’instant : {{access}}.",
         "friendsHint": "Seuls vos amis peuvent entrer, directement depuis leur launcher.",
         "publicHint": "Un monde en réseau ne vérifie pas les comptes : quiconque connaît l’adresse peut entrer sous n’importe quel pseudo.",
-        "invite": "Sur invitation",
+        "invite": "Invités",
         "inviteHint": "Seuls les amis de la liste entrent — elle est gardée pour ce monde.",
         "publicShort": "Public"
       },

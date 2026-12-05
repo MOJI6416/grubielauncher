@@ -1540,7 +1540,6 @@
     "inviteToGame": "Invite to game",
     "gameInvitesSent": "Game invites sent",
     "gameInvitesPartial": "Invited {{sent}} of {{total}}",
-    "footerHint": "Each group has its own chat and voice room.",
     "joinByCodeShort": "By code",
     "createShort": "Create",
     "inviteFriend": "Invite a friend",
@@ -1600,9 +1599,6 @@
       "choose": "Choose the group modpack",
       "noChoices": "Publish a modpack to link it to the group",
       "clear": "Remove the modpack"
-    },
-    "overview": {
-      "noGroupsHint": "Create a group or join by code — it comes with a shared chat and voice."
     }
   },
   "voiceCall": {
@@ -3432,7 +3428,7 @@
         "applying": "Applying… for now: {{access}}.",
         "friendsHint": "Only your friends can join, straight from their launcher.",
         "publicHint": "A network world does not check accounts: anyone who learns the address can walk in under any nickname.",
-        "invite": "Invite only",
+        "invite": "Invited",
         "inviteHint": "Only friends on the list can join — it's kept for this world.",
         "publicShort": "Public"
       },

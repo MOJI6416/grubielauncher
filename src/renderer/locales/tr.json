@@ -1540,7 +1540,6 @@
     "inviteToGame": "Oyuna davet et",
     "gameInvitesSent": "Oyun davetleri gönderildi",
     "gameInvitesPartial": "{{total}} kişiden {{sent}} kişi davet edildi",
-    "footerHint": "Her grubun kendi sohbeti ve ses odası var.",
     "joinByCodeShort": "Kodla",
     "createShort": "Oluştur",
     "inviteFriend": "Arkadaş davet et",
@@ -1600,9 +1599,6 @@
       "choose": "Grubun mod paketini seç",
       "noChoices": "Gruba bağlamak için bir mod paketi yayımlayın",
       "clear": "Mod paketini kaldır"
-    },
-    "overview": {
-      "noGroupsHint": "Grup oluşturun veya kodla katılın — ortak sohbet ve ses gelir."
     }
   },
   "voiceCall": {
@@ -3432,7 +3428,7 @@
         "applying": "Uygulanıyor… şimdilik: {{access}}.",
         "friendsHint": "Yalnızca arkadaşlarınız, doğrudan kendi başlatıcılarından katılabilir.",
         "publicHint": "Ağ dünyası hesapları denetlemez: adresi öğrenen herkes herhangi bir kullanıcı adıyla girebilir.",
-        "invite": "Davetle",
+        "invite": "Davetliler",
         "inviteHint": "Yalnızca listedeki arkadaşlar katılır — liste bu dünya için saklanır.",
         "publicShort": "Herkese açık"
       },

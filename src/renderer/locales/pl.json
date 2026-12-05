@@ -1580,7 +1580,6 @@
     "inviteToGame": "Zaproś do gry",
     "gameInvitesSent": "Wysłano zaproszenia do gry",
     "gameInvitesPartial": "Zaproszono {{sent}} z {{total}}",
-    "footerHint": "Każda grupa ma swój czat i pokój głosowy.",
     "joinByCodeShort": "Po kodzie",
     "createShort": "Utwórz",
     "inviteFriend": "Zaproś znajomego",
@@ -1642,9 +1641,6 @@
       "choose": "Wybierz modpack grupy",
       "noChoices": "Opublikuj modpack, aby powiązać go z grupą",
       "clear": "Usuń modpack"
-    },
-    "overview": {
-      "noGroupsHint": "Utwórz grupę lub dołącz kodem — z czatem i głosem."
     }
   },
   "voiceCall": {
@@ -3497,7 +3493,7 @@
         "applying": "Stosowanie… na razie: {{access}}.",
         "friendsHint": "Dołączyć mogą tylko znajomi, prosto ze swojego launchera.",
         "publicHint": "Świat w sieci nie sprawdza kont: każdy, kto pozna adres, może wejść pod dowolnym nickiem.",
-        "invite": "Na zaproszenie",
+        "invite": "Zaproszeni",
         "inviteHint": "Wejdą tylko znajomi z listy — zapamiętujemy ją dla tego świata.",
         "publicShort": "Publiczny"
       },

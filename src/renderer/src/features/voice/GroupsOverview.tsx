@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { Headphones, Users } from "@/components/icons";
+import { Headphones } from "@/components/icons";
 import {
   Empty,
   EmptyDescription,
@@ -13,11 +13,9 @@ import { VoiceRoomRow } from "./VoiceRooms";
 
 export function GroupsOverview({
   voiceRooms,
-  hasGroups,
   t,
 }: {
   voiceRooms: GroupListEntry[];
-  hasGroups: boolean;
   t: TFunction;
 }) {
   if (voiceRooms.length === 0) {
@@ -25,16 +23,10 @@ export function GroupsOverview({
       <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
         <EmptyHeader>
           <EmptyMedia variant="icon">
-            {hasGroups ? <Headphones /> : <Users />}
+            <Headphones />
           </EmptyMedia>
-          <EmptyTitle>
-            {hasGroups ? t("friends.pickGroup") : t("groups.noGroupsTitle")}
-          </EmptyTitle>
-          <EmptyDescription>
-            {hasGroups
-              ? t("friends.pickGroupHint")
-              : t("groups.overview.noGroupsHint")}
-          </EmptyDescription>
+          <EmptyTitle>{t("friends.pickGroup")}</EmptyTitle>
+          <EmptyDescription>{t("friends.pickGroupHint")}</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );

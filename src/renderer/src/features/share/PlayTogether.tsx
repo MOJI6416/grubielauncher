@@ -785,7 +785,7 @@ export function PlayTogether() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 gap-4">
-      <div className="flex min-h-0 w-[380px] shrink-0 flex-col gap-4">
+      <div className="flex min-h-0 w-[400px] shrink-0 flex-col gap-4">
         <Panel className="shrink-0" bodyClassName="flex flex-col gap-3 pb-3">
           <ShareStatus
             tone={tone}

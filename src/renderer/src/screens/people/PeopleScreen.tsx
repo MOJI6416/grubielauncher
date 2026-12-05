@@ -35,6 +35,7 @@ import {
   groupInvitesAtom,
   groupUnreadsAtom,
   groupsAtom,
+  groupsLoadFailedAtom,
   isFriendsConnectedAtom,
   isRunningAtom,
   localFriendsAtom,
@@ -62,7 +63,10 @@ import { openNewInstance } from "@renderer/features/instances/newInstance";
 import { canCurrentAccountManageShare } from "@renderer/utilities/shareAccount";
 import { refreshActiveFriendShares } from "@renderer/utilities/friendShares";
 import { reportGroupJoinFailure } from "@renderer/utilities/groupJoin";
-import { loadGroups } from "@renderer/features/friends/groups";
+import {
+  groupsSettledForAtom,
+  loadGroups,
+} from "@renderer/features/friends/groups";
 import { showFailureToast } from "@renderer/utilities/failures";
 import {
   lazyWithPreload,
@@ -156,6 +160,8 @@ export function PeopleScreen({
   const [msRemoveTarget, setMsRemoveTarget] = useState<MsFriend | null>(null);
   const shareOwnerAccountKey = useAtomValue(shareOwnerAccountKeyAtom);
   const groups = useAtomValue(groupsAtom);
+  const groupsSettledFor = useAtomValue(groupsSettledForAtom);
+  const groupsLoadFailed = useAtomValue(groupsLoadFailedAtom);
   const groupInvites = useAtomValue(groupInvitesAtom);
   const groupUnreads = useAtomValue(groupUnreadsAtom);
   const mutedGroups = useAtomValue(mutedGroupsAtom);
@@ -698,6 +704,12 @@ export function PeopleScreen({
         ? t("friends.connecting")
         : t("friends.sessionLost");
 
+  const hasNoGroups =
+    groups.length === 0 &&
+    (!account?.accessToken ||
+      groupsLoadFailed ||
+      groupsSettledFor === accountKey);
+
   const panelFallback = (
     <Panel className="flex-1 p-3">
       <ListSkeleton rows={6} rowClassName="h-13" iconClassName="size-9 rounded-lg" />
@@ -775,6 +787,10 @@ export function PeopleScreen({
               }
               t={t}
             />
+          ) : section === "groups" && hasNoGroups ? (
+            <Panel className="flex-1" bodyClassName="flex flex-col p-2">
+              <GroupsTab />
+            </Panel>
           ) : section === "groups" ? (
             <>
               <Panel className="w-[300px] shrink-0" bodyClassName="flex flex-col p-2">
@@ -790,11 +806,7 @@ export function PeopleScreen({
                   />
                 </Suspense>
               ) : (
-                <GroupsOverview
-                  voiceRooms={voiceRooms}
-                  hasGroups={groups.length > 0}
-                  t={t}
-                />
+                <GroupsOverview voiceRooms={voiceRooms} t={t} />
               )}
             </>
           ) : (

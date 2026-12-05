@@ -1540,7 +1540,6 @@
     "inviteToGame": "Zum Spiel einladen",
     "gameInvitesSent": "Spieleinladungen gesendet",
     "gameInvitesPartial": "{{sent}} von {{total}} eingeladen",
-    "footerHint": "Jede Gruppe hat eigenen Chat und Sprachraum.",
     "joinByCodeShort": "Per Code",
     "createShort": "Erstellen",
     "inviteFriend": "Freund einladen",
@@ -1600,9 +1599,6 @@
       "choose": "Modpack der Gruppe wählen",
       "noChoices": "Veröffentlichen Sie ein Modpack, um es mit der Gruppe zu verknüpfen",
       "clear": "Modpack entfernen"
-    },
-    "overview": {
-      "noGroupsHint": "Erstellen Sie eine Gruppe oder treten Sie per Code bei — mit Chat und Sprache."
     }
   },
   "voiceCall": {
@@ -3432,7 +3428,7 @@
         "applying": "Wird übernommen… derzeit: {{access}}.",
         "friendsHint": "Nur Ihre Freunde können beitreten, direkt aus ihrem Launcher.",
         "publicHint": "Eine Netzwerkwelt prüft keine Konten: Wer die Adresse kennt, kann unter beliebigem Spielernamen hinein.",
-        "invite": "Nur Einladung",
+        "invite": "Eingeladene",
         "inviteHint": "Nur Freunde auf der Liste treten bei — sie bleibt für diese Welt gespeichert.",
         "publicShort": "Öffentlich"
       },
