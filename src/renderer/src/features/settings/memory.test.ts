@@ -6,7 +6,6 @@ import {
   formatGigabytesFixed,
   maxMemoryMb,
   memoryAdvice,
-  memoryArgsPreview,
   memoryPresets,
   memoryTicks,
   tickOffset,
@@ -152,16 +151,6 @@ describe("tickOffset", () => {
 
   it("does not divide by zero on a tiny machine", () => {
     expect(tickOffset(2048, 2048)).toBe(0);
-  });
-});
-
-describe("memoryArgsPreview", () => {
-  it("preallocates the whole heap with optimized flags", () => {
-    expect(memoryArgsPreview(6144, true)).toBe("-Xms6144M -Xmx6144M");
-  });
-
-  it("starts small without them", () => {
-    expect(memoryArgsPreview(6144, false)).toBe("-Xms1G -Xmx6144M");
   });
 });
 

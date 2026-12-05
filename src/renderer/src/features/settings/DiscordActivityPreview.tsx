@@ -41,11 +41,11 @@ export function DiscordActivityPreview({
         aria-label={t("settings.discordPreview.label")}
         role="img"
         className={cn(
-          "relative grid w-full max-w-80 gap-2 rounded-lg border border-border bg-surface-1 p-2.5 transition-opacity",
+          "relative grid w-full max-w-80 gap-2 rounded-xl bg-surface-3/60 p-3 transition-opacity",
           !enabled && "opacity-50",
         )}
       >
-        <span className="text-3xs font-semibold tracking-[0.06em] text-faint uppercase">
+        <span className="text-xs font-medium text-faint">
           {locale.playing} {locale.details.launcher}
         </span>
         <div className="flex min-w-0 items-center gap-2.5">

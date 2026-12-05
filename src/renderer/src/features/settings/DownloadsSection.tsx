@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { Globe, Loader2, Wifi } from "@/components/icons";
+import { Loader2, Wifi } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -16,7 +16,6 @@ import {
 import { resolveMirrorMode, type MirrorMode } from "@/shared/mirrorMode";
 import type { DownloadSource, TSettings } from "@/types/Settings";
 import { Hint } from "@renderer/components/Hint";
-import { onRadioKeyDown, radioFocusIndex } from "@renderer/utilities/radioKeys";
 import { SettingRow, SettingsGroup } from "./SettingsPrimitives";
 import type { SettingsEntryId } from "./catalog";
 import { countFeature } from "@renderer/features/usage/usage";
@@ -39,10 +38,10 @@ const ROUTES = [
 ] as const;
 
 const MODE_TONE: Record<MirrorMode, string> = {
-  official: "text-success",
-  "official-first": "text-success",
-  mirror: "text-foreground",
-  "mirror-cooldown": "text-warning",
+  official: "bg-success",
+  "official-first": "bg-success",
+  mirror: "bg-info",
+  "mirror-cooldown": "bg-warning",
 };
 
 export function DownloadsSection({
@@ -88,136 +87,102 @@ export function DownloadsSection({
   }, [settings.downloadSource]);
 
   const usesMirror = mode === "mirror";
-  const sourceFocus = radioFocusIndex(SOURCES, settings.downloadSource);
-  const selectSource = (source: DownloadSource) =>
-    commit({ downloadSource: source });
 
   return (
     <div className="flex flex-col gap-4">
-      {(visible("downloadSource") ||
-        visible("downloadLimit") ||
-        visible("mirrorRouting")) && (
-        <div className="flex items-start gap-3 rounded-xl border border-border bg-card px-3.5 py-3">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-3">
-            {isProbing ? (
-              <Loader2 className="size-4 animate-spin text-muted-foreground" />
-            ) : (
-              <Globe className="size-4 text-muted-foreground" />
-            )}
-          </span>
-          <div className="min-w-0 flex-1">
-            <p
-              className={cn(
-                "text-sm font-medium",
-                mode ? MODE_TONE[mode] : "text-muted-foreground",
-              )}
-            >
-              {mode
-                ? t(`mirror.modes.${mode}.label`)
-                : t("settings.downloads.mirrorUnknown")}
-            </p>
-            <p className="mt-0.5 text-xs leading-snug text-muted-foreground">
-              {mode
-                ? t(`mirror.modes.${mode}.hint`)
-                : t("settings.downloads.mirrorUnknownHint")}
-            </p>
-          </div>
-          <Button
-            variant="outline"
-            size="sm"
-            className="shrink-0"
-            onClick={openConnectivityCheck}
-          >
-            <Wifi className="size-3.5" />
-            {t("taskCenter.checkConnection")}
-          </Button>
-        </div>
-      )}
-
-      <SettingsGroup title={t("settings.sections.downloads")}>
-        {visible("downloadSource") && (
-          <SettingRow
-            entry="downloadSource"
-            title={t("settings.downloadSource")}
-            description={t("settings.downloads.sourceDescription")}
-            query={query}
-            changed={isChanged("downloadSource")}
-            onReset={() => reset("downloadSource")}
-          >
-            <div
-              role="radiogroup"
-              aria-label={t("settings.downloadSource")}
-              onKeyDown={(event) =>
-                onRadioKeyDown(
-                  event,
-                  SOURCES,
-                  settings.downloadSource,
-                  selectSource,
-                )
+      {(visible("connectivityCheck") ||
+        visible("downloadSource") ||
+        visible("downloadLimit")) && (
+        <SettingsGroup title={t("settings.sections.downloads")}>
+          {visible("connectivityCheck") && (
+            <SettingRow
+              entry="connectivityCheck"
+              title={
+                mode
+                  ? t(`mirror.modes.${mode}.label`)
+                  : t("settings.downloads.mirrorUnknown")
               }
-              className="grid grid-cols-3 gap-2"
-            >
-              {SOURCES.map((source, index) => (
-                <button
-                  key={source}
-                  type="button"
-                  role="radio"
-                  aria-checked={settings.downloadSource === source}
-                  tabIndex={index === sourceFocus ? 0 : -1}
-                  onClick={() => selectSource(source)}
-                  className={cn(
-                    "flex h-16 flex-col rounded-lg border px-2.5 py-2 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-                    settings.downloadSource === source
-                      ? "border-primary/50 bg-primary-soft"
-                      : "border-border bg-surface-2 hover:bg-surface-3",
+              query={query}
+              control={
+                <span className="flex items-center gap-3">
+                  {isProbing && (
+                    <Loader2 className="size-3.5 animate-spin text-faint" />
                   )}
-                >
-                  <span className="block text-xs font-medium text-foreground">
-                    {t(`settings.downloadSourceOptions.${source}`)}
-                  </span>
-                  <span className="mt-0.5 block text-2xs leading-snug text-faint">
-                    {t(`settings.downloads.sourceHints.${source}`)}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </SettingRow>
-        )}
-
-        {visible("downloadLimit") && (
-          <SettingRow
-            entry="downloadLimit"
-            title={t("settings.downloadLimit")}
-            description={t("settings.downloads.limitDescription")}
-            query={query}
-            changed={isChanged("downloadLimit")}
-            onReset={() => reset("downloadLimit")}
-            control={
-              <span className="font-mono text-sm tabular-nums text-foreground">
-                {limit}
-              </span>
-            }
-          >
-            <Slider
-              min={1}
-              max={16}
-              step={1}
-              value={[limit]}
-              onValueChange={([value]) => {
-                if (typeof value === "number") setLimit(value);
-              }}
-              onValueCommit={([value]) => {
-                if (typeof value === "number") commit({ downloadLimit: value });
-              }}
-              aria-label={t("settings.downloadLimit")}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "size-2 rounded-full",
+                      mode ? MODE_TONE[mode] : "bg-faint",
+                    )}
+                  />
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={openConnectivityCheck}
+                  >
+                    <Wifi />
+                    {t("taskCenter.checkConnection")}
+                  </Button>
+                </span>
+              }
             />
-            <div className="mt-1.5 flex justify-between font-mono text-3xs tabular-nums text-faint">
-              <span>1</span>
-              <span>16</span>
-            </div>
-          </SettingRow>
-        )}
-      </SettingsGroup>
+          )}
+
+          {visible("downloadSource") && (
+            <SettingRow
+              entry="downloadSource"
+              title={t("settings.downloadSource")}
+              hint={t("settings.downloads.sourceDescription")}
+              query={query}
+              changed={isChanged("downloadSource")}
+              onReset={() => reset("downloadSource")}
+              control={
+                <SegmentedControl<DownloadSource>
+                  ariaLabel={t("settings.downloadSource")}
+                  value={settings.downloadSource}
+                  onChange={(source) => commit({ downloadSource: source })}
+                  options={SOURCES.map((source) => ({
+                    value: source,
+                    label: t(`settings.downloadSourceOptions.${source}`),
+                  }))}
+                />
+              }
+            />
+          )}
+
+          {visible("downloadLimit") && (
+            <SettingRow
+              entry="downloadLimit"
+              title={t("settings.downloadLimit")}
+              query={query}
+              changed={isChanged("downloadLimit")}
+              onReset={() => reset("downloadLimit")}
+              control={
+                <span className="flex w-64 items-center gap-3">
+                  <Slider
+                    min={1}
+                    max={16}
+                    step={1}
+                    value={[limit]}
+                    onValueChange={([value]) => {
+                      if (typeof value === "number") setLimit(value);
+                    }}
+                    onValueCommit={([value]) => {
+                      if (typeof value === "number")
+                        commit({ downloadLimit: value });
+                    }}
+                    aria-label={t("settings.downloadLimit")}
+                    className="flex-1"
+                  />
+                  <span className="w-5 shrink-0 text-right text-sm tabular-nums text-foreground">
+                    {limit}
+                  </span>
+                </span>
+              }
+            />
+          )}
+        </SettingsGroup>
+      )}
 
       {(visible("modUpdateChannel") || visible("catalogLinks")) && (
         <SettingsGroup title={t("settings.downloads.contentTitle")}>
@@ -225,7 +190,6 @@ export function DownloadsSection({
             <SettingRow
               entry="modUpdateChannel"
               title={t("settings.downloads.updateChannel")}
-              description={t("settings.downloads.updateChannelDescription")}
               query={query}
               changed={isChanged("modUpdateChannel")}
               onReset={() => reset("modUpdateChannel")}
@@ -251,7 +215,7 @@ export function DownloadsSection({
               entry="catalogLinks"
               htmlFor="settings-catalogLinks"
               title={t("settings.downloads.catalogLinks")}
-              description={t("settings.downloads.catalogLinksDescription")}
+              hint={t("settings.downloads.catalogLinksDescription")}
               lockedReason={
                 isPortable ? t("settings.portable.catalogLinks") : undefined
               }
@@ -292,31 +256,25 @@ export function DownloadsSection({
         <SettingsGroup
           entry="mirrorRouting"
           title={t("settings.downloads.routingTitle")}
-          hint={t("settings.downloads.routingHint")}
         >
           {ROUTES.map((route) => {
             const viaMirror = route.mirrored && usesMirror;
             return (
-              <div
-                key={route.id}
-                className="flex items-center gap-3 px-3.5 py-1.5"
-              >
-                <span className="min-w-0 flex-1">
-                  <Hint
-                    content={t(`settings.downloads.routes.${route.id}`)}
-                    variant="text"
-                    truncatedOnly
-                  >
-                    <span className="block truncate text-sm text-foreground">
-                      {t(`settings.downloads.routes.${route.id}`)}
-                    </span>
-                  </Hint>
-                  <Hint content={route.host} variant="text" truncatedOnly>
-                    <span className="block truncate font-mono text-3xs text-faint">
-                      {route.host}
-                    </span>
-                  </Hint>
-                </span>
+              <div key={route.id} className="flex h-10 items-center gap-3 px-4">
+                <Hint
+                  content={t(`settings.downloads.routes.${route.id}`)}
+                  variant="text"
+                  truncatedOnly
+                >
+                  <span className="min-w-0 shrink truncate text-sm text-foreground">
+                    {t(`settings.downloads.routes.${route.id}`)}
+                  </span>
+                </Hint>
+                <Hint content={route.host} variant="text" truncatedOnly>
+                  <span className="min-w-0 flex-1 truncate font-mono text-xs text-faint">
+                    {route.host}
+                  </span>
+                </Hint>
                 <span
                   className={cn(
                     "shrink-0 text-xs",

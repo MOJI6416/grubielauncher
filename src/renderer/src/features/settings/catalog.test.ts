@@ -4,14 +4,17 @@ import en from "../../../locales/en.json";
 import ru from "../../../locales/ru.json";
 import uk from "../../../locales/uk.json";
 import {
+  SCREEN_STATE_KEYS,
   SETTINGS_ENTRIES,
   SETTINGS_SECTIONS,
   changedCountBySection,
   changedEntryIds,
   defaultsPatch,
+  entryDef,
   entrySection,
   isKeyChanged,
   isSettingsSection,
+  resolveSettingsSection,
   sectionEntryIds,
 } from "./catalog";
 
@@ -22,7 +25,10 @@ const settings = (patch: Partial<TSettings>): TSettings => ({
 
 describe("catalog coverage", () => {
   it("surfaces every persisted settings key exactly once", () => {
-    const covered = SETTINGS_ENTRIES.flatMap((entry) => entry.keys);
+    const covered = [
+      ...SETTINGS_ENTRIES.flatMap((entry) => entry.keys),
+      ...SCREEN_STATE_KEYS,
+    ];
 
     expect([...covered].sort()).toEqual(
       (Object.keys(DEFAULT_SETTINGS) as (keyof TSettings)[]).sort(),
@@ -47,6 +53,7 @@ describe("catalog coverage", () => {
       "wrapperCommand",
       "launchEnv",
       "launchHooks",
+      "gameWindow",
       "java",
       "autoWorldBackup",
       "worldBackupKeep",
@@ -54,14 +61,33 @@ describe("catalog coverage", () => {
     ]);
   });
 
-  it("keeps the assistant settings together and the folders with storage", () => {
-    expect(sectionEntryIds("assistant")).toEqual([
-      "agentProviders",
-      "agentChatSync",
-      "aiLogAnalysis",
-    ]);
+  it("keeps the assistant switches in privacy and the folders with storage", () => {
+    expect(sectionEntryIds("privacy")).toContain("agentChatSync");
+    expect(sectionEntryIds("privacy")).toContain("aiLogAnalysis");
     expect(entrySection("folders")).toBe("storage");
-    expect(sectionEntryIds("privacy")).not.toContain("aiLogAnalysis");
+  });
+
+  it("sends provider search to the assistant screen", () => {
+    expect(entryDef("agentProviders")?.link).toBe("agent");
+    expect(sectionEntryIds("privacy")).not.toContain("agentProviders");
+  });
+
+  it("keeps the connection check in downloads only", () => {
+    expect(entrySection("connectivityCheck")).toBe("downloads");
+  });
+});
+
+describe("resolveSettingsSection", () => {
+  it("maps the old section ids to the new ones", () => {
+    expect(resolveSettingsSection("themes")).toBe("appearance");
+    expect(resolveSettingsSection("interface")).toBe("appearance");
+    expect(resolveSettingsSection("layout")).toBe("appearance");
+    expect(resolveSettingsSection("support")).toBe("launcher");
+    expect(resolveSettingsSection("about")).toBe("launcher");
+    expect(resolveSettingsSection("system")).toBe("launcher");
+    expect(resolveSettingsSection("assistant")).toBe("privacy");
+    expect(resolveSettingsSection("storage")).toBe("storage");
+    expect(resolveSettingsSection("nope")).toBeNull();
   });
 });
 
@@ -115,7 +141,7 @@ describe("changedEntryIds", () => {
     );
 
     expect(counts.game).toBe(2);
-    expect(counts.support).toBe(1);
+    expect(counts.launcher).toBe(1);
     expect(counts.privacy).toBe(0);
     expect(counts.storage).toBe(0);
   });
@@ -153,16 +179,19 @@ describe("search index strings", () => {
     { settings: { index: Record<string, Record<string, string>> } }
   >;
 
-  it("gives every settings row a title, description and keywords in every locale", () => {
+  it("gives every settings row a title and keywords in every locale", () => {
     const missing: string[] = [];
 
     for (const [language, bundle] of Object.entries(bundles)) {
       for (const entry of SETTINGS_ENTRIES) {
         const row = bundle.settings.index[entry.id];
 
-        for (const field of ["title", "description", "keywords"]) {
+        for (const field of ["title", "keywords"]) {
           if (typeof row?.[field] === "string" && row[field] !== "") continue;
           missing.push(`${language}: settings.index.${entry.id}.${field}`);
+        }
+        if (row && "description" in row) {
+          missing.push(`${language}: settings.index.${entry.id}.description is back`);
         }
       }
     }

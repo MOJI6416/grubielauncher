@@ -14,7 +14,6 @@ import {
   Link2,
   Loader2,
   MoreHorizontal,
-  Package,
   PackageX,
   RefreshCw,
   Trash2,
@@ -240,21 +239,18 @@ export function StorageSection({
       {showUsage && (
         <div
           data-settings-entry="storageUsage"
-          className="scroll-my-3 rounded-xl border border-border bg-card p-3.5 transition-shadow data-[flash]:ring-2 data-[flash]:ring-primary/50"
+          className="shrink-0 scroll-my-3 rounded-xl bg-surface-2 px-4 py-3.5 transition-shadow data-[flash]:ring-2 data-[flash]:ring-primary/50"
         >
           <div className="flex items-end justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs text-faint">
+              <p className="text-xs text-muted-foreground">
                 {t("settings.storage.totalLabel")}
               </p>
-              <p className="font-mono text-2xl leading-tight font-semibold tabular-nums text-foreground">
+              <p className="flex items-center gap-2 text-xl font-semibold tabular-nums text-foreground">
                 {isLoading ? "…" : isFailed ? "—" : bytes(data?.total ?? 0)}
-              </p>
-              <p className="mt-0.5 flex items-center gap-1.5 text-2xs text-faint">
-                {isScanning && <Loader2 className="size-3 animate-spin" />}
-                {isScanning
-                  ? t("settings.storage.scanning")
-                  : t("settings.storage.rootHint")}
+                {isScanning && (
+                  <Loader2 className="size-3.5 animate-spin text-faint" />
+                )}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
@@ -292,7 +288,7 @@ export function StorageSection({
           </div>
 
           {isLoading ? (
-            <Skeleton className="mt-3 h-2.5 w-full rounded-full" />
+            <Skeleton className="mt-3 h-2 w-full rounded-full" />
           ) : isFailed ? (
             <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
               <TriangleAlert className="size-4 text-warning" />
@@ -303,7 +299,7 @@ export function StorageSection({
               {t("settings.storage.empty")}
             </p>
           ) : (
-            <div className="mt-3 flex h-2.5 w-full gap-px overflow-hidden rounded-full bg-surface-3">
+            <div className="mt-3 flex h-2 w-full gap-px overflow-hidden rounded-full bg-surface-3">
               {slices.map((slice) => (
                 <Hint
                   key={slice.id}
@@ -323,11 +319,7 @@ export function StorageSection({
       {visible("dataLocation") && <DataLocationGroup query={query} />}
 
       {visible("folders") && (
-        <SettingsGroup
-          entry="folders"
-          title={t("settings.folders.title")}
-          hint={t("settings.folders.description")}
-        >
+        <SettingsGroup entry="folders" title={t("settings.folders.title")}>
           <PathRow
             label={t("settings.folders.launcher")}
             path={paths.launcher}
@@ -362,23 +354,20 @@ export function StorageSection({
             }
           >
             {isLoading ? (
-              <div className="space-y-2 px-3.5 py-3">
+              <div className="space-y-2 px-4 py-3">
                 {[0, 1, 2, 3].map((index) => (
                   <Skeleton key={index} className="h-4 w-full" />
                 ))}
               </div>
             ) : slices.length === 0 ? (
-              <p className="px-3.5 py-3 text-xs text-faint">
+              <p className="px-4 py-3 text-xs text-faint">
                 {t("settings.storage.empty")}
               </p>
             ) : (
               slices.map((slice) => {
                 const Icon = CATEGORY_ICON[slice.id];
                 return (
-                  <div
-                    key={slice.id}
-                    className="flex items-center gap-2.5 px-3.5 py-1.5"
-                  >
+                  <div key={slice.id} className="flex h-10 items-center gap-2.5 px-4">
                     <span
                       className={cn(
                         "size-2 shrink-0 rounded-[3px]",
@@ -386,36 +375,21 @@ export function StorageSection({
                       )}
                     />
                     <Icon className="size-3.5 shrink-0 text-faint" />
-                    <div className="min-w-0 flex-1">
-                      <Hint
-                        content={t(`settings.storage.categories.${slice.id}`)}
-                        variant="text"
-                        truncatedOnly
-                      >
-                        <p className="truncate text-sm text-foreground">
-                          {t(`settings.storage.categories.${slice.id}`)}
-                        </p>
-                      </Hint>
-                      <Hint
-                        content={t(
-                          `settings.storage.categoriesDesc.${slice.id}`,
-                        )}
-                        variant="text"
-                        truncatedOnly
-                      >
-                        <p className="truncate text-2xs text-faint">
-                          {t(`settings.storage.categoriesDesc.${slice.id}`)}
-                        </p>
-                      </Hint>
-                    </div>
-                    <div className="shrink-0 text-right">
-                      <p className="font-mono text-xs tabular-nums text-foreground">
-                        {bytes(slice.size)}
-                      </p>
-                      <p className="font-mono text-3xs tabular-nums text-faint">
-                        {slice.percent}%
-                      </p>
-                    </div>
+                    <Hint
+                      content={t(`settings.storage.categories.${slice.id}`)}
+                      variant="text"
+                      truncatedOnly
+                    >
+                      <span className="min-w-0 flex-1 truncate text-sm text-foreground">
+                        {t(`settings.storage.categories.${slice.id}`)}
+                      </span>
+                    </Hint>
+                    <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
+                      {slice.percent}%
+                    </span>
+                    <span className="w-16 shrink-0 text-right text-xs whitespace-nowrap tabular-nums text-foreground">
+                      {bytes(slice.size)}
+                    </span>
                   </div>
                 );
               })
@@ -436,19 +410,19 @@ export function StorageSection({
               hint={reclaimable > 0 ? bytes(reclaimable) : undefined}
             >
               {isLoading ? (
-                <div className="space-y-2 px-3.5 py-3">
+                <div className="space-y-2 px-4 py-3">
                   <Skeleton className="h-7 w-full" />
                   <Skeleton className="h-7 w-full" />
                 </div>
               ) : offers.length === 0 ? (
-                <p className="flex items-center gap-2 px-3.5 py-3 text-xs text-faint">
+                <p className="flex items-center gap-2 px-4 pb-3 text-xs text-faint">
                   <CircleCheck className="size-3.5" />
                   {t("settings.storage.nothingToClean")}
                 </p>
               ) : (
                 <>
                   {locked && (
-                    <p className="px-3.5 py-2 text-2xs leading-snug text-warning">
+                    <p className="px-4 py-2 text-xs leading-snug text-warning">
                       {t("settings.storage.busy")}
                     </p>
                   )}
@@ -460,7 +434,7 @@ export function StorageSection({
                         type="button"
                         disabled={busy !== null || locked}
                         onClick={() => setPending(offer.action)}
-                        className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left transition-colors hover:bg-row-hover disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex h-11 w-full items-center gap-2.5 px-4 text-left transition-colors hover:bg-row-hover disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {busy === offer.action ? (
                           <Loader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
@@ -485,14 +459,14 @@ export function StorageSection({
                             </span>
                           </Hint>
                           {offer.count > 0 && (
-                            <span className="block text-2xs whitespace-nowrap text-faint">
+                            <span className="block text-xs whitespace-nowrap text-faint">
                               {t("settings.storage.offerCount", {
                                 count: offer.count,
                               })}
                             </span>
                           )}
                         </span>
-                        <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+                        <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-muted-foreground">
                           {bytes(offer.size)}
                         </span>
                       </button>
@@ -501,7 +475,7 @@ export function StorageSection({
                 </>
               )}
               {!isLoading && (data?.dedupe?.saved ?? 0) > 0 && (
-                <p className="flex items-center gap-2 px-3.5 py-2 text-2xs text-faint">
+                <p className="flex items-center gap-2 px-4 py-2 text-xs text-faint">
                   <Link2 className="size-3.5 shrink-0" />
                   {t("settings.storage.dedupeSaved", {
                     size: bytes(data?.dedupe?.saved ?? 0),
@@ -512,22 +486,18 @@ export function StorageSection({
           )}
 
           {showUsage && !isLoading && versions.entries.length > 0 && (
-            <SettingsGroup
-              title={t("settings.storage.byVersion")}
-              hint={t("settings.storage.byVersionHint")}
-            >
+            <SettingsGroup title={t("settings.storage.byVersion")}>
               {versions.entries.map((version) => {
                 const key = instanceByFolder.get(version.name);
                 const body = (
                   <>
                     <div className="flex items-center gap-2">
-                      <Package className="size-3 shrink-0 text-faint" />
                       <Hint content={version.name} variant="text" truncatedOnly>
-                        <span className="min-w-0 flex-1 truncate text-xs text-foreground">
+                        <span className="min-w-0 flex-1 truncate text-sm text-foreground">
                           {version.name}
                         </span>
                       </Hint>
-                      <span className="shrink-0 font-mono text-2xs tabular-nums text-muted-foreground">
+                      <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-muted-foreground">
                         {bytes(version.size)}
                       </span>
                       {key && (
@@ -548,18 +518,18 @@ export function StorageSection({
                     key={version.name}
                     type="button"
                     onClick={() => navigate({ name: "instance", id: key })}
-                    className="block w-full px-3.5 py-1.5 text-left transition-colors hover:bg-row-hover"
+                    className="block w-full px-4 py-2 text-left transition-colors hover:bg-row-hover"
                   >
                     {body}
                   </button>
                 ) : (
-                  <div key={version.name} className="px-3.5 py-1.5">
+                  <div key={version.name} className="px-4 py-2">
                     {body}
                   </div>
                 );
               })}
               {versions.rest > 0 && (
-                <p className="px-3.5 py-1.5 text-2xs text-faint">
+                <p className="px-4 py-2 text-xs text-faint">
                   {t("settings.storage.restCount", { count: versions.rest })}
                 </p>
               )}

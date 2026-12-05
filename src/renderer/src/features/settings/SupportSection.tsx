@@ -4,22 +4,18 @@ import { useTranslation } from "react-i18next";
 import {
   ChevronRight,
   Copy,
-  ExternalLink,
   FolderOpen,
   LifeBuoy,
   TriangleAlert,
-  Wifi,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { STATUS_URL } from "@/shared/config";
 import type {
   JournalStatus,
   SupportReportHistoryItem,
 } from "@/types/Journal";
 import type { TSettings } from "@/types/Settings";
 import { errorLogAtom } from "@renderer/stores/atoms";
-import { openConnectivityCheck } from "@renderer/features/install/installUi";
 import {
   formatReportBytes,
   openSupportReport,
@@ -27,14 +23,12 @@ import {
   supportRepliesAtom,
 } from "@renderer/features/support/supportReport";
 import { openErrorLog } from "@renderer/features/logs/openErrorLog";
-import { ErrorLogActions, ErrorLogView } from "@renderer/components/ErrorLog";
-import { navigate } from "@renderer/navigation/navigate";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { Hint } from "@renderer/components/Hint";
 import { formatRelative } from "@renderer/utilities/date";
-import { SettingRow, SettingsGroup, SubViewHeader } from "./SettingsPrimitives";
+import { SettingRow, SettingsGroup } from "./SettingsPrimitives";
 import type { SettingsEntryId } from "./catalog";
 
 const api = window.api;
@@ -44,7 +38,6 @@ const HISTORY_SHOWN = 5;
 
 export function SupportSection({
   settings,
-  view,
   visible,
   query,
   commit,
@@ -52,7 +45,6 @@ export function SupportSection({
   reset,
 }: {
   settings: TSettings;
-  view?: string;
   visible: (id: SettingsEntryId) => boolean;
   query: string;
   commit: (patch: Partial<TSettings>) => void;
@@ -93,57 +85,28 @@ export function SupportSection({
     }
   };
 
-  const copy = async (text: string) => {
-    await copyWithFeedback(text);
-  };
-
   const latestError = errorLog[0]?.time;
-  const errorLogDescription = latestError
-    ? t("settings.supportSection.errorLogCount", {
-        n: errorLog.length,
-        time: formatRelative(new Date(latestError)),
+  const verboseTime = verboseUntil
+    ? new Date(verboseUntil).toLocaleString(i18n.language, {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
       })
-    : t("settings.supportSection.errorLogEmpty");
-
-  if (view === "errors" && !query) {
-    return (
-      <div className="flex flex-col">
-        <SubViewHeader
-          parent={t("settings.sections.support")}
-          title={t("errorLog.title")}
-          onBack={() => navigate({ name: "settings", section: "support" })}
-          aside={<ErrorLogActions />}
-        />
-        <ErrorLogView />
-      </div>
-    );
-  }
-
-  const verboseDescription = verboseUntil
-    ? t("settings.supportSection.verboseUntil", {
-        time: new Date(verboseUntil).toLocaleString(i18n.language, {
-          day: "2-digit",
-          month: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-      })
-    : t("settings.supportSection.verboseDescription");
+    : null;
 
   return (
-    <div className="flex flex-col gap-4">
+    <>
       {(visible("supportReport") ||
+        visible("errorLog") ||
         visible("verboseJournal") ||
         visible("devMode")) && (
-        <SettingsGroup
-          title={t("settings.supportSection.reportTitle")}
-          hint={t("settings.supportSection.reportHint")}
-        >
+        <SettingsGroup title={t("settings.sections.support")}>
           {visible("supportReport") && (
             <SettingRow
               entry="supportReport"
               title={t("settings.supportSection.send")}
-              description={t("settings.supportSection.sendDescription")}
+              hint={t("settings.supportSection.sendDescription")}
               query={query}
               control={
                 <Button
@@ -157,20 +120,81 @@ export function SupportSection({
               }
             />
           )}
+          {visible("errorLog") && (
+            <SettingRow
+              entry="errorLog"
+              title={t("errorLog.title")}
+              query={query}
+              control={
+                <span className="flex items-center gap-3">
+                  {latestError && (
+                    <span className="text-xs text-muted-foreground">
+                      {t("settings.supportSection.errorLogCount", {
+                        n: errorLog.length,
+                        time: formatRelative(new Date(latestError)),
+                      })}
+                    </span>
+                  )}
+                  <Button variant="ghost" size="sm" onClick={() => openErrorLog()}>
+                    {latestError && <TriangleAlert className="text-destructive" />}
+                    {t("settings.about.openLink")}
+                    <ChevronRight className="text-faint" />
+                  </Button>
+                </span>
+              }
+            />
+          )}
           {visible("verboseJournal") && (
             <SettingRow
               entry="verboseJournal"
               htmlFor="settings-verbose-journal"
               title={t("settings.supportSection.verbose")}
-              description={verboseDescription}
+              hint={t("settings.supportSection.verboseDescription")}
               query={query}
               control={
-                <Switch
-                  id="settings-verbose-journal"
-                  checked={verboseUntil !== null}
-                  disabled={isToggling || !status}
-                  onCheckedChange={(value) => void toggleVerbose(value)}
-                />
+                <span className="flex items-center gap-3">
+                  {verboseTime && (
+                    <span className="text-xs text-info">
+                      {t("settings.supportSection.verboseUntil", {
+                        time: verboseTime,
+                      })}
+                    </span>
+                  )}
+                  <Switch
+                    id="settings-verbose-journal"
+                    checked={verboseUntil !== null}
+                    disabled={isToggling || !status}
+                    onCheckedChange={(value) => void toggleVerbose(value)}
+                  />
+                </span>
+              }
+            />
+          )}
+          {visible("verboseJournal") && (
+            <SettingRow
+              entry="verboseJournal"
+              title={t("settings.supportSection.folder")}
+              query={query}
+              control={
+                <span className="flex items-center gap-3">
+                  {status && (
+                    <span className="text-xs tabular-nums text-muted-foreground">
+                      {t("settings.supportSection.folderDescription", {
+                        size: formatReportBytes(status.sizeBytes),
+                        files: status.files,
+                      })}
+                    </span>
+                  )}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    disabled={!status?.dir}
+                    onClick={() => void api.journal.openFolder()}
+                  >
+                    <FolderOpen className="size-3.5" />
+                    {t("settings.about.openLink")}
+                  </Button>
+                </span>
               }
             />
           )}
@@ -179,7 +203,7 @@ export function SupportSection({
               entry="devMode"
               htmlFor="settings-dev-mode"
               title={t("settings.devMode")}
-              description={t("settings.devModeDescription")}
+              hint={t("settings.devModeDescription")}
               query={query}
               changed={isChanged("devMode")}
               onReset={() => reset("devMode")}
@@ -192,57 +216,22 @@ export function SupportSection({
               }
             />
           )}
-          {visible("verboseJournal") && (
-            <SettingRow
-              entry="verboseJournal"
-              title={t("settings.supportSection.folder")}
-              description={
-                status
-                  ? t("settings.supportSection.folderDescription", {
-                      size: formatReportBytes(status.sizeBytes),
-                      files: status.files,
-                    })
-                  : t("settings.supportSection.folderDescriptionEmpty")
-              }
-              query={query}
-              control={
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={!status?.dir}
-                  onClick={() => void api.journal.openFolder()}
-                >
-                  <FolderOpen className="size-3.5" />
-                  {t("settings.about.openLink")}
-                </Button>
-              }
-            />
-          )}
         </SettingsGroup>
       )}
 
       {visible("supportReport") && replies && replies.length > 0 && (
-        <SettingsGroup entry="supportReport" title={t("settings.supportSection.repliesTitle")}>
+        <SettingsGroup
+          entry="supportReport"
+          title={t("settings.supportSection.repliesTitle")}
+        >
           {replies.slice(0, HISTORY_SHOWN).map((item) => (
-            <div key={item.code} className="grid min-w-0 gap-1.5 px-3.5 py-3">
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="font-mono text-sm tracking-wider text-foreground tabular-nums">
-                  {item.code}
-                </span>
-                <Hint
-                  content={[formatRelative(new Date(item.repliedAt)), item.instanceName]
-                    .filter(Boolean)
-                    .join(" · ")}
-                  variant="text"
-                  truncatedOnly
-                >
-                  <span className="min-w-0 flex-1 truncate text-xs text-faint">
-                    {[formatRelative(new Date(item.repliedAt)), item.instanceName]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </span>
-                </Hint>
-              </div>
+            <div key={item.code} className="grid min-w-0 gap-1.5 px-4 py-3">
+              <ReportLine
+                code={item.code}
+                meta={[formatRelative(new Date(item.repliedAt)), item.instanceName]
+                  .filter(Boolean)
+                  .join(" · ")}
+              />
               <p className="max-h-40 overflow-y-auto text-sm leading-relaxed break-words whitespace-pre-wrap text-muted-foreground">
                 {item.reply}
               </p>
@@ -252,35 +241,25 @@ export function SupportSection({
       )}
 
       {visible("supportReport") && history.length > 0 && (
-        <SettingsGroup entry="supportReport" title={t("settings.supportSection.historyTitle")}>
+        <SettingsGroup
+          entry="supportReport"
+          title={t("settings.supportSection.historyTitle")}
+        >
           {history.slice(0, HISTORY_SHOWN).map((item) => (
-            <div
-              key={item.code}
-              className="flex h-10 min-w-0 items-center gap-3 px-3.5"
-            >
-              <span className="font-mono text-sm tracking-wider text-foreground tabular-nums">
-                {item.code}
-              </span>
-              <Hint
-                content={[formatRelative(new Date(item.createdAt)), item.versionName]
+            <div key={item.code} className="flex h-10 min-w-0 items-center gap-3 px-4">
+              <ReportLine
+                code={item.code}
+                meta={[formatRelative(new Date(item.createdAt)), item.versionName]
                   .filter(Boolean)
                   .join(" · ")}
-                variant="text"
-                truncatedOnly
-              >
-                <span className="min-w-0 flex-1 truncate text-xs text-faint">
-                  {[formatRelative(new Date(item.createdAt)), item.versionName]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </span>
-              </Hint>
+              />
               <Hint content={t("common.copy")}>
                 <Button
                   variant="ghost"
                   size="icon-sm"
                   className="shrink-0 text-faint"
                   aria-label={t("common.copy")}
-                  onClick={() => void copy(item.code)}
+                  onClick={() => void copyWithFeedback(item.code)}
                 >
                   <Copy className="size-3.5" />
                 </Button>
@@ -289,70 +268,17 @@ export function SupportSection({
           ))}
         </SettingsGroup>
       )}
+    </>
+  );
+}
 
-      {(visible("errorLog") || visible("connectivityCheck")) && (
-        <SettingsGroup title={t("settings.about.supportTitle")}>
-          {visible("errorLog") && (
-            <SettingRow
-              entry="errorLog"
-              title={t("errorLog.title")}
-              description={errorLogDescription}
-              query={query}
-              control={
-                <Button variant="ghost" size="sm" onClick={() => openErrorLog()}>
-                  <TriangleAlert
-                    className={latestError ? "text-destructive" : "text-faint"}
-                  />
-                  {t("settings.about.openLink")}
-                  <ChevronRight className="text-faint" />
-                </Button>
-              }
-            />
-          )}
-          {visible("connectivityCheck") && (
-            <SettingRow
-              entry="connectivityCheck"
-              title={t("settings.connectivity.heading")}
-              description={t("settings.connectivity.description")}
-              query={query}
-              control={
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => openConnectivityCheck()}
-                >
-                  <Wifi className="size-3.5" />
-                  {t("taskCenter.checkConnection")}
-                </Button>
-              }
-            />
-          )}
-          {visible("connectivityCheck") && (
-            <SettingRow
-              entry="connectivityCheck"
-              title={t("settings.connectivity.statusPage")}
-              description={t("settings.about.statusDescription")}
-              query={query}
-              control={
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    void api.shell.openExternal(STATUS_URL).catch((error) =>
-                      showFailureToast(t("settings.about.openLinkFailed"), error, {
-                        channels: ["shell:openExternal"],
-                      }),
-                    )
-                  }
-                >
-                  <ExternalLink className="size-3.5" />
-                  {t("settings.about.openLink")}
-                </Button>
-              }
-            />
-          )}
-        </SettingsGroup>
-      )}
+function ReportLine({ code, meta }: { code: string; meta: string }) {
+  return (
+    <div className="flex min-w-0 flex-1 items-center gap-3">
+      <span className="shrink-0 font-mono text-sm text-foreground">{code}</span>
+      <Hint content={meta} variant="text" truncatedOnly>
+        <span className="min-w-0 flex-1 truncate text-xs text-faint">{meta}</span>
+      </Hint>
     </div>
   );
 }

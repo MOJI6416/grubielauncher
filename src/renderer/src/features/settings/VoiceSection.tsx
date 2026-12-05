@@ -77,7 +77,6 @@ export function VoiceSection({
         <SettingRow
           entry="voiceDevices"
           title={t("settings.voiceDevices")}
-          description={t("settings.voice.devicesDescription")}
           query={query}
         >
           <div className="grid grid-cols-2 gap-2">
@@ -102,7 +101,6 @@ export function VoiceSection({
           entry="voicePtt"
           htmlFor="settings-voice-ptt"
           title={t("settings.voicePtt")}
-          description={t("settings.voicePttDescription")}
           query={query}
           changed={isChanged("voicePtt")}
           onReset={() => reset("voicePtt")}
@@ -115,7 +113,7 @@ export function VoiceSection({
           }
         >
           {settings.voicePtt && (
-            <div className="flex items-center justify-between gap-3 rounded-lg bg-surface-2 px-2.5 py-2">
+            <div className="flex items-center justify-between gap-3 rounded-lg bg-surface-3/60 px-3 py-2">
               <span className="flex min-w-0 items-center gap-2 text-xs">
                 <Keyboard className="size-3.5 shrink-0 text-faint" />
                 <Hint
@@ -130,7 +128,7 @@ export function VoiceSection({
                   <span
                     className={
                       settings.voicePttBind
-                        ? "truncate font-mono text-foreground"
+                        ? "truncate text-foreground"
                         : "truncate text-warning"
                     }
                   >
@@ -161,7 +159,6 @@ export function VoiceSection({
           entry="voiceNoiseSuppression"
           htmlFor="settings-voice-rnnoise"
           title={t("settings.voiceNoiseSuppression")}
-          description={t("settings.voiceNoiseSuppressionDescription")}
           query={query}
           changed={isChanged("voiceNoiseSuppression")}
           onReset={() => reset("voiceNoiseSuppression")}
@@ -182,7 +179,7 @@ export function VoiceSection({
           entry="voiceGate"
           htmlFor="settings-voice-gate"
           title={t("settings.voiceGate")}
-          description={t("settings.voiceGateDescription")}
+          hint={t("settings.voiceGateDescription")}
           query={query}
           changed={isChanged("voiceGate")}
           onReset={() => reset("voiceGate")}
@@ -208,7 +205,7 @@ export function VoiceSection({
           entry="voiceOverlay"
           htmlFor="settings-voice-overlay"
           title={t("settings.voiceOverlay")}
-          description={t("settings.voiceOverlayDescription")}
+          hint={t("settings.voiceOverlayDescription")}
           query={query}
           changed={isChanged("voiceOverlay")}
           onReset={() => reset("voiceOverlay")}
@@ -241,7 +238,7 @@ export function VoiceSection({
           entry="voiceAutoGain"
           htmlFor="settings-voice-agc"
           title={t("settings.voiceAutoGain")}
-          description={t("settings.voiceAutoGainDescription")}
+          hint={t("settings.voiceAutoGainDescription")}
           query={query}
           changed={isChanged("voiceAutoGain")}
           onReset={() => reset("voiceAutoGain")}
@@ -260,7 +257,7 @@ export function VoiceSection({
           entry="voiceEchoCancellation"
           htmlFor="settings-voice-aec"
           title={t("settings.voiceEchoCancellation")}
-          description={t("settings.voiceEchoCancellationDescription")}
+          hint={t("settings.voiceEchoCancellationDescription")}
           query={query}
           changed={isChanged("voiceEchoCancellation")}
           onReset={() => reset("voiceEchoCancellation")}

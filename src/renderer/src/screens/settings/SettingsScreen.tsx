@@ -2,25 +2,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
-  AppWindow,
   Check,
-  Cpu,
-  Download,
-  HardDrive,
-  Headphones,
-  Info,
-  LifeBuoy,
+  ChevronRight,
   Loader2,
-  Paintbrush,
-  Palette,
-  PanelsTopLeft,
   RotateCcw,
   Search,
-  Shield,
-  Sparkles,
   TriangleAlert,
   X,
-  type IconComponent,
 } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -33,6 +21,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
+import { PageHeader } from "@renderer/components/layout/PageHeader";
 import { showUndoToast } from "@renderer/utilities/undoToast";
 import { navigate } from "@renderer/navigation/navigate";
 import { PLATFORM } from "@renderer/utilities/platform";
@@ -43,9 +32,10 @@ import {
   changedCountBySection,
   changedEntryIds,
   defaultsPatch,
+  entryDef,
   entrySection,
   isEntryAvailable,
-  isSettingsSection,
+  resolveSettingsSection,
   sectionEntryIds,
   type SettingsEntryId,
   type SettingsSectionId,
@@ -58,39 +48,24 @@ import { useSettingsWriter } from "@renderer/features/settings/useSettingsWriter
 import { useSystemFacts } from "@renderer/features/settings/useSystemFacts";
 import { GameSection } from "@renderer/features/settings/GameSection";
 import { DownloadsSection } from "@renderer/features/settings/DownloadsSection";
-import { InterfaceSection } from "@renderer/features/settings/InterfaceSection";
-import { LayoutSection } from "@renderer/features/settings/LayoutSection";
-import { ThemeSection } from "@renderer/features/settings/ThemeSection";
+import { AppearanceSection } from "@renderer/features/settings/AppearanceSection";
 import { VoiceSection } from "@renderer/features/settings/VoiceSection";
-import { SystemSection } from "@renderer/features/settings/SystemSection";
 import { PrivacySection } from "@renderer/features/settings/PrivacySection";
 import { StorageSection } from "@renderer/features/settings/StorageSection";
-import { AboutSection } from "@renderer/features/settings/AboutSection";
-import { SupportSection } from "@renderer/features/settings/SupportSection";
-import { AssistantSection } from "@renderer/features/settings/AssistantSection";
+import { LauncherSection } from "@renderer/features/settings/LauncherSection";
+import {
+  SettingRow,
+  SettingsGroup,
+} from "@renderer/features/settings/SettingsPrimitives";
 import {
   FLASH_MS,
   entrySelector,
   isFocusFresh,
+  openSettingsEntry,
   settingsFocusAtom,
 } from "@renderer/features/settings/settingsFocus";
 import { useSlidingIndicator } from "@renderer/utilities/useSlidingIndicator";
 import { SlidingIndicator } from "@renderer/components/SlidingIndicator";
-
-const SECTION_ICON: Record<SettingsSectionId, IconComponent> = {
-  game: Cpu,
-  downloads: Download,
-  interface: Palette,
-  themes: Paintbrush,
-  layout: PanelsTopLeft,
-  system: AppWindow,
-  voice: Headphones,
-  assistant: Sparkles,
-  privacy: Shield,
-  storage: HardDrive,
-  support: LifeBuoy,
-  about: Info,
-};
 
 export function SettingsScreen({
   section,
@@ -112,9 +87,13 @@ export function SettingsScreen({
   const contentRef = useRef<HTMLDivElement>(null);
   const [focus, setFocus] = useAtom(settingsFocusAtom);
 
-  const active: SettingsSectionId = isSettingsSection(section)
-    ? section
-    : "game";
+  const resolved = resolveSettingsSection(section);
+  const active: SettingsSectionId = resolved ?? "game";
+
+  useEffect(() => {
+    if (!section || section === active) return;
+    navigate({ name: "settings", section: active, view }, { replace: true });
+  }, [section, active, view]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -137,7 +116,6 @@ export function SettingsScreen({
         id: entry.id,
         section: entry.section,
         title: t(`settings.index.${entry.id}.title`),
-        description: t(`settings.index.${entry.id}.description`),
         keywords: t(`settings.index.${entry.id}.keywords`),
       })),
     [t],
@@ -155,6 +133,10 @@ export function SettingsScreen({
     [searchEntries, query],
   );
 
+  useEffect(() => {
+    if (changedIds.length === 0) setOnlyChanged(false);
+  }, [changedIds.length]);
+
   const isFiltering = query.trim().length > 0 || onlyChanged;
 
   const matchedIds = useMemo(() => {
@@ -162,10 +144,20 @@ export function SettingsScreen({
     return new Set([...result.matchedIds].filter((id) => changedSet.has(id)));
   }, [result.matchedIds, onlyChanged, changedSet]);
 
+  const linkMatches = useMemo(
+    () =>
+      query.trim()
+        ? [...matchedIds].filter((id) => entryDef(id)?.link)
+        : [],
+    [query, matchedIds],
+  );
+
   const visibleSections = useMemo(() => {
     if (!isFiltering) return SETTINGS_SECTIONS;
     const found = new Set(
-      [...matchedIds].map((id) => entrySection(id as SettingsEntryId)),
+      [...matchedIds]
+        .filter((id) => !entryDef(id)?.link)
+        .map((id) => entrySection(id)),
     );
     return SETTINGS_SECTIONS.filter((id) => found.has(id));
   }, [isFiltering, matchedIds]);
@@ -249,6 +241,11 @@ export function SettingsScreen({
     });
   };
 
+  const clearFilters = () => {
+    setQuery("");
+    setOnlyChanged(false);
+  };
+
   const sectionProps = {
     settings,
     commit: (patch: Parameters<typeof commit>[0]) => void commit(patch),
@@ -259,84 +256,82 @@ export function SettingsScreen({
   };
 
   const sectionHasVisibleRows = sectionEntryIds(active).some(visible);
+  const showEmpty = isFiltering && !sectionHasVisibleRows;
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3">
-      <header className="flex shrink-0 items-center gap-2">
-        <div className="relative w-72">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
-          <Input
-            ref={searchRef}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape" && query) {
-                event.stopPropagation();
-                setQuery("");
-              }
-            }}
-            placeholder={t("settings.search.placeholder")}
-            aria-label={t("settings.search.placeholder")}
-            className="h-8 pr-7 pl-8 text-sm"
-          />
-          {query && (
-            <Hint content={t("settings.search.clear")}>
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label={t("settings.search.clear")}
-                className="absolute top-1/2 right-2 flex size-4 -translate-y-1/2 items-center justify-center rounded text-faint hover:text-foreground"
+    <div className="flex h-full min-h-0 flex-col gap-4">
+      <PageHeader
+        title={t("settings.title")}
+        meta={<SaveIndicator status={status} />}
+        actions={
+          <>
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-pressed={onlyChanged}
+              disabled={changedIds.length === 0}
+              onClick={() => setOnlyChanged((value) => !value)}
+              className={cn(
+                "text-muted-foreground",
+                onlyChanged && "bg-row-selected text-foreground",
+              )}
+            >
+              <span className="size-1.5 rounded-full bg-info" />
+              {t("settings.onlyChanged")}
+              <span className="tabular-nums text-faint">
+                {changedIds.length}
+              </span>
+            </Button>
+            <Hint content={t("settings.resetAll")}>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="text-muted-foreground"
+                aria-label={t("settings.resetAll")}
+                disabled={changedIds.length === 0}
+                onClick={resetAll}
               >
-                <X className="size-3.5" />
-              </button>
+                <RotateCcw />
+              </Button>
             </Hint>
-          )}
-        </div>
+            <div className="relative w-64">
+              <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
+              <Input
+                ref={searchRef}
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape" && query) {
+                    event.stopPropagation();
+                    setQuery("");
+                  }
+                }}
+                placeholder={t("settings.search.placeholder")}
+                aria-label={t("settings.search.placeholder")}
+                className="h-8 pr-7 pl-8 text-sm"
+              />
+              {query && (
+                <Hint content={t("settings.search.clear")}>
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    aria-label={t("settings.search.clear")}
+                    className="absolute top-1/2 right-2 flex size-4 -translate-y-1/2 items-center justify-center rounded text-faint hover:text-foreground"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                </Hint>
+              )}
+            </div>
+          </>
+        }
+      />
 
-        <button
-          type="button"
-          onClick={() => setOnlyChanged((value) => !value)}
-          aria-pressed={onlyChanged}
-          disabled={changedIds.length === 0}
-          className={cn(
-            "flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-            onlyChanged
-              ? "border-primary/50 bg-primary-soft text-foreground"
-              : "border-border bg-surface-2 text-muted-foreground hover:text-foreground",
-          )}
-        >
-          <span className="size-1.5 rounded-full bg-info" />
-          {t("settings.onlyChanged")}
-          <span className="font-mono tabular-nums text-faint">
-            {changedIds.length}
-          </span>
-        </button>
-
-        {query.trim() && (
-          <span className="text-xs text-faint">
-            {t("settings.search.results", { value: matchedIds.size })}
-          </span>
-        )}
-
-        <div className="ml-auto flex items-center gap-2">
-          <SaveIndicator status={status} />
-          <Button
-            variant="ghost"
-            size="sm"
-            className="text-muted-foreground"
-            disabled={changedIds.length === 0}
-            onClick={resetAll}
-          >
-            <RotateCcw className="size-3.5" />
-            {t("settings.resetAll")}
-          </Button>
-        </div>
-      </header>
-
-      <div className="flex min-h-0 flex-1 gap-3">
+      <div className="flex min-h-0 flex-1 gap-6">
         <nav
           ref={sectionIndicator.containerRef}
-          className="relative flex w-48 shrink-0 flex-col gap-0.5 overflow-x-hidden overflow-y-auto rounded-xl border border-border bg-card p-2"
+          aria-label={t("settings.title")}
+          className="relative flex w-44 shrink-0 flex-col gap-0.5 overflow-x-hidden overflow-y-auto"
         >
           <SlidingIndicator
             indicator={sectionIndicator}
@@ -344,11 +339,11 @@ export function SettingsScreen({
             className="rounded-lg bg-row-selected"
           />
           {SETTINGS_SECTIONS.map((id) => {
-            const Icon = SECTION_ICON[id];
             const isDimmed = isFiltering && !visibleSections.includes(id);
             const count = isFiltering
               ? [...matchedIds].filter(
-                  (entry) => entrySection(entry as SettingsEntryId) === id,
+                  (entry) =>
+                    !entryDef(entry)?.link && entrySection(entry) === id,
                 ).length
               : changedCounts[id];
 
@@ -362,14 +357,13 @@ export function SettingsScreen({
                   navigate({ name: "settings", section: id }, { replace: true })
                 }
                 className={cn(
-                  "relative flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm transition-colors",
+                  "relative flex h-9 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors",
                   active === id
                     ? "text-foreground"
                     : "text-muted-foreground hover:bg-row-hover hover:text-foreground",
                   isDimmed && "opacity-35",
                 )}
               >
-                <Icon className="size-4 shrink-0 text-faint" />
                 <Hint
                   content={t(`settings.sections.${id}`)}
                   variant="text"
@@ -383,7 +377,7 @@ export function SettingsScreen({
                 {count > 0 && (
                   <span
                     className={cn(
-                      "shrink-0 font-mono text-3xs tabular-nums",
+                      "shrink-0 text-xs tabular-nums",
                       isFiltering ? "text-faint" : "text-info",
                     )}
                   >
@@ -393,60 +387,59 @@ export function SettingsScreen({
               </button>
             );
           })}
-
-          <p className="mt-auto border-t border-border px-1.5 pt-2.5 text-2xs leading-snug text-faint">
-            {t("settings.autosaveHint")}
-          </p>
         </nav>
 
         <div
           ref={contentRef}
-          className="min-h-0 min-w-0 flex-1 overflow-y-auto pr-1 pb-1"
+          className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto pr-1 pb-1"
         >
-          {!sectionHasVisibleRows && isFiltering ? (
-            <EmptySearch query={query} onClear={() => {
-              setQuery("");
-              setOnlyChanged(false);
-            }} />
+          {linkMatches.length > 0 && (
+            <SettingsGroup title={t("settings.search.elsewhere")}>
+              {linkMatches.map((id) => (
+                <SettingRow
+                  key={id}
+                  title={t(`settings.index.${id}.title`)}
+                  query={result.query}
+                  control={
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => openSettingsEntry(id)}
+                    >
+                      {t(`settings.links.${entryDef(id)?.link}`)}
+                      <ChevronRight className="text-faint" />
+                    </Button>
+                  }
+                />
+              ))}
+            </SettingsGroup>
+          )}
+
+          {showEmpty ? (
+            linkMatches.length === 0 && (
+              <EmptySearch query={query} onClear={clearFilters} />
+            )
           ) : (
             <>
               {active === "game" && (
                 <GameSection {...sectionProps} totalMemoryMb={totalMemoryMb} />
               )}
               {active === "downloads" && <DownloadsSection {...sectionProps} />}
-              {active === "interface" && <InterfaceSection {...sectionProps} />}
-              {active === "themes" && <ThemeSection {...sectionProps} view={view} />}
-              {active === "layout" && <LayoutSection {...sectionProps} />}
-              {active === "system" && <SystemSection {...sectionProps} />}
-              {active === "voice" && <VoiceSection {...sectionProps} />}
-              {active === "assistant" && (
-                <AssistantSection {...sectionProps} />
+              {active === "appearance" && (
+                <AppearanceSection {...sectionProps} view={view} />
               )}
+              {active === "voice" && <VoiceSection {...sectionProps} />}
               {active === "privacy" && <PrivacySection {...sectionProps} />}
               {active === "storage" && (
-                <StorageSection
-                  visible={visible}
-                  query={result.query}
-                />
+                <StorageSection visible={visible} query={result.query} />
               )}
-              {active === "support" && (
-                <SupportSection
-                  settings={settings}
+              {active === "launcher" && (
+                <LauncherSection
+                  {...sectionProps}
                   view={view}
-                  visible={visible}
-                  query={result.query}
-                  commit={sectionProps.commit}
-                  isChanged={isChanged}
-                  reset={reset}
-                />
-              )}
-              {active === "about" && (
-                <AboutSection
                   appVersion={appVersion}
                   totalMemoryMb={totalMemoryMb}
                   onShowWhatsNew={onShowWhatsNew}
-                  visible={visible}
-                  query={result.query}
                 />
               )}
             </>
@@ -493,7 +486,7 @@ function EmptySearch({
   const { t } = useTranslation();
 
   return (
-    <Empty className="h-full">
+    <Empty className="h-full rounded-xl bg-surface-2">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <Search />

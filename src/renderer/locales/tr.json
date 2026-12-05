@@ -1655,7 +1655,6 @@
     "memory": "Bellek ayırma",
     "optimizedJvm": "JVM optimizasyonu",
     "highPriority": "Yüksek oyun önceliği",
-    "highPriorityDescription": "Oyun işlemini normalin üzerinde öncelikle çalıştırır — yoğun bilgisayarlarda yardımcı olabilir",
     "saved": "Kaydedildi",
     "saveFailed": "Ayarlar kaydedilemedi",
     "language": "Arayüz dili",
@@ -1703,12 +1702,9 @@
     "aiLogAnalysis": "Çökme günlüklerini sormadan yapay zekâ analizine gönder",
     "aiLogAnalysisDescription": "Oyun çöktüğünde analiz penceresi temizlenmiş günlüğü (yollar, oyuncu adları ve belirteçler olmadan) hemen Grubie sunucusuna gönderir. Kapalıysa önce sorar.",
     "sounds": "Bildirim sesleri",
-    "soundsDescription": "Kurulum bitti, oyun çöktü ve arkadaş davetleri",
     "hideServerInRpc": "Sunucuyu Discord’da gizle",
-    "hideServerInRpcDescription": "Sunucu adresini Discord Rich Presence’ta göstermez",
     "discordGroup": "Discord",
     "discordActivity": "Etkinliği Discord’da göster",
-    "discordActivityDescription": "Discord profilinizdeki kart: başlatıcı veya kurulum, oyun süresi ve düğmeler",
     "discordPreview": {
       "label": "Kartınız Discord’da böyle görünür",
       "hidden": "Discord etkinliğinizi göstermiyor",
@@ -1726,6 +1722,8 @@
     },
     "sections": {
       "game": "Oyun",
+      "appearance": "Görünüm",
+      "launcher": "Başlatıcı",
       "interface": "Arayüz",
       "themes": "Temalar",
       "layout": "Yerleşim",
@@ -1733,7 +1731,6 @@
       "storage": "Depolama",
       "downloads": "İndirmeler",
       "privacy": "Gizlilik",
-      "about": "Hakkında",
       "system": "Başlangıç ve tepsi",
       "support": "Destek",
       "assistant": "Asistan"
@@ -1774,7 +1771,6 @@
       "openFolder": "Klasörü aç",
       "empty": "Henüz hiçbir şey kurulmadı",
       "byVersion": "Sürüme göre",
-      "byVersionHint": "ortak dosyalar hariç",
       "cleared": "~{{size}} boşaltıldı",
       "busy": "Kurulum veya oyun çalışırken temizlik yapılamaz",
       "actionFailed": "Temizlik başarısız",
@@ -1793,15 +1789,6 @@
         "backups": "Dünya yedekleri",
         "appData": "Uygulama önbelleği",
         "other": "Diğer"
-      },
-      "categoriesDesc": {
-        "versions": "Oyunlar, modlar, dünyalar, ekran görüntüleri",
-        "libraries": "Tüm sürümler arasında ortak",
-        "assets": "Dokular, sesler, diller · ortak",
-        "java": "Java ortamları",
-        "backups": "Geri yükleyebileceğiniz dünya kopyaları",
-        "appData": "Görsel ve motor önbelleği (Chromium)",
-        "other": "Ayarlar, hesaplar, günlükler, kısayollar"
       },
       "actionFailedHint": "Bazı dosyalar silinemedi: oyun tarafından kullanılıyor veya izinlerle korunuyor olabilirler.",
       "cleanupInstancesConfirmTitle": "Bozuk kurulum klasörleri geri dönüşüm kutusuna taşınsın mı?",
@@ -1826,8 +1813,6 @@
         "instances": "Bozuk kurulumları geri dönüşüm kutusuna taşı",
         "dedupe": "Kurulumlardaki aynı dosyaları birleştir"
       },
-      "scanning": "Klasör ölçülüyor…",
-      "rootHint": "başlatıcının indirdiği her şey",
       "cleanupInstancesConfirm": "Geri dönüşüm kutusuna taşı",
       "restCount_other": "ve {{count}} kurulum daha",
       "restCount_one": "ve {{count}} kurulum daha",
@@ -1837,7 +1822,6 @@
     "devModeDescription": "Her arayüz hatası için bir bildirim; kurulum menüsünde ayrıca göreli yollu çalıştırma komutu",
     "voiceMicTestErrorHint": "Mikrofona erişim yok. {{os}} izinlerini ve seçili cihazı kontrol edin.",
     "autoWorldBackup": "Otomatik dünya yedekleri",
-    "autoWorldBackupDescription": "Dünya değiştiyse oyun oturumundan sonra bir kopyasını kaydeder",
     "worldBackupKeep": "Saklanacak yedek",
     "worldBackupKeepDescription": "Her dünya için kaç otomatik yedek saklanacağı. Elle alınanlar asla silinmez.",
     "allowedPaths": {
@@ -1852,17 +1836,14 @@
     "onlyChanged": "Değiştirilenler",
     "resetOne": "Varsayılana sıfırla",
     "resetAll": "Tümünü sıfırla",
-    "autosaveHint": "Değişiklikler hemen uygulanır — kaydedilecek bir şey yok.",
     "search": {
       "placeholder": "Ayarlarda ara",
-      "results": "Bulunan: {{value}}",
       "empty": "“{{query}}” ile eşleşen bir şey yok",
-      "clear": "Aramayı temizle"
+      "clear": "Aramayı temizle",
+      "elsewhere": "Başka yerlerde"
     },
     "game": {
       "gb": "GB",
-      "defaultsNote": "yeni başlatmalar için varsayılanlar — bir kurulum bunları geçersiz kılabilir",
-      "memoryDescription": "Java’nın ne kadar RAM kullanabileceği. Fazlası da azı kadar kötüdür: sisteme de yer gerekir.",
       "presets": {
         "vanilla": "Vanilla",
         "light": "Hafif modlar",
@@ -1875,30 +1856,21 @@
         "critical": "Sisteme yalnızca {{free}} GB kalıyor. Oyun büyük olasılıkla açılmayacak.",
         "excessive": "12 GB’ın üzerinde çöp toplayıcı duraklamaları kısalmaz, uzar. Çoğu mod paketi 6–8 GB ile gayet iyi çalışır."
       },
-      "optimizedJvmDescription": "Aikar’ın çöp toplayıcı bayrakları. Daha az takılma, ancak tüm yığın belleği başlangıçta ayrılır.",
       "launchTitle": "Başlatma",
       "worldsTitle": "Dünyalar ve yedekler",
       "splitGame": "Oyun",
       "splitSystem": "Sistem",
       "overridesTitle": "Kendi ayarları olan kurulumlar",
-      "overridesHint": "yukarıdaki değerler onlara uygulanmaz",
       "overridesOther": "Java",
       "freeNow": "Şu anda yalnızca {{free}} GB boş; bu, oyuna ayrılan {{allocated}} GB'tan az. Diğer programları kapatın veya belleği azaltın.",
       "overridesMore_other": "{{count}} kurulum daha",
-      "overridesMore_one": "{{count}} kurulum daha"
+      "overridesMore_one": "{{count}} kurulum daha",
+      "duringGameTitle": "Oyun sırasında"
     },
     "downloads": {
       "mirrorUnknown": "Kaynak kontrol ediliyor…",
-      "mirrorUnknownHint": "Başlatıcıya şu anda hangi kaynağı kullanacağı soruluyor.",
       "sourceDescription": "Minecraft, Java ve yükleyici dosyalarının nereden geldiği. Ayna, resmî sunucuların engellendiği bölgeler için vardır.",
-      "sourceHints": {
-        "auto": "Resmî sunucular, yedek olarak ayna",
-        "official": "Yalnızca Mojang ve yükleyiciler",
-        "mirror": "Her zaman Grubie aynası üzerinden"
-      },
-      "limitDescription": "Paralel indirmeler. Modem zorlanıyorsa azaltın, hızlı bağlantıda artırın.",
       "routingTitle": "Her dosya nereden geliyor",
-      "routingHint": "mevcut kaynakla",
       "routeDirect": "Her zaman doğrudan",
       "routes": {
         "minecraft": "Minecraft, varlık dosyaları, kütüphaneler",
@@ -1909,16 +1881,12 @@
       },
       "contentTitle": "Modlar ve bağlantılar",
       "updateChannel": "Mod güncellemeleri",
-      "updateChannelDescription": "“Tümünü güncelle”nin önereceği sürümler. Snapshot kurulumları tüm sürümleri alır; bir kurulum güncelleme menüsünde kendi seçimini yapabilir.",
       "catalogLinks": "Modrinth ve CurseForge bağlantılarını Grubie’de aç",
       "catalogLinksDescription": "modrinth.com ve curseforge.com’daki “Install” düğmeleri Modrinth App veya CurseForge uygulaması yerine Grubie’yi açar.",
       "catalogLinksFailed": "Sistem bu bağlantıları Grubie’nin açmasına izin vermedi"
     },
     "interface": {
-      "languageDescription": "Hemen uygulanır, yeniden başlatma gerekmez",
       "groups": {
-        "effects": "Animasyonlar ve efektler",
-        "soundAndLogs": "Ses ve günlükler",
         "gamepad": "Oyun kumandası ve televizyon"
       },
       "uiScale": "Arayüz ölçeği",
@@ -1926,19 +1894,6 @@
       "uiScaleLimited": "{{value}} üzeri bu ekrana sığmıyor",
       "uiScaleToast": "Arayüz ölçeği: {{value}}",
       "logFontSize": "Günlüklerde metin boyutu",
-      "logFontSizeDescription": "Oyun günlükleri ve sunucu konsolu",
-      "instancesView": "Kurulum listesi",
-      "instancesViewDescription": "Oyna ekranındaki listenin nasıl sıralandığı ve düzenlendiği",
-      "viewList": "Liste",
-      "viewCompact": "Sıkı",
-      "viewGrid": "Izgara",
-      "sorts": {
-        "activity": "Etkinliğe göre",
-        "playtime": "Oynama süresine göre",
-        "name": "Ada göre",
-        "manual": "Kendi sıram"
-      },
-      "shortcutsHint": "başlatıcının her yerinde çalışır",
       "shortcutVoiceOff": "kapalı — Sesli sohbet bölümünden açın",
       "shortcutGroups": {
         "global": "Temel",
@@ -2010,18 +1965,14 @@
         }
       },
       "accent": "Vurgu rengi",
-      "accentDescription": "Oyna düğmesinin, seçimlerin ve etkin denetimlerin rengi. Mor, markanın rengidir.",
       "highContrast": "Yüksek kontrast",
-      "highContrastDescription": "İkincil metinler ve kenarlıklar daha parlak olur. Vurgu rengi değişmez.",
       "motion": "Animasyonlar",
-      "motionDescription": "Animasyonlar kapalıyken arayüz anında tepki verir ve oyun açıkken bilgisayarı daha az yorar.",
       "motionModes": {
         "system": "Sistemdeki gibi",
         "on": "Açık",
         "off": "Kapalı"
       },
       "sidebarCollapsed": "Daraltılmış kenar çubuğu",
-      "sidebarCollapsedDescription": "Yalnızca simgeler, içeriğe daha fazla yer",
       "soundVolume": "Ses düzeyi",
       "accents": {
         "violet": "Mor (marka)",
@@ -2031,22 +1982,13 @@
         "graphite": "Grafit"
       },
       "seasonalDecor": "Bayram süslemeleri",
-      "seasonalDecorDescription": "Özel günlerde temalı dokunuşlar: {{events}}.",
       "gamepad": "Oyun kumandasıyla kontrol",
       "gamepadDescription": "Yön tuşları veya sol çubuk odağı taşır, A basar, B geri döner, ☰ seçili kurulumu başlatır. Başlatıcı penceresi etkinken çalışır.",
       "bigMode": "Büyük mod",
-      "bigModeDescription": "Oyun kumandası, Steam Deck ve televizyon için tam ekran büyük kurulum kutucukları. Çıkmak için B, Esc veya alttaki düğme.",
       "bigModeOnStart": "Başlatıcı açılınca aç"
-    },
-    "voice": {
-      "devicesDescription": "Cihazlar görüşme paneliyle ortaktır. Katılmadan önce mikrofonu test edin."
-    },
-    "worlds": {
-      "hint": "yedekler kurulum klasörünün dışında tutulur"
     },
     "folders": {
       "title": "Klasörler",
-      "description": "başlatıcının her şeyi sakladığı yer",
       "launcher": "Başlatıcı",
       "minecraft": "Minecraft",
       "java": "Java",
@@ -2054,14 +1996,9 @@
     },
     "about": {
       "whatsNew": "Yenilikler",
-      "supportTitle": "Bir şey bozulursa",
-      "statusDescription": "Başlatıcı hizmetlerinin anlık erişilebilirliği",
       "communityTitle": "Topluluk",
-      "discordDescription": "Destek, hata bildirimleri ve sürüm duyuruları",
-      "donateDescription": "Sunucular, ayna ve alan adı bağışlarla karşılanıyor",
       "openLink": "Aç",
       "historyTitle": "Sürüm geçmişi",
-      "historyHint": "Önceki sürümlerde neler değişti",
       "historyCurrent": "Kurulu",
       "historyNoDetails": "Bu sürüm için değişiklik listesi yok.",
       "historyUnavailable": "Sürüm listesi şu anda kullanılamıyor — bağlantı geri gelince yüklenecek.",
@@ -2071,373 +2008,295 @@
     "index": {
       "memory": {
         "title": "Bellek ayırma",
-        "description": "Java’nın ne kadar RAM kullanabileceği",
-        "keywords": "ram xmx heap java bellek ayırma memory"
+        "keywords": "ram xmx heap java bellek ayırma memory java’nın kadar kullanabileceği"
       },
       "optimizedJvm": {
         "title": "JVM optimizasyonu",
-        "description": "Aikar’ın çöp toplayıcı bayrakları",
-        "keywords": "jvm gc aikar bayraklar flags lag takılma"
+        "keywords": "jvm gc aikar bayraklar flags lag takılma aikar’ın toplayıcı bayrakları"
       },
       "highPriority": {
         "title": "Yüksek oyun önceliği",
-        "description": "Oyunu normalin üzerinde işlem önceliğiyle çalıştır",
-        "keywords": "öncelik priority cpu işlemci işlem performans"
+        "keywords": "öncelik priority cpu işlemci işlem performans oyunu normalin üzerinde önceliğiyle çalıştır"
       },
       "downloadSource": {
         "title": "İndirme kaynağı",
-        "description": "Resmî sunucular veya Grubie aynası",
-        "keywords": "ayna mirror resmî mojang engel bölge proxy"
+        "keywords": "ayna mirror resmî mojang engel bölge proxy sunucular veya grubie aynası"
       },
       "downloadLimit": {
         "title": "İndirme sınırı",
-        "description": "Aynı anda kaç dosyanın indirileceği",
-        "keywords": "paralel iş parçacığı hız ağ sınır limit"
+        "keywords": "paralel iş parçacığı hız ağ sınır limit aynı anda dosyanın indirileceği"
       },
       "language": {
         "title": "Arayüz dili",
-        "description": "Arayüz dili. Yeni kurulumlar oyunu aynı dilde başlatır.",
-        "keywords": "dil language locale türkçe ingilizce rusça ukraynaca english русский українська deutsch español français polski português"
+        "keywords": "dil language locale türkçe ingilizce rusça ukraynaca english русский українська deutsch español français polski português yeni kurulumlar oyunu aynı dilde başlatır"
       },
       "theme": {
         "title": "Arayüz teması",
-        "description": "Hazır temalar veya kendi renkleriniz ve resminiz",
-        "keywords": "tema koyu açık oled arka plan resim duvar kağıdı renk görünüm"
+        "keywords": "tema koyu açık oled arka plan resim duvar kağıdı renk görünüm hazır temalar veya kendi renkleriniz resminiz"
       },
       "uiScale": {
         "title": "Arayüz ölçeği",
-        "description": "Daha büyük veya daha küçük metin ve düğmeler",
-        "keywords": "zoom ölçek boyut yazı tipi metin büyük küçük"
+        "keywords": "zoom ölçek boyut yazı tipi metin büyük küçük daha veya düğmeler"
       },
       "sounds": {
         "title": "Bildirim sesleri",
-        "description": "Kurulum bitti, çökme, arkadaş davetleri",
-        "keywords": "ses sound bildirim sessiz ses düzeyi"
+        "keywords": "ses sound bildirim sessiz ses düzeyi kurulum bitti çökme arkadaş davetleri"
       },
       "logFontSize": {
         "title": "Günlüklerde metin boyutu",
-        "description": "Oyun günlüklerinde ve sunucu konsolunda yazı tipi boyutu",
-        "keywords": "yazı tipi boyut günlük log konsol metin"
-      },
-      "instancesView": {
-        "title": "Kurulum listesi",
-        "description": "Oyna ekranında düzen ve sıralama",
-        "keywords": "ızgara liste sıralama düzen kütüphane"
+        "keywords": "yazı tipi boyut günlük log konsol metin oyun günlüklerinde sunucu konsolunda"
       },
       "voiceDevices": {
         "title": "Ses cihazları",
-        "description": "Mikrofon, hoparlörler ve seviye göstergesi",
-        "keywords": "mikrofon hoparlör kulaklık giriş çıkış cihaz"
+        "keywords": "mikrofon hoparlör kulaklık giriş çıkış cihaz hoparlörler seviye göstergesi"
       },
       "voicePtt": {
         "title": "Bas-konuş",
-        "description": "Mikrofon yalnızca tuş basılıyken açılır",
-        "keywords": "ptt bas konuş push to talk kısayol tuş telsiz"
+        "keywords": "ptt bas konuş push to talk kısayol tuş telsiz mikrofon yalnızca basılıyken açılır"
       },
       "voiceNoiseSuppression": {
         "title": "Gürültü engelleme (RNNoise)",
-        "description": "Yerleşik engellemenin üzerine RNNoise",
-        "keywords": "rnnoise gürültü engelleme klavye fan"
+        "keywords": "rnnoise gürültü engelleme klavye fan yerleşik engellemenin üzerine"
       },
       "voiceAutoGain": {
         "title": "Otomatik kazanç kontrolü",
-        "description": "Otomatik ses düzeyi",
         "keywords": "agc kazanç ses düzeyi cızırtı bozulma mikrofon"
       },
       "voiceEchoCancellation": {
         "title": "Yankı engelleme",
-        "description": "Hoparlör sesi mikrofona girmez",
-        "keywords": "yankı echo aec hoparlör kulaklık bozulma"
+        "keywords": "yankı echo aec hoparlör kulaklık bozulma sesi mikrofona girmez"
       },
       "voiceGate": {
         "title": "Giriş hassasiyeti",
-        "description": "Sesle etkinleşen mikrofon",
-        "keywords": "eşik hassasiyet etkinleştirme ses vad gürültü kapısı"
+        "keywords": "eşik hassasiyet etkinleştirme ses vad gürültü kapısı sesle etkinleşen mikrofon"
       },
       "voiceOverlay": {
         "title": "Oyun üzerinde kim konuşuyor",
-        "description": "Ekran köşesinde konuşanların adları",
-        "keywords": "kaplama overlay konuşma oyun ekran köşe köşe monitör ekran konum"
+        "keywords": "kaplama overlay konuşma oyun ekran köşe köşe monitör ekran konum köşesinde konuşanların adları"
       },
       "streamerMode": {
         "title": "Yayıncı modu",
-        "description": "Yayında adresleri, dünya kodlarını, kodları ve yolları gizle",
-        "keywords": "yayıncı yayın streamer obs twitch youtube gizlilik gizle adres seed kod"
+        "keywords": "yayıncı yayın streamer obs twitch youtube gizlilik gizle adres seed kod yayında adresleri dünya kodlarını kodları yolları"
       },
       "streamerModeAuto": {
         "title": "Yayıncı modunu otomatik aç",
-        "description": "OBS veya başka bir yayın uygulaması çalışırken",
-        "keywords": "yayıncı yayın obs streamlabs xsplit otomatik"
+        "keywords": "yayıncı yayın obs streamlabs xsplit otomatik veya başka uygulaması çalışırken"
       },
       "discordActivity": {
         "title": "Etkinliği Discord’da göster",
-        "description": "Discord profilinizdeki kart: başlatıcı veya kurulum, oyun süresi ve düğmeler",
-        "keywords": "discord rpc rich presence etkinlik durum kart gizlilik"
+        "keywords": "discord rpc rich presence etkinlik durum kart gizlilik profilinizdeki başlatıcı veya kurulum oyun süresi düğmeler"
       },
       "autoWorldBackup": {
         "title": "Otomatik dünya yedekleri",
-        "description": "Dünya değiştiyse oturumdan sonra bir kopya kaydedilir",
-        "keywords": "yedek backup dünya kayıt kopya geri yükle otomatik"
+        "keywords": "yedek backup dünya kayıt kopya geri yükle otomatik değiştiyse oturumdan sonra kaydedilir"
       },
       "worldBackupKeep": {
         "title": "Saklanacak yedek",
-        "description": "Her dünya için kaç otomatik kopya kalacağı",
-        "keywords": "yedek saklama tutma geçmiş sayı"
+        "keywords": "yedek saklama tutma geçmiş sayı dünya için otomatik kopya kalacağı"
       },
       "hideServerInRpc": {
         "title": "Sunucuyu Discord’da gizle",
-        "description": "Sunucu adresini Rich Presence’a koyma",
-        "keywords": "discord rpc rich presence gizlilik sunucu gizle"
+        "keywords": "discord rpc rich presence gizlilik sunucu gizle adresini presence’a koyma"
       },
       "crashTelemetry": {
         "title": "Çökme teşhisleri",
-        "description": "Teşhis kodu ve hata satırı, kullanıcı adı ve günlük olmadan",
-        "keywords": "telemetri çökme teşhis analiz gizlilik istatistik"
+        "keywords": "telemetri çökme teşhis analiz gizlilik istatistik kodu hata satırı kullanıcı günlük olmadan"
       },
       "usageStats": {
         "title": "Özellik sayaçları",
-        "description": "Özellik kullanımının anonim sayaçları",
-        "keywords": "istatistik telemetri analiz gizlilik özellikler sayaçlar kullanım"
+        "keywords": "istatistik telemetri analiz gizlilik özellikler sayaçlar kullanım kullanımının anonim"
       },
       "packAnalytics": {
         "title": "Mod paketi yazarları için istatistik",
-        "description": "Topluluk mod paketlerindeki oynama süresi ve çökmeler, yazarları için",
-        "keywords": "istatistik analiz gizlilik mod paketi yazar süre çökmeler"
+        "keywords": "istatistik analiz gizlilik mod paketi yazar süre çökmeler topluluk paketlerindeki oynama süresi"
       },
       "aiLogAnalysis": {
         "title": "Çökme günlüklerini sormadan yapay zekâ analizine gönder",
-        "description": "Çökme günlükleri onay olmadan yapay zekâ analizine gider",
-        "keywords": "yapay zeka ai analiz çökme günlük log otomatik gönder sunucu onay"
+        "keywords": "yapay zeka ai analiz çökme günlük log otomatik gönder sunucu onay günlükleri olmadan gider"
       },
       "devMode": {
         "title": "Hataları göster",
-        "description": "Her arayüz hatası için bir bildirim",
-        "keywords": "hatalar hata ayıklama debug geliştirici geliştirici modu komut"
+        "keywords": "hatalar hata ayıklama debug geliştirici geliştirici modu komut arayüz hatası için bildirim"
       },
       "allowedPaths": {
         "title": "İzin verdiğiniz klasörler ve dosyalar",
-        "description": "Başlatıcının okuyup yazabileceği harici yollar",
-        "keywords": "izinler erişim klasör yol iptal güvenlik izin"
+        "keywords": "izinler erişim klasör yol iptal güvenlik izin başlatıcının okuyup yazabileceği harici yollar"
       },
       "storageUsage": {
         "title": "Disk kullanımı",
-        "description": "Başlatıcı klasörü nelerden oluşuyor",
-        "keywords": "disk boyut alan kullanım depolama"
+        "keywords": "disk boyut alan kullanım depolama başlatıcı klasörü nelerden oluşuyor"
       },
       "storageCleanup": {
         "title": "Yer aç",
-        "description": "Önbellek, kullanılmayan Java, sahipsiz dosyalar",
-        "keywords": "temizle önbellek cache sil boş alan temizlik"
+        "keywords": "temizle önbellek cache sil boş alan temizlik kullanılmayan java sahipsiz dosyalar"
       },
       "folders": {
         "title": "Klasörler",
-        "description": "Başlatıcı, Minecraft ve Java konumları",
-        "keywords": "klasör yol dizin aç gezgin finder"
+        "keywords": "klasör yol dizin aç gezgin finder başlatıcı minecraft java konumları"
       },
       "links": {
         "title": "Topluluk ve destek",
-        "description": "Discord ve bağışlar",
-        "keywords": "discord bağış destek bağlantı topluluk"
+        "keywords": "discord bağış destek bağlantı topluluk bağışlar"
       },
       "releaseHistory": {
         "title": "Sürüm geçmişi",
-        "description": "Yayımlanan başlatıcı sürümlerinin değişiklik listeleri",
-        "keywords": "değişiklik günlüğü changelog sürüm geçmiş güncelleme yenilikler"
+        "keywords": "değişiklik günlüğü changelog sürüm geçmiş güncelleme yenilikler yayımlanan başlatıcı sürümlerinin listeleri"
       },
       "mirrorRouting": {
         "title": "Her dosya nereden geliyor",
-        "description": "Hangi sunucular aynadan geçiyor, hangileri asla geçmiyor",
-        "keywords": "ayna mirror rota sunucu cdn kaynak trafik"
+        "keywords": "ayna mirror rota sunucu cdn kaynak trafik hangi sunucular aynadan geçiyor hangileri asla geçmiyor"
       },
       "shortcuts": {
         "title": "Klavye kısayolları",
-        "description": "Komut paleti, gezinme, arama",
-        "keywords": "klavye kısayol tuş ctrl alt"
+        "keywords": "klavye kısayol tuş ctrl alt komut paleti gezinme arama"
       },
       "agentChatSync": {
         "title": "Asistan sohbetlerini eşitle",
-        "description": "Asistan geçmişi bu bilgisayarın dışına çıkar",
-        "keywords": "asistan yapay zeka ai sohbet eşitleme geçmiş bulut hesap gizlilik"
+        "keywords": "asistan yapay zeka ai sohbet eşitleme geçmiş bulut hesap gizlilik geçmişi bilgisayarın dışına çıkar"
       },
       "accountSync": {
         "title": "Grubie hesabıyla eşitle",
-        "description": "Temalar, skinler ve ayarlar başka bir bilgisayarda da sizinle",
-        "keywords": "eşitleme hesap bulut tema skin gardırop ayarlar başka bilgisayar"
+        "keywords": "eşitleme hesap bulut tema skin gardırop ayarlar başka bilgisayar temalar skinler bilgisayarda sizinle"
       },
       "accent": {
         "title": "Vurgu rengi",
-        "description": "Düğmelerin ve seçimlerin rengi",
-        "keywords": "renk tema vurgu özelleştir görünüm palet"
+        "keywords": "renk tema vurgu özelleştir görünüm palet düğmelerin seçimlerin"
       },
       "highContrast": {
         "title": "Yüksek kontrast",
-        "description": "Daha parlak metin ve kenarlıklar",
-        "keywords": "kontrast erişilebilirlik okunabilirlik parlaklık metin kenarlık"
+        "keywords": "kontrast erişilebilirlik okunabilirlik parlaklık metin kenarlık daha parlak kenarlıklar"
       },
       "motion": {
         "title": "Animasyonlar",
-        "description": "Sistemdeki gibi, açık veya kapalı",
-        "keywords": "animasyon hareket geçiş efekt kapat akıcılık"
+        "keywords": "animasyon hareket geçiş efekt kapat akıcılık sistemdeki gibi açık veya kapalı"
       },
       "seasonalDecor": {
         "title": "Bayram süslemeleri",
-        "description": "Cadılar Bayramı ve yılbaşında başlatıcı penceresi süslemeleri",
-        "keywords": "cadılar bayramı halloween bayram sezon etkinlik tema süsleme balkabağı yarasa yılbaşı noel"
+        "keywords": "cadılar bayramı halloween bayram sezon etkinlik tema süsleme balkabağı yarasa yılbaşı noel yılbaşında başlatıcı penceresi"
       },
       "sidebarCollapsed": {
         "title": "Daraltılmış kenar çubuğu",
-        "description": "Kenar panelinde yalnızca simgeler",
-        "keywords": "kenar çubuğu panel daralt sıkı simge dar"
+        "keywords": "kenar çubuğu panel daralt sıkı simge dar panelinde yalnızca simgeler"
       },
       "layoutPresets": {
         "title": "Hazır setler",
-        "description": "Standart, sıkı veya sade yerleşim",
-        "keywords": "set ön ayar yerleşim sıkı sade standart hızlı"
+        "keywords": "set ön ayar yerleşim sıkı sade standart hızlı veya"
       },
       "layoutCustomize": {
         "title": "Arayüzü özelleştir",
-        "description": "Doğrudan ekranda sürükle ve gizle",
-        "keywords": "yerleşim özelleştir düzenle sürükle gizle sıra arayüz"
+        "keywords": "yerleşim özelleştir düzenle sürükle gizle sıra arayüz doğrudan ekranda"
       },
       "layoutSidebar": {
         "title": "Kenar çubuğu öğeleri",
-        "description": "Öğeleri gizle ve yeniden sırala",
-        "keywords": "kenar çubuğu menü öğe sıra gizle kişiler haberler kurulumlar"
+        "keywords": "kenar çubuğu menü öğe sıra gizle kişiler haberler kurulumlar yeniden sırala"
       },
       "layoutHome": {
         "title": "Kurulum kartı",
-        "description": "Kurulum listesinin üstünde",
-        "keywords": "ana ekran oyna kart hero gizle"
+        "keywords": "ana ekran oyna kart hero gizle listesinin üstünde"
       },
       "layoutInstanceTab": {
         "title": "Açılışta sekme",
-        "description": "Kurulumun hangi sekmesi önce açılır",
-        "keywords": "kurulum sekme varsayılan genel bakış içerik aç"
+        "keywords": "kurulum sekme varsayılan genel bakış içerik aç kurulumun hangi sekmesi önce açılır"
       },
       "layoutTabs": {
         "title": "Kurulum sekmeleri",
-        "description": "Az kullanılan sekmeleri gizle",
-        "keywords": "sekmeler kurulum gizle günlük istatistik yapılandırma dünya sunucu"
+        "keywords": "sekmeler kurulum gizle günlük istatistik yapılandırma dünya sunucu kullanılan"
       },
       "layoutOverview": {
         "title": "Genel bakış kartları",
-        "description": "Ekran görüntüsü, not veya oturumları gizle",
-        "keywords": "genel bakış kart ekran görüntüsü not oturum gizle"
+        "keywords": "genel bakış kart ekran görüntüsü not oturum gizle veya oturumları"
       },
       "closeToTray": {
         "title": "Pencere kapatılırken",
-        "description": "Sor, tepsiye küçült veya çık",
-        "keywords": "tepsi kapat arka plan küçült arama çıkış sor"
+        "keywords": "tepsi kapat arka plan küçült arama çıkış sor tepsiye veya"
       },
       "startScreen": {
         "title": "Açılış ekranı",
-        "description": "Başlatıcı açıldığında ne gösterilsin",
-        "keywords": "başlangıç açılış ekran aç başlatıcı"
+        "keywords": "başlangıç açılış ekran aç başlatıcı açıldığında gösterilsin"
       },
       "gameWindow": {
         "title": "Oyun başladığında",
-        "description": "Küçült, tepsiye gizle veya başlatıcıyı açık bırak",
-        "keywords": "oyun başlat pencere küçült tepsi gizle geri getir"
+        "keywords": "oyun başlat pencere küçült tepsi gizle geri getir tepsiye veya başlatıcıyı açık bırak"
       },
       "launchAtLogin": {
         "title": "Sistemle başlat",
-        "description": "Oturum açtığınızda başlatıcıyı tepside başlat",
-        "keywords": "otomatik başlatma başlangıç oturum windows sistem tepsi"
+        "keywords": "otomatik başlatma başlangıç oturum windows sistem tepsi açtığınızda başlatıcıyı tepside"
       },
       "dataLocation": {
         "title": "Veri klasörü",
-        "description": "Başlatıcı verilerini başka bir sürücüye taşı",
-        "keywords": "klasör yol sürücü disk taşı veri konum alan"
+        "keywords": "klasör yol sürücü disk taşı veri konum alan başlatıcı verilerini başka sürücüye"
       },
       "supportReport": {
         "title": "Desteğe rapor gönder",
-        "description": "Başlatıcı kaydını ve oyun günlüklerini toplayıp destek için bir kod alın",
-        "keywords": "destek rapor hata sorun günlük kayıt kod yardım tanılama"
+        "keywords": "destek rapor hata sorun günlük kayıt kod yardım tanılama başlatıcı kaydını oyun günlüklerini toplayıp için alın"
       },
       "verboseJournal": {
         "title": "Ayrıntılı kayıt",
-        "description": "24 saat boyunca daha fazla ayrıntı kaydet ve kayıt klasörünü aç",
-        "keywords": "kayıt günlük log ayrıntılı hata ayıklama klasör tanılama"
+        "keywords": "kayıt günlük log ayrıntılı hata ayıklama klasör tanılama saat boyunca daha fazla ayrıntı kaydet klasörünü"
       },
       "java": {
         "title": "Java",
-        "description": "Oyunları hangi Java çalıştırıyor: kendinizinki mi, başlatıcınınki mi",
-        "keywords": "java jdk jre yol javaw zulu graalvm temurin corretto liberica sürüm ortam"
+        "keywords": "java jdk jre yol javaw zulu graalvm temurin corretto liberica sürüm ortam oyunları hangi çalıştırıyor kendinizinki başlatıcınınki"
       },
       "gpuPreference": {
         "title": "Ekran kartı",
-        "description": "Oyunu harici veya dahili ekran kartında başlatma",
-        "keywords": "ekran kartı gpu dizüstü nvidia amd harici dahili prime fps"
+        "keywords": "ekran kartı gpu dizüstü nvidia amd harici dahili prime fps oyunu veya kartında başlatma"
       },
       "linuxTools": {
         "title": "GameMode ve MangoHud",
-        "description": "Linux'ta performans modu ve FPS katmanı",
-        "keywords": "linux gamemode mangohud katman fps performans"
+        "keywords": "linux gamemode mangohud katman fps performans linux'ta modu katmanı"
       },
       "wrapperCommand": {
         "title": "Sarmalayıcı komut",
-        "description": "Oyunu Linux'ta başka bir program üzerinden başlatma",
-        "keywords": "linux sarmalayıcı wrapper prime-run gamescope komut"
+        "keywords": "linux sarmalayıcı wrapper prime-run gamescope komut oyunu linux'ta başka program üzerinden başlatma"
       },
       "launchEnv": {
         "title": "Ortam değişkenleri",
-        "description": "Linux'ta oyun süreci için ek değişkenler",
-        "keywords": "linux ortam değişkenleri env"
+        "keywords": "linux ortam değişkenleri env linux'ta oyun süreci için değişkenler"
       },
       "launchHooks": {
         "title": "Oyundan önce ve sonra komutlar",
-        "description": "Linux'ta başlatmadan önce ve çıkıştan sonra kabuk komutları",
-        "keywords": "linux hook başlatmadan önce çıkıştan sonra betik komut"
+        "keywords": "linux hook başlatmadan önce çıkıştan sonra betik komut linux'ta kabuk komutları"
       },
       "sharedGameSettings": {
         "title": "Ortak oyun ayarları",
-        "description": "Her kurulumda aynı tuşlar, grafikler, sunucular ve kaynak paketleri",
-        "keywords": "options.txt kontroller tuşlar grafik ses sunucular kaynak paketleri hızlı erişim komutlar profil şablon senkronizasyon ortak"
+        "keywords": "options.txt kontroller tuşlar grafik ses sunucular kaynak paketleri hızlı erişim komutlar profil şablon senkronizasyon ortak kurulumda aynı grafikler"
       },
       "directConnect": {
         "title": "Doğrudan bağlantı (P2P)",
-        "description": "Arkadaşlarınızla Grubie sunucusunu atlayarak doğrudan oynayın",
-        "keywords": "p2p doğrudan bağlantı birlikte oyna ping ip webrtc röle"
+        "keywords": "p2p doğrudan bağlantı birlikte oyna ping ip webrtc röle arkadaşlarınızla grubie sunucusunu atlayarak oynayın"
       },
       "modUpdateChannel": {
         "title": "Mod güncellemeleri",
-        "description": "Yalnızca kararlı, beta veya alfa ile",
-        "keywords": "kanal beta alfa kararlı tümünü güncelle modlar"
+        "keywords": "kanal beta alfa kararlı tümünü güncelle modlar yalnızca veya"
       },
       "catalogLinks": {
         "title": "Modrinth ve CurseForge bağlantıları",
-        "description": "Mod sitelerindeki Install düğmeleri Grubie’yi açar",
-        "keywords": "protokol modrinth:// curseforge:// yükle düğmesi tarayıcı"
+        "keywords": "protokol modrinth:// curseforge:// yükle düğmesi tarayıcı sitelerindeki install düğmeleri grubie’yi açar"
       },
       "agentProviders": {
         "title": "Yapay zekâ sağlayıcıları ve API anahtarları",
-        "description": "Asistanın kullandığı model ve kendi anahtarlarınız",
-        "keywords": "asistan yapay zeka ai sağlayıcı api anahtar token model openai anthropic openrouter adres"
+        "keywords": "asistan yapay zeka ai sağlayıcı api anahtar token model openai anthropic openrouter adres asistanın kullandığı kendi anahtarlarınız"
       },
       "overlayToasts": {
         "title": "Oyun üstünde bildirimler",
-        "description": "Kaplama köşesinde mesajlar ve davetler",
-        "keywords": "kaplama overlay bildirim davet mesaj arama tuş kabul oyun"
+        "keywords": "kaplama overlay bildirim davet mesaj arama tuş kabul oyun köşesinde mesajlar davetler"
       },
       "errorLog": {
         "title": "Hata günlüğü",
-        "description": "Başlatıcının takıldığı yerler: indirmeler, dosyalar ve hizmetler",
-        "keywords": "hata günlük arıza sorun tanılama"
+        "keywords": "hata günlük arıza sorun tanılama başlatıcının takıldığı yerler indirmeler dosyalar hizmetler"
       },
       "connectivityCheck": {
         "title": "Bağlantıyı kontrol et",
-        "description": "Başlatıcı sunucularına, Mojang’a, aynaya ve mod sitelerine erişim, hizmet durumu",
-        "keywords": "bağlantı ağ internet ayna kontrol durum hizmetler"
+        "keywords": "bağlantı ağ internet ayna kontrol durum hizmetler başlatıcı sunucularına mojang’a aynaya sitelerine erişim hizmet durumu"
       },
       "gamepad": {
         "title": "Oyun kumandasıyla kontrol",
-        "description": "Başlatıcıda oyun kumandasıyla gezinme ve kurulum başlatma",
-        "keywords": "oyun kumandası gamepad joystick xbox playstation dualsense steam deck"
+        "keywords": "oyun kumandası gamepad joystick xbox playstation dualsense steam deck başlatıcıda gezinme kurulum başlatma"
       },
       "bigMode": {
         "title": "Büyük mod",
-        "description": "Televizyon ve Steam Deck için büyük kurulum kutucukları",
-        "keywords": "büyük mod televizyon tv steam deck big picture tam ekran koltuk"
+        "keywords": "büyük mod televizyon tv steam deck big picture tam ekran koltuk için kurulum kutucukları"
       }
     },
     "voicePttCaptureTimeout": "Hiçbir tuşa basılmadı — kısayol değişmedi.",
@@ -2455,7 +2314,6 @@
         "quit": "Çıkış yap"
       },
       "startScreen": "Açılış ekranı",
-      "startScreenDescription": "Başlatıcı açıldığında ne gösterilsin",
       "startScreens": {
         "home": "“Oyna”",
         "lastInstance": "Son oynanan kurulum",
@@ -2463,7 +2321,6 @@
         "news": "Haberler"
       },
       "gameWindow": "Oyun başladığında",
-      "gameWindowDescription": "Oyun penceresi açıldığında başlatıcı penceresine ne olsun",
       "gameWindowModes": {
         "minimize": "Simge durumuna küçült",
         "tray": "Tepsiye gizle",
@@ -2471,13 +2328,11 @@
       },
       "restoreAfterGame": "Oyun kapanınca başlatıcıyı geri getir",
       "launchAtLogin": "Sistemle başlat",
-      "launchAtLoginDescription": "Başlatıcı pencere açmadan doğrudan tepside başlar — arkadaşlar sizi çevrim içi görür ve arayabilir.",
       "launchAtLoginUnsupported": "Başlatıcının kurulu sürümünde kullanılabilir.",
       "launchAtLoginFailed": "Başlangıç ayarı değiştirilemedi"
     },
     "dataLocation": {
       "title": "Veri klasörü",
-      "description": "Sürümler, Java, modlar, dünyalar ve ayarlar. Başka bir sürücüye taşıyabilirsiniz.",
       "default": "varsayılan",
       "move": "Taşı…",
       "checking": "Kontrol ediliyor…",
@@ -2495,8 +2350,6 @@
       "adoptQuestion": "Bu klasördeki verilere geçilsin mi?"
     },
     "supportSection": {
-      "reportTitle": "Destek için rapor",
-      "reportHint": "Başlatıcı arka planda yaptıklarını kaydeder",
       "send": "Rapor gönder",
       "sendDescription": "Başlatıcı kaydını, oyun günlüklerini ve sistem ayrıntılarını toplar, yükler ve size destek için kısa bir kod verir",
       "sendAction": "Gönder",
@@ -2505,28 +2358,22 @@
       "verboseUntil": "{{time}} saatine kadar açık — sorunu tekrarlayıp rapor gönderin",
       "folder": "Kayıt dosyaları",
       "folderDescription": "Dosyalar: {{files}} · bu bilgisayarda {{size}}",
-      "folderDescriptionEmpty": "Bu bilgisayarda saklanır",
       "historyTitle": "Gönderilen raporlar",
       "repliesTitle": "Destek yanıtları",
-      "errorLogCount": "Kayıt: {{n}} · sonuncusu {{time}}",
-      "errorLogEmpty": "Boş — başlatıcının takıldığı her şey burada görünür"
+      "errorLogCount": "Kayıt: {{n}} · sonuncusu {{time}}"
     },
     "resetAllDone": "Ayarlar varsayılana sıfırlandı",
     "directConnect": "Arkadaşlarla doğrudan bağlantı",
     "directConnectDescription": "“Birlikte oyna” sizinle arkadaşınız arasında Grubie sunucusunu atlayarak doğrudan gider, ping daha düşük olur. Arkadaşınız IP adresinizi öğrenir. Yayıncı modunda ve herkese açık dünyalarda kullanılmaz.",
-    "assistant": {
-      "providersTitle": "Sağlayıcılar ve anahtarlar",
-      "providersHint": "asistanda seçili olan yanıt verir",
-      "keysNote": "Anahtarlar bu bilgisayarda şifreli olarak kalır ve yalnızca sağlayıcının adresine gönderilir.",
-      "dataTitle": "Sohbetler ve çökme analizi"
-    },
     "overlayToasts": "Oyun üstünde bildirimler",
-    "overlayToastsDescription": "Oynarken mesajlar, davetler ve aramalar kaplama köşesinde görünür; daveti bir tuşla kabul edin. Özel tam ekranda çalışmaz",
     "overlayAcceptKey": "“Kabul et” tuşu",
     "portable": {
       "catalogLinks": "Taşınabilir sürüm kayıt defterine hiçbir şey yazmaz, bu yüzden sitelerdeki «Install» düğmeleri onu açamaz.",
       "dataLocation": "Taşınabilir sürüm verilerini programın yanındaki data klasöründe tutar. Taşımak için başlatıcı klasörünün tamamını taşıyın.",
       "gpu": "Taşınabilir sürüm kayıt defterine hiçbir şey yazmaz, bu yüzden oyun için ekran kartını Windows seçer."
+    },
+    "links": {
+      "agent": "Asistanı aç"
     }
   },
   "skinView": {
@@ -6966,7 +6813,6 @@
       "calendar": "Minecraft 26.1 ve sonrası"
     },
     "installedTitle": "Kurulu Java",
-    "installedDescription": "Başlatıcının kendi Java’sı, sistemde bulunanlar (JAVA_HOME, PATH, standart klasörler) ve sizin eklediğiniz",
     "rescan": "Yeniden ara",
     "add": "Java ekle…",
     "remove": "Listeden kaldır",
@@ -7036,7 +6882,6 @@
     "hideFromSidebar": "Gizle",
     "customize": "Arayüzü özelleştir",
     "customizeAction": "Özelleştir",
-    "customizeDescription": "Kenar çubuğu öğelerini doğrudan ekranda sürükleyin ve gereksizleri gizleyin",
     "editHint": "Öğeleri sürükleyin, göz gizler, Esc iptal eder",
     "moreSettings": "Diğer ayarlar",
     "reset": "Yerleşimi sıfırla",
@@ -7046,12 +6891,10 @@
     "nowHint": "İndirmeler, hatalar ve açık dünya",
     "groups": {
       "sidebar": "Kenar çubuğu",
-      "home": "“Oyna” ekranı",
       "instance": "Kurulum ekranı"
     },
     "sidebar": {
       "title": "Öğeler ve sıra",
-      "description": "“Oyna” ve “Ayarlar” gizlenemez",
       "now": "Şimdi"
     },
     "home": {
@@ -7059,11 +6902,8 @@
     },
     "instance": {
       "defaultTab": "Açılışta sekme",
-      "defaultTabDescription": "Kurulumda bu sekme yoksa “Genel bakış” açılır",
       "tabs": "Sekmeler",
-      "tabsDescription": "Gizli sekme yine de bağlantıdan veya menüden açılır",
-      "overview": "Genel bakış kartları",
-      "overviewDescription": "Diğer kartlar boşalan yeri kaplar"
+      "overview": "Genel bakış kartları"
     },
     "overview": {
       "screenshots": "Ekran görüntüleri",
@@ -7072,7 +6912,6 @@
     },
     "presets": {
       "title": "Hazır setler",
-      "description": "Hızlı bir başlangıç, sonra her şeyi değiştirebilirsiniz",
       "custom": "Şu an size ait bir yerleşim var: bir set onu değiştirir ama geri alınabilir",
       "applied": "“{{name}}” seti uygulandı",
       "undo": "Geri al",
@@ -7099,7 +6938,6 @@
   },
   "theme": {
     "title": "Arayüz teması",
-    "description": "Grubie, markanın koyu teması. Kendi renklerinizden ve bir resimden kendi temanızı oluşturabilirsiniz",
     "newTheme": "Yeni tema",
     "newName": "Temam",
     "copyName": "{{name}} kopyası",
@@ -7208,7 +7046,6 @@
       "publishedHint": "Durumunu tema galerisinde, “Yayınlarım” bölümünde görebilirsiniz",
       "search": "Tema ara",
       "modeLabel": "Temel",
-      "sortLabel": "Sıralama",
       "untitled": "Adsız",
       "unknownAuthor": "Bilinmeyen yazar",
       "withPicture": "Arka plan resimli",

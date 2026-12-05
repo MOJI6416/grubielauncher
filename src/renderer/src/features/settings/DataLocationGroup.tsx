@@ -33,7 +33,6 @@ export function DataLocationGroup({ query }: { query: string }) {
         <SettingRow
           entry="dataLocation"
           title={t("settings.dataLocation.title")}
-          description={t("settings.dataLocation.description")}
           lockedReason={
             info?.portable ? t("settings.portable.dataLocation") : undefined
           }
@@ -62,7 +61,7 @@ export function DataLocationGroup({ query }: { query: string }) {
               className="flex-1 text-xs text-faint"
             />
             {info?.portable ? null : info?.isDefault ? (
-              <span className="shrink-0 text-2xs text-faint">
+              <span className="shrink-0 text-xs text-faint">
                 {t("settings.dataLocation.default")}
               </span>
             ) : (

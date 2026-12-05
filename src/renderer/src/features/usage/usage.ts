@@ -4,6 +4,7 @@ import type { MessageBodyType } from "@/types/IMessage";
 import { isUsageFeature, type UsageFeature } from "@/shared/usageFeatures";
 import { settingsAtom } from "@renderer/stores/atoms";
 import { screenKey, routeKey, type Route } from "@renderer/navigation/routes";
+import { resolveSettingsSection } from "@renderer/features/settings/catalog";
 
 const SCREENS: Record<Route["name"], UsageFeature> = {
   home: "screen.home",
@@ -30,7 +31,7 @@ function subFeature(route: Route, instanceTab: string): string | null {
     case "profile":
       return `profile.${route.tab ?? "profile"}`;
     case "settings":
-      return `settings.${route.section ?? "game"}`;
+      return `settings.${resolveSettingsSection(route.section) ?? "game"}`;
     default:
       return null;
   }

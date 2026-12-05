@@ -27,10 +27,10 @@ function SourceChip({ source }: { source: JavaRuntimeInfo["source"] }) {
   return (
     <span
       className={cn(
-        "shrink-0 rounded-md border px-1.5 py-px text-3xs leading-4",
+        "shrink-0 rounded-lg px-1.5 py-px text-xs",
         source === "custom"
-          ? "border-border bg-surface-3 text-foreground"
-          : "border-border/70 text-faint",
+          ? "bg-surface-3 text-foreground"
+          : "text-faint",
       )}
     >
       {t(`java.source.${source}`)}
@@ -52,8 +52,8 @@ function RuntimeRow({
   const shownPath = redact.path(runtime.home);
 
   return (
-    <div className="flex h-9 items-center gap-2.5 px-2.5">
-      <span className="w-14 shrink-0 font-mono text-xs tabular-nums text-foreground">
+    <div className="flex h-10 items-center gap-3 px-4">
+      <span className="w-14 shrink-0 text-sm tabular-nums text-foreground">
         Java {runtime.major}
       </span>
       <Hint content={runtimeName(runtime)} variant="text" truncatedOnly>
@@ -64,7 +64,7 @@ function RuntimeRow({
       <Hint content={shownPath} variant="text" truncatedOnly>
         <span
           className={cn(
-            "min-w-0 flex-1 truncate font-mono text-3xs text-faint",
+            "min-w-0 flex-1 truncate font-mono text-xs text-faint",
             redact.active && "streamer-mask",
           )}
         >
@@ -72,11 +72,11 @@ function RuntimeRow({
         </span>
       </Hint>
       {runtime.missing ? (
-        <span className="shrink-0 text-2xs text-warning">
+        <span className="shrink-0 text-xs text-warning">
           {t("java.missing")}
         </span>
       ) : chosenFor !== null ? (
-        <span className="shrink-0 text-2xs text-success">
+        <span className="shrink-0 text-xs text-success">
           {t("java.chosenFor", { major: chosenFor })}
         </span>
       ) : null}
@@ -140,7 +140,7 @@ export function JavaSettingsGroup({ query }: { query: string }) {
           <SettingRow
             key={major}
             title={`Java ${major}`}
-            description={t(`java.range.${minecraftRangeKey(major)}`)}
+            hint={t(`java.range.${minecraftRangeKey(major)}`)}
             query={query}
             changed={Boolean(chosen)}
             onReset={() => void setDefault(major, null)}
@@ -165,7 +165,6 @@ export function JavaSettingsGroup({ query }: { query: string }) {
 
       <SettingRow
         title={t("java.installedTitle")}
-        description={t("java.installedDescription")}
         query={query}
         control={
           <div className="flex items-center gap-1.5">
@@ -194,14 +193,14 @@ export function JavaSettingsGroup({ query }: { query: string }) {
           </div>
         }
       >
-        <div className="divide-y divide-border/60 overflow-hidden rounded-lg border border-border bg-surface-2">
+        <div className="-mx-4 flex flex-col">
           {!list && scanning ? (
-            <p className="flex h-9 items-center gap-2 px-2.5 text-xs text-faint">
+            <p className="flex h-10 items-center gap-2 px-4 text-xs text-faint">
               <Loader2 className="size-3.5 animate-spin" />
               {t("java.scanning")}
             </p>
           ) : runtimes.length === 0 ? (
-            <p className="flex h-9 items-center gap-2 px-2.5 text-xs text-faint">
+            <p className="flex h-10 items-center gap-2 px-4 text-xs text-faint">
               <Coffee className="size-3.5" />
               {t("java.empty")}
             </p>

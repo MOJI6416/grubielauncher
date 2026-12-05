@@ -3,13 +3,10 @@ import {
   Blocks,
   BookUser,
   Camera,
-  LayoutGrid,
   LayoutTemplate,
   Lock,
   Newspaper,
   Play,
-  Rows3,
-  Rows4,
   Settings as LSettings,
   Shirt,
 } from "@/components/icons";
@@ -23,12 +20,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { SegmentedControl } from "@renderer/components/SegmentedControl";
-import { SortMenu } from "@renderer/components/SortMenu";
 import {
   DEFAULT_INTERFACE_LAYOUT,
-  type InstancesSort,
-  type InstancesView,
   type InterfaceLayout,
   type TSettings,
 } from "@/types/Settings";
@@ -60,8 +53,6 @@ import {
 import { PresetCards } from "@renderer/features/layout/PresetCards";
 import { SettingRow, SettingsGroup } from "./SettingsPrimitives";
 import type { SettingsEntryId } from "./catalog";
-
-const SORTS: InstancesSort[] = ["activity", "playtime", "name", "manual"];
 
 const NAV_ICONS: Record<NavSlot, ReactNode> = {
   play: <Play className="size-4" />,
@@ -187,7 +178,6 @@ export function LayoutSection({
           <SettingRow
             entry="layoutPresets"
             title={t("layout.presets.title")}
-            description={t("layout.presets.description")}
             query={query}
           >
             <PresetCards settings={settings} />
@@ -198,7 +188,6 @@ export function LayoutSection({
           <SettingRow
             entry="layoutCustomize"
             title={t("layout.customize")}
-            description={t("layout.customizeDescription")}
             query={query}
             changed={isChanged("layoutCustomize")}
             onReset={resetLayout}
@@ -220,7 +209,6 @@ export function LayoutSection({
             entry="sidebarCollapsed"
             htmlFor="settings-sidebarCollapsed"
             title={t("settings.interface.sidebarCollapsed")}
-            description={t("settings.interface.sidebarCollapsedDescription")}
             query={query}
             changed={isChanged("sidebarCollapsed")}
             onReset={() => reset("sidebarCollapsed")}
@@ -230,81 +218,6 @@ export function LayoutSection({
                 checked={settings.sidebarCollapsed}
                 onCheckedChange={(value) => commit({ sidebarCollapsed: value })}
               />
-            }
-          />
-        )}
-      </SettingsGroup>
-
-      <SettingsGroup title={t("layout.groups.sidebar")}>
-        {visible("layoutSidebar") && (
-          <SettingRow
-            entry="layoutSidebar"
-            title={t("layout.sidebar.title")}
-            description={t("layout.sidebar.description")}
-            query={query}
-            changed={
-              layout.navOrder.length > 0 || hasPrefix(layout, "sidebar.")
-            }
-            onReset={() =>
-              resetLayoutPart(t("layout.sidebar.title"), (current) => ({
-                ...clearPrefix(current, "sidebar."),
-                navOrder: [],
-              }))
-            }
-          >
-            <NavOrderList layout={layout} />
-            {slots(
-              SIDEBAR_SECTIONS.map((section) => ({
-                id: slotId.section(section),
-                label: t(`layout.sidebar.${section}`),
-              })),
-            )}
-          </SettingRow>
-        )}
-      </SettingsGroup>
-
-      <SettingsGroup title={t("layout.groups.home")}>
-        {visible("instancesView") && (
-          <SettingRow
-            entry="instancesView"
-            title={t("settings.interface.instancesView")}
-            description={t("settings.interface.instancesViewDescription")}
-            query={query}
-            changed={isChanged("instancesView")}
-            onReset={() => reset("instancesView")}
-            control={
-              <div className="flex items-center gap-2">
-                <SortMenu<InstancesSort>
-                  value={settings.instancesSort}
-                  options={SORTS.map((sort) => ({
-                    value: sort,
-                    label: t(`settings.interface.sorts.${sort}`),
-                  }))}
-                  onChange={(value) => commit({ instancesSort: value })}
-                />
-                <SegmentedControl<InstancesView>
-                  ariaLabel={t("settings.interface.instancesView")}
-                  value={settings.instancesView}
-                  onChange={(value) => commit({ instancesView: value })}
-                  options={[
-                    {
-                      value: "list",
-                      label: t("settings.interface.viewList"),
-                      icon: <Rows3 className="size-3.5" />,
-                    },
-                    {
-                      value: "compact",
-                      label: t("settings.interface.viewCompact"),
-                      icon: <Rows4 className="size-3.5" />,
-                    },
-                    {
-                      value: "grid",
-                      label: t("settings.interface.viewGrid"),
-                      icon: <LayoutGrid className="size-3.5" />,
-                    },
-                  ]}
-                />
-              </div>
             }
           />
         )}
@@ -338,12 +251,39 @@ export function LayoutSection({
         )}
       </SettingsGroup>
 
+      <SettingsGroup title={t("layout.groups.sidebar")}>
+        {visible("layoutSidebar") && (
+          <SettingRow
+            entry="layoutSidebar"
+            title={t("layout.sidebar.title")}
+            query={query}
+            changed={
+              layout.navOrder.length > 0 || hasPrefix(layout, "sidebar.")
+            }
+            onReset={() =>
+              resetLayoutPart(t("layout.sidebar.title"), (current) => ({
+                ...clearPrefix(current, "sidebar."),
+                navOrder: [],
+              }))
+            }
+          >
+            <NavOrderList layout={layout} />
+            {slots(
+              SIDEBAR_SECTIONS.map((section) => ({
+                id: slotId.section(section),
+                label: t(`layout.sidebar.${section}`),
+              })),
+            )}
+          </SettingRow>
+        )}
+      </SettingsGroup>
+
+
       <SettingsGroup title={t("layout.groups.instance")}>
         {visible("layoutInstanceTab") && (
           <SettingRow
             entry="layoutInstanceTab"
             title={t("layout.instance.defaultTab")}
-            description={t("layout.instance.defaultTabDescription")}
             query={query}
             changed={
               layout.instanceTab !== DEFAULT_INTERFACE_LAYOUT.instanceTab
@@ -384,7 +324,6 @@ export function LayoutSection({
           <SettingRow
             entry="layoutTabs"
             title={t("layout.instance.tabs")}
-            description={t("layout.instance.tabsDescription")}
             query={query}
             changed={hasPrefix(layout, "instance.tab.")}
             onReset={() =>
@@ -406,7 +345,6 @@ export function LayoutSection({
           <SettingRow
             entry="layoutOverview"
             title={t("layout.instance.overview")}
-            description={t("layout.instance.overviewDescription")}
             query={query}
             changed={hasPrefix(layout, "overview.")}
             onReset={() =>

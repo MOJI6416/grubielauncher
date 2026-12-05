@@ -99,7 +99,7 @@ export function SystemSection({
         <SettingRow
           entry="closeToTray"
           title={t("settings.system.closeToTray")}
-          description={t("settings.system.closeToTrayDescription")}
+          hint={t("settings.system.closeToTrayDescription")}
           query={query}
           changed={isChanged("closeToTray")}
           onReset={() => reset("closeToTray")}
@@ -133,13 +133,12 @@ export function SystemSection({
           entry="launchAtLogin"
           htmlFor="settings-launch-at-login"
           title={t("settings.system.launchAtLogin")}
-          description={
+          lockedReason={
             loginItem && !loginItem.supported
               ? t("settings.system.launchAtLoginUnsupported")
-              : t("settings.system.launchAtLoginDescription")
+              : undefined
           }
           query={query}
-          disabled={!loginItem?.supported}
           control={
             <Switch
               id="settings-launch-at-login"
@@ -155,7 +154,6 @@ export function SystemSection({
         <SettingRow
           entry="startScreen"
           title={t("settings.system.startScreen")}
-          description={t("settings.system.startScreenDescription")}
           query={query}
           changed={isChanged("startScreen")}
           onReset={() => reset("startScreen")}
@@ -181,51 +179,68 @@ export function SystemSection({
         />
       )}
 
-      {visible("gameWindow") && (
+    </SettingsGroup>
+  );
+}
+
+export function GameWindowRow({
+  settings,
+  commit,
+  query,
+  changed,
+  onReset,
+}: {
+  settings: TSettings;
+  commit: (patch: Partial<TSettings>) => void;
+  query: string;
+  changed: boolean;
+  onReset: () => void;
+}) {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <SettingRow
+        entry="gameWindow"
+        title={t("settings.system.gameWindow")}
+        query={query}
+        changed={changed}
+        onReset={onReset}
+        control={
+          <Select
+            value={settings.gameWindow}
+            onValueChange={(value) =>
+              value && commit({ gameWindow: value as GameWindowMode })
+            }
+          >
+            <SelectTrigger className="w-48">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {GAME_WINDOW_MODES.map((mode) => (
+                <SelectItem key={mode} value={mode}>
+                  {t(`settings.system.gameWindowModes.${mode}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        }
+      />
+      {settings.gameWindow !== "keep" && (
         <SettingRow
           entry="gameWindow"
-          title={t("settings.system.gameWindow")}
-          description={t("settings.system.gameWindowDescription")}
+          htmlFor="settings-restore-after-game"
+          title={t("settings.system.restoreAfterGame")}
           query={query}
-          changed={isChanged("gameWindow")}
-          onReset={() => reset("gameWindow")}
           control={
-            <Select
-              value={settings.gameWindow}
-              onValueChange={(value) =>
-                value && commit({ gameWindow: value as GameWindowMode })
-              }
-            >
-              <SelectTrigger className="w-48">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {GAME_WINDOW_MODES.map((mode) => (
-                  <SelectItem key={mode} value={mode}>
-                    {t(`settings.system.gameWindowModes.${mode}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <Switch
+              id="settings-restore-after-game"
+              checked={settings.restoreAfterGame}
+              onCheckedChange={(value) => commit({ restoreAfterGame: value })}
+            />
           }
-        >
-          {settings.gameWindow !== "keep" && (
-            <label
-              htmlFor="settings-restore-after-game"
-              className="mt-2.5 flex cursor-pointer items-center gap-2.5 text-xs text-muted-foreground"
-            >
-              <Switch
-                id="settings-restore-after-game"
-                checked={settings.restoreAfterGame}
-                onCheckedChange={(value) =>
-                  commit({ restoreAfterGame: value })
-                }
-              />
-              {t("settings.system.restoreAfterGame")}
-            </label>
-          )}
-        </SettingRow>
+        />
       )}
-    </SettingsGroup>
+    </>
   );
 }

@@ -111,10 +111,6 @@ export function memoryAdvice(
   return { tone: "info", key: "balanced", headroomMb };
 }
 
-export function memoryArgsPreview(xmx: number, optimizedJvm: boolean): string {
-  return optimizedJvm ? `-Xms${xmx}M -Xmx${xmx}M` : `-Xms1G -Xmx${xmx}M`;
-}
-
 export function memoryTicks(totalMb: number): number[] {
   const max = maxMemoryMb(totalMb);
   const ticks: number[] = [];

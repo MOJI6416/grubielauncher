@@ -4,7 +4,6 @@ export interface SettingsSearchEntry {
   id: SettingsEntryId;
   section: SettingsSectionId;
   title: string;
-  description: string;
   keywords: string;
 }
 
@@ -38,7 +37,7 @@ function tokens(query: string): string[] {
 
 function haystack(entry: SettingsSearchEntry): string {
   return normalize(
-    `${entry.title} ${entry.description} ${entry.keywords} ${entry.id}`,
+    `${entry.title} ${entry.keywords} ${entry.id}`,
   );
 }
 
