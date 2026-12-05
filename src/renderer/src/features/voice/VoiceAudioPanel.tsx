@@ -125,7 +125,7 @@ export function VoiceAudioPanel() {
       </Button>
 
       <div className="space-y-1.5">
-        <p className="flex items-center gap-2 text-2xs font-medium tracking-wide text-faint uppercase">
+        <p className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
           <Mic className="size-3" />
           {t("voice.microphone")}
         </p>
@@ -134,7 +134,7 @@ export function VoiceAudioPanel() {
       </div>
 
       <div className="space-y-1.5">
-        <p className="flex items-center gap-2 text-2xs font-medium tracking-wide text-faint uppercase">
+        <p className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
           <Speaker className="size-3" />
           {t("voice.speakers")}
         </p>
@@ -168,7 +168,7 @@ export function VoiceAudioPanel() {
               >
                 <span
                   className={cn(
-                    "min-w-0 truncate font-mono text-2xs",
+                    "min-w-0 truncate text-xs",
                     settings.voicePttBind ? "text-foreground" : "text-warning",
                   )}
                 >

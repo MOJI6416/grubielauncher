@@ -30,6 +30,7 @@ export const USAGE_FEATURES = [
   "people.friends",
   "people.groups",
   "people.requests",
+  "people.together",
   "settings.game",
   "settings.downloads",
   "settings.appearance",

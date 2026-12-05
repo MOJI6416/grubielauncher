@@ -68,7 +68,7 @@ export function FriendHeads({
         />
       ))}
       {rest > 0 && (
-        <span className="ml-1 font-mono text-3xs tabular-nums text-success">
+        <span className="ml-1 text-xs text-success tabular-nums">
           +{rest}
         </span>
       )}
@@ -149,7 +149,7 @@ export function FriendPresenceCard({
         </Hint>
         {reason && (
           <Hint content={reason} variant="text" truncatedOnly>
-            <span className="min-w-0 truncate text-3xs leading-4 text-faint">
+            <span className="min-w-0 truncate text-xs text-faint">
               {reason}
             </span>
           </Hint>
@@ -204,10 +204,10 @@ export function ServerFriendsSection({
 
   return (
     <section className={cn("flex shrink-0 flex-col gap-1.5", className)}>
-      <p className="flex items-center gap-1.5 text-3xs font-medium tracking-wide text-faint uppercase">
+      <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         <span className="size-1.5 rounded-full bg-success" />
         {t("friends.here.title")}
-        <span className="font-mono tabular-nums">{friends.length}</span>
+        <span className="text-faint tabular-nums">{friends.length}</span>
       </p>
       {friends.map((friend) => (
         <FriendPresenceCard

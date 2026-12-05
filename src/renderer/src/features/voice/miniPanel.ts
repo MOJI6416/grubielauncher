@@ -1,15 +1,19 @@
 import type { IVoiceParticipantState, IVoiceSessionState } from "@/types/Voice";
 
-export function isVoiceDockVisible(routeName: string): boolean {
-  return routeName === "people";
-}
-
 export function shouldShowVoiceMiniPanel(
   session: Pick<IVoiceSessionState, "state">,
-  routeName: string,
 ): boolean {
-  if (session.state === "disconnected") return false;
-  return !isVoiceDockVisible(routeName);
+  return session.state !== "disconnected";
+}
+
+export function dmPeerId(
+  roomId: string | undefined,
+  ownUserId: string | undefined,
+): string | undefined {
+  if (!roomId?.startsWith("dm_") || !ownUserId) return undefined;
+  const ids = roomId.slice(3).split("_");
+  if (ids.length !== 2 || !ids.includes(ownUserId)) return undefined;
+  return ids[0] === ownUserId ? ids[1] : ids[0];
 }
 
 export function speakingCount(participants: IVoiceParticipantState[]): number {

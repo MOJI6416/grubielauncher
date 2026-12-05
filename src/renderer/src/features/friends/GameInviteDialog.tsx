@@ -56,12 +56,12 @@ export function GameInviteDialog({
       >
         <DialogHeader>
           <DialogTitle>{t("friends.gameInviteTitle")}</DialogTitle>
-          <DialogDescription className="rounded-lg border bg-muted/30 p-3 text-sm leading-6 text-foreground">
+          <DialogDescription>
             {t(text.messageKey, text.params)}
           </DialogDescription>
         </DialogHeader>
-        <DialogFooter className="gap-2">
-          <Button variant="secondary" onClick={onClose} disabled={isJoining}>
+        <DialogFooter>
+          <Button variant="outline" onClick={onClose} disabled={isJoining}>
             {t("common.close")}
           </Button>
           <Button disabled={isJoining} onClick={join}>

@@ -54,7 +54,7 @@ export function CommunityPackCard({
           </Hint>
 
           {isInstalled && (
-            <span className="shrink-0 rounded bg-surface-3 px-1.5 py-0.5 text-3xs text-muted-foreground">
+            <span className="shrink-0 rounded bg-surface-3 px-1.5 py-0.5 text-xs text-muted-foreground">
               {t("newInstance.alreadyInstalled")}
             </span>
           )}
@@ -75,7 +75,7 @@ export function CommunityPackCard({
             ·
           </span>
           <LoaderLabel loader={pack.loader.name} className="shrink-0" />
-          <span className="shrink-0 font-mono tabular-nums text-faint">
+          <span className="shrink-0 text-faint tabular-nums">
             {pack.minecraftVersion}
           </span>
           {pack.description && (
@@ -98,16 +98,16 @@ export function CommunityPackCard({
           parts.map((part) => (
             <span
               key={part.key}
-              className="flex h-5 shrink-0 items-center rounded-md bg-surface-3 px-1.5 text-3xs text-muted-foreground"
+              className="flex h-5 shrink-0 items-center rounded-md bg-surface-3 px-1.5 text-xs text-muted-foreground"
             >
               {t(`community.content.${part.key}`)}
-              <span className="ml-1 font-mono tabular-nums text-faint">
+              <span className="ml-1 text-faint tabular-nums">
                 {part.value}
               </span>
             </span>
           ))
         ) : (
-          <span className="shrink-0 text-3xs text-faint">
+          <span className="shrink-0 text-xs text-faint">
             {t("community.contentEmpty")}
           </span>
         )}
@@ -116,7 +116,7 @@ export function CommunityPackCard({
           <span className="flex shrink-0 flex-col items-end gap-0.5 text-2xs whitespace-nowrap text-faint">
             {downloads && (
               <Hint content={t("addVersion.preview.installs")}>
-                <span className="flex items-center gap-1 font-mono tabular-nums">
+                <span className="flex items-center gap-1 tabular-nums">
                   <Download className="size-3" />
                   {downloads}
                 </span>

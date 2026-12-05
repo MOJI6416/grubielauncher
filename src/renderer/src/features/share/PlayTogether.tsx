@@ -3,38 +3,31 @@ import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
   AlertTriangle,
-  Check,
   Copy,
   Eye,
   EyeOff,
-  Globe,
   Loader2,
   Radio,
   Search,
   Server as ServerIcon,
-  Shield,
   Square,
-  UserCheck,
+  UserX,
   Users,
-  X,
 } from "@/components/icons";
 import { toast } from "sonner";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Hint } from "@renderer/components/Hint";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
+import { Panel } from "@renderer/components/layout/Panel";
+import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
+  EmptyTitle,
 } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
 import type {
@@ -110,47 +103,7 @@ const api = window.api;
 const SENT_INVITE_RESET_MS = 12_000;
 const INVITE_ANSWER_TIMEOUT_MS = 15_000;
 
-function Section({
-  icon,
-  title,
-  count,
-  action,
-  children,
-  className,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  count?: number;
-  action?: React.ReactNode;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <section className={cn("flex min-h-0 flex-col gap-1.5", className)}>
-      <div className="flex h-5 shrink-0 items-center gap-2">
-        <span className="shrink-0 text-faint">{icon}</span>
-        <span className="text-3xs font-semibold tracking-[0.09em] text-faint uppercase">
-          {title}
-        </span>
-        {typeof count === "number" && (
-          <span className="font-mono text-3xs tabular-nums text-faint">
-            {count}
-          </span>
-        )}
-        {action && <span className="ml-auto flex items-center">{action}</span>}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-export function LanShareModal({
-  isOpen,
-  onClose,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-}) {
+export function PlayTogether() {
   const shareState = useAtomValue(shareStateAtom);
   const sharePeers = useAtomValue(sharePeersAtom);
   const friends = useAtomValue(friendsAtom);
@@ -230,7 +183,7 @@ export function LanShareModal({
   const [serverAllowlistOn, setServerAllowlistOn] = useState(false);
 
   useEffect(() => {
-    if (!isOpen || !sharedServerPath) {
+    if (!sharedServerPath) {
       setServerAllowlistOn(false);
       return;
     }
@@ -247,7 +200,7 @@ export function LanShareModal({
       cancelled = true;
       off();
     };
-  }, [isOpen, sharedServerPath]);
+  }, [sharedServerPath]);
   const accessMode: ShareAccessMode =
     draftVisibility === "public"
       ? "public"
@@ -256,10 +209,9 @@ export function LanShareModal({
         : "friends";
 
   useEffect(() => {
-    if (!isOpen) return;
     const timer = window.setInterval(() => setNowMs(Date.now()), 1000);
     return () => window.clearInterval(timer);
-  }, [isOpen]);
+  }, []);
 
   useEffect(() => {
     if (isOpenForGuests) return;
@@ -418,7 +370,9 @@ export function LanShareModal({
   const handleRemoveMember = useCallback(
     async (member: ShareMember) => {
       const members = hostRef.current?.members ?? [];
-      if (!(await updateHost({ members: withoutMember(members, member.userId) }))) {
+      if (
+        !(await updateHost({ members: withoutMember(members, member.userId) }))
+      ) {
         return;
       }
       showUndoToast(
@@ -442,13 +396,10 @@ export function LanShareModal({
         reportError(result.error);
         return;
       }
-      showUndoToast(
-        t("share.panel.guests.kicked", { name }),
-        async () => {
-          const restored = await api.share.restoreGuest(guest);
-          if (!restored.ok) reportError(restored.error);
-        },
-      );
+      showUndoToast(t("share.panel.guests.kicked", { name }), async () => {
+        const restored = await api.share.restoreGuest(guest);
+        if (!restored.ok) reportError(restored.error);
+      });
     },
     [reportError, t],
   );
@@ -602,9 +553,20 @@ export function LanShareModal({
     ],
   );
 
-  if (!isOpen) return null;
   if (!canCurrentAccountManageShare(shareOwnerAccountKey, selectedAccount)) {
-    return null;
+    return (
+      <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <UserX />
+          </EmptyMedia>
+          <EmptyTitle>{t("share.panel.otherAccount.title")}</EmptyTitle>
+          <EmptyDescription>
+            {t("share.panel.otherAccount.description")}
+          </EmptyDescription>
+        </EmptyHeader>
+      </Empty>
+    );
   }
 
   const stageCopy = (): { title: string; description: string } => {
@@ -743,441 +705,389 @@ export function LanShareModal({
         ? t("share.panel.access.invite")
         : t("share.panel.access.friends");
 
-  return (
-    <Dialog
-      open={isOpen}
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
-    >
-      <DialogContent
-        aria-describedby={undefined}
-        showCloseButton={false}
-        className="grid h-auto max-h-none w-[26rem] max-w-none grid-rows-[auto_minmax(0,1fr)_auto] gap-0 rounded-none rounded-l-2xl border-l border-border bg-surface-1 p-0 ring-0 sm:max-w-none"
-        style={{
-          top: "env(titlebar-area-height, 0px)",
-          left: "auto",
-          right: 0,
-          bottom: 0,
+  const primaryButton =
+    primaryKind === "stop" ? (
+      <Button
+        variant="outline"
+        className="w-full"
+        disabled={pendingAction !== null}
+        onClick={() => {
+          if (guestRows.length > 0) {
+            setIsConfirmingStop(true);
+            return;
+          }
+          void handleStop();
         }}
       >
-        <DialogHeader className="flex-row items-center gap-2 border-b border-border px-4 py-2.5">
-          <Radio className="size-4 shrink-0 text-faint" />
-          <Hint content={t("share.title")} variant="text" truncatedOnly>
-            <DialogTitle className="min-w-0 flex-1 truncate pr-0 text-sm">
-              {t("share.title")}
-            </DialogTitle>
-          </Hint>
-          <Hint content={t("share.panel.close")}>
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              aria-label={t("share.panel.close")}
-              onClick={onClose}
+        {pendingAction === "stop" ? (
+          <Loader2 className="animate-spin" />
+        ) : (
+          <Square />
+        )}
+        {t("share.panel.stop")}
+      </Button>
+    ) : (
+      <Button
+        className="w-full"
+        disabled={primaryKind !== "start" || pendingAction !== null}
+        onClick={() => void handleStart()}
+      >
+        {pendingAction === "start" || primaryKind === "busy" ? (
+          <Loader2 className="animate-spin" />
+        ) : (
+          <Radio />
+        )}
+        {primaryKind === "busy"
+          ? t("share.panel.starting")
+          : t("share.panel.start")}
+      </Button>
+    );
+
+  const addressActions = address && visibility.effective === "public" && (
+    <>
+      {!redact.active && (
+        <Hint
+          content={
+            isAddressRevealed
+              ? t("share.panel.address.hide")
+              : t("share.panel.address.reveal")
+          }
+        >
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label={
+              isAddressRevealed
+                ? t("share.panel.address.hide")
+                : t("share.panel.address.reveal")
+            }
+            onClick={() => setIsAddressRevealed((prev) => !prev)}
+          >
+            {isAddressRevealed ? <EyeOff /> : <Eye />}
+          </Button>
+        </Hint>
+      )}
+      <Hint content={t("share.panel.address.copy")}>
+        <Button
+          size="icon-sm"
+          variant="ghost"
+          aria-label={t("share.panel.address.copy")}
+          onClick={() => void handleCopyAddress()}
+        >
+          <Copy />
+        </Button>
+      </Hint>
+    </>
+  );
+
+  const showGuests =
+    isOpenForGuests || guestRows.length > 0 || removedGuests.length > 0;
+
+  return (
+    <div className="flex min-h-0 min-w-0 flex-1 gap-4">
+      <div className="flex min-h-0 w-[400px] shrink-0 flex-col gap-4">
+        <Panel className="shrink-0" bodyClassName="flex flex-col gap-3 pb-3">
+          <ShareStatus
+            tone={tone}
+            title={title}
+            description={description}
+            steps={steps}
+            isBusy={isBusy}
+            meta={uptime}
+            isServer={isServer}
+          />
+
+          {targetLabel && (
+            <div className="mx-3 flex h-10 shrink-0 items-center gap-2 rounded-lg bg-surface-3 px-3">
+              {isServer ? (
+                <ServerIcon className="size-4 shrink-0 text-faint" />
+              ) : (
+                <Users className="size-4 shrink-0 text-faint" />
+              )}
+              <Hint content={targetLabel} variant="text" truncatedOnly>
+                <span className="min-w-0 flex-1 truncate text-sm">
+                  {targetLabel}
+                </span>
+              </Hint>
+              {typeof targetPort === "number" && (
+                <span className="shrink-0 font-mono text-xs text-faint">
+                  :{targetPort}
+                </span>
+              )}
+            </div>
+          )}
+
+          {showHowTo.includes(stage) && (
+            <ol className="mx-4 grid gap-1 text-xs text-muted-foreground">
+              <li className="flex gap-2">
+                <span className="shrink-0 text-faint tabular-nums">1</span>
+                {t("share.panel.howTo.one")}
+              </li>
+              <li className="flex gap-2">
+                <span className="shrink-0 text-faint tabular-nums">2</span>
+                {t("share.panel.howTo.two")}
+              </li>
+              <li className="flex gap-2">
+                <span className="shrink-0 text-faint tabular-nums">3</span>
+                {t("share.panel.howTo.three")}
+              </li>
+            </ol>
+          )}
+
+          {hint && !showHowTo.includes(stage) && (
+            <p className="mx-4 text-xs text-muted-foreground">{hint}</p>
+          )}
+
+          {(health.isDegraded || health.isHeartbeatLost || diagnostic) && (
+            <Hint
+              content={
+                diagnostic
+                  ? t(`share.streamDiagnostic.reasons.${diagnostic.reason}`, {
+                      defaultValue: diagnostic.reason.replace(/[_-]+/g, " "),
+                    })
+                  : undefined
+              }
+              className="max-w-64"
             >
-              <X />
-            </Button>
-          </Hint>
-        </DialogHeader>
+              <p className="mx-3 flex items-start gap-2 rounded-lg bg-warning/10 px-3 py-2 text-xs text-warning">
+                <AlertTriangle className="mt-px size-3.5 shrink-0" />
+                {health.isHeartbeatLost
+                  ? t("share.panel.health.heartbeatLost")
+                  : health.isDegraded
+                    ? t("share.panel.health.degraded")
+                    : t("share.panel.health.streamDropped")}
+              </p>
+            </Hint>
+          )}
 
-        <div className="flex min-h-0 flex-col">
-          <div className="border-b border-border bg-surface-2">
-            <ShareStatus
-              tone={tone}
-              title={title}
-              description={description}
-              steps={steps}
-              isBusy={isBusy}
-              meta={uptime}
-              isServer={isServer}
-            />
-          </div>
+          <div className="mx-3">{primaryButton}</div>
+        </Panel>
 
-          <div className="flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto px-4 py-3">
-            {targetLabel && (
-              <div className="flex h-10 shrink-0 items-center gap-2 rounded-lg border border-border bg-surface-2 px-2.5">
-                {isServer ? (
-                  <ServerIcon className="size-3.5 shrink-0 text-faint" />
-                ) : (
-                  <Users className="size-3.5 shrink-0 text-faint" />
-                )}
-                <Hint content={targetLabel} variant="text" truncatedOnly>
-                  <span className="min-w-0 flex-1 truncate text-xs">
-                    {targetLabel}
+        <Panel
+          title={t("share.panel.access.title")}
+          className="min-h-0 shrink"
+          bodyClassName="flex flex-col gap-2 overflow-y-auto px-4 pb-3"
+        >
+          <SegmentedControl
+            value={accessMode}
+            stretch
+            disabled={isVisibilityLocked}
+            ariaLabel={t("share.panel.access.title")}
+            options={(["friends", "invite", "public"] as ShareAccessMode[]).map(
+              (value) => ({
+                value,
+                label:
+                  value === "public"
+                    ? t("share.panel.access.publicShort")
+                    : t(`share.panel.access.${value}`),
+              }),
+            )}
+            onChange={(value) => void handleAccess(value)}
+          />
+          <p
+            className={cn(
+              "text-xs",
+              visibility.effective === "public"
+                ? "text-warning"
+                : "text-muted-foreground",
+            )}
+          >
+            {visibility.isApplying
+              ? t("share.panel.access.applying", {
+                  access: effectiveAccessLabel,
+                })
+              : visibility.effective === "public"
+                ? t("share.panel.access.publicHint")
+                : accessMode === "invite"
+                  ? t("share.panel.access.inviteHint")
+                  : t("share.panel.access.friendsHint")}
+          </p>
+          <ShareSeatLimit
+            value={host?.maxGuests ?? 0}
+            disabled={isVisibilityLocked || !hasTarget}
+            onChange={(maxGuests) => {
+              countFeature("share.seats");
+              void updateHost({ maxGuests });
+            }}
+          />
+          {serverAllowlistOn && (
+            <p className="text-xs text-warning">
+              {t("share.panel.target.allowlistOn")}
+            </p>
+          )}
+          {isOpenForGuests && accessMode !== "invite" && (
+            <div className="flex min-w-0 items-center gap-2">
+              {visibility.effective === "public" && address ? (
+                <Hint
+                  content={
+                    isAddressRevealed && !redact.active
+                      ? address.raw
+                      : address.masked
+                  }
+                  variant="text"
+                  truncatedOnly
+                >
+                  <span className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
+                    {isAddressRevealed && !redact.active
+                      ? address.raw
+                      : address.masked}
                   </span>
                 </Hint>
-                {typeof targetPort === "number" && (
-                  <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
-                    :{targetPort}
-                  </span>
-                )}
-              </div>
-            )}
-
-            {showHowTo.includes(stage) && (
-              <div className="shrink-0 rounded-lg border border-border bg-surface-2 p-2.5">
-                <p className="mb-1.5 text-xs font-medium">
-                  {t("share.panel.howTo.title")}
+              ) : (
+                <p className="min-w-0 flex-1 text-xs text-muted-foreground">
+                  {t("share.panel.address.friends")}
                 </p>
-                <ol className="grid gap-1 text-xs leading-4 text-muted-foreground">
-                  <li className="flex gap-2">
-                    <span className="shrink-0 font-mono text-faint">1</span>
-                    {t("share.panel.howTo.one")}
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="shrink-0 font-mono text-faint">2</span>
-                    {t("share.panel.howTo.two")}
-                  </li>
-                  <li className="flex gap-2">
-                    <span className="shrink-0 font-mono text-faint">3</span>
-                    {t("share.panel.howTo.three")}
-                  </li>
-                </ol>
-              </div>
-            )}
+              )}
+              {addressActions}
+            </div>
+          )}
+        </Panel>
+      </div>
 
-            <Section
-              className="shrink-0"
-              icon={<Shield className="size-3.5" />}
-              title={t("share.panel.access.title")}
-            >
-              <SegmentedControl
-                value={accessMode}
-                stretch
-                disabled={isVisibilityLocked}
-                ariaLabel={t("share.panel.access.title")}
-                options={(["friends", "invite", "public"] as ShareAccessMode[]).map(
-                  (value) => ({
-                    value,
-                    label:
-                      value === "public"
-                        ? t("share.panel.access.publicShort")
-                        : t(`share.panel.access.${value}`),
-                  }),
-                )}
-                onChange={(value) => void handleAccess(value)}
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
+        {accessMode === "invite" && (
+          <Panel
+            title={t("share.panel.members.title")}
+            action={
+              <span className="text-xs text-faint tabular-nums">
+                {members.length}
+              </span>
+            }
+            className="max-h-48 shrink-0"
+            bodyClassName="flex flex-col gap-1 px-2 pb-2"
+          >
+            <ScrollArea className="min-h-0 flex-1">
+              <ShareMemberList
+                members={members}
+                friends={friends}
+                joinedIds={joinedUserIds}
+                disabled={pendingAction !== null || !hasTarget}
+                onRemove={(member) => void handleRemoveMember(member)}
               />
-              <p
-                className={cn(
-                  "text-xs leading-4",
-                  visibility.effective === "public"
-                    ? "text-warning"
-                    : "text-muted-foreground",
-                )}
-              >
-                {visibility.isApplying
-                  ? t("share.panel.access.applying", {
-                      access: effectiveAccessLabel,
-                    })
-                  : visibility.effective === "public"
-                    ? t("share.panel.access.publicHint")
-                    : accessMode === "invite"
-                      ? t("share.panel.access.inviteHint")
-                      : t("share.panel.access.friendsHint")}
+            </ScrollArea>
+            {host?.apiSynced === false && (
+              <p className="px-2 text-xs text-warning">
+                {t("share.panel.members.localOnly")}
               </p>
-              <ShareSeatLimit
-                value={host?.maxGuests ?? 0}
-                disabled={isVisibilityLocked || !hasTarget}
-                onChange={(maxGuests) => {
-                  countFeature("share.seats");
-                  void updateHost({ maxGuests });
-                }}
+            )}
+          </Panel>
+        )}
+
+        {showGuests && (
+          <Panel
+            title={t("share.panel.guests.title")}
+            action={
+              <span className="text-xs whitespace-nowrap text-faint tabular-nums">
+                {host && host.maxGuests > 0
+                  ? t("share.panel.seats.taken", {
+                      taken: guestRows.length,
+                      total: host.maxGuests,
+                    })
+                  : guestRows.length}
+              </span>
+            }
+            className="max-h-56 shrink-0"
+            bodyClassName="px-2 pb-2"
+          >
+            <ScrollArea className="h-full">
+              <ShareGuestList
+                rows={guestRows}
+                removed={removedGuests}
+                nowMs={nowMs}
+                isOpenForGuests={isOpenForGuests}
+                disabled={!shareState.sessionId}
+                onKick={(row, name) => void handleKick(row, name)}
+                onRestore={(guest) =>
+                  void api.share.restoreGuest(guest).then((result) => {
+                    if (!result.ok) reportError(result.error);
+                  })
+                }
               />
-              {serverAllowlistOn && (
-                <p className="text-xs leading-4 text-warning">
-                  {t("share.panel.target.allowlistOn")}
-                </p>
-              )}
-            </Section>
+            </ScrollArea>
+          </Panel>
+        )}
 
-            {accessMode === "invite" && (
-              <Section
-                className="shrink-0"
-                icon={<UserCheck className="size-3.5" />}
-                title={t("share.panel.members.title")}
-                count={members.length}
-              >
-                <ScrollArea className="max-h-[6.5rem]">
-                  <ShareMemberList
-                    members={members}
-                    friends={friends}
-                    joinedIds={joinedUserIds}
-                    disabled={pendingAction !== null || !hasTarget}
-                    onRemove={(member) => void handleRemoveMember(member)}
-                  />
-                </ScrollArea>
-                {host?.apiSynced === false && (
-                  <p className="text-xs leading-4 text-warning">
-                    {t("share.panel.members.localOnly")}
-                  </p>
-                )}
-              </Section>
-            )}
-
-            {isOpenForGuests && accessMode !== "invite" && (
-              <Section
-                className="shrink-0"
-                icon={<Globe className="size-3.5" />}
-                title={
-                  isServer
-                    ? t("share.panel.address.titleServer")
-                    : t("share.panel.address.title")
-                }
-                action={
-                  address &&
-                  visibility.effective === "public" && (
-                    <span className="flex items-center gap-1">
-                      {!redact.active && (
-                        <Hint
-                          content={
-                            isAddressRevealed
-                              ? t("share.panel.address.hide")
-                              : t("share.panel.address.reveal")
-                          }
-                        >
-                          <Button
-                            size="icon-xs"
-                            variant="ghost"
-                            aria-label={
-                              isAddressRevealed
-                                ? t("share.panel.address.hide")
-                                : t("share.panel.address.reveal")
-                            }
-                            onClick={() =>
-                              setIsAddressRevealed((prev) => !prev)
-                            }
-                          >
-                            {isAddressRevealed ? <EyeOff /> : <Eye />}
-                          </Button>
-                        </Hint>
-                      )}
-                      <Hint content={t("share.panel.address.copy")}>
-                        <Button
-                          size="icon-xs"
-                          variant="ghost"
-                          aria-label={t("share.panel.address.copy")}
-                          onClick={() => void handleCopyAddress()}
-                        >
-                          <Copy />
-                        </Button>
-                      </Hint>
-                    </span>
-                  )
-                }
-              >
-                {visibility.effective === "public" && address ? (
-                  <Hint
-                    content={
-                      isAddressRevealed && !redact.active
-                        ? address.raw
-                        : address.masked
-                    }
-                    variant="text"
-                    truncatedOnly
-                  >
-                    <p className="truncate rounded-lg border border-border bg-surface-2 px-2.5 py-1.5 font-mono text-xs text-muted-foreground">
-                      {isAddressRevealed && !redact.active
-                        ? address.raw
-                        : address.masked}
-                    </p>
-                  </Hint>
-                ) : (
-                  <p className="text-xs leading-4 text-muted-foreground">
-                    {t("share.panel.address.friends")}
-                  </p>
-                )}
-              </Section>
-            )}
-
-            {(health.isDegraded || health.isHeartbeatLost || diagnostic) && (
-              <Hint
-                content={
-                  diagnostic
-                    ? t(`share.streamDiagnostic.reasons.${diagnostic.reason}`, {
-                        defaultValue: diagnostic.reason.replace(/[_-]+/g, " "),
-                      })
-                    : undefined
-                }
-                className="max-w-64"
-              >
-                <div className="flex shrink-0 items-start gap-2 rounded-lg border border-warning/30 bg-warning/10 px-2.5 py-2 text-left">
-                  <AlertTriangle className="mt-px size-3.5 shrink-0 text-warning" />
-                  <p className="min-w-0 text-xs leading-4 text-warning">
-                    {health.isHeartbeatLost
-                      ? t("share.panel.health.heartbeatLost")
-                      : health.isDegraded
-                        ? t("share.panel.health.degraded")
-                        : t("share.panel.health.streamDropped")}
-                  </p>
-                </div>
-              </Hint>
-            )}
-
-            {(isOpenForGuests ||
-              guestRows.length > 0 ||
-              removedGuests.length > 0) && (
-              <Section
-                className="shrink-0"
-                icon={<Users className="size-3.5" />}
-                title={t("share.panel.guests.title")}
-                count={guestRows.length}
-                action={
-                  host && host.maxGuests > 0 ? (
-                    <span className="font-mono text-3xs whitespace-nowrap tabular-nums text-faint">
-                      {t("share.panel.seats.taken", {
-                        taken: guestRows.length,
-                        total: host.maxGuests,
-                      })}
-                    </span>
-                  ) : undefined
-                }
-              >
-                <ScrollArea className="max-h-[7.5rem]">
-                  <ShareGuestList
-                    rows={guestRows}
-                    removed={removedGuests}
-                    nowMs={nowMs}
-                    isOpenForGuests={isOpenForGuests}
-                    disabled={!shareState.sessionId}
-                    onKick={(row, name) => void handleKick(row, name)}
-                    onRestore={(guest) =>
-                      void api.share.restoreGuest(guest).then((result) => {
-                        if (!result.ok) reportError(result.error);
-                      })
-                    }
-                  />
-                </ScrollArea>
-              </Section>
-            )}
-
-            <Section
-              className={
-                inviteCandidates.length === 0 ? "shrink-0" : "min-h-36 flex-1"
-              }
-              icon={<Users className="size-3.5" />}
-              title={t("share.panel.invite.title")}
-              count={invitableCount}
-              action={
-                friends.length > 6 ? (
-                  <span className="relative flex items-center">
-                    <Search className="pointer-events-none absolute left-2 size-3 text-faint" />
-                    <Input
-                      value={inviteQuery}
-                      onChange={(event) => setInviteQuery(event.target.value)}
-                      placeholder={t("share.panel.invite.search")}
-                      className="h-6 w-32 pl-6 text-xs"
-                    />
-                  </span>
-                ) : undefined
-              }
-            >
-              {inviteNote && (
-                <p className="shrink-0 px-1 text-xs leading-4 text-faint">
-                  {inviteNote}
-                </p>
-              )}
-
-              {inviteCandidates.length === 0 ? (
-                <Empty className="gap-2 border-0 bg-transparent p-3">
-                  <EmptyHeader>
-                    <EmptyMedia variant="icon">
-                      <Users />
-                    </EmptyMedia>
-                    <EmptyDescription>
-                      {friends.length === 0
-                        ? t("share.panel.invite.empty")
-                        : t("share.panel.invite.notFound")}
-                    </EmptyDescription>
-                  </EmptyHeader>
-                </Empty>
-              ) : (
-                <ScrollArea className="min-h-0 flex-1">
-                  <ShareInviteList
-                    candidates={inviteCandidates}
-                    disabled={!canInvite}
-                    onInvite={(id) => void handleInvite(id)}
-                    includeOffline={accessMode === "invite"}
-                    actionLabel={
-                      isCollectingMembers
-                        ? t("share.panel.members.add")
-                        : undefined
-                    }
-                  />
-                </ScrollArea>
-              )}
-            </Section>
-          </div>
-        </div>
-
-        <div className="grid gap-2 border-t border-border bg-surface-2 px-4 py-3">
-          {hint && !showHowTo.includes(stage) && (
-            <p className="text-xs leading-4 text-muted-foreground">{hint}</p>
-          )}
-
-          {primaryKind === "stop" ? (
-            isConfirmingStop ? (
-              <div className="grid grid-cols-2 gap-2">
-                <Button
-                  variant="secondary"
-                  className="h-11"
-                  disabled={pendingAction !== null}
-                  onClick={() => setIsConfirmingStop(false)}
-                >
-                  {t("common.cancel")}
-                </Button>
-                <Button
-                  variant="destructive"
-                  className="h-11"
-                  disabled={pendingAction !== null}
-                  onClick={() => void handleStop()}
-                >
-                  {pendingAction === "stop" ? (
-                    <Loader2 className="animate-spin" />
-                  ) : (
-                    <Check />
-                  )}
-                  {t("share.panel.stopConfirm")}
-                </Button>
-              </div>
+        <Panel
+          title={t("share.panel.invite.title")}
+          action={
+            friends.length > 6 ? (
+              <span className="relative flex items-center">
+                <Search className="pointer-events-none absolute left-2.5 size-3.5 text-faint" />
+                <Input
+                  value={inviteQuery}
+                  onChange={(event) => setInviteQuery(event.target.value)}
+                  placeholder={t("share.panel.invite.search")}
+                  aria-label={t("share.panel.invite.search")}
+                  className="h-8 w-44 pl-8 text-sm"
+                />
+              </span>
             ) : (
-              <Button
-                variant="destructive"
-                className="h-11 w-full"
-                disabled={pendingAction !== null}
-                onClick={() => {
-                  if (guestRows.length > 0) {
-                    setIsConfirmingStop(true);
-                    return;
-                  }
-                  void handleStop();
-                }}
-              >
-                {pendingAction === "stop" ? (
-                  <Loader2 className="animate-spin" />
-                ) : (
-                  <Square />
-                )}
-                {t("share.panel.stop")}
-              </Button>
+              <span className="text-xs text-faint tabular-nums">
+                {invitableCount}
+              </span>
             )
-          ) : (
-            <Button
-              className="h-11 w-full"
-              disabled={primaryKind !== "start" || pendingAction !== null}
-              onClick={() => void handleStart()}
-            >
-              {pendingAction === "start" || primaryKind === "busy" ? (
-                <Loader2 className="animate-spin" />
-              ) : (
-                <Radio />
-              )}
-              {primaryKind === "busy"
-                ? t("share.panel.starting")
-                : t("share.panel.start")}
-            </Button>
+          }
+          className="min-h-0 flex-1"
+          bodyClassName="flex flex-col gap-1 px-2 pb-2"
+        >
+          {inviteNote && (
+            <p className="shrink-0 px-2 text-xs text-faint">{inviteNote}</p>
           )}
-        </div>
-      </DialogContent>
-    </Dialog>
+
+          {inviteCandidates.length === 0 ? (
+            <Empty className="min-h-0 flex-1">
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <Users />
+                </EmptyMedia>
+                <EmptyDescription>
+                  {friends.length === 0
+                    ? t("share.panel.invite.empty")
+                    : t("share.panel.invite.notFound")}
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
+          ) : (
+            <ScrollArea className="min-h-0 flex-1">
+              <ShareInviteList
+                candidates={inviteCandidates}
+                disabled={!canInvite}
+                onInvite={(id) => void handleInvite(id)}
+                includeOffline={accessMode === "invite"}
+                actionLabel={
+                  isCollectingMembers ? t("share.panel.members.add") : undefined
+                }
+              />
+            </ScrollArea>
+          )}
+        </Panel>
+      </div>
+
+      {isConfirmingStop && (
+        <Confirmation
+          title={t("share.panel.stopTitle")}
+          reversible
+          content={[
+            {
+              text: t("share.panel.stopText"),
+            },
+          ]}
+          buttons={[
+            {
+              text: t("common.cancel"),
+              color: "secondary",
+              onClick: () => setIsConfirmingStop(false),
+            },
+            {
+              text: t("share.panel.stopConfirm"),
+              color: "danger",
+              loading: pendingAction === "stop",
+              onClick: handleStop,
+            },
+          ]}
+          onClose={() => setIsConfirmingStop(false)}
+        />
+      )}
+    </div>
   );
 }

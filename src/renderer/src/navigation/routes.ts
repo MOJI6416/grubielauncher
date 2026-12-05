@@ -18,7 +18,7 @@ export type ProfileTab =
   | "leaderboard"
   | "modpacks";
 
-export type PeopleSection = "friends" | "groups" | "requests";
+export type PeopleSection = "friends" | "groups" | "requests" | "together";
 
 export type WardrobeView = "catalog";
 

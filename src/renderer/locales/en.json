@@ -486,7 +486,6 @@
     "muteSaveError": "Failed to save the notification setting",
     "enableNotifications": "Enable notifications",
     "disableNotifications": "Disable notifications",
-    "deleteAlert": "{{nickname}} disappears from your friends list, and you from theirs.",
     "noFriends": "No friends",
     "requestSent": "Request sent",
     "requestQueued": "No connection to the Grubie server — we will send the request once it is back",
@@ -500,7 +499,7 @@
     "friendCodeReset": "Friend code reset",
     "friendCodeSaveError": "Failed to update friend code settings.",
     "resetFriendCode": "Reset code",
-    "resetFriendCodeConfirm": "The old code stops working: anyone you already gave it to will not be able to add you until you send them the new one.",
+    "resetFriendCodeConfirm": "The old code will stop working — new friends will need the new one.",
     "friendRequestsEnabledTitle": "Allow friend requests",
     "operationErrors": {
       "invalid_user": "Check the friend code.",
@@ -516,12 +515,12 @@
       "not_member": "You are no longer a member of this group.",
       "offline": "No connection to the Grubie server — try again once it is back.",
       "timeout": "The server did not respond. Try again.",
-      "rate_limited": "You are doing that too fast. Please slow down.",
+      "rate_limited": "Too often — wait a moment.",
       "unknown": "Failed to complete the action.",
       "not_in_voice": "You are not in this group voice room.",
       "recipient_not_member": "This player is no longer in the group.",
       "invalid_recipient": "Could not identify the recipient.",
-      "server_error": "The server failed. Nothing was lost — try again.",
+      "server_error": "Server error — try again.",
       "voice_unavailable": "The voice server is unreachable right now. Try again later.",
       "voice_disabled": "Voice is currently switched off."
     },
@@ -547,7 +546,7 @@
     "chatAttachModpack": "Modpack",
     "chatGroupInvite": "Group invitation",
     "chatGroupInviteJoin": "Join",
-    "chatExternalLinkWarning": "You are about to open an external link. Only open links you trust.",
+    "chatExternalLinkWarning": "Open outside links only if you trust them.",
     "chatExternalLinkOpen": "Open",
     "incomingRequests": "Incoming",
     "outgoingRequests": "Sent",
@@ -569,8 +568,6 @@
     "inviteSent": "Invite sent",
     "inviteNotifiedTelegram": "Your friend is away — we pinged them on Telegram.",
     "openSharePanel": "Open access",
-    "shareBuildTitle": "Share an instance",
-    "noPublishedBuilds": "Publish an instance first, then you can send it in chat.",
     "friendBuildNotPublished": "Your friend's instance is not published, so the launcher cannot prepare the same game files.",
     "friendNoJoinTarget": "Your friend is in game, but not on a server and has not opened a world for friends.",
     "gameInviteTitle": "Game invite",
@@ -596,9 +593,9 @@
         "Launch the instance again and invite your friend — they'll get exactly the same files."
       ],
       "worldLanTitle": "Open the world for friends",
-      "worldLanDescription": "If you are in a single-player world, open Minecraft pause menu, choose Open to LAN, then Start LAN World. After the launcher finds the world, open access for friends and invite again.",
+      "worldLanDescription": "In the game press Esc → Open to LAN → Start LAN World, then invite your friend again.",
       "worldReadyTitle": "World found",
-      "worldReadyDescription": "The launcher found your LAN world. Open the access panel, press Start, wait for Access open, then invite your friend again.",
+      "worldReadyDescription": "World found — open access on the Play together tab and invite again.",
       "shareStartingTitle": "World access is starting",
       "shareStartingDescription": "Wait until the access status becomes Access open, then send the invite again."
     },
@@ -620,13 +617,13 @@
       "connecting": "Connecting to {{nickname}}’s world…",
       "installFirst": "Installing your friend’s instance first — the join will continue automatically afterwards",
       "syncing": "Updating the instance to the host’s version…",
-      "blockedMods": "The instance was updated, but some mods must be downloaded manually — the join continues right after that.",
+      "blockedMods": "Some mods need a manual download — joining continues on its own after that.",
       "blockedCancelled": "Joining cancelled — the mods your friend’s instance needs were not downloaded.",
       "launching": "Launching the game — you will join {{nickname}}’s world automatically",
       "addedToServers": "The world was pinned to the top of your server list — open Multiplayer and select it",
       "serverEntryName": "{{nickname}}’s world",
       "serverEntryFailed": "Couldn't add your friend's world to the server list — connect manually to {{address}}",
-      "ownServersLost": "Couldn't restore your own servers in this instance — after the sync only your friend's servers are left in the list.",
+      "ownServersLost": "Your servers for this pack weren't restored — only your friend's servers are listed.",
       "openFriends": "Friends",
       "alreadyRunning": "The game is already running — the world was pinned to your server list, open Multiplayer",
       "failed": "Could not join your friend's world"
@@ -645,7 +642,6 @@
     "sortName": "By name",
     "lastSeen": "Offline · {{value}}",
     "nothingFound": "Nobody found",
-    "nothingFoundHint": "Try another name or clear the filter.",
     "noFriendsHint": "Add a friend by code — you will see who is online and what they play.",
     "listLoadError": "Could not load your friends list",
     "noRequestsHint": "Incoming and sent requests, as well as group invites, will show up here.",
@@ -674,12 +670,10 @@
     "chatDeleteConfirm": "The message disappears for both of you.",
     "pickGroup": "Pick a group",
     "pickGroupHint": "Every group has its own chat and voice room — open one on the left.",
-    "deleteLoss": "Joining each other's worlds, calls and invites stop working until one of you sends a new friend request.",
+    "deleteLoss": "Joining worlds, calls and invites stop until you add each other again.",
     "deleteAction": "Remove from friends",
     "acceptRequest": "Accept request",
     "declineRequest": "Decline request",
-    "chatAttachModpackHint": "The modpack goes into the chat as a card — friends install it in one click.",
-    "chatGroupInviteHint": "The invite goes into the chat with the group code.",
     "chatSticker": "Sticker",
     "chatImageTooLarge": "Skipped images larger than 16 MB: {{count}}",
     "chatImagesLimit": "You can attach up to {{count}} images at once",
@@ -720,11 +714,10 @@
       },
       "remove": "Remove from Microsoft friends",
       "removeQuestion": "Remove {{nickname}} from Microsoft friends?",
-      "removeAlert": "{{nickname}} will disappear from your Minecraft friends on every device. You can send a request again later.",
+      "removeAlert": "{{nickname}} will leave your Minecraft friends on every device.",
       "wantsToBeFriend": "Minecraft friend request",
       "requestSent": "Minecraft request sent",
       "incoming": "Microsoft requests",
-      "outgoing": "Sent to Microsoft",
       "addHint": "The request goes through Microsoft: your friend sees it in Minecraft 26.2 or later, or in their own launcher.",
       "namePlaceholder": "Minecraft name",
       "sent": "Request sent to {{name}}",
@@ -772,8 +765,6 @@
       "places": "Where friends play",
       "voice": "Voice rooms",
       "requests": "New requests",
-      "allRequests": "All requests ({{value}})",
-      "openRequests": "All requests",
       "quietTitle": "All quiet",
       "quietHint": "Servers your friends play on, group voice rooms and new requests will show up here.",
       "ready": "“{{name}}” is already installed",
@@ -1493,7 +1484,7 @@
     "speakingCount_other": "{{count}} speaking",
     "deviceSwitchFailed": "Could not switch the device",
     "pttPermission": "Allow Grubie Launcher to use Accessibility",
-    "pttPermissionHint": "macOS lets apps read hotkeys outside their window only with this permission. Turn on Grubie Launcher in Privacy & Security → Accessibility, then assign the key again.",
+    "pttPermissionHint": "Turn on Grubie Launcher in Privacy & Security → Accessibility, then set the key again.",
     "allSettings": "All voice settings"
   },
   "groups": {
@@ -1549,7 +1540,6 @@
     "inviteToGame": "Invite to game",
     "gameInvitesSent": "Game invites sent",
     "gameInvitesPartial": "Invited {{sent}} of {{total}}",
-    "footerHint": "A group keeps its own chat and voice room. The code lets friends in.",
     "joinByCodeShort": "By code",
     "createShort": "Create",
     "inviteFriend": "Invite a friend",
@@ -1583,7 +1573,7 @@
     "leaveLoss": "The group stays for everyone else, and you will need a new invite code to come back.",
     "resetCodeConfirm": "The group gets a brand new invite code.",
     "resetCodeLoss": "Every code and link you have already shared stops letting people in.",
-    "transferLoss": "You stay an ordinary member: renaming, code reset, bans and deletion move to the new owner.",
+    "transferLoss": "You become a regular member and the new owner takes over the group.",
     "kickConfirm": "{{nickname}} leaves “{{group}}” right away.",
     "kickLoss": "The chat and the voice room close for them, but the invite code still works.",
     "banLoss": "You can lift the ban in the “Banned” list below.",
@@ -1609,10 +1599,6 @@
       "choose": "Choose the group modpack",
       "noChoices": "Publish a modpack to link it to the group",
       "clear": "Remove the modpack"
-    },
-    "overview": {
-      "quietTitle": "Nobody in voice yet",
-      "noGroupsHint": "A group has its own chat and voice room. Create one or join by code on the left."
     }
   },
   "voiceCall": {
@@ -1630,7 +1616,7 @@
     "offline": "This player is offline",
     "error": "Call failed",
     "tooSoon": "Please wait a moment before calling this player again",
-    "rateLimited": "Too many calls. Please slow down.",
+    "rateLimited": "Too many calls — wait a moment.",
     "notificationTitle": "Incoming call",
     "notificationBody": "{{nickname}} is calling you",
     "peerPlaying": "Playing {{version}}",
@@ -2456,7 +2442,7 @@
     "serverInstallError": "Failed to install server",
     "completeRemovalInfo": "The launcher will remove unused libraries and assets.",
     "shareOptions": "Share options",
-    "shareGameSettings": "Share game settings",
+    "shareGameSettings": "Game settings",
     "copyRelativePath": "Copy command with relative path",
     "copyShareLink": "Click to copy the link",
     "ownerTooltip": "Owner: {{nickname}}",
@@ -2470,16 +2456,16 @@
       "ask": "Sync and replace the server list?"
     },
     "synchronize": "Synchronize",
-    "shareMods": "Share content",
-    "shareServers": "Share servers",
+    "shareMods": "Content",
+    "shareServers": "Servers",
     "updateName": "Update name",
     "updateMods": "Update content",
     "updateServers": "Update servers",
     "updateGameSettings": "Update game settings",
-    "shareArguments": "Share launch arguments",
+    "shareArguments": "Launch arguments",
     "updateArguments": "Update launch arguments",
-    "shareWorld": "Share world",
-    "shareOtherFiles": "Share other files",
+    "shareWorld": "World",
+    "shareOtherFiles": "Other files",
     "updateWorld": "Update world",
     "updateOtherFiles": "Update other files",
     "updateLogo": "Update logo",
@@ -3202,7 +3188,7 @@
   },
   "selectPaths": {
     "purpose": "These files travel with the pack and land in the player folder.",
-    "purposeHint": "Mods, resource packs, game settings, servers and the logo are published separately — no need to pick them here.",
+    "purposeHint": "Mods, resource packs, settings and servers go separately, no need to pick them here.",
     "up": "Up one level",
     "search": "Search",
     "searchEmpty": "Nothing matches",
@@ -3241,7 +3227,7 @@
     "nameTaken": "The folder already has a file with that name — the launcher will add a date to the new one.",
     "success": "Instance exported successfully",
     "error": "Instance export error",
-    "contents": "Tick what goes into the archive. Your server list, chat command history, screenshots, logs, crash reports, game statistics and notes stay on this computer.",
+    "contents": "Servers, logs, screenshots and stats stay out of the archive.",
     "stageCopying": "Copying instance files",
     "stageArchiving": "Packing the archive",
     "formatLabel": "Archive format",
@@ -3250,7 +3236,7 @@
       "mrpack": "Modrinth (.mrpack)"
     },
     "mrpackUnsupported": "The Modrinth format does not support the {{loader}} loader",
-    "mrpackNote": "Mods from Modrinth go into the file as links, so it is smaller. Modrinth App, Prism Launcher and other launchers can open it, and everything else is packed inside the archive.",
+    "mrpackNote": "Modrinth mods go in as links — Modrinth App, Prism and other launchers can open it.",
     "items": {
       "config": "Configs",
       "defaultconfigs": "Default configs",
@@ -3355,15 +3341,13 @@
     },
     "description": {
       "label": "Description for players",
-      "placeholder": "What is this instance about, what to launch first, what not to touch.",
-      "hint": "Shown before installing and on the catalog card."
+      "placeholder": "What is this instance about, what to launch first, what not to touch."
     },
     "catalogPublic": "Show in the site catalog",
-    "catalogPublicDescription": "Anyone can discover the instance. The share link works either way.",
-    "catalogPublicBanned": "Publishing to the catalog is restricted by an administrator. You can still share the link.",
-    "downloadedOtherFilesHint": "This instance has downloaded mods or a modpack, which often come with already configured config files — open the additional files selector and pick all directory files so they get published too.",
+    "catalogPublicDescription": "Every player can find the pack; the link works either way.",
+    "catalogPublicBanned": "An admin closed the catalog for you; you can still share the link.",
+    "downloadedOtherFilesHint": "Downloaded mods often bring their own configs — tick them in extra files.",
     "panel": {
-      "close": "Collapse panel",
       "start": "Open access",
       "starting": "Opening access…",
       "stop": "Close access",
@@ -3378,7 +3362,7 @@
       "stage": {
         "accountUnsupported": {
           "title": "Sign-in required",
-          "description": "An offline nickname cannot host a world. Sign in with Microsoft, Ely.by, LittleSkin or Discord."
+          "description": "An offline nickname can't share a world — sign in with Microsoft, Ely.by, LittleSkin or Discord."
         },
         "offline": {
           "title": "No connection",
@@ -3386,7 +3370,7 @@
         },
         "noGame": {
           "title": "Game is not running",
-          "description": "Launch an instance and enter a world — the launcher picks it up on its own."
+          "description": "Launch an instance first."
         },
         "needsWorld": {
           "title": "World is not open to the network",
@@ -3394,7 +3378,7 @@
         },
         "ready": {
           "title": "World found",
-          "description": "Access is still closed. Friends cannot join until you open it."
+          "description": "Friends can join once you open access."
         },
         "starting": {
           "title": "Opening access",
@@ -3419,7 +3403,7 @@
         },
         "serverReady": {
           "title": "Server is running",
-          "description": "Open access and friends join without port forwarding or VPNs; the pack installs for them on its own."
+          "description": "Open access — friends join without port forwarding and the pack installs itself."
         }
       },
       "hint": {
@@ -3433,7 +3417,6 @@
         "closeAndReopen": "Close access and open it again."
       },
       "howTo": {
-        "title": "How to open a world",
         "one": "Enter the world you want to share.",
         "two": "Press Esc and choose «Open to LAN».",
         "three": "Press «Start LAN World» — the launcher picks it up."
@@ -3445,12 +3428,11 @@
         "applying": "Applying… for now: {{access}}.",
         "friendsHint": "Only your friends can join, straight from their launcher.",
         "publicHint": "A network world does not check accounts: anyone who learns the address can walk in under any nickname.",
-        "invite": "Invite only",
-        "inviteHint": "Only the people you added to the list can join. The list is kept for this world or server.",
+        "invite": "Invited",
+        "inviteHint": "Only friends on the list can join — it's kept for this world.",
         "publicShort": "Public"
       },
       "address": {
-        "title": "Shared world",
         "friends": "Friends join from the launcher — no address to type.",
         "copy": "Copy address",
         "reveal": "Show address",
@@ -3495,19 +3477,25 @@
       },
       "members": {
         "title": "Invited",
-        "empty": "The list is empty. Add friends below — only they will get in.",
+        "empty": "Add friends below — only they can join.",
         "remove": "Remove {{name}} from the list",
         "playing": "Playing",
         "removed": "{{name}} is off the list",
         "added": "{{name}} is on the invite list",
         "add": "Add",
         "collectHint": "Build the list in advance: once access opens, only these friends get in.",
-        "localOnly": "The Grubie server does not know about the list yet: other friends will see the game, but your launcher will keep them out."
+        "localOnly": "Grubie hasn't received the list yet — the launcher won't let friends in for now."
       },
       "target": {
         "server": "Server of “{{name}}”",
-        "allowlistOn": "The server allowlist is on: a friend gets in only if their name is on it (Players tab)."
-      }
+        "allowlistOn": "The server has a whitelist: a friend joins only if their nickname is on it."
+      },
+      "otherAccount": {
+        "title": "Another account is sharing the world",
+        "description": "Switch to the account that opened access."
+      },
+      "stopTitle": "Close access to the world?",
+      "stopText": "Guests will be dropped from the world right away."
     },
     "publish": {
       "filesTitle": "Additional files",
@@ -3532,9 +3520,11 @@
         "visibility": "catalog visibility",
         "loader": "loader version"
       },
-      "worldPrivacyHint": "The world is published without your progress: player data, statistics, advancements and the player position from level.dat stay on your computer.",
+      "worldPrivacyHint": "The world goes without your progress: inventory, stats and advancements stay with you.",
       "worldWillBeRemoved": "The world is not ticked, so it will be removed from the published pack.",
-      "worldLinksHint": "CurseForge maps ({{value}}) go out as a link to the original: players get the original map without your changes. If the file is no longer on CurseForge, the map goes into the archive instead."
+      "worldLinksHint": "CurseForge maps ({{value}}) go as links to the original, without your changes.",
+      "whatTitle": "What goes into the pack",
+      "action": "Publish"
     },
     "refused": {
       "full": "{{name}} could not join: all seats are taken.",

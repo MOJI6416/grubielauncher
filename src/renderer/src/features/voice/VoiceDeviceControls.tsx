@@ -416,7 +416,7 @@ export function MicLevelTest() {
           )}
         </div>
 
-        <span className="w-12 shrink-0 text-right font-mono text-2xs tabular-nums text-faint">
+        <span className="w-12 shrink-0 text-right text-xs text-faint tabular-nums">
           {isActive
             ? t("voice.micLevelDb", { value: Math.round(Math.max(-60, levelDb)) })
             : ""}
@@ -481,7 +481,7 @@ export function GateThresholdSlider({
           if (next !== undefined) onCommit(clampGateDb(next));
         }}
       />
-      <span className="w-24 shrink-0 text-right font-mono text-2xs tabular-nums text-faint">
+      <span className="w-24 shrink-0 text-right text-xs text-faint tabular-nums">
         {t("settings.voiceGateThreshold", { value: draft })}
       </span>
     </div>

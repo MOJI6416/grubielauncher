@@ -87,7 +87,7 @@ export function VoiceParticipantChip({
         </Hint>
         {!compact && (
           <Hint content={status} variant="text" truncatedOnly>
-            <span className="block truncate text-3xs leading-3.5 text-faint">
+            <span className="block truncate text-xs text-faint">
               {status}
             </span>
           </Hint>
@@ -136,7 +136,7 @@ export function VoiceParticipantChip({
               <Volume2 className="size-3.5" />
               {t("voice.volume")}
             </span>
-            <span className="font-mono tabular-nums">
+            <span className="tabular-nums">
               {volumePercent(participant.volume)}%
             </span>
           </div>

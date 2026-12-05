@@ -40,12 +40,18 @@ import {
   Users,
   X,
 } from "@/components/icons";
-import { AccountHead, type HeadFace } from "@renderer/features/accounts/AccountHead";
+import {
+  AccountHead,
+  type HeadFace,
+} from "@renderer/features/accounts/AccountHead";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -70,7 +76,10 @@ import { formatClock } from "@renderer/utilities/date";
 import { authDataAtom } from "@renderer/stores/atoms";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
-import { copyRemoteImage, saveRemoteImage } from "@renderer/utilities/remoteImage";
+import {
+  copyRemoteImage,
+  saveRemoteImage,
+} from "@renderer/utilities/remoteImage";
 import {
   findSticker,
   stickerValue,
@@ -79,6 +88,7 @@ import {
 import { StickerView } from "@renderer/features/stickers/StickerView";
 import type { IModpack } from "@/types/Backend";
 import type { Version } from "@renderer/classes/Version";
+import type { IGroup } from "@/types/Voice";
 import {
   parseGroupInviteMessage,
   parseSystemMessage,
@@ -92,7 +102,11 @@ import {
   quoteMessage,
   type ChatEntry,
 } from "./chatEntries";
-import { EMOJI_FONT_FAMILY, insertAtCursor, jumboEmojiCount } from "./chatEmoji";
+import {
+  EMOJI_FONT_FAMILY,
+  insertAtCursor,
+  jumboEmojiCount,
+} from "./chatEmoji";
 import {
   MAX_PENDING_IMAGES,
   isChatImageFile,
@@ -211,7 +225,9 @@ function isTrustedLink(rawUrl: string) {
 function isTrustedImageUrl(rawUrl: string) {
   try {
     const url = new URL(rawUrl);
-    return url.protocol === "https:" && isTrustedHost(url.hostname.toLowerCase());
+    return (
+      url.protocol === "https:" && isTrustedHost(url.hostname.toLowerCase())
+    );
   } catch {
     return false;
   }
@@ -239,7 +255,8 @@ export interface ChatSurfaceProps {
   goneModpacks?: Set<string>;
   versionsByShareCode: Map<string, Version>;
   canAttachImage: boolean;
-  canAttachModpack: boolean;
+  attachBuilds: Version[];
+  attachGroups?: IGroup[];
   emptyHint?: string;
   onMessageChange: (text: string) => void;
   onSend: () => void;
@@ -250,8 +267,8 @@ export interface ChatSurfaceProps {
   onCancelReply: () => void;
   onDeleteMessage: (message: IMessage) => void;
   onToggleReaction: (message: IMessage, emoji: string) => void;
-  onOpenVersionSelect: () => void;
-  onOpenGroupInvite?: () => void;
+  onAttachBuild: (code: string) => void;
+  onAttachGroup?: (group: IGroup) => void;
   onAcceptGroupInvite?: (code: string) => void | Promise<void>;
   onPlayModpack: (modpack: IModpack, version?: Version) => void;
   onRetryModpack?: (modpackId: string) => void;
@@ -282,7 +299,8 @@ function ChatSurfaceComponent({
   goneModpacks,
   versionsByShareCode,
   canAttachImage,
-  canAttachModpack,
+  attachBuilds,
+  attachGroups,
   emptyHint,
   onMessageChange,
   onSend,
@@ -293,8 +311,8 @@ function ChatSurfaceComponent({
   onCancelReply,
   onDeleteMessage,
   onToggleReaction,
-  onOpenVersionSelect,
-  onOpenGroupInvite,
+  onAttachBuild,
+  onAttachGroup,
   onAcceptGroupInvite,
   onPlayModpack,
   onRetryModpack,
@@ -318,7 +336,9 @@ function ChatSurfaceComponent({
   const [missedCount, setMissedCount] = useState(0);
   const [joiningInvite, setJoiningInvite] = useState<string | null>(null);
   const [brokenImages, setBrokenImages] = useState<Set<string>>(new Set());
-  const [imageAttempts, setImageAttempts] = useState<Record<string, number>>({});
+  const [imageAttempts, setImageAttempts] = useState<Record<string, number>>(
+    {},
+  );
   const pendingImagesRef = useLatestRef(pendingImages);
   const onSendRef = useLatestRef(onSend);
   const sendingQueueRef = useRef(false);
@@ -643,7 +663,8 @@ function ChatSurfaceComponent({
   const previewOf = useCallback(
     (message: IMessage | NonNullable<IMessage["replyTo"]>) => {
       const type = "message" in message ? message.message._type : message.type;
-      const value = "message" in message ? message.message.value : message.value;
+      const value =
+        "message" in message ? message.message.value : message.value;
 
       if (type === "image") return t("friends.chatImage");
       if (type === "sticker") {
@@ -686,7 +707,9 @@ function ChatSurfaceComponent({
         toast.warning(t("friends.chatImageTooLarge", { count: pick.tooLarge }));
       }
       if (pick.overflow > 0) {
-        toast.warning(t("friends.chatImagesLimit", { count: MAX_PENDING_IMAGES }));
+        toast.warning(
+          t("friends.chatImagesLimit", { count: MAX_PENDING_IMAGES }),
+        );
       }
       if (pick.accepted.length === 0) return;
 
@@ -717,7 +740,8 @@ function ChatSurfaceComponent({
 
   useEffect(
     () => () => {
-      for (const item of pendingImagesRef.current) URL.revokeObjectURL(item.url);
+      for (const item of pendingImagesRef.current)
+        URL.revokeObjectURL(item.url);
     },
     [pendingImagesRef],
   );
@@ -738,14 +762,23 @@ function ChatSurfaceComponent({
         const sent = await onSendImageFile(item.file);
         if (!sent) return;
         URL.revokeObjectURL(item.url);
-        setPendingImages((prev) => prev.filter((entry) => entry.id !== item.id));
+        setPendingImages((prev) =>
+          prev.filter((entry) => entry.id !== item.id),
+        );
       }
       onSendRef.current();
     } finally {
       sendingQueueRef.current = false;
       setUploadingId(null);
     }
-  }, [isSending, messageText, onSend, onSendImageFile, onSendRef, pendingImagesRef]);
+  }, [
+    isSending,
+    messageText,
+    onSend,
+    onSendImageFile,
+    onSendRef,
+    pendingImagesRef,
+  ]);
 
   const handleComposerKeyDown = useCallback(
     (event: ReactKeyboardEvent<HTMLTextAreaElement>) => {
@@ -755,7 +788,11 @@ function ChatSurfaceComponent({
         return;
       }
 
-      if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) {
+      if (
+        event.key !== "Enter" ||
+        event.shiftKey ||
+        event.nativeEvent.isComposing
+      ) {
         return;
       }
       event.preventDefault();
@@ -766,7 +803,9 @@ function ChatSurfaceComponent({
 
   const handlePaste = useCallback(
     (event: ClipboardEvent<HTMLTextAreaElement>) => {
-      const images = Array.from(event.clipboardData.files).filter(isChatImageFile);
+      const images = Array.from(event.clipboardData.files).filter(
+        isChatImageFile,
+      );
       if (images.length === 0) return;
       event.preventDefault();
       addPendingImages(images);
@@ -802,7 +841,11 @@ function ChatSurfaceComponent({
   const handleDragEnter = useCallback(
     (event: DragEvent<HTMLDivElement>) => {
       if (!canAttachImage) return;
-      if (!Array.from(event.dataTransfer.items).some((item) => item.kind === "file")) {
+      if (
+        !Array.from(event.dataTransfer.items).some(
+          (item) => item.kind === "file",
+        )
+      ) {
         return;
       }
       event.preventDefault();
@@ -914,7 +957,8 @@ function ChatSurfaceComponent({
 
     return entries.flatMap((entry) => {
       const message = entry.message;
-      const url = message.message?._type === "image" ? message.message.value : "";
+      const url =
+        message.message?._type === "image" ? message.message.value : "";
       if (!url || !isTrustedImageUrl(url) || brokenImages.has(url)) return [];
 
       const isOwn = Boolean(ownUserId && message.sender === ownUserId);
@@ -930,7 +974,15 @@ function ChatSurfaceComponent({
         },
       ];
     });
-  }, [brokenImages, entries, formatMoment, ownUserId, resolveSender, t, viewerKey]);
+  }, [
+    brokenImages,
+    entries,
+    formatMoment,
+    ownUserId,
+    resolveSender,
+    t,
+    viewerKey,
+  ]);
 
   const closeViewer = useCallback(() => setViewerKey(null), []);
 
@@ -951,7 +1003,10 @@ function ChatSurfaceComponent({
         );
       const rest = users.length - names.length;
       return rest > 0
-        ? t("friends.chatReactionMore", { names: names.join(", "), count: rest })
+        ? t("friends.chatReactionMore", {
+            names: names.join(", "),
+            count: rest,
+          })
         : names.join(", ");
     },
     [ownUserId, resolveSender, t],
@@ -959,7 +1014,9 @@ function ChatSurfaceComponent({
 
   const copyMessageText = useCallback((text: string) => {
     const selected = menuSelectionRef.current.trim();
-    void copyWithFeedback(selected && text.includes(selected) ? selected : text);
+    void copyWithFeedback(
+      selected && text.includes(selected) ? selected : text,
+    );
   }, []);
 
   const hasDraft = messageText.trim().length > 0 || pendingImages.length > 0;
@@ -973,7 +1030,7 @@ function ChatSurfaceComponent({
   return (
     <section
       data-file-drop-zone={canAttachImage ? "" : undefined}
-      className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card"
+      className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2"
       onDragEnter={handleDragEnter}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
@@ -983,7 +1040,7 @@ function ChatSurfaceComponent({
 
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
         {isDragging && (
-          <div className="pointer-events-none absolute inset-3 z-20 flex items-center justify-center rounded-xl border border-dashed border-primary/60 bg-background/80 text-sm font-medium backdrop-blur-sm">
+          <div className="pointer-events-none absolute inset-3 z-20 flex items-center justify-center rounded-xl bg-background/90 text-sm font-medium ring-2 ring-primary/60 ring-inset">
             {t("friends.chatDropImage")}
           </div>
         )}
@@ -1042,7 +1099,10 @@ function ChatSurfaceComponent({
               )}
             </div>
           ) : (
-            <ScrollArea className="h-full min-w-0 overflow-hidden" ref={setViewport}>
+            <ScrollArea
+              className="h-full min-w-0 overflow-hidden"
+              ref={setViewport}
+            >
               <div className="flex min-w-0 flex-col pr-3 pb-1">
                 <div className="mb-2 flex justify-center">
                   {isLoadingHistory ? (
@@ -1055,7 +1115,7 @@ function ChatSurfaceComponent({
                         variant="text"
                         truncatedOnly
                       >
-                        <span className="min-w-0 truncate text-2xs leading-4 text-muted-foreground">
+                        <span className="min-w-0 truncate text-xs text-muted-foreground">
                           {historyErrorText}
                         </span>
                       </Hint>
@@ -1078,7 +1138,7 @@ function ChatSurfaceComponent({
                       )}
                     </span>
                   ) : (
-                    <p className="text-3xs tracking-wide text-faint uppercase">
+                    <p className="text-xs text-faint">
                       {t("friends.chatHistoryStart")}
                     </p>
                   )}
@@ -1092,7 +1152,7 @@ function ChatSurfaceComponent({
                         className="mt-5 flex items-center gap-3 first:mt-0"
                       >
                         <span className="h-px flex-1 bg-border" />
-                        <span className="text-3xs font-medium tracking-wide text-muted-foreground uppercase">
+                        <span className="text-xs text-muted-foreground tabular-nums">
                           {formatDayLabel(row.time)}
                         </span>
                         <span className="h-px flex-1 bg-border" />
@@ -1102,9 +1162,12 @@ function ChatSurfaceComponent({
 
                   if (row.kind === "unread") {
                     return (
-                      <div key={row.key} className="mt-4 flex items-center gap-3">
+                      <div
+                        key={row.key}
+                        className="mt-4 flex items-center gap-3"
+                      >
                         <span className="h-px flex-1 bg-info/50" />
-                        <span className="text-3xs font-medium tracking-wide text-info uppercase">
+                        <span className="text-xs text-info">
                           {t("friends.chatUnreadDivider")}
                         </span>
                         <span className="h-px flex-1 bg-info/50" />
@@ -1123,7 +1186,7 @@ function ChatSurfaceComponent({
                     return (
                       <p
                         key={row.key}
-                        className="my-1.5 text-center text-3xs leading-4 text-muted-foreground"
+                        className="my-1.5 text-center text-xs text-muted-foreground"
                       >
                         {t(`friends.chatSystem.${system.kind}`, {
                           nickname: system.nickname,
@@ -1132,11 +1195,17 @@ function ChatSurfaceComponent({
                     );
                   }
 
-                  const isOwn = Boolean(ownUserId && message.sender === ownUserId);
+                  const isOwn = Boolean(
+                    ownUserId && message.sender === ownUserId,
+                  );
                   const sender = resolveSender(message.sender);
                   const isModpack = message.message._type === "modpack";
-                  const modpackId = isModpack ? String(message.message.value) : "";
-                  const modpack = isModpack ? modpacks.get(modpackId) : undefined;
+                  const modpackId = isModpack
+                    ? String(message.message.value)
+                    : "";
+                  const modpack = isModpack
+                    ? modpacks.get(modpackId)
+                    : undefined;
                   const modpackVersion = modpack
                     ? packIdentityKeys(modpack)
                         .map((key) => versionsByShareCode.get(key))
@@ -1160,549 +1229,588 @@ function ChatSurfaceComponent({
 
                   return (
                     <ContextMenu key={row.key}>
-                    <ContextMenuTrigger asChild>
-                    <div
-                      ref={setNodeRef(rowKey)}
-                      className={cn(
-                        "group/row flex min-w-0 items-start gap-2 rounded-lg transition-colors",
-                        row.grouped ? "mt-0.5" : "mt-3 first:mt-0",
-                        highlightedKey === rowKey && "bg-primary-soft",
-                      )}
-                      onContextMenu={() => {
-                        menuSelectionRef.current =
-                          window.getSelection()?.toString() ?? "";
-                      }}
-                    >
-                      {row.grouped ? (
-                        <span className="w-8 shrink-0 pt-1 text-center font-mono text-3xs leading-4 text-faint opacity-0 transition-opacity group-hover/row:opacity-100">
-                          {formatClock(new Date(message.time))}
-                        </span>
-                      ) : (
-                        <AccountHead account={sender} size={32} />
-                      )}
-
-                      <div className="flex min-w-0 max-w-[82%] flex-col">
-                        {!row.grouped && (
-                          <p className="mb-0.5 flex min-w-0 items-baseline gap-2 px-1 leading-4">
-                            <Hint
-                              content={
-                                isOwn ? t("friends.you") : sender.nickname
-                              }
-                              variant="text"
-                              truncatedOnly
-                            >
-                              <span className="truncate text-2xs font-medium">
-                                {isOwn ? t("friends.you") : sender.nickname}
-                              </span>
-                            </Hint>
-                            <span className="shrink-0 font-mono text-3xs text-faint">
+                      <ContextMenuTrigger asChild>
+                        <div
+                          ref={setNodeRef(rowKey)}
+                          className={cn(
+                            "group/row flex min-w-0 items-start gap-2 rounded-lg transition-colors",
+                            row.grouped ? "mt-0.5" : "mt-3 first:mt-0",
+                            highlightedKey === rowKey && "bg-primary-soft",
+                          )}
+                          onContextMenu={() => {
+                            menuSelectionRef.current =
+                              window.getSelection()?.toString() ?? "";
+                          }}
+                        >
+                          {row.grouped ? (
+                            <span className="w-10 shrink-0 pt-0.5 text-center text-xs text-faint tabular-nums opacity-0 transition-opacity group-hover/row:opacity-100">
                               {formatClock(new Date(message.time))}
                             </span>
-                          </p>
-                        )}
-
-                        {message.replyTo && (
-                          <button
-                            type="button"
-                            className="mb-1 flex w-fit max-w-full items-baseline gap-1.5 rounded-md border-l-2 border-primary/50 bg-muted/35 px-2 py-1 text-left text-3xs leading-4 text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
-                            onClick={() => jumpToMessage(message.replyTo!.id)}
-                          >
-                            <Reply className="size-2.5 shrink-0" />
-                            <span className="shrink-0 font-medium text-foreground/70">
-                              {message.replyTo.sender === ownUserId
-                                ? t("friends.you")
-                                : resolveSender(message.replyTo.sender ?? "")
-                                    .nickname}
-                            </span>
-                            {message.replyTo.type === "image" && (
-                              <ImageIcon className="size-2.5 shrink-0 self-center" />
-                            )}
-                            <Hint
-                              content={previewOf(message.replyTo)}
-                              variant="text"
-                              truncatedOnly
-                            >
-                              <span className="min-w-0 truncate">
-                                {previewOf(message.replyTo)}
-                              </span>
-                            </Hint>
-                          </button>
-                        )}
-
-                        {body._type === "text" &&
-                          (jumbo > 0 ? (
-                            <p
-                              className={cn(
-                                "w-fit px-0.5 py-0.5 select-text",
-                                entry.status === "failed" && "opacity-60",
-                              )}
-                              style={{
-                                ...EMOJI_FONT_STYLE,
-                                fontSize: jumbo === 1 ? 44 : 34,
-                              }}
-                            >
-                              {body.value.trim()}
-                            </p>
                           ) : (
-                            <div
-                              className={cn(
-                                "w-fit max-w-full rounded-lg border px-3 py-2 text-xs leading-5 whitespace-pre-wrap select-text wrap-anywhere",
-                                isOwn
-                                  ? "border-primary/30 bg-primary-soft-raised"
-                                  : "border-border bg-surface-3",
-                                entry.status === "failed" &&
-                                  "border-destructive/40 bg-surface-3",
-                              )}
-                            >
-                              {renderText(body.value)}
-                            </div>
-                          ))}
+                            <AccountHead account={sender} size={32} />
+                          )}
 
-                        {body._type === "sticker" &&
-                          (sticker ? (
-                            <StickerView
-                              sticker={sticker}
-                              size={128}
-                              mode="inline"
-                              playOnAppear
-                              className={cn(
-                                entry.status === "failed" && "opacity-60",
-                              )}
-                            />
-                          ) : (
-                            <div className="w-fit rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs text-muted-foreground">
-                              {t("friends.chatSticker")}
-                            </div>
-                          ))}
-
-                        {message.message._type === "image" &&
-                          (isTrustedImageUrl(message.message.value) ? (
-                            brokenImages.has(message.message.value) ? (
-                              <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs">
-                                <CircleAlert className="size-4 shrink-0 text-warning" />
+                          <div className="flex min-w-0 max-w-[82%] flex-col">
+                            {!row.grouped && (
+                              <p className="mb-0.5 flex min-w-0 items-baseline gap-2 px-1 leading-4">
                                 <Hint
-                                  content={t("friends.chatAttachmentLoadError")}
+                                  content={
+                                    isOwn ? t("friends.you") : sender.nickname
+                                  }
                                   variant="text"
                                   truncatedOnly
                                 >
-                                  <p className="min-w-0 truncate text-muted-foreground">
-                                    {t("friends.chatAttachmentLoadError")}
-                                  </p>
+                                  <span className="truncate text-xs font-medium">
+                                    {isOwn ? t("friends.you") : sender.nickname}
+                                  </span>
                                 </Hint>
-                                <Button
-                                  size="sm"
-                                  variant="ghost"
-                                  className="h-6 shrink-0 gap-1 px-1.5 text-xs"
-                                  onClick={() => retryImage(message.message.value)}
-                                >
-                                  <RotateCw className="size-3" />
-                                  {t("common.retry")}
-                                </Button>
-                              </div>
-                            ) : (
+                                <span className="shrink-0 text-xs text-faint tabular-nums">
+                                  {formatClock(new Date(message.time))}
+                                </span>
+                              </p>
+                            )}
+
+                            {message.replyTo && (
                               <button
                                 type="button"
-                                aria-label={t("friends.chatImage")}
-                                className="w-fit max-w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-surface-3 p-1 transition-colors hover:bg-accent"
-                                onClick={() => setViewerKey(rowKey)}
+                                className="mb-1 flex w-fit max-w-full items-baseline gap-1.5 rounded-md border-l-2 border-primary/50 bg-muted/35 px-2 py-1 text-left text-xs text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+                                onClick={() =>
+                                  jumpToMessage(message.replyTo!.id)
+                                }
                               >
-                                <img
-                                  key={`${message.message.value}-${imageAttempts[message.message.value] ?? 0}`}
-                                  src={message.message.value}
-                                  className="max-h-56 max-w-full rounded-md object-contain"
-                                  alt={t("friends.chatImage")}
-                                  loading="lazy"
-                                  onError={() =>
-                                    markImageBroken(message.message.value)
-                                  }
-                                  onLoad={() => {
-                                    if (atBottomRef.current) scrollToBottom();
-                                  }}
-                                />
-                              </button>
-                            )
-                          ) : (
-                            <div className="w-fit max-w-full rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs leading-5">
-                              <p className="mb-1 flex items-center gap-1.5 text-3xs text-warning">
-                                <CircleAlert className="size-3 shrink-0" />
-                                {t("friends.chatImageBlocked")}
-                              </p>
-                              <div className="break-all">
-                                {renderText(message.message.value)}
-                              </div>
-                            </div>
-                          ))}
-
-                        {message.message._type === "groupInvite" &&
-                          (() => {
-                            const invite = parseGroupInviteMessage(
-                              message.message.value,
-                            );
-
-                            return (
-                              <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-2 py-2 text-xs">
-                                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-info/15">
-                                  <Users className="size-4 text-info" />
+                                <Reply className="size-2.5 shrink-0" />
+                                <span className="shrink-0 font-medium text-foreground/70">
+                                  {message.replyTo.sender === ownUserId
+                                    ? t("friends.you")
+                                    : resolveSender(
+                                        message.replyTo.sender ?? "",
+                                      ).nickname}
                                 </span>
-                                <div className="min-w-0 flex-1">
-                                  <Hint
-                                    content={
-                                      invite?.name || t("friends.chatGroupInvite")
-                                    }
-                                    variant="text"
-                                    truncatedOnly
-                                  >
-                                    <p className="truncate">
-                                      {invite?.name || t("friends.chatGroupInvite")}
-                                    </p>
-                                  </Hint>
-                                  <Hint
-                                    content={
-                                      invite?.name
-                                        ? t("friends.chatGroupInvite")
-                                        : redact.value(invite?.code ?? "")
-                                    }
-                                    variant="text"
-                                    truncatedOnly
-                                  >
-                                    <p className="truncate text-3xs text-muted-foreground">
-                                      {invite?.name
-                                        ? t("friends.chatGroupInvite")
-                                        : redact.value(invite?.code ?? "")}
-                                    </p>
-                                  </Hint>
+                                {message.replyTo.type === "image" && (
+                                  <ImageIcon className="size-2.5 shrink-0 self-center" />
+                                )}
+                                <Hint
+                                  content={previewOf(message.replyTo)}
+                                  variant="text"
+                                  truncatedOnly
+                                >
+                                  <span className="min-w-0 truncate">
+                                    {previewOf(message.replyTo)}
+                                  </span>
+                                </Hint>
+                              </button>
+                            )}
+
+                            {body._type === "text" &&
+                              (jumbo > 0 ? (
+                                <p
+                                  className={cn(
+                                    "w-fit px-0.5 py-0.5 select-text",
+                                    entry.status === "failed" && "opacity-60",
+                                  )}
+                                  style={{
+                                    ...EMOJI_FONT_STYLE,
+                                    fontSize: jumbo === 1 ? 44 : 34,
+                                  }}
+                                >
+                                  {body.value.trim()}
+                                </p>
+                              ) : (
+                                <div
+                                  className={cn(
+                                    "w-fit max-w-full rounded-lg border px-3 py-2 text-xs leading-5 whitespace-pre-wrap select-text wrap-anywhere",
+                                    isOwn
+                                      ? "border-primary/30 bg-primary-soft-raised"
+                                      : "border-border bg-surface-3",
+                                    entry.status === "failed" &&
+                                      "border-destructive/40 bg-surface-3",
+                                  )}
+                                >
+                                  {renderText(body.value)}
                                 </div>
-                                {invite && onAcceptGroupInvite && (
+                              ))}
+
+                            {body._type === "sticker" &&
+                              (sticker ? (
+                                <StickerView
+                                  sticker={sticker}
+                                  size={128}
+                                  mode="inline"
+                                  playOnAppear
+                                  className={cn(
+                                    entry.status === "failed" && "opacity-60",
+                                  )}
+                                />
+                              ) : (
+                                <div className="w-fit rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs text-muted-foreground">
+                                  {t("friends.chatSticker")}
+                                </div>
+                              ))}
+
+                            {message.message._type === "image" &&
+                              (isTrustedImageUrl(message.message.value) ? (
+                                brokenImages.has(message.message.value) ? (
+                                  <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs">
+                                    <CircleAlert className="size-4 shrink-0 text-warning" />
+                                    <Hint
+                                      content={t(
+                                        "friends.chatAttachmentLoadError",
+                                      )}
+                                      variant="text"
+                                      truncatedOnly
+                                    >
+                                      <p className="min-w-0 truncate text-muted-foreground">
+                                        {t("friends.chatAttachmentLoadError")}
+                                      </p>
+                                    </Hint>
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      className="h-6 shrink-0 gap-1 px-1.5 text-xs"
+                                      onClick={() =>
+                                        retryImage(message.message.value)
+                                      }
+                                    >
+                                      <RotateCw className="size-3" />
+                                      {t("common.retry")}
+                                    </Button>
+                                  </div>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    aria-label={t("friends.chatImage")}
+                                    className="w-fit max-w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-surface-3 p-1 transition-colors hover:bg-accent"
+                                    onClick={() => setViewerKey(rowKey)}
+                                  >
+                                    <img
+                                      key={`${message.message.value}-${imageAttempts[message.message.value] ?? 0}`}
+                                      src={message.message.value}
+                                      className="max-h-56 max-w-full rounded-md object-contain"
+                                      alt={t("friends.chatImage")}
+                                      loading="lazy"
+                                      onError={() =>
+                                        markImageBroken(message.message.value)
+                                      }
+                                      onLoad={() => {
+                                        if (atBottomRef.current)
+                                          scrollToBottom();
+                                      }}
+                                    />
+                                  </button>
+                                )
+                              ) : (
+                                <div className="w-fit max-w-full rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs leading-5">
+                                  <p className="mb-1 flex items-center gap-1.5 text-xs text-warning">
+                                    <CircleAlert className="size-3 shrink-0" />
+                                    {t("friends.chatImageBlocked")}
+                                  </p>
+                                  <div className="break-all">
+                                    {renderText(message.message.value)}
+                                  </div>
+                                </div>
+                              ))}
+
+                            {message.message._type === "groupInvite" &&
+                              (() => {
+                                const invite = parseGroupInviteMessage(
+                                  message.message.value,
+                                );
+
+                                return (
+                                  <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-2 py-2 text-xs">
+                                    <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-info/15">
+                                      <Users className="size-4 text-info" />
+                                    </span>
+                                    <div className="min-w-0 flex-1">
+                                      <Hint
+                                        content={
+                                          invite?.name ||
+                                          t("friends.chatGroupInvite")
+                                        }
+                                        variant="text"
+                                        truncatedOnly
+                                      >
+                                        <p className="truncate">
+                                          {invite?.name ||
+                                            t("friends.chatGroupInvite")}
+                                        </p>
+                                      </Hint>
+                                      <Hint
+                                        content={
+                                          invite?.name
+                                            ? t("friends.chatGroupInvite")
+                                            : redact.value(invite?.code ?? "")
+                                        }
+                                        variant="text"
+                                        truncatedOnly
+                                      >
+                                        <p className="truncate text-xs text-muted-foreground">
+                                          {invite?.name
+                                            ? t("friends.chatGroupInvite")
+                                            : redact.value(invite?.code ?? "")}
+                                        </p>
+                                      </Hint>
+                                    </div>
+                                    {invite && onAcceptGroupInvite && (
+                                      <Hint
+                                        content={
+                                          joiningInvite !== null
+                                            ? undefined
+                                            : t("friends.chatGroupInviteJoin")
+                                        }
+                                      >
+                                        <Button
+                                          size="icon-sm"
+                                          variant="outline"
+                                          className="shrink-0"
+                                          disabled={joiningInvite !== null}
+                                          aria-label={t(
+                                            "friends.chatGroupInviteJoin",
+                                          )}
+                                          onClick={() =>
+                                            void acceptGroupInvite(invite.code)
+                                          }
+                                        >
+                                          {joiningInvite === invite.code ? (
+                                            <Loader2 className="size-4 animate-spin" />
+                                          ) : (
+                                            <UserPlus size={18} />
+                                          )}
+                                        </Button>
+                                      </Hint>
+                                    )}
+                                  </div>
+                                );
+                              })()}
+
+                            {isModpack &&
+                              (modpack ? (
+                                <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-2 py-2 text-xs">
+                                  {modpack.conf.image && (
+                                    <img
+                                      src={modpack.conf.image}
+                                      className="size-8 shrink-0 rounded-md object-cover"
+                                      alt={modpack.conf.name}
+                                      loading="lazy"
+                                    />
+                                  )}
+                                  <Hint
+                                    content={modpack.conf.name}
+                                    variant="text"
+                                    truncatedOnly
+                                  >
+                                    <p className="min-w-0 flex-1 truncate">
+                                      {modpack.conf.name}
+                                    </p>
+                                  </Hint>
                                   <Hint
                                     content={
-                                      joiningInvite !== null
-                                        ? undefined
-                                        : t("friends.chatGroupInviteJoin")
+                                      modpackVersion
+                                        ? t("friends.joinFlow.playAction")
+                                        : t("common.install")
                                     }
                                   >
                                     <Button
                                       size="icon-sm"
                                       variant="outline"
                                       className="shrink-0"
-                                      disabled={joiningInvite !== null}
-                                      aria-label={t("friends.chatGroupInviteJoin")}
+                                      aria-label={
+                                        modpackVersion
+                                          ? t("friends.joinFlow.playAction")
+                                          : t("common.install")
+                                      }
                                       onClick={() =>
-                                        void acceptGroupInvite(invite.code)
+                                        onPlayModpack(modpack, modpackVersion)
                                       }
                                     >
-                                      {joiningInvite === invite.code ? (
-                                        <Loader2 className="size-4 animate-spin" />
-                                      ) : (
-                                        <UserPlus size={18} />
-                                      )}
+                                      <Play size={18} />
                                     </Button>
                                   </Hint>
+                                </div>
+                              ) : goneModpacks?.has(modpackId) ? (
+                                <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs">
+                                  <CircleAlert className="size-4 shrink-0 text-faint" />
+                                  <Hint
+                                    content={t("friends.chatModpackGone")}
+                                    variant="text"
+                                    truncatedOnly
+                                  >
+                                    <p className="min-w-0 truncate text-muted-foreground">
+                                      {t("friends.chatModpackGone")}
+                                    </p>
+                                  </Hint>
+                                </div>
+                              ) : failedModpacks.has(modpackId) ? (
+                                <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs">
+                                  <CircleAlert className="size-4 shrink-0 text-warning" />
+                                  <Hint
+                                    content={t(
+                                      "friends.chatAttachmentLoadError",
+                                    )}
+                                    variant="text"
+                                    truncatedOnly
+                                  >
+                                    <p className="min-w-0 truncate text-muted-foreground">
+                                      {t("friends.chatAttachmentLoadError")}
+                                    </p>
+                                  </Hint>
+                                  {onRetryModpack && (
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      className="h-6 shrink-0 gap-1 px-1.5 text-xs"
+                                      onClick={() => onRetryModpack(modpackId)}
+                                    >
+                                      <RotateCw className="size-3" />
+                                      {t("common.retry")}
+                                    </Button>
+                                  )}
+                                </div>
+                              ) : (
+                                <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
+                                  <Loader2 className="size-4 animate-spin" />
+                                  <p>{t("friends.chatAttachmentLoading")}</p>
+                                </div>
+                              ))}
+
+                            {reactions.length > 0 && (
+                              <div className="mt-1 flex max-w-full flex-wrap gap-1">
+                                {reactions.map((reaction) => {
+                                  const isSelected = Boolean(
+                                    ownUserId &&
+                                      reaction.users.includes(ownUserId),
+                                  );
+
+                                  return (
+                                    <Hint
+                                      key={reaction.emoji}
+                                      content={reactionNames(reaction.users)}
+                                    >
+                                      <button
+                                        type="button"
+                                        disabled={!message.id}
+                                        className={cn(
+                                          "flex h-6 items-center gap-1 rounded-md border px-1.5 text-xs leading-none transition-colors",
+                                          isSelected
+                                            ? "border-primary/50 bg-primary-soft text-foreground"
+                                            : "border-border bg-muted/30 text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                                        )}
+                                        aria-label={`${t("friends.chatReaction")} ${reaction.emoji}`}
+                                        onClick={() =>
+                                          onToggleReaction(
+                                            message,
+                                            reaction.emoji,
+                                          )
+                                        }
+                                      >
+                                        <span
+                                          className="flex size-3.5 items-center justify-center"
+                                          style={EMOJI_FONT_STYLE}
+                                        >
+                                          {reaction.emoji}
+                                        </span>
+                                        <span className="tabular-nums">
+                                          {reaction.users.length}
+                                        </span>
+                                      </button>
+                                    </Hint>
+                                  );
+                                })}
+                              </div>
+                            )}
+
+                            {entry.status === "sent" &&
+                              readReceiptKey === entry.key && (
+                                <p className="mt-1 flex items-center gap-1 text-xs text-faint">
+                                  <CheckCheck className="size-3" />
+                                  {t("friends.chatRead")}
+                                </p>
+                              )}
+
+                            {entry.status !== "sent" && (
+                              <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                                {entry.status === "pending" ? (
+                                  <>
+                                    <Clock3 className="size-3" />
+                                    {t("friends.chatSending")}
+                                  </>
+                                ) : (
+                                  <>
+                                    <CircleAlert className="size-3 text-destructive" />
+                                    <span className="text-destructive">
+                                      {t("friends.chatFailed")}
+                                    </span>
+                                    {onRetry && entry.localId && !isOffline && (
+                                      <button
+                                        type="button"
+                                        className="underline underline-offset-2 hover:text-foreground"
+                                        onClick={() => onRetry(entry.localId!)}
+                                      >
+                                        {t("friends.chatRetry")}
+                                      </button>
+                                    )}
+                                    {onDiscard && entry.localId && (
+                                      <button
+                                        type="button"
+                                        className="underline underline-offset-2 hover:text-foreground"
+                                        onClick={() =>
+                                          onDiscard(entry.localId!)
+                                        }
+                                      >
+                                        {t("friends.chatDiscard")}
+                                      </button>
+                                    )}
+                                  </>
                                 )}
                               </div>
-                            );
-                          })()}
-
-                        {isModpack &&
-                          (modpack ? (
-                            <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-2 py-2 text-xs">
-                              {modpack.conf.image && (
-                                <img
-                                  src={modpack.conf.image}
-                                  className="size-8 shrink-0 rounded-md object-cover"
-                                  alt={modpack.conf.name}
-                                  loading="lazy"
-                                />
-                              )}
-                              <Hint
-                                content={modpack.conf.name}
-                                variant="text"
-                                truncatedOnly
-                              >
-                                <p className="min-w-0 flex-1 truncate">
-                                  {modpack.conf.name}
-                                </p>
-                              </Hint>
-                              <Hint
-                                content={
-                                  modpackVersion
-                                    ? t("friends.joinFlow.playAction")
-                                    : t("common.install")
-                                }
-                              >
-                                <Button
-                                  size="icon-sm"
-                                  variant="outline"
-                                  className="shrink-0"
-                                  aria-label={
-                                    modpackVersion
-                                      ? t("friends.joinFlow.playAction")
-                                      : t("common.install")
-                                  }
-                                  onClick={() =>
-                                    onPlayModpack(modpack, modpackVersion)
-                                  }
-                                >
-                                  <Play size={18} />
-                                </Button>
-                              </Hint>
-                            </div>
-                          ) : goneModpacks?.has(modpackId) ? (
-                            <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs">
-                              <CircleAlert className="size-4 shrink-0 text-faint" />
-                              <Hint
-                                content={t("friends.chatModpackGone")}
-                                variant="text"
-                                truncatedOnly
-                              >
-                                <p className="min-w-0 truncate text-muted-foreground">
-                                  {t("friends.chatModpackGone")}
-                                </p>
-                              </Hint>
-                            </div>
-                          ) : failedModpacks.has(modpackId) ? (
-                            <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs">
-                              <CircleAlert className="size-4 shrink-0 text-warning" />
-                              <Hint
-                                content={t("friends.chatAttachmentLoadError")}
-                                variant="text"
-                                truncatedOnly
-                              >
-                                <p className="min-w-0 truncate text-muted-foreground">
-                                  {t("friends.chatAttachmentLoadError")}
-                                </p>
-                              </Hint>
-                              {onRetryModpack && (
-                                <Button
-                                  size="sm"
-                                  variant="ghost"
-                                  className="h-6 shrink-0 gap-1 px-1.5 text-xs"
-                                  onClick={() => onRetryModpack(modpackId)}
-                                >
-                                  <RotateCw className="size-3" />
-                                  {t("common.retry")}
-                                </Button>
-                              )}
-                            </div>
-                          ) : (
-                            <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
-                              <Loader2 className="size-4 animate-spin" />
-                              <p>{t("friends.chatAttachmentLoading")}</p>
-                            </div>
-                          ))}
-
-                        {reactions.length > 0 && (
-                          <div className="mt-1 flex max-w-full flex-wrap gap-1">
-                            {reactions.map((reaction) => {
-                              const isSelected = Boolean(
-                                ownUserId && reaction.users.includes(ownUserId),
-                              );
-
-                              return (
-                                <Hint
-                                  key={reaction.emoji}
-                                  content={reactionNames(reaction.users)}
-                                >
-                                  <button
-                                    type="button"
-                                    disabled={!message.id}
-                                    className={cn(
-                                      "flex h-6 items-center gap-1 rounded-md border px-1.5 text-2xs leading-none transition-colors",
-                                      isSelected
-                                        ? "border-primary/50 bg-primary-soft text-foreground"
-                                        : "border-border bg-muted/30 text-muted-foreground hover:bg-muted/60 hover:text-foreground",
-                                    )}
-                                    aria-label={`${t("friends.chatReaction")} ${reaction.emoji}`}
-                                    onClick={() => onToggleReaction(message, reaction.emoji)}
-                                  >
-                                    <span
-                                      className="flex size-3.5 items-center justify-center"
-                                      style={EMOJI_FONT_STYLE}
-                                    >
-                                      {reaction.emoji}
-                                    </span>
-                                    <span className="font-mono tabular-nums">
-                                      {reaction.users.length}
-                                    </span>
-                                  </button>
-                                </Hint>
-                              );
-                            })}
-                          </div>
-                        )}
-
-                        {entry.status === "sent" &&
-                          readReceiptKey === entry.key && (
-                            <p className="mt-1 flex items-center gap-1 text-3xs leading-4 text-faint">
-                              <CheckCheck className="size-3" />
-                              {t("friends.chatRead")}
-                            </p>
-                          )}
-
-                        {entry.status !== "sent" && (
-                          <div className="mt-1 flex items-center gap-2 text-3xs text-muted-foreground">
-                            {entry.status === "pending" ? (
-                              <>
-                                <Clock3 className="size-3" />
-                                {t("friends.chatSending")}
-                              </>
-                            ) : (
-                              <>
-                                <CircleAlert className="size-3 text-destructive" />
-                                <span className="text-destructive">
-                                  {t("friends.chatFailed")}
-                                </span>
-                                {onRetry && entry.localId && !isOffline && (
-                                  <button
-                                    type="button"
-                                    className="underline underline-offset-2 hover:text-foreground"
-                                    onClick={() => onRetry(entry.localId!)}
-                                  >
-                                    {t("friends.chatRetry")}
-                                  </button>
-                                )}
-                                {onDiscard && entry.localId && (
-                                  <button
-                                    type="button"
-                                    className="underline underline-offset-2 hover:text-foreground"
-                                    onClick={() => onDiscard(entry.localId!)}
-                                  >
-                                    {t("friends.chatDiscard")}
-                                  </button>
-                                )}
-                              </>
                             )}
                           </div>
-                        )}
-                      </div>
 
-                      {message.id && (
-                        <div className="flex shrink-0 items-center gap-0.5 self-start rounded-lg border border-border bg-popover p-0.5 opacity-0 shadow-sm transition-opacity group-focus-within/row:opacity-100 group-hover/row:opacity-100 has-[[data-state=open]]:opacity-100">
-                          <Hint content={t("friends.chatReply")}>
-                            <Button
-                              size="icon-xs"
-                              variant="ghost"
-                              className="size-5 rounded-md text-muted-foreground hover:text-foreground"
-                              aria-label={t("friends.chatReply")}
-                              onClick={() => onReply(message)}
-                            >
-                              <Reply className="size-3" />
-                            </Button>
-                          </Hint>
+                          {message.id && (
+                            <div className="flex shrink-0 items-center gap-0.5 self-start rounded-lg p-0.5 opacity-0 surface-glass transition-opacity group-focus-within/row:opacity-100 group-hover/row:opacity-100 has-[[data-state=open]]:opacity-100">
+                              <Hint content={t("friends.chatReply")}>
+                                <Button
+                                  size="icon-xs"
+                                  variant="ghost"
+                                  className="size-5 rounded-md text-muted-foreground hover:text-foreground"
+                                  aria-label={t("friends.chatReply")}
+                                  onClick={() => onReply(message)}
+                                >
+                                  <Reply className="size-3" />
+                                </Button>
+                              </Hint>
 
-                          <ReactionPicker
-                            label={t("friends.chatReaction")}
-                            onPick={(emoji) => onToggleReaction(message, emoji)}
-                          />
+                              <ReactionPicker
+                                label={t("friends.chatReaction")}
+                                onPick={(emoji) =>
+                                  onToggleReaction(message, emoji)
+                                }
+                              />
 
-                          {isOwn && (
-                            <Hint content={t("friends.chatDeleteMessage")}>
-                              <Button
-                                size="icon-xs"
-                                variant="ghost"
-                                className="size-5 rounded-md text-muted-foreground hover:text-destructive"
-                                aria-label={t("friends.chatDeleteMessage")}
-                                onClick={() => setPendingDelete(message)}
-                              >
-                                <Trash2 className="size-3" />
-                              </Button>
-                            </Hint>
+                              {isOwn && (
+                                <Hint content={t("friends.chatDeleteMessage")}>
+                                  <Button
+                                    size="icon-xs"
+                                    variant="ghost"
+                                    className="size-5 rounded-md text-muted-foreground hover:text-destructive"
+                                    aria-label={t("friends.chatDeleteMessage")}
+                                    onClick={() => setPendingDelete(message)}
+                                  >
+                                    <Trash2 className="size-3" />
+                                  </Button>
+                                </Hint>
+                              )}
+                            </div>
                           )}
                         </div>
-                      )}
-                    </div>
-                    </ContextMenuTrigger>
+                      </ContextMenuTrigger>
 
-                    <ContextMenuContent className="min-w-64">
-                      {message.id && (
-                        <>
-                          <div className="flex items-center justify-between gap-0.5 px-1 py-1">
-                            {QUICK_REACTIONS.map((emoji) => {
-                              const isSelected = Boolean(
-                                ownUserId &&
-                                  reactions.some(
-                                    (reaction) =>
-                                      reaction.emoji === emoji &&
-                                      reaction.users.includes(ownUserId),
-                                  ),
-                              );
+                      <ContextMenuContent className="min-w-64">
+                        {message.id && (
+                          <>
+                            <div className="flex items-center justify-between gap-0.5 px-1 py-1">
+                              {QUICK_REACTIONS.map((emoji) => {
+                                const isSelected = Boolean(
+                                  ownUserId &&
+                                    reactions.some(
+                                      (reaction) =>
+                                        reaction.emoji === emoji &&
+                                        reaction.users.includes(ownUserId),
+                                    ),
+                                );
 
-                              return (
-                                <ContextMenuItem
-                                  key={emoji}
-                                  aria-label={`${t("friends.chatReaction")} ${emoji}`}
-                                  className={cn(
-                                    "size-8 justify-center p-0 text-lg",
-                                    isSelected && "bg-primary-soft",
-                                  )}
-                                  style={EMOJI_FONT_STYLE}
-                                  onSelect={() => onToggleReaction(message, emoji)}
-                                >
-                                  {emoji}
-                                </ContextMenuItem>
-                              );
-                            })}
-                          </div>
-                          <ContextMenuSeparator />
-                          <ContextMenuItem onSelect={() => onReply(message)}>
-                            <Reply />
-                            {t("friends.chatReply")}
-                          </ContextMenuItem>
-                        </>
-                      )}
+                                return (
+                                  <ContextMenuItem
+                                    key={emoji}
+                                    aria-label={`${t("friends.chatReaction")} ${emoji}`}
+                                    className={cn(
+                                      "size-8 justify-center p-0 text-lg",
+                                      isSelected && "bg-primary-soft",
+                                    )}
+                                    style={EMOJI_FONT_STYLE}
+                                    onSelect={() =>
+                                      onToggleReaction(message, emoji)
+                                    }
+                                  >
+                                    {emoji}
+                                  </ContextMenuItem>
+                                );
+                              })}
+                            </div>
+                            <ContextMenuSeparator />
+                            <ContextMenuItem onSelect={() => onReply(message)}>
+                              <Reply />
+                              {t("friends.chatReply")}
+                            </ContextMenuItem>
+                          </>
+                        )}
 
-                      {body._type === "text" && (
-                        <ContextMenuItem onSelect={() => copyMessageText(body.value)}>
-                          <Copy />
-                          {t("friends.chatCopyText")}
-                        </ContextMenuItem>
-                      )}
-
-                      {imageUrl && (
-                        <>
-                          <ContextMenuItem onSelect={() => setViewerKey(rowKey)}>
-                            <Expand />
-                            {t("friends.chatOpenImage")}
-                          </ContextMenuItem>
-                          <ContextMenuItem onSelect={() => void copyRemoteImage(imageUrl)}>
+                        {body._type === "text" && (
+                          <ContextMenuItem
+                            onSelect={() => copyMessageText(body.value)}
+                          >
                             <Copy />
-                            {t("mediaViewer.copy")}
+                            {t("friends.chatCopyText")}
                           </ContextMenuItem>
-                          <ContextMenuItem
-                            onSelect={() =>
-                              void saveRemoteImage(
-                                imageUrl,
-                                chatImageFileName(imageUrl, t("friends.chatImage")),
-                              )
-                            }
-                          >
-                            <Download />
-                            {t("mediaViewer.save")}
-                          </ContextMenuItem>
-                        </>
-                      )}
+                        )}
 
-                      {isOwn && message.id && (
-                        <>
-                          <ContextMenuSeparator />
-                          <ContextMenuItem
-                            variant="destructive"
-                            onSelect={() => setPendingDelete(message)}
-                          >
-                            <Trash2 />
-                            {t("friends.chatDeleteMessage")}
-                          </ContextMenuItem>
-                        </>
-                      )}
+                        {imageUrl && (
+                          <>
+                            <ContextMenuItem
+                              onSelect={() => setViewerKey(rowKey)}
+                            >
+                              <Expand />
+                              {t("friends.chatOpenImage")}
+                            </ContextMenuItem>
+                            <ContextMenuItem
+                              onSelect={() => void copyRemoteImage(imageUrl)}
+                            >
+                              <Copy />
+                              {t("mediaViewer.copy")}
+                            </ContextMenuItem>
+                            <ContextMenuItem
+                              onSelect={() =>
+                                void saveRemoteImage(
+                                  imageUrl,
+                                  chatImageFileName(
+                                    imageUrl,
+                                    t("friends.chatImage"),
+                                  ),
+                                )
+                              }
+                            >
+                              <Download />
+                              {t("mediaViewer.save")}
+                            </ContextMenuItem>
+                          </>
+                        )}
 
-                      {!message.id && body._type !== "text" && !imageUrl && (
-                        <ContextMenuItem disabled>
-                          {entry.status === "failed" ? <CircleAlert /> : <Clock3 />}
-                          {entry.status === "failed"
-                            ? t("friends.chatFailed")
-                            : t("friends.chatSending")}
-                        </ContextMenuItem>
-                      )}
-                    </ContextMenuContent>
+                        {isOwn && message.id && (
+                          <>
+                            <ContextMenuSeparator />
+                            <ContextMenuItem
+                              variant="destructive"
+                              onSelect={() => setPendingDelete(message)}
+                            >
+                              <Trash2 />
+                              {t("friends.chatDeleteMessage")}
+                            </ContextMenuItem>
+                          </>
+                        )}
+
+                        {!message.id && body._type !== "text" && !imageUrl && (
+                          <ContextMenuItem disabled>
+                            {entry.status === "failed" ? (
+                              <CircleAlert />
+                            ) : (
+                              <Clock3 />
+                            )}
+                            {entry.status === "failed"
+                              ? t("friends.chatFailed")
+                              : t("friends.chatSending")}
+                          </ContextMenuItem>
+                        )}
+                      </ContextMenuContent>
                     </ContextMenu>
                   );
                 })}
@@ -1736,12 +1844,10 @@ function ChatSurfaceComponent({
                   style={{ width: `${imageUploadProgress}%` }}
                 />
               </div>
-              <div className="flex items-center gap-1.5 text-2xs leading-4 text-muted-foreground">
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <Loader2 className="size-3 shrink-0 animate-spin" />
                 {t("friends.chatAttachmentLoading")}
-                <span className="font-mono tabular-nums">
-                  {imageUploadProgress}%
-                </span>
+                <span className="tabular-nums">{imageUploadProgress}%</span>
                 {onCancelImageUpload && (
                   <button
                     type="button"
@@ -1756,7 +1862,7 @@ function ChatSurfaceComponent({
           )}
 
           {isOffline && (
-            <p className="flex items-center gap-1.5 text-2xs text-warning">
+            <p className="flex items-center gap-1.5 text-xs text-warning">
               <CircleAlert className="size-3 shrink-0" />
               {t("friends.chatOffline")}
             </p>
@@ -1814,33 +1920,23 @@ function ChatSurfaceComponent({
             />
 
             <DropdownMenu>
-              <Hint
-                content={
-                  !canAttachImage && !canAttachModpack
-                    ? undefined
-                    : t("friends.chatAttach")
-                }
-              >
+              <Hint content={t("friends.chatAttach")}>
                 <DropdownMenuTrigger asChild>
                   <Button
                     variant="secondary"
                     size="icon"
                     className="size-9 shrink-0"
-                    disabled={!canAttachImage && !canAttachModpack}
                     aria-label={t("friends.chatAttach")}
                   >
                     <Paperclip size={18} />
                   </Button>
                 </DropdownMenuTrigger>
               </Hint>
-              <DropdownMenuContent align="start" side="top">
-                <DropdownMenuItem
-                  disabled={!canAttachModpack}
-                  onSelect={onOpenVersionSelect}
-                >
-                  <Package />
-                  {t("friends.chatAttachModpack")}
-                </DropdownMenuItem>
+              <DropdownMenuContent
+                align="start"
+                side="top"
+                className="min-w-56"
+              >
                 <DropdownMenuItem
                   disabled={!canAttachImage}
                   onSelect={() =>
@@ -1850,11 +1946,53 @@ function ChatSurfaceComponent({
                   <ImagePlus />
                   {t("friends.chatAttachImage")}
                 </DropdownMenuItem>
-                {onOpenGroupInvite && (
-                  <DropdownMenuItem onSelect={onOpenGroupInvite}>
-                    <UserPlus />
-                    {t("friends.chatGroupInvite")}
-                  </DropdownMenuItem>
+                <DropdownMenuSub>
+                  <DropdownMenuSubTrigger disabled={attachBuilds.length === 0}>
+                    <Package />
+                    {t("friends.chatAttachModpack")}
+                  </DropdownMenuSubTrigger>
+                  <DropdownMenuSubContent className="max-h-80 max-w-72 min-w-56 overflow-y-auto">
+                    {attachBuilds.map((build) => (
+                      <DropdownMenuItem
+                        key={build.version.shareCode}
+                        onSelect={() =>
+                          build.version.shareCode &&
+                          onAttachBuild(build.version.shareCode)
+                        }
+                      >
+                        <span className="min-w-0 flex-1 truncate">
+                          {build.version.name}
+                        </span>
+                        <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+                          {build.version.version.id}
+                        </span>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuSubContent>
+                </DropdownMenuSub>
+                {onAttachGroup && attachGroups && attachGroups.length > 0 && (
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger>
+                      <UserPlus />
+                      {t("friends.chatGroupInvite")}
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="max-h-80 max-w-72 min-w-56 overflow-y-auto">
+                      {attachGroups.map((group) => (
+                        <DropdownMenuItem
+                          key={group._id}
+                          onSelect={() => onAttachGroup(group)}
+                        >
+                          <span className="min-w-0 flex-1 truncate">
+                            {group.name}
+                          </span>
+                          <span className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground tabular-nums">
+                            <Users className="size-3.5" />
+                            {group.members.length}
+                          </span>
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
                 )}
               </DropdownMenuContent>
             </DropdownMenu>
@@ -1878,7 +2016,7 @@ function ChatSurfaceComponent({
               {messageText.length >= COUNTER_FROM && (
                 <span
                   className={cn(
-                    "pointer-events-none absolute right-2 bottom-1 font-mono text-3xs tabular-nums",
+                    "pointer-events-none absolute right-2 bottom-0.5 text-xs tabular-nums",
                     messageText.length >= MESSAGE_LIMIT
                       ? "text-warning"
                       : "text-faint",
@@ -1939,7 +2077,7 @@ function ChatSurfaceComponent({
             },
           ]}
         >
-          <p className="rounded-lg border border-border bg-surface-1 px-2.5 py-2 font-mono text-2xs leading-4 wrap-anywhere text-foreground">
+          <p className="rounded-lg border border-border bg-surface-1 px-2.5 py-2 text-xs wrap-anywhere text-foreground">
             {pendingLink}
           </p>
         </Confirmation>

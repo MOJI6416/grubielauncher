@@ -3,6 +3,7 @@ import type { TFunction } from "i18next";
 import { Play, Send, VolumeX } from "@/components/icons";
 import { HeadDot, PlayerHead } from "@renderer/features/accounts/AccountHead";
 import { Hint } from "@renderer/components/Hint";
+import { Button } from "@/components/ui/button";
 import {
   ContextMenu,
   ContextMenuContent,
@@ -22,6 +23,7 @@ import { useRedact } from "@renderer/features/streamer/streamerMode";
 
 export interface FriendRowActions extends FriendMenuActions {
   onOpenChat: (friendId: string) => void;
+  onJoin: (friendId: string) => void;
 }
 
 interface FriendRowProps extends FriendRowActions {
@@ -127,12 +129,19 @@ function FriendRowComponent({
     .filter(Boolean)
     .join(" · ");
 
+  const presenceLabel =
+    presence.kind === "offline"
+      ? t("friends.offline")
+      : presence.kind === "playing"
+        ? t("friends.playing")
+        : t("friends.online");
+
   return (
     <ContextMenu>
       <ContextMenuTrigger asChild>
         <div
           className={cn(
-            "group flex h-12 w-full min-w-0 items-center gap-2 rounded-lg border border-transparent px-2 transition-colors",
+            "group flex h-13 w-full min-w-0 items-center gap-1 rounded-xl pr-2 transition-colors",
             isActive ? "bg-row-selected" : "hover:bg-row-hover",
             "has-[[data-state=open]]:bg-row-hover",
           )}
@@ -140,21 +149,16 @@ function FriendRowComponent({
           <button
             type="button"
             aria-current={isActive ? "true" : undefined}
-            className="flex min-w-0 flex-1 items-center gap-2 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex h-full min-w-0 flex-1 items-center gap-3 rounded-xl pl-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
             onClick={() => onOpenChat(id)}
           >
             <PlayerHead
               user={friend.user}
-              size={32}
+              size={36}
+              className="rounded-lg"
               badge={
                 <HeadDot
-                  label={
-                    presence.kind === "offline"
-                      ? t("friends.offline")
-                      : presence.kind === "playing"
-                        ? t("friends.playing")
-                        : t("friends.online")
-                  }
+                  label={presenceLabel}
                   className={presenceDotColor(presence.kind)}
                 />
               }
@@ -169,7 +173,7 @@ function FriendRowComponent({
                 >
                   <span
                     className={cn(
-                      "min-w-0 truncate text-sm",
+                      "min-w-0 truncate text-sm text-foreground",
                       unread > 0 ? "font-semibold" : "font-medium",
                     )}
                   >
@@ -181,8 +185,7 @@ function FriendRowComponent({
                 </span>
                 {isMuted && (
                   <VolumeX
-                    size={11}
-                    className="shrink-0 text-faint"
+                    className="size-3.5 shrink-0 text-faint"
                     aria-label={t("friends.notificationDisabled")}
                   />
                 )}
@@ -191,12 +194,11 @@ function FriendRowComponent({
               <Hint content={detail} variant="text" truncatedOnly>
                 <span
                   className={cn(
-                    "min-w-0 truncate text-2xs leading-4",
-                    detailKind === "typing"
+                    "min-w-0 truncate text-xs",
+                    detailKind === "typing" ||
+                      (detailKind === "preview" && unread > 0)
                       ? "text-foreground"
-                      : detailKind === "preview" && unread > 0
-                        ? "text-foreground"
-                        : "text-muted-foreground",
+                      : "text-muted-foreground",
                   )}
                 >
                   {detail}
@@ -205,47 +207,46 @@ function FriendRowComponent({
             </span>
           </button>
 
-          <div className="flex shrink-0 items-center gap-1">
-            {guestLink && (
-              <TransportBadge
-                transport={guestLink.transport}
-                rttMs={guestLink.rttMs}
-                t={t}
-              />
-            )}
-            {canJoin && (
-              <Hint content={t("friends.join")}>
-                <button
-                  type="button"
-                  aria-label={t("friends.join")}
-                  className="flex size-7 items-center justify-center rounded-md border border-border bg-surface-3 text-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
-                  onClick={() => actions.onJoin(id)}
-                >
-                  <Play size={13} />
-                </button>
-              </Hint>
-            )}
-            {!canJoin && canInvite && (
-              <Hint content={t("friends.invite")}>
-                <button
-                  type="button"
-                  aria-label={t("friends.invite")}
-                  className="flex size-7 items-center justify-center rounded-md border border-border bg-surface-3 text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                  onClick={() => actions.onInvite(id)}
-                >
-                  <Send size={13} />
-                </button>
-              </Hint>
-            )}
-            {unread > 0 && (
-              <span
-                className="flex h-4 min-w-4 items-center justify-center rounded-full bg-info/15 px-1 font-mono text-3xs leading-none tabular-nums text-info"
-                aria-label={t("friends.newMessage")}
+          {guestLink && (
+            <TransportBadge
+              transport={guestLink.transport}
+              rttMs={guestLink.rttMs}
+              t={t}
+            />
+          )}
+          {canJoin && (
+            <Hint content={t("friends.join")}>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={`${t("friends.join")} — ${friend.user.nickname}`}
+                onClick={() => actions.onJoin(id)}
               >
-                {unread > 99 ? "99+" : unread}
-              </span>
-            )}
-          </div>
+                <Play />
+              </Button>
+            </Hint>
+          )}
+          {!canJoin && canInvite && (
+            <Hint content={t("friends.invite")}>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                aria-label={`${t("friends.invite")} — ${friend.user.nickname}`}
+                onClick={() => actions.onInvite(id)}
+              >
+                <Send />
+              </Button>
+            </Hint>
+          )}
+          {unread > 0 && (
+            <span
+              className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-info/15 px-1.5 text-xs text-info tabular-nums"
+              aria-label={t("friends.newMessage")}
+            >
+              {unread > 99 ? "99+" : unread}
+            </span>
+          )}
         </div>
       </ContextMenuTrigger>
 
@@ -253,7 +254,6 @@ function FriendRowComponent({
         <FriendMenuItems
           menu="context"
           entry={entry}
-          isGameRunning={isGameRunning}
           isCallBusy={isCallBusy}
           ownUserId={ownUserId}
           voiceRoomId={voiceRoomId}

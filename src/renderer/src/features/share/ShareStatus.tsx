@@ -96,7 +96,7 @@ export function ShareSteps({
           <Hint content={stepLabel(step.id, t, isServer)} variant="text" truncatedOnly>
             <span
               className={cn(
-                "min-w-0 truncate text-3xs leading-none",
+                "min-w-0 truncate text-xs leading-none",
                 step.status === "pending" ? "text-faint" : "text-muted-foreground",
               )}
             >
@@ -140,7 +140,7 @@ export function ShareStatus({
           </span>
         </Hint>
         {meta && (
-          <span className="shrink-0 font-mono text-xs tabular-nums text-faint">
+          <span className="shrink-0 text-xs text-faint tabular-nums">
             {meta}
           </span>
         )}

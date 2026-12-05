@@ -1,7 +1,6 @@
-import { useState } from "react";
 import { getDefaultStore } from "jotai";
 import type { TFunction } from "i18next";
-import { Headphones, Loader2, MessageSquare, PhoneOff } from "@/components/icons";
+import { Headphones, Loader2, PhoneOff } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { IGroup } from "@/types/Voice";
@@ -108,7 +107,7 @@ export function openGroupChat(groupId: string) {
   navigate({ name: "people", section: "groups" });
 }
 
-export function VoiceRoomCard({
+export function VoiceRoomRow({
   entry,
   t,
 }: {
@@ -116,7 +115,6 @@ export function VoiceRoomCard({
   t: TFunction;
 }) {
   const faceOf = useFaceLookup();
-  const [isJoining, setIsJoining] = useState(false);
   const { group, voiceCount, voiceIdentities, isActiveRoom } = entry;
   const faces = splitOverflow(
     voiceIdentities
@@ -128,78 +126,47 @@ export function VoiceRoomCard({
   );
   const names = faces.visible.map((member) => member.nickname).join(", ");
 
-  const join = async () => {
-    setIsJoining(true);
-    try {
-      await joinGroupVoice(group, t);
-    } finally {
-      setIsJoining(false);
-    }
-  };
-
   return (
-    <div
+    <button
+      type="button"
       className={cn(
-        "flex min-w-0 flex-col gap-2 rounded-lg border p-2.5",
-        isActiveRoom
-          ? "border-success/40 bg-success/10"
-          : "border-border bg-surface-2",
+        "flex h-13 w-full min-w-0 items-center gap-3 rounded-xl px-2 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        isActiveRoom ? "bg-row-selected" : "hover:bg-row-hover",
       )}
+      onClick={() => openGroupChat(group._id)}
     >
-      <div className="flex min-w-0 items-center gap-2">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-3 text-2xs font-semibold text-muted-foreground">
-          {groupInitials(group.name)}
-        </span>
-        <span className="flex min-w-0 flex-1 flex-col">
-          <Hint content={group.name} variant="text" truncatedOnly>
-            <span className="min-w-0 truncate text-sm font-medium">
-              {group.name}
-            </span>
-          </Hint>
-          <span className="truncate text-2xs leading-4 text-success">
-            {t("voice.inVoiceCount", { count: voiceCount })}
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-3 text-xs font-semibold text-muted-foreground">
+        {groupInitials(group.name)}
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <Hint content={group.name} variant="text" truncatedOnly>
+          <span className="min-w-0 truncate text-sm font-medium text-foreground">
+            {group.name}
           </span>
-        </span>
-        <Hint content={t("groups.chat")}>
-          <Button
-            size="icon-sm"
-            variant="ghost"
-            className="size-7 shrink-0"
-            aria-label={t("groups.chat")}
-            onClick={() => openGroupChat(group._id)}
-          >
-            <MessageSquare className="size-3.5" />
-          </Button>
         </Hint>
-      </div>
-
-      <div className="flex min-w-0 items-center gap-2">
-        <span
-          role="img"
-          aria-label={names}
-          className="flex min-w-0 flex-1 items-center -space-x-1.5"
-        >
-          {faces.visible.map((member) => (
-            <AccountHead
-              key={member._id}
-              account={faceOf(member)}
-              size={22}
-              className="ring-2 ring-card"
-            />
-          ))}
-          {faces.hidden > 0 && (
-            <span className="flex size-5.5 items-center justify-center rounded-md bg-surface-3 font-mono text-4xs tabular-nums text-muted-foreground ring-2 ring-card">
-              +{faces.hidden}
-            </span>
-          )}
+        <span className="truncate text-xs text-success">
+          {t("voice.inVoiceCount", { count: voiceCount })}
         </span>
-        <VoiceJoinButton
-          isActiveRoom={isActiveRoom}
-          isBusy={isJoining}
-          onJoin={() => void join()}
-          t={t}
-        />
-      </div>
-    </div>
+      </span>
+      <span
+        role="img"
+        aria-label={names}
+        className="flex shrink-0 items-center -space-x-1.5"
+      >
+        {faces.visible.map((member) => (
+          <AccountHead
+            key={member._id}
+            account={faceOf(member)}
+            size={24}
+            className="ring-2 ring-surface-2"
+          />
+        ))}
+        {faces.hidden > 0 && (
+          <span className="flex size-6 items-center justify-center rounded-md bg-surface-3 text-2xs text-muted-foreground tabular-nums ring-2 ring-surface-2">
+            +{faces.hidden}
+          </span>
+        )}
+      </span>
+    </button>
   );
 }

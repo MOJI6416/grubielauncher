@@ -55,7 +55,7 @@ export function ShareGuestList({
             className="flex h-9 items-center gap-2.5 rounded-lg px-1"
           >
             <Avatar className="size-6 shrink-0">
-              <AvatarFallback className="text-3xs">
+              <AvatarFallback className="text-2xs">
                 {row.isKnown ? (
                   name.slice(0, 2).toUpperCase()
                 ) : (
@@ -84,7 +84,7 @@ export function ShareGuestList({
             />
 
             <Hint content={t("share.panel.guests.connectedFor")}>
-              <span className="shrink-0 font-mono text-xs whitespace-nowrap tabular-nums text-faint">
+              <span className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
                 {formatShareUptime(elapsedSince(row.connectedAt, nowMs))}
               </span>
             </Hint>

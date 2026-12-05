@@ -9,7 +9,7 @@
   "components": {
     "uppercase": 5,
     "tracking": 7,
-    "fontMono": 26,
+    "fontMono": 24,
     "gradient": 2,
     "backdropBlur": 1,
     "borderDashed": 1,
@@ -46,8 +46,7 @@
     "borderDashed": 2
   },
   "features/community": {
-    "fontMono": 6,
-    "microText": 3
+    "fontMono": 1
   },
   "features/configs": {
     "uppercase": 1,
@@ -63,12 +62,7 @@
     "fontMono": 1
   },
   "features/friends": {
-    "uppercase": 10,
-    "tracking": 11,
-    "fontMono": 18,
-    "backdropBlur": 1,
-    "borderDashed": 1,
-    "microText": 25
+    "fontMono": 2
   },
   "features/install": {
     "uppercase": 1,
@@ -135,11 +129,7 @@
     "fontMono": 7
   },
   "features/share": {
-    "uppercase": 1,
-    "tracking": 1,
-    "fontMono": 18,
-    "bigRadius": 1,
-    "microText": 5
+    "fontMono": 2
   },
   "features/skins": {
     "fontMono": 7,
@@ -160,10 +150,7 @@
     "microText": 1
   },
   "features/voice": {
-    "uppercase": 4,
-    "tracking": 7,
-    "fontMono": 17,
-    "microText": 11
+    "fontMono": 2
   },
   "features/worlds": {
     "uppercase": 8,
@@ -178,22 +165,18 @@
   "screens/news": {
     "borderDashed": 2
   },
-  "screens/people": {
-    "fontMono": 2,
-    "microText": 1
-  },
   "screens/profile": {
     "borderDashed": 1
   },
   "_total": {
-    "uppercase": 42,
-    "tracking": 53,
-    "fontMono": 314,
-    "bigRadius": 14,
+    "uppercase": 27,
+    "tracking": 34,
+    "fontMono": 258,
+    "bigRadius": 13,
     "gradient": 25,
-    "backdropBlur": 4,
-    "borderDashed": 30,
-    "microText": 193,
+    "backdropBlur": 3,
+    "borderDashed": 29,
+    "microText": 148,
     "settingDescription": 0
   }
 }

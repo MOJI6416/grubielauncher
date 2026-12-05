@@ -26,7 +26,7 @@ const SCREENS: Partial<Record<string, Route>> = {
 };
 
 const PROFILE_TABS: ProfileTab[] = ["achievements", "leaderboard", "modpacks"];
-const PEOPLE_SECTIONS: PeopleSection[] = ["friends", "groups", "requests"];
+const PEOPLE_SECTIONS: PeopleSection[] = ["friends", "groups", "requests", "together"];
 const INSTANCE_TABS: InstanceTab[] = [
   "overview",
   "modpack",

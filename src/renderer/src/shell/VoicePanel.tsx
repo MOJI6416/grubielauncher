@@ -21,7 +21,11 @@ import {
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
-import { groupsAtom, voiceSessionAtom } from "@renderer/stores/atoms";
+import {
+  authDataAtom,
+  groupsAtom,
+  voiceSessionAtom,
+} from "@renderer/stores/atoms";
 import {
   isVoiceLive,
   micButtonState,
@@ -29,6 +33,7 @@ import {
   voiceStatusKey,
 } from "@renderer/features/voice/roomModel";
 import {
+  dmPeerId,
   shouldShowVoiceMiniPanel,
   speakingCount,
   voiceMiniTone,
@@ -41,15 +46,14 @@ import {
   voiceSetDeafened,
   voiceSetMicMuted,
 } from "@renderer/utilities/voiceClient";
-import { currentRouteAtom } from "@renderer/navigation/store";
-import { navigate } from "@renderer/navigation/navigate";
+import { openGroupChat } from "@renderer/features/voice/VoiceRooms";
+import { openFriendChat } from "@renderer/features/friends/ServerFriends";
 import { useSidebarCollapsed } from "./sidebarCollapse";
 import { formatClock } from "@renderer/utilities/duration";
 
 export function VoicePanel() {
   const session = useAtomValue(voiceSessionAtom);
-  const route = useAtomValue(currentRouteAtom);
-  const isVisible = shouldShowVoiceMiniPanel(session, route.name);
+  const isVisible = shouldShowVoiceMiniPanel(session);
 
   return (
     <Collapse show={isVisible}>
@@ -61,6 +65,7 @@ export function VoicePanel() {
 function VoiceMiniPanel({ session }: { session: IVoiceSessionState }) {
   const collapsed = useSidebarCollapsed();
   const groups = useAtomValue(groupsAtom);
+  const ownUserId = useAtomValue(authDataAtom)?.sub;
   const { t } = useTranslation();
 
   const isLive = isVoiceLive(session.state);
@@ -88,11 +93,13 @@ function VoiceMiniPanel({ session }: { session: IVoiceSessionState }) {
   const tone = voiceMiniTone(session);
   const micIssueTitle = micIssueTitleKey(session.micIssue);
   const speaking = speakingCount(session.participants);
-  const openRoom = () =>
-    navigate({
-      name: "people",
-      section: roomKind === "direct" ? "friends" : "groups",
-    });
+  const openRoom = () => {
+    const peerId =
+      roomKind === "direct" ? dmPeerId(session.roomId, ownUserId) : undefined;
+    if (peerId) openFriendChat(peerId);
+    else if (session.roomId && roomKind !== "direct")
+      openGroupChat(session.roomId);
+  };
 
   const hintSide = collapsed ? ("right" as const) : undefined;
   const statusText = micIssueTitle

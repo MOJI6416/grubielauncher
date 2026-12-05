@@ -9,9 +9,7 @@ import {
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Inbox, MessagesSquare, Radio, Users } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Dialog,
   DialogContent,
@@ -23,7 +21,6 @@ import {
 import { cn } from "@/lib/utils";
 import type { ILocalFriend } from "@/types/ILocalFriend";
 import type { IModpack } from "@/types/Backend";
-import type { ISkinData } from "@/types/Skin";
 import type { Version } from "@renderer/classes/Version";
 import type {
   JoinFriendWorldParams,
@@ -38,9 +35,9 @@ import {
   groupInvitesAtom,
   groupUnreadsAtom,
   groupsAtom,
+  groupsLoadFailedAtom,
   isFriendsConnectedAtom,
   isRunningAtom,
-  isShareModalOpenAtom,
   localFriendsAtom,
   mutedGroupsAtom,
   openGroupChatIdAtom,
@@ -66,16 +63,19 @@ import { openNewInstance } from "@renderer/features/instances/newInstance";
 import { canCurrentAccountManageShare } from "@renderer/utilities/shareAccount";
 import { refreshActiveFriendShares } from "@renderer/utilities/friendShares";
 import { reportGroupJoinFailure } from "@renderer/utilities/groupJoin";
-import { loadGroups } from "@renderer/features/friends/groups";
+import {
+  groupsSettledForAtom,
+  loadGroups,
+} from "@renderer/features/friends/groups";
 import { showFailureToast } from "@renderer/utilities/failures";
 import {
   lazyWithPreload,
   schedulePreload,
 } from "@renderer/utilities/lazyPreload";
-import { LazyDialogFallback } from "@renderer/components/LazyDialogFallback";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
-import { VoiceCallBar } from "@renderer/features/voice/VoiceCallBar";
+import { PageHeader } from "@renderer/components/layout/PageHeader";
+import { Panel } from "@renderer/components/layout/Panel";
 import { GroupsTab } from "@renderer/features/voice/GroupsTab";
 import { ConversationPanel } from "@renderer/features/friends/ConversationPanel";
 import { FriendsListPanel } from "@renderer/features/friends/FriendsListPanel";
@@ -86,7 +86,6 @@ import type { FriendMenuActions } from "@renderer/features/friends/FriendMenuIte
 import {
   AddFriendPopover,
   addFriendOpenAtom,
-  FriendCodeLine,
   type AddFriendFormProps,
 } from "@renderer/features/friends/AddFriend";
 import { GroupsOverview } from "@renderer/features/voice/GroupsOverview";
@@ -116,14 +115,16 @@ import type { MsFriend, MsFriendsError } from "@/shared/msFriends";
 import { useMsFriends } from "@renderer/features/friends/useMsFriends";
 import { listMsFriends } from "@renderer/features/friends/msFriendsModel";
 import { shareGuestLinksAtom } from "@renderer/features/share/guestLinks";
+import { openPlayTogether } from "@renderer/features/share/togetherRoute";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 import { countFeature } from "@renderer/features/usage/usage";
+import { PeopleTabBar } from "./PeopleTabBar";
 
 const api = window.api;
 
-const LazySkinView = lazyWithPreload(() =>
-  import("@renderer/components/SkinView").then((module) => ({
-    default: module.SkinView,
+const LazyPlayTogether = lazyWithPreload(() =>
+  import("@renderer/features/share/PlayTogether").then((module) => ({
+    default: module.PlayTogether,
   })),
 );
 
@@ -159,6 +160,8 @@ export function PeopleScreen({
   const [msRemoveTarget, setMsRemoveTarget] = useState<MsFriend | null>(null);
   const shareOwnerAccountKey = useAtomValue(shareOwnerAccountKeyAtom);
   const groups = useAtomValue(groupsAtom);
+  const groupsSettledFor = useAtomValue(groupsSettledForAtom);
+  const groupsLoadFailed = useAtomValue(groupsLoadFailedAtom);
   const groupInvites = useAtomValue(groupInvitesAtom);
   const groupUnreads = useAtomValue(groupUnreadsAtom);
   const mutedGroups = useAtomValue(mutedGroupsAtom);
@@ -175,7 +178,6 @@ export function PeopleScreen({
   );
   const setSelectedFriend = useSetAtom(selectedFriendAtom);
   const setSelectedVersion = useSetAtom(selectedVersionAtom);
-  const setIsShareModalOpen = useSetAtom(isShareModalOpenAtom);
   const setAddFriendOpen = useSetAtom(addFriendOpenAtom);
 
   const section: PeopleSection =
@@ -193,11 +195,6 @@ export function PeopleScreen({
     },
     [t],
   );
-  const [skinView, setSkinView] = useState<{
-    nickname: string;
-    data: ISkinData;
-  } | null>(null);
-
   const queuedRequestRef = useRef<string[]>([]);
   const unreadAtOpenRef = useRef<{ id?: string; count: number }>({ count: 0 });
 
@@ -237,7 +234,10 @@ export function PeopleScreen({
   });
 
   useEffect(() => {
-    return schedulePreload([LazySkinView.preload, LazyGroupChat.preload], 900);
+    return schedulePreload(
+      [LazyGroupChat.preload, LazyPlayTogether.preload],
+      900,
+    );
   }, []);
 
   useEffect(() => {
@@ -490,42 +490,6 @@ export function PeopleScreen({
     navigate({ name: "profile", userId });
   }, []);
 
-  const handleViewSkin = useCallback(
-    async (friendId: string) => {
-      const entry = entryById.get(friendId);
-      if (!entry) return;
-
-      const { user } = entry.friend;
-      if (user.platform === "microsoft" && !user.uuid) {
-        toast.error(t("skinView.error"));
-        return;
-      }
-
-      try {
-        const data = await api.skin.get(
-          user.platform,
-          user.uuid,
-          user.nickname,
-          user.platform === "discord" ? account?.accessToken : undefined,
-        );
-
-        if (!data) {
-          showFailureToast(t("skinView.error"), undefined, {
-            channels: ["skin:get", "skins:"],
-          });
-          return;
-        }
-
-        setSkinView({ nickname: user.nickname, data });
-      } catch (error) {
-        showFailureToast(t("skinView.error"), error, {
-          channels: ["skin:get", "skins:"],
-        });
-      }
-    },
-    [account?.accessToken, entryById, t],
-  );
-
   const handleToggleMute = useCallback(
     async (friendId: string) => {
       const { next, isMuted } = toggleMutedFriend(localFriends, friendId);
@@ -548,7 +512,7 @@ export function PeopleScreen({
 
       await copyWithFeedback(entry.friend.user.nickname);
     },
-    [entryById, t],
+    [entryById],
   );
 
   const handleInviteToVoice = useCallback(
@@ -605,11 +569,6 @@ export function PeopleScreen({
     setLookupValue("");
   }, [realtime.sentRequests]);
 
-  const openSharePanel = useCallback(() => {
-    countFeature("share.entry");
-    setIsShareModalOpen(true);
-  }, [setIsShareModalOpen]);
-
   const handlePlayModpack = useCallback(
     async (modpack: IModpack, version?: Version) => {
       if (version) {
@@ -661,11 +620,6 @@ export function PeopleScreen({
     [updatePrefs],
   );
 
-  const openSkinView = useCallback(
-    (friendId: string) => void handleViewSkin(friendId),
-    [handleViewSkin],
-  );
-
   const removeTarget = removeTargetId
     ? entryById.get(removeTargetId)
     : undefined;
@@ -692,10 +646,11 @@ export function PeopleScreen({
   const requestsBadge =
     incoming.length + groupInvites.length + msIncomingCount;
 
-  const tabs: Array<{ id: PeopleSection; label: string; badge?: number }> = [
+  const tabs: Array<{ id: PeopleSection; label: string; count?: number }> = [
     { id: "friends", label: t("friends.title") },
     { id: "groups", label: t("groups.tab") },
-    { id: "requests", label: t("friends.requests"), badge: requestsBadge },
+    { id: "requests", label: t("friends.requests"), count: requestsBadge },
+    { id: "together", label: t("share.title") },
   ];
 
   const addFriendProps: AddFriendFormProps = {
@@ -726,109 +681,89 @@ export function PeopleScreen({
     t,
   };
 
-  const addFriendButton = (
-    <AddFriendPopover {...addFriendProps} trigger="button" align="center" />
-  );
+  const openAddFriendForm = () => setAddFriendOpen(true);
 
   const isListVisible =
     friends.length > 0 || realtime.isInitialLoading || msVisible.length > 0;
 
   const menuActions: FriendMenuActions = {
-    onJoin: handleJoin,
     onInvite: handleInvite,
     onStartCall: handleStartCall,
     onInviteToVoice:
       voiceSession.state === "connected" ? handleInviteToVoice : undefined,
     onViewProfile: handleViewProfile,
-    onViewSkin: openSkinView,
     onToggleMute: (id) => void handleToggleMute(id),
     onCopyNickname: handleCopyNickname,
     onRemove: setRemoveTargetId,
   };
 
+  const linkLabel =
+    linkState === "online"
+      ? t("friends.online")
+      : linkState === "connecting"
+        ? t("friends.connecting")
+        : t("friends.sessionLost");
+
+  const hasNoGroups =
+    groups.length === 0 &&
+    (!account?.accessToken ||
+      groupsLoadFailed ||
+      groupsSettledFor === accountKey);
+
+  const panelFallback = (
+    <Panel className="flex-1 p-3">
+      <ListSkeleton rows={6} rowClassName="h-13" iconClassName="size-9 rounded-lg" />
+    </Panel>
+  );
+
   return (
     <>
-      <div className="flex h-full min-h-0 flex-col gap-3">
-        <div className="flex h-9 shrink-0 items-stretch gap-2 border-b border-border">
-          <Tabs
-            value={section}
-            onValueChange={(value) => goToSection(value as PeopleSection)}
-            className="gap-0"
-          >
-            <TabsList
-              variant="line"
-              aria-label={t("shell.nav.people")}
-              className="gap-0 p-0"
-            >
-              {tabs.map((tab) => (
-                <TabsTrigger
-                  key={tab.id}
-                  value={tab.id}
-                >
-                  {tab.id === "friends" && <Users className="size-3.5" />}
-                  {tab.id === "groups" && (
-                    <MessagesSquare className="size-3.5" />
+      <section className="flex h-full min-h-0 flex-col gap-4">
+        <div className="flex shrink-0 flex-col gap-1">
+          <PageHeader
+            title={t("shell.nav.people")}
+            meta={
+              <span className="flex items-center gap-2">
+                <span
+                  className={cn(
+                    "size-1.5 shrink-0 rounded-full",
+                    linkState === "online"
+                      ? "bg-success"
+                      : linkState === "connecting"
+                        ? "bg-warning"
+                        : "bg-destructive",
                   )}
-                  {tab.id === "requests" && <Inbox className="size-3.5" />}
-                  {tab.label}
-                  {tab.badge ? (
-                    <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-info/15 px-1 font-mono text-3xs leading-none text-info tabular-nums">
-                      {tab.badge > 99 ? "99+" : tab.badge}
-                    </span>
-                  ) : null}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
-
-          <div className="ml-auto flex min-w-0 items-center gap-3 text-xs">
-            {canManageShare && (
-              <Button
-                size="sm"
-                variant="ghost"
-                className="h-7 shrink-0 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
-                onClick={openSharePanel}
-              >
-                <Radio className="size-3.5" />
-                {t("share.title")}
-              </Button>
-            )}
-            <span className="flex shrink-0 items-center gap-2">
-              <span
-                className={cn(
-                  "size-1.5 rounded-full",
-                  linkState === "online"
-                    ? "bg-success"
-                    : linkState === "connecting"
-                      ? "bg-warning"
-                      : "bg-destructive",
-                )}
-              />
-              <span className="text-muted-foreground">
-                {linkState === "online"
-                  ? t("friends.online")
-                  : linkState === "connecting"
-                    ? t("friends.connecting")
-                    : t("friends.sessionLost")}
+                />
+                {linkLabel}
               </span>
-            </span>
-          </div>
+            }
+            actions={
+              <AddFriendPopover
+                {...addFriendProps}
+                trigger="button"
+                align="end"
+              />
+            }
+          />
+          <PeopleTabBar
+            tabs={tabs}
+            active={section}
+            label={t("shell.nav.people")}
+            onSelect={(next) => goToSection(next)}
+          />
         </div>
 
-        <div className="flex min-h-0 flex-1 gap-3">
-          {section === "requests" ? (
+        <div role="tabpanel" className="flex min-h-0 flex-1 gap-4">
+          {section === "together" ? (
+            <Suspense fallback={panelFallback}>
+              <LazyPlayTogether />
+            </Suspense>
+          ) : section === "requests" ? (
             <RequestsPanel
               groupInvites={groupInvites}
               incoming={incoming}
               pendingRequestIds={realtime.pendingRequestIds}
-              addFriend={addFriendButton}
-              footer={
-                <FriendCodeLine
-                  code={friendCode}
-                  isSignedOut={linkState === "signedOut"}
-                  t={t}
-                />
-              }
+              onAddFriend={openAddFriendForm}
               onAccept={realtime.acceptRequest}
               onReject={realtime.rejectRequest}
               onAcceptGroupInvite={realtime.acceptGroupInvite}
@@ -852,24 +787,18 @@ export function PeopleScreen({
               }
               t={t}
             />
+          ) : section === "groups" && hasNoGroups ? (
+            <Panel className="flex-1" bodyClassName="flex flex-col p-2">
+              <GroupsTab />
+            </Panel>
           ) : section === "groups" ? (
             <>
-              <div className="flex h-full min-h-0 w-[300px] shrink-0 flex-col overflow-hidden rounded-xl border border-border bg-card p-2">
+              <Panel className="w-[300px] shrink-0" bodyClassName="flex flex-col p-2">
                 <GroupsTab />
-              </div>
+              </Panel>
 
               {chatGroup ? (
-                <Suspense
-                  fallback={
-                    <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card p-3">
-                      <ListSkeleton
-                        rows={6}
-                        rowClassName="h-14"
-                        iconClassName="size-8 rounded-md"
-                      />
-                    </div>
-                  }
-                >
+                <Suspense fallback={panelFallback}>
                   <LazyGroupChat
                     group={chatGroup}
                     onPlayModpack={handlePlayModpack}
@@ -877,14 +806,7 @@ export function PeopleScreen({
                   />
                 </Suspense>
               ) : (
-                <GroupsOverview
-                  voiceRooms={voiceRooms}
-                  groupInvites={groupInvites}
-                  hasGroups={groups.length > 0}
-                  onAcceptGroupInvite={realtime.acceptGroupInvite}
-                  onDeclineGroupInvite={realtime.declineGroupInvite}
-                  t={t}
-                />
+                <GroupsOverview voiceRooms={voiceRooms} t={t} />
               )}
             </>
           ) : (
@@ -908,10 +830,8 @@ export function PeopleScreen({
                   onQueryChange={setQuery}
                   onFilterChange={setFilter}
                   onSortChange={setSort}
-                  addFriend={
-                    <AddFriendPopover {...addFriendProps} trigger="icon" />
-                  }
                   onOpenChat={openConversation}
+                  onJoin={handleJoin}
                   {...menuActions}
                   msFriends={msVisible}
                   guestLinks={guestLinks}
@@ -929,7 +849,6 @@ export function PeopleScreen({
                   account={account ?? undefined}
                   ownUserId={authData?.sub}
                   isConnected={isConnected}
-                  isGameRunning={isRunning}
                   isCallBusy={voiceCall.status !== "idle"}
                   voiceRoomId={
                     voiceSession.state !== "disconnected"
@@ -948,8 +867,6 @@ export function PeopleScreen({
                   isPeerTyping={typingIds.has(activeEntry.friend.user._id)}
                   onTyping={realtime.notifyTyping}
                   onStopTyping={realtime.notifyStopTyping}
-                  onJoin={() => handleJoin(activeEntry.friend.user._id)}
-                  onInvite={() => handleInvite(activeEntry.friend.user._id)}
                   onStartCall={() =>
                     handleStartCall(activeEntry.friend.user._id)
                   }
@@ -976,45 +893,23 @@ export function PeopleScreen({
                   isGameRunning={isRunning}
                   versionsByShareCode={versionsByShareCode}
                   voiceRooms={voiceRooms}
-                  incoming={incoming}
-                  groupInvites={groupInvites}
-                  pendingRequestIds={realtime.pendingRequestIds}
-                  onAcceptRequest={realtime.acceptRequest}
-                  onRejectRequest={realtime.rejectRequest}
-                  onAcceptGroupInvite={realtime.acceptGroupInvite}
-                  onDeclineGroupInvite={realtime.declineGroupInvite}
-                  onViewProfile={handleViewProfile}
-                  onJoin={handleJoin}
+                  requestCount={requestsBadge}
                   onOpenRequests={() => goToSection("requests")}
-                  addFriend={isListVisible ? null : addFriendButton}
-                  code={friendCode}
+                  onAddFriend={openAddFriendForm}
                   t={t}
                 />
               )}
             </>
           )}
         </div>
-
-        {voiceSession.state !== "disconnected" && (
-          <div className="shrink-0">
-            <VoiceCallBar inline />
-          </div>
-        )}
-      </div>
+      </section>
 
       {removeTarget && (
         <Confirmation
           title={t("friends.deleteQuestion", {
             nickname: removeTarget.friend.user.nickname,
           })}
-          content={[
-            {
-              text: t("friends.deleteAlert", {
-                nickname: removeTarget.friend.user.nickname,
-              }),
-            },
-            { text: t("friends.deleteLoss") },
-          ]}
+          content={[{ text: t("friends.deleteLoss") }]}
           buttons={[
             {
               text: t("common.cancel"),
@@ -1086,44 +981,32 @@ export function PeopleScreen({
             if (!open) gameInvite.closeGuide();
           }}
         >
-          <DialogContent className="sm:max-w-lg">
+          <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle>{gameInvite.inviteGuide.title}</DialogTitle>
+              {gameInvite.inviteGuide.steps.length === 0 && (
+                <DialogDescription>
+                  {gameInvite.inviteGuide.description}
+                </DialogDescription>
+              )}
             </DialogHeader>
-            <div className="rounded-lg border border-border bg-surface-2 p-4">
-              <DialogDescription asChild>
-                {gameInvite.inviteGuide.steps.length > 0 ? (
-                  <ol className="flex flex-col gap-3">
-                    {gameInvite.inviteGuide.steps.map((step, index) => (
-                      <li
-                        key={`${index}-${step}`}
-                        className="flex items-start gap-3"
-                      >
-                        <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-3 font-mono text-xs font-semibold text-muted-foreground">
-                          {index + 1}
-                        </span>
-                        <span className="text-sm leading-6 text-foreground">
-                          {step}
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-                ) : (
-                  <p className="text-sm leading-6 text-foreground">
-                    {gameInvite.inviteGuide.description}
-                  </p>
-                )}
-              </DialogDescription>
-            </div>
+            {gameInvite.inviteGuide.steps.length > 0 && (
+              <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm text-foreground marker:text-faint">
+                {gameInvite.inviteGuide.steps.map((step, index) => (
+                  <li key={`${index}-${step}`}>{step}</li>
+                ))}
+              </ol>
+            )}
             <DialogFooter>
-              <Button variant="secondary" onClick={gameInvite.closeGuide}>
+              <Button variant="outline" onClick={gameInvite.closeGuide}>
                 {t("common.close")}
               </Button>
               {gameInvite.inviteGuide.canOpenShare && (
                 <Button
                   onClick={() => {
                     gameInvite.closeGuide();
-                    setIsShareModalOpen(true);
+                    countFeature("share.entry");
+                    openPlayTogether();
                   }}
                 >
                   {t("friends.openSharePanel")}
@@ -1132,16 +1015,6 @@ export function PeopleScreen({
             </DialogFooter>
           </DialogContent>
         </Dialog>
-      )}
-
-      {skinView && (
-        <Suspense fallback={<LazyDialogFallback variant="form" />}>
-          <LazySkinView
-            skinData={skinView.data}
-            nickname={skinView.nickname}
-            onClose={() => setSkinView(null)}
-          />
-        </Suspense>
       )}
     </>
   );

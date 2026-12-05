@@ -1,9 +1,4 @@
-import {
-  ReactNode,
-  Suspense,
-  useEffect,
-  useMemo,
-} from "react";
+import { ReactNode, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtom, useAtomValue } from "jotai";
 import {
@@ -36,8 +31,6 @@ import {
   isShareModalOpenAtom,
   mutedGroupsAtom,
   networkAtom,
-  shareOwnerAccountKeyAtom,
-  shareStateAtom,
   versionsLoadedAtom,
 } from "@renderer/stores/atoms";
 import { AccountSwitcher } from "@renderer/features/accounts/AccountSwitcher";
@@ -47,16 +40,11 @@ import {
   peopleBadgeCount,
 } from "@renderer/features/friends/peopleHub";
 import { Hint } from "@renderer/components/Hint";
-import { LazyDialogFallback } from "@renderer/components/LazyDialogFallback";
-import {
-  lazyWithPreload,
-  preload,
-  schedulePreload,
-} from "@renderer/utilities/lazyPreload";
+import { preload, schedulePreload } from "@renderer/utilities/lazyPreload";
 import { canUseBackendFeature } from "@renderer/utilities/connectivity";
-import { canCurrentAccountManageShare } from "@renderer/utilities/shareAccount";
 import { currentRouteAtom } from "@renderer/navigation/store";
 import { navigate } from "@renderer/navigation/navigate";
+import { openPlayTogether } from "@renderer/features/share/togetherRoute";
 import {
   routeBlockReason,
   routeBlockedKey,
@@ -93,13 +81,6 @@ import {
 } from "@renderer/features/layout/useLayout";
 import { SlotToggle } from "@renderer/features/layout/SlotToggle";
 import { ReorderHandle, useNavDrag } from "@renderer/features/layout/ReorderHandle";
-
-const loadLanShareModal = () =>
-  import("@renderer/features/share/SharePanel").then((module) => ({
-    default: module.LanShareModal,
-  }));
-
-const LazyLanShareModal = lazyWithPreload(loadLanShareModal);
 
 const NAV_CLASS =
   "relative flex h-9 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground not-aria-[current=page]:hover:bg-row-hover aria-[current=page]:text-foreground aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:cursor-not-allowed disabled:opacity-50";
@@ -268,8 +249,6 @@ export function Sidebar() {
   const mutedGroups = useAtomValue(mutedGroupsAtom);
   const [isShareOpen, setIsShareOpen] = useAtom(isShareModalOpenAtom);
   const isFriendsConnected = useAtomValue(isFriendsConnectedAtom);
-  const shareState = useAtomValue(shareStateAtom);
-  const shareOwnerAccountKey = useAtomValue(shareOwnerAccountKeyAtom);
   const route = useAtomValue(currentRouteAtom);
   const versionsLoaded = useAtomValue(versionsLoadedAtom);
   const zoneStyle = useZoneStyle("sidebar");
@@ -331,13 +310,6 @@ export function Sidebar() {
       ? t("shell.nav.peoplePlaying", { value: playingFriends })
       : "",
   ].filter(Boolean);
-
-  const shouldShowShareButton = useMemo(() => {
-    return (
-      !["idle", "lan_not_found"].includes(shareState.phase) &&
-      canCurrentAccountManageShare(shareOwnerAccountKey, selectedAccount)
-    );
-  }, [selectedAccount, shareOwnerAccountKey, shareState.phase]);
 
   const navConfigs: Record<NavSlot, NavConfig> = {
     play: {
@@ -436,9 +408,10 @@ export function Sidebar() {
   }, [versionsLoaded]);
 
   useEffect(() => {
-    if (!shouldShowShareButton) return;
-    return schedulePreload([LazyLanShareModal.preload], 400);
-  }, [shouldShowShareButton]);
+    if (!isShareOpen) return;
+    setIsShareOpen(false);
+    openPlayTogether();
+  }, [isShareOpen, setIsShareOpen]);
 
   return (
     <>
@@ -480,15 +453,6 @@ export function Sidebar() {
           <AccountSwitcher collapsed={collapsed} />
         </div>
       </aside>
-
-      {isShareOpen && (
-        <Suspense fallback={<LazyDialogFallback variant="compact" />}>
-          <LazyLanShareModal
-            isOpen={isShareOpen}
-            onClose={() => setIsShareOpen(false)}
-          />
-        </Suspense>
-      )}
     </>
   );
 }

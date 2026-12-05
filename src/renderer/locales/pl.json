@@ -486,7 +486,6 @@
     "muteSaveError": "Nie udało się zapisać ustawienia powiadomień",
     "enableNotifications": "Włącz powiadomienia",
     "disableNotifications": "Wyłącz powiadomienia",
-    "deleteAlert": "{{nickname}} zniknie z Twojej listy znajomych, a Ty — z listy tej osoby.",
     "noFriends": "Brak znajomych",
     "requestSent": "Wysłano zaproszenie",
     "requestQueued": "Brak połączenia z serwerem Grubie — wyślemy zaproszenie, gdy połączenie wróci",
@@ -500,7 +499,7 @@
     "friendCodeReset": "Zresetowano kod znajomego",
     "friendCodeSaveError": "Nie udało się zaktualizować ustawień kodu znajomego.",
     "resetFriendCode": "Resetuj kod",
-    "resetFriendCodeConfirm": "Stary kod przestanie działać: osoby, którym go już przekazano, nie będą mogły Cię dodać, dopóki nie otrzymają nowego.",
+    "resetFriendCodeConfirm": "Stary kod przestanie działać — nowi znajomi będą potrzebować nowego.",
     "friendRequestsEnabledTitle": "Zezwalaj na zaproszenia do znajomych",
     "operationErrors": {
       "invalid_user": "Sprawdź kod znajomego.",
@@ -516,12 +515,12 @@
       "not_member": "Nie jesteś już członkiem tej grupy.",
       "offline": "Brak połączenia z serwerem Grubie — spróbuj ponownie, gdy połączenie wróci.",
       "timeout": "Serwer nie odpowiedział. Spróbuj ponownie.",
-      "rate_limited": "Zbyt szybko. Zwolnij trochę.",
+      "rate_limited": "Za często — odczekaj chwilę.",
       "unknown": "Nie udało się wykonać czynności.",
       "not_in_voice": "Nie jesteś w pokoju głosowym tej grupy.",
       "recipient_not_member": "Tego gracza nie ma już w grupie.",
       "invalid_recipient": "Nie udało się ustalić odbiorcy.",
-      "server_error": "Błąd serwera. Nic nie zostało utracone — spróbuj ponownie.",
+      "server_error": "Błąd serwera — spróbuj ponownie.",
       "voice_unavailable": "Serwer głosowy jest teraz nieosiągalny. Spróbuj ponownie później.",
       "voice_disabled": "Czat głosowy jest obecnie wyłączony."
     },
@@ -549,7 +548,7 @@
     "chatAttachModpack": "Modpack",
     "chatGroupInvite": "Zaproszenie do grupy",
     "chatGroupInviteJoin": "Dołącz",
-    "chatExternalLinkWarning": "Za chwilę otworzy się link zewnętrzny. Otwieraj tylko linki, którym ufasz.",
+    "chatExternalLinkWarning": "Otwieraj zewnętrzne linki tylko, jeśli im ufasz.",
     "chatExternalLinkOpen": "Otwórz",
     "incomingRequests": "Przychodzące",
     "outgoingRequests": "Wysłane",
@@ -571,8 +570,6 @@
     "inviteSent": "Wysłano zaproszenie",
     "inviteNotifiedTelegram": "Znajomego nie ma — powiadomiliśmy go na Telegramie.",
     "openSharePanel": "Otwórz dostęp",
-    "shareBuildTitle": "Udostępnij instancję",
-    "noPublishedBuilds": "Najpierw opublikuj instancję, potem można ją wysłać na czacie.",
     "friendBuildNotPublished": "Instancja znajomego nie jest opublikowana, więc launcher nie może przygotować tych samych plików gry.",
     "friendNoJoinTarget": "Znajomy jest w grze, ale nie na serwerze i nie otworzył świata dla znajomych.",
     "gameInviteTitle": "Zaproszenie do gry",
@@ -598,9 +595,9 @@
         "Uruchom instancję ponownie i zaproś znajomego — dostanie dokładnie te same pliki."
       ],
       "worldLanTitle": "Otwórz świat dla znajomych",
-      "worldLanDescription": "W świecie jednoosobowym otwórz menu pauzy Minecrafta, wybierz „Udostępnij w LAN”, a potem „Uruchom świat w sieci LAN”. Gdy launcher znajdzie świat, otwórz dostęp dla znajomych i zaproś ponownie.",
+      "worldLanDescription": "W grze naciśnij Esc → „Udostępnij w LAN” → „Uruchom świat w sieci LAN” i zaproś ponownie.",
       "worldReadyTitle": "Znaleziono świat",
-      "worldReadyDescription": "Launcher znalazł świat w sieci LAN. Otwórz panel dostępu, naciśnij „Otwórz dostęp”, poczekaj na „Dostęp otwarty” i zaproś znajomego ponownie.",
+      "worldReadyDescription": "Świat znaleziony — otwórz dostęp w karcie „Grajcie razem” i zaproś ponownie.",
       "shareStartingTitle": "Uruchamianie dostępu do świata",
       "shareStartingDescription": "Poczekaj, aż stan dostępu zmieni się na „Dostęp otwarty”, i wyślij zaproszenie ponownie."
     },
@@ -622,13 +619,13 @@
       "connecting": "Łączenie ze światem gracza {{nickname}}…",
       "installFirst": "Najpierw instalowanie instancji znajomego — dołączanie potem będzie kontynuowane automatycznie",
       "syncing": "Aktualizowanie instancji do wersji hosta…",
-      "blockedMods": "Instancja została zaktualizowana, ale część modów trzeba pobrać ręcznie — dołączanie będzie kontynuowane zaraz potem.",
+      "blockedMods": "Część modów trzeba pobrać ręcznie — potem dołączanie ruszy samo.",
       "blockedCancelled": "Anulowano dołączanie — nie pobrano modów potrzebnych instancji znajomego.",
       "launching": "Uruchamianie gry — dołączenie do świata gracza {{nickname}} nastąpi automatycznie",
       "addedToServers": "Świat przypięto na górze listy serwerów — otwórz „Tryb wieloosobowy” i wybierz go",
       "serverEntryName": "Świat gracza {{nickname}}",
       "serverEntryFailed": "Nie udało się dodać świata znajomego do listy serwerów — połącz się ręcznie z {{address}}",
-      "ownServersLost": "Nie udało się przywrócić własnych serwerów w tej instancji — po synchronizacji na liście zostały tylko serwery znajomego.",
+      "ownServersLost": "Twoich serwerów tej paczki nie przywrócono — na liście są tylko serwery znajomego.",
       "openFriends": "Znajomi",
       "alreadyRunning": "Gra już działa — świat przypięto na liście serwerów, otwórz „Tryb wieloosobowy”",
       "failed": "Nie udało się dołączyć do świata znajomego"
@@ -647,7 +644,6 @@
     "sortName": "Według nazwy",
     "lastSeen": "Offline · {{value}}",
     "nothingFound": "Nikogo nie znaleziono",
-    "nothingFoundHint": "Spróbuj innej nazwy lub wyczyść filtr.",
     "noFriendsHint": "Dodaj znajomego po kodzie — zobaczysz, kto jest online i w co gra.",
     "listLoadError": "Nie udało się wczytać listy znajomych",
     "noRequestsHint": "Tutaj pojawią się zaproszenia przychodzące i wysłane, a także zaproszenia do grup.",
@@ -676,12 +672,10 @@
     "chatDeleteConfirm": "Wiadomość zniknie u obu stron.",
     "pickGroup": "Wybierz grupę",
     "pickGroupHint": "Każda grupa ma własny czat i pokój głosowy — otwórz jedną po lewej.",
-    "deleteLoss": "Dołączanie do swoich światów, połączenia i zaproszenia przestaną działać, dopóki któraś ze stron nie wyśle nowego zaproszenia do znajomych.",
+    "deleteLoss": "Wchodzenie do światów, rozmowy i zaproszenia znikną, dopóki znów się nie dodacie.",
     "deleteAction": "Usuń ze znajomych",
     "acceptRequest": "Przyjmij zaproszenie",
     "declineRequest": "Odrzuć zaproszenie",
-    "chatAttachModpackHint": "Modpack trafi na czat jako karta — znajomi zainstalują go jednym kliknięciem.",
-    "chatGroupInviteHint": "Zaproszenie trafi na czat z kodem grupy.",
     "chatSticker": "Naklejka",
     "chatImageTooLarge": "Pominięto obrazy większe niż 16 MB: {{count}}",
     "chatImagesLimit": "Naraz można dołączyć do {{count}} obrazów",
@@ -722,11 +716,10 @@
       },
       "remove": "Usuń ze znajomych Microsoft",
       "removeQuestion": "Usunąć {{nickname}} ze znajomych Microsoft?",
-      "removeAlert": "{{nickname}} zniknie z twoich znajomych Minecraft na wszystkich urządzeniach. Zaproszenie można wysłać ponownie.",
+      "removeAlert": "{{nickname}} zniknie ze znajomych Minecrafta na wszystkich urządzeniach.",
       "wantsToBeFriend": "Zaproszenie do znajomych Minecraft",
       "requestSent": "Zaproszenie Minecraft wysłane",
       "incoming": "Zaproszenia Microsoft",
-      "outgoing": "Wysłane do Microsoft",
       "addHint": "Zaproszenie pójdzie przez Microsoft: znajomy zobaczy je w Minecraft 26.2 lub nowszym albo w swoim launcherze.",
       "namePlaceholder": "Nick w Minecraft",
       "sent": "Wysłano zaproszenie do {{name}}",
@@ -774,8 +767,6 @@
       "places": "Gdzie grają znajomi",
       "voice": "Pokoje głosowe",
       "requests": "Nowe zaproszenia",
-      "allRequests": "Wszystkie zaproszenia ({{value}})",
-      "openRequests": "Wszystkie zaproszenia",
       "quietTitle": "Na razie cisza",
       "quietHint": "Tu pojawią się serwery, na których grają znajomi, pokoje głosowe grup i nowe zaproszenia.",
       "ready": "„{{name}}” jest już zainstalowana",
@@ -1533,7 +1524,7 @@
     "speakingCount_other": "Mówi {{count}} osoby",
     "deviceSwitchFailed": "Nie udało się przełączyć urządzenia",
     "pttPermission": "Zezwól Grubie Launcher na dostęp w Dostępności",
-    "pttPermissionHint": "macOS pozwala aplikacjom odczytywać skróty poza ich oknem tylko z tym uprawnieniem. Włącz Grubie Launcher w Prywatność i ochrona → Dostępność i przypisz klawisz ponownie.",
+    "pttPermissionHint": "Włącz Grubie Launcher w Prywatność i ochrona → Dostępność i przypisz klawisz ponownie.",
     "allSettings": "Wszystkie ustawienia głosu"
   },
   "groups": {
@@ -1589,7 +1580,6 @@
     "inviteToGame": "Zaproś do gry",
     "gameInvitesSent": "Wysłano zaproszenia do gry",
     "gameInvitesPartial": "Zaproszono {{sent}} z {{total}}",
-    "footerHint": "Grupa ma własny czat i pokój głosowy. Kod wpuszcza znajomych.",
     "joinByCodeShort": "Po kodzie",
     "createShort": "Utwórz",
     "inviteFriend": "Zaproś znajomego",
@@ -1625,7 +1615,7 @@
     "leaveLoss": "Grupa zostanie dla pozostałych, a do powrotu potrzebny będzie nowy kod zaproszenia.",
     "resetCodeConfirm": "Grupa otrzyma zupełnie nowy kod zaproszenia.",
     "resetCodeLoss": "Wszystkie już udostępnione kody i linki przestaną wpuszczać ludzi.",
-    "transferLoss": "Zostaniesz zwykłym członkiem: zmiana nazwy, reset kodu, bany i usuwanie przejdą na nowego właściciela.",
+    "transferLoss": "Zostaniesz zwykłym członkiem, a grupą pokieruje nowy właściciel.",
     "kickConfirm": "{{nickname}} od razu opuści „{{group}}”.",
     "kickLoss": "Czat i pokój głosowy zostaną dla tej osoby zamknięte, ale kod zaproszenia nadal działa.",
     "banLoss": "Bana można zdjąć na liście „Zbanowani” poniżej.",
@@ -1651,10 +1641,6 @@
       "choose": "Wybierz modpack grupy",
       "noChoices": "Opublikuj modpack, aby powiązać go z grupą",
       "clear": "Usuń modpack"
-    },
-    "overview": {
-      "quietTitle": "Na razie nikogo w rozmowie",
-      "noGroupsHint": "Grupa ma własny czat i pokój głosowy. Utwórz grupę lub dołącz kodem po lewej."
     }
   },
   "voiceCall": {
@@ -1672,7 +1658,7 @@
     "offline": "Ten gracz jest offline",
     "error": "Błąd połączenia",
     "tooSoon": "Odczekaj chwilę, zanim znów zadzwonisz do tego gracza",
-    "rateLimited": "Zbyt wiele połączeń. Zwolnij trochę.",
+    "rateLimited": "Za dużo połączeń — odczekaj chwilę.",
     "notificationTitle": "Połączenie przychodzące",
     "notificationBody": "{{nickname}} dzwoni",
     "peerPlaying": "Gra w {{version}}",
@@ -2503,7 +2489,7 @@
     "serverInstallError": "Nie udało się zainstalować serwera",
     "completeRemovalInfo": "Launcher usunie nieużywane biblioteki i zasoby.",
     "shareOptions": "Opcje udostępniania",
-    "shareGameSettings": "Udostępnij ustawienia gry",
+    "shareGameSettings": "Ustawienia gry",
     "copyRelativePath": "Kopiuj polecenie ze ścieżką względną",
     "copyShareLink": "Kliknij, aby skopiować link",
     "ownerTooltip": "Właściciel: {{nickname}}",
@@ -2517,16 +2503,16 @@
       "ask": "Zsynchronizować i zastąpić listę serwerów?"
     },
     "synchronize": "Synchronizuj",
-    "shareMods": "Udostępnij zawartość",
-    "shareServers": "Udostępnij serwery",
+    "shareMods": "Zawartość",
+    "shareServers": "Serwery",
     "updateName": "Aktualizuj nazwę",
     "updateMods": "Aktualizuj zawartość",
     "updateServers": "Aktualizuj serwery",
     "updateGameSettings": "Aktualizuj ustawienia gry",
-    "shareArguments": "Udostępnij argumenty uruchamiania",
+    "shareArguments": "Argumenty uruchamiania",
     "updateArguments": "Aktualizuj argumenty uruchamiania",
-    "shareWorld": "Udostępnij świat",
-    "shareOtherFiles": "Udostępnij inne pliki",
+    "shareWorld": "Świat",
+    "shareOtherFiles": "Inne pliki",
     "updateWorld": "Aktualizuj świat",
     "updateOtherFiles": "Aktualizuj inne pliki",
     "updateLogo": "Aktualizuj logo",
@@ -3267,7 +3253,7 @@
   },
   "selectPaths": {
     "purpose": "Te pliki są dołączane do paczki i trafiają do folderu gracza.",
-    "purposeHint": "Mody, paczki zasobów, ustawienia gry, serwery i logo publikuje się osobno — nie trzeba ich tu wybierać.",
+    "purposeHint": "Mody, paczki zasobów, ustawienia i serwery idą osobno, tu ich nie wybierasz.",
     "up": "Poziom wyżej",
     "search": "Szukaj",
     "searchEmpty": "Nic nie pasuje",
@@ -3306,7 +3292,7 @@
     "nameTaken": "W folderze jest już plik o tej nazwie — launcher doda do nowego datę.",
     "success": "Wyeksportowano instancję",
     "error": "Błąd eksportu instancji",
-    "contents": "Zaznacz, co ma trafić do archiwum. Lista serwerów, historia poleceń z czatu, zrzuty ekranu, logi, raporty awarii, statystyki gry i notatki zostaną na tym komputerze.",
+    "contents": "Serwery, logi, zrzuty ekranu i statystyki nie trafią do archiwum.",
     "stageCopying": "Kopiowanie plików instancji",
     "stageArchiving": "Pakowanie archiwum",
     "formatLabel": "Format archiwum",
@@ -3315,7 +3301,7 @@
       "mrpack": "Modrinth (.mrpack)"
     },
     "mrpackUnsupported": "Format Modrinth nie obsługuje loadera {{loader}}",
-    "mrpackNote": "Mody z Modrinth trafią do pliku jako linki, dlatego jest mniejszy. Otworzą go Modrinth App, Prism Launcher i inne launchery, a reszta zostanie spakowana do archiwum.",
+    "mrpackNote": "Mody z Modrinth trafią jako linki — plik otworzą Modrinth App, Prism i inne launchery.",
     "items": {
       "config": "Konfiguracje",
       "defaultconfigs": "Domyślne konfiguracje",
@@ -3420,15 +3406,13 @@
     },
     "description": {
       "label": "Opis dla graczy",
-      "placeholder": "O czym jest ta instancja, co uruchomić najpierw, czego nie ruszać.",
-      "hint": "Widoczny przed instalacją i na karcie w katalogu."
+      "placeholder": "O czym jest ta instancja, co uruchomić najpierw, czego nie ruszać."
     },
     "catalogPublic": "Pokazuj w katalogu na stronie",
-    "catalogPublicDescription": "Każdy może znaleźć tę instancję. Link do udostępnienia działa w obu przypadkach.",
-    "catalogPublicBanned": "Publikację w katalogu ograniczył administrator. Link nadal można udostępniać.",
-    "downloadedOtherFilesHint": "Ta instancja ma pobrane mody lub modpack, które często zawierają już skonfigurowane pliki konfiguracji — otwórz wybór dodatkowych plików i zaznacz wszystkie pliki katalogu, aby też zostały opublikowane.",
+    "catalogPublicDescription": "Paczkę znajdą wszyscy gracze, link działa i bez tego.",
+    "catalogPublicBanned": "Administrator zamknął ci katalog, linkiem możesz dalej się dzielić.",
+    "downloadedOtherFilesHint": "Pobrane mody często mają własne konfiguracje — zaznacz je w dodatkowych plikach.",
     "panel": {
-      "close": "Zwiń panel",
       "start": "Otwórz dostęp",
       "starting": "Otwieranie dostępu…",
       "stop": "Zamknij dostęp",
@@ -3443,7 +3427,7 @@
       "stage": {
         "accountUnsupported": {
           "title": "Wymagane logowanie",
-          "description": "Nick offline nie może hostować świata. Zaloguj się przez Microsoft, Ely.by, LittleSkin lub Discord."
+          "description": "Z nickiem offline nie udostępnisz świata — zaloguj się przez Microsoft, Ely.by, LittleSkin lub Discord."
         },
         "offline": {
           "title": "Brak połączenia",
@@ -3451,7 +3435,7 @@
         },
         "noGame": {
           "title": "Gra nie jest uruchomiona",
-          "description": "Uruchom instancję i wejdź do świata — launcher sam go wykryje."
+          "description": "Najpierw uruchom instancję."
         },
         "needsWorld": {
           "title": "Świat nie jest otwarty dla sieci",
@@ -3459,7 +3443,7 @@
         },
         "ready": {
           "title": "Znaleziono świat",
-          "description": "Dostęp jest jeszcze zamknięty. Znajomi nie mogą dołączyć, dopóki go nie otworzysz."
+          "description": "Znajomi wejdą, gdy otworzysz dostęp."
         },
         "starting": {
           "title": "Otwieranie dostępu",
@@ -3484,7 +3468,7 @@
         },
         "serverReady": {
           "title": "Serwer działa",
-          "description": "Otwórz dostęp — znajomi wejdą bez przekierowania portów i VPN, a paczka zainstaluje się u nich sama."
+          "description": "Otwórz dostęp — znajomi wejdą bez przekierowania portów, paczka zainstaluje się sama."
         }
       },
       "hint": {
@@ -3498,7 +3482,6 @@
         "closeAndReopen": "Zamknij dostęp i otwórz go ponownie."
       },
       "howTo": {
-        "title": "Jak otworzyć świat",
         "one": "Wejdź do świata, który chcesz udostępnić.",
         "two": "Naciśnij Esc i wybierz „Udostępnij w LAN”.",
         "three": "Naciśnij „Uruchom świat w sieci LAN” — launcher go wykryje."
@@ -3510,12 +3493,11 @@
         "applying": "Stosowanie… na razie: {{access}}.",
         "friendsHint": "Dołączyć mogą tylko znajomi, prosto ze swojego launchera.",
         "publicHint": "Świat w sieci nie sprawdza kont: każdy, kto pozna adres, może wejść pod dowolnym nickiem.",
-        "invite": "Na zaproszenie",
-        "inviteHint": "Wejdą tylko osoby z twojej listy. Lista zostaje zapamiętana dla tego świata lub serwera.",
+        "invite": "Zaproszeni",
+        "inviteHint": "Wejdą tylko znajomi z listy — zapamiętujemy ją dla tego świata.",
         "publicShort": "Publiczny"
       },
       "address": {
-        "title": "Wspólny świat",
         "friends": "Znajomi dołączają z launchera — nie trzeba wpisywać adresu.",
         "copy": "Kopiuj adres",
         "reveal": "Pokaż adres",
@@ -3562,19 +3544,25 @@
       },
       "members": {
         "title": "Zaproszeni",
-        "empty": "Lista jest pusta. Dodaj znajomych poniżej — tylko oni wejdą.",
+        "empty": "Dodaj znajomych poniżej — wejdą tylko oni.",
         "remove": "Usuń {{name}} z listy",
         "playing": "Gra",
         "removed": "{{name}} nie jest już na liście",
         "added": "{{name}} jest na liście zaproszonych",
         "add": "Dodaj",
         "collectHint": "Przygotuj listę wcześniej: po otwarciu dostępu wejdą tylko ci znajomi.",
-        "localOnly": "Serwer Grubie jeszcze nie zna listy: inni znajomi zobaczą grę, ale twój launcher ich nie wpuści."
+        "localOnly": "Grubie nie ma jeszcze listy — launcher na razie nie wpuści znajomych."
       },
       "target": {
         "server": "Serwer paczki „{{name}}”",
-        "allowlistOn": "Na serwerze włączona jest biała lista: znajomy wejdzie tylko, jeśli jego nick jest na liście (karta „Gracze”)."
-      }
+        "allowlistOn": "Serwer ma białą listę: znajomy wejdzie, tylko jeśli jest na niej jego nick."
+      },
+      "otherAccount": {
+        "title": "Świat udostępnia inne konto",
+        "description": "Przełącz się na konto, z którego otwarto dostęp."
+      },
+      "stopTitle": "Zamknąć dostęp do świata?",
+      "stopText": "Goście od razu wyjdą ze świata."
     },
     "publish": {
       "filesTitle": "Dodatkowe pliki",
@@ -3599,9 +3587,11 @@
         "visibility": "widoczność w katalogu",
         "loader": "wersja loadera"
       },
-      "worldPrivacyHint": "Świat jest publikowany bez Twojego postępu: dane gracza, statystyki, postępy i pozycja gracza z level.dat zostają na Twoim komputerze.",
+      "worldPrivacyHint": "Świat trafi bez twoich postępów: ekwipunek, statystyki i osiągnięcia zostaną u ciebie.",
       "worldWillBeRemoved": "Świat nie jest zaznaczony, więc zostanie usunięty z opublikowanej paczki.",
-      "worldLinksHint": "Mapy z CurseForge ({{value}}) trafią jako link do oryginału: gracze dostaną oryginalną mapę bez Twoich zmian. Jeśli pliku nie ma już na CurseForge, mapa trafi do archiwum."
+      "worldLinksHint": "Mapy z CurseForge ({{value}}) trafią jako link do oryginału, bez twoich zmian.",
+      "whatTitle": "Co trafi do paczki",
+      "action": "Opublikuj"
     },
     "refused": {
       "full": "{{name}} nie mógł wejść: wszystkie miejsca są zajęte.",
