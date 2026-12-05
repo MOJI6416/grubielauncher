@@ -11,7 +11,7 @@
     "save": "Speichern",
     "copied": "In die Zwischenablage kopiert",
     "copyFailed": "Kopieren in die Zwischenablage fehlgeschlagen",
-    "copyFailedHint": "Die Zwischenablage ist belegt oder der Text ist zu groß. Versuchen Sie es erneut oder kopieren Sie aus der Datei.",
+    "copyFailedHint": "Die Zwischenablage ist belegt oder der Text zu groß – versuchen Sie es erneut oder kopieren Sie aus der Datei.",
     "openFolder": "Speicherort",
     "edit": "Bearbeiten",
     "reversible": "Lässt sich rückgängig machen",
@@ -56,12 +56,12 @@
     "microsoft": "Microsoft",
     "elyby": "Ely.by",
     "nickname": "Spielername",
-    "sessionExpired": "Ihre Kontositzung ist abgelaufen. Melden Sie sich erneut an.",
-    "sessionExpiredHint": "Die Kontositzung konnte nicht verlängert werden. Melden Sie sich erneut an.",
+    "sessionExpired": "Kontositzung abgelaufen",
+    "sessionExpiredHint": "Melden Sie sich erneut an.",
     "staleSession": {
       "providerDown": "Die Anmeldeserver von {{provider}} antworten nicht",
       "serviceDown": "Der Anmeldeserver ist nicht erreichbar",
-      "hint": "Das Spiel wurde mit Ihrer gespeicherten Anmeldung gestartet. Einzelspieler funktioniert, aber Server mit Kontoprüfung lassen Sie eventuell erst wieder hinein, wenn die Anmeldung wieder funktioniert."
+      "hint": "Das Spiel läuft, aber Server mit Kontoprüfung lassen Sie womöglich nicht hinein, bis die Anmeldung wieder funktioniert."
     },
     "oauthTimeLeft": "Verbleibende Zeit für die Anmeldung: {{time}}",
     "discord": "Discord",
@@ -88,17 +88,17 @@
     "removeFailed": "Das Konto wurde nicht entfernt",
     "switchFailed": "Konto konnte nicht gewechselt werden",
     "loadFailedTitle": "Kontoliste konnte nicht gelesen werden",
-    "loadFailedHint": "accounts.json lässt sich nicht lesen. Ihre Konten sind nicht gelöscht – versuchen Sie es erneut, sobald die Datei verfügbar ist.",
+    "loadFailedHint": "Ihre Konten sind nicht gelöscht – versuchen Sie es erneut, sobald accounts.json verfügbar ist.",
     "uuid": "UUID",
     "friendCode": "Freundescode",
     "capabilities": "Was dieses Konto bietet",
-    "longNicknameHint": "Das Spiel akzeptiert keinen Spielernamen über 16 Zeichen oder mit Sonderzeichen. Melden Sie sich erneut an, um einen kurzen zu erhalten.",
+    "longNicknameHint": "Das Spiel akzeptiert keinen Namen mit mehr als 16 Zeichen oder mit Sonderzeichen – melden Sie sich erneut an.",
     "offlineTitle": "Offline-Konto",
-    "offlineHint": "Spielt ohne Passwort: Einzelspieler, lokale Welten und Offline-Server. Skins, Freunde und Online-Server bleiben nicht verfügbar.",
+    "offlineHint": "Ohne Passwort: Einzelspieler und Offline-Server, aber ohne Skins, Freunde und Online-Server.",
     "removeRisk": {
-      "last": "Dies ist das letzte Konto. Ohne Konto startet das Spiel nicht.",
+      "last": "Das ist das letzte Konto – ohne Konto startet das Spiel nicht.",
       "selected": "Dieses Konto ist gerade aktiv – der Launcher wechselt zu einem anderen.",
-      "running": "Das Spiel läuft gerade unter diesem Konto. Es läuft weiter, aber der Launcher vergisst das Konto."
+      "running": "Das mit diesem Konto laufende Spiel bleibt offen, aber der Launcher vergisst das Konto."
     },
     "session": {
       "offline": "Keine Sitzung nötig",
@@ -112,7 +112,7 @@
       "active": "Der Launcher verlängert die Sitzung selbst, bevor sie abläuft.",
       "renewable": "Die gespeicherte Sitzung ist veraltet, der Launcher verlängert sie bei der nächsten Anfrage.",
       "expiring": "Die Sitzung endet in wenigen Minuten und kann nicht automatisch verlängert werden.",
-      "expired": "Die Sitzung kann nicht mehr verlängert werden. Melden Sie sich erneut an, um mit diesem Konto zu spielen."
+      "expired": "Sie lässt sich nicht mehr verlängern – melden Sie sich erneut an, um mit diesem Konto zu spielen."
     },
     "nicknameIssue": {
       "empty": "Geben Sie einen Spielernamen ein",
@@ -164,10 +164,10 @@
       "provider": "Das Problem liegt beim Anbieter – versuchen Sie es in ein paar Minuten erneut.",
       "unknown": "Versuchen Sie es erneut; wenn es sich wiederholt, kopieren Sie den Code und senden Sie ihn an den Support.",
       "cancelled": "Starten Sie die Anmeldung erneut, wenn Sie bereit sind.",
-      "noMinecraft": "Wenn Sie das Spiel besitzen, prüfen Sie das Microsoft-Konto und den Profilnamen auf minecraft.net. Sonst melden Sie sich mit Ely.by, Discord oder einem Offline-Konto an.",
+      "noMinecraft": "Prüfen Sie Kauf und Profilnamen auf minecraft.net oder melden Sie sich über Ely.by, Discord oder offline an.",
       "xboxProfile": "Melden Sie sich mit diesem Konto auf xbox.com an, erstellen Sie ein kostenloses Profil und versuchen Sie es erneut.",
-      "childAccount": "Ein Erwachsener muss das Spielen in einer Microsoft-Familiengruppe erlauben. Bis dahin können Sie sich mit Ely.by, Discord oder einem Offline-Konto anmelden.",
-      "xboxBanned": "Der Launcher kann die Sperre nicht aufheben. Melden Sie sich mit einem anderen Microsoft-Konto, mit Ely.by, Discord oder einem Offline-Konto an.",
+      "childAccount": "Bitten Sie einen Erwachsenen, das Spiel in der Microsoft-Familiengruppe zu erlauben, oder wählen Sie eine andere Anmeldung.",
+      "xboxBanned": "Melden Sie sich mit einem anderen Microsoft-Konto, über Ely.by, Discord oder offline an.",
       "xboxRegion": "Melden Sie sich mit Ely.by, Discord oder einem Offline-Konto an."
     },
     "launcherSession": "Launcher-Sitzung",
@@ -180,31 +180,31 @@
       "littleskin": "Skin von littleskin.cn",
       "yggdrasil": "Eigener Skin-Server: Blessing Skin und andere"
     },
-    "longNicknameOffline": "Das Spiel akzeptiert keinen Spielernamen über 16 Zeichen oder mit Sonderzeichen. Ersetzen Sie dieses Konto durch eines mit kurzem Namen.",
+    "longNicknameOffline": "Das Spiel akzeptiert keinen Namen mit mehr als 16 Zeichen oder mit Sonderzeichen – legen Sie ein neues Konto an.",
     "upgradeTitle": "Zu einem vollwertigen Konto wechseln",
-    "upgradeHint": "Server mit Lizenzprüfung brauchen Microsoft. Skins, Freunde und Sprachchat gibt es mit jedem dieser Konten:",
+    "upgradeHint": "Skins, Freunde und Sprachchat gibt es mit jedem Konto unten, Server mit Lizenzprüfung nur mit Microsoft.",
     "welcomeTitle": "Konto hinzufügen und losspielen",
-    "welcomeHint": "Zum Starten des Spiels brauchen Sie ein Konto. Weitere können Sie später hinzufügen.",
+    "welcomeHint": "Ein Konto genügt, weitere können Sie später hinzufügen.",
     "openProfile": "Profil öffnen",
     "identityInProfile": "Ihre UUID und Ihr Freundescode stehen im Profil.",
     "gameName": {
       "title": "Name im Spiel",
       "custom": "Eigener",
       "fromProvider": "Von {{provider}}",
-      "customHint": "Sie können den Spielernamen ändern und bleiben mit {{provider}} verknüpft: Freunde, Erfolge, Skins und Fortschritt auf Servern bleiben erhalten.",
+      "customHint": "Ein neuer Name trennt Sie nicht von {{provider}}: Freunde, Erfolge, Skins und Fortschritt bleiben.",
       "providerNickname": "{{provider}}-Spielername",
       "nextChange": "Nächste Änderung",
       "change": "Spielernamen ändern",
       "reset": "{{provider}}-Spielernamen wiederherstellen",
       "resetAction": "Wiederherstellen",
-      "resetConfirm": "Ihr Spielername wird wieder {{nickname}}. Sie können ihn in 30 Tagen erneut ändern.",
-      "managedByProvider": "{{provider}} legt diesen Spielernamen fest. Ändern Sie ihn auf der Website von {{provider}} – der Launcher übernimmt ihn bei der nächsten Sitzungsverlängerung.",
+      "resetConfirm": "Ihr Name wird wieder {{nickname}}, ändern können Sie ihn erst in 30 Tagen.",
+      "managedByProvider": "Den Namen legt {{provider}} fest – der Launcher übernimmt einen neuen bei der nächsten Sitzungsverlängerung.",
       "openProviderSite": "Bei {{provider}} ändern",
       "dialogTitle": "Neuer Spielername",
-      "dialogHint": "Er wird auf Servern, bei Freunden und auf der Website angezeigt. Freunde, Erfolge, Skins und Fortschritt bleiben erhalten.",
+      "dialogHint": "Freunde, Erfolge, Skins und Fortschritt bleiben erhalten.",
       "rules": "3–16 Zeichen: lateinische Buchstaben, Ziffern und _",
       "cooldownWarning": "Sie können ihn danach 30 Tage lang nicht erneut ändern.",
-      "offlineServersWarning": "Auf Servern, die Konten nicht prüfen (Anmeldung mit /login), ist der Fortschritt an den Spielernamen gebunden – dort beginnen Sie als neuer Spieler.",
+      "offlineServersWarning": "Auf Servern mit Anmeldung über /login hängt der Fortschritt am Namen – dort fangen Sie neu an.",
       "restartGame": "Das Spiel läuft – der neue Spielername gilt nach einem Neustart des Spiels.",
       "save": "Spielernamen ändern",
       "changed": "Spielername geändert zu {{nickname}}",
@@ -228,9 +228,9 @@
         "cooldown": "Sie können den Spielernamen am {{date}} wieder ändern",
         "not_customizable": "Der Spielername dieses Kontos wird vom Anbieter festgelegt",
         "not_custom": "Das Konto verwendet bereits den {{provider}}-Spielernamen",
-        "launcher_only": "Der Spielername kann nur im Launcher geändert werden. Melden Sie sich erneut beim Konto an und versuchen Sie es noch einmal.",
-        "rate_limited": "Zu viele Versuche. Bitte warten Sie einen Moment.",
-        "failed": "Spielername konnte nicht geändert werden. Bitte versuchen Sie es erneut.",
+        "launcher_only": "Der Name lässt sich nur im Launcher ändern – melden Sie sich erneut an und versuchen Sie es noch einmal.",
+        "rate_limited": "Zu viele Versuche – warten Sie kurz.",
+        "failed": "Der Name konnte nicht geändert werden – versuchen Sie es erneut.",
         "providerTaken": "Ein anderer Spieler hat gerade den {{provider}}-Spielernamen – wählen Sie einen anderen."
       },
       "resetQuestion": "{{provider}}-Spielernamen wiederherstellen?"
@@ -238,34 +238,34 @@
     "littleskin": "LittleSkin",
     "littleskinForm": {
       "title": "Bei LittleSkin anmelden",
-      "hint": "E-Mail oder Spielername und Passwort Ihres LittleSkin-Kontos. Das Passwort geht nur an littleskin.cn und wird nicht gespeichert.",
+      "hint": "Das Passwort geht nur an littleskin.cn und wird nicht gespeichert.",
       "login": "E-Mail oder Spielername",
       "password": "Passwort",
       "submit": "Anmelden",
-      "register": "Kein Konto? Auf littleskin.cn registrieren",
+      "register": "Auf littleskin.cn registrieren",
       "chooseTitle": "Spieler auswählen",
-      "chooseHint": "Dieses LittleSkin-Konto hat mehrere Spieler. Der Launcher spielt mit dem, den Sie auswählen.",
+      "chooseHint": "Dieses LittleSkin-Konto hat mehrere Spieler – im Spiel wird der gewählte verwendet.",
       "back": "Zurück",
       "invalidCredentials": "E-Mail, Spielername oder Passwort ist falsch.",
-      "noProfiles": "Dieses LittleSkin-Konto hat noch keine Spieler. Erstellen Sie einen auf littleskin.cn und melden Sie sich erneut an.",
-      "oauthHint": "Die Anmeldung erfolgt auf der LittleSkin-Website: Dort bestätigen Sie den Zugriff und wählen einen Spieler. Der Launcher sieht Ihr Passwort nicht.",
+      "noProfiles": "Dieses LittleSkin-Konto hat keinen Spieler – legen Sie einen auf littleskin.cn an und melden Sie sich erneut an.",
+      "oauthHint": "Auf der LittleSkin-Seite bestätigen Sie den Zugriff und wählen einen Spieler – Ihr Passwort sieht der Launcher nie.",
       "oauthSubmit": "Über die LittleSkin-Website anmelden",
       "oauthWaitingTitle": "Anmeldung auf LittleSkin bestätigen",
-      "oauthWaitingHint": "Die Seite ist im Browser geöffnet. Wenn die Website nach einem Code fragt, geben Sie den Code unten ein und wählen Sie einen Spieler. Der Launcher wartet auf die Antwort.",
+      "oauthWaitingHint": "Fragt die Seite nach einem Code, geben Sie den unten gezeigten ein und wählen Sie einen Spieler.",
       "copyCode": "Code kopieren",
       "usePassword": "Mit Passwort anmelden",
       "useOAuth": "Über die LittleSkin-Website anmelden",
-      "oauthDenied": "Die Anmeldung wurde auf LittleSkin abgelehnt. Versuchen Sie es erneut.",
-      "oauthExpired": "Die Zeit für die Anmeldung ist abgelaufen. Beginnen Sie erneut.",
-      "oauthUnavailable": "Die Anmeldung über die LittleSkin-Website ist gerade nicht verfügbar. Melden Sie sich mit Passwort an."
+      "oauthDenied": "Die Anmeldung wurde auf LittleSkin abgelehnt – versuchen Sie es erneut.",
+      "oauthExpired": "Die Zeit für die Anmeldung ist abgelaufen – beginnen Sie neu.",
+      "oauthUnavailable": "Die Anmeldung über die LittleSkin-Seite ist nicht verfügbar – melden Sie sich mit Passwort an."
     },
     "yggdrasil": "authlib-injector-Server",
     "yggdrasilForm": {
       "title": "Mit einem authlib-injector-Server anmelden",
-      "hint": "Jeder Skin-Server mit authlib-injector funktioniert. Geben Sie die Adresse ein oder ziehen Sie die authlib-injector-Schaltfläche hierher.",
+      "hint": "Geben Sie die Adresse des Skin-Servers ein oder ziehen Sie seine authlib-injector-Schaltfläche hierher.",
       "address": "Serveradresse",
       "next": "Weiter",
-      "credentialsHint": "Geben Sie die Daten Ihres Kontos auf diesem Server ein. Das Passwort geht nur an {{host}} – der Launcher speichert es nicht.",
+      "credentialsHint": "Das Passwort geht nur an {{host}}, der Launcher speichert es nicht.",
       "login": "E-Mail",
       "loginOrName": "E-Mail oder Spielername",
       "password": "Passwort",
@@ -274,17 +274,17 @@
       "register": "Auf dem Server registrieren",
       "openSite": "Seite des Servers",
       "chooseTitle": "Spieler auswählen",
-      "chooseHint": "Dieses Konto hat mehrere Spieler. Der Launcher spielt mit dem, den Sie auswählen.",
+      "chooseHint": "Dieses Konto hat mehrere Spieler – im Spiel wird der gewählte verwendet.",
       "back": "Zurück",
-      "invalidAddress": "Das sieht nicht nach einer Seitenadresse aus. Beispiel: skin.example.com",
-      "notAServer": "Unter dieser Adresse gibt es keinen authlib-injector-Server. Prüfen Sie die Adresse oder kopieren Sie den Link von der Seite des Servers.",
-      "unreachable": "Der Server hat nicht geantwortet. Prüfen Sie die Adresse und Ihre Internetverbindung.",
+      "invalidAddress": "Geben Sie eine Website-Adresse ein, zum Beispiel skin.example.com",
+      "notAServer": "Kein authlib-injector-Server gefunden – prüfen Sie die Adresse oder kopieren Sie den Link von der Serverseite.",
+      "unreachable": "Der Server antwortet nicht – prüfen Sie Adresse und Internetverbindung.",
       "insecure": "Der Server nutzt kein HTTPS, eine Anmeldung darüber ist nicht sicher.",
       "useLittleskin": "Das ist LittleSkin – dafür gibt es eine eigene Anmeldung in der Liste links.",
       "useElyby": "Das ist Ely.by – dafür gibt es eine eigene Anmeldung in der Liste links.",
       "unsupported": "Über diesen Server ist diese Anmeldung nicht möglich – wählen Sie die passende Anmeldung in der Liste links.",
       "invalidCredentials": "Falsche E-Mail, falscher Spielername oder falsches Passwort.",
-      "noProfiles": "Dieses Konto hat noch keine Spieler. Erstellen Sie einen auf der Seite des Servers und melden Sie sich erneut an."
+      "noProfiles": "Dieses Konto hat keinen Spieler – legen Sie auf der Serverseite einen an und melden Sie sich erneut an."
     },
     "removeQuestion": "Konto {{nickname}} entfernen?",
     "removeLoss": "Der Launcher vergisst diese Anmeldung. Um das Konto zurückzuholen, melden Sie sich erneut an."
@@ -414,9 +414,9 @@
     "noAccount": "Kein aktives Konto für die Anmeldung.",
     "approved": "Auf der Website angemeldet.",
     "failed": "Anmeldung auf der Website fehlgeschlagen.",
-    "failedHint": "Der Server hat die Anmeldung auf der Website nicht bestätigt. Versuchen Sie, sich erneut anzumelden.",
+    "failedHint": "Der Grubie-Server hat die Anmeldung nicht bestätigt – versuchen Sie es erneut.",
     "declineFailed": "Anmeldung konnte nicht abgelehnt werden.",
-    "declineFailedHint": "Der Server hat die Ablehnung nicht bestätigt. Die Anfrage auf der Website ist womöglich noch aktiv – schließen Sie dort die Anmeldeseite.",
+    "declineFailedHint": "Die Anfrage auf der Website ist womöglich noch aktiv – schließen Sie dort die Anmeldeseite.",
     "selectAccount": "Konto für die Anmeldung"
   },
   "donor": {
@@ -444,20 +444,20 @@
     "summaryMuted": "Benachrichtigungen sind aus",
     "notificationsTitle": "Telegram-Benachrichtigungen",
     "notificationsWhen": "Nur bei geschlossenem Launcher",
-    "notificationsStopHint": "Solange der Launcher geöffnet ist, kommt nichts an. Mit /stop im Bot-Chat können Sie auch alles abschalten.",
+    "notificationsStopHint": "Alle Benachrichtigungen schalten Sie mit /stop im Bot-Chat aus.",
     "event": {
       "gameInvite": "Jemand lädt Sie zum Spielen ein",
       "friendRequest": "Freundschaftsanfragen",
       "worldShare": "Ein Freund hat eine Welt geöffnet"
     },
-    "providerLinkTimeoutHint": "Das Verbinden wurde nicht rechtzeitig abgeschlossen. Stellen Sie sicher, dass Sie es im geöffneten Fenster bestätigt haben.",
+    "providerLinkTimeoutHint": "Die Verbindung wurde nicht rechtzeitig abgeschlossen – bestätigen Sie sie im geöffneten Fenster und versuchen Sie es erneut.",
     "signInProvider": "Anmeldung",
     "signInProviderHint": "Mit diesem Konto melden Sie sich beim Launcher an, daher bleibt es verbunden.",
-    "waitingBrowserHint": "Ein Browserfenster ist geöffnet. Bestätigen Sie dort den Zugriff und kehren Sie zum Launcher zurück.",
-    "waitingTelegramHint": "In Telegram ist ein Chat mit dem Bot geöffnet. Drücken Sie dort auf Start und kehren Sie zum Launcher zurück.",
+    "waitingBrowserHint": "Bestätigen Sie den Zugriff im Browser und kehren Sie zum Launcher zurück.",
+    "waitingTelegramHint": "Drücken Sie im Bot-Chat in Telegram auf Start und kehren Sie zum Launcher zurück.",
     "reopen": "Link erneut öffnen",
     "timeLeft": "Verbleibende Zeit",
-    "linkNotConfirmed": "Der Zugriff wurde nicht bestätigt. Öffnen Sie den Link erneut oder beginnen Sie von vorn.",
+    "linkNotConfirmed": "Zugriff nicht bestätigt – öffnen Sie den Link erneut oder beginnen Sie von vorn.",
     "needsAccount": "Melden Sie sich bei einem Grubie Launcher-Konto an, um Verbindungen zu verwalten."
   },
   "friends": {
@@ -506,14 +506,14 @@
       "not_friend": "Fügen Sie diesen Benutzer zuerst als Freund hinzu.",
       "not_member": "Sie sind kein Mitglied dieser Gruppe mehr.",
       "offline": "Keine Verbindung zum Grubie-Server – versuchen Sie es erneut, sobald die Verbindung wieder steht.",
-      "timeout": "Der Server hat nicht geantwortet. Versuchen Sie es erneut.",
+      "timeout": "Der Grubie-Server antwortet nicht – versuchen Sie es erneut.",
       "rate_limited": "Zu oft — warten Sie kurz.",
       "unknown": "Die Aktion konnte nicht ausgeführt werden.",
       "not_in_voice": "Sie sind nicht im Sprachraum dieser Gruppe.",
       "recipient_not_member": "Dieser Spieler ist nicht mehr in der Gruppe.",
       "invalid_recipient": "Der Empfänger konnte nicht ermittelt werden.",
       "server_error": "Serverfehler — versuchen Sie es erneut.",
-      "voice_unavailable": "Der Sprachserver ist gerade nicht erreichbar. Versuchen Sie es später erneut.",
+      "voice_unavailable": "Der Sprachserver ist nicht erreichbar – versuchen Sie es später.",
       "voice_disabled": "Der Sprachchat ist derzeit abgeschaltet."
     },
     "newRequest": "Neue Freundschaftsanfrage",
@@ -600,7 +600,7 @@
       "not_friend": "Sie können nur Freunde einladen.",
       "recipient_offline": "Sie können nur Freunde einladen, die online sind.",
       "not_joinable": "Treten Sie zuerst einem Server bei oder öffnen Sie Ihre Welt für Freunde.",
-      "rate_limited": "Zu viele Einladungen hintereinander. Bitte warten Sie einen Moment.",
+      "rate_limited": "Zu viele Einladungen hintereinander – warten Sie kurz.",
       "unknown": "Einladung konnte nicht gesendet werden."
     },
     "worldOpened": "{{nickname}} hat eine Welt geöffnet – Sie können beitreten!",
@@ -614,7 +614,7 @@
       "launching": "Das Spiel wird gestartet – Sie treten der Welt von {{nickname}} automatisch bei",
       "addedToServers": "Die Welt wurde oben in Ihrer Serverliste angeheftet – öffnen Sie „Mehrspieler“ und wählen Sie sie aus",
       "serverEntryName": "Welt von {{nickname}}",
-      "serverEntryFailed": "Die Welt Ihres Freundes konnte nicht zur Serverliste hinzugefügt werden – verbinden Sie sich manuell mit {{address}}",
+      "serverEntryFailed": "Die Welt Ihres Freundes wurde nicht zur Serverliste hinzugefügt – verbinden Sie sich manuell mit {{address}}",
       "ownServersLost": "Ihre Server dieses Modpacks wurden nicht wiederhergestellt — nur die des Freundes sind gelistet.",
       "openFriends": "Freunde",
       "alreadyRunning": "Das Spiel läuft bereits – die Welt wurde in Ihrer Serverliste angeheftet, öffnen Sie „Mehrspieler“",
@@ -710,7 +710,7 @@
       "wantsToBeFriend": "Minecraft-Freundschaftsanfrage",
       "requestSent": "Minecraft-Anfrage gesendet",
       "incoming": "Microsoft-Anfragen",
-      "addHint": "Die Anfrage geht über Microsoft: Dein Freund sieht sie in Minecraft 26.2 oder neuer oder in seinem Launcher.",
+      "addHint": "Ihr Freund sieht die Anfrage in Minecraft 26.2 oder neuer oder in seinem Launcher.",
       "namePlaceholder": "Minecraft-Name",
       "sent": "Anfrage an {{name}} gesendet",
       "errors": {
@@ -815,7 +815,7 @@
     "notFoundMod": "Mod nicht gefunden",
     "noDependencies": "Keine Abhängigkeiten",
     "dependenciesFailed": "Abhängigkeiten konnten nicht geladen werden",
-    "dependenciesUnresolved": "Die Quelle hat keine Abhängigkeiten geliefert. Prüfen Sie sie selbst oder versuchen Sie es später.",
+    "dependenciesUnresolved": "Die Quelle hat keine Abhängigkeiten geliefert – prüfen Sie sie selbst oder versuchen Sie es später.",
     "dependenciesMissing": "Für Ihre Spielversion und Ihren Loader gibt es keine Version von {{names}} – „{{title}}“ startet möglicherweise nicht.",
     "quarantinedTitle": "{{count}} Datei(en), die nicht mehr zu dieser Instanz gehören, wurden in Quarantäne verschoben",
     "quarantinedHint": "Öffnen Sie die Inhaltsverwaltung, um sie wiederherzustellen",
@@ -839,7 +839,7 @@
     "pin": "Version fixieren",
     "unpin": "Lösen",
     "pinned": "Version fixiert – „Alle aktualisieren“ lässt sie in Ruhe",
-    "pinnedWithUpdate": "Version fixiert. Update verfügbar: {{version}}",
+    "pinnedWithUpdate": "Version fixiert, Update verfügbar: {{version}}",
     "pinnedDone": "Version fixiert: {{count}}",
     "unpinnedDone": "Fixierung gelöst: {{count}}",
     "updatesShow": "Anzeigen",
@@ -891,8 +891,8 @@
       "beta": "Beta",
       "alpha": "Alpha"
     },
-    "notFoundModHint": "CurseForge oder Modrinth hat keine Mod-Dateien geliefert. Versuchen Sie es später.",
-    "notModpackHint": "Das Archiv hat kein Modpack-Manifest. Laden Sie es erneut oder wählen Sie eine andere Version.",
+    "notFoundModHint": "CurseForge oder Modrinth hat keine Mod-Dateien geliefert – versuchen Sie es später.",
+    "notModpackHint": "Im Archiv ist kein Modpack – laden Sie es erneut oder wählen Sie eine andere Version.",
     "toggleErrorHint": "Schließen Sie das Spiel und prüfen Sie, ob ein Virenscanner die Datei sperrt.",
     "availableUpdates_one": "{{count}} Mod-Update verfügbar",
     "availableUpdates_other": "{{count}} Mod-Updates verfügbar",
@@ -1009,24 +1009,24 @@
     "duplicateReviewHint": "Der Mod ist von CurseForge und Modrinth als verschiedene Dateien installiert – behalten Sie eine",
     "duplicatesFound_one": "{{count}} Mod ist doppelt installiert",
     "duplicatesFound_other": "{{count}} Mods sind doppelt installiert",
-    "duplicatesHint": "Ein Mod steht doppelt in der Instanz. Überflüssige Kopien lassen sich entfernen – je eine bleibt.",
+    "duplicatesHint": "Ein Mod steht doppelt in der Liste – überflüssige Kopien lassen sich entfernen, je eine bleibt.",
     "duplicatesShow": "Anzeigen",
     "duplicatesRemove": "Überflüssige Kopien entfernen",
     "identifyAction": "Dateien erkennen",
     "identifyTitle": "Online gefunden",
-    "identifyHint": "Erkannte Mods erhalten ab jetzt Updates. Dateien werden nicht neu geladen.",
+    "identifyHint": "Erkannte Mods erhalten ab jetzt Updates, ohne erneut heruntergeladen zu werden.",
     "identifyFound": "{{found}} von {{total}}",
     "identifyNotFound": "Nicht gefunden: {{count}} – sie bleiben lokale Dateien.",
     "identifyUnavailable": "{{providers}} hat nicht geantwortet – in der Liste fehlen womöglich einige Mods.",
     "identifyNone": "Keiner der lokalen Mods wurde auf CurseForge oder Modrinth gefunden",
     "identifyFailed": "Mods konnten nicht gesucht werden",
     "identifyLink": "Verknüpfen ({{count}})",
-    "identifyLinked": "Verknüpft: {{count}}. Sie erhalten ab jetzt Updates",
+    "identifyLinked": "Mods mit Updates: {{count}}",
     "catalogLoader": "Loader für die Suche",
     "catalogLoaderHint": "Mods für einen anderen Loader, etwa Fabric-Mods für Sinytra Connector",
     "connectorHint": "Fabric-Mods laufen auf {{loader}} nur über Sinytra Connector",
     "connectorFind": "Connector suchen",
-    "dependenciesSkipped": "Abhängigkeiten für einen anderen Loader werden nicht automatisch installiert. Prüfen Sie sie auf der Mod-Seite.",
+    "dependenciesSkipped": "Abhängigkeiten für einen anderen Loader installieren Sie selbst über die Mod-Seite.",
     "addedElsewhere": "Einige Dateien landeten in anderen Tabs: {{types}}",
     "catalogLoaderHintQuilt": "Quilt startet die meisten Fabric-Mods – Sie können sie hier suchen",
     "catalogLoaderHintLegacyFabric": "Einige Legacy-Fabric-Mods sind auf Modrinth als Fabric markiert",
@@ -1041,7 +1041,7 @@
     "searchFailedSource": "{{source}} antwortet nicht",
     "searchFailedSourceHint": "Die Katalogsuche ist gerade nicht verfügbar – versuchen Sie es in einer Minute erneut.",
     "deletedWithDependencies": "Ungenutzte Abhängigkeiten wurden mit entfernt: {{names}}",
-    "deletedBreaksDependents": "Davon hängen ab: {{names}}. Ohne das Entfernte startet das Spiel womöglich nicht.",
+    "deletedBreaksDependents": "{{names}} hängen vom Entfernten ab – das Spiel startet womöglich nicht.",
     "done": {
       "installed": "Installiert: {{items}}",
       "added": "Hinzugefügt: {{items}}",
@@ -1116,7 +1116,7 @@
       "packHint": "Kam mit dem Modpack – ein Modpack-Update kann ihn ändern",
       "userHint": "Von Ihnen hinzugefügt – ein Modpack-Update behält ihn"
     },
-    "disabledBreaksDependents": "Davon hängen ab: {{names}}. Ohne das Deaktivierte startet das Spiel womöglich nicht.",
+    "disabledBreaksDependents": "{{names}} hängen vom Deaktivierten ab – das Spiel startet womöglich nicht.",
     "enabledWithDependencies": "Abhängigkeiten ebenfalls aktiviert: {{names}}",
     "disabledWithDependencies": "Nicht mehr benötigte Abhängigkeiten ebenfalls deaktiviert: {{names}}",
     "relations": {
@@ -1131,12 +1131,12 @@
       "declared": "Angegeben für Version {{version}}"
     },
     "modpackDownloadFailed": "Modpack konnte nicht heruntergeladen werden",
-    "modpackDownloadFailedHint": "Das Modpack-Archiv wurde nicht von {{source}} heruntergeladen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "modpackDownloadFailedHint": "{{source}} hat das Modpack-Archiv nicht geliefert – prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "worldsTabFiles": "Welten und Datenpakete werden im Tab „Welten“ installiert",
     "worldsTabLink": "{{type}} werden im Tab „Welten“ installiert",
     "conflict": {
       "title": "Eine Version behalten",
-      "text": "Wählen Sie die Version, die bleibt. Der Rest kommt in „Kürzlich gelöscht“.",
+      "text": "Die übrigen Versionen kommen in „Kürzlich gelöscht“.",
       "newest": "neuer",
       "apply_one": "{{count}} Kopie entfernen",
       "apply_other": "{{count}} Kopien entfernen",
@@ -1182,16 +1182,16 @@
       "shareCode": "Instanz-Code",
       "find": "Suchen",
       "notFound": "Instanz nicht gefunden",
-      "browsePublic": "Kein Code? Öffentliche Instanzen durchsuchen",
+      "browsePublic": "Öffentliche Instanzen",
       "loadError": "Modpack konnte nicht vom Server geladen werden",
-      "timeoutHint": "Der Server hat nicht rechtzeitig geantwortet. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-      "loadErrorHint": "Der Server hat die Instanz nicht geliefert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+      "timeoutHint": "Der Grubie-Server hat nicht rechtzeitig geantwortet – prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "loadErrorHint": "Der Grubie-Server hat die Instanz nicht geliefert – prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
     },
     "fromFile": {
       "error": "Datei nicht erkannt",
-      "loaderVersionMissing": "Das Modpack-Manifest gibt keine Loader-Version an. Die Installation wird blockiert, damit keine inkompatible Version installiert wird.",
-      "loaderVersionNotFound": "Die Loader-Version aus dem Modpack-Manifest konnte nicht ermittelt werden. Der Launcher ersetzt sie nicht durch die neueste Version.",
-      "errorUnsupported": "Die Datei wurde nicht als Modpack erkannt. Unterstützt: .mrpack, CurseForge-ZIP-Pakete und Exporte aus Grubie, Prism oder MultiMC."
+      "loaderVersionMissing": "Das Modpack nennt keine Loader-Version – wählen Sie sie selbst aus.",
+      "loaderVersionNotFound": "Die Loader-Version aus dem Modpack wurde nicht gefunden – wählen Sie sie selbst aus.",
+      "errorUnsupported": "Unterstützt: .mrpack, CurseForge-ZIP-Pakete und Exporte aus Grubie, Prism oder MultiMC."
     },
     "dropTitle": "Ablegen, um die Instanz zu importieren",
     "dropDescription": "Unterstützt .mrpack und .zip (GrubieLauncher, CurseForge, Modrinth, Prism)",
@@ -1434,7 +1434,7 @@
     "deviceNotFound": "Keine Geräte gefunden",
     "micTestSpeak": "sagen Sie etwas",
     "micTestHearSelf": "Sich selbst hören",
-    "micTestHearSelfHint": "Sie hören sich so, wie andere Sie im Anruf hören. Verwenden Sie Kopfhörer: Lautsprecher erzeugen ein Echo",
+    "micTestHearSelfHint": "Sie hören sich so, wie andere Sie hören – besser mit Kopfhörern, Lautsprecher erzeugen Echo",
     "speakerTest": "Ton abspielen",
     "moreParticipants_one": "{{count}} weiterer",
     "moreParticipants_other": "{{count}} weitere",
@@ -1524,7 +1524,7 @@
     "unban": "Entsperren",
     "bannedToast": "Sie sind in dieser Gruppe gesperrt",
     "fullToast": "Diese Gruppe ist voll",
-    "rateLimitedToast": "Zu viele Versuche. Versuchen Sie es in einer Minute erneut",
+    "rateLimitedToast": "Zu viele Versuche – warten Sie eine Minute",
     "muteNotifications": "Benachrichtigungen aus",
     "unmuteNotifications": "Benachrichtigungen an",
     "transferOwner": "Besitz übertragen",
@@ -1553,7 +1553,7 @@
     "youAreMember": "Sie sind Mitglied",
     "inviteCode": "Einladungscode",
     "inviteSentShort": "Gesendet",
-    "inviteTimeout": "{{nickname}} – der Server hat nicht geantwortet. Versuchen Sie es erneut.",
+    "inviteTimeout": "{{nickname}} – der Grubie-Server antwortet nicht, laden Sie erneut ein",
     "membersCount_one": "{{count}} Mitglied",
     "membersCount_other": "{{count}} Mitglieder",
     "formerMember": "Ehemaliges Mitglied",
@@ -1625,7 +1625,7 @@
   "settings": {
     "title": "Einstellungen",
     "memory": "Arbeitsspeicher",
-    "optimizedJvm": "JVM-Optimierung",
+    "optimizedJvm": "Java-Optimierung",
     "highPriority": "Hohe Spielpriorität",
     "saved": "Gespeichert",
     "saveFailed": "Einstellungen konnten nicht gespeichert werden",
@@ -1637,30 +1637,30 @@
     "downloadSourceOptions": {
       "auto": "Automatisch",
       "official": "Offiziell",
-      "mirror": "Mirror"
+      "mirror": "Ersatzserver"
     },
     "connectivity": {
       "description": "Prüft den Zugang zu den Launcher-Servern und offiziellen Ressourcen",
       "run": "Test starten",
       "running": "Wird getestet…",
-      "noResults": "Die Prüfung lief nicht – es kam kein Ergebnis zurück. Versuchen Sie es erneut.",
+      "noResults": "Die Prüfung lieferte keine Ergebnisse – versuchen Sie es erneut.",
       "unreachable": "Nicht erreichbar",
       "statusPage": "Dienststatus",
       "groups": {
         "grubie": "GrubieLauncher-Server",
         "minecraft": "Minecraft-Server",
-        "mirror": "Download-Mirror",
+        "mirror": "Grubie-Ersatzserver",
         "mods": "Mods",
         "loaders": "Mod-Loader",
         "java": "Java"
       },
       "downloads": {
         "ok": "Minecraft-Downloads funktionieren",
-        "okMirror": "Downloads laufen über den Mirror",
-        "viaMirror": "Mojang ist nicht erreichbar – Downloads laufen über den Mirror",
-        "officialDown": "Die offizielle Quelle ist nicht erreichbar – wählen Sie „Automatisch“ oder „Mirror“.",
-        "mirrorDown": "Der Mirror ist nicht erreichbar. Wechseln Sie zu „Automatisch“ oder „Offiziell“.",
-        "fail": "Weder die offiziellen Server noch der Mirror antworten – ändern Sie den DNS (1.1.1.1) oder nutzen Sie ein VPN."
+        "okMirror": "Downloads laufen über den Grubie-Ersatzserver",
+        "viaMirror": "Mojang ist nicht erreichbar – Downloads laufen über den Grubie-Ersatzserver",
+        "officialDown": "Die offizielle Quelle ist nicht erreichbar – wählen Sie „Automatisch“ oder „Ersatzserver“.",
+        "mirrorDown": "Der Grubie-Ersatzserver ist nicht erreichbar – wählen Sie „Automatisch“ oder „Offiziell“.",
+        "fail": "Weder der offizielle noch der Ersatzserver antwortet – stellen Sie den DNS auf 1.1.1.1 um oder nutzen Sie ein VPN."
       },
       "heading": "Verbindungsprüfung",
       "switchTo": "Auf „{{source}}“ umstellen"
@@ -1672,7 +1672,7 @@
     "packAnalytics": "Statistik für Modpack-Autoren",
     "packAnalyticsDescription": "Der Modpack-Autor sieht nur Summen ohne Nicknames: wie viele spielen, wie lange und Abstürze",
     "aiLogAnalysis": "Absturz-Logs ohne Nachfrage zur KI-Analyse senden",
-    "aiLogAnalysisDescription": "Bei Absturz das bereinigte Log sofort zur Analyse senden, ohne Pfade, Namen, Tokens; sonst fragt es",
+    "aiLogAnalysisDescription": "Vor dem Senden werden Pfade, Namen und Anmeldedaten aus dem Log entfernt",
     "sounds": "Benachrichtigungstöne",
     "hideServerInRpc": "Server in Discord verbergen",
     "discordGroup": "Discord",
@@ -1748,18 +1748,18 @@
       "actionFailed": "Bereinigung fehlgeschlagen",
       "loadError": "Speicherdaten konnten nicht geladen werden",
       "cleanupJavaConfirmTitle": "Ungenutztes Java löschen?",
-      "cleanupJavaConfirmBody": "Entfernt nicht benötigte Java-Versionen. Wird eine später gebraucht, lädt der Launcher sie neu herunter.",
+      "cleanupJavaConfirmBody": "Wird eine Java-Version später gebraucht, lädt der Launcher sie neu herunter.",
       "cleanupLibrariesConfirmTitle": "Verwaiste Bibliotheken löschen?",
-      "cleanupLibrariesConfirmBody": "Entfernt Bibliotheken, die keine Version braucht. Startet eine Version nicht mehr, installieren Sie sie neu.",
-      "clearCacheConfirmTitle": "Cache leeren?",
-      "clearCacheConfirmBody": "Entfernt Cache, temporäre Dateien und Installationsreste. Konten, Einstellungen und Versionen bleiben.",
+      "cleanupLibrariesConfirmBody": "Ungenutzte Bibliotheken werden entfernt; startet eine Version nicht mehr, installieren Sie sie neu.",
+      "clearCacheConfirmTitle": "Temporäre Dateien löschen?",
+      "clearCacheConfirmBody": "Auch Installationsreste werden entfernt; Konten, Einstellungen und Versionen bleiben.",
       "categories": {
         "versions": "Versionen und Instanzen",
         "libraries": "Bibliotheken",
         "assets": "Assets",
         "java": "Java",
         "backups": "Welt-Backups",
-        "appData": "App-Cache",
+        "appData": "Temporäre Dateien",
         "other": "Sonstiges"
       },
       "actionFailedHint": "Einige Dateien werden vom Spiel verwendet oder sind geschützt – sie wurden nicht gelöscht.",
@@ -1768,9 +1768,9 @@
       "cleanupInstancesData": "Vorsicht: {{names}} enthalten Welten oder einen Server.",
       "cleanupInstancesKept": "Am Ort belassen, der Papierkorb hat sie abgelehnt: {{names}}",
       "cleanupBackupsConfirmTitle": "Verwaiste Backups löschen?",
-      "cleanupBackupsConfirmBody": "Entfernt Backups von Welten, die es nicht mehr gibt, auch umbenannten. Backups vorhandener Welten bleiben.",
+      "cleanupBackupsConfirmBody": "Backups gelöschter und umbenannter Welten werden entfernt, die übrigen bleiben.",
       "dedupeConfirmTitle": "Gleiche Dateien zusammenführen?",
-      "dedupeConfirmBody": "Gleiche Mods, Ressourcenpakete und Shader liegen nur einmal auf dem Laufwerk; Instanzen laufen wie bisher.",
+      "dedupeConfirmBody": "Gleiche Mods, Ressourcenpakete und Shader belegen nur einmal Platz; Instanzen bleiben unverändert.",
       "dedupeConfirm": "Zusammenführen",
       "dedupeSaved": "Gemeinsame Instanzdateien sparen bereits {{size}}",
       "dedupeUnsupported": "Das Laufwerk unterstützt keine gemeinsamen Dateien, einige sind Kopien geblieben.",
@@ -1778,7 +1778,7 @@
       "reclaimTitle": "Speicherplatz freigeben",
       "nothingToClean": "Nichts zu bereinigen – der Ordner ist aufgeräumt",
       "offers": {
-        "cache": "Cache leeren",
+        "cache": "Temporäre Dateien löschen",
         "java": "Ungenutztes Java löschen",
         "libraries": "Verwaiste Bibliotheken löschen",
         "backups": "Verwaiste Backups löschen",
@@ -1792,7 +1792,7 @@
       "offerCount_one": "{{count}} Element"
     },
     "devModeDescription": "Meldet jeden Oberflächenfehler und ergänzt das Instanzmenü um den Startbefehl",
-    "voiceMicTestErrorHint": "Kein Zugriff auf das Mikrofon. Prüfen Sie die {{os}}-Berechtigungen und das gewählte Gerät.",
+    "voiceMicTestErrorHint": "Prüfen Sie die {{os}}-Berechtigungen und das gewählte Gerät.",
     "autoWorldBackup": "Automatische Welt-Backups",
     "worldBackupKeep": "Backups behalten",
     "worldBackupKeepDescription": "Wie viele automatische Backups pro Welt bleiben; manuelle werden nie gelöscht",
@@ -1841,7 +1841,7 @@
     },
     "downloads": {
       "mirrorUnknown": "Quelle wird geprüft…",
-      "sourceDescription": "Woher Minecraft und Java kommen; der Mirror hilft, wenn offizielle Server gesperrt sind",
+      "sourceDescription": "„Ersatzserver“ lädt über Grubie, wenn die Mojang-Server gesperrt sind",
       "routingTitle": "Woher jede Datei kommt",
       "routeDirect": "Immer direkt",
       "routes": {
@@ -1983,7 +1983,7 @@
         "keywords": "ram xmx heap java speicher arbeitsspeicher zuweisung memory viel nutzen darf"
       },
       "optimizedJvm": {
-        "title": "JVM-Optimierung",
+        "title": "Java-Optimierung",
         "keywords": "jvm gc aikar flags lag ruckeln optimierung aikars garbage-collector-flags"
       },
       "highPriority": {
@@ -2247,7 +2247,7 @@
         "keywords": "Protokoll modrinth:// curseforge:// Install-Knopf Browser install-schaltflächen mod-seiten öffnen grubie"
       },
       "agentProviders": {
-        "title": "KI-Anbieter und API-Schlüssel",
+        "title": "KI-Anbieter und Schlüssel",
         "keywords": "assistent ki anbieter api schlüssel token modell openai anthropic openrouter adresse welches nutzt ihre eigenen"
       },
       "overlayToasts": {
@@ -2275,8 +2275,8 @@
     "voicePttCaptureUnavailable": "Der Launcher kann globale Tasten nicht lesen – prüfen Sie Ihren Virenscanner und starten Sie den Launcher neu.",
     "agentChatSync": "Assistenten-Chats synchronisieren",
     "accountSync": "Über das Grubie-Konto synchronisieren",
-    "accountSyncDescription": "Designs, „Meine Skins“ und Launcher-Einstellungen ins Grubie-Konto; Speicher, Java, Ordner nur hier",
-    "agentChatSyncDescription": "Assistentenverlauf im Grubie-Konto – mit Instanznamen, Log-Auszügen und Serveradressen",
+    "accountSyncDescription": "Designs, „Meine Skins“ und Launcher-Einstellungen außer Speicher, Java und Ordnern",
+    "agentChatSyncDescription": "Liegt im Grubie-Konto, samt Instanznamen, Logs und Serveradressen",
     "system": {
       "closeToTray": "Beim Schließen des Fensters",
       "closeToTrayDescription": "Im Infobereich laufen Anrufe, Ihr Online-Status, das Spiel und Downloads weiter",
@@ -2703,16 +2703,16 @@
   },
   "port": {
     "title": "„{{name}}“ übertragen",
-    "description": "Der Launcher erstellt eine Kopie der Instanz für die gewählte Minecraft-Version und den Loader und sucht passende Mod-Versionen. Die ursprüngliche Instanz bleibt unverändert.",
+    "description": "Die Kopie erhält die gewählte Version und passende Mods; die ursprüngliche Instanz bleibt unverändert.",
     "minecraftVersion": "Minecraft-Version",
     "loader": "Loader",
     "name": "Name der neuen Instanz",
     "copySettings": "Spieleinstellungen, Mod-Konfigurationen und Serverliste übernehmen",
     "copyWorlds": "Welten übernehmen",
-    "copyWorldsHint": "Die Welten werden kopiert, die Originale bleiben in der alten Instanz. In einer älteren Minecraft-Version lässt sich eine kopierte Welt eventuell nicht öffnen.",
-    "sameTarget": "Das ist dieselbe Version mit demselben Loader. Für eine einfache Kopie wählen Sie „{{action}}“ im Instanzmenü.",
+    "copyWorldsHint": "Die Originale bleiben, aber in einer älteren Minecraft-Version öffnet sich die Kopie eventuell nicht.",
+    "sameTarget": "Version und Loader sind gleich – für eine einfache Kopie wählen Sie „{{action}}“ im Instanzmenü.",
     "checking": "Suche Mod-Versionen für {{target}}…",
-    "checkFailed": "Die Mods konnten nicht geprüft werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+    "checkFailed": "Die Mods konnten nicht geprüft werden – prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
     "check": "Mods prüfen",
     "create": "Instanz erstellen",
     "current": "aktuell",
@@ -2780,7 +2780,7 @@
     "collectionLink": "Link zur Sammlung",
     "collectionInvalid": "Füge einen Link wie modrinth.com/collection/… ein",
     "importAction": "Importieren",
-    "collectionNotFound": "Sammlung nicht gefunden. Vielleicht ist sie privat.",
+    "collectionNotFound": "Sammlung nicht gefunden oder privat",
     "collectionEmpty": "Die Sammlung enthält keine Mods, Ressourcenpakete, Shader oder Datenpakete",
     "collectionDefaultName": "Modrinth-Sammlung",
     "collectionImported": "Set „{{name}}“ gespeichert, Einträge: {{count}}",
@@ -2807,14 +2807,14 @@
     "collapse": "Gruppe zuklappen",
     "menu": "Gruppenaktionen",
     "saveFailed": "Die Gruppen konnten nicht gespeichert werden",
-    "explain": "Eine Gruppe ist ein Ordner in dieser Liste. Sie wirkt sich nicht auf das Spiel aus."
+    "explain": "Eine Gruppe ist ein Ordner in der Mod-Liste und wirkt sich nicht auf das Spiel aus."
   },
   "app": {
     "startupError": "Startfehler",
-    "authlibUnavailable": "Die Authentifizierungskomponente konnte nicht geladen werden. Verbinden Sie sich mit dem Internet und versuchen Sie es erneut.",
-    "authlibDownloadFailed": "Die Authentifizierungskomponente konnte nicht heruntergeladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-    "jarUrlNameTitle": "Diese Instanz kann nicht starten, weil ihr Name auf „!“ endet",
-    "jarUrlNameHint": "Fabric und darauf aufbauende Loader können keine Dateien aus einem Ordner lesen, dessen Name auf „!“ endet. Entfernen Sie das „!“ aus dem Instanznamen.",
+    "authlibUnavailable": "Anmeldemodul nicht verfügbar – verbinden Sie sich mit dem Internet",
+    "authlibDownloadFailed": "Anmeldemodul nicht heruntergeladen – prüfen Sie Ihre Verbindung",
+    "jarUrlNameTitle": "Start nicht möglich: „!“ am Namensende",
+    "jarUrlNameHint": "Der Loader liest keinen Ordner mit „!“ am Ende – entfernen Sie das Zeichen aus dem Instanznamen.",
     "sponsored": "Werbung",
     "hideAd": "Werbung ausblenden",
     "adHidden": "Werbung ausgeblendet",
@@ -2824,7 +2824,7 @@
     "internetUnavailable": "Keine Internetverbindung",
     "backendUnavailable": "Server nicht verfügbar",
     "serviceStatus": {
-      "internet": "Keine Internetverbindung. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
+      "internet": "Keine Internetverbindung",
       "ok": "Alle Dienste sind verfügbar",
       "backend": "Die Grubie-Dienste sind vorübergehend nicht verfügbar."
     },
@@ -2846,7 +2846,7 @@
     "initError": "Launcher konnte nicht gestartet werden",
     "locked": {
       "launching": "Nicht verfügbar, während das Spiel startet.",
-      "playing": "Nicht verfügbar, solange das Spiel läuft: Der Launcher übergibt diese Werte beim Start. Schließen Sie das Spiel, um sie zu ändern."
+      "playing": "Nicht verfügbar, solange das Spiel läuft – schließen Sie es, um die Einstellungen zu ändern."
     }
   },
   "game": {
@@ -3249,8 +3249,8 @@
     "limitExceeded": "Das Archiv mit zusätzlichen Dateien ist größer als 512 MB",
     "sourceTooLarge": "Die ausgewählten Dateien sind größer als 1 GB.",
     "sizeUnknown": "Die Größe der ausgewählten Dateien konnte nicht gelesen werden.",
-    "uploadFailedDescription": "Das Archiv konnte nicht hochgeladen werden. Versuchen Sie es später erneut.",
-    "logoFailed": "Das Paketlogo konnte nicht hochgeladen werden. Versuchen Sie es später erneut oder entfernen Sie das Logo.",
+    "uploadFailedDescription": "Archiv konnte nicht hochgeladen werden",
+    "logoFailed": "Logo konnte nicht hochgeladen werden",
     "uploadPayloadTooLarge": "Die ausgewählten Dateien sind zu groß zum Veröffentlichen.",
     "nameTaken": "Sie haben bereits ein veröffentlichtes Modpack namens „{{name}}“",
     "nameTakenHint": "Benennen Sie dieses Modpack um oder löschen Sie das alte in Ihrem Profil im Tab „Modpacks“ und veröffentlichen Sie erneut.",
@@ -3268,23 +3268,23 @@
       "error": "Veröffentlichung fehlgeschlagen"
     },
     "publishErrors": {
-      "payloadTooLarge": "Die ausgewählten Dateien sind zu groß zum Veröffentlichen. Entfernen Sie einige Dateien und versuchen Sie es erneut.",
-      "limitExceeded": "Das Archiv mit zusätzlichen Dateien überschreitet das Limit von 512 MB. Entfernen Sie einige Dateien und veröffentlichen Sie erneut.",
-      "sourceTooLarge": "Die ausgewählten Dateien sind größer als 1 GB. Entfernen Sie einige davon und veröffentlichen Sie erneut.",
-      "sizeUnknown": "Die ausgewählten Dateien konnten nicht gelesen werden – prüfen Sie, ob sie noch existieren und nicht von einem anderen Programm gesperrt sind, und veröffentlichen Sie erneut.",
-      "uploadFailed": "Das Archiv konnte nicht hochgeladen werden. Versuchen Sie es später erneut.",
-      "logoFailed": "Das Paketlogo konnte nicht hochgeladen werden. Versuchen Sie es später erneut oder entfernen Sie das Logo und veröffentlichen Sie ohne.",
-      "generic": "Die Instanz konnte nicht veröffentlicht werden. Versuchen Sie es später erneut.",
-      "localMods": "Lokale Mods konnten nicht hochgeladen werden. Versuchen Sie erneut zu veröffentlichen.",
-      "localModsMissing": "Diese Dateien fehlen im Ordner der Instanz: {{files}}. Legen Sie sie zurück oder entfernen Sie diese Mods aus der Instanz und veröffentlichen Sie erneut.",
-      "localModsRejected": "Der Grubie-Server hat diese Dateien nicht angenommen: {{files}}. Prüfen Sie Ihre Verbindung und veröffentlichen Sie erneut.",
-      "infected": "Einige hochgeladene Dateien entsprechen bekannter Schadsoftware. Die Instanz wurde nicht veröffentlicht, und diese Dateien wurden vom Server gelöscht.",
-      "infectedFiles": "Diese Dateien entsprechen bekannter Schadsoftware: {{files}}. Die Instanz wurde nicht veröffentlicht, und die Dateien wurden vom Server gelöscht. Entfernen Sie sie aus der Instanz und prüfen Sie Ihren Computer mit einem Virenscanner.",
-      "filesMissing": "Einige hochgeladene Dateien fehlen auf dem Server. Entfernen Sie sie aus der Instanz, fügen Sie sie erneut hinzu und veröffentlichen Sie erneut.",
-      "filesMissingFiles": "Diese Dateien fehlen auf dem Server: {{files}}. Entfernen Sie sie aus der Instanz, fügen Sie sie erneut hinzu und veröffentlichen Sie erneut.",
+      "payloadTooLarge": "Die Dateien sind zu groß zum Veröffentlichen – entfernen Sie einige und veröffentlichen Sie erneut.",
+      "limitExceeded": "Das Archiv der Zusatzdateien ist größer als 512 MB – entfernen Sie einige und veröffentlichen Sie erneut.",
+      "sourceTooLarge": "Die ausgewählten Dateien sind größer als 1 GB – entfernen Sie einige und veröffentlichen Sie erneut.",
+      "sizeUnknown": "Die Dateien ließen sich nicht lesen – prüfen Sie, ob sie noch da sind und kein anderes Programm sie sperrt.",
+      "uploadFailed": "Das Archiv kam nicht beim Grubie-Server an – versuchen Sie es später erneut.",
+      "logoFailed": "Das Logo der Instanz wurde nicht hochgeladen – versuchen Sie es später oder veröffentlichen Sie ohne Logo.",
+      "generic": "Die Instanz konnte nicht veröffentlicht werden – versuchen Sie es später.",
+      "localMods": "Lokale Mods wurden nicht hochgeladen – veröffentlichen Sie erneut.",
+      "localModsMissing": "Im Instanzordner fehlen {{files}} – legen Sie sie zurück oder entfernen Sie diese Mods aus der Instanz.",
+      "localModsRejected": "Der Grubie-Server hat {{files}} nicht angenommen – prüfen Sie die Verbindung und veröffentlichen Sie erneut.",
+      "infected": "Schadcode gefunden – die Instanz wurde nicht veröffentlicht; prüfen Sie Ihren Computer mit einem Virenscanner.",
+      "infectedFiles": "In {{files}} wurde Schadcode gefunden – entfernen Sie sie aus der Instanz und prüfen Sie Ihren Computer mit einem Virenscanner.",
+      "filesMissing": "Einige Dateien fehlen auf dem Grubie-Server – entfernen Sie sie aus der Instanz, fügen Sie sie neu hinzu und veröffentlichen Sie.",
+      "filesMissingFiles": "Auf dem Grubie-Server fehlen {{files}} – entfernen Sie sie aus der Instanz, fügen Sie sie neu hinzu und veröffentlichen Sie.",
       "scanTooLarge": "Einige Dateien sind zu groß für die Prüfung, deshalb wurde die Instanz nicht veröffentlicht.",
-      "scanTooLargeFiles": "Diese Dateien sind zu groß für die Prüfung: {{files}}. Entfernen Sie sie aus der Instanz und veröffentlichen Sie erneut.",
-      "scanUnavailable": "Der Server konnte die hochgeladenen Dateien gerade nicht prüfen. Versuchen Sie es in ein paar Minuten erneut."
+      "scanTooLargeFiles": "{{files}} sind zu groß für die Prüfung – entfernen Sie sie aus der Instanz und veröffentlichen Sie erneut.",
+      "scanUnavailable": "Der Grubie-Server konnte die Dateien nicht prüfen – veröffentlichen Sie in ein paar Minuten erneut."
     },
     "title": "Zusammen spielen",
     "streamDiagnostic": {
@@ -3308,7 +3308,7 @@
       }
     },
     "errors": {
-      "usePublicAddress": "Diese Welt ist bereits über eine Adresse erreichbar. Verwenden Sie sie zum Verbinden.",
+      "usePublicAddress": "Diese Welt ist bereits über eine Adresse erreichbar – verbinden Sie sich darüber.",
       "sessionNotOnline": "Die Welt wird noch vorbereitet.",
       "activeShareExists": "Für dieses Konto ist bereits eine Zugangssitzung aktiv.",
       "notFriend": "Nur Freunde können sich verbinden.",
@@ -3318,18 +3318,18 @@
       "notAuthenticated": "Sie müssen sich anmelden, um den Zugang zu Ihrer Welt zu öffnen.",
       "shareAlreadyRunning": "Der Zugang zur Welt ist bereits offen.",
       "shareBusy": "Der Zugang zur Welt wird bereits geöffnet.",
-      "tunnelAuthFailed": "Die Verbindung konnte nicht vorbereitet werden. Versuchen Sie, den Zugang erneut zu öffnen.",
-      "tunnelAlreadyActive": "Diese Welt wird bereits aus einer anderen Sitzung geteilt. Schließen Sie sie dort oder warten Sie einige Sekunden und versuchen Sie es erneut.",
+      "tunnelAuthFailed": "Die Verbindung ließ sich nicht vorbereiten – geben Sie den Zugang erneut frei.",
+      "tunnelAlreadyActive": "Die Welt ist bereits aus einer anderen Sitzung freigegeben – schließen Sie den Zugang dort oder versuchen Sie es in ein paar Sekunden.",
       "tunnelDisconnected": "Die Verbindung zur Welt wurde unterbrochen.",
-      "tunnelHandshakeTimeout": "Der Freigabeserver hat die Verbindung nicht bestätigt. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+      "tunnelHandshakeTimeout": "Der Freigabeserver hat die Verbindung nicht bestätigt – prüfen Sie das Internet und versuchen Sie es erneut.",
       "tunnelProtocolError": "Beim Verbinden mit der Welt ist ein Fehler aufgetreten.",
       "joinShareNotFound": "Die verfügbare Welt Ihres Freundes wurde nicht gefunden.",
       "invalidResponse": "Der Server hat eine ungültige Antwort geliefert.",
       "unknown": "Der Zugang zur Welt konnte nicht geöffnet werden.",
       "tunnelVersionUnsupported": "Der Launcher ist veraltet – aktualisieren Sie ihn, um Ihre Welt wieder zu teilen.",
-      "notInvited": "Der Gastgeber lässt nur Eingeladene herein. Bitten Sie ihn, Sie auf die Liste zu setzen.",
+      "notInvited": "Der Gastgeber lässt nur Eingeladene herein – bitten Sie ihn, Sie hinzuzufügen.",
       "removedByHost": "Der Gastgeber hat Sie aus diesem Spiel entfernt.",
-      "serverNotRunning": "Der Server läuft nicht. Starten Sie ihn und öffnen Sie ihn erneut."
+      "serverNotRunning": "Der Server läuft nicht – starten Sie ihn und geben Sie den Zugang erneut frei."
     },
     "description": {
       "label": "Beschreibung für Spieler",
@@ -3374,7 +3374,7 @@
         },
         "starting": {
           "title": "Zugang wird geöffnet",
-          "description": "Sitzung und Kanal werden vorbereitet. Noch kann niemand beitreten."
+          "description": "Noch kann niemand beitreten – die Verbindung wird vorbereitet."
         },
         "open": {
           "title": "Zugang ist offen",
@@ -3383,15 +3383,15 @@
         },
         "recovering": {
           "title": "Verbindung wird wiederhergestellt",
-          "description": "Der Kanal ist abgebrochen. Gäste wurden womöglich getrennt."
+          "description": "Die Verbindung ist abgebrochen – Gäste wurden womöglich hinausgeworfen."
         },
         "conflict": {
           "title": "Eine andere Welt ist bereits offen",
-          "description": "Dieses Konto stellt bereits eine Welt bereit. Schließen Sie sie und versuchen Sie es erneut."
+          "description": "Beenden Sie die Freigabe der anderen Welt und versuchen Sie es erneut."
         },
         "failed": {
           "title": "Zugang wurde nicht geöffnet",
-          "description": "Etwas ist schiefgelaufen. Versuchen Sie, den Zugang erneut zu öffnen."
+          "description": "Versuchen Sie, den Zugang erneut freizugeben."
         },
         "serverReady": {
           "title": "Server läuft",
@@ -3433,7 +3433,7 @@
       },
       "health": {
         "degraded": "Der Kanal ist überlastet – Spieler können Lags haben.",
-        "heartbeatLost": "Der Dienst antwortet nicht. Der Zugang wird womöglich geschlossen.",
+        "heartbeatLost": "Der Freigabeserver antwortet nicht – der Zugang wird womöglich geschlossen.",
         "streamDropped": "Eine der Verbindungen ist abgebrochen."
       },
       "guests": {
@@ -3595,7 +3595,7 @@
     "catalogTake": "Zu meinen Skins hinzufügen",
     "catalogImported": "Skin zu Ihrer Sammlung hinzugefügt",
     "importedNotShown": "Der Skin wurde hinzugefügt, aber die Garderobe hat sich nicht aktualisiert",
-    "importedNotShownHint": "Der Skin ist in Ihrer Sammlung. Öffnen Sie „Meine Skins“ und drücken Sie „Erneut versuchen“.",
+    "importedNotShownHint": "Der Skin ist gespeichert – öffnen Sie „Meine Skins“ und drücken Sie „Erneut versuchen“.",
     "source_all": "Alle",
     "source_official": "Offiziell",
     "source_community": "Community",
@@ -3635,7 +3635,7 @@
     "openError": "Skin-Verwaltung konnte nicht geöffnet werden",
     "deepLinkNoAccount": "Wählen Sie ein Microsoft- oder Discord-Konto, um diesen Skin zu übernehmen",
     "deepLinkPlain": "Offline-Konten können keine Katalog-Skins anwenden – melden Sie sich mit Microsoft oder Discord an",
-    "deepLinkElyby": "ely.by verwaltet Skins auf der eigenen Website, daher lassen sich Katalog-Skins nicht auf ein ely.by-Konto anwenden",
+    "deepLinkElyby": "Katalog-Skins lassen sich nicht auf ein ely.by-Konto anwenden – dessen Skin ändern Sie auf ely.by.",
     "elybyReadOnly": "Den Skin eines ely.by-Kontos ändern Sie nur auf der Website von ely.by – der Launcher zeigt den neuen von selbst an.",
     "elybyOpenSite": "ely.by öffnen",
     "errors": {
@@ -3671,7 +3671,7 @@
     "sortOwn_recent": "Neueste zuerst",
     "sortOwn_name": "Nach Name",
     "emptyTitle": "Noch keine Skins",
-    "emptyHint": "Fügen Sie ein PNG aus einer Datei oder einem Link hinzu, übernehmen Sie den Skin eines anderen Spielers oder wählen Sie einen im Katalog.",
+    "emptyHint": "Fügen Sie ein PNG hinzu, übernehmen Sie den Skin eines anderen Spielers oder wählen Sie einen im Katalog.",
     "noMatches": "Keine Treffer",
     "noMatchesHint": "Ändern Sie die Suche oder den Filter.",
     "detectModel": "Modell anhand der Textur erkennen",
@@ -3688,11 +3688,11 @@
     "openFolder": "Ordner öffnen",
     "deleteCape": "Umhang löschen",
     "deleteError": "Löschen fehlgeschlagen",
-    "deleteConfirm": "„{{name}}“ löschen? Die Textur wird aus dem Launcher entfernt.",
+    "deleteConfirm": "„{{name}}“ samt Textur aus dem Launcher löschen?",
     "renameTaken": "Ein Skin mit diesem Namen existiert bereits",
     "imported": "Zur Garderobe hinzugefügt",
     "loadErrorTitle": "Skins sind nicht verfügbar",
-    "loadErrorHint": "Der Launcher konnte Ihre Garderobe nicht lesen. Versuchen Sie es erneut – der Grund erscheint in einer Benachrichtigung.",
+    "loadErrorHint": "Ihre Garderobe ließ sich nicht lesen – versuchen Sie es erneut, der Grund erscheint dann in einer Benachrichtigung.",
     "catalogPickHint": "Wählen Sie einen Eintrag, um ihn am Modell zu sehen.",
     "catalogSource": "Quelle: {{site}}",
     "catalogAdded": "Zum Katalog hinzugefügt",
@@ -3733,9 +3733,9 @@
     "renameError": "Skin konnte nicht umbenannt werden",
     "pasteError": "Das eingefügte Bild konnte nicht gelesen werden",
     "catalogLoadError": "Katalog konnte nicht geladen werden",
-    "catalogLoadErrorHint": "Die Dienste von Grubie Launcher haben nicht geantwortet. Versuchen Sie es gleich erneut.",
+    "catalogLoadErrorHint": "Der Grubie-Server antwortet nicht – versuchen Sie es in einer Minute erneut.",
     "catalogLoadErrorAuth": "Melden Sie sich erneut an, um Ihre veröffentlichten Skins zu sehen.",
-    "removeFromGalleryConfirm": "„{{name}}“ wird aus der Community-Galerie entfernt. Eine erneute Veröffentlichung erfordert Moderation.",
+    "removeFromGalleryConfirm": "„{{name}}“ kehrt erst nach erneuter Veröffentlichung und Moderation in die Galerie zurück.",
     "removeFromGalleryError": "Skin konnte nicht aus der Galerie entfernt werden",
     "removedFromGallery": "Aus der Galerie entfernt",
     "deleteCapeConfirm": "Der Umhang „{{name}}“ wird samt Datei aus dem Launcher gelöscht.",
@@ -3744,8 +3744,8 @@
     "littleskinOpenSite": "littleskin.cn öffnen",
     "yggdrasilReadOnly": "Den Skin dieses Kontos ändern Sie nur auf der Website seines Servers – der Launcher zeigt den neuen von selbst an.",
     "yggdrasilOpenSite": "Seite des Servers öffnen",
-    "deepLinkLittleskin": "LittleSkin verwaltet Skins auf der eigenen Website, daher lassen sich Katalog-Skins nicht auf ein LittleSkin-Konto anwenden",
-    "deepLinkYggdrasil": "Die Skins dieses Kontos werden auf der Seite seines Servers verwaltet, daher lassen sich Katalog-Skins nicht darauf anwenden",
+    "deepLinkLittleskin": "Katalog-Skins lassen sich nicht auf ein LittleSkin-Konto anwenden – dessen Skin ändern Sie auf littleskin.cn.",
+    "deepLinkYggdrasil": "Katalog-Skins lassen sich nicht auf dieses Konto anwenden – dessen Skin ändern Sie auf der Seite seines Servers.",
     "sourceFilter": "Skin-Quelle",
     "typeFilter": "Typ",
     "addFrom": "Hinzufügen aus",
@@ -3757,7 +3757,7 @@
   },
   "blockedMods": {
     "title": "Gesperrte Mods gefunden",
-    "description": "Die Autoren sperren diese Dateien für Launcher. Laden Sie sie von der Website, ersetzen oder überspringen Sie sie.",
+    "description": "Die Autoren sperren diese Mods für Launcher – laden Sie sie von der Website, ersetzen oder überspringen Sie sie.",
     "watchedFolders": "Überwachte Ordner",
     "addFolder": "Ordner hinzufügen",
     "removeFolder": "Diesen Ordner nicht mehr überwachen",
@@ -3785,9 +3785,9 @@
     "searchPlaceholder": "Modrinth durchsuchen…",
     "search": "Suchen",
     "searchEmpty": "Auf Modrinth nichts gefunden",
-    "searchError": "Modrinth antwortet nicht. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+    "searchError": "Modrinth antwortet nicht – prüfen Sie die Verbindung und versuchen Sie es erneut.",
     "substituteHint": "Ersatz auf Modrinth suchen",
-    "substituteFailedHint": "Der Ersatz wurde nicht geladen. Prüfen Sie die Verbindung oder wählen Sie einen anderen Mod.",
+    "substituteFailedHint": "Der Ersatz wurde nicht geladen – prüfen Sie die Verbindung oder wählen Sie einen anderen Mod.",
     "progress": "Bereit zur Installation",
     "skipWarning": "Übersprungene Mods fehlen in der Instanz – das Spiel kann abstürzen.",
     "continueWithSkipped": "Ohne sie fortfahren",
@@ -4568,7 +4568,7 @@
       "hint": "Erfolge und Spielzeit von Ihrem anderen Konto in diesem Launcher übernehmen",
       "title": "Fortschritt auf dieses Konto übertragen?",
       "description": "Erfolge und Spielzeit des gewählten Kontos gehen auf {{nickname}} über.",
-      "consequence": "Der Fortschritt des gewählten Kontos wird zurückgesetzt, und es verschwindet aus der Bestenliste. Beide Konten können erst nach 30 Tagen wieder an einer Übertragung teilnehmen.",
+      "consequence": "Das gewählte Konto verliert Fortschritt und Platz in der Bestenliste, und beide Konten können erst nach 30 Tagen wieder übertragen.",
       "from": "Übertragen von",
       "summary": "{{time}} · Erfolge: {{achievements}}",
       "confirm": "Übertragen",
@@ -4576,11 +4576,11 @@
       "errors": {
         "same_account": "Das ist dasselbe Konto — wählen Sie ein anderes.",
         "nothing_to_transfer": "{{nickname}} hat weder Erfolge noch Spielzeit — es gibt nichts zu übertragen.",
-        "invalid_source": "Anmeldung bei {{nickname}} fehlgeschlagen. Wechseln Sie zu diesem Konto, um sich neu anzumelden, und versuchen Sie es dann erneut.",
+        "invalid_source": "Anmeldung bei {{nickname}} fehlgeschlagen – wechseln Sie zu diesem Konto, melden Sie sich erneut an und wiederholen Sie die Übertragung.",
         "cooldown": "Eines der Konten hat in den letzten 30 Tagen bereits an einer Übertragung teilgenommen.",
-        "cooldownUntil": "Eines der Konten hat kürzlich an einer Übertragung teilgenommen. Die nächste ist ab {{date}} möglich.",
-        "currentSession": "Die Anmeldung des aktuellen Kontos konnte nicht erneuert werden. Melden Sie sich neu an und versuchen Sie es erneut.",
-        "failed": "Der Grubie-Server hat den Fortschritt nicht übertragen. Versuchen Sie es später erneut."
+        "cooldownUntil": "Eines der Konten war kürzlich an einer Übertragung beteiligt – die nächste ist ab {{date}} möglich.",
+        "currentSession": "Die Anmeldung des aktuellen Kontos ließ sich nicht verlängern – melden Sie sich erneut an und versuchen Sie es noch einmal.",
+        "failed": "Der Grubie-Server hat den Fortschritt nicht übertragen – versuchen Sie es später."
       }
     }
   },
@@ -4803,7 +4803,7 @@
     "stepData": "Datenordner",
     "stepDataDescription": "Hier liegen Instanzen, Java und Welten",
     "stepDataFree": "{{free}} frei auf diesem Laufwerk",
-    "stepDataLow": "Nur {{free}} frei – Instanzen mit Mods brauchen Dutzende Gigabyte. Wählen Sie ein anderes Laufwerk.",
+    "stepDataLow": "Nur {{free}} frei – Instanzen mit Mods brauchen ab 20 GB, wählen Sie ein anderes Laufwerk.",
     "stepDataChange": "Ändern",
     "optional": "optional",
     "moveDanger": "Der alte Ordner wird nach dem Umzug gelöscht."
@@ -4818,7 +4818,7 @@
   },
   "errorBoundary": {
     "title": "Etwas ist schiefgelaufen",
-    "description": "Die Oberfläche ist unerwartet abgestürzt. Neu laden hilft meistens.",
+    "description": "Die Oberfläche ist abgestürzt – klicken Sie auf „Neu laden“.",
     "reload": "Neu laden",
     "copy": "Details kopieren",
     "partTitle": "Ein Teil der Oberfläche ist abgestürzt"
@@ -4869,7 +4869,7 @@
     "service": {
       "network": "Netzwerk",
       "grubie": "Grubie-Dienste",
-      "mirror": "Grubie-Mirror",
+      "mirror": "Grubie-Ersatzserver",
       "curseforge": "CurseForge",
       "modrinth": "Modrinth",
       "mojang": "Mojang-Server",
@@ -4891,7 +4891,7 @@
       "reset": "{{target}} – die Verbindung wurde getrennt.",
       "tls": "{{target}} – es konnte keine sichere Verbindung hergestellt werden.",
       "unauthorized": "{{target}} – Autorisierung abgelehnt (401).",
-      "keyRequired": "{{target}} – Datei-Downloads erfordern jetzt einen API-Schlüssel (401), und der Grubie-Mirror konnte nicht einspringen.",
+      "keyRequired": "{{target}} – liefert keine Dateien mehr (401), und der Grubie-Ersatzserver konnte nicht helfen.",
       "forbidden": "{{target}} – Zugriff verweigert (403).",
       "notFound": "{{target}} – Daten nicht gefunden (404).",
       "rateLimited": "{{target}} – zu viele Anfragen (429).",
@@ -4900,7 +4900,7 @@
       "conflict": "{{target}} – Datenkonflikt (409).",
       "tooLarge": "{{target}} – die Datei ist zu groß (413).",
       "downloadFailed": "{{target}} – einige Dateien konnten nicht heruntergeladen werden.",
-      "checksum": "{{target}} – die heruntergeladene Datei ist beschädigt (Prüfsumme stimmt nicht).",
+      "checksum": "{{target}} – die heruntergeladene Datei ist beschädigt.",
       "archive": "Das Archiv ist beschädigt oder hat ein nicht unterstütztes Format.",
       "blockedMod": "Der Mod-Autor hat automatische Downloads deaktiviert.",
       "untrusted": "Der Launcher hat eine nicht vertrauenswürdige Quelle oder einen solchen Pfad blockiert.",
@@ -4917,25 +4917,25 @@
     },
     "hint": {
       "offline": "Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
-      "dns": "Meist liegt das an DNS, VPN oder einer Sperre des Providers – nicht an einem Launcher-Fehler.",
+      "dns": "Vermutlich stören DNS, VPN oder eine Sperre des Providers, nicht der Launcher.",
       "refused": "Die Verbindung wird womöglich von Ihrem Provider, Virenscanner oder Ihrer Firewall blockiert.",
-      "timeout": "Ihre Verbindung ist womöglich langsam oder der Dienst überlastet. Versuchen Sie es erneut.",
+      "timeout": "Die Verbindung ist langsam oder der Dienst überlastet – versuchen Sie es erneut.",
       "reset": "Das passiert bei einer instabilen Verbindung oder wenn der Provider den Datenverkehr filtert.",
       "tls": "Prüfen Sie Systemdatum und -uhrzeit, einen HTTPS-scannenden Virenscanner und die Proxy-Einstellungen.",
       "unauthorized": "Melden Sie sich erneut bei Ihrem Konto an.",
-      "keyRequired": "Mit Ihrem Konto hat das nichts zu tun: CurseForge hat die Verteilung der Dateien geändert. Wir beheben das auf unserer Seite – versuchen Sie es später erneut.",
+      "keyRequired": "Ihr Konto ist nicht schuld – wir beheben das auf unserer Seite, versuchen Sie es später.",
       "forbidden": "Der Dienst hat den Zugriff verweigert: Die Datei ist in Ihrer Region womöglich nicht verfügbar oder wurde vom Autor entfernt.",
       "notFound": "Die Daten wurden offenbar auf Seiten des Dienstes entfernt.",
       "rateLimited": "Warten Sie ein paar Minuten und versuchen Sie es erneut.",
       "serverError": "Das ist ein Ausfall auf Seiten des Dienstes, nicht bei Ihnen – versuchen Sie es später erneut.",
-      "badRequest": "Prüfen Sie die eingegebenen Daten. Wenn es wieder passiert, senden Sie den Code an den Support.",
+      "badRequest": "Prüfen Sie die eingegebenen Daten; passiert es wieder, senden Sie den Code an den Support.",
       "conflict": "Aktualisieren Sie die Daten und versuchen Sie es erneut.",
       "tooLarge": "Verkleinern Sie die Datei und versuchen Sie es erneut.",
       "downloadFailed": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut: Fehlende Dateien werden neu heruntergeladen.",
-      "checksum": "Die Datei wurde womöglich durch ein instabiles Netzwerk oder einen Proxy beschädigt. Laden Sie sie erneut herunter.",
+      "checksum": "Laden Sie die Datei erneut herunter: Netzwerk oder Proxy haben sie womöglich beschädigt.",
       "archive": "Laden Sie die Datei erneut herunter – das aktuelle Archiv ließ sich nicht lesen.",
       "blockedMod": "Laden Sie die Datei über den Link im Fenster der gesperrten Mods manuell herunter.",
-      "untrusted": "Das ist eine Schutzfunktion des Launchers. Wenn die Datei legitim ist, senden Sie den Fehlercode an den Support.",
+      "untrusted": "Eine Schutzfunktion des Launchers hat gegriffen – ist die Datei sicher, senden Sie den Code an den Support.",
       "diskFull": "Geben Sie Speicherplatz frei und versuchen Sie es erneut.",
       "accessDenied": "Schließen Sie Programme, die die Datei belegen, und prüfen Sie Virenscanner und Ordnerberechtigungen.",
       "fileBusy": "Schließen Sie das Spiel oder den Datei-Explorer, der die Datei belegt, und versuchen Sie es erneut.",
@@ -4943,8 +4943,8 @@
       "javaMissing": "Wählen Sie Java in den Instanzeinstellungen oder lassen Sie es vom Launcher herunterladen.",
       "unknown": "Kopieren Sie die Details und hängen Sie sie an Ihre Support-Anfrage an.",
       "pathPolicy": "Öffnen Sie die Datei über die Dateiauswahl des Launchers, damit er Zugriff darauf erhält.",
-      "invalidArgument": "Das ist eine Schutzfunktion des Launchers. Kopieren Sie den Code und senden Sie ihn an den Support.",
-      "rosettaMissing": "Starten Sie das Spiel – der Launcher bietet die Installation an – oder führen Sie im Terminal softwareupdate --install-rosetta aus."
+      "invalidArgument": "Eine Schutzfunktion des Launchers hat gegriffen – senden Sie den Code an den Support.",
+      "rosettaMissing": "Starten Sie das Spiel, dann bietet der Launcher an, Rosetta 2 zu installieren."
     },
     "serverCode": "Serverantwort: {{code}}"
   },
@@ -4969,80 +4969,80 @@
       "noAccountShort": "Anmeldung nötig",
       "offlineAccountShort": "nicht für Offline-Konten",
       "noAccount": "Melden Sie sich an, um den Assistenten zu nutzen.",
-      "offlineAccount": "Mit einem Offline-Konto nicht verfügbar: Der Chatverlauf liegt in Ihrem Grubie-Profil. Melden Sie sich mit Microsoft, Discord, Ely.by oder LittleSkin an."
+      "offlineAccount": "Für den Assistenten melden Sie sich mit Microsoft, Discord, Ely.by oder LittleSkin an."
     },
     "errors": {
       "stepLimit": {
         "title": "Schrittlimit erreicht",
-        "hint": "Der Assistent hat alle für eine Anfrage erlaubten Schritte verbraucht. Machen Sie weiter, wenn er auf dem richtigen Weg war."
+        "hint": "Fahren Sie fort, wenn der Assistent auf dem richtigen Weg war."
       },
       "unknownProvider": {
         "title": "Der Anbieter ist weg",
-        "hint": "Der gewählte Anbieter existiert nicht mehr. Wählen Sie einen in den Anbietereinstellungen."
+        "hint": "Wählen Sie in den Einstellungen einen anderen Anbieter."
       },
       "missingApiKey": {
         "title": "Dieser Anbieter hat keinen Schlüssel",
-        "hint": "Fügen Sie in den Anbietereinstellungen einen API-Schlüssel hinzu."
+        "hint": "Fügen Sie den Schlüssel in den Anbietereinstellungen hinzu."
       },
       "emptyTurn": {
         "title": "Das Modell hat nichts gesagt",
-        "hint": "Es hat den Zug ohne Text und ohne Aufruf beendet. Fragen Sie erneut oder wählen Sie ein anderes Modell."
+        "hint": "Fragen Sie erneut oder wählen Sie ein anderes Modell."
       },
       "emptyTurnWithTools": {
         "title": "Das Modell hat nichts gesagt",
-        "hint": "Das Modell hat leer geantwortet – vermutlich kann es keine Tools aufrufen. Wählen Sie ein anderes."
+        "hint": "Das Modell kann offenbar keine Werkzeuge aufrufen – wählen Sie ein anderes."
       },
       "emptyTurnMidRun": {
         "title": "Das Modell hat mitten in der Aufgabe aufgehört",
-        "hint": "Das Modell hat die Kette mit einer leeren Antwort abgebrochen. Fragen Sie erneut oder wählen Sie ein stärkeres Modell."
+        "hint": "Fragen Sie erneut oder wählen Sie ein stärkeres Modell."
       },
       "auth": {
         "title": "Der Anbieter hat den Schlüssel nicht akzeptiert",
-        "hint": "Prüfen Sie den API-Schlüssel in den Anbietereinstellungen – er wurde womöglich widerrufen oder mit einem Tippfehler kopiert."
+        "hint": "Prüfen Sie den Schlüssel in den Anbietereinstellungen – er wurde womöglich widerrufen oder mit Tippfehler kopiert."
       },
       "credit": {
         "title": "Der Anbieter hat die Abrechnung der Anfrage abgelehnt",
-        "hint": "Auf diesem Schlüssel ist kein Guthaben oder Kontingent mehr. Laden Sie es auf oder nutzen Sie einen anderen Anbieter."
+        "hint": "Das Guthaben des Schlüssels ist aufgebraucht – laden Sie es auf oder verbinden Sie einen anderen Anbieter."
       },
       "rateLimit": {
         "title": "Der Anbieter drosselt Ihre Anfragen",
-        "hint": "Zu viele Anfragen in kurzer Zeit. Warten Sie eine halbe Minute und fragen Sie erneut."
+        "hint": "Warten Sie 30 Sekunden und fragen Sie erneut."
       },
       "badModel": {
         "title": "Der Anbieter hat dieses Modell nicht",
-        "hint": "Die Modell-ID existiert nicht mehr oder ist für diesen Schlüssel nicht verfügbar. Wählen Sie ein anderes Modell."
+        "hint": "Das Modell wurde entfernt oder ist mit diesem Schlüssel nicht verfügbar – wählen Sie ein anderes."
       },
       "noTools": {
         "title": "Dieses Modell kann keine Werkzeuge nutzen",
-        "hint": "Es kann nur antworten und sieht Ihre Instanzen nicht. Wählen Sie ein Modell mit Tool-Unterstützung."
+        "hint": "Es sieht Ihre Instanzen nicht – wählen Sie ein Modell mit Werkzeugen."
       },
       "context": {
         "title": "Der Chat passt nicht mehr ins Modell",
-        "hint": "Die Unterhaltung ist über das Kontextfenster des Modells hinausgewachsen. Fassen Sie den früheren Teil zusammen – der Assistent macht mit der Zusammenfassung weiter."
+        "hint": "Fassen Sie den Anfang des Chats zusammen – der Assistent macht dort weiter."
       },
       "timeout": {
         "title": "Der Anbieter antwortet nicht mehr",
-        "hint": "Der Datenstrom ist mitten in der Antwort verstummt. Fragen Sie erneut; wenn es sich wiederholt, wählen Sie ein anderes Modell."
+        "hint": "Fragen Sie erneut, und wenn das nicht hilft, wechseln Sie das Modell."
       },
       "network": {
         "title": "Anbieter nicht erreichbar",
-        "hint": "Die Anfrage hat Ihren Rechner nie verlassen. Prüfen Sie Verbindung, VPN oder Firewall."
+        "hint": "Die Anfrage hat Ihren Computer nie verlassen – prüfen Sie Internet, VPN oder Firewall."
       },
       "server": {
         "title": "Der Anbieter hat Probleme",
-        "hint": "Das Problem liegt bei ihm, nicht im Launcher. Versuchen Sie es in einer Minute erneut."
+        "hint": "Am Launcher liegt es nicht – versuchen Sie es in einer Minute erneut."
       },
       "unknown": {
         "title": "Die Anfrage ist fehlgeschlagen",
-        "hint": "Der Anbieter hat einen Fehler geliefert, den der Launcher nicht kennt. Der Rohtext steht unten."
+        "hint": "Der Anbieter hat einen unbekannten Fehler gemeldet; der Text steht unten."
       },
       "dailyLimit": {
         "title": "Die heutigen Fragen an Grubie sind aufgebraucht",
-        "hint": "Sie kommen innerhalb eines Tages zurück. Um jetzt weiterzumachen, verbinden Sie Ihren eigenen KI-Schlüssel – er hat kein Limit."
+        "hint": "Das Limit setzt sich innerhalb von 24 Stunden zurück, und Ihr eigener KI-Schlüssel hat kein Limit."
       },
       "builtinOff": {
         "title": "Grubie ist vorübergehend ausgeschaltet",
-        "hint": "Der eingebaute Assistent ist gerade nicht verfügbar. Verbinden Sie Ihren eigenen Anbieter oder versuchen Sie es später."
+        "hint": "Verbinden Sie Ihren eigenen Anbieter oder versuchen Sie es später."
       },
       "missingAccount": {
         "title": "Grubie braucht ein Launcher-Konto",
@@ -5050,11 +5050,11 @@
       },
       "supportersOnly": {
         "title": "Grubie ist für Unterstützer des Projekts",
-        "hint": "Der eingebaute Assistent ist für Unterstützer des Projekts. Ein eigener KI-Schlüssel funktioniert ohne Limit."
+        "hint": "Verbinden Sie Ihren eigenen KI-Schlüssel – er funktioniert ohne Limit."
       }
     },
     "permission": {
-      "hint": "Der Assistent möchte etwas ändern. Nichts passiert, bevor Sie es erlauben.",
+      "hint": "Ohne Ihre Erlaubnis ändert sich nichts.",
       "destructiveHint": "Dies löscht Daten und lässt sich nicht rückgängig machen.",
       "allow": "Erlauben",
       "always": "Immer erlauben",
@@ -5144,9 +5144,9 @@
       "delete": "Löschen",
       "label": "Name",
       "labelPlaceholder": "Mein Anbieter",
-      "baseUrl": "Basis-URL",
-      "baseUrlHint": "Jeder Endpunkt mit kompatibler Chat-API – ein Cloud-Anbieter oder ein lokaler Server.",
-      "apiKey": "API-Schlüssel",
+      "baseUrl": "Dienstadresse",
+      "baseUrlHint": "Ein Cloud-Anbieter oder ein lokaler Server, kompatibel mit OpenAI.",
+      "apiKey": "Schlüssel",
       "apiKeyStored": "Schlüssel gespeichert ({{hint}}) – leer lassen, um ihn zu behalten",
       "model": "Modell",
       "modelPlaceholder": "Modell wählen oder eingeben",
@@ -5172,7 +5172,7 @@
       "apiKeyPlaceholder": "Schlüssel einfügen",
       "keyPrivacy": "Der Schlüssel wird auf diesem Computer gespeichert, vom System verschlüsselt, und nur an {{host}} gesendet.",
       "testHint": "Prüfen Sie den Schlüssel vor dem Speichern – die Modellliste stammt aus derselben Antwort.",
-      "selectHint": "Klicken Sie auf einen Anbieter, um ihn zu aktivieren. Neue Chats starten mit ihm.",
+      "selectHint": "Klicken Sie auf einen Anbieter, damit neue Chats mit ihm beginnen.",
       "deleteConfirm": "„{{name}}“ samt Schlüssel löschen?",
       "blocked": {
         "label": "Anbieter benennen",
@@ -5181,11 +5181,11 @@
         "model": "Standardmodell wählen"
       },
       "loadFailed": "Anbieterliste konnte nicht gelesen werden",
-      "loadFailedHint": "ai-providers.json lässt sich nicht lesen. Ihre Anbieter sind nicht gelöscht – versuchen Sie es erneut.",
+      "loadFailedHint": "Ihre Anbieter sind nicht gelöscht – versuchen Sie es erneut, sobald ai-providers.json verfügbar ist.",
       "deleteFailed": "Der Anbieter wurde nicht gelöscht",
       "selectFailed": "Der Anbieter wurde nicht gewechselt",
       "builtinHint": "Im Launcher eingebaut · ohne Schlüssel · für Unterstützer",
-      "deleteHint": "Der Schlüssel wird von diesem Computer gelöscht. Um den Anbieter zurückzuholen, müssen Sie den Schlüssel erneut eingeben."
+      "deleteHint": "Der Schlüssel wird von diesem Computer gelöscht – um den Anbieter zurückzuholen, müssen Sie ihn neu eingeben."
     },
     "searchChats": "Chats suchen",
     "syncFailed": "Chats sind nicht synchronisiert – erneut versuchen",
@@ -5354,11 +5354,11 @@
       "size": "Speicherplatz",
       "world": "Welt",
       "created": "Erstellt",
-      "instanceLoss": "Der Ordner kommt in den Papierkorb des Systems. Der Launcher vergisst die Instanz in jedem Fall.",
-      "instanceLossWorlds_one": "{{count}} Welt geht mit. Der Ordner kommt in den Papierkorb des Systems; der Launcher vergisst die Instanz in jedem Fall.",
-      "instanceLossWorlds_other": "{{count}} Welten gehen mit. Der Ordner kommt in den Papierkorb des Systems; der Launcher vergisst die Instanz in jedem Fall.",
-      "restoreLoss": "Alles, was seit {{date}} gespielt wurde, wird ersetzt. Der Launcher legt vorher eine Sicherheitskopie der aktuellen Welt an.",
-      "backupLoss": "Dieser Wiederherstellungspunkt ist endgültig weg. Die Welt selbst bleibt unberührt.",
+      "instanceLoss": "Der Ordner kommt in den Papierkorb des Systems, und der Launcher vergisst die Instanz in jedem Fall.",
+      "instanceLossWorlds_one": "Der Ordner mit {{count}} Welt kommt in den Papierkorb des Systems, und der Launcher vergisst die Instanz in jedem Fall.",
+      "instanceLossWorlds_other": "Der Ordner mit {{count}} Welten kommt in den Papierkorb des Systems, und der Launcher vergisst die Instanz in jedem Fall.",
+      "restoreLoss": "Alles, was seit {{date}} gespielt wurde, wird ersetzt, aber der Launcher sichert vorher die aktuelle Welt.",
+      "backupLoss": "Die Sicherung wird endgültig gelöscht, die Welt selbst bleibt unverändert.",
       "install": "Installieren",
       "dependencies": "Abhängigkeiten",
       "alreadyInstalled": "Bereits installiert",
@@ -5373,7 +5373,7 @@
       "scope": "Gilt für",
       "allInstances": "Alle Instanzen ohne eigenen Wert",
       "memory": "Speicher",
-      "optimizedJvm": "JVM-Optimierung",
+      "optimizedJvm": "Java-Optimierung",
       "keepOwn": "Behalten ihren Wert",
       "on": "Aktiviert",
       "off": "Deaktiviert",
@@ -5411,13 +5411,13 @@
       "remaining_one": "Noch {{count}} Frage",
       "remaining_other": "Noch {{count}} Fragen",
       "quotaHint": "Fragen an Grubie pro Tag: {{limit}}.",
-      "quotaHintReset": "Fragen an Grubie pro Tag: {{limit}}. Der Zähler wird um {{time}} zurückgesetzt.",
-      "locked": "Grubie steht allen offen, die das Projekt unterstützt haben. Verbinden Sie Ihren eigenen KI-Schlüssel oder unterstützen Sie Grubie Launcher.",
+      "quotaHintReset": "Fragen an Grubie pro Tag: {{limit}}; der Zähler setzt sich um {{time}} zurück.",
+      "locked": "Grubie steht allen offen, die das Projekt unterstützt haben.",
       "ownKey": "Eigener Schlüssel",
       "support": "Unterstützen"
     },
     "chatDeleteQuestion": "Chat „{{name}}“ löschen?",
-    "chatDeleteHint": "Der Verlauf wird auf diesem Computer und in Ihrem Grubie-Profil gelöscht. Er lässt sich nicht wiederherstellen.",
+    "chatDeleteHint": "Der Chat wird von diesem Computer und aus Ihrem Grubie-Profil endgültig gelöscht.",
     "chatDeleteFailed": "Der Chat wurde nicht gelöscht",
     "chatRenameFailed": "Der Chat wurde nicht umbenannt",
     "noProviderShort": "Fügen Sie zuerst einen KI-Anbieter und einen Schlüssel hinzu."
@@ -5818,8 +5818,8 @@
     "stats": {
       "downloads": "Downloads",
       "versions": "Versionen",
-      "updated": "aktualisiert",
-      "created": "erstellt"
+      "updated": "Aktualisiert",
+      "created": "Erstellt"
     },
     "stage": {
       "download": "Neue Version wird heruntergeladen · {{percent}} %",
@@ -6158,8 +6158,8 @@
       "jarCheck": "JAR-Dateien des Pakets werden auf CurseForge und Modrinth geprüft…"
     },
     "warnings": {
-      "localMods": "Das Paket enthält manuell hinzugefügte Dateien. Installieren Sie es nur, wenn Sie dem Autor vertrauen.",
-      "unknownJars": "Einige JAR-Dateien des Pakets gibt es weder auf CurseForge noch auf Modrinth. Sie werden nur installiert, wenn Sie sie im Inhalt abhaken.",
+      "localMods": "Das Paket enthält manuell hinzugefügte Dateien – installieren Sie es nur, wenn Sie dem Autor vertrauen.",
+      "unknownJars": "Mods, die nicht von CurseForge oder Modrinth stammen, werden nur installiert, wenn Sie sie im Inhalt abhaken.",
       "snapshot": "Ein Snapshot ist eine Testversion des Spiels: Mods und Welten können kaputtgehen.",
       "oldVersion": "Eine sehr alte Version – die meisten modernen Mods laufen darauf nicht.",
       "legacyJava": "Diese Version läuft mit Java 8, es wird ebenfalls heruntergeladen.",
@@ -6191,7 +6191,7 @@
     "server": {
       "description": "Der Launcher pingt den Server an, übernimmt seine Version und richtet den Schnellbeitritt ein.",
       "probe": "Prüfen",
-      "offline": "Der Server hat nicht geantwortet. Prüfen Sie die Adresse.",
+      "offline": "Der Server hat nicht geantwortet – prüfen Sie die Adresse.",
       "modded": "Mit Mods",
       "use": "Minecraft {{version}} verwenden",
       "unknownVersion": "Der Server hat seine Version nicht gemeldet – wählen Sie selbst eine.",
@@ -6231,21 +6231,21 @@
       "downloads": "Downloads",
       "follows": "Follower"
     },
-    "packVersionMissing": "Minecraft {{version}} ist für {{loader}} nicht verfügbar – dieses Paket lässt sich nicht installieren. Wählen Sie ein anderes.",
+    "packVersionMissing": "Minecraft {{version}} ist für {{loader}} nicht verfügbar – wählen Sie ein anderes Paket.",
     "cancelConfirmTitle": "Installation abbrechen?",
     "cancelConfirmBody": "Alles bisher Heruntergeladene wird verworfen, und die Instanz erscheint nicht in der Liste.",
     "cancelConfirmKeep": "Weiter installieren",
     "installCancelled": "Installation abgebrochen",
     "modpackFileRequired": "Die Modpack-Datei fehlt noch",
-    "modpackFileRequiredHint": "Diese Datei ist das Modpack selbst – sie lässt sich weder überspringen noch ersetzen. Laden Sie sie manuell herunter und fügen Sie sie im Fenster hinzu.",
+    "modpackFileRequiredHint": "Das Modpack lässt sich weder überspringen noch ersetzen – laden Sie die Datei manuell herunter und fügen Sie sie im Fenster hinzu.",
     "contentFailed": "Instanz nicht erstellt: Ihre Dateien konnten nicht geschrieben werden",
     "contentFailedHint": "Prüfen Sie den freien Speicherplatz und versuchen Sie es erneut.",
     "extraFilesFailed": "Instanz erstellt, aber nicht alle Dateien wurden heruntergeladen",
-    "extraFilesFailedHint": "Einige Dateien der Instanz sind nicht angekommen. Details stehen im Fehlerprotokoll.",
+    "extraFilesFailedHint": "Details stehen im Fehlerprotokoll.",
     "afterInstallHint": "Inhalte, Server und Startargumente lassen sich nach der Installation ändern",
     "modpacksNoneForFilters": "Für die gewählte Version und den Loader gibt es keine Modpacks – ändern Sie die Filter.",
     "modpacksNoneForAuthor": "Dieser Autor hat hier keine weiteren Modpacks – entfernen Sie den Autorfilter.",
-    "modpacksCatalogEmpty": "{{source}} hat keine Modpacks geliefert. Versuchen Sie es in einer Minute erneut.",
+    "modpacksCatalogEmpty": "{{source}} hat keine Modpacks geliefert – versuchen Sie es in einer Minute erneut.",
     "vanilla": "Ohne Mods",
     "findVersion": "Version suchen",
     "loaderVersionOf": "{{loader}}-Version",
@@ -6271,7 +6271,7 @@
     "notFoundFiltersHint": "Keine Pakete passen zu den gewählten Filtern.",
     "resetFilters": "Filter zurücksetzen",
     "loadFailedTitle": "Der Katalog wurde nicht geladen",
-    "loadFailed": "Der Grubie-Server hat nicht geantwortet. Versuchen Sie es erneut.",
+    "loadFailed": "Der Grubie-Server antwortet nicht – versuchen Sie es erneut.",
     "loadMoreFailed": "Die nächste Seite konnte nicht geladen werden"
   },
   "loaderUpdate": {
@@ -6453,7 +6453,7 @@
       "failedDescription": "Alles ist geblieben, wo es war, und der Launcher nutzt es weiter.",
       "continue": "Weiter",
       "missingTitle": "Der Datenordner ist nicht verfügbar",
-      "missingDescription": "Wenn er auf einem getrennten Laufwerk liegt, schließen Sie es an und drücken Sie „Erneut versuchen“. Wenn Sie die Daten selbst verschoben haben, geben Sie den neuen Ordner an.",
+      "missingDescription": "Schließen Sie das Laufwerk an und klicken Sie auf „Erneut versuchen“, oder geben Sie den Ordner an, wenn Sie die Daten selbst verschoben haben.",
       "useDefault": "Mit dem Standardordner starten",
       "quit": "Beenden",
       "pick": "Ordner wählen…",
@@ -6477,7 +6477,7 @@
       "noData": "Dieser Ordner enthält keine Daten von Grubie Launcher.",
       "stillMissing": "Der Ordner ist weiterhin nicht verfügbar.",
       "busy": "Verschieben ist nicht möglich, solange ein Spiel oder Server läuft oder eine Installation im Gange ist.",
-      "stale": "Der Ordner hat sich während der Bestätigung geändert. Bitte wählen Sie ihn erneut.",
+      "stale": "Der Ordner hat sich geändert – wählen Sie ihn erneut.",
       "failed": "Der Datenordner konnte nicht geändert werden."
     },
     "dedupeOffer": {
@@ -6510,17 +6510,17 @@
       "journal": "Launcher-Journal der letzten 3 Tage: Starts, Installationen, Anfragen, Fehler",
       "system": "System: Betriebssystem, Speicher, freier Speicherplatz",
       "settings": "Launcher-Einstellungen",
-      "accounts": "Konten: Typ und Spielername, ohne Passwörter oder Tokens",
+      "accounts": "Konten: Typ und Spielername, ohne Passwörter oder Anmeldedaten",
       "instances": "Instanzen und die Mod-Liste der gewählten",
       "gameLogs": "Spielausgabe, Logs und Absturzberichte der gewählten Instanz",
       "connectivity": "Ergebnisse der Verbindungsprüfung"
     },
-    "privacy": "Passwörter und Tokens werden entfernt. Der Bericht wird 30 Tage aufbewahrt, und nur die Entwickler können ihn öffnen.",
+    "privacy": "Der Bericht enthält keine Passwörter oder Anmeldedaten, bleibt 30 Tage gespeichert und nur die Entwickler sehen ihn.",
     "preparing": "Journal wird gesammelt…",
     "preparingHint": "Die Verbindung zu den Diensten wird geprüft, das dauert bis zu 20 Sekunden",
     "sending": "Bericht wird hochgeladen ({{size}})…",
     "codeLabel": "Berichtscode",
-    "codeHint": "Senden Sie diesen Code an den Support auf Discord oder an den Administrator. Der Bericht wird bis {{date}} aufbewahrt.",
+    "codeHint": "Geben Sie den Code bis {{date}} an den Support auf Discord oder an den Administrator weiter.",
     "copyCode": "Code kopieren",
     "close": "Fertig",
     "send": "Bericht senden",
@@ -6530,12 +6530,12 @@
     "saveHint": "Wenn das Hochladen weiterhin fehlschlägt, speichern Sie den Bericht in einer Datei und hängen Sie sie an Ihre Nachricht an den Support an.",
     "openAction": "Bericht für den Support",
     "failed": {
-      "prepare": "Bericht nicht erstellt. Erneut versuchen oder den Journal-Ordner unter Einstellungen → Launcher öffnen.",
-      "expired": "Der gesammelte Bericht ist veraltet. Sammeln Sie ihn erneut.",
-      "network": "Der Grubie-Server antwortet nicht. Prüfen Sie Ihre Verbindung oder speichern Sie den Bericht in einer Datei.",
-      "rateLimited": "Zu viele Berichte in kurzer Zeit. Warten Sie ein paar Minuten und versuchen Sie es erneut.",
-      "tooLarge": "Der Bericht ist zu groß für den Server. Speichern Sie ihn stattdessen in einer Datei.",
-      "rejected": "Der Server hat den Bericht nicht angenommen. Speichern Sie ihn in einer Datei und senden Sie sie an den Support."
+      "prepare": "Bericht nicht erstellt – versuchen Sie es erneut oder öffnen Sie den Journal-Ordner unter Einstellungen → Launcher.",
+      "expired": "Der Bericht ist veraltet – sammeln Sie ihn erneut.",
+      "network": "Der Grubie-Server antwortet nicht – prüfen Sie Ihre Verbindung oder speichern Sie den Bericht in einer Datei.",
+      "rateLimited": "Zu viele Berichte hintereinander – warten Sie ein paar Minuten.",
+      "tooLarge": "Der Bericht ist zu groß für den Grubie-Server – speichern Sie ihn in einer Datei.",
+      "rejected": "Der Grubie-Server hat den Bericht nicht angenommen – speichern Sie ihn in einer Datei und senden Sie sie an den Support."
     },
     "saveFailed": "Der Bericht konnte nicht als Datei gespeichert werden"
   },
@@ -6601,7 +6601,7 @@
     "loading": "Spieltexturen werden gelesen…",
     "source": "Texturen von Minecraft {{version}}",
     "noGame": "Keine Spieltexturen",
-    "noGameHint": "Logos stammen aus den Spieldateien. Installieren Sie eine beliebige Minecraft-Version, dann erscheinen sie hier.",
+    "noGameHint": "Installieren Sie eine beliebige Minecraft-Version, dann erscheinen die Logos hier.",
     "placeholder": "Zeigen Sie auf ein Bild oder würfeln Sie",
     "random": "Zufall",
     "randomHint": "Würfeln: ein zufälliges Bild und ein zufälliger Hintergrund",
@@ -6735,7 +6735,7 @@
     "title": "Streamer-Modus ist an",
     "reasonManual": "Manuell eingeschaltet.",
     "reasonAuto": "Automatisch eingeschaltet, weil {{app}} läuft.",
-    "hides": "Serveradressen, Welt-Startwerte, Freundes- und Einladungscodes, Modpack-Links, Vorschauen privater Nachrichten und Ihr Benutzername in Ordnerpfaden sind verborgen. Kopier-Schaltflächen kopieren weiterhin den echten Wert.",
+    "hides": "Adressen, Startwerte, Codes, Links und private Nachrichten sind verborgen, kopiert werden aber die echten Werte.",
     "turnOff": "Ausschalten",
     "settings": "Einstellungen",
     "commandOn": "Streamer-Modus einschalten",
@@ -6803,13 +6803,13 @@
       "name": "Halloween",
       "title": "Halloween bei Grubie",
       "peakTitle": "Fröhliches Halloween!",
-      "description": "Fledermäuse, Kürbisse und Spinnweben bis {{end}}. Klicken Sie auf den Kürbis, um weitere Fledermäuse aufzuscheuchen."
+      "description": "Fledermäuse, Kürbisse und Spinnweben bis {{end}} – klicken Sie auf den Kürbis, um mehr Fledermäuse aufzuscheuchen."
     },
     "winter": {
       "name": "Neujahr",
       "title": "Neujahr in Grubie",
       "peakTitle": "Frohes neues Jahr!",
-      "description": "Schnee und ein Festbaum bis {{end}}. Frohe Feiertage!"
+      "description": "Schnee und ein festlicher Baum bis {{end}}."
     }
   },
   "crashFix": {
@@ -6921,7 +6921,7 @@
       "foreground": "Text",
       "accent": "Akzent",
       "picture": "Hintergrundbild",
-      "pictureDescription": "PNG, JPG oder WEBP. Das Bild bleibt auf diesem Computer",
+      "pictureDescription": "PNG, JPG oder WEBP – das Bild bleibt nur auf diesem Computer",
       "pick": "Bild wählen",
       "change": "Ersetzen",
       "remove": "Entfernen",
@@ -6974,7 +6974,7 @@
       "pasteCode": "Code einfügen",
       "dropHint": "oder eine .grubietheme-Datei ins Fenster ziehen",
       "pasteTitle": "Design-Code einfügen",
-      "pasteDescription": "Ein Code überträgt die Farben des Designs. Das Hintergrundbild geht so nicht – dafür braucht es eine Design-Datei",
+      "pasteDescription": "Ein Code überträgt nur die Farben, das Hintergrundbild kommt per Design-Datei",
       "add": "Design hinzufügen",
       "imported": "Design „{{name}}“ hinzugefügt",
       "exported": "Design „{{name}}“ als Datei gespeichert",
@@ -6982,13 +6982,13 @@
       "badFile": "Das ist keine Grubie-Design-Datei oder sie ist beschädigt",
       "badCode": "Design-Code nicht erkannt",
       "unreadable": "Das Design hat die Lesbarkeitsprüfung nicht bestanden: Mit diesen Farben ist Text nicht lesbar",
-      "codeNoPicture": "Das Hintergrundbild ist nicht im Code. Speichern Sie das Design als Datei, um es zu teilen"
+      "codeNoPicture": "Das Hintergrundbild ist nicht im Code – speichern Sie das Design als Datei"
     },
     "gallery": {
       "tab": "Galerie",
       "publish": "In der Galerie veröffentlichen",
       "publishTitle": "„{{name}}“ veröffentlichen?",
-      "publishBody": "Das Design geht zur Prüfung an einen Moderator. Nach der Freigabe sehen es alle in der Galerie des Launchers und auf der Website – mit Ihrem Nicknamen als Autor.",
+      "publishBody": "Nach der Prüfung durch einen Moderator sehen es alle in der Galerie und auf der Website – mit Ihrem Nicknamen als Autor.",
       "publishPicture": "Das Hintergrundbild wird auf 1920×1080 komprimiert.",
       "publishAction": "Veröffentlichen",
       "signIn": "Melden Sie sich an, um Designs in der Galerie zu veröffentlichen",
@@ -7008,10 +7008,10 @@
       "emptyHint": "Erstellen Sie Ihr eigenes Design und veröffentlichen Sie es über das Menü „…“ auf seiner Karte",
       "mine": "Meine Veröffentlichungen",
       "unpublish": "Aus der Galerie entfernen",
-      "unpublishConfirm": "„{{name}}“ verschwindet aus der Galerie. Wer es schon installiert hat, behält es.",
+      "unpublishConfirm": "„{{name}}“ verschwindet aus der Galerie, bleibt aber bei allen, die es schon installiert haben.",
       "unpublished": "„{{name}}“ aus der Galerie entfernt",
       "installTitle": "Design „{{name}}“ installieren?",
-      "installBy": "Von {{author}}. Das Design kommt zu Ihren Designs und wird sofort aktiviert.",
+      "installBy": "Das Design von {{author}} kommt zu Ihren Designs und wird sofort aktiviert.",
       "installHint": "Das Design kommt zu Ihren Designs und wird sofort aktiviert.",
       "mode": {
         "all": "Alle",
@@ -7033,13 +7033,13 @@
         "duplicateRejected": "Dieses Design wurde bereits abgelehnt – der Grund steht unten",
         "publish_banned": "Das Veröffentlichen in der Galerie ist für Ihr Konto gesperrt",
         "unreadable": "Das Design hat die Lesbarkeitsprüfung nicht bestanden: Mit diesen Farben ist Text nicht lesbar",
-        "pending_limit": "Sie haben schon 5 Designs in Prüfung. Warten Sie auf eine Entscheidung",
+        "pending_limit": "Sie haben schon 5 Designs in Prüfung – warten Sie auf eine Entscheidung",
         "name_required": "Das Design braucht einen Namen",
-        "offline": "Der Grubie-Server antwortet nicht. Prüfen Sie die Internetverbindung und versuchen Sie es erneut",
-        "failed": "Das Design konnte nicht veröffentlicht werden. Bitte später erneut versuchen",
+        "offline": "Der Grubie-Server antwortet nicht – prüfen Sie die Internetverbindung",
+        "failed": "Das Design konnte nicht veröffentlicht werden",
         "install": "Das Design konnte nicht aus der Galerie installiert werden",
         "unpublish": "Das Design konnte nicht aus der Galerie entfernt werden",
-        "load": "Die Galerie wurde nicht geladen. Prüfen Sie die Internetverbindung",
+        "load": "Die Design-Galerie wurde nicht geladen",
         "notFound": "Design nicht gefunden: Vielleicht hat der Autor es entfernt",
         "mineFailed": "Der Grubie-Server hat Ihre Veröffentlichungen nicht geliefert",
         "loadFailed": "Der Grubie-Server antwortet nicht — die Design-Galerie wurde nicht geladen",
@@ -7050,7 +7050,7 @@
       "installing": "Wird installiert…"
     },
     "deleted": "Design „{{name}}“ gelöscht",
-    "unsavedHint": "Das Design „{{name}}“ ist nicht gespeichert. Wenn Sie gehen, gehen die Änderungen verloren."
+    "unsavedHint": "Nicht gespeicherte Änderungen an „{{name}}“ gehen verloren."
   },
   "launchSettings": {
     "gpu": {
@@ -7144,7 +7144,7 @@
     }
   },
   "diskRoom": {
-    "description": "Nicht genug Speicherplatz auf {{drive}}: {{needed}} benötigt, {{free}} frei. Geben Sie Speicher frei oder verschieben Sie den Datenordner des Launchers in den Einstellungen."
+    "description": "{{needed}} benötigt, auf {{drive}} sind {{free}} frei – geben Sie Speicher frei oder wechseln Sie den Datenordner."
   },
   "serverAdmin": {
     "actionFailed": "Der Server hat die Aktion nicht ausgeführt",
@@ -7264,7 +7264,7 @@
     "emptyTitle": "Keine anderen Launcher gefunden",
     "emptyDescription": "Liegt Ihr Launcher woanders, wählen Sie seinen Ordner.",
     "shared": "Gemeinsamer Ordner",
-    "sharedHint": "Mods, Welten und Einstellungen liegen im gemeinsamen Ordner .minecraft mit anderen Versionen.",
+    "sharedHint": "Mods, Welten und Einstellungen liegen in .minecraft zusammen mit anderen Versionen",
     "imported": "Bereits übernommen",
     "partsTitle": "Übernehmen",
     "parts": {
@@ -7273,9 +7273,9 @@
       "worlds": "Welten",
       "screenshots": "Screenshots",
       "packs": "Ressourcenpakete und Shader",
-      "memory": "Arbeitsspeicher und JVM"
+      "memory": "Speicher und Java-Argumente"
     },
-    "partsHint": "Mods werden auf Modrinth und CurseForge erkannt und aktualisiert. Der Rest wird lokal übernommen.",
+    "partsHint": "Mods von Modrinth und CurseForge erhalten Updates, der Rest kommt als Dateien",
     "counts": {
       "mods_one": "{{count}} Mod",
       "mods_other": "{{count}} Mods",
@@ -7330,7 +7330,7 @@
     },
     "offer": {
       "title": "Instanzen aus anderen Launchern gefunden",
-      "description": "Wir übernehmen Mods, Welten, Screenshots und Speichereinstellungen. Im alten Launcher ändert sich nichts.",
+      "description": "Wir kopieren Mods, Welten, Screenshots und Speichereinstellungen – der alte Launcher bleibt unverändert.",
       "count_one": "{{count}} Instanz",
       "count_other": "{{count}} Instanzen",
       "more_one": "und {{count}} weitere Instanz",
@@ -7345,13 +7345,13 @@
     "loadingTitle": "Link wird geöffnet…",
     "description": "Version und Abhängigkeiten werden automatisch gewählt.",
     "notFound": "Link konnte nicht geöffnet werden",
-    "notFoundHint": "Modrinth oder CurseForge hat nicht geantwortet, oder unter dem Link gibt es nichts. Versuche es später erneut.",
+    "notFoundHint": "Modrinth oder CurseForge hat nicht geantwortet, oder unter dem Link gibt es nichts – versuchen Sie es später erneut.",
     "noInstances": "Noch keine Instanzen, die du ändern kannst",
     "createInstance": "Neue Instanz",
     "installed": "„{{title}}“ in „{{instance}}“ installiert",
     "withDependencies": "Mit Abhängigkeiten: {{count}}",
     "openInstance": "Instanz öffnen",
-    "blocked": "Der Autor erlaubt keine Downloads über Launcher. Öffne die Instanz und füge die Datei manuell hinzu.",
+    "blocked": "Der Autor sperrt Downloads über Launcher – fügen Sie die Datei manuell zur Instanz hinzu",
     "alreadyThere": "Installiert",
     "running": "Spiel läuft",
     "noVersion": "Keine passende Version",
