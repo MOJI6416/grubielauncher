@@ -7811,9 +7811,6 @@
       "disableExtras": "Überzählige Kopien ausschalten und beenden"
     },
     "entry": {
-      "library": "Verursacher-Mod finden",
-      "selection": "Verursacher finden",
-      "selectionHint": "Den Verursacher nur unter den ausgewählten Mods suchen – die übrigen bleiben an",
       "crash": "Verursacher-Mod finden"
     }
   },

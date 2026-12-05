@@ -7908,9 +7908,6 @@
       "disableExtras": "Désactiver les copies en trop et quitter"
     },
     "entry": {
-      "library": "Trouver le mod coupable",
-      "selection": "Trouver le coupable",
-      "selectionHint": "Chercher le coupable uniquement parmi les mods sélectionnés — les autres restent activés",
       "crash": "Trouver le mod coupable"
     }
   },

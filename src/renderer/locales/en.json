@@ -7811,9 +7811,6 @@
       "disableExtras": "Switch extra copies off and leave"
     },
     "entry": {
-      "library": "Find the culprit mod",
-      "selection": "Find the culprit",
-      "selectionHint": "Look for the culprit only among the selected mods — the rest stay on",
       "crash": "Find the culprit mod"
     }
   },

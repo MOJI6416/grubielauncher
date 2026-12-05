@@ -7811,9 +7811,6 @@
       "disableExtras": "Fazla kopyaları kapat ve çık"
     },
     "entry": {
-      "library": "Suçlu modu bul",
-      "selection": "Suçluyu bul",
-      "selectionHint": "Suçluyu yalnızca seçili modlar arasında ara — diğerleri açık kalır",
       "crash": "Suçlu modu bul"
     }
   },

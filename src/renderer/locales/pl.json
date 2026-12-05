@@ -8002,9 +8002,6 @@
       "disableExtras": "Wyłącz zbędne kopie i wyjdź"
     },
     "entry": {
-      "library": "Znajdź mod-winowajcę",
-      "selection": "Szukaj winowajcy",
-      "selectionHint": "Szukaj winowajcy tylko wśród zaznaczonych modów — pozostałe zostaną włączone",
       "crash": "Znajdź mod-winowajcę"
     }
   },

@@ -60,8 +60,8 @@
     "multiSentence": 0
   },
   "bisect": {
-    "chars": 3839,
-    "explanatory": 5,
+    "chars": 3726,
+    "explanatory": 4,
     "long": 15,
     "multiSentence": 18
   },
@@ -708,8 +708,8 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 196468,
-    "explanatory": 836,
+    "chars": 196355,
+    "explanatory": 835,
     "long": 324,
     "multiSentence": 477
   }

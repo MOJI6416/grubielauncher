@@ -7904,9 +7904,6 @@
       "disableExtras": "Desactivar las copias sobrantes y salir"
     },
     "entry": {
-      "library": "Buscar el mod culpable",
-      "selection": "Buscar al culpable",
-      "selectionHint": "Buscar al culpable solo entre los mods seleccionados; los demás seguirán activados",
       "crash": "Buscar el mod culpable"
     }
   },
