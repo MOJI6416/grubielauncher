@@ -9,7 +9,7 @@ import {
   Mic,
   Square,
   Volume2,
-} from "lucide-react";
+} from "@/components/icons";
 import { settingsAtom } from "@renderer/stores/atoms";
 import { applySavedAudioOutput } from "@renderer/utilities/voiceDevices";
 import { Hint } from "@renderer/components/Hint";

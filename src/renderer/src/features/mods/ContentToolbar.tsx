@@ -14,7 +14,7 @@ import {
   SquareSplitHorizontal,
   Search,
   SlidersHorizontal,
-} from "lucide-react";
+} from "@/components/icons";
 import { ProjectType, Provider } from "@/types/ModManager";
 import { IVersion } from "@/types/IVersion";
 import { Loader } from "@/types/Loader";

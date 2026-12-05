@@ -9,8 +9,8 @@ import {
   RotateCcw,
   ShieldCheck,
   Undo2,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { getLoaderInfo } from "@renderer/components/Loaders";
@@ -29,7 +29,7 @@ import type { ModpackPanelProps } from "./ModpackPanel";
 import { useModpackUpdateFlow } from "./useModpackUpdateFlow";
 import { RollbackFiles } from "./RollbackFiles";
 
-function HowRow({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
+function HowRow({ icon: Icon, text }: { icon: IconComponent; text: string }) {
   return (
     <li className="flex items-start gap-2.5 px-3.5 py-2 text-xs leading-snug">
       <Icon className="mt-px size-3.5 shrink-0 text-faint" />

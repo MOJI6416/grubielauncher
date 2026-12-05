@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Copy, SquareTerminal } from "lucide-react";
+import { Copy, SquareTerminal } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { IArguments } from "@/types/IArguments";
 import { buildMemoryArguments } from "@/shared/jvmDefaults";

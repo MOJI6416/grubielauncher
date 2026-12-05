@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
-import { Download, Info, Plus, TriangleAlert } from "lucide-react";
+import { Download, Info, Plus, TriangleAlert } from "@/components/icons";
 import {
   Select,
   SelectContent,

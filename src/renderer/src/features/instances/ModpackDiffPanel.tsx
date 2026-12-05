@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, Minus, Plus } from "lucide-react";
+import { ArrowUpRight, Minus, Plus } from "@/components/icons";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import {

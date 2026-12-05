@@ -1,6 +1,6 @@
 import { Children, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ChevronRight, Lock, RotateCcw } from "lucide-react";
+import { ChevronLeft, ChevronRight, Lock, RotateCcw } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { Hint } from "@renderer/components/Hint";

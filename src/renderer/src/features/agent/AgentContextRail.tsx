@@ -8,7 +8,7 @@ import {
   ShieldCheck,
   Trash2,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";

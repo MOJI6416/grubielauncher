@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, LayoutTemplate, RotateCcw, SlidersHorizontal, Undo2 } from "lucide-react";
+import { Check, LayoutTemplate, RotateCcw, SlidersHorizontal, Undo2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { navigate } from "@renderer/navigation/navigate";

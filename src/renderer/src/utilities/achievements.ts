@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { IconComponent } from "@/components/icons";
 import {
   BedDouble,
   Bug,
@@ -49,7 +49,7 @@ import {
   PaintBucket,
   Award,
   Brush,
-} from "lucide-react";
+} from "@/components/icons";
 import { IAchievementStats } from "@/types/Achievements";
 
 export type AchievementCategory =
@@ -81,7 +81,7 @@ export interface IAchievementDef {
   points: number;
   unit?: MetricUnit;
   granted?: boolean;
-  icon: LucideIcon;
+  icon: IconComponent;
 }
 
 export interface IAchievementProgress {
@@ -102,7 +102,7 @@ export const CATEGORY_ORDER: AchievementCategory[] = [
   "community",
 ];
 
-export const CATEGORY_ICON: Record<AchievementCategory, LucideIcon> = {
+export const CATEGORY_ICON: Record<AchievementCategory, IconComponent> = {
   exploration: Compass,
   mining: Pickaxe,
   combat: Swords,

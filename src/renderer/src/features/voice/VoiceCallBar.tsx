@@ -12,7 +12,7 @@ import {
   PhoneOff,
   Settings2,
   UserPlus,
-} from "lucide-react";
+} from "@/components/icons";
 import { AccountHead } from "@renderer/features/accounts/AccountHead";
 import { useFaceLookup } from "@renderer/features/accounts/faceDirectory";
 import { Hint } from "@renderer/components/Hint";

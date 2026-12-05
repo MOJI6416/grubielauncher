@@ -15,8 +15,8 @@ import {
   TriangleAlert,
   Undo2,
   X,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import type { LoaderVersion } from "@/types/VersionsService";
 import type { LoaderRequirementsScan } from "@/shared/loaderCompat";
 import { Button } from "@/components/ui/button";
@@ -56,7 +56,7 @@ function Note({
   tone,
   children,
 }: {
-  icon: LucideIcon;
+  icon: IconComponent;
   tone?: "warning";
   children: ReactNode;
 }) {

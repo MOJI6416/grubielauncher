@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { SquareTerminal } from "lucide-react";
+import { SquareTerminal } from "@/components/icons";
 import {
   Dialog,
   DialogContent,

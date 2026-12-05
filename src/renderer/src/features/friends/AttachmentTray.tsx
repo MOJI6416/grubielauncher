@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Loader2, X } from "lucide-react";
+import { Loader2, X } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import { formatBytes } from "@renderer/utilities/file";

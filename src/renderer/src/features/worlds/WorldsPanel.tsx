@@ -21,7 +21,7 @@ import {
   Search,
   Skull,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import { IWorld } from "@/types/World";
 import { ILocalProject, IProject, ProjectType } from "@/types/ModManager";
 import { ISchematicFile } from "@/types/Schematic";

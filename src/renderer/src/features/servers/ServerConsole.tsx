@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { ChevronRight, Copy, Terminal } from "lucide-react";
+import { ChevronRight, Copy, Terminal } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { Input } from "@/components/ui/input";

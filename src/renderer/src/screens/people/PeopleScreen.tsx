@@ -9,7 +9,7 @@ import {
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Inbox, MessagesSquare, Radio, Users } from "lucide-react";
+import { Inbox, MessagesSquare, Radio, Users } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {

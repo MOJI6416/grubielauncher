@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Download, Loader2, Package } from "lucide-react";
+import { Download, Loader2, Package } from "@/components/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { IProject, ProjectType, Provider } from "@/types/ModManager";

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ClipboardPaste, Loader2 } from "lucide-react";
+import { ClipboardPaste, Loader2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

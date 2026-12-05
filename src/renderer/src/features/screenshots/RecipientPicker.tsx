@@ -1,7 +1,7 @@
 import { type ReactNode, useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Search, Users } from "lucide-react";
+import { Search, Users } from "@/components/icons";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";

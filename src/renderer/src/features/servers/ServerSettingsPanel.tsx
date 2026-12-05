@@ -19,7 +19,7 @@ import {
   Save,
   Shield,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   SAVED_FLASH_MS,
   useRecentFlag,

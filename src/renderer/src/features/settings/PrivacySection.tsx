@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FolderOpen, MonitorPlay } from "lucide-react";
+import { FolderOpen, MonitorPlay } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { Switch } from "@/components/ui/switch";

@@ -6,7 +6,7 @@ import {
   History,
   MessageCircle,
   Wrench,
-} from "lucide-react";
+} from "@/components/icons";
 import { useTranslation } from "react-i18next";
 import { ILauncherReleaseNote } from "@/types/LauncherRelease";
 import { Button } from "@/components/ui/button";

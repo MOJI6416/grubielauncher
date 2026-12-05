@@ -7,7 +7,7 @@ import {
   Play,
   Skull,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { IWorld } from "@/types/World";
 import { ILocalProject } from "@/types/ModManager";
 import { Version } from "@renderer/classes/Version";

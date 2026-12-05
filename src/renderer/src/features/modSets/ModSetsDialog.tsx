@@ -9,7 +9,7 @@ import {
   Plus,
   Star,
   Trash2,
-} from "lucide-react";
+} from "@/components/icons";
 import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Hint } from "@renderer/components/Hint";

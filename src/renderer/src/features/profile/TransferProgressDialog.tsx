@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "@/components/icons";
 import type { ILocalAccount } from "@/types/Account";
 import type { IUser } from "@/types/IUser";
 import type { ProgressTransferResult } from "@/types/ProgressTransfer";

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Layers, Loader2 } from "lucide-react";
+import { Layers, Loader2 } from "@/components/icons";
 import type { Loader } from "@/types/Loader";
 import type { ILocalProject } from "@/types/ModManager";
 import {

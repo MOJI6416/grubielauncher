@@ -11,7 +11,7 @@ import {
   Mic,
   Speaker,
   Waves,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";

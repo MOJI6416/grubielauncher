@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, Newspaper, X } from "lucide-react";
+import { ArrowUpRight, Newspaper, X } from "@/components/icons";
 import { ISponsoredNewsAd } from "@/types/News";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

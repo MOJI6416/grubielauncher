@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { Copy, Search } from "lucide-react";
+import { Copy, Search } from "@/components/icons";
 import type { BlockInfo, ISchematicBlock } from "@/types/Schematic";
 import { stackSizeOf } from "@/shared/blockState";
 import { DEFAULT_TINT, paintForBlock, resolvePaint } from "@/shared/blockColors";

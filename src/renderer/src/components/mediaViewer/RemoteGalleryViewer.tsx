@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Copy, Download, ExternalLink } from "lucide-react";
+import { Copy, Download, ExternalLink } from "@/components/icons";
 import {
   copyRemoteImage,
   remoteImageName,

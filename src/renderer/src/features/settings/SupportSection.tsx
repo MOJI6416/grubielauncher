@@ -9,7 +9,7 @@ import {
   LifeBuoy,
   TriangleAlert,
   Wifi,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { STATUS_URL } from "@/shared/config";

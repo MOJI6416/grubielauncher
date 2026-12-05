@@ -1,5 +1,5 @@
-import type { LucideIcon } from "lucide-react";
-import { Trophy } from "lucide-react";
+import type { IconComponent } from "@/components/icons";
+import { Trophy } from "@/components/icons";
 import type { AchievementDifficulty } from "@renderer/utilities/achievements";
 import { getAchievementDef } from "@renderer/utilities/achievements";
 
@@ -17,6 +17,6 @@ export const DIFFICULTY_TILE: Record<AchievementDifficulty, string> = {
   legendary: "border-chart-4/40 bg-chart-4/10 text-chart-4",
 };
 
-export function achievementIcon(id: string): LucideIcon {
+export function achievementIcon(id: string): IconComponent {
   return getAchievementDef(id)?.icon ?? Trophy;
 }

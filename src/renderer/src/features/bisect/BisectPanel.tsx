@@ -15,8 +15,8 @@ import {
   SquareSplitHorizontal,
   TriangleAlert,
   Undo2,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
@@ -72,7 +72,7 @@ interface SetupData {
   conflicts: ModIdConflict[];
 }
 
-function HowRow({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
+function HowRow({ icon: Icon, text }: { icon: IconComponent; text: string }) {
   return (
     <li className="flex items-start gap-2.5 px-3.5 py-2 text-xs leading-snug">
       <Icon className="mt-px size-3.5 shrink-0 text-faint" />

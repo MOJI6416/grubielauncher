@@ -10,7 +10,7 @@ import {
   RotateCcw,
   Settings2,
   Sparkles,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Hint } from "@renderer/components/Hint";

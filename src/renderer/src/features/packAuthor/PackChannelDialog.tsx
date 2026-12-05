@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Loader2, Megaphone, Send, Trash2 } from "lucide-react";
+import { Loader2, Megaphone, Send, Trash2 } from "@/components/icons";
 import type { IModpackAnnouncement, IModpackChannel } from "@/types/Backend";
 import { Button } from "@/components/ui/button";
 import {

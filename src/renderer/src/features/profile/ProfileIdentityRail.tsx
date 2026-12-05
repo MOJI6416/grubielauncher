@@ -18,7 +18,7 @@ import {
   UserPlus,
   UserRoundCheck,
   UsersRound,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";

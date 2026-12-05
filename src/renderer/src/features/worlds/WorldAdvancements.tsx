@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Flag } from "lucide-react";
+import { Flag } from "@/components/icons";
 import { IWorld, IWorldAdvancementGroup, IWorldAdvancements } from "@/types/World";
 import { ILocalProject } from "@/types/ModManager";
 import { Hint } from "@renderer/components/Hint";

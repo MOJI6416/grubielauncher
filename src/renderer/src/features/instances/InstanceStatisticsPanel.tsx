@@ -19,8 +19,8 @@ import {
   TrendingUp,
   TriangleAlert,
   Users,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import { IVersionSession, IVersionStatistics } from "@/types/VersionStatistics";
 import { IWorldStatsAggregate } from "@/types/World";
 import { Version } from "@renderer/classes/Version";
@@ -308,7 +308,7 @@ export function InstanceStatisticsPanel({
     0,
   );
 
-  const facts: { icon: LucideIcon; label: string; value: string }[] = [
+  const facts: { icon: IconComponent; label: string; value: string }[] = [
     {
       icon: Clock,
       label: t("versionStatistics.playTime"),

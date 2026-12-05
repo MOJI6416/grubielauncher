@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useState } from "react";
-import { Package } from "lucide-react";
+import { Package } from "@/components/icons";
 
 export function ProjectIcon({
   src,

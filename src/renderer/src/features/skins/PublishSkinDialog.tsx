@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Globe, Loader2 } from "lucide-react";
+import { Globe, Loader2 } from "@/components/icons";
 import { ICape, ISkinEntry } from "@/types/SkinManager";
 import { Button } from "@/components/ui/button";
 import {

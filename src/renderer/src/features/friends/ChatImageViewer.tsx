@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Copy, Download, ExternalLink, MessageSquareText } from "lucide-react";
+import { Copy, Download, ExternalLink, MessageSquareText } from "@/components/icons";
 import {
   MediaViewer,
   MediaViewerAction,

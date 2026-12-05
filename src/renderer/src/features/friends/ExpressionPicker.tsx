@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { Smile } from "lucide-react";
+import { Smile } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Popover,

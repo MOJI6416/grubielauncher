@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type DragEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { GripVertical } from "lucide-react";
+import { GripVertical } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import { placeNav, type NavSlot } from "./layout";

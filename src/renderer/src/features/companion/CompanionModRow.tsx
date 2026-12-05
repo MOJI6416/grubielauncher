@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ExternalLink, Puzzle } from "lucide-react";
+import { ExternalLink, Puzzle } from "@/components/icons";
 import type { CompanionSupport } from "@/shared/companion";
 import { buildCompanionUrl } from "@/shared/siteLinks";
 import { Button } from "@/components/ui/button";

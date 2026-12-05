@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import type { ModpackDownloadStage } from "./downloadModpack";

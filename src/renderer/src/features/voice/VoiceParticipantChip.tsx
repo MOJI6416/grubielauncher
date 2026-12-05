@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { MicOff, UserX, Volume2, VolumeX } from "lucide-react";
+import { MicOff, UserX, Volume2, VolumeX } from "@/components/icons";
 import {
   AccountHead,
   type HeadFace,

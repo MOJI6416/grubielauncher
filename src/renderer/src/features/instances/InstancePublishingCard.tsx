@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CloudCog, CloudDownload, Loader2, ServerCog, Share2 } from "lucide-react";
+import { CloudCog, CloudDownload, Loader2, ServerCog, Share2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { SectionCard } from "./SectionCard";

@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { toast } from "sonner";
-import { FilePlus2 } from "lucide-react";
+import { FilePlus2 } from "@/components/icons";
 import {
   DependencyType,
   IAddedLocalProject,

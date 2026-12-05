@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Check, ChevronRight, Minus } from "lucide-react";
+import { Check, ChevronRight, Minus } from "@/components/icons";
 import type { AccountType } from "@/types/Account";
 import { Hint } from "@renderer/components/Hint";
 import { ProviderIcon, providerName } from "./ProviderMark";

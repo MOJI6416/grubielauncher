@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { FolderSearch } from "lucide-react";
+import { FolderSearch } from "@/components/icons";
 import {
   Popover,
   PopoverContent,

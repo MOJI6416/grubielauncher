@@ -1,7 +1,7 @@
 import { RefObject, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { Heart, KeyRound, Loader2, Send, Square, Wrench } from "lucide-react";
+import { Heart, KeyRound, Loader2, Send, Square, Wrench } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { AgentBuiltinStatus, AiProviderProfile } from "@/types/Agent";

@@ -11,7 +11,7 @@ import {
   UserMinus,
   Volume,
   VolumeX,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   ContextMenuItem,
   ContextMenuSeparator,

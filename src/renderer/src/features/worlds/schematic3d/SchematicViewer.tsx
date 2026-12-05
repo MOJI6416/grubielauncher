@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Box, MousePointer2, RotateCcw, TriangleAlert } from "lucide-react";
+import { Box, MousePointer2, RotateCcw, TriangleAlert } from "@/components/icons";
 import type { BlockInfo, ISchematicFile } from "@/types/Schematic";
 import { blockBaseId, materialOf } from "@/shared/blockState";
 import { Button } from "@/components/ui/button";

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Gauge } from "lucide-react";
+import { Gauge } from "@/components/icons";
 import type { IVersionConf } from "@/types/IVersion";
 import {
   isOptiFineChoice,

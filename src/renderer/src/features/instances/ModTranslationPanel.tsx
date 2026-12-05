@@ -15,8 +15,8 @@ import {
   Sparkles,
   TriangleAlert,
   X,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -47,7 +47,7 @@ import {
 
 const api = window.api;
 
-const GROUPS: Array<{ id: ModTranslationGroup; icon: LucideIcon }> = [
+const GROUPS: Array<{ id: ModTranslationGroup; icon: IconComponent }> = [
   { id: "mods", icon: Blocks },
   { id: "packs", icon: Layers },
   { id: "books", icon: BookOpen },
@@ -56,7 +56,7 @@ const GROUPS: Array<{ id: ModTranslationGroup; icon: LucideIcon }> = [
 
 const GROUP_IDS = GROUPS.map((group) => group.id);
 
-const CHIP_ICONS: Record<TranslationChipId, LucideIcon> = {
+const CHIP_ICONS: Record<TranslationChipId, IconComponent> = {
   packs: Package,
   ai: Sparkles,
   queue: Clock3,

@@ -14,7 +14,7 @@ import {
   TriangleAlert,
   Users,
   Zap,
-} from "lucide-react";
+} from "@/components/icons";
 import { IServer } from "@/types/ServersList";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";

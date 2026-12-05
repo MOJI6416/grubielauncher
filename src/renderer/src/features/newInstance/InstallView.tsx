@@ -8,7 +8,7 @@ import {
   m,
 } from "motion/react";
 import { useReducedMotionPreference } from "@/lib/motionPreference";
-import { Check, Loader2, Pause, Play, X } from "lucide-react";
+import { Check, Loader2, Pause, Play, X } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";

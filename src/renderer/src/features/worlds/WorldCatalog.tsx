@@ -8,7 +8,7 @@ import {
   Search,
   TriangleAlert,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { IProject, ProjectType, Provider } from "@/types/ModManager";
 import { Version } from "@renderer/classes/Version";
 import { Button } from "@/components/ui/button";

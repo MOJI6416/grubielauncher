@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { getDefaultStore } from "jotai";
 import type { TFunction } from "i18next";
-import { Headphones, Loader2, MessageSquare, PhoneOff } from "lucide-react";
+import { Headphones, Loader2, MessageSquare, PhoneOff } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { IGroup } from "@/types/Voice";

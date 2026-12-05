@@ -1,7 +1,7 @@
 import { DragEvent, ReactNode } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { CopyPlus, Play } from "lucide-react";
+import { CopyPlus, Play } from "@/components/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Copy, ExternalLink, Loader2, TriangleAlert, X } from "lucide-react";
+import { Copy, ExternalLink, Loader2, TriangleAlert, X } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { ProviderIcon, providerName } from "./ProviderMark";

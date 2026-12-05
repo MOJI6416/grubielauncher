@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { CloudOff, ExternalLink } from "lucide-react";
+import { CloudOff, ExternalLink } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Empty,

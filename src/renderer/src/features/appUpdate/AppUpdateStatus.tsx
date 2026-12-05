@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowUpCircle, CircleCheck, Loader2, RefreshCw } from "lucide-react";
+import { ArrowUpCircle, CircleCheck, Loader2, RefreshCw } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import type { AppUpdateCheckResult } from "@/types/AppUpdate";
 import { cn } from "@/lib/utils";

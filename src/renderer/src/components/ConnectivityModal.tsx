@@ -10,7 +10,7 @@ import {
   RefreshCw,
   Wifi,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 
 import { Button } from "@/components/ui/button";
 import type { DownloadSource } from "@/types/Settings";

@@ -20,8 +20,8 @@ import {
   Sparkles,
   TriangleAlert,
   X,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -77,7 +77,7 @@ import {
 import { useSlidingIndicator } from "@renderer/utilities/useSlidingIndicator";
 import { SlidingIndicator } from "@renderer/components/SlidingIndicator";
 
-const SECTION_ICON: Record<SettingsSectionId, LucideIcon> = {
+const SECTION_ICON: Record<SettingsSectionId, IconComponent> = {
   game: Cpu,
   downloads: Download,
   interface: Palette,

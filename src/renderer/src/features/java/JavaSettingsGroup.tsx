@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Coffee, Loader2, Plus, RefreshCw, X } from "lucide-react";
+import { Coffee, Loader2, Plus, RefreshCw, X } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { versionsAtom } from "@renderer/stores/atoms";

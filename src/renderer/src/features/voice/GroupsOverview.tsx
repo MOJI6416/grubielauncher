@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { TFunction } from "i18next";
-import { Headphones, Users } from "lucide-react";
+import { Headphones, Users } from "@/components/icons";
 import {
   Empty,
   EmptyDescription,

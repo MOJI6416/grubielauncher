@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Check, Loader2, ShieldQuestion } from "lucide-react";
+import { Check, Loader2, ShieldQuestion } from "@/components/icons";
 import {
   accountAtom,
   accountsAtom,

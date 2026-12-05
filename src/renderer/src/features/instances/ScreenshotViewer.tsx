@@ -8,7 +8,7 @@ import {
   ImageUp,
   Send,
   Trash2,
-} from "lucide-react";
+} from "@/components/icons";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { removeWithUndo } from "@renderer/utilities/removeWithUndo";
 import {

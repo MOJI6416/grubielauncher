@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CloudDownload, PackageCheck, X } from "lucide-react";
+import { CloudDownload, PackageCheck, X } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { isEmptyDiff } from "@/shared/modpackDiff";
 import { getLoaderInfo } from "@renderer/components/Loaders";

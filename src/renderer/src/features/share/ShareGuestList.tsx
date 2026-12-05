@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Undo2, UserRound, UserX } from "lucide-react";
+import { Undo2, UserRound, UserX } from "@/components/icons";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";

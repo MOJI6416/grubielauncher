@@ -7,7 +7,7 @@ import {
   preventShiftTextSelection,
   readSelectionGesture,
 } from "@renderer/utilities/rangeSelection";
-import { ArrowRight, CircleAlert, FileBox } from "lucide-react";
+import { ArrowRight, CircleAlert, FileBox } from "@/components/icons";
 import { ILocalIdentifyMatch, Provider } from "@/types/ModManager";
 import {
   Dialog,

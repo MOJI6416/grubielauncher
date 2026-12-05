@@ -5,7 +5,7 @@ import {
   Loader2,
   ScanLine,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Version } from "@renderer/classes/Version";

@@ -18,7 +18,7 @@ import {
   Play,
   Settings as LSettings,
   Shirt,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   ContextMenu,
   ContextMenuContent,

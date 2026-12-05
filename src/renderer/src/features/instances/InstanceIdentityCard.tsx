@@ -10,7 +10,7 @@ import {
   Share2,
   Wand2,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PopoverAnchor, PopoverTrigger } from "@/components/ui/popover";

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ImageOff, ImagePlus, Trash2, Wand2 } from "lucide-react";
+import { ImageOff, ImagePlus, Trash2, Wand2 } from "@/components/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PopoverAnchor, PopoverTrigger } from "@/components/ui/popover";

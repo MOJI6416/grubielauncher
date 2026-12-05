@@ -8,7 +8,7 @@ import {
   Copy,
   ScrollText,
   Trash2,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   aiCrashesAtom,
   errorLogAtom,

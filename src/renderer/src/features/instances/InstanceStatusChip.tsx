@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CloudDownload, TriangleAlert } from "lucide-react";
+import { CloudDownload, TriangleAlert } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import { InstanceStatusKind } from "./instanceStatus";

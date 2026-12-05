@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { EyeOff } from "lucide-react";
+import { EyeOff } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import rpcLocales from "@/shared/rpcLocales.json";
 import { buildProfileUrl, buildRpcButtons } from "@/shared/siteLinks";

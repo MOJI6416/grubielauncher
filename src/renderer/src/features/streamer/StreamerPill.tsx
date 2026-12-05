@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { MonitorPlay, Settings } from "lucide-react";
+import { MonitorPlay, Settings } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Popover,

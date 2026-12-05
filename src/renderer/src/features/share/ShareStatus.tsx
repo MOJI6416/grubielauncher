@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 import { Hint } from "@renderer/components/Hint";
 import { cn } from "@/lib/utils";
 import type { ShareStep, ShareStepId, ShareTone } from "./shareModel";

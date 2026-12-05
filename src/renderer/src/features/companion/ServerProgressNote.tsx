@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Server } from "lucide-react";
+import { Server } from "@/components/icons";
 import { Hint } from "@renderer/components/Hint";
 import { useWorldStats } from "@renderer/features/profile/useProfileData";
 

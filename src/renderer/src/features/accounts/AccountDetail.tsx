@@ -11,7 +11,7 @@ import {
   Trash2,
   TriangleAlert,
   UserRound,
-} from "lucide-react";
+} from "@/components/icons";
 import type { AccountType, ILocalAccount } from "@/types/Account";
 import { Button } from "@/components/ui/button";
 import { LITTLESKIN_CLOSET_URL } from "@/shared/config";

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CircleAlert, Info, TriangleAlert } from "lucide-react";
+import { CircleAlert, Info, TriangleAlert } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Slider } from "@/components/ui/slider";
 import { memoryShortfall } from "@/shared/memoryCheck";

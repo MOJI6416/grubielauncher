@@ -10,7 +10,7 @@ import {
   MonitorDown,
   Pencil,
   Trash,
-} from "lucide-react";
+} from "@/components/icons";
 import { toast } from "sonner";
 import { IWorld } from "@/types/World";
 import { Version } from "@renderer/classes/Version";

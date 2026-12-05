@@ -1,7 +1,7 @@
 import { Dispatch, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { CircleCheck, Gauge, Loader2, RotateCw } from "lucide-react";
+import { CircleCheck, Gauge, Loader2, RotateCw } from "@/components/icons";
 import {
   forgeFit,
   optifineBuildsFor,

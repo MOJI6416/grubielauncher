@@ -7,7 +7,7 @@ import {
   Loader2,
   RotateCw,
   Wifi,
-} from "lucide-react";
+} from "@/components/icons";
 import { DownloaderFailuresInfo } from "@/types/Downloader";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";

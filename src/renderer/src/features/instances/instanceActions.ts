@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { IconComponent } from "@/components/icons";
 import {
   ArrowRightLeft,
   CircleUserRound,
@@ -16,7 +16,7 @@ import {
   SquareTerminal,
   Tag,
   Trash,
-} from "lucide-react";
+} from "@/components/icons";
 import { toast } from "sonner";
 import { getDefaultStore } from "jotai";
 import type { TFunction } from "i18next";
@@ -38,7 +38,7 @@ const api = window.api;
 export interface InstanceAction {
   id: string;
   label: string;
-  icon: LucideIcon;
+  icon: IconComponent;
   disabled?: boolean;
   destructive?: boolean;
   shortcut?: string;

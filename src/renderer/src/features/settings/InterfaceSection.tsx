@@ -4,7 +4,7 @@ import type { TFunction } from "i18next";
 import ReactCountryFlag from "react-country-flag";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
-import { Maximize2 } from "lucide-react";
+import { Maximize2 } from "@/components/icons";
 import { Slider } from "@/components/ui/slider";
 import {
   Select,

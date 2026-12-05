@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Check, Folder, Loader2, TriangleAlert, X } from "lucide-react";
+import { Check, Folder, Loader2, TriangleAlert, X } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";

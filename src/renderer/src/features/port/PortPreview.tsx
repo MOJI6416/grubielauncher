@@ -8,13 +8,13 @@ import {
   Library,
   PackageCheck,
   PackagePlus,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import { getLoaderInfo } from "@renderer/components/Loaders";
 import { type PortItem, type PortStatus, countPort } from "./portPlan";
 import { Hint } from "@renderer/components/Hint";
 
-const GROUPS: { status: PortStatus; icon: LucideIcon; tone: string }[] = [
+const GROUPS: { status: PortStatus; icon: IconComponent; tone: string }[] = [
   { status: "missing", icon: CircleAlert, tone: "text-destructive" },
   { status: "unchecked", icon: CircleHelp, tone: "text-warning" },
   { status: "localMod", icon: FileBox, tone: "text-warning" },

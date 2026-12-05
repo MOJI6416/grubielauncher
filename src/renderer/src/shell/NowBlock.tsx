@@ -9,7 +9,7 @@ import {
   Sparkles,
   SquareChevronRight,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import { Collapse } from "@/components/ui/collapse";
 import { Hint } from "@renderer/components/Hint";
 import { agentChatAtom, MAX_STEPS } from "@renderer/agent/store";

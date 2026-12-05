@@ -12,7 +12,7 @@ import {
   Rows4,
   Settings as LSettings,
   Shirt,
-} from "lucide-react";
+} from "@/components/icons";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";

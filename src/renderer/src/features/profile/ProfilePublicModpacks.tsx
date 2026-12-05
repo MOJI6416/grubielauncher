@@ -10,7 +10,7 @@ import {
   Loader2,
   PackageCheck,
   RefreshCw,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Empty,

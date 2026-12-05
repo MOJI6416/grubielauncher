@@ -5,7 +5,7 @@ import {
   Save,
   ZoomIn,
   ZoomOut,
-} from "lucide-react";
+} from "@/components/icons";
 import { createRef, useEffect, useState } from "react";
 import Cropper, { ReactCropperElement } from "react-cropper";
 import { useTranslation } from "react-i18next";

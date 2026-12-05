@@ -10,7 +10,7 @@ import {
   LogIn,
   UserRound,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import type {
   ILittleSkinDeviceCode,
   ILittleSkinProfile,

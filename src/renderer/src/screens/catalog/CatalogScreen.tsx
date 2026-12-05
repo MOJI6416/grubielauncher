@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Download, Package, Search } from "lucide-react";
+import { Download, Package, Search } from "@/components/icons";
 import { PROJECT_TYPE_ICONS } from "@renderer/features/mods/contentManagerParts";
 import { IProject, ProjectType, Provider } from "@/types/ModManager";
 import type { IVersion } from "@/types/IVersion";

@@ -1,4 +1,4 @@
-import { FolderArchive, FolderSearch2, Loader2, Package } from "lucide-react";
+import { FolderArchive, FolderSearch2, Loader2, Package } from "@/components/icons";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtom } from "jotai";

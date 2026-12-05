@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { useTranslation } from "react-i18next";
-import { Info } from "lucide-react";
+import { Info } from "@/components/icons";
 import {
   Popover,
   PopoverContent,

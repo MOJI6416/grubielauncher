@@ -20,7 +20,7 @@ import {
   Settings2,
   TriangleAlert,
   Unlink,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { Switch } from "@/components/ui/switch";

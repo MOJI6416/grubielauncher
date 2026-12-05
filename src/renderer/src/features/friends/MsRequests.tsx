@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { Check, Loader2, X } from "lucide-react";
+import { Check, Loader2, X } from "@/components/icons";
 import type { MsFriend } from "@/shared/msFriends";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";

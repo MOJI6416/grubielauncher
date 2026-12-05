@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Earth } from "lucide-react";
+import { Earth } from "@/components/icons";
 import { resolveLocalImage } from "@renderer/utilities/localMedia";
 import { cn } from "@/lib/utils";
 

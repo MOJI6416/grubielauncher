@@ -29,7 +29,7 @@ import {
   Trash2,
   Wand2,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { ICape, ISkinEntry, SkinsData } from "@/types/SkinManager";
 import type { IAuth, ILocalAccount } from "@/types/Account";
 import { Badge } from "@/components/ui/badge";

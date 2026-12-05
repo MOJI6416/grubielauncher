@@ -21,7 +21,7 @@ import {
   Undo2,
   Upload,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";

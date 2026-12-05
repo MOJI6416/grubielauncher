@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { RefreshCw, Search, TriangleAlert, UserRound } from "lucide-react";
+import { RefreshCw, Search, TriangleAlert, UserRound } from "@/components/icons";
 import type { ILocalAccount } from "@/types/Account";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

@@ -10,7 +10,7 @@ import {
   PhoneOff,
   TriangleAlert,
   Users,
-} from "lucide-react";
+} from "@/components/icons";
 import type { IVoiceSessionState } from "@/types/Voice";
 import { Button } from "@/components/ui/button";
 import { Collapse } from "@/components/ui/collapse";

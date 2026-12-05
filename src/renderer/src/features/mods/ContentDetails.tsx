@@ -23,7 +23,7 @@ import {
   X,
   Star,
   CopyPlus,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   DependencyType,
   ILocalProject,

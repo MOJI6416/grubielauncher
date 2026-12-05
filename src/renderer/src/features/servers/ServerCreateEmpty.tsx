@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Loader2, ServerCog } from "lucide-react";
+import { Loader2, ServerCog } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Empty,

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Copy, Megaphone, Pencil, Play, Server } from "lucide-react";
+import { Copy, Megaphone, Pencil, Play, Server } from "@/components/icons";
 import { FaDiscord } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";

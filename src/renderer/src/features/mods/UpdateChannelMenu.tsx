@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { RotateCw } from "lucide-react";
+import { RotateCw } from "@/components/icons";
 import {
   DropdownMenuItem,
   DropdownMenuLabel,

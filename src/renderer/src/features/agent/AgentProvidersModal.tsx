@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   Trash2,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   Empty,
   EmptyContent,

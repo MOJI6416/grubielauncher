@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { LucideIcon } from "lucide-react";
+import type { IconComponent } from "@/components/icons";
 import { Panel } from "@renderer/components/layout/Panel";
 
 export function SectionCard({
@@ -10,7 +10,7 @@ export function SectionCard({
   children,
 }: {
   title: string;
-  icon?: LucideIcon;
+  icon?: IconComponent;
   action?: ReactNode;
   className?: string;
   bodyClassName?: string;

@@ -13,8 +13,8 @@ import {
   Trash2,
   Undo2,
   X,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import type { IJarMod } from "@/types/IVersion";
 import { JAR_MOD_EXTENSIONS } from "@/shared/jarMods";
 import { Button } from "@/components/ui/button";
@@ -39,7 +39,7 @@ function Note({
   icon: Icon,
   children,
 }: {
-  icon: LucideIcon;
+  icon: IconComponent;
   children: ReactNode;
 }) {
   return (
@@ -58,7 +58,7 @@ function IconAction({
   onClick,
 }: {
   label: string;
-  icon: LucideIcon;
+  icon: IconComponent;
   disabled?: boolean;
   tone?: "destructive";
   onClick: () => void;

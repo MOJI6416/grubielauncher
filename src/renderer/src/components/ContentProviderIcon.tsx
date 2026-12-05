@@ -1,4 +1,4 @@
-import { FileBox } from "lucide-react";
+import { FileBox } from "@/components/icons";
 import { SiCurseforge, SiModrinth } from "react-icons/si";
 import { cn } from "@/lib/utils";
 import { Provider } from "@/types/ModManager";

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, Loader2, PenLine, TriangleAlert } from "lucide-react";
+import { Check, Loader2, PenLine, TriangleAlert } from "@/components/icons";
 import type { ILocalAccount } from "@/types/Account";
 import type {
   NicknameAvailability,

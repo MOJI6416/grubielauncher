@@ -25,7 +25,7 @@ import {
   Trash,
   TriangleAlert,
   User,
-} from "lucide-react";
+} from "@/components/icons";
 import { toast } from "sonner";
 import {
   ISchematicDetails,

@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { CircleCheck, HelpCircle, TriangleAlert } from "lucide-react";
+import { CircleCheck, HelpCircle, TriangleAlert } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Hint } from "@renderer/components/Hint";

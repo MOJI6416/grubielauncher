@@ -5,7 +5,7 @@ import {
   FileText,
   TriangleAlert,
   Zap,
-} from "lucide-react";
+} from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import { formatDate } from "@renderer/utilities/date";

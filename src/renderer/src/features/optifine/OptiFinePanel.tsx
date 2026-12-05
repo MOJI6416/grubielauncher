@@ -16,8 +16,8 @@ import {
   TriangleAlert,
   Wrench,
   X,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import { VERSION_INSTALL_CANCELLED } from "@/types/InstallationProgress";
 import {
   type OptiFineChoice,
@@ -59,7 +59,7 @@ function Note({
   tone,
   children,
 }: {
-  icon: LucideIcon;
+  icon: IconComponent;
   tone?: "warning";
   children: ReactNode;
 }) {

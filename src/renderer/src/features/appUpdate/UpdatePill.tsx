@@ -1,6 +1,6 @@
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { ArrowUpCircle, BadgePlus, Loader2 } from "lucide-react";
+import { ArrowUpCircle, BadgePlus, Loader2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Popover,

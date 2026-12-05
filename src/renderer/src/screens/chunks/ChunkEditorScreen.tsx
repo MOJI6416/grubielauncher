@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Earth } from "lucide-react";
+import { Earth } from "@/components/icons";
 import { IWorld } from "@/types/World";
 import { Button } from "@/components/ui/button";
 import {

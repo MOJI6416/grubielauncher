@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { UserPlus, WifiOff, X } from "lucide-react";
+import { UserPlus, WifiOff, X } from "@/components/icons";
 import type { ILocalAccount } from "@/types/Account";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

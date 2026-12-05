@@ -7,7 +7,7 @@ import {
   Link2,
   Scissors,
   TextSelect,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   EditCommand,
   EditMenuItem,

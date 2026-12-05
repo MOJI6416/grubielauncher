@@ -12,8 +12,8 @@ import {
   Trash2,
   TriangleAlert,
   UserRound,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
@@ -35,7 +35,7 @@ function Note({
   children,
   action,
 }: {
-  icon: LucideIcon;
+  icon: IconComponent;
   tone?: "muted" | "warning";
   children: ReactNode;
   action?: ReactNode;

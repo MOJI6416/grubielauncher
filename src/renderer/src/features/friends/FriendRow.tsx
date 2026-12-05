@@ -1,6 +1,6 @@
 import { memo } from "react";
 import type { TFunction } from "i18next";
-import { Play, Send, VolumeX } from "lucide-react";
+import { Play, Send, VolumeX } from "@/components/icons";
 import { HeadDot, PlayerHead } from "@renderer/features/accounts/AccountHead";
 import { Hint } from "@renderer/components/Hint";
 import {

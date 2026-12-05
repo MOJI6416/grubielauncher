@@ -7,8 +7,8 @@ import {
   History,
   ImageOff,
   ListChecks,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -36,7 +36,7 @@ export interface ActivityHint {
   id: string;
   label: string;
   description: string;
-  icon: LucideIcon;
+  icon: IconComponent;
   onSelect: () => void;
 }
 

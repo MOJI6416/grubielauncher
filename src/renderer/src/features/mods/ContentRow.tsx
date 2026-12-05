@@ -23,7 +23,7 @@ import {
   UserPlus,
   UserRound,
   Loader2,
-} from "lucide-react";
+} from "@/components/icons";
 import { Provider } from "@/types/ModManager";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";

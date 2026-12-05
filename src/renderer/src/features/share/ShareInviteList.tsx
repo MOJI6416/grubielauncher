@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Check, Loader2, Send } from "lucide-react";
+import { Check, Loader2, Send } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { PlayerHead } from "@renderer/features/accounts/AccountHead";

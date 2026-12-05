@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { TFunction } from "i18next";
 import { toast } from "sonner";
-import { Award, Check, Inbox, Loader2, Users, X } from "lucide-react";
+import { Award, Check, Inbox, Loader2, Users, X } from "@/components/icons";
 import { PlayerHead } from "@renderer/features/accounts/AccountHead";
 import { Hint } from "@renderer/components/Hint";
 import { Button } from "@/components/ui/button";

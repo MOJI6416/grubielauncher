@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { LucideIcon } from "lucide-react";
+import type { IconComponent } from "@/components/icons";
 import { Hint } from "@renderer/components/Hint";
 import { Panel as BasePanel } from "@renderer/components/layout/Panel";
 
@@ -9,7 +9,7 @@ export function Fact({
   note,
   hint,
 }: {
-  icon?: LucideIcon;
+  icon?: IconComponent;
   label: string;
   value: string;
   note?: ReactNode;
@@ -57,7 +57,7 @@ export function Panel({
   children,
 }: {
   title: string;
-  icon?: LucideIcon;
+  icon?: IconComponent;
   hint?: ReactNode;
   className?: string;
   bodyClassName?: string;

@@ -32,7 +32,7 @@ import {
   Trash2,
   Undo2,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   ILocalProject,
   IProjectAuthor,

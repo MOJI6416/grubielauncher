@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { FolderInput, Loader2 } from "lucide-react";
+import { FolderInput, Loader2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { LockedNote, SettingRow, SettingsGroup } from "./SettingsPrimitives";

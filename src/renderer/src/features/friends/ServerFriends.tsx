@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { MessageSquare, Play } from "lucide-react";
+import { MessageSquare, Play } from "@/components/icons";
 import type { IFriend } from "@/types/IFriend";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

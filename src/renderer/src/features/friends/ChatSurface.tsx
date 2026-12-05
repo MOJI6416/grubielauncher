@@ -39,7 +39,7 @@ import {
   UserPlus,
   Users,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { AccountHead, type HeadFace } from "@renderer/features/accounts/AccountHead";
 import { Button } from "@/components/ui/button";
 import {

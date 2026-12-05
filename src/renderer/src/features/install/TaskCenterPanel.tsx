@@ -20,7 +20,7 @@ import {
   Play,
   Wifi,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Collapse } from "@/components/ui/collapse";
 import { Progress } from "@/components/ui/progress";

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
 import { toast } from "sonner";
-import { Loader2, Phone, PhoneOff } from "lucide-react";
+import { Loader2, Phone, PhoneOff } from "@/components/icons";
 import { useTranslation } from "react-i18next";
 import { PlayerHead } from "@renderer/features/accounts/AccountHead";
 import { Hint } from "@renderer/components/Hint";

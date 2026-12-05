@@ -8,7 +8,7 @@ import {
   RefreshCw,
   Scale,
   Sparkles,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   Empty,
   EmptyContent,

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Boxes, Settings2, Users, X } from "lucide-react";
+import { Boxes, Settings2, Users, X } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

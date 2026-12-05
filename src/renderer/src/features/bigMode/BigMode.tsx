@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Loader2, LogIn, Minimize2, PackagePlus, Play } from "lucide-react";
+import { Loader2, LogIn, Minimize2, PackagePlus, Play } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Version } from "@renderer/classes/Version";

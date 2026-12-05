@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronDown, Wrench } from "lucide-react";
+import { ChevronDown, Wrench } from "@/components/icons";
 import type { ILauncherReleaseNote } from "@/types/LauncherRelease";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Collapse } from "@/components/ui/collapse";

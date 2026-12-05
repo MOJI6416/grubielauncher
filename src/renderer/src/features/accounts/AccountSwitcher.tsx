@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Check, ChevronsUpDown, LogIn, Settings2, UserPlus } from "lucide-react";
+import { Check, ChevronsUpDown, LogIn, Settings2, UserPlus } from "@/components/icons";
 import type { ILocalAccount } from "@/types/Account";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

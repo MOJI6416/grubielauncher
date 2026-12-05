@@ -1,7 +1,7 @@
 import { type CSSProperties, memo, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { Camera, ImageOff, Play, Search } from "lucide-react";
+import { Camera, ImageOff, Play, Search } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";

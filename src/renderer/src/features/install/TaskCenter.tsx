@@ -1,6 +1,6 @@
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { AlertTriangle, HardDriveDownload, Pause } from "lucide-react";
+import { AlertTriangle, HardDriveDownload, Pause } from "@/components/icons";
 import {
   Popover,
   PopoverContent,

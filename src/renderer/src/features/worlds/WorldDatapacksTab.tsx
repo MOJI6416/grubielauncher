@@ -8,7 +8,7 @@ import {
   PackagePlus,
   Search,
   Trash,
-} from "lucide-react";
+} from "@/components/icons";
 import { IWorld } from "@/types/World";
 import { IProject, ProjectType } from "@/types/ModManager";
 import { Version } from "@renderer/classes/Version";

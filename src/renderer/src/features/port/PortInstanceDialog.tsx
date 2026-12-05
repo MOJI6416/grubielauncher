@@ -8,7 +8,7 @@ import {
   Loader2,
   RotateCw,
   Search,
-} from "lucide-react";
+} from "@/components/icons";
 import type { Loader } from "@/types/Loader";
 import type { IVersion } from "@/types/IVersion";
 import { VERSION_INSTALL_CANCELLED } from "@/types/InstallationProgress";

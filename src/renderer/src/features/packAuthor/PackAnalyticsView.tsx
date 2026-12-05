@@ -11,8 +11,8 @@ import {
   TriangleAlert,
   UserCheck,
   Users,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import type { IModpackAnalytics, IModpackAnalyticsBuild } from "@/types/Backend";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -144,7 +144,7 @@ function AnalyticsBody({ analytics }: { analytics: IModpackAnalytics }) {
     metric === "playSeconds" ? formatDuration(value) : formatNumber(value);
 
   const facts: {
-    icon: LucideIcon;
+    icon: IconComponent;
     label: string;
     value: string;
     note?: string;

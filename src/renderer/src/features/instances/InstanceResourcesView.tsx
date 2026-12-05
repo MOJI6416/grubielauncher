@@ -9,7 +9,7 @@ import {
   Package,
   Timer,
   Zap,
-} from "lucide-react";
+} from "@/components/icons";
 import type { IVersionSession } from "@/types/VersionStatistics";
 import {
   Empty,

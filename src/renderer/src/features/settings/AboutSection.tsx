@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { BadgePlus, Heart, Loader2 } from "lucide-react";
+import { BadgePlus, Heart, Loader2 } from "@/components/icons";
 import { FaDiscord } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";

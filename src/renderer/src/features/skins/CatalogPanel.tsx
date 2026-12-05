@@ -20,7 +20,7 @@ import {
   Trash2,
   WifiOff,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { ICatalogSkin } from "@/types/SkinManager";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

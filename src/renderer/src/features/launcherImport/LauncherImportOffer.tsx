@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { ArrowRightLeft } from "lucide-react";
+import { ArrowRightLeft } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_SETTINGS } from "@/types/Settings";
 import type { LauncherScanResult } from "@/types/LauncherImport";

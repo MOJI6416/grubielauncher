@@ -18,7 +18,7 @@ import {
   TriangleAlert,
   Users,
   Zap,
-} from "lucide-react";
+} from "@/components/icons";
 import { toast } from "sonner";
 import { ProjectType } from "@/types/ModManager";
 import { VERSION_INSTALL_CANCELLED } from "@/types/InstallationProgress";

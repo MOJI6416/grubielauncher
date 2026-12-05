@@ -3,7 +3,7 @@ import "./assets/main.css";
 import React, { useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { useTranslation } from "react-i18next";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 
 import icon from "./assets/icon.png";
 import { changeAppLanguage } from "./i18n";

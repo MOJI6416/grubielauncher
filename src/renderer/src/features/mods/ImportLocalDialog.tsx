@@ -17,7 +17,7 @@ import {
   Loader2,
   PackageCheck,
   PowerOff,
-} from "lucide-react";
+} from "@/components/icons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {

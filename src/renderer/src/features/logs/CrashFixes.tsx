@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Check, Layers, Loader2, Undo2, Wrench } from "lucide-react";
+import { Check, Layers, Loader2, Undo2, Wrench } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   instanceGraphicsBackend,

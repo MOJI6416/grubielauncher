@@ -9,7 +9,7 @@ import {
   Shirt,
   Tag,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import type { SkinViewer } from "skinview3d";
 import { Button } from "@/components/ui/button";
 import {

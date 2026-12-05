@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Boxes, Globe, Map as MapIcon, TriangleAlert } from "lucide-react";
+import { Boxes, Globe, Map as MapIcon, TriangleAlert } from "@/components/icons";
 import { IWorld } from "@/types/World";
 import {
   END_ID,

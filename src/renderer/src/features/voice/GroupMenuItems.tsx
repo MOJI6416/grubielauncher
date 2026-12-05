@@ -10,7 +10,7 @@ import {
   Send,
   Settings2,
   Trash2,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   ContextMenuItem,
   ContextMenuSeparator,

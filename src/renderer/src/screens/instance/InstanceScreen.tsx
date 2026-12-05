@@ -12,7 +12,7 @@ import {
   RotateCcw,
   Save,
   WifiOff,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Collapse, CollapseInline } from "@/components/ui/collapse";
 import {

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Activity, Check, Loader2, Server as ServerIcon, X } from "lucide-react";
+import { Activity, Check, Loader2, Server as ServerIcon, X } from "@/components/icons";
 import { IServer } from "@/types/ServersList";
 import { toNbtSafeText } from "@/shared/nbtText";
 import { Button } from "@/components/ui/button";

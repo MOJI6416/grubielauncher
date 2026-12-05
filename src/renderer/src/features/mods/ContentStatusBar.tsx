@@ -19,7 +19,7 @@ import {
   SquareSplitHorizontal,
   Trash2,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import { ProjectType } from "@/types/ModManager";
 import { Loader } from "@/types/Loader";
 import { Button } from "@/components/ui/button";

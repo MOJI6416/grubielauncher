@@ -38,7 +38,7 @@ import {
   SquareTerminal,
   SquareSplitHorizontal,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   accountAtom,
   accountsAtom,

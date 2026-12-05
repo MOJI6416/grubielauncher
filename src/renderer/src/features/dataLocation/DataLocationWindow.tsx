@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { FolderSearch, HardDrive, Loader2, TriangleAlert } from "lucide-react";
+import { FolderSearch, HardDrive, Loader2, TriangleAlert } from "@/components/icons";
 import icon from "@renderer/assets/icon.png";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";

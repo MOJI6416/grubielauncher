@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { FileArchive, Replace } from "lucide-react";
+import { FileArchive, Replace } from "@/components/icons";
 import type { IVersionConf } from "@/types/IVersion";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";

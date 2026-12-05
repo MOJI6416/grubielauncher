@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getDefaultStore, useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Check, ChevronRight, ClipboardPaste, FolderOpen, Images, Pencil, Plus } from "lucide-react";
+import { Check, ChevronRight, ClipboardPaste, FolderOpen, Images, Pencil, Plus } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { ACCENT_IDS, ACCENTS, DEFAULT_ACCENT, isAccentId } from "@/shared/accents";

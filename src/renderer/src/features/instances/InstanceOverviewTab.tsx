@@ -12,8 +12,8 @@ import {
   PackageOpen,
   Server,
   SquareTerminal,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import { Version } from "@renderer/classes/Version";
 import { Provider } from "@/types/ModManager";
 import { IVersionStatistics } from "@/types/VersionStatistics";
@@ -54,7 +54,7 @@ import { instanceKey } from "./selectors";
 export interface OverviewAction {
   id: string;
   label: string;
-  icon: LucideIcon;
+  icon: IconComponent;
   disabled?: boolean;
   busy?: boolean;
   hint?: string;

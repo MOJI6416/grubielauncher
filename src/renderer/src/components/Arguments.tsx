@@ -11,7 +11,7 @@ import {
   TriangleAlert,
   X,
   Zap,
-} from "lucide-react";
+} from "@/components/icons";
 import { IArguments } from "@/types/IArguments";
 import { useAtom } from "jotai";
 import {

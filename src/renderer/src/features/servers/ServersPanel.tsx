@@ -18,7 +18,7 @@ import {
   Trash,
   TriangleAlert,
   Zap,
-} from "lucide-react";
+} from "@/components/icons";
 import { toast } from "sonner";
 import { IServer } from "@/types/ServersList";
 import { Button } from "@/components/ui/button";

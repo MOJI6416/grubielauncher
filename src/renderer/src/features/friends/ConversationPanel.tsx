@@ -9,7 +9,7 @@ import {
   Send,
   Users,
   X,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   HeadDot,
   PlayerHead,

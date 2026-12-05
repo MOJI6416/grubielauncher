@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Play } from "lucide-react";
+import { Play } from "@/components/icons";
 import {
   Dialog,
   DialogContent,

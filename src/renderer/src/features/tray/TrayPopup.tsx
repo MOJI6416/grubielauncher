@@ -12,7 +12,7 @@ import {
   Play,
   Power,
   Users,
-} from "lucide-react";
+} from "@/components/icons";
 import type { Loader } from "@/types/Loader";
 import type { TrayCommand, TrayModel } from "@/types/Tray";
 import { cn } from "@/lib/utils";

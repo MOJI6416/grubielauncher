@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Download, Loader2, PackageCheck, Plus } from "lucide-react";
+import { Download, Loader2, PackageCheck, Plus } from "@/components/icons";
 import { IProject, ProjectType } from "@/types/ModManager";
 import { Button } from "@/components/ui/button";
 import {

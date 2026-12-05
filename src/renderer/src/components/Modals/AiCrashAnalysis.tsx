@@ -29,7 +29,7 @@ import {
   ThumbsDown,
   ThumbsUp,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   accountAtom,
   aiCrashesAtom,

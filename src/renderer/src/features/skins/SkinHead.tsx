@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { User } from "lucide-react";
+import { User } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { renderSkinHead } from "./skinPixels";
 

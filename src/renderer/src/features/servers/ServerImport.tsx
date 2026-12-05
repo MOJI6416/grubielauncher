@@ -8,7 +8,7 @@ import {
   readSelectionGesture,
 } from "@renderer/utilities/rangeSelection";
 import { useAtomValue } from "jotai";
-import { Download, Server as ServerIcon } from "lucide-react";
+import { Download, Server as ServerIcon } from "@/components/icons";
 import { IServer } from "@/types/ServersList";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";

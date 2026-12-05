@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Trophy } from "lucide-react";
+import { Trophy } from "@/components/icons";
 import {
   accountAtom,
   accountsAtom,

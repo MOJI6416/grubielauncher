@@ -19,8 +19,8 @@ import {
   RefreshCw,
   Trash2,
   TriangleAlert,
-  type LucideIcon,
-} from "lucide-react";
+  type IconComponent,
+} from "@/components/icons";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -52,7 +52,7 @@ const VERSION_LIMIT = 5;
 
 let cachedBreakdown: StorageBreakdown | null = null;
 
-const CATEGORY_ICON: Record<StorageCategoryId, LucideIcon> = {
+const CATEGORY_ICON: Record<StorageCategoryId, IconComponent> = {
   versions: Boxes,
   assets: ImageIcon,
   java: Coffee,
@@ -72,7 +72,7 @@ const CATEGORY_COLOR: Record<StorageCategoryId, string> = {
   other: "bg-faint",
 };
 
-const ACTION_ICON: Record<CleanupAction, LucideIcon> = {
+const ACTION_ICON: Record<CleanupAction, IconComponent> = {
   cache: Trash2,
   java: Coffee,
   libraries: Library,

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { ArrowUpRight, BadgePlus, Loader2 } from "lucide-react";
+import { ArrowUpRight, BadgePlus, Loader2 } from "@/components/icons";
 import type { ILauncherReleaseNote } from "@/types/LauncherRelease";
 import { Hint } from "@renderer/components/Hint";
 import { MilestoneBeam } from "@renderer/components/MilestoneBeam";

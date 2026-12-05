@@ -1,4 +1,4 @@
-import { CircleCheck, CircleSlash, Loader2, RefreshCw, TriangleAlert } from "lucide-react";
+import { CircleCheck, CircleSlash, Loader2, RefreshCw, TriangleAlert } from "@/components/icons";
 import type { TFunction } from "i18next";
 import { cn } from "@/lib/utils";
 import type { SessionState } from "./session";

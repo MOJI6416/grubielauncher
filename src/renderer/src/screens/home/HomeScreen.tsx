@@ -3,7 +3,7 @@ import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, LazyMotion, domAnimation, m } from "motion/react";
 import { useReducedMotionPreference } from "@/lib/motionPreference";
-import { LayoutGrid } from "lucide-react";
+import { LayoutGrid } from "@/components/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Hint } from "@renderer/components/Hint";
 import { motionTransition } from "@/lib/motion";

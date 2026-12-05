@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { FactRow, FactRows } from "@renderer/components/FactRows";
 import { Hint } from "@renderer/components/Hint";

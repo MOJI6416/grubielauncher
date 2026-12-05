@@ -1,4 +1,4 @@
-import { Server, WifiOff } from "lucide-react";
+import { Server, WifiOff } from "@/components/icons";
 import type { AccountType } from "@/types/Account";
 import type { TFunction } from "i18next";
 import { cn } from "@/lib/utils";

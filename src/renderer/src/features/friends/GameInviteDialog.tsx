@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 import { GameInvite } from "@/types/GameInvite";
 import { Button } from "@/components/ui/button";
 import {

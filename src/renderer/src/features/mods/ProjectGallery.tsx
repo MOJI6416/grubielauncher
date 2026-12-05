@@ -1,6 +1,6 @@
 import { IProject } from "@/types/ModManager";
 import { RemoteGalleryViewer } from "@renderer/components/mediaViewer/RemoteGalleryViewer";
-import { ImageOff } from "lucide-react";
+import { ImageOff } from "@/components/icons";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 

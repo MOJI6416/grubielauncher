@@ -9,7 +9,7 @@ import {
   Plus,
   Trash,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import { IWorld } from "@/types/World";
 import {
   IWorldBackup,

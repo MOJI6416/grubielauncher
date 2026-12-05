@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Hint } from "@renderer/components/Hint";
-import { ChevronsUpDown } from "lucide-react";
+import { ChevronsUpDown } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { DiffLine, diffBlocks, diffLines, diffStats } from "./diff";
 

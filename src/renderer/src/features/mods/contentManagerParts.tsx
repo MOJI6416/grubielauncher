@@ -1,4 +1,4 @@
-import { Database, Earth, Palette, Plug, Puzzle, SunMoon } from "lucide-react";
+import { Database, Earth, Palette, Plug, Puzzle, SunMoon } from "@/components/icons";
 import {
   IProject,
   IVersion as ModVersion,

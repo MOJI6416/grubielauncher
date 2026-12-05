@@ -26,7 +26,7 @@ import {
   Loader2,
   Trash2,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";

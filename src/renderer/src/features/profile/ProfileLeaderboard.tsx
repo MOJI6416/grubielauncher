@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { Crown, Globe, Heart, RefreshCw, Users } from "lucide-react";
+import { Crown, Globe, Heart, RefreshCw, Users } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";

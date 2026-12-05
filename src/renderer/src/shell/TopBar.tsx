@@ -6,7 +6,7 @@ import {
   Search,
   Sparkles,
   WifiOff,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { CollapseInline } from "@/components/ui/collapse";
 import { Hint } from "@renderer/components/Hint";

@@ -17,7 +17,7 @@ import {
   RotateCcw,
   UserPlus,
   UserX,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   AccountHead,
   HeadDot,

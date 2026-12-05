@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowUp, CircleCheck, Layers, Loader2 } from "lucide-react";
+import { ArrowUp, CircleCheck, Layers, Loader2 } from "@/components/icons";
 import type { Loader } from "@/types/Loader";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";

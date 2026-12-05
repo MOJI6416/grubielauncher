@@ -6,7 +6,7 @@ import {
   Timer,
   Trash,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import {
   BLOCKS_PER_CHUNK,
   IChunkDetails,

@@ -7,7 +7,7 @@ import {
   Newspaper,
   RefreshCcw,
   Undo2,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Empty,

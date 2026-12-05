@@ -1,6 +1,6 @@
 import { memo } from "react";
 import type { TFunction } from "i18next";
-import { Copy, UserMinus } from "lucide-react";
+import { Copy, UserMinus } from "@/components/icons";
 import type { MsFriend } from "@/shared/msFriends";
 import { HeadDot, PlayerHead } from "@renderer/features/accounts/AccountHead";
 import { Hint } from "@renderer/components/Hint";

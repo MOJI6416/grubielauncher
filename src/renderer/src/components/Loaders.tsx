@@ -1,5 +1,5 @@
 import { Loader } from "@/types/Loader";
-import { Blocks, Lock } from "lucide-react";
+import { Blocks, Lock } from "@/components/icons";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import fabricIcon from "@renderer/assets/loaders/fabric.svg";

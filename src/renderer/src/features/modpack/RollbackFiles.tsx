@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Files } from "lucide-react";
+import { Files } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Popover,

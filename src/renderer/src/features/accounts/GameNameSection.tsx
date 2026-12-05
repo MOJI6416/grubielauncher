@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { ExternalLink, PenLine, RotateCcw } from "lucide-react";
+import { ExternalLink, PenLine, RotateCcw } from "@/components/icons";
 import type { ILocalAccount } from "@/types/Account";
 import type { INicknameStatus, NicknameChangeResult } from "@/types/Nickname";
 import { Button } from "@/components/ui/button";

@@ -18,7 +18,7 @@ import {
   SquarePlus,
   Undo2,
   Wifi,
-} from "lucide-react";
+} from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

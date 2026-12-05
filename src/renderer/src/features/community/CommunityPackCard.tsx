@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Download, Package } from "lucide-react";
+import { Download, Package } from "@/components/icons";
 import type { IModpackCard } from "@/types/Backend";
 import { Hint } from "@renderer/components/Hint";
 import { LoaderLabel } from "@renderer/components/Loaders";

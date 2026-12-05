@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Ban, ChevronRight, CircleAlert, CircleHelp, Link2, PackageCheck } from "lucide-react";
+import { Ban, ChevronRight, CircleAlert, CircleHelp, Link2, PackageCheck } from "@/components/icons";
 import type { ILocalProject } from "@/types/ModManager";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Hint } from "@renderer/components/Hint";

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Ellipsis, Loader2, LogIn, Play, Server, TreePine } from "lucide-react";
+import { Ellipsis, Loader2, LogIn, Play, Server, TreePine } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,

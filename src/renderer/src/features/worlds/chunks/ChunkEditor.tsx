@@ -20,7 +20,7 @@ import {
   TriangleAlert,
   ZoomIn,
   ZoomOut,
-} from "lucide-react";
+} from "@/components/icons";
 import { IWorld } from "@/types/World";
 import {
   BLOCKS_PER_CHUNK,

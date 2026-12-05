@@ -13,7 +13,7 @@ import {
   PaintBucket,
   SquareDashed,
   Trash2,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";

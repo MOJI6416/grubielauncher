@@ -12,7 +12,7 @@ import {
   SquareTerminal,
   Tag,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { VirtualizedSelect } from "@/components/ui/virtualized-select";
 import { Hint } from "@renderer/components/Hint";

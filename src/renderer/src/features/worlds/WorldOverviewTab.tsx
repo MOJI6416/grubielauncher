@@ -14,7 +14,7 @@ import {
   Sprout,
   Swords,
   TriangleAlert,
-} from "lucide-react";
+} from "@/components/icons";
 import { IWorld } from "@/types/World";
 import { Version } from "@renderer/classes/Version";
 import { Alert, AlertDescription } from "@/components/ui/alert";

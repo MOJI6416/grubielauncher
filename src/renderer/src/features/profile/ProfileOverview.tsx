@@ -9,7 +9,7 @@ import {
   Target,
   TriangleAlert,
   Trophy,
-} from "lucide-react";
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Empty, EmptyContent, EmptyDescription } from "@/components/ui/empty";
