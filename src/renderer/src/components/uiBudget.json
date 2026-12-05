@@ -9,11 +9,11 @@
   "components": {
     "uppercase": 6,
     "tracking": 8,
-    "fontMono": 30,
+    "fontMono": 26,
     "gradient": 2,
     "backdropBlur": 1,
-    "borderDashed": 2,
-    "microText": 6
+    "borderDashed": 1,
+    "microText": 5
   },
   "components/ui": {
     "tracking": 1,
@@ -80,9 +80,7 @@
     "fontMono": 8
   },
   "features/java": {
-    "fontMono": 6,
-    "microText": 2,
-    "settingDescription": 2
+    "fontMono": 5
   },
   "features/launch": {
     "fontMono": 1
@@ -123,10 +121,6 @@
     "uppercase": 1,
     "fontMono": 3
   },
-  "features/overlay": {
-    "fontMono": 1,
-    "settingDescription": 1
-  },
   "features/port": {
     "fontMono": 1
   },
@@ -148,11 +142,7 @@
     "microText": 6
   },
   "features/settings": {
-    "uppercase": 7,
-    "tracking": 8,
-    "fontMono": 29,
-    "microText": 12,
-    "settingDescription": 61
+    "fontMono": 7
   },
   "features/share": {
     "uppercase": 1,
@@ -161,9 +151,6 @@
     "bigRadius": 1,
     "microText": 5
   },
-  "features/sharedSettings": {
-    "settingDescription": 2
-  },
   "features/skins": {
     "fontMono": 7,
     "backdropBlur": 1,
@@ -171,15 +158,10 @@
     "microText": 6
   },
   "features/support": {
-    "tracking": 1,
     "fontMono": 1
   },
   "features/theme": {
-    "uppercase": 2,
-    "tracking": 1,
-    "fontMono": 6,
-    "backdropBlur": 1,
-    "microText": 3
+    "fontMono": 2
   },
   "features/tray": {
     "uppercase": 1,
@@ -213,19 +195,15 @@
   "screens/profile": {
     "borderDashed": 1
   },
-  "screens/settings": {
-    "fontMono": 2,
-    "microText": 1
-  },
   "_total": {
-    "uppercase": 63,
-    "tracking": 73,
-    "fontMono": 380,
+    "uppercase": 54,
+    "tracking": 63,
+    "fontMono": 346,
     "bigRadius": 15,
     "gradient": 25,
-    "backdropBlur": 5,
-    "borderDashed": 35,
-    "microText": 236,
-    "settingDescription": 66
+    "backdropBlur": 4,
+    "borderDashed": 34,
+    "microText": 217,
+    "settingDescription": 0
   }
 }
