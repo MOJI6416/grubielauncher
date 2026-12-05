@@ -714,12 +714,12 @@
       "sent": "Anfrage an {{name}} gesendet",
       "errors": {
         "not_microsoft": "Microsoft-Freunde brauchen ein Microsoft-Konto",
-        "expired": "Die Microsoft-Anmeldung ist abgelaufen – melde dich erneut an",
+        "expired": "Die Microsoft-Anmeldung ist abgelaufen – melden Sie sich erneut an",
         "forbidden": "Microsoft erlaubt für dieses Konto keine Freunde – prüfe die Xbox-Datenschutzeinstellungen",
         "rate_limited": "Microsoft bittet um Geduld – versuche es in einer Minute erneut",
         "unavailable": "Der Microsoft-Freundesdienst antwortet nicht – versuche es später erneut",
         "unknown_profile": "Einen Minecraft-Spieler mit diesem Namen gibt es nicht",
-        "cannot_add_self": "Du kannst dich nicht selbst hinzufügen",
+        "cannot_add_self": "Sie können sich nicht selbst hinzufügen",
         "invalid": "Microsoft hat die Anfrage nicht angenommen"
       }
     },
@@ -797,7 +797,7 @@
       "local": "Lokale Dateien",
       "foreign": "Für anderen Loader",
       "fromPack": "Aus dem Modpack",
-      "addedByYou": "Von dir hinzugefügt"
+      "addedByYou": "Von Ihnen hinzugefügt"
     },
     "dependencies": "Abhängigkeiten",
     "deleted": "Mod gelöscht",
@@ -1111,7 +1111,7 @@
     "installElsewhere": "In andere Instanz",
     "origin": {
       "pack": "aus dem Modpack",
-      "user": "von dir hinzugefügt",
+      "user": "von Ihnen hinzugefügt",
       "packHint": "Kam mit dem Modpack – ein Modpack-Update kann ihn ändern",
       "userHint": "Von Ihnen hinzugefügt – ein Modpack-Update behält ihn"
     },
@@ -2437,7 +2437,7 @@
     "copyShareLink": "Klicken, um den Link zu kopieren",
     "ownerTooltip": "Besitzer: {{nickname}}",
     "ownerUpdatesHint": "Instanz von {{nickname}}, Updates kommen vom Autor",
-    "syncReplacesFiles": "Deine Änderungen an Konfigurationen und Welten gehen verloren",
+    "syncReplacesFiles": "Ihre Änderungen an Konfigurationen und Welten gehen verloren",
     "syncInterrupted": "Synchronisierung nicht abgeschlossen",
     "syncInterruptedHint": "Einige Dateien wurden bereits ersetzt – prüfen Sie die Integrität der Instanz.",
     "syncServers": {
@@ -2687,7 +2687,7 @@
       "modUpdates_other": "{{count}} Mods können aktualisiert werden",
       "show": "Anzeigen",
       "continue": "Weiterspielen",
-      "continueEmpty": "Welten und Server erscheinen hier, sobald du spielst",
+      "continueEmpty": "Welten und Server erscheinen hier, sobald Sie spielen",
       "online": "{{players}} online",
       "quickUnsupportedServer": "Diese Spielversion kann einen Server nicht direkt betreten",
       "open": "Öffnen",
@@ -7340,7 +7340,7 @@
     "description": "Version und Abhängigkeiten werden automatisch gewählt.",
     "notFound": "Link konnte nicht geöffnet werden",
     "notFoundHint": "Modrinth oder CurseForge hat nicht geantwortet, oder unter dem Link gibt es nichts – versuchen Sie es später erneut.",
-    "noInstances": "Noch keine Instanzen, die du ändern kannst",
+    "noInstances": "Noch keine Instanzen, die Sie ändern können",
     "createInstance": "Neue Instanz",
     "installed": "„{{title}}“ in „{{instance}}“ installiert",
     "withDependencies": "Mit Abhängigkeiten: {{count}}",
