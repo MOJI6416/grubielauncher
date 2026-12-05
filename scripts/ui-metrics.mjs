@@ -39,6 +39,24 @@ export const FORBIDDEN = new RegExp(
   "g",
 );
 
+export const GLASS = new RegExp(`${TOKEN_START}surface-glass${TOKEN_END}`, "g");
+
+export const GLASS_LAYERS = [
+  "src/components/ui/alert-dialog.tsx",
+  "src/components/ui/context-menu.tsx",
+  "src/components/ui/dialog.tsx",
+  "src/components/ui/dropdown-menu.tsx",
+  "src/components/ui/popover.tsx",
+  "src/components/ui/select.tsx",
+  "src/components/ui/sonner.tsx",
+  "src/components/ui/tooltip.tsx",
+  "src/renderer/src/assets/main.css",
+  "src/renderer/src/features/editMenu/EditContextMenu.tsx",
+  "src/renderer/src/features/layout/LayoutEditBar.tsx",
+  "src/renderer/src/features/voice/VoiceCallToast.tsx",
+  "src/renderer/src/shell/CommandPalette.tsx",
+];
+
 const SOURCE = /\.(tsx?|css)$/;
 const TEST = /\.test\.tsx?$/;
 
@@ -84,6 +102,7 @@ export function measureUi(roots = SCAN_ROOTS) {
   const total = empty();
   const files = [];
   const forbidden = [];
+  const glass = [];
 
   for (const root of roots) {
     for (const file of uiFiles(root)) {
@@ -99,6 +118,9 @@ export function measureUi(roots = SCAN_ROOTS) {
       }
       files.push({ path, area, counts });
 
+      if (GLASS.test(text)) glass.push(path);
+      GLASS.lastIndex = 0;
+
       for (const match of text.matchAll(FORBIDDEN)) {
         const line = text.slice(0, match.index).split("\n").length;
         forbidden.push(`${match[0]} (${path}:${line})`);
@@ -106,7 +128,7 @@ export function measureUi(roots = SCAN_ROOTS) {
     }
   }
 
-  return { areas, total, files, forbidden };
+  return { areas, total, files, forbidden, glass };
 }
 
 export function budgetFrom({ areas, total }) {

@@ -1612,7 +1612,7 @@ function ChatSurfaceComponent({
                     </div>
                     </ContextMenuTrigger>
 
-                    <ContextMenuContent className="w-64">
+                    <ContextMenuContent className="min-w-64">
                       {message.id && (
                         <>
                           <div className="flex items-center justify-between gap-0.5 px-1 py-1">

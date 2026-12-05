@@ -633,7 +633,7 @@ export function CommandPalette({
       loop
       className="flex max-h-[28rem] flex-col"
       overlayClassName="fixed inset-0 z-50 bg-scrim"
-      contentClassName="fixed top-20 left-1/2 z-50 w-[38rem] -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-popover shadow-2xl"
+      contentClassName="fixed top-20 left-1/2 z-50 w-[38rem] -translate-x-1/2 overflow-hidden rounded-xl text-popover-foreground surface-glass"
     >
       <DialogTitle className="sr-only">{t("shell.palette.label")}</DialogTitle>
       <DialogDescription className="sr-only">

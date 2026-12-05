@@ -52,6 +52,7 @@
   --color-scrim: var(--scrim);
   --color-row-hover: var(--row-hover);
   --color-row-selected: var(--row-selected);
+  --color-float-hover: var(--float-hover);
   --color-success-foreground: var(--success-foreground);
   --color-info-foreground: var(--info-foreground);
   --color-warning-foreground: var(--warning-foreground);
@@ -202,7 +203,37 @@
   --row-selected: var(--primary-soft);
 }
 
+:root {
+  --float: color-mix(in oklab, var(--popover) 80%, transparent);
+  --float-edge: color-mix(in oklab, var(--foreground) 10%, transparent);
+  --float-shadow: 0 18px 48px -16px oklch(0 0 0 / 60%), 0 2px 8px -2px oklch(0 0 0 / 30%);
+  --float-hover: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+
+:root:not(.dark) {
+  --float: color-mix(in oklab, var(--popover) 86%, transparent);
+  --float-edge: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --float-shadow: 0 18px 48px -18px oklch(0 0 0 / 22%), 0 2px 8px -2px oklch(0 0 0 / 10%);
+  --float-hover: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --float: var(--popover);
+  }
+}
+
+@utility surface-glass {
+  background-color: var(--float);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow:
+    inset 0 0 0 1px var(--float-edge),
+    var(--float-shadow);
+}
+
 :root[data-contrast="more"] {
+  --float: var(--popover);
+  --float-edge: var(--border);
   --muted-foreground: oklch(0.83 0.004 265);
   --faint: oklch(0.77 0.004 265);
   --border: oklch(1 0 0 / 18%);

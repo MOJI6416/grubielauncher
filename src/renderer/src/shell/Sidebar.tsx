@@ -236,7 +236,7 @@ function NavRow({
       >
         <ContextMenuTrigger asChild>{row}</ContextMenuTrigger>
       </Hint>
-      <ContextMenuContent className="w-56">
+      <ContextMenuContent className="min-w-56">
         {!fixed && (
           <ContextMenuItem onSelect={hide}>
             <EyeOff />

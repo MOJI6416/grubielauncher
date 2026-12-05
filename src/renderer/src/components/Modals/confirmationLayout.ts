@@ -8,7 +8,7 @@ export type ConfirmationTone =
 
 export type ConfirmationToneKind = "danger" | "warning" | "success" | "neutral";
 
-export type ConfirmationButtonVariant = "default" | "destructive" | "secondary";
+export type ConfirmationButtonVariant = "default" | "destructive" | "outline";
 
 export interface ConfirmationButtonInput {
   color?: ConfirmationTone;
@@ -77,7 +77,7 @@ export function orderButtons<T extends ConfirmationButtonInput>(
     isPrimary: index === primary,
     variant:
       index !== primary
-        ? "secondary"
+        ? "outline"
         : button.color === "danger"
           ? "destructive"
           : "default",

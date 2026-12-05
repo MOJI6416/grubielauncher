@@ -230,7 +230,7 @@ export function ThemeCard({
           </div>
         </div>
       </ContextMenuTrigger>
-      <ContextMenuContent className="w-48">
+      <ContextMenuContent className="min-w-48">
         <ThemeMenuItems
           menu="context"
           theme={theme}

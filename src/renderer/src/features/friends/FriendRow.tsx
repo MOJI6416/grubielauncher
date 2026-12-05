@@ -249,7 +249,7 @@ function FriendRowComponent({
         </div>
       </ContextMenuTrigger>
 
-      <ContextMenuContent className="w-60">
+      <ContextMenuContent className="min-w-60">
         <FriendMenuItems
           menu="context"
           entry={entry}

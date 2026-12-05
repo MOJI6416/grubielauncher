@@ -34,21 +34,21 @@ function Toaster({
       }}
       style={
         {
-          "--normal-bg": "var(--popover)",
+          "--normal-bg": "var(--float)",
           "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--success-bg": "var(--popover)",
+          "--normal-border": "var(--float-edge)",
+          "--success-bg": "var(--float)",
           "--success-text": "var(--popover-foreground)",
-          "--success-border": "var(--border)",
-          "--error-bg": "var(--popover)",
+          "--success-border": "var(--float-edge)",
+          "--error-bg": "var(--float)",
           "--error-text": "var(--popover-foreground)",
-          "--error-border": "var(--border)",
-          "--warning-bg": "var(--popover)",
+          "--error-border": "var(--float-edge)",
+          "--warning-bg": "var(--float)",
           "--warning-text": "var(--popover-foreground)",
-          "--warning-border": "var(--border)",
-          "--info-bg": "var(--popover)",
+          "--warning-border": "var(--float-edge)",
+          "--info-bg": "var(--float)",
           "--info-text": "var(--popover-foreground)",
-          "--info-border": "var(--border)",
+          "--info-border": "var(--float-edge)",
           "--border-radius": "var(--radius)",
           "--width": "min(22rem, calc(100vw - 2rem))",
           fontFamily: "var(--font-sans)",
@@ -61,7 +61,7 @@ function Toaster({
         classNames: {
           ...toastOptions?.classNames,
           toast: cn(
-            "border-border bg-popover text-popover-foreground font-sans shadow-lg",
+            "surface-glass text-popover-foreground font-sans",
             "max-w-[calc(100vw-2rem)] rounded-xl! px-4! py-3!",
             "[&_[data-content]]:min-w-0 [&_[data-content]]:flex-1",
             toastOptions?.classNames?.toast,
@@ -79,32 +79,30 @@ function Toaster({
             toastOptions?.classNames?.icon,
           ),
           success: cn(
-            "border-l-[3px]! border-l-success! [&_[data-icon]]:text-success",
+            "[&_[data-icon]]:text-success",
             toastOptions?.classNames?.success,
           ),
           error: cn(
-            "border-l-[3px]! border-l-destructive! [&_[data-icon]]:text-destructive",
+            "[&_[data-icon]]:text-destructive",
             toastOptions?.classNames?.error,
           ),
           warning: cn(
-            "border-l-[3px]! border-l-warning! [&_[data-icon]]:text-warning",
+            "[&_[data-icon]]:text-warning",
             toastOptions?.classNames?.warning,
           ),
           info: cn(
-            "border-l-[3px]! border-l-muted-foreground/70!",
             toastOptions?.classNames?.info,
           ),
           loading: cn(
-            "border-l-[3px]! border-l-muted-foreground/70!",
             toastOptions?.classNames?.loading,
           ),
           actionButton: cn(
-            "h-7! rounded-md! px-2.5! text-xs! font-medium! bg-secondary! text-secondary-foreground! hover:bg-accent!",
+            "h-7! rounded-lg! px-2.5! text-xs! font-medium! bg-float-hover! text-foreground! hover:bg-foreground/15!",
             "mt-2 w-full justify-center whitespace-normal text-center sm:mt-0 sm:w-auto sm:shrink-0",
             toastOptions?.classNames?.actionButton,
           ),
           cancelButton: cn(
-            "h-7! rounded-md! px-2.5! text-xs! bg-transparent! text-muted-foreground! hover:text-foreground!",
+            "h-7! rounded-lg! px-2.5! text-xs! bg-transparent! text-muted-foreground! hover:text-foreground!",
             toastOptions?.classNames?.cancelButton,
           ),
         },

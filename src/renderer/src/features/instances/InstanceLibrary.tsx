@@ -659,7 +659,7 @@ export function InstanceLibrary({
                       </Button>
                     </DropdownMenuTrigger>
                   </Hint>
-                  <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuContent align="end" className="min-w-56">
                     {facetCount === 0 && (
                       <div className="px-2 py-2.5 text-center">
                         {organizeUnreadable ? (
@@ -824,7 +824,7 @@ export function InstanceLibrary({
                       </Button>
                     </DropdownMenuTrigger>
                   </Hint>
-                  <DropdownMenuContent align="end" className="w-52">
+                  <DropdownMenuContent align="end" className="min-w-52">
                     {newMenu.map((item) => (
                       <Fragment key={item.id}>
                         {item.id === "group" && <DropdownMenuSeparator />}
@@ -1117,7 +1117,7 @@ export function InstanceLibrary({
                               </Button>
                             </DropdownMenuTrigger>
                           </Hint>
-                          <DropdownMenuContent align="end" className="w-52">
+                          <DropdownMenuContent align="end" className="min-w-52">
                             {groupActions(entry.id, entry.name).map(
                               (action) => (
                                 <Fragment key={action.id}>
@@ -1150,7 +1150,7 @@ export function InstanceLibrary({
                   return (
                     <ContextMenu key={entry.key}>
                       <ContextMenuTrigger asChild>{header}</ContextMenuTrigger>
-                      <ContextMenuContent className="w-52">
+                      <ContextMenuContent className="min-w-52">
                         {groupActions(entry.id, entry.name).map((action) => (
                           <Fragment key={action.id}>
                             {action.destructive && <ContextMenuSeparator />}
@@ -1196,7 +1196,7 @@ export function InstanceLibrary({
                     </Hint>
                     <DropdownMenuContent
                       align="end"
-                      className="w-56"
+                      className="min-w-56"
                       onClick={(event) => event.stopPropagation()}
                     >
                       {actions.slice(1).map((group, index) => (
@@ -1270,7 +1270,7 @@ export function InstanceLibrary({
                           />
                         )}
                       </ContextMenuTrigger>
-                      <ContextMenuContent className="w-56">
+                      <ContextMenuContent className="min-w-56">
                         {actions.map((group, index) => (
                           <div key={group[0]?.id ?? index}>
                             {index > 0 && <ContextMenuSeparator />}

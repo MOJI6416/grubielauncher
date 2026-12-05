@@ -681,7 +681,7 @@ export function Worlds({
                         </button>
                       </ContextMenuTrigger>
                       <ContextMenuContent
-                        className="w-56"
+                        className="min-w-56"
                         onCloseAutoFocus={(event) => {
                           if (!keepFocusRef.current) return;
                           keepFocusRef.current = false;

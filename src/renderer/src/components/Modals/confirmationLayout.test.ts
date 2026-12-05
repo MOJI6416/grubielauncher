@@ -60,7 +60,7 @@ describe("orderButtons", () => {
         { text: "Отмена", color: "default" },
       ]),
     ).toEqual([
-      ["Отмена", "secondary"],
+      ["Отмена", "outline"],
       ["Удалить", "destructive"],
     ]);
   });
@@ -72,7 +72,7 @@ describe("orderButtons", () => {
         { text: "Открыть", color: "danger" },
       ]),
     ).toEqual([
-      ["Отмена", "secondary"],
+      ["Отмена", "outline"],
       ["Открыть", "destructive"],
     ]);
   });
@@ -83,7 +83,7 @@ describe("orderButtons", () => {
       { text: "Запустить без обновления" },
     ]);
 
-    expect(slots.map((slot) => slot.variant)).toEqual(["secondary", "default"]);
+    expect(slots.map((slot) => slot.variant)).toEqual(["outline", "default"]);
     expect(slots.filter((slot) => slot.isPrimary)).toHaveLength(1);
   });
 
@@ -95,8 +95,8 @@ describe("orderButtons", () => {
         { text: "Готово", color: "primary" },
       ]),
     ).toEqual([
-      ["A", "secondary"],
-      ["B", "secondary"],
+      ["A", "outline"],
+      ["B", "outline"],
       ["Готово", "default"],
     ]);
   });

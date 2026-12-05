@@ -1,59 +1,23 @@
-import { ReactNode, useMemo, useRef, useState } from "react";
+import { ReactNode, useMemo, useState, useRef } from "react";
 import {
   AlertDialog,
   AlertDialogContent,
   AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
-import {
-  CircleCheck,
-  Info,
-  Loader2,
-  OctagonAlert,
-  RotateCcw,
-  TriangleAlert,
-} from "lucide-react";
+import { Loader2, RotateCcw, TriangleAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
-import {
-  ConfirmationTone,
-  ConfirmationToneKind,
-  orderButtons,
-  resolveTone,
-} from "./confirmationLayout";
+import { ConfirmationTone, orderButtons, resolveTone } from "./confirmationLayout";
 
 type Tone = ConfirmationTone;
-
-const ICON: Record<ConfirmationToneKind, typeof Info> = {
-  danger: OctagonAlert,
-  warning: TriangleAlert,
-  success: CircleCheck,
-  neutral: Info,
-};
-
-const ICON_TONE: Record<ConfirmationToneKind, string> = {
-  danger: "bg-destructive/12 text-destructive",
-  warning: "bg-warning/12 text-warning",
-  success: "bg-success/12 text-success",
-  neutral: "bg-surface-3 text-muted-foreground",
-};
 
 const LINE_TONE: Record<string, string> = {
   danger: "text-destructive",
   warning: "text-warning",
   success: "text-success",
 };
-
-function Keycap({ children }: { children: ReactNode }) {
-  return (
-    <kbd className="ml-1 rounded border border-border bg-background/40 px-1 font-mono text-3xs leading-4 text-faint">
-      {children}
-    </kbd>
-  );
-}
 
 export function Confirmation({
   onClose,
@@ -93,7 +57,6 @@ export function Confirmation({
   const tone = useMemo(() => resolveTone(content, buttons), [content, buttons]);
   const slots = useMemo(() => orderButtons(buttons), [buttons]);
 
-  const ToneIcon = ICON[tone];
   const isDangerous = tone === "danger" || tone === "warning";
 
   const defaultPosition = slots.findIndex((slot, position) =>
@@ -136,92 +99,73 @@ export function Confirmation({
           defaultRef.current.focus();
         }}
       >
-        <div className="min-h-0 min-w-0 overflow-y-auto">
-          <AlertDialogHeader className="flex min-w-0 flex-row items-start gap-3 px-4 pt-4 pb-3 text-left">
-            <span
-              className={cn(
-                "flex size-8 shrink-0 items-center justify-center rounded-lg",
-                ICON_TONE[tone],
-              )}
-            >
-              <ToneIcon className="size-4" />
-            </span>
-            <div className="grid min-w-0 flex-1 gap-1.5 [overflow-wrap:anywhere]">
-              <AlertDialogTitle className="text-sm leading-5">
-                {title}
-              </AlertDialogTitle>
+        <div className="grid min-h-0 min-w-0 gap-4 overflow-y-auto px-5 pt-5 [overflow-wrap:anywhere]">
+          <div className="grid min-w-0 gap-1.5">
+            <AlertDialogTitle className="text-base leading-6 font-semibold">
+              {title}
+            </AlertDialogTitle>
 
-              {content.map((item, index) =>
-                index === 0 ? (
-                  <AlertDialogDescription
-                    key={index}
-                    className={cn(
-                      "text-xs leading-4.5 text-wrap",
-                      LINE_TONE[item.color ?? ""] ?? "text-foreground",
-                    )}
-                  >
-                    {item.text}
-                  </AlertDialogDescription>
-                ) : (
-                  <p
-                    key={index}
-                    className={cn(
-                      "text-xs leading-4.5",
-                      LINE_TONE[item.color ?? ""] ?? "text-muted-foreground",
-                    )}
-                  >
-                    {item.text}
-                  </p>
-                ),
-              )}
-            </div>
-          </AlertDialogHeader>
-
-          {(children || reversible !== undefined) && (
-            <div className="grid min-w-0 gap-2.5 px-4 pb-3 [overflow-wrap:anywhere]">
-              {children}
-
-              {reversible !== undefined && (
-                <p
+            {content.map((item, index) =>
+              index === 0 ? (
+                <AlertDialogDescription
+                  key={index}
                   className={cn(
-                    "flex items-center gap-1.5 text-2xs",
-                    reversible ? "text-faint" : "text-destructive",
+                    "text-body text-wrap",
+                    LINE_TONE[item.color ?? ""] ?? "text-muted-foreground",
                   )}
                 >
-                  {reversible ? (
-                    <RotateCcw className="size-3 shrink-0" />
-                  ) : (
-                    <TriangleAlert className="size-3 shrink-0" />
+                  {item.text}
+                </AlertDialogDescription>
+              ) : (
+                <p
+                  key={index}
+                  className={cn(
+                    "text-body",
+                    LINE_TONE[item.color ?? ""] ?? "text-muted-foreground",
                   )}
-                  {t(reversible ? "common.reversible" : "common.irreversible")}
+                >
+                  {item.text}
                 </p>
+              ),
+            )}
+          </div>
+
+          {children && <div className="grid min-w-0 gap-2.5">{children}</div>}
+
+          {reversible !== undefined && (
+            <p
+              className={cn(
+                "flex items-center gap-1.5 text-xs",
+                reversible ? "text-faint" : "text-destructive",
               )}
-            </div>
+            >
+              {reversible ? (
+                <RotateCcw className="size-3.5 shrink-0" />
+              ) : (
+                <TriangleAlert className="size-3.5 shrink-0" />
+              )}
+              {t(reversible ? "common.reversible" : "common.irreversible")}
+            </p>
           )}
         </div>
 
-        <AlertDialogFooter className="m-0 min-w-0 shrink-0 gap-2 px-4 pt-1 pb-4 sm:flex-wrap">
-          {slots.map((slot, position) => {
-            return (
-              <Button
-                key={slot.index}
-                ref={position === defaultPosition ? defaultRef : undefined}
-                variant={slot.variant}
-                className="h-auto min-h-8 max-w-full whitespace-normal [overflow-wrap:anywhere]"
-                disabled={isBusy && activeBtn !== slot.index}
-                onClick={() => void press(slot.index)}
-              >
-                {(slot.button.loading || activeBtn === slot.index) && (
-                  <Loader2 className="animate-spin" />
-                )}
-                {slot.button.text}
-                {slot.isPrimary
-                  ? !isDangerous && <Keycap>↵</Keycap>
-                  : position === 0 && <Keycap>Esc</Keycap>}
-              </Button>
-            );
-          })}
-        </AlertDialogFooter>
+        <div className="flex min-w-0 shrink-0 flex-wrap justify-end gap-2 px-5 pt-5 pb-5">
+          {slots.map((slot, position) => (
+            <Button
+              key={slot.index}
+              ref={position === defaultPosition ? defaultRef : undefined}
+              variant={slot.variant}
+              className="h-auto min-h-9 max-w-full whitespace-normal [overflow-wrap:anywhere]"
+              disabled={isBusy && activeBtn !== slot.index}
+              onClick={() => void press(slot.index)}
+            >
+              {(slot.button.loading || activeBtn === slot.index) && (
+                <Loader2 className="animate-spin" />
+              )}
+              {slot.button.text}
+            </Button>
+          ))}
+        </div>
       </AlertDialogContent>
     </AlertDialog>
   );

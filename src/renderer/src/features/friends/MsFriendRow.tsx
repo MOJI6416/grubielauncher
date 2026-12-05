@@ -68,7 +68,7 @@ function MsFriendRowComponent({
         </div>
       </ContextMenuTrigger>
 
-      <ContextMenuContent className="w-60">
+      <ContextMenuContent className="min-w-60">
         <ContextMenuItem onSelect={() => onCopyNickname(friend.name)}>
           <Copy size={18} />
           {t("friends.copyNickname")}

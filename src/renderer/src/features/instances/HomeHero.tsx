@@ -372,7 +372,7 @@ export function HomeHero({
                 </Button>
               </DropdownMenuTrigger>
             </Hint>
-            <DropdownMenuContent align="start" className="w-56">
+            <DropdownMenuContent align="start" className="min-w-56">
               {menuGroups.map((group, index) => (
                 <div key={group[0]?.id ?? index}>
                   {index > 0 && <DropdownMenuSeparator />}

@@ -173,7 +173,7 @@ export function VoiceCallToast() {
         dismissible: false,
         classNames: {
           toast:
-            "border-border bg-popover text-popover-foreground rounded-xl px-4 py-3 shadow-lg",
+            "surface-glass text-popover-foreground rounded-xl px-4 py-3",
         },
       },
     );

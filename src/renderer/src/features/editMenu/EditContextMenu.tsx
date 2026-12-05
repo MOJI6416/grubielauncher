@@ -176,7 +176,7 @@ export function EditContextMenu() {
       role="menu"
       aria-label={t("editMenu.label")}
       style={{ left: position.left, top: position.top }}
-      className="fixed z-[100] min-w-48 rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-xl animate-in fade-in-0 zoom-in-95"
+      className="fixed z-[100] min-w-48 rounded-xl p-1 text-popover-foreground surface-glass animate-in fade-in-0 zoom-in-95"
       onContextMenu={(event) => event.preventDefault()}
     >
       {menu.items.map((item, index) => {
@@ -203,7 +203,7 @@ export function EditContextMenu() {
             onMouseDown={(event) => event.preventDefault()}
             onMouseEnter={() => setActive(enabled ? index : -1)}
             onClick={() => run(item)}
-            className="flex h-8 w-full items-center gap-2 rounded-lg px-2 text-left text-sm outline-hidden select-none disabled:pointer-events-none disabled:opacity-40 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
+            className="flex h-8 w-full items-center gap-2 rounded-lg px-2 text-left text-sm outline-hidden select-none disabled:pointer-events-none disabled:opacity-40 data-[highlighted]:bg-float-hover"
           >
             <Icon className="size-4 shrink-0 text-muted-foreground" />
             <span className="flex-1 whitespace-nowrap">{label}</span>

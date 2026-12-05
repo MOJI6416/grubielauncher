@@ -241,7 +241,7 @@ function GroupRow({
           </div>
         </div>
       </ContextMenuTrigger>
-      <ContextMenuContent className="w-56">
+      <ContextMenuContent className="min-w-56">
         <GroupMenuItems
           menu="context"
           group={group}

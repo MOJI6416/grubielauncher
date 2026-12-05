@@ -672,7 +672,7 @@ export function ServersPanel({
                         </div>
                       </ContextMenuTrigger>
 
-                      <ContextMenuContent className="w-52">
+                      <ContextMenuContent className="min-w-52">
                         <ContextMenuItem
                           disabled={!runGame}
                           onSelect={() => play(server)}

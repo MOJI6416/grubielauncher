@@ -295,7 +295,7 @@ export function AgentHistoryRail({
                               </DropdownMenu>
                             </div>
                           </ContextMenuTrigger>
-                          <ContextMenuContent className="w-44">
+                          <ContextMenuContent className="min-w-44">
                             <ChatMenuItems
                               menu="context"
                               chat={chat}

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FolderPen, FolderPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -43,7 +42,6 @@ export function GroupDialog({
     onClose();
   };
 
-  const Icon = group ? FolderPen : FolderPlus;
   const title = group
     ? t("versions.groups.rename")
     : t("versions.groups.create");
@@ -53,17 +51,16 @@ export function GroupDialog({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader className="min-w-0">
-          <DialogTitle className="flex min-w-0 items-center gap-2">
-            <Icon className="size-5 shrink-0" />
+          <DialogTitle className="min-w-0">
             <Hint content={title} variant="text" truncatedOnly>
-              <span className="truncate">{title}</span>
+              <span className="block truncate">{title}</span>
             </Hint>
           </DialogTitle>
         </DialogHeader>
 
         <form
           id={GROUP_FORM_ID}
-          className="flex flex-col gap-3"
+          className="flex flex-col gap-2"
           onSubmit={(event) => {
             event.preventDefault();
             submit();
@@ -83,7 +80,7 @@ export function GroupDialog({
         </form>
 
         <DialogFooter>
-          <Button type="button" variant="secondary" onClick={onClose}>
+          <Button type="button" variant="outline" onClick={onClose}>
             {t("common.cancel")}
           </Button>
           <Button type="submit" form={GROUP_FORM_ID} disabled={!draft.trim()}>

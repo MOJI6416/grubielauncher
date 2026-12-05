@@ -9,11 +9,11 @@
   "components": {
     "uppercase": 10,
     "tracking": 12,
-    "fontMono": 34,
+    "fontMono": 33,
     "gradient": 2,
     "backdropBlur": 2,
     "borderDashed": 5,
-    "microText": 11
+    "microText": 10
   },
   "components/ui": {
     "tracking": 1,
@@ -256,12 +256,12 @@
   "_total": {
     "uppercase": 81,
     "tracking": 90,
-    "fontMono": 470,
+    "fontMono": 469,
     "bigRadius": 16,
     "gradient": 27,
     "backdropBlur": 6,
     "borderDashed": 50,
-    "microText": 298,
+    "microText": 297,
     "settingDescription": 66
   }
 }

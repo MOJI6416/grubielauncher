@@ -54,10 +54,12 @@ function DialogContent({
   children,
   showCloseButton = true,
   showOverlay = true,
+  framed = false,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
   showOverlay?: boolean;
+  framed?: boolean;
 }) {
   useFocusReturn();
 
@@ -66,8 +68,9 @@ function DialogContent({
       {showOverlay && <DialogOverlay />}
       <DialogPrimitive.Content
         data-slot="dialog-content"
+        data-framed={framed || undefined}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 m-auto grid h-fit w-full max-h-[calc(100%-2rem)] max-w-[calc(100%-2rem)] gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "group/dialog fixed inset-x-0 bottom-0 z-50 m-auto grid h-fit w-full max-h-[calc(100%-2rem)] max-w-[calc(100%-2rem)] gap-4 rounded-xl p-5 text-sm text-popover-foreground surface-glass duration-150 outline-none sm:max-w-md data-[framed]:flex data-[framed]:flex-col data-[framed]:gap-0 data-[framed]:p-0 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
           className,
         )}
         {...props}
@@ -79,7 +82,7 @@ function DialogContent({
             <DialogPrimitive.Close data-slot="dialog-close" asChild>
               <Button
                 variant="ghost"
-                className="absolute top-2 right-2"
+                className="absolute top-3 right-3"
                 size="icon-sm"
                 aria-label={i18n.t("common.close")}
               >
@@ -97,7 +100,23 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("flex flex-col gap-2", className)}
+      className={cn(
+        "flex flex-col gap-1.5 group-data-[framed]/dialog:shrink-0 group-data-[framed]/dialog:px-5 group-data-[framed]/dialog:pt-5 group-data-[framed]/dialog:pb-4",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="dialog-body"
+      className={cn(
+        "min-h-0 min-w-0 group-data-[framed]/dialog:flex-1 group-data-[framed]/dialog:overflow-y-auto group-data-[framed]/dialog:px-5",
+        className,
+      )}
       {...props}
     />
   );
@@ -115,7 +134,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl px-4 pb-4 sm:flex-row sm:justify-end",
+        "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end group-data-[framed]/dialog:shrink-0 group-data-[framed]/dialog:px-5 group-data-[framed]/dialog:pt-4 group-data-[framed]/dialog:pb-5",
         className,
       )}
       {...props}
@@ -123,7 +142,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close asChild>
-          <Button variant="outline">Close</Button>
+          <Button variant="outline">{i18n.t("common.close")}</Button>
         </DialogPrimitive.Close>
       )}
     </div>
@@ -138,7 +157,7 @@ function DialogTitle({
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn(
-        "font-heading pr-10 text-base leading-tight font-semibold",
+        "font-heading pr-10 text-base leading-6 font-semibold",
         className,
       )}
       {...props}
@@ -154,7 +173,7 @@ function DialogDescription({
     <DialogPrimitive.Description
       data-slot="dialog-description"
       className={cn(
-        "text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        "text-body text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
         className,
       )}
       {...props}
@@ -164,6 +183,7 @@ function DialogDescription({
 
 export {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,

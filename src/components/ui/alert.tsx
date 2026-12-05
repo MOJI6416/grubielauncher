@@ -4,18 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const alertVariants = cva(
-  "relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-lg border px-4 py-3 text-sm has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 [&>svg]:size-4 [&>svg]:translate-y-0.5",
+  "relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-xl px-4 py-3 text-sm has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 [&>svg]:size-4 [&>svg]:translate-y-0.5",
   {
     variants: {
       variant: {
-        default: "bg-card text-card-foreground [&>svg]:text-current",
+        default: "bg-surface-2 text-card-foreground [&>svg]:text-current",
         destructive:
-          "border-destructive/40 bg-surface-2 text-card-foreground [&>svg]:text-destructive",
+          "bg-destructive/10 text-card-foreground [&>svg]:text-destructive",
         warning:
-          "border-warning/40 bg-surface-2 text-card-foreground [&>svg]:text-warning",
+          "bg-warning/10 text-card-foreground [&>svg]:text-warning",
         success:
-          "border-success/40 bg-surface-2 text-card-foreground [&>svg]:text-success",
-        info: "border-border/70 bg-muted/30 text-card-foreground [&>svg]:text-muted-foreground",
+          "bg-success/10 text-card-foreground [&>svg]:text-success",
+        info: "bg-surface-2 text-card-foreground [&>svg]:text-muted-foreground",
       },
     },
     defaultVariants: {

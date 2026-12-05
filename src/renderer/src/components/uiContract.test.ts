@@ -3,6 +3,7 @@ import { join, relative, resolve } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import {
+  GLASS_LAYERS,
   areaOf,
   countMetrics,
   measureUi,
@@ -253,6 +254,13 @@ describe("ui contract", () => {
 
   it("brings back none of the removed decor", () => {
     expect(measureUi().forbidden).toEqual([]);
+  });
+
+  it("keeps glass on floating layers only", () => {
+    const misplaced = measureUi().glass.filter(
+      (path) => !GLASS_LAYERS.includes(path),
+    );
+    expect(misplaced).toEqual([]);
   });
 
   it("leaves toast colours to the Toaster", () => {
