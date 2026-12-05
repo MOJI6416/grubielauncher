@@ -3940,7 +3940,7 @@
     "export": "Експорт у .zip",
     "exported": "Світ вивантажено",
     "exportError": "Не вдалося вивантажити світ",
-    "import": "Імпорт .zip",
+    "import": "Імпорт",
     "imported": "Світ {{name}} імпортовано",
     "importError": "Не вдалося імпортувати світ",
     "transferErrors": {

@@ -3882,7 +3882,7 @@
     "export": "Export to .zip",
     "exported": "World exported",
     "exportError": "Couldn't export the world",
-    "import": "Import .zip",
+    "import": "Import",
     "imported": "World {{name}} imported",
     "importError": "Couldn't import the world",
     "transferErrors": {

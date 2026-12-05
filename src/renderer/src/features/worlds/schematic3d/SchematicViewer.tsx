@@ -314,7 +314,7 @@ export function SchematicViewer({
 
       {status.kind === "ready" && (
         <>
-          <div className="pointer-events-none absolute top-2 left-2 flex max-w-[60%] flex-col items-start gap-1">
+          <div className="pointer-events-none absolute top-2 right-64 left-2 flex flex-col items-start gap-1">
             {building && (
               <span className="rounded-md bg-surface-2/90 px-2 py-1 text-xs text-muted-foreground tabular-nums">
                 {t("schematics.viewer.building", { percent: Math.floor(built * 100) })}
@@ -322,7 +322,7 @@ export function SchematicViewer({
             )}
             {limited && (
               <Hint content={t("schematics.viewer.limitedHint")}>
-                <span className="pointer-events-auto flex items-center gap-1 rounded-md bg-surface-2/90 px-2 py-1 text-xs text-warning">
+                <span className="pointer-events-auto flex max-w-full items-center gap-1 rounded-md bg-surface-2/90 px-2 py-1 text-xs text-warning">
                   <TriangleAlert className="size-3.5 shrink-0" />
                   <span className="truncate">
                     {t("schematics.viewer.limited", {
@@ -342,7 +342,7 @@ export function SchematicViewer({
                     : "schematics.viewer.otherTexturesHint",
                 )}
               >
-                <span className="pointer-events-auto truncate rounded-md bg-surface-2/90 px-2 py-1 text-xs text-info">
+                <span className="pointer-events-auto max-w-full truncate rounded-md bg-surface-2/90 px-2 py-1 text-xs text-info">
                   {t(
                     notes.textures === "none"
                       ? "schematics.viewer.noTextures"

@@ -585,7 +585,9 @@ export function ChunkEditor({
                   aria-label={t("worldChunks.dimension")}
                 >
                   <Globe className="text-muted-foreground" />
-                  <SelectValue placeholder={t("worldChunks.dimension")} />
+                  <SelectValue placeholder={t("worldChunks.dimension")}>
+                    {dimension ? dimensionLabel(dimension) : null}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {dimensions.map((entry) => (
@@ -607,7 +609,7 @@ export function ChunkEditor({
               >
                 <SelectTrigger
                   size="sm"
-                  className="w-48"
+                  className="w-56"
                   aria-label={t("worldChunks.colorMode")}
                 >
                   <Layers className="text-muted-foreground" />
@@ -685,7 +687,7 @@ export function ChunkEditor({
               <div className="flex items-center gap-1">
                 <Input
                   type="number"
-                  className="h-8 w-20 text-body tabular-nums"
+                  className="h-8 w-18 text-body tabular-nums"
                   placeholder="X"
                   aria-label={t("worldChunks.tools.gotoX")}
                   value={gotoX}
@@ -696,7 +698,7 @@ export function ChunkEditor({
                 />
                 <Input
                   type="number"
-                  className="h-8 w-20 text-body tabular-nums"
+                  className="h-8 w-18 text-body tabular-nums"
                   placeholder="Z"
                   aria-label={t("worldChunks.tools.gotoZ")}
                   value={gotoZ}
@@ -716,37 +718,6 @@ export function ChunkEditor({
                   </Button>
                 </Hint>
               </div>
-
-              <Hint content={`${t("worldChunks.tools.fit")} · F`}>
-                <Button
-                  variant="outline"
-                  size="icon-sm"
-                  aria-label={t("worldChunks.tools.fit")}
-                  onClick={() => fitToWorld()}
-                >
-                  <Maximize />
-                </Button>
-              </Hint>
-              <Hint content={t("worldChunks.tools.zoomIn")}>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={t("worldChunks.tools.zoomIn")}
-                  onClick={() => zoomBy(1.25)}
-                >
-                  <ZoomIn />
-                </Button>
-              </Hint>
-              <Hint content={t("worldChunks.tools.zoomOut")}>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={t("worldChunks.tools.zoomOut")}
-                  onClick={() => zoomBy(0.8)}
-                >
-                  <ZoomOut />
-                </Button>
-              </Hint>
 
               <div className="ml-auto flex items-center gap-2">
                 {scanning ? (
@@ -813,6 +784,39 @@ export function ChunkEditor({
                 onClickChunk={handleClickChunk}
                 onResize={handleResize}
               />
+
+              <div className="absolute right-2 bottom-2 flex flex-col gap-0.5 rounded-lg bg-surface-2 p-0.5">
+                <Hint content={t("worldChunks.tools.zoomIn")} side="left">
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={t("worldChunks.tools.zoomIn")}
+                    onClick={() => zoomBy(1.25)}
+                  >
+                    <ZoomIn />
+                  </Button>
+                </Hint>
+                <Hint content={t("worldChunks.tools.zoomOut")} side="left">
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={t("worldChunks.tools.zoomOut")}
+                    onClick={() => zoomBy(0.8)}
+                  >
+                    <ZoomOut />
+                  </Button>
+                </Hint>
+                <Hint content={`${t("worldChunks.tools.fit")} · F`} side="left">
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={t("worldChunks.tools.fit")}
+                    onClick={() => fitToWorld()}
+                  >
+                    <Maximize />
+                  </Button>
+                </Hint>
+              </div>
 
               {regionsStatus === "ready" && totals.regions === 0 && (
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">

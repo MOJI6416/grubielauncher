@@ -3918,7 +3918,7 @@
     "export": "Exportar a .zip",
     "exported": "Mundo exportado",
     "exportError": "No se pudo exportar el mundo",
-    "import": "Importar .zip",
+    "import": "Importar",
     "imported": "Mundo {{name}} importado",
     "importError": "No se pudo importar el mundo",
     "transferErrors": {

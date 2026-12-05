@@ -3882,7 +3882,7 @@
     "export": "Als .zip exportieren",
     "exported": "Welt exportiert",
     "exportError": "Welt konnte nicht exportiert werden",
-    "import": ".zip importieren",
+    "import": "Importieren",
     "imported": "Welt {{name}} importiert",
     "importError": "Welt konnte nicht importiert werden",
     "transferErrors": {

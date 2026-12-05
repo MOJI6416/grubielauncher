@@ -3882,7 +3882,7 @@
     "export": ".zip olarak dışa aktar",
     "exported": "Dünya dışa aktarıldı",
     "exportError": "Dünya dışa aktarılamadı",
-    "import": ".zip içe aktar",
+    "import": "İçe aktar",
     "imported": "{{name}} dünyası içe aktarıldı",
     "importError": "Dünya içe aktarılamadı",
     "transferErrors": {

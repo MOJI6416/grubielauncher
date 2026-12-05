@@ -3940,7 +3940,7 @@
     "export": "Экспорт в .zip",
     "exported": "Мир выгружен",
     "exportError": "Не удалось выгрузить мир",
-    "import": "Импорт .zip",
+    "import": "Импорт",
     "imported": "Мир {{name}} импортирован",
     "importError": "Не удалось импортировать мир",
     "transferErrors": {
