@@ -472,7 +472,7 @@ export function AccountsPanel() {
                       </span>
                     </Hint>
                     <Hint content={pitch} variant="text" truncatedOnly>
-                      <span className="truncate text-xs text-faint">
+                      <span className="line-clamp-2 text-xs text-faint">
                         {pitch}
                       </span>
                     </Hint>

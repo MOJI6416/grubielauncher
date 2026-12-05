@@ -455,7 +455,7 @@ export function ProfileConnections({
             {t("connections.title")}
           </span>
           <Hint content={summary} variant="text" truncatedOnly>
-            <span className="truncate text-xs text-muted-foreground">
+            <span className="line-clamp-2 text-xs text-muted-foreground">
               {summary}
             </span>
           </Hint>
