@@ -286,6 +286,13 @@ describe("ui contract", () => {
     expect(icons.match(/"(stroke|fill)":"(?!currentColor|none)[^"]*"/g) ?? []).toEqual([]);
   });
 
+  it("draws switch and checkbox state from aria-checked, which a Hint trigger keeps", () => {
+    const switchRoot = readFileSync(join(UI, "ui/switch.tsx"), "utf8").split("SwitchPrimitive.Thumb")[0];
+    const checkbox = readFileSync(join(UI, "ui/checkbox.tsx"), "utf8");
+    expect(switchRoot).not.toMatch(/data-\[state=(un)?checked\]:/);
+    expect(checkbox).not.toMatch(/data-checked:|data-\[state=checked\]:/);
+  });
+
   it("leaves toast colours to the Toaster", () => {
     const sonner = readFileSync(join(UI, "ui/sonner.tsx"), "utf8");
     expect(sonner).not.toMatch(/theme="/);
