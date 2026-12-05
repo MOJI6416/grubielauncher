@@ -13,7 +13,7 @@ import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { PACK_CONTENT_ORDER } from "./packSummary";
 
-const ROW_HEIGHT = 34;
+const ROW_HEIGHT = 36;
 
 export interface PackContentItem {
   key: string;
@@ -114,11 +114,11 @@ export function PackContentList({
   return (
     <section
       className={cn(
-        "flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-surface-1",
+        "flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2",
         className,
       )}
     >
-      <header className="flex h-9 shrink-0 items-center gap-2 border-b border-border pr-1.5 pl-2.5">
+      <header className="flex h-10 shrink-0 items-center gap-2 px-3">
         {optionalCount > 0 || unknownCount > 0 ? (
           <SegmentedControl<View>
             value={activeView}
@@ -150,23 +150,23 @@ export function PackContentList({
           />
         ) : (
           <>
-            <span className="shrink-0 text-2xs font-semibold tracking-[0.08em] text-faint uppercase">
+            <span className="shrink-0 text-sm font-semibold text-foreground">
               {title}
             </span>
-            <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
+            <span className="shrink-0 text-xs text-faint tabular-nums">
               {items.length}
             </span>
           </>
         )}
 
-        <div className="ml-auto flex min-w-0 items-center gap-1 overflow-hidden">
+        <div className="ml-auto flex min-w-0 items-center gap-3 overflow-hidden">
           {groups.map((group) => (
             <span
               key={group.type}
-              className="shrink-0 rounded-md bg-surface-2 px-1.5 py-0.5 text-3xs text-muted-foreground"
+              className="shrink-0 text-xs text-muted-foreground"
             >
               {t(`modManager.projectTypes.${group.type}`)}
-              <span className="ml-1 font-mono tabular-nums text-faint">
+              <span className="ml-1 text-faint tabular-nums">
                 {group.count}
               </span>
             </span>
@@ -175,8 +175,8 @@ export function PackContentList({
       </header>
 
       {items.length > 8 && (
-        <div className="relative shrink-0 border-b border-border px-1.5 py-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-3.5 -translate-y-1/2 text-faint" />
+        <div className="relative mx-2 mb-1 shrink-0">
+          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -188,17 +188,17 @@ export function PackContentList({
             }}
             placeholder={t("packContent.filter")}
             aria-label={t("packContent.filter")}
-            className="h-7 border-transparent bg-surface-2 pl-7 text-xs"
+            className="h-8 pl-8"
           />
         </div>
       )}
 
-      <div ref={setScrollElement} className="min-h-0 flex-1 overflow-y-auto p-1">
+      <div ref={setScrollElement} className="min-h-0 flex-1 overflow-y-auto px-1 pb-1">
         {isLoading ? (
-          <ListSkeleton rows={8} rowClassName="h-[34px]" iconClassName="size-6 rounded-md" />
+          <ListSkeleton rows={8} rowClassName="h-9" iconClassName="size-6 rounded-md" />
         ) : visible.length === 0 ? (
           <Empty className="h-full px-4">
-            <EmptyDescription className="text-xs">
+            <EmptyDescription>
               {items.length === 0 ? emptyText : t("packContent.notFound")}
             </EmptyDescription>
           </Empty>
@@ -228,7 +228,7 @@ export function PackContentList({
                     transform: `translateY(${row.start}px)`,
                   }}
                   className={cn(
-                    "absolute top-0 left-0 flex w-full items-center gap-2 rounded-lg px-2",
+                    "absolute top-0 left-0 flex w-full items-center gap-2.5 rounded-lg px-2",
                     toggle && "cursor-pointer hover:bg-row-hover",
                   )}
                   onClick={toggle ? () => toggle(!enabled) : undefined}
@@ -247,7 +247,7 @@ export function PackContentList({
                     />
                   )}
 
-                  <span className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-surface-2">
+                  <span className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface-3">
                     {item.iconUrl ? (
                       <img
                         src={item.iconUrl}
@@ -257,14 +257,14 @@ export function PackContentList({
                         className={cn("size-full object-cover", !enabled && "opacity-50")}
                       />
                     ) : (
-                      <Package className="size-3 text-faint" />
+                      <Package className="size-3.5 text-faint" />
                     )}
                   </span>
 
                   <Hint content={item.title} variant="text" truncatedOnly>
                     <span
                       className={cn(
-                        "min-w-0 flex-1 truncate text-xs",
+                        "min-w-0 flex-1 truncate text-body",
                         enabled ? "text-foreground" : "text-muted-foreground",
                       )}
                     >
@@ -282,18 +282,18 @@ export function PackContentList({
                       className="max-w-64"
                     >
                       <span className="flex size-4 shrink-0 items-center justify-center text-warning">
-                        <ShieldQuestion className="size-3.5" />
+                        <ShieldQuestion className="size-4" />
                       </span>
                     </Hint>
                   )}
 
                   {item.optional && !item.unknown && !toggle && (
-                    <span className="shrink-0 text-3xs text-faint">
+                    <span className="shrink-0 text-xs text-faint">
                       {t("packContent.optionalShort")}
                     </span>
                   )}
 
-                  <ContentProviderIcon provider={item.provider} className="size-3" />
+                  <ContentProviderIcon provider={item.provider} className="size-3.5" />
                 </div>
               );
             })}
@@ -302,7 +302,7 @@ export function PackContentList({
       </div>
 
       {footer && (
-        <footer className="flex h-9 shrink-0 items-center border-t border-border px-2.5">
+        <footer className="flex h-9 shrink-0 items-center border-t border-border px-3">
           {footer}
         </footer>
       )}

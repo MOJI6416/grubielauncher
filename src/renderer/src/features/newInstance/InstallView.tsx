@@ -13,7 +13,8 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { motionTransition } from "@/lib/motion";
-import { getLoaderInfo } from "@renderer/components/Loaders";
+import { getLoaderInfo, LoaderIcon } from "@renderer/components/Loaders";
+import { StatGroup } from "@renderer/components/layout/StatGroup";
 import { Hint } from "@renderer/components/Hint";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { formatNumber } from "@renderer/utilities/numbers";
@@ -47,36 +48,21 @@ import {
 import type { Loader } from "@/types/Loader";
 
 const STAGE_LOG_VISIBLE = 6;
-const STAGE_ROW_HEIGHT = 24;
+const STAGE_ROW_HEIGHT = 28;
 
 function StageMark({ state }: { state: StageRow["state"] }) {
   if (state === "running") {
-    return <Loader2 className="size-3 shrink-0 animate-spin text-info" />;
+    return <Loader2 className="size-4 shrink-0 animate-spin text-info" />;
   }
 
   if (state === "done") {
-    return <Check className="size-3 shrink-0 text-success" />;
+    return <Check className="size-4 shrink-0 text-success" />;
   }
 
   return (
-    <span className="flex size-3 shrink-0 items-center justify-center">
+    <span className="flex size-4 shrink-0 items-center justify-center">
       <span className="size-1.5 rounded-full bg-muted-foreground/35" />
     </span>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="min-w-0 rounded-lg bg-surface-2 px-2.5 py-1.5">
-      <Hint content={label} variant="text" truncatedOnly>
-        <p className="truncate text-3xs text-faint">{label}</p>
-      </Hint>
-      <Hint content={value} variant="text" truncatedOnly>
-        <p className="truncate font-mono text-xs tabular-nums text-foreground">
-          {value}
-        </p>
-      </Hint>
-    </div>
   );
 }
 
@@ -161,147 +147,130 @@ export function InstallView({
       : stagePlan("install"),
   ).slice(-STAGE_LOG_VISIBLE);
 
+  const stageText = isQueuedBehind
+    ? t("newInstance.queuedBehind", { name: progress.versionName })
+    : isPausedView
+      ? pauseState === "pending"
+        ? t("installationProgress.pausing")
+        : t("installationProgress.paused")
+      : t(stageLabelKey(currentStage ?? "preparing", operation));
+  const detailText = checkingText || fileName || subDetails || details || "";
+  const subTitle = sub
+    ? t(sub.titleKey || `installationProgress.subProgress.${sub.kind}.title`)
+    : "";
+
   return (
     <LazyMotion features={domAnimation}>
-      <div className="m-auto flex w-full max-w-2xl flex-col gap-4">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className={cn("size-2.5 shrink-0 rounded-full", info.dot)} />
+      <div className="flex min-h-0 w-full max-w-3xl flex-1 flex-col gap-5">
+        <div className="flex min-w-0 items-center gap-2">
+          <LoaderIcon loader={loader} className="size-4 shrink-0" />
           <Hint content={name} variant="text" truncatedOnly>
-            <span className="min-w-0 flex-1 truncate text-base font-semibold text-foreground">
+            <span className="min-w-0 truncate text-sm font-medium text-muted-foreground">
               {name}
             </span>
           </Hint>
-          <span className="shrink-0 text-2xs text-faint">
-            {t("installationProgress.overallLabel")}
-          </span>
-          <span className="shrink-0 font-mono text-sm tabular-nums text-muted-foreground">
-            {isIndeterminate ? "…" : `${percent}%`}
-          </span>
+          <span className="shrink-0 text-sm text-faint">{info.name}</span>
         </div>
 
-        <Progress
-          value={isIndeterminate ? 100 : percent}
-          max={100}
-          className={cn(
-            "h-2",
-            isIndeterminate && !isPausedView && "progress-sweep",
-            isPausedView && "[&_[data-slot=progress-indicator]]:animate-pulse",
-          )}
-        />
+        <div className="flex flex-col gap-3">
+          <div className="flex min-w-0 items-end gap-4">
+            <Hint content={stageText} variant="text" truncatedOnly>
+              <span className="min-w-0 flex-1 truncate text-xl font-semibold text-foreground">
+                {stageText}
+              </span>
+            </Hint>
+            <span className="shrink-0 text-2xl font-semibold text-foreground tabular-nums">
+              {isIndeterminate ? "…" : `${percent}%`}
+            </span>
+          </div>
 
-        <div className="grid gap-2 rounded-xl border border-border bg-surface-1 p-2.5">
-          <div className="flex h-5 min-w-0 items-center gap-2">
-            {isPausedView ? (
-              <Pause className="size-3.5 shrink-0 text-warning" />
-            ) : (
-              <Loader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
+          <Progress
+            value={isIndeterminate ? 100 : percent}
+            max={100}
+            className={cn(
+              "h-2",
+              isIndeterminate && !isPausedView && "progress-sweep",
+              isPausedView &&
+                "[&_[data-slot=progress-indicator]]:animate-pulse",
             )}
-            <Hint content={isQueuedBehind ? t("newInstance.queuedBehind", { name: progress.versionName }) : isPausedView ? pauseState === "pending" ? t("installationProgress.pausing") : t("installationProgress.paused") : t(stageLabelKey(currentStage ?? "preparing", operation))} variant="text" truncatedOnly>
-              <span className="min-w-0 flex-1 truncate text-sm text-foreground">
-                {isQueuedBehind
-                  ? t("newInstance.queuedBehind", {
-                      name: progress.versionName,
-                    })
-                  : isPausedView
-                    ? pauseState === "pending"
-                      ? t("installationProgress.pausing")
-                      : t("installationProgress.paused")
-                    : t(stageLabelKey(currentStage ?? "preparing", operation))}
+          />
+
+          <div className="flex h-5 min-w-0 items-center gap-2 text-xs text-muted-foreground">
+            {isPausedView && <Pause className="size-3.5 shrink-0 text-warning" />}
+            {groupLabel && <span className="shrink-0">{groupLabel}</span>}
+            <Hint content={detailText} variant="text" truncatedOnly>
+              <span
+                className={cn(
+                  "min-w-0 flex-1 truncate text-faint",
+                  checkingText ? "tabular-nums" : "font-mono",
+                )}
+              >
+                {detailText}
               </span>
             </Hint>
             {eta !== null && eta > 0 && !isPausedView && (
-              <span className="shrink-0 font-mono text-xs tabular-nums text-faint">
+              <span className="shrink-0 tabular-nums">
                 {t("taskCenter.remaining")} {format.seconds(eta)}
               </span>
             )}
           </div>
-
-          <p className="flex h-4 min-w-0 items-center gap-1.5">
-            {fileName && (
-              <span className="shrink-0 text-3xs tracking-[0.06em] text-faint uppercase">
-                {t("installationProgress.nowDownloading")}
-              </span>
-            )}
-            {groupLabel && (
-              <span className="shrink-0 rounded bg-surface-2 px-1.5 py-0.5 text-3xs text-muted-foreground">
-                {groupLabel}
-              </span>
-            )}
-            <Hint
-              content={checkingText || fileName || subDetails || details}
-              variant="text"
-              truncatedOnly
-            >
-              <span
-                className={cn(
-                  "min-w-0 flex-1 truncate text-2xs text-faint",
-                  checkingText ? "tabular-nums" : "font-mono",
-                )}
-              >
-                {checkingText || fileName || subDetails || details || ""}
-              </span>
-            </Hint>
-          </p>
-
-          {showInstaller && sub ? (
-            <div className="grid gap-1.5 rounded-lg bg-surface-2 px-2.5 py-2">
-              <div className="flex min-w-0 items-center gap-2">
-                <Hint content={t(sub.titleKey || `installationProgress.subProgress.${sub.kind}.title`)} variant="text" truncatedOnly>
-                  <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
-                    {t(
-                      sub.titleKey ||
-                        `installationProgress.subProgress.${sub.kind}.title`,
-                    )}
-                  </span>
-                </Hint>
-                {!sub.isIndeterminate && (
-                  <span className="shrink-0 font-mono text-xs tabular-nums text-faint">
-                    {clampPercent(sub.progressPercent)}%
-                  </span>
-                )}
-              </div>
-              <Progress
-                value={
-                  sub.isIndeterminate ? 100 : clampPercent(sub.progressPercent)
-                }
-                max={100}
-                className={cn(
-                  "h-1",
-                  sub.isIndeterminate && !isPausedView && "progress-sweep",
-                )}
-              />
-            </div>
-          ) : hasStats ? (
-            <div className="grid grid-cols-3 gap-2">
-              <Stat
-                label={t("taskCenter.files")}
-                value={stats ? `${stats.filesDone}/${stats.filesTotal}` : "—"}
-              />
-              <Stat
-                label={t("taskCenter.size")}
-                value={
-                  !stats
-                    ? "—"
-                    : stats.bytesTotal > 0
-                      ? format.byteRange(stats.bytesDone, stats.bytesTotal)
-                      : format.bytes(stats.bytesDone)
-                }
-              />
-              <Stat
-                label={t("taskCenter.speed")}
-                value={
-                  !isQueuedBehind && !isPaused && speed && speed > 0
-                    ? format.speed(speed)
-                    : "—"
-                }
-              />
-            </div>
-          ) : null}
         </div>
 
+        {showInstaller && sub ? (
+          <div className="flex max-w-md flex-col gap-1.5">
+            <div className="flex min-w-0 items-center gap-2 text-body text-muted-foreground">
+              <Hint content={subTitle} variant="text" truncatedOnly>
+                <span className="min-w-0 flex-1 truncate">{subTitle}</span>
+              </Hint>
+              {!sub.isIndeterminate && (
+                <span className="shrink-0 text-foreground tabular-nums">
+                  {clampPercent(sub.progressPercent)}%
+                </span>
+              )}
+            </div>
+            <Progress
+              value={
+                sub.isIndeterminate ? 100 : clampPercent(sub.progressPercent)
+              }
+              max={100}
+              className={cn(
+                "h-1",
+                sub.isIndeterminate && !isPausedView && "progress-sweep",
+              )}
+            />
+          </div>
+        ) : hasStats ? (
+          <StatGroup
+            items={[
+              {
+                id: "files",
+                label: t("taskCenter.files"),
+                value: stats ? `${stats.filesDone}/${stats.filesTotal}` : "—",
+              },
+              {
+                id: "size",
+                label: t("taskCenter.size"),
+                value: !stats
+                  ? "—"
+                  : stats.bytesTotal > 0
+                    ? format.byteRange(stats.bytesDone, stats.bytesTotal)
+                    : format.bytes(stats.bytesDone),
+              },
+              {
+                id: "speed",
+                label: t("taskCenter.speed"),
+                value:
+                  !isQueuedBehind && !isPaused && speed && speed > 0
+                    ? format.speed(speed)
+                    : "—",
+              },
+            ]}
+          />
+        ) : null}
+
         <ol
-          style={{ height: STAGE_LOG_VISIBLE * STAGE_ROW_HEIGHT + 16 }}
-          className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface-1 p-2"
+          style={{ height: STAGE_LOG_VISIBLE * STAGE_ROW_HEIGHT }}
+          className="flex shrink-0 flex-col overflow-hidden"
         >
           <AnimatePresence initial={false} mode="popLayout">
             {rows.map((row) => (
@@ -313,7 +282,7 @@ export function InstallView({
                 exit={{ opacity: 0 }}
                 transition={transition}
                 style={{ height: STAGE_ROW_HEIGHT }}
-                className="flex shrink-0 items-center gap-2 px-1 text-xs"
+                className="flex shrink-0 items-center gap-2.5 text-body"
               >
                 <StageMark state={row.state} />
                 <Hint content={t(stageLabelKey(row.stage, operation))} variant="text" truncatedOnly>
@@ -330,7 +299,7 @@ export function InstallView({
                     {t(stageLabelKey(row.stage, operation))}
                   </span>
                 </Hint>
-                <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
+                <span className="shrink-0 text-xs text-faint tabular-nums">
                   {row.event
                     ? format.elapsed(stageElapsed(row.event, now))
                     : ""}
@@ -340,10 +309,10 @@ export function InstallView({
           </AnimatePresence>
         </ol>
 
-        <div className="flex items-center gap-2">
+        <div className="mt-auto flex items-center gap-2">
           <Button
             type="button"
-            variant="secondary"
+            variant="outline"
             disabled={isStopRequested || !progress || isQueuedBehind}
             onClick={() => void toggleInstallPause()}
           >
@@ -356,7 +325,7 @@ export function InstallView({
           <Button
             type="button"
             variant="ghost"
-            className="ml-auto text-destructive hover:text-destructive"
+            className="text-destructive hover:text-destructive"
             disabled={isStopRequested}
             onClick={() => setConfirmOpen(true)}
           >

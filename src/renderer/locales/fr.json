@@ -26,7 +26,6 @@
     "install": "Installer",
     "update": "Mettre à jour",
     "copy": "Copier",
-    "logo": "Logo",
     "editingLogo": "Modification du logo",
     "description": "Description",
     "searching": "Recherche…",
@@ -1235,26 +1234,21 @@
     "dropNoPath": "Le launcher ne peut pas lire ce fichier depuis l’endroit d’où il a été glissé — enregistrez-le dans un dossier sur le disque et déposez-le à nouveau",
     "preview": {
       "title": "Sera créé",
-      "namePlaceholder": "Sans titre",
       "content": "Contenu",
       "servers": "Serveurs",
       "gameSettings": "Paramètres du jeu",
       "extraFiles": "Fichiers supplémentaires",
       "arguments": "Arguments de lancement",
-      "authorNote": "Mot de l’auteur",
       "author": "Auteur du pack",
       "installs": "Installations",
       "folder": "Dossier"
     },
     "help": {
       "fromServer": {
-        "1": "Le code du pack est la fin d’un lien grubielauncher.com/pack/… — le lien lui-même fonctionne aussi.",
-        "2": "Le launcher télécharge exactement les mêmes mods, configs et serveurs que l’auteur.",
-        "3": "Quand l’auteur met à jour le pack, vous êtes prévenu et pouvez vous synchroniser."
+        "1": "Le code du pack est la fin d’un lien grubielauncher.com/pack/… — le lien lui-même fonctionne aussi."
       },
       "fromFile": {
-        "2": "Vous pouvez simplement déposer le fichier sur la fenêtre du launcher — l’import démarre tout seul.",
-        "3": "La version du chargeur vient du manifeste : le launcher ne la remplacera pas par la plus récente."
+        "2": "Vous pouvez simplement déposer le fichier sur la fenêtre du launcher — l’import démarre tout seul."
       }
     }
   },
@@ -4754,7 +4748,6 @@
     "paused": "En pause",
     "pausing": "Mise en pause — fin de l’étape en cours",
     "overallLabel": "Total",
-    "nowDownloading": "En cours de téléchargement",
     "loaderTitle": "Changement de version du chargeur",
     "checkingFiles": "Vérification des fichiers… {{done}} sur {{total}}"
   },
@@ -4861,22 +4854,22 @@
     "askAgentPrompt": "L’instance « {{name}} » a planté. Lisez le journal du plantage, trouvez la cause et dites-moi comment la corriger."
   },
   "onboarding": {
-    "title": "Bienvenue dans Grubie Launcher !",
-    "description": "Quelques étapes et vous êtes en jeu.",
+    "title": "Bienvenue dans Grubie Launcher",
     "stepAccount": "Ajoutez un compte",
     "stepAccountDescription": "Microsoft, Ely.by, LittleSkin, Discord ou un pseudo hors ligne",
     "stepVersion": "Installez votre première instance",
     "stepVersionDescription": "Un modpack tout prêt, Minecraft vanilla ou un import de fichier",
     "go": "C’est parti",
     "skip": "Passer",
-    "stepVersionLocked": "Disponible après l’ajout d’un compte",
+    "stepVersionLocked": "Ajoutez d’abord un compte",
     "skipHint": "Vous pourrez le faire plus tard",
     "stepData": "Dossier des données",
     "stepDataDescription": "Instances, Java et mondes vont ici",
     "stepDataFree": "{{free}} libres sur ce disque",
     "stepDataLow": "Seulement {{free}} libres, et les instances moddées prennent des dizaines de gigaoctets. Choisissez un autre disque.",
     "stepDataChange": "Modifier",
-    "optional": "facultatif"
+    "optional": "facultatif",
+    "moveDanger": "L’ancien dossier est supprimé après le transfert."
   },
   "closeChoice": {
     "title": "Réduire dans la zone de notification ou quitter ?",
@@ -6230,31 +6223,13 @@
   },
   "newInstance": {
     "sources": {
-      "custom": "Instance perso",
-      "community": "Communauté",
+      "custom": "De zéro",
+      "community": "Des joueurs Grubie",
       "catalog": "Modpacks",
       "code": "Code du pack",
       "file": "Depuis un fichier",
       "server": "Pour un serveur",
-      "launchers": "D’un launcher"
-    },
-    "sourceHints": {
-      "custom": "Chargeur et version",
-      "community": "Par des joueurs Grubie",
-      "catalog": "CurseForge, Modrinth",
-      "code": "Code ou lien",
-      "file": ".zip ou .mrpack",
-      "launchers": "Prism, TLauncher, etc.",
-      "server": "Version d’une adresse"
-    },
-    "pickHint": {
-      "custom": "Choisissez un chargeur et une version de Minecraft.",
-      "community": "Choisissez un pack partagé par un autre joueur — il s’installe en entier.",
-      "catalog": "Choisissez un modpack — le launcher le téléchargera et le lira.",
-      "code": "Collez le code du pack ou son lien.",
-      "file": "Choisissez un fichier .zip ou .mrpack, ou déposez-le dans la fenêtre.",
-      "server": "Saisissez l’adresse du serveur — le launcher lira sa version.",
-      "serverCatalog": "Choisissez un serveur sur Modrinth — le modpack et la version sont renseignés pour vous."
+      "launchers": "D’un autre launcher"
     },
     "blockers": {
       "account": "Choisissez d’abord un compte.",
@@ -6298,10 +6273,7 @@
       "modpack": "Modpack du catalogue"
     },
     "server": {
-      "title": "Instance pour un serveur",
       "description": "Le launcher interroge le serveur, récupère sa version et configure la connexion rapide.",
-      "hint1": "Le serveur est ajouté tout de suite à la liste et à la connexion rapide.",
-      "hint2": "Pour un serveur moddé, choisissez vous-même le chargeur et les mods.",
       "probe": "Vérifier",
       "offline": "Le serveur n’a pas répondu. Vérifiez l’adresse.",
       "modded": "Moddé",
@@ -6313,15 +6285,9 @@
       "clear": "Retirer le serveur"
     },
     "minecraftVersion": "Version de Minecraft",
-    "allVersions": "Toutes",
+    "allVersions": "Toutes les versions",
     "latestLoaderVersion": "la plus récente",
     "pickVersionFirst": "Choisissez d’abord une version de Minecraft",
-    "notChosen": "non choisi",
-    "releasedOn": "Sortie",
-    "ownServer": "Serveur de l’instance",
-    "serverSupported": "pris en charge",
-    "serverUnsupported": "non pris en charge",
-    "vanillaNote": "Le jeu de base, sans mods. Choisissez un chargeur si vous voulez des mods — l’instance peut toujours être recréée.",
     "logoHint": "Image toute prête ou votre PNG/JPG",
     "nameFromPack": "Repris du pack, vous pouvez le changer",
     "changePack": "Un autre",
@@ -6335,14 +6301,13 @@
     "modpackVersionsFailed": "Impossible de charger la liste des versions du modpack.",
     "useModpack": "Prendre ce modpack",
     "create": "Créer l’instance",
-    "readyHint": "Tout est prêt.",
     "installHint": "L’installation continue en arrière-plan si vous fermez cet écran.",
     "minimize": "Passer aux tâches",
     "cancelInstall": "Annuler l’installation",
     "cancellingInstall": "Annulation…",
     "queuedBehind": "En file d’attente après « {{name}} »",
     "loaderNeedsBackend": "Le serveur Grubie est indisponible",
-    "similar": "Vous avez déjà",
+    "similar": "Déjà là : {{names}}",
     "ownPacks": "Vos packs publiés",
     "alreadyInstalled": "installé",
     "openInstalled": "Déjà installé — ouvrir l’instance",
@@ -6364,7 +6329,12 @@
     "afterInstallHint": "Le contenu, les serveurs et les arguments de lancement peuvent être modifiés après l’installation",
     "modpacksNoneForFilters": "Aucun modpack pour la version et le chargeur choisis — changez les filtres.",
     "modpacksNoneForAuthor": "Cet auteur n’a pas d’autres modpacks ici — retirez le filtre d’auteur.",
-    "modpacksCatalogEmpty": "{{source}} n’a renvoyé aucun modpack. Réessayez dans une minute."
+    "modpacksCatalogEmpty": "{{source}} n’a renvoyé aucun modpack. Réessayez dans une minute.",
+    "vanilla": "Sans mods",
+    "findVersion": "Chercher une version",
+    "loaderVersionOf": "Version de {{loader}}",
+    "noOwnServer": "sans serveur propre",
+    "similarBadge": "déjà là"
   },
   "community": {
     "search": "Rechercher par nom de pack",
@@ -7241,10 +7211,10 @@
   "packContent": {
     "optional": "Facultatifs",
     "optionalShort": "facultatif",
-    "optionalHint": "L’auteur a marqué ces fichiers comme facultatifs. Les fichiers non cochés sont téléchargés désactivés : vous pourrez les activer plus tard dans le contenu de l’instance.",
+    "optionalHint": "L’auteur les a marqués facultatifs. Non cochés, ils sont téléchargés désactivés.",
     "optionalFooter": "Les fichiers non cochés sont téléchargés désactivés : activez-les plus tard dans Contenu",
     "unknown": "Introuvables",
-    "unknownHint": "Ces fichiers jar ne sont ni sur CurseForge ni sur Modrinth : personne ne les a vérifiés. Seuls les fichiers cochés sont installés — ne cochez un fichier que si vous faites confiance à l’auteur du pack.",
+    "unknownHint": "Ces fichiers ne sont ni sur CurseForge ni sur Modrinth. Cochez seulement ceux de confiance.",
     "unknownRow": "Introuvable sur CurseForge et Modrinth",
     "uncheckedRow": "Impossible de vérifier sur CurseForge et Modrinth",
     "unknownFooter": "Les fichiers non cochés absents de CurseForge et Modrinth ne seront pas installés",
@@ -7379,7 +7349,6 @@
     }
   },
   "launcherImport": {
-    "title": "Transférer depuis un autre launcher",
     "copyNote": "Les instances sont copiées : rien ne change dans l’ancien launcher.",
     "official": "Launcher officiel",
     "pickFolder": "Choisir un dossier",
@@ -7389,11 +7358,11 @@
     "folderFound_many": "{{count}} instances trouvées",
     "folderFound_other": "{{count}} instances trouvées",
     "emptyTitle": "Aucun autre launcher trouvé",
-    "emptyDescription": "Nous avons cherché Prism, MultiMC, ATLauncher, GDLauncher, CurseForge, Modrinth App, le launcher officiel, TLauncher et Legacy Launcher. Si le vôtre est ailleurs, choisissez son dossier.",
+    "emptyDescription": "Si le vôtre est ailleurs, choisissez son dossier.",
     "shared": "Dossier partagé",
-    "sharedHint": "Cette version range ses mods, mondes et réglages dans le dossier partagé .minecraft, avec d’autres versions.",
+    "sharedHint": "Mods, mondes et réglages sont dans le dossier partagé .minecraft avec d’autres versions.",
     "imported": "Déjà transférée",
-    "partsTitle": "À transférer :",
+    "partsTitle": "À transférer",
     "parts": {
       "mods": "Mods",
       "configs": "Configs et réglages du jeu",
@@ -7402,7 +7371,7 @@
       "packs": "Packs de ressources et shaders",
       "memory": "Mémoire et JVM"
     },
-    "partsHint": "Les mods sont reconnus par hash sur Modrinth et CurseForge : leurs mises à jour fonctionneront. Le reste est transféré en fichiers locaux.",
+    "partsHint": "Les mods reconnus sur Modrinth et CurseForge se mettent à jour. Le reste arrive en fichiers locaux.",
     "counts": {
       "mods_one": "{{count}} mod",
       "mods_many": "{{count}} mods",
@@ -7764,16 +7733,15 @@
     "row": {
       "none": "non installé",
       "add": "Installer",
-      "change": "Changer",
-      "sodiumAction": "Instance avec Sodium + Iris"
+      "change": "Changer"
     },
     "sodium": {
       "better": "Sodium + Iris conviennent mieux à cette version",
-      "why": "OptiFine pour les nouvelles versions est fermé et s’entend mal avec les mods. Sodium est plus rapide, et Iris charge les shaders au format OptiFine."
+      "why": "Sur les versions récentes, OptiFine gêne les mods. Sodium est plus rapide, Iris lit ses shaders.",
+      "action": "Passer à Sodium"
     },
     "list": {
       "title": "Versions d’OptiFine",
-      "loading": "Chargement de la liste depuis optifine.net",
       "siteFailed": "Le site d’OptiFine est indisponible",
       "empty": "Le site d’OptiFine n’a aucune version pour Minecraft {{version}}",
       "emptyForge": "Aucune version d’OptiFine compatible Forge pour Minecraft {{version}}",
@@ -7833,7 +7801,6 @@
       "stored": "Fichier déjà téléchargé",
       "willDownload": "Sera téléchargé depuis le site officiel optifine.net à la création",
       "skipped": "L’instance a été créée sans OptiFine : le fichier n’a pas été téléchargé. Vous pouvez l’ajouter dans les paramètres de l’instance.",
-      "sodiumAction": "Fabric + Sodium + Iris",
       "sodiumAdded": "Sodium et Iris seront installés",
       "sodiumFailed": "Sodium et Iris introuvables pour cette version"
     }

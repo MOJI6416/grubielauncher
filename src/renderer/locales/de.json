@@ -26,7 +26,6 @@
     "install": "Installieren",
     "update": "Aktualisieren",
     "copy": "Kopieren",
-    "logo": "Logo",
     "editingLogo": "Logo bearbeiten",
     "description": "Beschreibung",
     "searching": "Suche läuft...",
@@ -1218,26 +1217,21 @@
     "dropNoPath": "Der Launcher kann diese Datei von dort, woher sie gezogen wurde, nicht lesen – speichern Sie sie in einem Ordner auf der Festplatte und legen Sie sie erneut ab",
     "preview": {
       "title": "Wird erstellt",
-      "namePlaceholder": "Unbenannt",
       "content": "Inhalt",
       "servers": "Server",
       "gameSettings": "Spieleinstellungen",
       "extraFiles": "Zusätzliche Dateien",
       "arguments": "Startargumente",
-      "authorNote": "Vom Autor",
       "author": "Autor des Pakets",
       "installs": "Installationen",
       "folder": "Ordner"
     },
     "help": {
       "fromServer": {
-        "1": "Der Paketcode ist das Ende eines grubielauncher.com/pack/…-Links – der Link selbst funktioniert auch.",
-        "2": "Der Launcher lädt genau dieselben Mods, Konfigurationen und Server herunter wie beim Autor.",
-        "3": "Wenn der Autor das Paket aktualisiert, erhalten Sie einen Hinweis und können synchronisieren."
+        "1": "Der Paketcode ist das Ende eines Links grubielauncher.com/pack/… – der Link geht auch."
       },
       "fromFile": {
-        "2": "Sie können die Datei einfach auf das Launcher-Fenster ziehen – der Import startet von selbst.",
-        "3": "Die Loader-Version stammt aus dem Manifest: Der Launcher tauscht sie nicht gegen die neueste aus."
+        "2": "Sie können die Datei einfach auf das Launcher-Fenster ziehen – der Import startet von selbst."
       }
     }
   },
@@ -4707,7 +4701,6 @@
     "paused": "Pausiert",
     "pausing": "Wird pausiert – der aktuelle Schritt wird abgewartet",
     "overallLabel": "Gesamt",
-    "nowDownloading": "Wird gerade heruntergeladen",
     "loaderTitle": "Loader-Version wird gewechselt",
     "checkingFiles": "Dateien werden geprüft… {{done}} von {{total}}"
   },
@@ -4814,22 +4807,22 @@
     "askAgentPrompt": "Die Instanz „{{name}}“ ist abgestürzt. Bitte das Absturzlog lesen, die Ursache herausfinden und erklären, wie ich das behebe."
   },
   "onboarding": {
-    "title": "Willkommen bei Grubie Launcher!",
-    "description": "Ein paar Schritte, und Sie sind im Spiel.",
+    "title": "Willkommen bei Grubie Launcher",
     "stepAccount": "Konto hinzufügen",
     "stepAccountDescription": "Microsoft, Ely.by, LittleSkin, Discord oder ein Offline-Spielername",
     "stepVersion": "Erste Instanz installieren",
     "stepVersionDescription": "Ein fertiges Modpack, Vanilla-Minecraft oder ein Dateiimport",
     "go": "Los",
     "skip": "Überspringen",
-    "stepVersionLocked": "Verfügbar, nachdem Sie ein Konto hinzugefügt haben",
+    "stepVersionLocked": "Erst ein Konto hinzufügen",
     "skipHint": "Das können Sie später erledigen",
     "stepData": "Datenordner",
     "stepDataDescription": "Hier liegen Instanzen, Java und Welten",
     "stepDataFree": "{{free}} frei auf diesem Laufwerk",
     "stepDataLow": "Nur {{free}} frei – Instanzen mit Mods brauchen Dutzende Gigabyte. Wählen Sie ein anderes Laufwerk.",
     "stepDataChange": "Ändern",
-    "optional": "optional"
+    "optional": "optional",
+    "moveDanger": "Der alte Ordner wird nach dem Umzug gelöscht."
   },
   "closeChoice": {
     "title": "In den Infobereich minimieren oder beenden?",
@@ -6166,31 +6159,13 @@
   },
   "newInstance": {
     "sources": {
-      "custom": "Eigene Instanz",
-      "community": "Community",
+      "custom": "Von Grund auf",
+      "community": "Von Grubie-Spielern",
       "catalog": "Modpacks",
       "code": "Paketcode",
       "file": "Aus Datei",
       "server": "Für einen Server",
-      "launchers": "Aus Launcher"
-    },
-    "sourceHints": {
-      "custom": "Loader und Version",
-      "community": "Von Grubie-Spielern",
-      "catalog": "CurseForge, Modrinth",
-      "code": "Code oder Link",
-      "file": ".zip oder .mrpack",
-      "launchers": "Prism, TLauncher u. a.",
-      "server": "Version per Adresse"
-    },
-    "pickHint": {
-      "custom": "Wählen Sie einen Loader und eine Minecraft-Version.",
-      "community": "Wählen Sie ein Paket, das ein anderer Spieler geteilt hat – es wird komplett installiert.",
-      "catalog": "Wählen Sie ein Modpack – der Launcher lädt es herunter und liest es ein.",
-      "code": "Fügen Sie den Paketcode oder seinen Link ein.",
-      "file": "Wählen Sie eine .zip- oder .mrpack-Datei oder ziehen Sie sie ins Fenster.",
-      "server": "Geben Sie die Serveradresse ein – der Launcher liest seine Version aus.",
-      "serverCatalog": "Wählen Sie einen Server auf Modrinth – Modpack und Version werden für Sie eingetragen."
+      "launchers": "Aus anderem Launcher"
     },
     "blockers": {
       "account": "Wählen Sie zuerst ein Konto.",
@@ -6234,10 +6209,7 @@
       "modpack": "Modpack aus dem Katalog"
     },
     "server": {
-      "title": "Instanz für einen Server",
       "description": "Der Launcher pingt den Server an, übernimmt seine Version und richtet den Schnellbeitritt ein.",
-      "hint1": "Der Server wird sofort zur Liste und zur Schnellverbindung hinzugefügt.",
-      "hint2": "Für einen Server mit Mods wählen Sie Loader und Mods selbst.",
       "probe": "Prüfen",
       "offline": "Der Server hat nicht geantwortet. Prüfen Sie die Adresse.",
       "modded": "Mit Mods",
@@ -6249,15 +6221,9 @@
       "clear": "Server entfernen"
     },
     "minecraftVersion": "Minecraft-Version",
-    "allVersions": "Alle",
+    "allVersions": "Alle Versionen",
     "latestLoaderVersion": "neueste",
     "pickVersionFirst": "Wählen Sie zuerst eine Minecraft-Version",
-    "notChosen": "nicht gewählt",
-    "releasedOn": "Erschienen",
-    "ownServer": "Instanzserver",
-    "serverSupported": "unterstützt",
-    "serverUnsupported": "nicht unterstützt",
-    "vanillaNote": "Ein reines Spiel ohne Mods. Wählen Sie einen Loader, wenn Sie Mods möchten – die Instanz lässt sich jederzeit neu erstellen.",
     "logoHint": "Fertiges Bild oder Ihr PNG/JPG",
     "nameFromPack": "Aus dem Paket übernommen, Sie können ihn ändern",
     "changePack": "Ein anderes",
@@ -6271,14 +6237,13 @@
     "modpackVersionsFailed": "Die Liste der Modpack-Versionen konnte nicht geladen werden.",
     "useModpack": "Dieses Modpack nehmen",
     "create": "Instanz erstellen",
-    "readyHint": "Alles bereit.",
     "installHint": "Die Installation läuft im Hintergrund weiter, wenn Sie diesen Bildschirm schließen.",
     "minimize": "In den Hintergrund",
     "cancelInstall": "Installation abbrechen",
     "cancellingInstall": "Wird abgebrochen…",
     "queuedBehind": "Wartet hinter „{{name}}“",
     "loaderNeedsBackend": "Der Grubie-Server ist nicht verfügbar",
-    "similar": "Sie haben bereits",
+    "similar": "Vorhanden: {{names}}",
     "ownPacks": "Ihre veröffentlichten Pakete",
     "alreadyInstalled": "installiert",
     "openInstalled": "Bereits installiert – Instanz öffnen",
@@ -6300,7 +6265,12 @@
     "afterInstallHint": "Inhalte, Server und Startargumente lassen sich nach der Installation ändern",
     "modpacksNoneForFilters": "Für die gewählte Version und den Loader gibt es keine Modpacks – ändern Sie die Filter.",
     "modpacksNoneForAuthor": "Dieser Autor hat hier keine weiteren Modpacks – entfernen Sie den Autorfilter.",
-    "modpacksCatalogEmpty": "{{source}} hat keine Modpacks geliefert. Versuchen Sie es in einer Minute erneut."
+    "modpacksCatalogEmpty": "{{source}} hat keine Modpacks geliefert. Versuchen Sie es in einer Minute erneut.",
+    "vanilla": "Ohne Mods",
+    "findVersion": "Version suchen",
+    "loaderVersionOf": "{{loader}}-Version",
+    "noOwnServer": "ohne eigenen Server",
+    "similarBadge": "vorhanden"
   },
   "community": {
     "search": "Nach Paketnamen suchen",
@@ -7173,10 +7143,10 @@
   "packContent": {
     "optional": "Optional",
     "optionalShort": "optional",
-    "optionalHint": "Der Autor hat diese Dateien als optional markiert. Dateien ohne Häkchen werden deaktiviert heruntergeladen – Sie können sie später im Inhalt der Instanz aktivieren.",
+    "optionalHint": "Vom Autor als optional markiert. Ohne Häkchen wird die Datei deaktiviert geladen.",
     "optionalFooter": "Dateien ohne Häkchen werden deaktiviert heruntergeladen – später im Inhalt aktivierbar",
     "unknown": "Nicht gefunden",
-    "unknownHint": "Diese JAR-Dateien gibt es weder auf CurseForge noch auf Modrinth, niemand hat sie geprüft. Nur abgehakte Dateien werden installiert – haken Sie eine Datei nur an, wenn Sie dem Autor des Pakets vertrauen.",
+    "unknownHint": "Diese Dateien fehlen auf CurseForge und Modrinth. Haken Sie nur an, wem Sie vertrauen.",
     "unknownRow": "Weder auf CurseForge noch auf Modrinth gefunden",
     "uncheckedRow": "Konnte auf CurseForge und Modrinth nicht geprüft werden",
     "unknownFooter": "Nicht abgehakte Dateien, die es nicht auf CurseForge oder Modrinth gibt, werden nicht installiert",
@@ -7304,7 +7274,6 @@
     }
   },
   "launcherImport": {
-    "title": "Aus einem anderen Launcher übernehmen",
     "copyNote": "Instanzen werden kopiert – im alten Launcher bleibt alles unverändert.",
     "official": "Offizieller Launcher",
     "pickFolder": "Ordner wählen",
@@ -7313,11 +7282,11 @@
     "folderFound_one": "{{count}} Instanz gefunden",
     "folderFound_other": "{{count}} Instanzen gefunden",
     "emptyTitle": "Keine anderen Launcher gefunden",
-    "emptyDescription": "Gesucht wurde nach Prism, MultiMC, ATLauncher, GDLauncher, CurseForge, Modrinth App, dem offiziellen Launcher, TLauncher und Legacy Launcher. Liegt Ihr Launcher woanders, wählen Sie seinen Ordner.",
+    "emptyDescription": "Liegt Ihr Launcher woanders, wählen Sie seinen Ordner.",
     "shared": "Gemeinsamer Ordner",
-    "sharedHint": "Diese Version speichert Mods, Welten und Einstellungen im gemeinsamen Ordner .minecraft – zusammen mit anderen Versionen.",
+    "sharedHint": "Mods, Welten und Einstellungen liegen im gemeinsamen Ordner .minecraft mit anderen Versionen.",
     "imported": "Bereits übernommen",
-    "partsTitle": "Übernehmen:",
+    "partsTitle": "Übernehmen",
     "parts": {
       "mods": "Mods",
       "configs": "Configs und Spieleinstellungen",
@@ -7326,7 +7295,7 @@
       "packs": "Ressourcenpakete und Shader",
       "memory": "Arbeitsspeicher und JVM"
     },
-    "partsHint": "Mods werden per Hash auf Modrinth und CurseForge erkannt, damit Updates für sie funktionieren. Der Rest wird als lokale Dateien übernommen.",
+    "partsHint": "Mods werden auf Modrinth und CurseForge erkannt und aktualisiert. Der Rest wird lokal übernommen.",
     "counts": {
       "mods_one": "{{count}} Mod",
       "mods_other": "{{count}} Mods",
@@ -7666,16 +7635,15 @@
     "row": {
       "none": "nicht installiert",
       "add": "Installieren",
-      "change": "Ändern",
-      "sodiumAction": "Instanz mit Sodium + Iris"
+      "change": "Ändern"
     },
     "sodium": {
-      "better": "auf dieser Version besser Sodium + Iris",
-      "why": "OptiFine ist für neue Versionen nicht quelloffen und verträgt sich schlecht mit Mods. Sodium ist schneller, und Iris lädt Shader im OptiFine-Format."
+      "better": "Auf dieser Version ist Sodium + Iris besser",
+      "why": "Auf neuen Versionen stört OptiFine Mods. Sodium ist schneller, Iris nutzt dieselben Shader.",
+      "action": "Zu Sodium wechseln"
     },
     "list": {
       "title": "OptiFine-Versionen",
-      "loading": "Liste wird von optifine.net geladen",
       "siteFailed": "Die OptiFine-Website ist nicht erreichbar",
       "empty": "Auf der OptiFine-Website gibt es keine Builds für Minecraft {{version}}",
       "emptyForge": "Für Minecraft {{version}} gibt es keine OptiFine-Builds mit Forge-Unterstützung",
@@ -7735,7 +7703,6 @@
       "stored": "Datei bereits heruntergeladen",
       "willDownload": "Wird beim Erstellen von der offiziellen Website optifine.net heruntergeladen",
       "skipped": "Die Instanz wurde ohne OptiFine erstellt: Die Datei wurde nicht heruntergeladen. Sie können es in den Instanzeinstellungen hinzufügen.",
-      "sodiumAction": "Fabric + Sodium + Iris",
       "sodiumAdded": "Sodium und Iris werden installiert",
       "sodiumFailed": "Sodium und Iris wurden für diese Version nicht gefunden"
     }

@@ -6,8 +6,8 @@ import {
   Loader2,
   PackageSearch,
   Radar,
-  Server,
   Signal,
+  TriangleAlert,
   Users,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,9 @@ import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { findInstalledInstanceKey } from "@renderer/features/community/installedPacks";
 import { Hint } from "@renderer/components/Hint";
+import { HelpHint } from "@renderer/components/layout/HelpHint";
+import { Panel } from "@renderer/components/layout/Panel";
+import { InstanceCover } from "@renderer/features/instances/InstanceCover";
 import grubieIcon from "@renderer/assets/icon.png";
 import prismIcon from "@renderer/assets/launchers/prism.svg";
 import multimcIcon from "@renderer/assets/launchers/multimc.svg";
@@ -28,71 +31,63 @@ import { ContentProviderIcon } from "@renderer/components/ContentProviderIcon";
 
 const api = window.api;
 
-function SourceShell({
-  icon,
-  title,
-  description,
+const ROW =
+  "flex h-10 w-full min-w-0 items-center gap-3 rounded-lg px-2 text-left transition-colors hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent";
+
+function Field({
+  id,
+  label,
+  help,
   children,
-  hints,
 }: {
-  icon: ReactNode;
-  title: string;
-  description: string;
+  id: string;
+  label: string;
+  help?: string;
   children: ReactNode;
-  hints?: string[];
 }) {
   return (
-    <div className="m-auto flex w-full max-w-xl flex-col items-center gap-4">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border bg-surface-2 text-muted-foreground">
-        {icon}
-      </span>
-
-      <div className="grid gap-1 text-center">
-        <h2 className="text-base font-semibold text-foreground">{title}</h2>
-        <p className="text-xs text-muted-foreground">{description}</p>
+    <div className="flex w-full max-w-2xl shrink-0 flex-col gap-1.5">
+      <div className="flex h-5 items-center gap-1.5">
+        <label
+          htmlFor={id}
+          className="text-xs font-medium text-muted-foreground"
+        >
+          {label}
+        </label>
+        {help && <HelpHint content={help} />}
       </div>
-
       {children}
-
-      {hints && hints.length > 0 && (
-        <div className="grid w-full gap-1.5 rounded-xl border border-border bg-surface-1 p-2.5">
-          {hints.map((hint) => (
-            <p key={hint} className="flex items-start gap-2">
-              <span className="mt-1.5 size-1 shrink-0 rounded-full bg-faint" />
-              <span className="min-w-0 text-2xs leading-snug text-muted-foreground">
-                {hint}
-              </span>
-            </p>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
 
-function LauncherTile({
-  name,
-  format,
+function Notice({
+  tone = "muted",
   children,
 }: {
-  name: string;
-  format: string;
+  tone?: "muted" | "destructive";
   children: ReactNode;
 }) {
   return (
-    <div className="grid min-w-0 gap-1 rounded-lg border border-border bg-surface-1 p-2 text-center">
-      <span className="mx-auto flex size-7 items-center justify-center">
-        {children}
-      </span>
-      <Hint content={name} variant="text" truncatedOnly>
-        <span className="truncate text-2xs leading-4 font-medium text-foreground">
-          {name}
-        </span>
-      </Hint>
-      <span className="text-3xs leading-3 text-faint uppercase">{format}</span>
-    </div>
+    <p className="flex max-w-2xl shrink-0 items-start gap-2 text-body text-muted-foreground">
+      <TriangleAlert
+        className={cn(
+          "mt-0.5 size-4 shrink-0",
+          tone === "destructive" ? "text-destructive" : "text-warning",
+        )}
+      />
+      <span className="min-w-0">{children}</span>
+    </p>
   );
 }
+
+const FORMATS = [
+  { name: "Grubie", format: ".zip", icon: <img src={grubieIcon} alt="" className="size-4 object-contain" /> },
+  { name: "CurseForge", format: ".zip", icon: <ContentProviderIcon provider="curseforge" className="size-4" /> },
+  { name: "Modrinth", format: ".mrpack", icon: <ContentProviderIcon provider="modrinth" className="size-4" /> },
+  { name: "Prism", format: ".zip", icon: <img src={prismIcon} alt="" className="size-4 object-contain" /> },
+  { name: "MultiMC", format: ".zip", icon: <img src={multimcIcon} alt="" className="size-4 object-contain" /> },
+];
 
 export function FileSource({
   isBusy,
@@ -106,61 +101,44 @@ export function FileSource({
   const { t } = useTranslation();
 
   return (
-    <SourceShell
-      icon={<FolderInput className="size-5" />}
-      title={t("addVersion.tabs.fromFile")}
-      description={t("addVersion.dropDescription")}
-      hints={[t("addVersion.help.fromFile.2"), t("addVersion.help.fromFile.3")]}
-    >
-      <div className="grid w-full grid-cols-5 gap-2">
-        <LauncherTile name="Grubie" format="zip">
-          <img src={grubieIcon} alt="" className="size-5 object-contain" />
-        </LauncherTile>
-        <LauncherTile name="CurseForge" format="zip">
-          <ContentProviderIcon provider="curseforge" className="size-5" />
-        </LauncherTile>
-        <LauncherTile name="Modrinth" format="mrpack">
-          <ContentProviderIcon provider="modrinth" className="size-5" />
-        </LauncherTile>
-        <LauncherTile name="Prism" format="zip">
-          <img src={prismIcon} alt="" className="size-5 object-contain" />
-        </LauncherTile>
-        <LauncherTile name="MultiMC" format="zip">
-          <img src={multimcIcon} alt="" className="size-5 object-contain" />
-        </LauncherTile>
-      </div>
+    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-5 rounded-xl bg-surface-2 p-6">
+      <FolderInput className="size-8 text-faint" />
+      <p className="max-w-md text-center text-sm text-muted-foreground">
+        {t("addVersion.help.fromFile.2")}
+      </p>
 
-      <Button
-        type="button"
-        variant="secondary"
-        className="h-9 w-full"
-        disabled={isBusy}
-        onClick={onPick}
-      >
-        {isBusy ? <Loader2 className="animate-spin" /> : <FolderInput />}
-        {t("newInstance.chooseFile")}
-      </Button>
-
-      {isBusy && progressPercent !== null && (
-        <div className="grid w-full gap-1.5">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Hint
-              content={t("modManager.extracting")}
-              variant="text"
-              truncatedOnly
-            >
-              <span className="min-w-0 flex-1 truncate">
-                {t("modManager.extracting")}
-              </span>
-            </Hint>
-            <span className="font-mono tabular-nums text-faint">
+      {isBusy && progressPercent !== null ? (
+        <div className="flex w-full max-w-sm flex-col gap-2">
+          <div className="flex items-center gap-2 text-body text-muted-foreground">
+            <span className="min-w-0 flex-1 truncate">
+              {t("modManager.extracting")}
+            </span>
+            <span className="text-foreground tabular-nums">
               {progressPercent}%
             </span>
           </div>
           <Progress value={progressPercent} max={100} className="h-1.5" />
         </div>
+      ) : (
+        <Button size="lg" disabled={isBusy} onClick={onPick}>
+          {isBusy ? <Loader2 className="animate-spin" /> : <FolderInput />}
+          {t("newInstance.chooseFile")}
+        </Button>
       )}
-    </SourceShell>
+
+      <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+        {FORMATS.map((item) => (
+          <li
+            key={item.name}
+            className="flex items-center gap-1.5 text-xs text-muted-foreground"
+          >
+            {item.icon}
+            {item.name}
+            <span className="font-mono text-faint">{item.format}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -190,72 +168,62 @@ export function CodeSource({
   const canSearch = value.trim() !== "" && !isBusy && isBackendOnline;
 
   return (
-    <SourceShell
-      icon={<PackageSearch className="size-5" />}
-      title={t("addVersion.fromServer.shareCode")}
-      description={t("addVersion.help.fromServer.1")}
-      hints={
-        offlineReason
-          ? [offlineReason]
-          : own.items.length > 0
-            ? undefined
-            : [
-                t("addVersion.help.fromServer.2"),
-                t("addVersion.help.fromServer.3"),
-              ]
-      }
-    >
-      <div className="flex w-full items-center gap-2">
-        <Input
-          className={cn(
-            "h-9 flex-1 font-mono",
-            redact.active && "streamer-mask",
-          )}
-          placeholder="grubielauncher.com/pack/…"
-          value={value}
-          disabled={isBusy}
-          spellCheck={false}
-          autoComplete="off"
-          onChange={(event) => onChange(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" && canSearch) onSearch();
-          }}
-        />
-        <Button
-          type="button"
-          variant="secondary"
-          className="h-9"
-          disabled={!canSearch}
-          onClick={onSearch}
-        >
-          {isBusy ? <Loader2 className="animate-spin" /> : <PackageSearch />}
-          {t("addVersion.fromServer.find")}
-        </Button>
-      </div>
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
+      <Field
+        id="new-instance-code"
+        label={t("addVersion.fromServer.shareCode")}
+        help={t("addVersion.help.fromServer.1")}
+      >
+        <div className="flex items-center gap-2">
+          <Input
+            id="new-instance-code"
+            className={cn(
+              "h-9 flex-1 font-mono",
+              redact.active && "streamer-mask",
+            )}
+            placeholder="grubielauncher.com/pack/…"
+            value={value}
+            disabled={isBusy}
+            spellCheck={false}
+            autoComplete="off"
+            autoFocus
+            onChange={(event) => onChange(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && canSearch) onSearch();
+            }}
+          />
+          <Button disabled={!canSearch} onClick={onSearch}>
+            {isBusy ? <Loader2 className="animate-spin" /> : <PackageSearch />}
+            {t("addVersion.fromServer.find")}
+          </Button>
+        </div>
+      </Field>
+
+      {offlineReason && <Notice>{offlineReason}</Notice>}
 
       <button
         type="button"
-        className="flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+        className="flex shrink-0 items-center gap-1.5 self-start rounded-md text-body text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         onClick={() => {
           void api.shell.openExternal("https://grubielauncher.com/packs");
         }}
       >
-        <ExternalLink className="size-3" />
+        <ExternalLink className="size-4" />
         {t("addVersion.fromServer.browsePublic")}
       </button>
 
       {(own.items.length > 0 || own.isLoading) && (
-        <section className="flex max-h-56 w-full flex-col overflow-hidden rounded-xl border border-border bg-surface-1">
-          <header className="flex h-8 shrink-0 items-center gap-2 border-b border-border px-2.5">
-            <span className="text-3xs font-semibold tracking-[0.08em] text-faint uppercase">
-              {t("newInstance.ownPacks")}
-            </span>
-            {own.isLoading && (
-              <Loader2 className="size-3 animate-spin text-faint" />
-            )}
-          </header>
-
-          <ul className="min-h-0 flex-1 overflow-y-auto p-1">
+        <Panel
+          title={t("newInstance.ownPacks")}
+          action={
+            own.isLoading && (
+              <Loader2 className="size-4 animate-spin text-faint" />
+            )
+          }
+          className="max-w-2xl"
+          bodyClassName="overflow-y-auto px-2 pb-2"
+        >
+          <ul className="flex flex-col">
             {own.items.map((pack) => {
               const installedKey = findInstalledInstanceKey(
                 own.installed,
@@ -280,43 +248,33 @@ export function CodeSource({
                           ? onOpenInstalled(installedKey)
                           : onPickOwn(pack)
                       }
-                      className="flex h-10 w-full items-center gap-2 rounded-lg px-1.5 text-left transition-colors hover:bg-row-hover disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
+                      className={ROW}
                     >
-                      <span className="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-surface-2 text-3xs font-semibold text-faint">
-                        {pack.conf.image ? (
-                          <img
-                            src={pack.conf.image}
-                            alt=""
-                            draggable={false}
-                            className="size-full object-cover"
-                          />
-                        ) : (
-                          pack.conf.name.slice(0, 2).toUpperCase()
-                        )}
-                      </span>
-
-                      <span className="min-w-0 flex-1 truncate text-xs text-foreground">
+                      <InstanceCover
+                        image={pack.conf.image}
+                        loader={pack.conf.loader?.name}
+                        className="size-7 rounded-md"
+                      />
+                      <span className="min-w-0 flex-1 truncate text-body text-foreground">
                         {pack.conf.name}
                       </span>
-
-                      <span className="shrink-0 font-mono text-3xs text-faint">
-                        {pack.conf.version.id}
-                      </span>
-
                       {installedKey && (
-                        <span className="shrink-0 rounded bg-surface-3 px-1.5 py-0.5 text-3xs text-muted-foreground">
+                        <span className="shrink-0 text-xs text-muted-foreground">
                           {t("newInstance.alreadyInstalled")}
                         </span>
                       )}
+                      <span className="shrink-0 font-mono text-xs text-faint">
+                        {pack.conf.version.id}
+                      </span>
                     </button>
                   </Hint>
                 </li>
               );
             })}
           </ul>
-        </section>
+        </Panel>
       )}
-    </SourceShell>
+    </div>
   );
 }
 
@@ -342,144 +300,122 @@ export function ServerSource({
   const canProbe = value.trim() !== "" && !isBusy;
 
   return (
-    <SourceShell
-      icon={<Server className="size-5" />}
-      title={t("newInstance.server.title")}
-      description={t("newInstance.server.description")}
-      hints={[t("newInstance.server.hint1"), t("newInstance.server.hint2")]}
-    >
-      <div className="flex w-full items-center gap-2">
-        <Input
-          className={cn(
-            "h-9 flex-1 font-mono",
-            redact.active && "streamer-mask",
-          )}
-          placeholder="mc.example.com"
-          value={value}
-          disabled={isBusy}
-          spellCheck={false}
-          autoComplete="off"
-          onChange={(event) => onChange(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" && canProbe) onProbe();
-          }}
-        />
-        <Button
-          type="button"
-          variant="secondary"
-          className="h-9"
-          disabled={!canProbe}
-          onClick={onProbe}
-        >
-          {isBusy ? <Loader2 className="animate-spin" /> : <Radar />}
-          {t("newInstance.server.probe")}
-        </Button>
-      </div>
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
+      <Field
+        id="new-instance-server"
+        label={t("share.panel.address.titleServer")}
+        help={t("newInstance.server.description")}
+      >
+        <div className="flex items-center gap-2">
+          <Input
+            id="new-instance-server"
+            className={cn(
+              "h-9 flex-1 font-mono",
+              redact.active && "streamer-mask",
+            )}
+            placeholder="mc.example.com"
+            value={value}
+            disabled={isBusy}
+            spellCheck={false}
+            autoComplete="off"
+            autoFocus
+            onChange={(event) => onChange(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && canProbe) onProbe();
+            }}
+          />
+          <Button
+            variant={probe.status === "online" ? "outline" : "default"}
+            disabled={!canProbe}
+            onClick={onProbe}
+          >
+            {isBusy ? <Loader2 className="animate-spin" /> : <Radar />}
+            {t("newInstance.server.probe")}
+          </Button>
+        </div>
+      </Field>
 
-      {probe.status !== "idle" && (
-        <div
-          className={cn(
-            "grid w-full gap-2 rounded-xl border p-2.5",
-            probe.status === "offline"
-              ? "border-destructive/40 bg-surface-1"
-              : "border-border bg-surface-1",
-          )}
-        >
-          {probe.status === "offline" ? (
-            <p className="text-xs text-destructive">
-              {t("newInstance.server.offline")}
-            </p>
+      {probe.status === "offline" && (
+        <Notice tone="destructive">{t("newInstance.server.offline")}</Notice>
+      )}
+
+      {probe.status === "online" && (
+        <div className="flex w-full max-w-2xl shrink-0 flex-col gap-3 rounded-xl bg-surface-2 p-4">
+          <div className="flex min-w-0 items-center gap-3">
+            {probe.favicon ? (
+              <ServerFavicon icon={probe.favicon} size={28} />
+            ) : (
+              <span className="size-2 shrink-0 rounded-full bg-success" />
+            )}
+            <Hint
+              content={probe.motd || redact.value(probe.address)}
+              variant="text"
+              truncatedOnly
+            >
+              <span className="min-w-0 flex-1 truncate text-sm text-foreground">
+                {probe.motd || redact.value(probe.address)}
+              </span>
+            </Hint>
+            {typeof probe.latencyMs === "number" && (
+              <span className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground tabular-nums">
+                <Signal className="size-3.5" />
+                {probe.latencyMs} {t("servers.ms")}
+              </span>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+            {probe.versionName && (
+              <span className="font-mono">{probe.versionName}</span>
+            )}
+            {probe.players && (
+              <span className="flex items-center gap-1 tabular-nums">
+                <Users className="size-3.5" />
+                {probe.players.online}/{probe.players.max}
+              </span>
+            )}
+            {probe.modded && (
+              <span className="text-warning">
+                {t("newInstance.server.modded")}
+              </span>
+            )}
+          </div>
+
+          {probe.minecraftVersion ? (
+            <Button className="self-start" onClick={onUse}>
+              {t("newInstance.server.use", {
+                version: probe.minecraftVersion,
+              })}
+            </Button>
           ) : (
-            <>
-              <div className="flex min-w-0 items-center gap-2">
-                {probe.favicon ? (
-                  <ServerFavicon icon={probe.favicon} size={20} />
-                ) : (
-                  <span className="size-2 shrink-0 rounded-full bg-success" />
-                )}
-                <Hint
-                  content={probe.motd || redact.value(probe.address)}
-                  variant="text"
-                  truncatedOnly
-                >
-                  <span className="min-w-0 flex-1 truncate text-xs text-foreground">
-                    {probe.motd || redact.value(probe.address)}
-                  </span>
-                </Hint>
-                {typeof probe.latencyMs === "number" && (
-                  <span className="flex shrink-0 items-center gap-1 font-mono text-2xs tabular-nums text-faint">
-                    <Signal className="size-3" />
-                    {probe.latencyMs} {t("servers.ms")}
-                  </span>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-1.5">
-                {probe.versionName && (
-                  <span className="rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-2xs text-muted-foreground">
-                    {probe.versionName}
-                  </span>
-                )}
-                {probe.players && (
-                  <span className="flex items-center gap-1 rounded-md bg-surface-2 px-1.5 py-0.5 text-2xs text-muted-foreground">
-                    <Users className="size-3" />
-                    <span className="font-mono tabular-nums">
-                      {probe.players.online}/{probe.players.max}
-                    </span>
-                  </span>
-                )}
-                {probe.modded && (
-                  <span className="rounded-md bg-warning/15 px-1.5 py-0.5 text-2xs text-warning">
-                    {t("newInstance.server.modded")}
-                  </span>
-                )}
-              </div>
-
-              {probe.minecraftVersion ? (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  className="h-8 w-full"
-                  onClick={onUse}
-                >
-                  {t("newInstance.server.use", {
-                    version: probe.minecraftVersion,
-                  })}
-                </Button>
-              ) : (
-                <p className="text-2xs text-muted-foreground">
-                  {t("newInstance.server.unknownVersion")}
-                </p>
-              )}
-            </>
+            <p className="text-body text-muted-foreground">
+              {t("newInstance.server.unknownVersion")}
+            </p>
           )}
         </div>
       )}
 
       {known.length > 0 && probe.status === "idle" && (
-        <section className="flex max-h-44 w-full flex-col overflow-hidden rounded-xl border border-border bg-surface-1">
-          <header className="flex h-8 shrink-0 items-center border-b border-border px-2.5">
-            <span className="text-3xs font-semibold tracking-[0.08em] text-faint uppercase">
-              {t("newInstance.server.known")}
-            </span>
-          </header>
-
-          <ul className="min-h-0 flex-1 overflow-y-auto p-1">
+        <Panel
+          title={t("newInstance.server.known")}
+          className="max-w-2xl"
+          bodyClassName="overflow-y-auto px-2 pb-2"
+        >
+          <ul className="flex flex-col">
             {known.map((server) => (
               <li key={server.ip}>
                 <button
                   type="button"
                   disabled={isBusy}
                   onClick={() => onChange(server.ip)}
-                  className="flex h-8 w-full items-center gap-2 rounded-lg px-1.5 text-left transition-colors hover:bg-row-hover disabled:cursor-not-allowed"
+                  className={ROW}
                 >
-                  <Server className="size-3 shrink-0 text-faint" />
                   <Hint
                     content={redact.text(server.name)}
                     variant="text"
                     truncatedOnly
                   >
-                    <span className="min-w-0 flex-1 truncate text-xs text-foreground">
+                    <span className="min-w-0 flex-1 truncate text-body text-foreground">
                       {redact.text(server.name)}
                     </span>
                   </Hint>
@@ -488,7 +424,7 @@ export function ServerSource({
                     variant="text"
                     truncatedOnly
                   >
-                    <span className="min-w-0 shrink-0 truncate font-mono text-3xs text-faint">
+                    <span className="min-w-0 shrink truncate font-mono text-xs text-faint">
                       {redact.value(server.ip)}
                     </span>
                   </Hint>
@@ -496,8 +432,8 @@ export function ServerSource({
               </li>
             ))}
           </ul>
-        </section>
+        </Panel>
       )}
-    </SourceShell>
+    </div>
   );
 }

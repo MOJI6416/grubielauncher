@@ -26,7 +26,6 @@
     "install": "Kur",
     "update": "Güncelle",
     "copy": "Kopyala",
-    "logo": "Logo",
     "editingLogo": "Logo düzenleniyor",
     "description": "Açıklama",
     "searching": "Aranıyor...",
@@ -1218,26 +1217,21 @@
     "dropNoPath": "Başlatıcı bu dosyayı sürüklendiği yerden okuyamıyor — diskte bir klasöre kaydedip yeniden bırakın",
     "preview": {
       "title": "Oluşturulacak",
-      "namePlaceholder": "Adsız",
       "content": "İçerik",
       "servers": "Sunucular",
       "gameSettings": "Oyun ayarları",
       "extraFiles": "Ek dosyalar",
       "arguments": "Başlatma argümanları",
-      "authorNote": "Yazardan",
       "author": "Paket yazarı",
       "installs": "Kurulum sayısı",
       "folder": "Klasör"
     },
     "help": {
       "fromServer": {
-        "1": "Paket kodu, grubielauncher.com/pack/… bağlantısının sonundaki kısımdır — bağlantının kendisi de çalışır.",
-        "2": "Başlatıcı, yazardaki modların, yapılandırmaların ve sunucuların tamamen aynısını indirir.",
-        "3": "Yazar paketi güncellediğinde bir bildirim alır ve onunla eşitleyebilirsiniz."
+        "1": "Paket kodu, grubielauncher.com/pack/… bağlantısının sonudur — bağlantı da çalışır."
       },
       "fromFile": {
-        "2": "Dosyayı başlatıcı penceresine bırakmanız yeterli — içe aktarma kendiliğinden başlar.",
-        "3": "Yükleyici sürümü manifestten alınır: başlatıcı onu en son sürümle değiştirmez."
+        "2": "Dosyayı başlatıcı penceresine bırakmanız yeterli — içe aktarma kendiliğinden başlar."
       }
     }
   },
@@ -4707,7 +4701,6 @@
     "paused": "Duraklatıldı",
     "pausing": "Duraklatılıyor — mevcut adım bekleniyor",
     "overallLabel": "Toplam",
-    "nowDownloading": "Şu anda indiriliyor",
     "loaderTitle": "Yükleyici sürümü değiştiriliyor",
     "checkingFiles": "Dosyalar denetleniyor… {{done}}/{{total}}"
   },
@@ -4814,22 +4807,22 @@
     "askAgentPrompt": "“{{name}}” kurulumu çöktü. Çökme günlüğünü okuyun, nedenini bulun ve nasıl düzelteceğimi söyleyin."
   },
   "onboarding": {
-    "title": "Grubie Launcher’a hoş geldiniz!",
-    "description": "Birkaç adımda oyundasınız.",
+    "title": "Grubie Launcher’a hoş geldiniz",
     "stepAccount": "Hesap ekleyin",
     "stepAccountDescription": "Microsoft, Ely.by, LittleSkin, Discord veya çevrim dışı bir kullanıcı adı",
     "stepVersion": "İlk kurulumunuzu kurun",
     "stepVersionDescription": "Hazır bir mod paketi, vanilla Minecraft veya dosyadan içe aktarma",
     "go": "Başla",
     "skip": "Atla",
-    "stepVersionLocked": "Hesap ekledikten sonra kullanılabilir",
+    "stepVersionLocked": "Önce bir hesap ekleyin",
     "skipHint": "Bunu daha sonra yapabilirsiniz",
     "stepData": "Veri klasörü",
     "stepDataDescription": "Kurulumlar, Java ve dünyalar burada durur",
     "stepDataFree": "Bu sürücüde {{free}} boş",
     "stepDataLow": "Yalnızca {{free}} boş, modlu kurulumlar ise onlarca gigabayt yer kaplar. Başka bir sürücü seçin.",
     "stepDataChange": "Değiştir",
-    "optional": "isteğe bağlı"
+    "optional": "isteğe bağlı",
+    "moveDanger": "Eski klasör taşımadan sonra silinir."
   },
   "closeChoice": {
     "title": "Tepsiye küçültülsün mü, çıkılsın mı?",
@@ -6166,31 +6159,13 @@
   },
   "newInstance": {
     "sources": {
-      "custom": "Özel kurulum",
-      "community": "Topluluk",
+      "custom": "Sıfırdan",
+      "community": "Grubie oyuncularından",
       "catalog": "Mod paketleri",
       "code": "Paket kodu",
       "file": "Dosyadan",
       "server": "Sunucu için",
-      "launchers": "Launcher'dan"
-    },
-    "sourceHints": {
-      "custom": "Yükleyici ve sürüm",
-      "community": "Grubie oyuncularından",
-      "catalog": "CurseForge, Modrinth",
-      "code": "Kod veya bağlantı",
-      "file": ".zip veya .mrpack",
-      "launchers": "Prism, TLauncher vb.",
-      "server": "Adresten sürüm"
-    },
-    "pickHint": {
-      "custom": "Bir yükleyici ve Minecraft sürümü seçin.",
-      "community": "Başka bir oyuncunun paylaştığı bir paketi seçin — bütün olarak kurulur.",
-      "catalog": "Bir mod paketi seçin — başlatıcı onu indirip okuyacak.",
-      "code": "Paket kodunu veya bağlantısını yapıştırın.",
-      "file": "Bir .zip veya .mrpack dosyası seçin ya da pencereye bırakın.",
-      "server": "Sunucu adresini girin — başlatıcı sürümünü okuyacak.",
-      "serverCatalog": "Modrinth’te bir sunucu seçin — mod paketi ve sürüm sizin için doldurulur."
+      "launchers": "Başka launcher'dan"
     },
     "blockers": {
       "account": "Önce bir hesap seçin.",
@@ -6234,10 +6209,7 @@
       "modpack": "Katalogdan mod paketi"
     },
     "server": {
-      "title": "Sunucu için kurulum",
       "description": "Başlatıcı sunucuya ping atar, sürümünü alır ve hızlı katılmayı ayarlar.",
-      "hint1": "Sunucu hemen listeye ve hızlı bağlanmaya eklenir.",
-      "hint2": "Modlu bir sunucu için yükleyiciyi ve modları kendiniz seçin.",
       "probe": "Denetle",
       "offline": "Sunucu yanıt vermedi. Adresi kontrol edin.",
       "modded": "Modlu",
@@ -6249,15 +6221,9 @@
       "clear": "Sunucuyu kaldır"
     },
     "minecraftVersion": "Minecraft sürümü",
-    "allVersions": "Tümü",
+    "allVersions": "Tüm sürümler",
     "latestLoaderVersion": "en son",
     "pickVersionFirst": "Önce bir Minecraft sürümü seçin",
-    "notChosen": "seçilmedi",
-    "releasedOn": "Çıkış",
-    "ownServer": "Kurulum sunucusu",
-    "serverSupported": "destekleniyor",
-    "serverUnsupported": "desteklenmiyor",
-    "vanillaNote": "Modsuz, temiz bir oyun. Mod istiyorsanız bir yükleyici seçin — kurulum her zaman yeniden oluşturulabilir.",
     "logoHint": "Hazır bir görsel veya kendi PNG/JPG dosyanız",
     "nameFromPack": "Paketten alındı, değiştirebilirsiniz",
     "changePack": "Başka bir tane",
@@ -6271,14 +6237,13 @@
     "modpackVersionsFailed": "Mod paketi sürüm listesi yüklenemedi.",
     "useModpack": "Bu mod paketini al",
     "create": "Kurulum oluştur",
-    "readyHint": "Her şey hazır.",
     "installHint": "Bu ekranı kapatırsanız kurulum arka planda devam eder.",
     "minimize": "Görevlere taşı",
     "cancelInstall": "Kurulumu iptal et",
     "cancellingInstall": "İptal ediliyor…",
     "queuedBehind": "«{{name}}» arkasında sırada",
     "loaderNeedsBackend": "Grubie sunucusu kullanılamıyor",
-    "similar": "Zaten sahip olduklarınız",
+    "similar": "Zaten var: {{names}}",
     "ownPacks": "Yayımladığınız paketler",
     "alreadyInstalled": "kurulu",
     "openInstalled": "Zaten kurulu — kurulumu açın",
@@ -6300,7 +6265,12 @@
     "afterInstallHint": "İçerik, sunucular ve başlatma argümanları kurulumdan sonra değiştirilebilir",
     "modpacksNoneForFilters": "Seçilen sürüm ve yükleyici için mod paketi yok — filtreleri değiştirin.",
     "modpacksNoneForAuthor": "Bu yazarın burada başka mod paketi yok — yazar filtresini kaldırın.",
-    "modpacksCatalogEmpty": "{{source}} hiç mod paketi döndürmedi. Bir dakika sonra yeniden deneyin."
+    "modpacksCatalogEmpty": "{{source}} hiç mod paketi döndürmedi. Bir dakika sonra yeniden deneyin.",
+    "vanilla": "Modsuz",
+    "findVersion": "Sürüm ara",
+    "loaderVersionOf": "{{loader}} sürümü",
+    "noOwnServer": "kendi sunucusu yok",
+    "similarBadge": "zaten var"
   },
   "community": {
     "search": "Paket adına göre ara",
@@ -7173,10 +7143,10 @@
   "packContent": {
     "optional": "İsteğe bağlı",
     "optionalShort": "isteğe bağlı",
-    "optionalHint": "Yazar bu dosyaları isteğe bağlı olarak işaretledi. İşaretsiz dosyalar kapalı olarak indirilir; bunları daha sonra kurulumun içeriğinden açabilirsiniz.",
+    "optionalHint": "Yazar bunları isteğe bağlı işaretledi. İşaretsiz dosyalar kapalı indirilir.",
     "optionalFooter": "İşaretsiz dosyalar kapalı indirilir; daha sonra İçerik bölümünden açabilirsiniz",
     "unknown": "Bulunamadı",
-    "unknownHint": "Bu jar dosyaları CurseForge’da veya Modrinth’te yok, yani kimse onları kontrol etmedi. Yalnızca işaretli dosyalar kurulur — bir dosyayı yalnızca paketin yazarına güveniyorsanız işaretleyin.",
+    "unknownHint": "Bu dosyalar CurseForge ve Modrinth'te yok. Yalnızca güvendiğiniz yazarınkileri işaretleyin.",
     "unknownRow": "CurseForge’da ve Modrinth’te bulunamadı",
     "uncheckedRow": "CurseForge ve Modrinth’te kontrol edilemedi",
     "unknownFooter": "CurseForge’da veya Modrinth’te olmayan işaretsiz dosyalar kurulmaz",
@@ -7304,7 +7274,6 @@
     }
   },
   "launcherImport": {
-    "title": "Başka bir launcher'dan taşı",
     "copyNote": "Kurulumlar kopyalanır; eski launcher'da her şey olduğu gibi kalır.",
     "official": "Resmî launcher",
     "pickFolder": "Klasör seç",
@@ -7313,11 +7282,11 @@
     "folderFound_one": "{{count}} kurulum bulundu",
     "folderFound_other": "{{count}} kurulum bulundu",
     "emptyTitle": "Başka launcher bulunamadı",
-    "emptyDescription": "Prism, MultiMC, ATLauncher, GDLauncher, CurseForge, Modrinth App, resmî launcher, TLauncher ve Legacy Launcher arandı. Launcher'ınız başka bir yerdeyse klasörünü seçin.",
+    "emptyDescription": "Launcher'ınız başka bir yerdeyse klasörünü seçin.",
     "shared": "Ortak klasör",
-    "sharedHint": "Bu sürüm modları, dünyaları ve ayarları diğer sürümlerle birlikte ortak .minecraft klasöründe tutar.",
+    "sharedHint": "Modlar, dünyalar ve ayarlar diğer sürümlerle ortak .minecraft klasöründe durur.",
     "imported": "Zaten taşındı",
-    "partsTitle": "Taşınacaklar:",
+    "partsTitle": "Taşınacaklar",
     "parts": {
       "mods": "Modlar",
       "configs": "Yapılandırmalar ve oyun ayarları",
@@ -7326,7 +7295,7 @@
       "packs": "Kaynak paketleri ve shader'lar",
       "memory": "Bellek ve JVM"
     },
-    "partsHint": "Modlar Modrinth ve CurseForge'da hash ile tanınır, böylece güncellemeleri çalışır. Geri kalanı yerel dosya olarak taşınır.",
+    "partsHint": "Modlar Modrinth ve CurseForge'da tanınır ve güncellenir. Geri kalanı yerel dosya olarak gelir.",
     "counts": {
       "mods_one": "{{count}} mod",
       "mods_other": "{{count}} mod",
@@ -7666,16 +7635,15 @@
     "row": {
       "none": "kurulu değil",
       "add": "Kur",
-      "change": "Değiştir",
-      "sodiumAction": "Sodium + Iris ile kurulum"
+      "change": "Değiştir"
     },
     "sodium": {
-      "better": "bu sürümde Sodium + Iris daha iyi",
-      "why": "Yeni sürümler için OptiFine kapalı kaynaklıdır ve modlarla iyi geçinmez. Sodium daha hızlıdır, Iris ise OptiFine biçimindeki gölgelendiricileri yükler."
+      "better": "Bu sürümde Sodium + Iris daha iyi",
+      "why": "Yeni sürümlerde OptiFine modlarla anlaşamaz. Sodium daha hızlı, Iris aynı shader'ları kullanır.",
+      "action": "Sodium'a geç"
     },
     "list": {
       "title": "OptiFine sürümleri",
-      "loading": "Liste optifine.net’ten yükleniyor",
       "siteFailed": "OptiFine sitesine ulaşılamıyor",
       "empty": "OptiFine sitesinde Minecraft {{version}} için sürüm yok",
       "emptyForge": "Minecraft {{version}} için Forge destekli OptiFine sürümü yok",
@@ -7735,7 +7703,6 @@
       "stored": "Dosya zaten indirildi",
       "willDownload": "Kurulum oluşturulurken resmi optifine.net sitesinden indirilecek",
       "skipped": "Kurulum OptiFine olmadan oluşturuldu: dosya indirilmedi. Kurulum ayarlarından ekleyebilirsiniz.",
-      "sodiumAction": "Fabric + Sodium + Iris",
       "sodiumAdded": "Sodium ve Iris kurulacak",
       "sodiumFailed": "Bu sürüm için Sodium ve Iris bulunamadı"
     }

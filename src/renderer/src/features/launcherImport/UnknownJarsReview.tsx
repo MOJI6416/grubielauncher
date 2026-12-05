@@ -43,7 +43,7 @@ export function UnknownJarsReview({
           })
         }
         footer={
-          <span className="min-w-0 truncate text-2xs text-faint">
+          <span className="min-w-0 truncate text-xs text-faint">
             {t("packContent.unknownFooter")}
           </span>
         }
@@ -52,7 +52,7 @@ export function UnknownJarsReview({
         <Button
           type="button"
           size="sm"
-          variant="secondary"
+          variant="outline"
           onClick={() => answerUnknownJars(id, install)}
         >
           {t("launcherImport.reviewContinue")}

@@ -72,6 +72,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { SlidingIndicator } from "@renderer/components/SlidingIndicator";
 import { useSlidingIndicator } from "@renderer/utilities/useSlidingIndicator";
 import { PackContentList } from "./PackContentList";
+import { InstanceCover } from "@renderer/features/instances/InstanceCover";
+import { KeyValue } from "@renderer/components/layout/KeyValue";
 import { usePackContents } from "./usePackContents";
 
 const api = window.api;
@@ -306,7 +308,7 @@ export function ModpackBrowser({
   };
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-2.5">
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
       <div className="flex shrink-0 items-center gap-2">
         <SegmentedControl
           value={provider}
@@ -403,17 +405,17 @@ export function ModpackBrowser({
           <button
             type="button"
             disabled={isBusy}
-            className="flex h-6 shrink-0 items-center gap-1 rounded-md bg-surface-2 px-2 text-xs text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground disabled:opacity-50"
+            className="flex h-7 shrink-0 items-center gap-1.5 rounded-lg bg-surface-2 px-2.5 text-body text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-50"
             onClick={() => setAuthor(null)}
           >
             {t("modManager.authorFilter", { name: author.name })}
-            <X className="size-3" />
+            <X className="size-3.5" />
           </button>
         </div>
       )}
 
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_20rem] gap-3">
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-surface-1">
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_20rem] gap-4">
+        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           <div
             ref={setScrollElement}
             className="min-h-0 flex-1 overflow-y-auto p-1.5"
@@ -423,8 +425,8 @@ export function ModpackBrowser({
             !offlineReason ? (
               <ListSkeleton
                 rows={9}
-                rowClassName="h-[60px]"
-                iconClassName="size-11 rounded-lg"
+                rowClassName="h-14"
+                iconClassName="size-10 rounded-lg"
               />
             ) : items.length === 0 ? (
               <Empty className="h-full px-8">
@@ -445,7 +447,7 @@ export function ModpackBrowser({
                           })
                         : t("common.notFound")}
                   </EmptyTitle>
-                  <EmptyDescription className="max-w-64 text-xs">
+                  <EmptyDescription className="max-w-72">
                     {offlineReason ??
                       (catalog.error
                         ? t("modManager.searchFailedSourceHint")
@@ -508,20 +510,13 @@ export function ModpackBrowser({
                         } as CSSProperties
                       }
                       onClick={() => void openDetail(project)}
-                      className="absolute top-0 left-0 flex w-full items-center gap-2.5 rounded-xl px-2 text-left transition-colors hover:bg-row-hover aria-selected:bg-row-selected disabled:cursor-not-allowed"
+                      className="absolute top-0 left-0 flex w-full items-center gap-3 rounded-lg px-2 text-left transition-colors hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-selected:bg-row-selected disabled:cursor-not-allowed"
                     >
-                      <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-surface-2">
-                        {project.iconUrl ? (
-                          <img
-                            src={project.iconUrl}
-                            alt=""
-                            draggable={false}
-                            className="size-full object-cover"
-                          />
-                        ) : (
-                          <Package className="size-4 text-faint" />
-                        )}
-                      </span>
+                      <InstanceCover
+                        image={project.iconUrl}
+                        loader={loader}
+                        className="size-10 rounded-lg"
+                      />
 
                       <Hint
                         variant="text"
@@ -541,7 +536,7 @@ export function ModpackBrowser({
                           </span>
                           <span className="truncate text-xs text-muted-foreground">
                             {project.author && (
-                              <span className="text-faint">
+                              <span className="text-foreground">
                                 {project.author.name} ·{" "}
                               </span>
                             )}
@@ -550,10 +545,10 @@ export function ModpackBrowser({
                         </span>
                       </Hint>
 
-                      <span className="flex shrink-0 flex-col items-end gap-0.5 text-2xs text-faint">
+                      <span className="flex shrink-0 flex-col items-end gap-0.5 text-xs text-faint">
                         {downloads && (
-                          <span className="flex items-center gap-1 font-mono tabular-nums">
-                            <Download className="size-3" />
+                          <span className="flex items-center gap-1 text-muted-foreground tabular-nums">
+                            <Download className="size-3.5" />
                             {downloads}
                           </span>
                         )}
@@ -567,34 +562,34 @@ export function ModpackBrowser({
           </div>
 
           {catalog.isLoadingMore && (
-            <div className="flex h-7 shrink-0 items-center justify-center gap-2 border-t border-border text-2xs text-muted-foreground">
-              <Loader2 className="size-3 animate-spin" />
+            <div className="flex h-8 shrink-0 items-center justify-center gap-2 text-xs text-muted-foreground">
+              <Loader2 className="size-3.5 animate-spin" />
               {t("common.searching")}
             </div>
           )}
         </section>
 
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-surface-1">
+        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           {!detail.project ? (
             <Empty className="h-full px-6">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
                   <Package />
                 </EmptyMedia>
-                <EmptyDescription className="text-xs">
+                <EmptyDescription>
                   {t("newInstance.pickModpackHint")}
                 </EmptyDescription>
               </EmptyHeader>
             </Empty>
           ) : (
             <>
-              <div className="flex shrink-0 items-center border-b border-border px-2.5">
+              <div className="flex shrink-0 items-center px-4">
                 <div
                   ref={tabIndicator.containerRef}
                   role="tablist"
                   aria-label={detail.project.title}
                   onKeyDown={handleTabKeyDown}
-                  className="relative flex shrink-0 items-center gap-1"
+                  className="relative flex h-10 min-w-0 flex-1 items-center gap-6 border-b border-border"
                 >
                   {DETAIL_TABS.map((entry) => (
                     <button
@@ -605,11 +600,11 @@ export function ModpackBrowser({
                       tabIndex={detailTab === entry ? 0 : -1}
                       data-indicator-active={detailTab === entry}
                       onClick={() => setDetailTab(entry)}
-                      className="-mb-px border-b-2 border-transparent px-2 py-2 text-xs whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-selected:text-foreground"
+                      className="relative flex h-10 shrink-0 items-center gap-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-selected:text-foreground"
                     >
                       {t(`packContent.tabs.${entry}`)}
                       {entry === "contents" && contents.items.length > 0 && (
-                        <span className="ml-1 font-mono text-3xs text-faint">
+                        <span className="text-xs text-faint tabular-nums">
                           {contents.items.length}
                         </span>
                       )}
@@ -626,7 +621,7 @@ export function ModpackBrowser({
                       <EmptyMedia variant="icon">
                         <CircleAlert className="text-destructive" />
                       </EmptyMedia>
-                      <EmptyDescription className="text-xs">
+                      <EmptyDescription>
                         {t("packContent.failed", {
                           site: providerName(detail.project.provider),
                         })}
@@ -643,7 +638,7 @@ export function ModpackBrowser({
                     items={contents.items}
                     isLoading={contents.status === "loading" || detail.isLoading}
                     emptyText={t("packContent.empty")}
-                    className="rounded-none border-0 bg-transparent"
+                    className="rounded-none bg-transparent"
                   />
                 )
               ) : (
@@ -652,7 +647,7 @@ export function ModpackBrowser({
                   <button
                     type="button"
                     aria-label={t("common.gallery")}
-                    className="group relative h-28 w-full shrink-0 overflow-hidden border-b border-border focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="group relative mx-4 mt-3 h-28 shrink-0 overflow-hidden rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     onClick={() => setGalleryOpen(true)}
                   >
                     <img
@@ -662,9 +657,9 @@ export function ModpackBrowser({
                       className="size-full object-cover transition-opacity group-hover:opacity-85"
                     />
                     {detail.project.gallery.length > 1 && (
-                      <span className="absolute right-2 bottom-2 flex items-center gap-1 rounded-md border border-border bg-surface-1/90 px-1.5 py-0.5 text-3xs text-muted-foreground">
-                        <Images className="size-3" />
-                        <span className="font-mono tabular-nums">
+                      <span className="absolute right-2 bottom-2 flex items-center gap-1 rounded-md bg-background/80 px-1.5 py-0.5 text-xs text-foreground">
+                        <Images className="size-3.5" />
+                        <span className="tabular-nums">
                           {detail.project.gallery.length}
                         </span>
                       </span>
@@ -680,19 +675,12 @@ export function ModpackBrowser({
                   />
                 )}
 
-                <div className="flex shrink-0 items-start gap-2.5 p-2.5">
-                  <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-surface-2">
-                    {detail.project.iconUrl ? (
-                      <img
-                        src={detail.project.iconUrl}
-                        alt=""
-                        draggable={false}
-                        className="size-full object-cover"
-                      />
-                    ) : (
-                      <Package className="size-5 text-faint" />
-                    )}
-                  </span>
+                <div className="flex shrink-0 items-center gap-3 px-4 pt-3 pb-2">
+                  <InstanceCover
+                    image={detail.project.iconUrl}
+                    loader={loader}
+                    className="size-12 rounded-xl"
+                  />
 
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <Hint
@@ -704,10 +692,10 @@ export function ModpackBrowser({
                         {detail.project.title}
                       </span>
                     </Hint>
-                    <span className="flex items-center gap-2 text-2xs text-faint">
+                    <span className="flex items-center gap-2 text-xs text-muted-foreground">
                       <ContentProviderIcon
                         provider={detail.project.provider}
-                        className="size-3"
+                        className="size-3.5"
                       />
                       {detail.project.author && (
                         <Hint
@@ -718,13 +706,13 @@ export function ModpackBrowser({
                         >
                           <button
                             type="button"
-                            className="flex max-w-36 min-w-0 items-center gap-1 rounded-sm transition-colors hover:text-foreground"
+                            className="flex max-w-36 min-w-0 items-center gap-1 rounded-sm transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                             onClick={() => {
                               const next = detail.project?.author;
                               if (next && !isBusy) filterByAuthor(next);
                             }}
                           >
-                            <UserRound className="size-3 shrink-0" />
+                            <UserRound className="size-3.5 shrink-0" />
                             <span className="truncate">
                               {detail.project.author.name}
                             </span>
@@ -735,7 +723,7 @@ export function ModpackBrowser({
                         detail.project.stats?.downloads,
                         language,
                       ) && (
-                        <span className="font-mono tabular-nums">
+                        <span className="tabular-nums">
                           {formatCompactNumber(
                             detail.project.stats?.downloads,
                             language,
@@ -746,14 +734,15 @@ export function ModpackBrowser({
                   </div>
                 </div>
 
-                <p className="px-2.5 pb-2.5 text-xs leading-snug text-muted-foreground">
+                <p className="px-4 pb-3 text-body text-muted-foreground">
                   {detail.project.description}
                 </p>
 
-                <dl className="mt-auto divide-y divide-border/60 border-t border-border/60">
-                  {[
+                <KeyValue
+                  className="mt-auto px-4 pb-2"
+                  items={[
                     {
-                      key: "downloads",
+                      id: "downloads",
                       label: t("newInstance.stats.downloads"),
                       value: detail.project.stats?.downloads
                         ? formatCompactNumber(
@@ -763,7 +752,7 @@ export function ModpackBrowser({
                         : null,
                     },
                     {
-                      key: "follows",
+                      id: "follows",
                       label: t("newInstance.stats.follows"),
                       value: detail.project.stats?.follows
                         ? formatCompactNumber(
@@ -773,35 +762,19 @@ export function ModpackBrowser({
                         : null,
                     },
                     {
-                      key: "updated",
+                      id: "updated",
                       label: t("modManager.statsUpdated"),
                       value: formatDate(
                         detail.project.stats?.dateModified,
                         language,
                       ),
                     },
-                  ]
-                    .filter((row) => !!row.value)
-                    .map((row) => (
-                      <div
-                        key={row.key}
-                        className="flex items-center gap-2 px-2.5 py-1.5"
-                      >
-                        <dt className="shrink-0 text-xs text-muted-foreground">
-                          {row.label}
-                        </dt>
-                        <Hint content={row.value} variant="text" truncatedOnly>
-                          <dd className="ml-auto min-w-0 truncate font-mono text-xs tabular-nums text-foreground">
-                            {row.value}
-                          </dd>
-                        </Hint>
-                      </div>
-                    ))}
-                </dl>
+                  ].filter((row) => !!row.value)}
+                />
               </div>
               )}
 
-              <div className="shrink-0 border-t border-border p-2.5">
+              <div className="shrink-0 border-t border-border p-3">
                 {detail.isLoading ? (
                   <div aria-hidden className="grid gap-2">
                     <Skeleton className="h-8 w-full rounded-lg" />
@@ -809,7 +782,7 @@ export function ModpackBrowser({
                   </div>
                 ) : detail.failed ? (
                   <div className="grid gap-2">
-                    <p className="text-xs text-destructive">
+                    <p className="text-body text-destructive">
                       {detail.loadFailed
                         ? t("newInstance.modpackVersionsFailed")
                         : t("newInstance.noModpackVersions")}

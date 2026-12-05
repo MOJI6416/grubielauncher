@@ -7,13 +7,13 @@
     "gradient": 19
   },
   "components": {
-    "uppercase": 6,
-    "tracking": 8,
+    "uppercase": 5,
+    "tracking": 7,
     "fontMono": 26,
     "gradient": 2,
     "backdropBlur": 1,
     "borderDashed": 1,
-    "microText": 5
+    "microText": 4
   },
   "components/ui": {
     "tracking": 1,
@@ -86,8 +86,7 @@
     "fontMono": 1
   },
   "features/launcherImport": {
-    "fontMono": 3,
-    "borderDashed": 1
+    "fontMono": 1
   },
   "features/logoPicker": {
     "microText": 1
@@ -102,12 +101,7 @@
     "fontMono": 4
   },
   "features/newInstance": {
-    "uppercase": 10,
-    "tracking": 9,
-    "fontMono": 37,
-    "bigRadius": 1,
-    "borderDashed": 3,
-    "microText": 23
+    "fontMono": 9
   },
   "features/news": {
     "uppercase": 5,
@@ -118,11 +112,7 @@
     "microText": 10
   },
   "features/optifine": {
-    "uppercase": 1,
-    "fontMono": 3
-  },
-  "features/port": {
-    "fontMono": 1
+    "fontMono": 2
   },
   "features/profile": {
     "fontMono": 23,
@@ -196,14 +186,14 @@
     "borderDashed": 1
   },
   "_total": {
-    "uppercase": 54,
-    "tracking": 63,
-    "fontMono": 346,
-    "bigRadius": 15,
+    "uppercase": 42,
+    "tracking": 53,
+    "fontMono": 314,
+    "bigRadius": 14,
     "gradient": 25,
     "backdropBlur": 4,
-    "borderDashed": 34,
-    "microText": 217,
+    "borderDashed": 30,
+    "microText": 193,
     "settingDescription": 0
   }
 }

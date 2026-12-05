@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { ArrowRightLeft } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_SETTINGS } from "@/types/Settings";
 import type { LauncherScanResult } from "@/types/LauncherImport";
@@ -100,20 +99,15 @@ export function LauncherImportOffer() {
   return (
     <section
       aria-labelledby="launcher-import-offer-title"
-      className="fixed right-4 bottom-4 z-50 w-[360px] overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-lg animate-in fade-in slide-in-from-bottom-2"
+      className="surface-glass fixed right-4 bottom-4 z-50 w-[360px] overflow-hidden rounded-xl text-popover-foreground animate-in fade-in slide-in-from-bottom-2"
     >
-      <div className="flex items-start gap-3 px-4 pt-3.5 pb-2.5">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-3 text-muted-foreground">
-          <ArrowRightLeft className="size-4" />
-        </span>
-        <div className="grid min-w-0 gap-1">
-          <h2 id="launcher-import-offer-title" className="text-sm leading-5 font-medium">
-            {t("launcherImport.offer.title")}
-          </h2>
-          <p className="text-xs leading-4 text-muted-foreground">
-            {t("launcherImport.offer.description")}
-          </p>
-        </div>
+      <div className="grid gap-1 px-4 pt-3.5 pb-2.5">
+        <h2 id="launcher-import-offer-title" className="text-sm font-semibold">
+          {t("launcherImport.offer.title")}
+        </h2>
+        <p className="text-body text-muted-foreground">
+          {t("launcherImport.offer.description")}
+        </p>
       </div>
 
       <ul className="grid gap-0.5 px-2 pb-2">
@@ -135,7 +129,7 @@ export function LauncherImportOffer() {
         )}
       </ul>
 
-      <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-2.5">
+      <div className="flex items-center justify-end gap-2 px-3 pt-1 pb-3">
         <Button variant="ghost" size="sm" onClick={remember}>
           {t("launcherImport.offer.later")}
         </Button>

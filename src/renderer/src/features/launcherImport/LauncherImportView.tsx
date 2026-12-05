@@ -19,7 +19,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
@@ -31,13 +30,27 @@ import {
 } from "@/types/LauncherImport";
 import { Hint } from "@renderer/components/Hint";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
-import { LoaderIcon, LoaderLabel } from "@renderer/components/Loaders";
+import { LoaderLabel } from "@renderer/components/Loaders";
+import { HelpHint } from "@renderer/components/layout/HelpHint";
+import { InstanceCover } from "@renderer/features/instances/InstanceCover";
 import { navigate } from "@renderer/navigation/navigate";
 import { openTaskCenter } from "@renderer/features/install/installUi";
 import type { ImportItemState } from "./importJob";
 import { LauncherMark } from "./LauncherMark";
 import { LAUNCHER_NAMES, groupState, toggleGroup } from "./selection";
 import type { LauncherImportWizard } from "./useLauncherImportWizard";
+
+const SEARCHED: ForeignLauncher[] = [
+  "prism",
+  "multimc",
+  "atlauncher",
+  "gdlauncher",
+  "curseforge",
+  "modrinth",
+  "official",
+  "tlauncher",
+  "legacy",
+];
 
 export function useLauncherName() {
   const { t } = useTranslation();
@@ -75,20 +88,18 @@ function InstanceRow({
   return (
     <label
       htmlFor={id}
-      className="flex h-12 cursor-pointer items-center gap-3 rounded-lg px-3 transition-colors hover:bg-row-hover"
+      className="flex h-12 cursor-pointer items-center gap-3 rounded-lg pr-3 pl-9 transition-colors hover:bg-row-hover"
     >
       <Checkbox
         id={id}
         checked={checked}
         onCheckedChange={(value) => onToggle(value === true)}
       />
-      <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-3">
-        {instance.icon ? (
-          <img src={instance.icon} alt="" className="size-full object-cover" />
-        ) : (
-          <LoaderIcon loader={instance.loader} className="size-4" />
-        )}
-      </span>
+      <InstanceCover
+        image={instance.icon}
+        loader={instance.loader}
+        className="size-8 rounded-lg"
+      />
       <span className="grid min-w-0 flex-1 gap-0.5">
         <Hint content={instance.name} variant="text" truncatedOnly>
           <span className="truncate text-sm leading-5 text-foreground">{instance.name}</span>
@@ -105,13 +116,13 @@ function InstanceRow({
       </span>
       {instance.sharedGameDir && (
         <Hint content={t("launcherImport.sharedHint")}>
-          <span className="shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 text-2xs text-muted-foreground">
+          <span className="shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 text-xs text-muted-foreground">
             {t("launcherImport.shared")}
           </span>
         </Hint>
       )}
       {imported && (
-        <span className="shrink-0 rounded-md bg-info/15 px-1.5 py-0.5 text-2xs text-info">
+        <span className="shrink-0 text-xs text-muted-foreground">
           {t("launcherImport.imported")}
         </span>
       )}
@@ -123,14 +134,16 @@ function PartsPicker({ wizard }: { wizard: LauncherImportWizard }) {
   const { t } = useTranslation();
 
   return (
-    <fieldset className="grid shrink-0 gap-2 rounded-xl border border-border bg-surface-1 px-3 py-2.5">
+    <fieldset className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2">
       <legend className="sr-only">{t("launcherImport.partsTitle")}</legend>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="text-xs font-medium text-foreground">{t("launcherImport.partsTitle")}</span>
+      <span className="flex items-center gap-1.5 text-body font-medium text-foreground">
+        {t("launcherImport.partsTitle")}
+        <HelpHint content={t("launcherImport.partsHint")} />
+      </span>
         {IMPORT_PARTS.map((part) => {
           const id = `launcher-import-part-${part}`;
           return (
-            <label key={part} htmlFor={id} className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground hover:text-foreground">
+            <label key={part} htmlFor={id} className="flex cursor-pointer items-center gap-2 text-body text-muted-foreground hover:text-foreground">
               <Checkbox
                 id={id}
                 checked={wizard.parts.has(part)}
@@ -140,8 +153,6 @@ function PartsPicker({ wizard }: { wizard: LauncherImportWizard }) {
             </label>
           );
         })}
-      </div>
-      <p className="text-2xs leading-snug text-faint">{t("launcherImport.partsHint")}</p>
     </fieldset>
   );
 }
@@ -196,7 +207,7 @@ function ProgressRow({ item, onOpen }: { item: ImportItemState; onOpen: (key: st
         {item.status === "copying" && item.percent !== undefined ? (
           <span className="flex items-center gap-2">
             <Progress value={item.percent} max={100} className="h-1.5 flex-1" />
-            <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">{item.percent}%</span>
+            <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{item.percent}%</span>
           </span>
         ) : (
           <Hint content={detail} variant="text" truncatedOnly>
@@ -234,13 +245,13 @@ export function LauncherImportBody({
   if (job) {
     return (
       <div className="flex min-h-0 flex-1 flex-col gap-3">
-        <header className="grid shrink-0 gap-0.5">
+        <header className="flex shrink-0 items-baseline gap-3">
           <h2 className="text-base font-semibold text-foreground">
             {job.running ? t("launcherImport.progressTitle") : t("launcherImport.finishedTitle")}
           </h2>
-          <p className="text-xs text-muted-foreground">{t("launcherImport.copyNote")}</p>
+          <p className="min-w-0 truncate text-body text-muted-foreground">{t("launcherImport.copyNote")}</p>
         </header>
-        <ScrollArea className="min-h-0 flex-1 rounded-xl border border-border bg-surface-1">
+        <ScrollArea className="min-h-0 flex-1 rounded-xl bg-surface-2">
           <div className="grid gap-0.5 p-1.5">
             {job.items.map((item) => (
               <div key={item.id} className="grid gap-1">
@@ -257,11 +268,12 @@ export function LauncherImportBody({
   }
 
   const header = (
-    <header className="flex shrink-0 items-start gap-3">
-      <div className="grid min-w-0 flex-1 gap-0.5">
-        <h2 className="text-base font-semibold text-foreground">{t("launcherImport.title")}</h2>
-        <p className="text-xs text-muted-foreground">{t("launcherImport.copyNote")}</p>
-      </div>
+    <header className="flex h-8 shrink-0 items-center gap-2">
+      <Hint content={t("launcherImport.copyNote")} variant="text" truncatedOnly>
+        <p className="min-w-0 flex-1 truncate text-body text-muted-foreground">
+          {t("launcherImport.copyNote")}
+        </p>
+      </Hint>
       <Hint content={t("common.refresh")}>
         <Button
           variant="ghost"
@@ -289,23 +301,28 @@ export function LauncherImportBody({
     return (
       <div className="flex min-h-0 flex-1 flex-col gap-3">
         {header}
-        <ListSkeleton rows={7} rowClassName="h-12" iconClassName="size-8 rounded-lg" className="rounded-xl border border-border bg-surface-1 p-1.5" />
+        <ListSkeleton rows={7} rowClassName="h-12" iconClassName="size-8 rounded-lg" className="rounded-xl bg-surface-2 p-1.5" />
       </div>
     );
   }
 
   if (wizard.instances.length === 0) {
     return (
-      <Empty className="min-h-0 flex-1 border border-dashed border-border bg-surface-1">
+      <Empty className="min-h-0 flex-1 gap-5 rounded-xl bg-surface-2">
         <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <ArrowRightLeft />
-          </EmptyMedia>
           <EmptyTitle>{t("launcherImport.emptyTitle")}</EmptyTitle>
           <EmptyDescription className="max-w-md">{t("launcherImport.emptyDescription")}</EmptyDescription>
         </EmptyHeader>
+        <ul className="flex max-w-xl flex-wrap justify-center gap-x-5 gap-y-2">
+          {SEARCHED.map((launcher) => (
+            <li key={launcher} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <LauncherMark launcher={launcher} />
+              {launcherName(launcher)}
+            </li>
+          ))}
+        </ul>
         <EmptyContent className="max-w-none flex-row justify-center">
-          <Button variant="secondary" disabled={wizard.isPickingFolder} onClick={() => void wizard.pickFolder()}>
+          <Button variant="outline" disabled={wizard.isPickingFolder} onClick={() => void wizard.pickFolder()}>
             {wizard.isPickingFolder ? <Loader2 className="animate-spin" /> : <FolderSearch />}
             {t("launcherImport.pickFolder")}
           </Button>
@@ -321,7 +338,7 @@ export function LauncherImportBody({
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       {header}
-      <ScrollArea className="min-h-0 flex-1 rounded-xl border border-border bg-surface-1">
+      <ScrollArea className="min-h-0 flex-1 rounded-xl bg-surface-2">
         <div className="grid gap-2 p-1.5">
           {wizard.groups.map((group) => {
             const state = groupState(wizard.selected, group);
@@ -330,9 +347,9 @@ export function LauncherImportBody({
               <section
                 key={group.launcher}
                 aria-labelledby={`${id}-title`}
-                className="grid gap-1 rounded-lg bg-surface-2 p-1"
+                className="grid gap-0.5"
               >
-                <label htmlFor={id} className="flex h-11 cursor-pointer items-center gap-3 rounded-md px-2.5 hover:bg-row-hover">
+                <label htmlFor={id} className="flex h-11 cursor-pointer items-center gap-3 rounded-lg px-3 hover:bg-row-hover">
                   <Checkbox
                     id={id}
                     checked={state}
@@ -340,17 +357,15 @@ export function LauncherImportBody({
                       wizard.setSelected(toggleGroup(wizard.selected, group, value === true))
                     }
                   />
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-3">
-                    <LauncherMark launcher={group.launcher} />
-                  </span>
+                  <LauncherMark launcher={group.launcher} className="size-5" />
                   <span id={`${id}-title`} className="min-w-0 truncate text-sm font-semibold text-foreground">
                     {launcherName(group.launcher)}
                   </span>
-                  <span className="shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 font-mono text-2xs tabular-nums text-muted-foreground">
+                  <span className="shrink-0 text-xs text-faint tabular-nums">
                     {group.instances.length}
                   </span>
                 </label>
-                <div className="ml-[1.0625rem] grid gap-0.5 border-l border-border pl-2">
+                <div className="grid gap-0.5">
                   {group.instances.map((instance) => (
                     <InstanceRow
                       key={instance.id}
@@ -396,15 +411,16 @@ export function LauncherImportFooter({
     return (
       <>
         <Hint content={text} variant="text" truncatedOnly>
-          <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{text}</span>
+          <span className="min-w-0 flex-1 truncate text-body text-muted-foreground">{text}</span>
         </Hint>
         {job.running ? (
           <>
-            <Button variant="ghost" onClick={wizard.stop}>
+            <Button variant="ghost" size="lg" onClick={wizard.stop}>
               {t("launcherImport.stop")}
             </Button>
             <Button
-              variant="secondary"
+              variant="outline"
+              size="lg"
               onClick={() => {
                 openTaskCenter();
                 onClose();
@@ -415,10 +431,11 @@ export function LauncherImportFooter({
           </>
         ) : (
           <>
-            <Button variant="ghost" onClick={wizard.again}>
+            <Button variant="ghost" size="lg" onClick={wizard.again}>
               {t("launcherImport.again")}
             </Button>
             <Button
+              size="lg"
               onClick={() => {
                 wizard.again();
                 onClose();
@@ -444,17 +461,17 @@ export function LauncherImportFooter({
       <Hint content={text} variant="text" truncatedOnly>
         <span
           className={cn(
-            "min-w-0 flex-1 truncate text-xs",
+            "min-w-0 flex-1 truncate text-body",
             wizard.blocker ? "text-muted-foreground" : "text-faint",
           )}
         >
           {text}
         </span>
       </Hint>
-      <Button variant="ghost" onClick={onClose}>
+      <Button variant="ghost" size="lg" onClick={onClose}>
         {t("common.cancel")}
       </Button>
-      <Button disabled={!!wizard.blocker || count === 0} onClick={wizard.start}>
+      <Button size="lg" disabled={!!wizard.blocker || count === 0} onClick={wizard.start}>
         <ArrowRightLeft />
         {t("launcherImport.start", { count })}
       </Button>

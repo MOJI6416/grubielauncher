@@ -1,18 +1,12 @@
 import { useAtom } from "jotai";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Check,
-  FolderInput,
-  HardDrive,
-  Loader2,
-  PackagePlus,
-  UserPlus,
-} from "@/components/icons";
+import { Check, Loader2, TriangleAlert } from "@/components/icons";
 
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -45,7 +39,6 @@ interface Step {
   id: string;
   done: boolean;
   optional?: boolean;
-  icon: ReactNode;
   title: string;
   description: ReactNode;
   locked: boolean;
@@ -62,6 +55,7 @@ export function Onboarding() {
   const { t } = useTranslation();
   const redact = useRedact();
   const data = useDataLocationChooser();
+  const mainRef = useRef<HTMLButtonElement>(null);
 
   const [dismissed, setDismissed] = useState<boolean | null>(null);
   const [away, setAway] = useState<AwayStep | null>(null);
@@ -117,7 +111,6 @@ export function Onboarding() {
     {
       id: "account",
       done: hasAccount,
-      icon: <UserPlus className="size-4" />,
       title: t("onboarding.stepAccount"),
       description: t("onboarding.stepAccountDescription"),
       locked: false,
@@ -131,13 +124,12 @@ export function Onboarding() {
       id: "data",
       done: Boolean(info && !info.isDefault),
       optional: true,
-      icon: <HardDrive className="size-4" />,
       title: t("onboarding.stepData"),
       description: (
         <span className="grid min-w-0 gap-0.5">
           <PathText
             path={info?.root ? redact.path(info.root) : "…"}
-            className="text-2xs text-faint"
+            className="text-xs text-faint"
           />
           <span className={cn(lowSpace && "text-warning")}>
             {freeBytes === null
@@ -168,7 +160,6 @@ export function Onboarding() {
     {
       id: "version",
       done: hasVersion,
-      icon: <PackagePlus className="size-4" />,
       title: t("onboarding.stepVersion"),
       description: hasAccount
         ? t("onboarding.stepVersionDescription")
@@ -197,30 +188,29 @@ export function Onboarding() {
       }}
     >
       <DialogContent
+        framed
         aria-describedby={undefined}
-        className="gap-0 overflow-hidden p-0 sm:max-w-md"
+        className="sm:max-w-md"
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          mainRef.current?.focus();
+        }}
       >
-        <DialogHeader className="gap-1.5 border-b border-border px-5 py-4 pr-12">
-          <BrandMark className="size-5 text-foreground" />
-          <DialogTitle className="pr-0 text-base leading-5">
+        <DialogHeader className="gap-3 pr-12">
+          <BrandMark className="size-6 text-foreground" />
+          <DialogTitle className="text-base">
             {plan
               ? plan.kind === "move"
                 ? t("settings.dataLocation.moveTitle")
                 : t("settings.dataLocation.adoptQuestion")
               : t("onboarding.title")}
           </DialogTitle>
-          <p className="text-xs leading-4 text-muted-foreground">
-            {plan
-              ? plan.kind === "move"
-                ? t("settings.dataLocation.moveDescription")
-                : t("settings.dataLocation.adoptDescription")
-              : t("onboarding.description")}
-          </p>
         </DialogHeader>
 
         {plan && info ? (
-          <div className="grid min-w-0 gap-3 px-5 py-4">
+          <DialogBody className="grid gap-3">
             <PathRows
+              className="border-0"
               rows={[
                 {
                   label:
@@ -239,95 +229,107 @@ export function Onboarding() {
               ]}
             />
             {plan.kind === "move" && (
-              <p className="text-xs text-muted-foreground">
-                {plan.sameVolume
-                  ? t("settings.dataLocation.moveSameVolume")
-                  : plan.freeBytes === null
-                    ? t("settings.dataLocation.moveSizeUnknown", {
-                        size: data.bytes(plan.bytes),
-                      })
-                    : t("settings.dataLocation.moveSize", {
-                        size: data.bytes(plan.bytes),
-                        free: data.bytes(plan.freeBytes),
-                      })}
-              </p>
+              <>
+                <p className="text-body text-muted-foreground">
+                  {plan.sameVolume
+                    ? t("settings.dataLocation.moveSameVolume")
+                    : plan.freeBytes === null
+                      ? t("settings.dataLocation.moveSizeUnknown", {
+                          size: data.bytes(plan.bytes),
+                        })
+                      : t("settings.dataLocation.moveSize", {
+                          size: data.bytes(plan.bytes),
+                          free: data.bytes(plan.freeBytes),
+                        })}
+                </p>
+                <p className="flex items-center gap-1.5 text-xs text-destructive">
+                  <TriangleAlert className="size-3.5 shrink-0" />
+                  {t("onboarding.moveDanger")}
+                </p>
+              </>
             )}
-          </div>
+          </DialogBody>
         ) : (
-          <div className="grid gap-2 px-5 py-4">
-            {shownSteps.map((step, index) => {
-              const isActive = index === activeIndex;
+          <DialogBody>
+            <ol className="flex flex-col divide-y divide-border">
+              {shownSteps.map((step, index) => {
+                const isActive = index === activeIndex;
 
-              return (
-                <div
-                  key={step.id}
-                  className={cn(
-                    "flex items-center gap-3 rounded-xl border p-3 transition-colors",
-                    isActive
-                      ? "border-primary/40 bg-primary-soft-raised"
-                      : "border-border bg-surface-2",
-                    step.locked && "opacity-55",
-                  )}
-                >
-                  <span
+                return (
+                  <li
+                    key={step.id}
                     className={cn(
-                      "flex size-8 shrink-0 items-center justify-center rounded-lg",
-                      step.done
-                        ? "bg-success/12 text-success"
-                        : "bg-surface-3 text-muted-foreground",
+                      "flex items-center gap-3 py-3 first:pt-0 last:pb-0",
+                      step.locked && "opacity-55",
                     )}
                   >
-                    {step.done ? <Check className="size-4" /> : step.icon}
-                  </span>
+                    <span
+                      className={cn(
+                        "flex size-7 shrink-0 items-center justify-center self-start rounded-full text-body tabular-nums",
+                        step.done
+                          ? "bg-success/12 text-success"
+                          : isActive
+                            ? "bg-row-selected text-foreground"
+                            : "bg-surface-3 text-muted-foreground",
+                      )}
+                    >
+                      {step.done ? <Check className="size-4" /> : index + 1}
+                    </span>
 
-                  <div className="grid min-w-0 flex-1">
-                    <Hint content={step.title} variant="text" truncatedOnly>
-                      <span className="truncate text-sm">
-                        {index + 1}. {step.title}
+                    <div className="grid min-w-0 flex-1 gap-0.5">
+                      <span className="flex min-w-0 items-baseline gap-1.5">
+                        <Hint content={step.title} variant="text" truncatedOnly>
+                          <span className="truncate text-sm font-medium text-foreground">
+                            {step.title}
+                          </span>
+                        </Hint>
                         {step.optional && (
-                          <span className="ml-1.5 text-2xs text-faint">
+                          <span className="shrink-0 text-xs text-faint">
                             {t("onboarding.optional")}
                           </span>
                         )}
                       </span>
-                    </Hint>
-                    <span className="min-w-0 text-xs leading-4 text-muted-foreground">
-                      {step.description}
-                    </span>
-                  </div>
+                      <span className="min-w-0 text-body text-muted-foreground">
+                        {step.description}
+                      </span>
+                    </div>
 
-                  {(!step.done || step.optional) && (
-                    <Button
-                      size="sm"
-                      variant={isActive ? "default" : "secondary"}
-                      disabled={step.locked || step.busy}
-                      onClick={step.action}
-                    >
-                      {step.busy ? (
-                        <Loader2 className="animate-spin" />
-                      ) : (
-                        step.optional && <FolderInput />
-                      )}
-                      {step.actionLabel}
-                    </Button>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+                    {(!step.done || step.optional) && (
+                      <Button
+                        ref={isActive ? mainRef : undefined}
+                        size="sm"
+                        variant={isActive ? "default" : "outline"}
+                        disabled={step.locked || step.busy}
+                        onClick={step.action}
+                      >
+                        {step.busy && <Loader2 className="animate-spin" />}
+                        {step.actionLabel}
+                      </Button>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </DialogBody>
         )}
 
-        <DialogFooter className="m-0 flex-row items-center justify-between gap-2 border-border px-5 py-3 sm:justify-between">
+        <DialogFooter
+          className={plan ? "items-center" : "items-center sm:justify-between"}
+        >
           {plan ? (
             <>
               <Button
-                variant="ghost"
+                variant="outline"
                 disabled={data.applying}
                 onClick={data.cancel}
               >
                 {t("common.cancel")}
               </Button>
-              <Button disabled={data.applying} onClick={() => void data.apply()}>
+              <Button
+                ref={mainRef}
+                disabled={data.applying}
+                onClick={() => void data.apply()}
+              >
                 {data.applying && <Loader2 className="animate-spin" />}
                 {data.applying
                   ? t("settings.dataLocation.restarting")
@@ -338,10 +340,10 @@ export function Onboarding() {
             </>
           ) : (
             <>
-              <p className="min-w-0 text-xs leading-4 text-faint">
+              <p className="min-w-0 text-body text-faint">
                 {t("onboarding.skipHint")}
               </p>
-              <Button variant="ghost" onClick={finish}>
+              <Button variant="outline" onClick={finish}>
                 {t("onboarding.skip")}
               </Button>
             </>

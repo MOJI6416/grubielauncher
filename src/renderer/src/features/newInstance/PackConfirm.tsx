@@ -1,27 +1,15 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Boxes,
-  Download,
-  FolderTree,
-  Package,
-  Repeat,
-  RotateCw,
-  Server,
-  SlidersHorizontal,
-  SquareTerminal,
-  Tag,
-  TriangleAlert,
-} from "@/components/icons";
+import { Download, Repeat, RotateCw, TriangleAlert } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { VirtualizedSelect } from "@/components/ui/virtualized-select";
 import { Hint } from "@renderer/components/Hint";
+import { KeyValue, type KeyValueItem } from "@renderer/components/layout/KeyValue";
+import { Panel } from "@renderer/components/layout/Panel";
 import { AuthorLink } from "@renderer/features/profile/AuthorLink";
 import { formatBytes } from "@renderer/utilities/file";
 import { shortenPath } from "@renderer/features/instances/instanceOverview";
-import { getLoaderInfo, LoaderIcon } from "@renderer/components/Loaders";
-import { resolveLocalImage } from "@renderer/utilities/localMedia";
-import { SummaryCard, type SummaryRowData } from "./CreationSummary";
+import { getLoaderInfo } from "@renderer/components/Loaders";
 import { summarizePackContent } from "./packSummary";
 import type { NewInstanceState } from "./state";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
@@ -110,172 +98,117 @@ export function PackConfirm({
   const loaderInfo = getLoaderInfo(state.loader);
   const hasArguments =
     state.runArguments.game !== "" || state.runArguments.jvm !== "";
+  const extraFiles = pack?.shareVersion?.loader.other?.paths?.length ?? 0;
+  const contentCount =
+    optional.total > 0
+      ? t("packContent.enabledOf", {
+          enabled: summary.total - optional.total + optional.enabled,
+          total: summary.total,
+        })
+      : String(summary.total);
 
-  const rows: SummaryRowData[] = [
+  const rows: KeyValueItem[] = [
     {
-      key: "loader",
-      icon: <LoaderIcon loader={state.loader} className="size-3.5" />,
+      id: "loader",
       label: t("versions.loader"),
-      value: (
-        <span>
-          {loaderInfo.name}
-          {state.loaderVersion && (
-            <span className="ml-1.5 font-mono text-faint">
-              {state.loaderVersion.id}
-            </span>
-          )}
-        </span>
-      ),
+      value: [loaderInfo.name, state.loaderVersion?.id].filter(Boolean).join(" "),
     },
     {
-      key: "version",
-      icon: <Tag className="size-3.5" />,
+      id: "version",
       label: t("versions.version"),
-      value: (
-        <span className="font-mono">{state.minecraftVersion?.id ?? "—"}</span>
-      ),
+      value: state.minecraftVersion?.id ?? "—",
+      mono: true,
     },
     {
-      key: "content",
-      icon: <Boxes className="size-3.5" />,
+      id: "content",
       label: t("addVersion.preview.content"),
-      value: (
-        <span className="font-mono tabular-nums">
-          {optional.total > 0
-            ? t("packContent.enabledOf", {
-                enabled: summary.total - optional.total + optional.enabled,
-                total: summary.total,
-              })
-            : summary.total}
-          {summary.bytes > 0 && (
-            <span className="ml-1.5 text-faint">
-              {formatBytes(summary.bytes, sizes, 0)}
-            </span>
-          )}
-        </span>
-      ),
+      value:
+        summary.bytes > 0
+          ? `${contentCount} · ${formatBytes(summary.bytes, sizes, 0)}`
+          : contentCount,
     },
   ];
 
   if (state.servers.length > 0) {
     rows.push({
-      key: "servers",
-      icon: <Server className="size-3.5" />,
+      id: "servers",
       label: t("addVersion.preview.servers"),
-      value: (
-        <span className="font-mono tabular-nums">{state.servers.length}</span>
-      ),
+      value: String(state.servers.length),
     });
   }
 
-  const extraFiles = pack?.shareVersion?.loader.other?.paths?.length ?? 0;
-
   if (extraFiles > 0) {
     rows.push({
-      key: "extraFiles",
-      icon: <FolderTree className="size-3.5" />,
+      id: "extraFiles",
       label: t("addVersion.preview.extraFiles"),
-      value: <span className="font-mono tabular-nums">{extraFiles}</span>,
+      value: String(extraFiles),
     });
   }
 
   if (state.options.trim() !== "") {
     rows.push({
-      key: "gameSettings",
-      icon: <SlidersHorizontal className="size-3.5" />,
+      id: "gameSettings",
       label: t("addVersion.preview.gameSettings"),
-      value: <span className="font-mono">options.txt</span>,
+      value: "options.txt",
+      mono: true,
     });
   }
 
   if (hasArguments) {
     rows.push({
-      key: "arguments",
-      icon: <SquareTerminal className="size-3.5" />,
+      id: "arguments",
       label: t("addVersion.preview.arguments"),
-      value: <span>{t("newInstance.fromPack")}</span>,
+      value: t("newInstance.fromPack"),
     });
   }
 
   rows.push({
-    key: "folder",
-    icon: <FolderTree className="size-3.5" />,
+    id: "folder",
     label: t("addVersion.preview.folder"),
-    value: (
-      <span className="font-mono">
-        {shortenPath(redact.path(folderPath), 2)}
-      </span>
-    ),
-    title: redact.path(folderPath),
+    value: shortenPath(redact.path(folderPath), 2),
+    hint: redact.path(folderPath),
+    mono: true,
   });
 
+  const kind = t(`newInstance.packKind.${pack?.kind ?? "file"}`);
+
   return (
-    <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_19rem] gap-3">
-      <div className="flex min-h-0 flex-col gap-3">
-        <div className="flex shrink-0 items-center gap-3 rounded-xl border border-border bg-surface-1 p-2.5">
-          <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-surface-2">
-            {state.image ? (
-              <img
-                src={resolveLocalImage(state.image)}
-                alt=""
-                draggable={false}
-                className="size-full object-cover"
+    <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_20rem] gap-4">
+      <div className="flex min-h-0 min-w-0 flex-col gap-3">
+        <div className="flex h-8 shrink-0 items-center gap-2 text-body text-muted-foreground">
+          {pack?.author && (
+            <>
+              <AuthorLink
+                author={pack.author}
+                size={16}
+                headClassName="rounded"
+                className="max-w-40 shrink-0 text-foreground"
               />
-            ) : (
-              <Package className="size-4 text-faint" />
-            )}
-          </span>
-
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <div className="flex min-w-0 items-center gap-2">
-              <Hint content={pack?.title} variant="text" truncatedOnly>
-                <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
-                  {pack?.title || t("addVersion.preview.namePlaceholder")}
-                </span>
-              </Hint>
-
-              {typeof pack?.downloads === "number" && (
-                <Hint content={t("addVersion.preview.installs")}>
-                  <span className="flex shrink-0 items-center gap-1 font-mono text-xs tabular-nums text-faint">
-                    <Download className="size-3.5" />
-                    {pack.downloads}
-                  </span>
-                </Hint>
-              )}
-            </div>
-
-            <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-              {pack?.author && (
-                <>
-                  <AuthorLink
-                    author={pack.author}
-                    size={16}
-                    headClassName="rounded"
-                    className="max-w-36 shrink-0 text-foreground"
-                  />
-                  <span className="shrink-0 text-faint">·</span>
-                </>
-              )}
-              {pack?.provider && (
-                <ContentProviderIcon
-                  provider={pack.provider}
-                  className="size-3"
-                />
-              )}
-              <Hint
-                content={t(`newInstance.packKind.${pack?.kind ?? "file"}`)}
-                variant="text"
-                truncatedOnly
-              >
-                <span className="min-w-0 truncate">
-                  {t(`newInstance.packKind.${pack?.kind ?? "file"}`)}
-                </span>
-              </Hint>
-            </span>
-          </div>
-
+              <span className="shrink-0 text-faint">·</span>
+            </>
+          )}
+          {pack?.provider && (
+            <ContentProviderIcon provider={pack.provider} className="size-3.5" />
+          )}
+          <Hint content={kind} variant="text" truncatedOnly>
+            <span className="min-w-0 truncate">{kind}</span>
+          </Hint>
+          {typeof pack?.downloads === "number" && (
+            <Hint content={t("addVersion.preview.installs")}>
+              <span className="flex shrink-0 items-center gap-1 tabular-nums">
+                <span className="text-faint">·</span>
+                <Download className="size-3.5 text-faint" />
+                {pack.downloads}
+              </span>
+            </Hint>
+          )}
           {onChangePack && (
-            <Button variant="ghost" size="sm" onClick={onChangePack}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="ml-auto"
+              onClick={onChangePack}
+            >
               <Repeat />
               {t("newInstance.changePack")}
             </Button>
@@ -283,20 +216,15 @@ export function PackConfirm({
         </div>
 
         {pack?.description && (
-          <section className="grid shrink-0 gap-1 rounded-xl border border-border bg-surface-1 p-2.5">
-            <span className="text-2xs font-semibold tracking-[0.08em] text-faint uppercase">
-              {t("addVersion.preview.authorNote")}
-            </span>
-            <p className="max-h-20 overflow-y-auto pr-1 text-xs leading-4 whitespace-pre-line text-muted-foreground select-text">
-              {pack.description}
-            </p>
-          </section>
+          <p className="max-h-16 shrink-0 overflow-y-auto pr-1 text-body whitespace-pre-line text-muted-foreground select-text">
+            {pack.description}
+          </p>
         )}
 
         {!state.minecraftVersion && (
-          <div className="grid shrink-0 gap-2 rounded-xl border border-destructive/40 bg-surface-2 p-2.5">
-            <p className="flex items-start gap-2 text-xs leading-snug text-foreground">
-              <TriangleAlert className="mt-px size-3.5 shrink-0 text-destructive" />
+          <div className="flex shrink-0 items-center gap-3">
+            <p className="flex min-w-0 flex-1 items-start gap-2 text-body text-foreground">
+              <TriangleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
               <span className="min-w-0">
                 {state.packVersionIssue === "catalogFailed"
                   ? t("versions.listLoadError")
@@ -311,7 +239,6 @@ export function PackConfirm({
               <Button
                 size="sm"
                 variant="outline"
-                className="justify-self-start"
                 disabled={isBusy}
                 onClick={onRetryVersions}
               >
@@ -323,9 +250,9 @@ export function PackConfirm({
         )}
 
         {state.loaderVersionIssue && (
-          <div className="grid shrink-0 gap-2 rounded-xl border border-warning/40 bg-surface-2 p-2.5">
-            <p className="flex items-start gap-2 text-xs leading-snug text-foreground">
-              <TriangleAlert className="mt-px size-3.5 shrink-0 text-warning" />
+          <div className="flex shrink-0 items-center gap-3">
+            <p className="flex min-w-0 flex-1 items-start gap-2 text-body text-foreground">
+              <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" />
               <span className="min-w-0">
                 {t(
                   state.loaderVersionIssue === "missingRequired"
@@ -337,7 +264,7 @@ export function PackConfirm({
 
             {state.loaderVersions.length > 0 && (
               <VirtualizedSelect
-                className="min-w-0"
+                className="w-44 shrink-0"
                 size="sm"
                 aria-label={t("versions.loaderVersion")}
                 value={state.loaderVersion?.id ?? ""}
@@ -362,7 +289,7 @@ export function PackConfirm({
           onToggleInstall={onToggleInstall}
           footer={
             <Hint content={footerText} variant="text" truncatedOnly>
-              <span className="min-w-0 truncate text-2xs text-faint">
+              <span className="min-w-0 truncate text-xs text-faint">
                 {footerText}
               </span>
             </Hint>
@@ -370,12 +297,25 @@ export function PackConfirm({
         />
       </div>
 
-      <SummaryCard
+      <Panel
         title={t("addVersion.preview.title")}
-        rows={rows}
-        warnings={warnings}
-        className="min-h-0"
-      />
+        bodyClassName="flex flex-col gap-3 overflow-y-auto px-4 pb-3"
+      >
+        <KeyValue items={rows} />
+        {warnings.length > 0 && (
+          <ul className="flex flex-col gap-2 border-t border-border pt-3">
+            {warnings.map((warning) => (
+              <li
+                key={warning}
+                className="flex items-start gap-2 text-body text-muted-foreground"
+              >
+                <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" />
+                <span className="min-w-0">{warning}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
     </div>
   );
 }

@@ -26,7 +26,6 @@
     "install": "Instalar",
     "update": "Atualizar",
     "copy": "Copiar",
-    "logo": "Logo",
     "editingLogo": "Editando o logo",
     "description": "Descrição",
     "searching": "Buscando...",
@@ -1235,26 +1234,21 @@
     "dropNoPath": "O launcher não consegue ler este arquivo de onde ele foi arrastado — salve-o em uma pasta no disco e solte de novo",
     "preview": {
       "title": "Será criado",
-      "namePlaceholder": "Sem nome",
       "content": "Conteúdo",
       "servers": "Servidores",
       "gameSettings": "Configurações do jogo",
       "extraFiles": "Arquivos extras",
       "arguments": "Argumentos de inicialização",
-      "authorNote": "Do autor",
       "author": "Autor do pacote",
       "installs": "Instalações",
       "folder": "Pasta"
     },
     "help": {
       "fromServer": {
-        "1": "O código do pacote é o final de um link grubielauncher.com/pack/… — o próprio link também funciona.",
-        "2": "O launcher baixa exatamente os mesmos mods, configs e servidores que o autor tem.",
-        "3": "Quando o autor atualizar o pacote, você recebe um aviso e pode sincronizar."
+        "1": "O código do pacote é o final de um link grubielauncher.com/pack/… — o próprio link também funciona."
       },
       "fromFile": {
-        "2": "Você pode simplesmente soltar o arquivo na janela do launcher — a importação começa sozinha.",
-        "3": "A versão do loader vem do manifesto: o launcher não vai trocá-la pela mais recente."
+        "2": "Você pode simplesmente soltar o arquivo na janela do launcher — a importação começa sozinha."
       }
     }
   },
@@ -4754,7 +4748,6 @@
     "paused": "Pausado",
     "pausing": "Pausando — esperando a etapa atual",
     "overallLabel": "Total",
-    "nowDownloading": "Baixando agora",
     "loaderTitle": "Mudando a versão do loader",
     "checkingFiles": "Verificando arquivos… {{done}} de {{total}}"
   },
@@ -4861,22 +4854,22 @@
     "askAgentPrompt": "A instância “{{name}}” crashou. Leia o log do crash, descubra o motivo e me diga como resolver."
   },
   "onboarding": {
-    "title": "Bem-vindo ao Grubie Launcher!",
-    "description": "Alguns passos e você está no jogo.",
+    "title": "Bem-vindo ao Grubie Launcher",
     "stepAccount": "Adicione uma conta",
     "stepAccountDescription": "Microsoft, Ely.by, LittleSkin, Discord ou um apelido offline",
     "stepVersion": "Instale sua primeira instância",
     "stepVersionDescription": "Um modpack pronto, o Minecraft vanilla ou a importação de um arquivo",
     "go": "Ir",
     "skip": "Pular",
-    "stepVersionLocked": "Disponível depois que você adicionar uma conta",
+    "stepVersionLocked": "Primeiro adicione uma conta",
     "skipHint": "Você pode fazer isso depois",
     "stepData": "Pasta de dados",
     "stepDataDescription": "Aqui ficam instâncias, Java e mundos",
     "stepDataFree": "{{free}} livres nesta unidade",
     "stepDataLow": "Só {{free}} livres, e instâncias com mods ocupam dezenas de gigabytes. Escolha outra unidade.",
     "stepDataChange": "Alterar",
-    "optional": "opcional"
+    "optional": "opcional",
+    "moveDanger": "A pasta antiga é apagada após a transferência."
   },
   "closeChoice": {
     "title": "Minimizar para a bandeja ou sair?",
@@ -6226,31 +6219,13 @@
   },
   "newInstance": {
     "sources": {
-      "custom": "Instância própria",
-      "community": "Comunidade",
+      "custom": "Do zero",
+      "community": "De jogadores Grubie",
       "catalog": "Modpacks",
       "code": "Código do pacote",
       "file": "De arquivo",
       "server": "Para um servidor",
-      "launchers": "De um launcher"
-    },
-    "sourceHints": {
-      "custom": "Loader e versão",
-      "community": "De jogadores do Grubie",
-      "catalog": "CurseForge, Modrinth",
-      "code": "Código ou link",
-      "file": ".zip ou .mrpack",
-      "launchers": "Prism, TLauncher e outros",
-      "server": "Versão pelo endereço"
-    },
-    "pickHint": {
-      "custom": "Escolha um loader e uma versão do Minecraft.",
-      "community": "Escolha um pacote que outro jogador compartilhou — ele é instalado inteiro.",
-      "catalog": "Escolha um modpack — o launcher vai baixá-lo e lê-lo.",
-      "code": "Cole o código do pacote ou o link dele.",
-      "file": "Escolha um arquivo .zip ou .mrpack, ou solte-o na janela.",
-      "server": "Digite o endereço do servidor — o launcher vai ler a versão dele.",
-      "serverCatalog": "Escolha um servidor no Modrinth — o modpack e a versão são preenchidos para você."
+      "launchers": "De outro launcher"
     },
     "blockers": {
       "account": "Selecione uma conta primeiro.",
@@ -6294,10 +6269,7 @@
       "modpack": "Modpack do catálogo"
     },
     "server": {
-      "title": "Instância para um servidor",
       "description": "O launcher consulta o servidor, pega a versão dele e configura a entrada rápida.",
-      "hint1": "O servidor é adicionado à lista e à conexão rápida na hora.",
-      "hint2": "Para um servidor com mods, escolha o loader e os mods você mesmo.",
       "probe": "Verificar",
       "offline": "O servidor não respondeu. Confira o endereço.",
       "modded": "Com mods",
@@ -6309,15 +6281,9 @@
       "clear": "Remover o servidor"
     },
     "minecraftVersion": "Versão do Minecraft",
-    "allVersions": "Todas",
+    "allVersions": "Todas as versões",
     "latestLoaderVersion": "mais recente",
     "pickVersionFirst": "Escolha uma versão do Minecraft primeiro",
-    "notChosen": "não escolhida",
-    "releasedOn": "Lançada em",
-    "ownServer": "Servidor da instância",
-    "serverSupported": "suportado",
-    "serverUnsupported": "não suportado",
-    "vanillaNote": "Um jogo limpo, sem mods. Escolha um loader se quiser mods — a instância sempre pode ser recriada.",
     "logoHint": "Imagem pronta ou seu PNG/JPG",
     "nameFromPack": "Vem do pacote, você pode mudar",
     "changePack": "Outro",
@@ -6331,14 +6297,13 @@
     "modpackVersionsFailed": "Não foi possível carregar a lista de versões do modpack.",
     "useModpack": "Usar este modpack",
     "create": "Criar instância",
-    "readyHint": "Tudo pronto.",
     "installHint": "A instalação continua em segundo plano se você fechar esta tela.",
     "minimize": "Mover para tarefas",
     "cancelInstall": "Cancelar instalação",
     "cancellingInstall": "Cancelando…",
     "queuedBehind": "Na fila depois de “{{name}}”",
     "loaderNeedsBackend": "O servidor do Grubie está indisponível",
-    "similar": "Você já tem",
+    "similar": "Você já tem: {{names}}",
     "ownPacks": "Seus pacotes publicados",
     "alreadyInstalled": "instalado",
     "openInstalled": "Já instalado — abra a instância",
@@ -6360,7 +6325,12 @@
     "afterInstallHint": "O conteúdo, os servidores e os argumentos de inicialização podem ser mudados depois da instalação",
     "modpacksNoneForFilters": "Não há modpacks para a versão e o loader escolhidos — mude os filtros.",
     "modpacksNoneForAuthor": "Este autor não tem outros modpacks aqui — remova o filtro de autor.",
-    "modpacksCatalogEmpty": "{{source}} não retornou nenhum modpack. Tente de novo em um minuto."
+    "modpacksCatalogEmpty": "{{source}} não retornou nenhum modpack. Tente de novo em um minuto.",
+    "vanilla": "Sem mods",
+    "findVersion": "Buscar versão",
+    "loaderVersionOf": "Versão do {{loader}}",
+    "noOwnServer": "sem servidor próprio",
+    "similarBadge": "já tem"
   },
   "community": {
     "search": "Buscar pelo nome do pacote",
@@ -7237,10 +7207,10 @@
   "packContent": {
     "optional": "Opcionais",
     "optionalShort": "opcional",
-    "optionalHint": "O autor marcou esses arquivos como opcionais. Os desmarcados são baixados desativados — você pode ativá-los depois no conteúdo da instância.",
+    "optionalHint": "O autor marcou como opcionais. Sem marcar, o arquivo é baixado desativado.",
     "optionalFooter": "Arquivos desmarcados são baixados desativados — ative-os depois em Conteúdo",
     "unknown": "Não encontrados",
-    "unknownHint": "Estes arquivos jar não estão no CurseForge nem no Modrinth, então ninguém os verificou. Só os marcados são instalados — marque um arquivo só se você confia no autor do pacote.",
+    "unknownHint": "Estes arquivos não estão no CurseForge nem no Modrinth. Marque só os de autores confiáveis.",
     "unknownRow": "Não encontrado no CurseForge nem no Modrinth",
     "uncheckedRow": "Não foi possível verificar no CurseForge e no Modrinth",
     "unknownFooter": "Arquivos desmarcados que não estão no CurseForge nem no Modrinth não serão instalados",
@@ -7375,7 +7345,6 @@
     }
   },
   "launcherImport": {
-    "title": "Trazer de outro launcher",
     "copyNote": "As instâncias são copiadas: no launcher antigo tudo fica como estava.",
     "official": "Launcher oficial",
     "pickFolder": "Escolher pasta",
@@ -7385,11 +7354,11 @@
     "folderFound_many": "{{count}} instâncias encontradas",
     "folderFound_other": "{{count}} instâncias encontradas",
     "emptyTitle": "Nenhum outro launcher encontrado",
-    "emptyDescription": "Procuramos Prism, MultiMC, ATLauncher, GDLauncher, CurseForge, Modrinth App, o launcher oficial, TLauncher e Legacy Launcher. Se o seu estiver em outro lugar, escolha a pasta dele.",
+    "emptyDescription": "Se o seu estiver em outro lugar, escolha a pasta dele.",
     "shared": "Pasta compartilhada",
-    "sharedHint": "Esta versão guarda mods, mundos e configurações na pasta compartilhada .minecraft, junto com outras versões.",
+    "sharedHint": "Mods, mundos e configurações ficam na pasta compartilhada .minecraft com outras versões.",
     "imported": "Já trazida",
-    "partsTitle": "O que trazer:",
+    "partsTitle": "O que trazer",
     "parts": {
       "mods": "Mods",
       "configs": "Configs e configurações do jogo",
@@ -7398,7 +7367,7 @@
       "packs": "Pacotes de recursos e shaders",
       "memory": "Memória e JVM"
     },
-    "partsHint": "Os mods são reconhecidos pelo hash no Modrinth e no CurseForge, assim as atualizações funcionam. O resto vem como arquivos locais.",
+    "partsHint": "Mods reconhecidos no Modrinth e no CurseForge recebem atualizações. O resto vem como arquivos.",
     "counts": {
       "mods_one": "{{count}} mod",
       "mods_many": "{{count}} mods",
@@ -7760,16 +7729,15 @@
     "row": {
       "none": "não instalado",
       "add": "Instalar",
-      "change": "Alterar",
-      "sodiumAction": "Instância com Sodium + Iris"
+      "change": "Alterar"
     },
     "sodium": {
-      "better": "nesta versão, Sodium + Iris funcionam melhor",
-      "why": "O OptiFine para versões novas tem código fechado e se dá mal com mods. O Sodium é mais rápido, e o Iris carrega shaders no formato do OptiFine."
+      "better": "Nesta versão, Sodium + Iris funcionam melhor",
+      "why": "Nas versões novas o OptiFine briga com mods. O Sodium é mais rápido e o Iris usa os mesmos shaders.",
+      "action": "Mudar para Sodium"
     },
     "list": {
       "title": "Versões do OptiFine",
-      "loading": "Carregando a lista do optifine.net",
       "siteFailed": "O site do OptiFine está indisponível",
       "empty": "O site do OptiFine não tem versões para o Minecraft {{version}}",
       "emptyForge": "Não há versões do OptiFine com suporte ao Forge para o Minecraft {{version}}",
@@ -7829,7 +7797,6 @@
       "stored": "Arquivo já baixado",
       "willDownload": "Será baixado do site oficial optifine.net ao criar a instância",
       "skipped": "A instância foi criada sem o OptiFine: o arquivo não foi baixado. Você pode adicioná-lo nas configurações da instância.",
-      "sodiumAction": "Fabric + Sodium + Iris",
       "sodiumAdded": "Sodium e Iris serão instalados",
       "sodiumFailed": "Não foi possível encontrar Sodium e Iris para esta versão"
     }

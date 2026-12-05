@@ -26,7 +26,6 @@
     "install": "Install",
     "update": "Update",
     "copy": "Copy",
-    "logo": "Logo",
     "editingLogo": "Editing logo",
     "description": "Description",
     "searching": "Searching...",
@@ -1218,26 +1217,21 @@
     "dropNoPath": "The launcher cannot read this file from where it was dragged — save it to a folder on disk and drop it again",
     "preview": {
       "title": "Will be created",
-      "namePlaceholder": "Untitled",
       "content": "Content",
       "servers": "Servers",
       "gameSettings": "Game settings",
       "extraFiles": "Extra files",
       "arguments": "Launch arguments",
-      "authorNote": "From the author",
       "author": "Pack author",
       "installs": "Installs",
       "folder": "Folder"
     },
     "help": {
       "fromServer": {
-        "1": "The pack code is the tail of a grubielauncher.com/pack/… link — the link itself works too.",
-        "2": "The launcher downloads exactly the same mods, configs and servers the author has.",
-        "3": "When the author updates the pack you get a notice and can sync to it."
+        "1": "The pack code is the tail of a grubielauncher.com/pack/… link — the link itself works too."
       },
       "fromFile": {
-        "2": "You can simply drop the file onto the launcher window — the import starts on its own.",
-        "3": "The loader version comes from the manifest: the launcher will not swap it for the latest one."
+        "2": "You can simply drop the file onto the launcher window — the import starts on its own."
       }
     }
   },
@@ -4707,7 +4701,6 @@
     "paused": "Paused",
     "pausing": "Pausing — waiting for the current step",
     "overallLabel": "Total",
-    "nowDownloading": "Downloading now",
     "loaderTitle": "Changing loader version",
     "checkingFiles": "Checking files… {{done}} of {{total}}"
   },
@@ -4814,22 +4807,22 @@
     "askAgentPrompt": "The instance “{{name}}” crashed. Read the crash log, work out why, and tell me how to fix it."
   },
   "onboarding": {
-    "title": "Welcome to Grubie Launcher!",
-    "description": "A few steps and you are in the game.",
+    "title": "Welcome to Grubie Launcher",
     "stepAccount": "Add an account",
     "stepAccountDescription": "Microsoft, Ely.by, LittleSkin, Discord or an offline nickname",
     "stepVersion": "Install your first instance",
     "stepVersionDescription": "A ready modpack, vanilla Minecraft or a file import",
     "go": "Go",
     "skip": "Skip",
-    "stepVersionLocked": "Available after you add an account",
+    "stepVersionLocked": "Add an account first",
     "skipHint": "You can do this later",
     "stepData": "Data folder",
     "stepDataDescription": "Instances, Java and worlds live here",
     "stepDataFree": "{{free}} free on this drive",
     "stepDataLow": "Only {{free}} free, and modded instances take tens of gigabytes. Pick another drive.",
     "stepDataChange": "Change",
-    "optional": "optional"
+    "optional": "optional",
+    "moveDanger": "The old folder is deleted after the move."
   },
   "closeChoice": {
     "title": "Minimize to tray or quit?",
@@ -6166,31 +6159,13 @@
   },
   "newInstance": {
     "sources": {
-      "custom": "Own instance",
-      "community": "Community",
+      "custom": "From scratch",
+      "community": "From Grubie players",
       "catalog": "Modpacks",
       "code": "Pack code",
       "file": "From file",
       "server": "For a server",
-      "launchers": "From a launcher"
-    },
-    "sourceHints": {
-      "custom": "Loader and version",
-      "community": "From Grubie players",
-      "catalog": "CurseForge, Modrinth",
-      "code": "Code or link",
-      "file": ".zip or .mrpack",
-      "launchers": "Prism, TLauncher and more",
-      "server": "Version from an address"
-    },
-    "pickHint": {
-      "custom": "Pick a loader and a Minecraft version.",
-      "community": "Pick a pack another player shared — it installs whole.",
-      "catalog": "Pick a modpack — the launcher will download and read it.",
-      "code": "Paste the pack code or its link.",
-      "file": "Pick a .zip or .mrpack file, or drop it into the window.",
-      "server": "Enter the server address — the launcher will read its version.",
-      "serverCatalog": "Pick a server on Modrinth — the modpack and the version are filled in for you."
+      "launchers": "From another launcher"
     },
     "blockers": {
       "account": "Select an account first.",
@@ -6234,10 +6209,7 @@
       "modpack": "Modpack from the catalog"
     },
     "server": {
-      "title": "Instance for a server",
       "description": "The launcher pings the server, takes its version and sets up quick join.",
-      "hint1": "The server is added to the list and to quick connect right away.",
-      "hint2": "For a modded server pick the loader and the mods yourself.",
       "probe": "Check",
       "offline": "The server did not answer. Check the address.",
       "modded": "Modded",
@@ -6249,15 +6221,9 @@
       "clear": "Remove the server"
     },
     "minecraftVersion": "Minecraft version",
-    "allVersions": "All",
+    "allVersions": "All versions",
     "latestLoaderVersion": "latest",
     "pickVersionFirst": "Pick a Minecraft version first",
-    "notChosen": "not chosen",
-    "releasedOn": "Released",
-    "ownServer": "Instance server",
-    "serverSupported": "supported",
-    "serverUnsupported": "not supported",
-    "vanillaNote": "A clean game without mods. Pick a loader if you want mods — the instance can always be recreated.",
     "logoHint": "Ready-made picture or your PNG/JPG",
     "nameFromPack": "Taken from the pack, you can change it",
     "changePack": "Another one",
@@ -6271,14 +6237,13 @@
     "modpackVersionsFailed": "Could not load the modpack version list.",
     "useModpack": "Take this modpack",
     "create": "Create instance",
-    "readyHint": "Everything is ready.",
     "installHint": "The install continues in the background if you close this screen.",
     "minimize": "Move to tasks",
     "cancelInstall": "Cancel install",
     "cancellingInstall": "Cancelling…",
     "queuedBehind": "Queued behind «{{name}}»",
     "loaderNeedsBackend": "The Grubie server is unavailable",
-    "similar": "You already have",
+    "similar": "You have: {{names}}",
     "ownPacks": "Your published packs",
     "alreadyInstalled": "installed",
     "openInstalled": "Already installed — open the instance",
@@ -6300,7 +6265,12 @@
     "afterInstallHint": "Content, servers and launch arguments can be changed after installation",
     "modpacksNoneForFilters": "No modpacks for the chosen version and loader — change the filters.",
     "modpacksNoneForAuthor": "This author has no other modpacks here — remove the author filter.",
-    "modpacksCatalogEmpty": "{{source}} returned no modpacks. Try again in a minute."
+    "modpacksCatalogEmpty": "{{source}} returned no modpacks. Try again in a minute.",
+    "vanilla": "No mods",
+    "findVersion": "Find version",
+    "loaderVersionOf": "{{loader}} version",
+    "noOwnServer": "no instance server",
+    "similarBadge": "you have it"
   },
   "community": {
     "search": "Search by pack name",
@@ -7173,10 +7143,10 @@
   "packContent": {
     "optional": "Optional",
     "optionalShort": "optional",
-    "optionalHint": "The author marked these files as optional. Unchecked files are downloaded turned off — you can turn them on later in the instance's content.",
+    "optionalHint": "The author marked these as optional. Unticked files download turned off.",
     "optionalFooter": "Unchecked files are downloaded turned off — you can turn them on later in Content",
     "unknown": "Not found",
-    "unknownHint": "These jar files are not on CurseForge or Modrinth, so nobody has checked them. Only ticked files are installed — tick a file only if you trust the pack’s author.",
+    "unknownHint": "These files are not on CurseForge or Modrinth. Tick only the ones whose author you trust.",
     "unknownRow": "Not found on CurseForge or Modrinth",
     "uncheckedRow": "Could not be checked on CurseForge and Modrinth",
     "unknownFooter": "Unticked files that are not on CurseForge or Modrinth will not be installed",
@@ -7304,7 +7274,6 @@
     }
   },
   "launcherImport": {
-    "title": "Move from another launcher",
     "copyNote": "Instances are copied — everything stays as it was in the old launcher.",
     "official": "Official launcher",
     "pickFolder": "Choose folder",
@@ -7313,11 +7282,11 @@
     "folderFound_one": "Found {{count}} instance",
     "folderFound_other": "Found {{count}} instances",
     "emptyTitle": "No other launchers found",
-    "emptyDescription": "We looked for Prism, MultiMC, ATLauncher, GDLauncher, CurseForge, Modrinth App, the official launcher, TLauncher and Legacy Launcher. If yours lives somewhere else, choose its folder.",
+    "emptyDescription": "If yours lives somewhere else, choose its folder.",
     "shared": "Shared folder",
-    "sharedHint": "This version keeps mods, worlds and settings in the shared .minecraft folder together with other versions.",
+    "sharedHint": "Mods, worlds and settings live in the shared .minecraft folder with other versions.",
     "imported": "Already moved",
-    "partsTitle": "What to move:",
+    "partsTitle": "What to move",
     "parts": {
       "mods": "Mods",
       "configs": "Configs and game settings",
@@ -7326,7 +7295,7 @@
       "packs": "Resource packs and shaders",
       "memory": "Memory and JVM"
     },
-    "partsHint": "Mods are recognised by hash on Modrinth and CurseForge, so updates work for them. The rest is moved as local files.",
+    "partsHint": "Mods are matched on Modrinth and CurseForge, so they get updates. The rest comes as local files.",
     "counts": {
       "mods_one": "{{count}} mod",
       "mods_other": "{{count}} mods",
@@ -7666,16 +7635,15 @@
     "row": {
       "none": "not installed",
       "add": "Install",
-      "change": "Change",
-      "sodiumAction": "Instance with Sodium + Iris"
+      "change": "Change"
     },
     "sodium": {
       "better": "Sodium + Iris work better on this version",
-      "why": "OptiFine for new versions is closed source and gets along poorly with mods. Sodium is faster, and Iris loads OptiFine-format shaders."
+      "why": "On new versions OptiFine clashes with mods. Sodium is faster, and Iris runs the same shaders.",
+      "action": "Switch to Sodium"
     },
     "list": {
       "title": "OptiFine versions",
-      "loading": "Loading the list from optifine.net",
       "siteFailed": "The OptiFine website is unavailable",
       "empty": "The OptiFine website has no builds for Minecraft {{version}}",
       "emptyForge": "No OptiFine builds for Minecraft {{version}} support Forge",
@@ -7735,7 +7703,6 @@
       "stored": "File already downloaded",
       "willDownload": "Downloaded from the official optifine.net website when the instance is created",
       "skipped": "The instance was created without OptiFine: the file was not downloaded. You can add it in the instance settings.",
-      "sodiumAction": "Fabric + Sodium + Iris",
       "sodiumAdded": "Sodium and Iris will be installed",
       "sodiumFailed": "Could not find Sodium and Iris for this version"
     }

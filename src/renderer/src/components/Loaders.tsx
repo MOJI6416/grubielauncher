@@ -1,5 +1,5 @@
 import { Loader } from "@/types/Loader";
-import { Blocks, Lock } from "@/components/icons";
+import { Blocks, ChevronDown, Lock } from "@/components/icons";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import fabricIcon from "@renderer/assets/loaders/fabric.svg";
@@ -13,6 +13,17 @@ import foxLoaderIcon from "@renderer/assets/loaders/foxloader.png";
 import cleanroomIcon from "@renderer/assets/loaders/cleanroom.png";
 import { LEGACY_LOADERS } from "@/shared/profileLoaders";
 import { Hint } from "@renderer/components/Hint";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { onRadioKeyDown, radioFocusIndex } from "@renderer/utilities/radioKeys";
+
+const LOADER_CHIP =
+  "flex h-9 min-w-0 items-center gap-2 rounded-lg bg-surface-2 px-3 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-checked:bg-row-selected aria-checked:text-foreground data-[selected]:bg-row-selected data-[selected]:text-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-surface-2";
 
 type LoaderInfo = {
   name: string;
@@ -145,87 +156,91 @@ export function LoaderPicker({
   unavailable?: Partial<Record<Loader, string>>;
 }) {
   const { t } = useTranslation();
+  const legacy = OLD_VERSION_LOADERS.includes(value) ? value : null;
+  const enabled = LOADER_ORDER.map(
+    (loader) => !(isLocked && value !== loader) && !unavailable[loader],
+  );
 
   return (
     <div
       role="radiogroup"
       aria-label={t("versions.loader")}
-      className="flex flex-col gap-1.5"
+      className="flex min-w-0 flex-wrap items-center gap-2"
+      onKeyDown={(event) =>
+        onRadioKeyDown(event, LOADER_ORDER, value, onSelect, enabled)
+      }
     >
-      <div className="grid grid-cols-5 gap-1.5">
-        {LOADER_ORDER.map((loader) => {
-          const info = loaders[loader];
-          const isSelected = value === loader;
-          const reason = unavailable[loader];
-          const isDisabled = (isLocked && !isSelected) || !!reason;
+      {LOADER_ORDER.map((loader, index) => {
+        const reason = unavailable[loader];
+        const isSelected = value === loader;
 
-          return (
+        return (
+          <Hint
+            key={loader}
+            content={reason || t(`versions.loaderAbout.${loader}`)}
+          >
             <button
-              key={loader}
               type="button"
               role="radio"
               aria-checked={isSelected}
-              disabled={isDisabled}
+              disabled={!enabled[index]}
+              tabIndex={
+                index === radioFocusIndex(LOADER_ORDER, value, enabled) ? 0 : -1
+              }
               onClick={() => onSelect(loader)}
-              className="group/loader flex min-w-0 flex-col gap-1 rounded-xl border border-border bg-surface-2 px-2.5 py-2 text-left transition-colors hover:bg-surface-3 aria-checked:border-primary/70 aria-checked:bg-row-selected disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-surface-2"
+              className={LOADER_CHIP}
             >
-              <span className="flex min-w-0 items-center gap-1.5">
-                <LoaderIcon loader={loader} className="size-4 shrink-0" />
-                <Hint content={info.name} variant="text" truncatedOnly>
-                  <span className="min-w-0 flex-1 truncate text-[0.8rem] font-medium text-foreground">
-                    {info.name}
-                  </span>
-                </Hint>
-                {reason ? (
-                  <Lock className="size-3 shrink-0 text-faint" />
-                ) : (
-                  <span
-                    className={cn(
-                      "size-1.5 shrink-0 rounded-full opacity-0 transition-opacity group-aria-checked/loader:opacity-100",
-                      info.dot,
-                    )}
-                  />
-                )}
-              </span>
-              <span className="min-w-0 text-2xs leading-snug text-muted-foreground">
-                {reason || t(`versions.loaderAbout.${loader}`)}
-              </span>
+              <LoaderIcon loader={loader} className="size-4 shrink-0" />
+              {loader === "vanilla" ? t("newInstance.vanilla") : loaders[loader].name}
+              {reason && <Lock className="size-3.5 shrink-0 text-faint" />}
             </button>
-          );
-        })}
-      </div>
+          </Hint>
+        );
+      })}
 
-      <div className="flex min-w-0 items-center gap-1.5">
-        <span className="shrink-0 pr-1 text-3xs font-semibold tracking-[0.08em] text-faint uppercase">
-          {t("versions.legacyLoaders")}
-        </span>
-        {OLD_VERSION_LOADERS.map((loader) => {
-          const info = loaders[loader];
-          const isSelected = value === loader;
-          const reason = unavailable[loader];
-          const isDisabled = (isLocked && !isSelected) || !!reason;
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            data-selected={legacy !== null || undefined}
+            disabled={isLocked && legacy === null}
+            className={cn(LOADER_CHIP, legacy === null && "bg-transparent")}
+          >
+            {legacy && <LoaderIcon loader={legacy} className="size-4 shrink-0" />}
+            {legacy
+              ? (loaders[legacy].short ?? loaders[legacy].name)
+              : t("versions.legacyLoaders")}
+            <ChevronDown className="size-4 shrink-0 text-faint" />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="min-w-64">
+          <DropdownMenuRadioGroup
+            value={legacy ?? ""}
+            onValueChange={(next) => onSelect(next as Loader)}
+          >
+            {OLD_VERSION_LOADERS.map((loader) => {
+              const reason = unavailable[loader];
 
-          return (
-            <Hint
-              key={loader}
-              content={reason || t(`versions.loaderAbout.${loader}`)}
-            >
-              <button
-                type="button"
-                role="radio"
-                aria-checked={isSelected}
-                disabled={isDisabled}
-                onClick={() => onSelect(loader)}
-                className="flex h-7 min-w-0 items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-3 aria-checked:border-primary/70 aria-checked:bg-row-selected disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-surface-2"
-              >
-                <LoaderIcon loader={loader} className="size-3.5 shrink-0" />
-                <span className="truncate">{info.short ?? info.name}</span>
-                {reason && <Lock className="size-3 shrink-0 text-faint" />}
-              </button>
-            </Hint>
-          );
-        })}
-      </div>
+              return (
+                <DropdownMenuRadioItem
+                  key={loader}
+                  value={loader}
+                  disabled={(isLocked && value !== loader) || !!reason}
+                  className="gap-2.5"
+                >
+                  <LoaderIcon loader={loader} className="size-4 shrink-0" />
+                  <span className="grid min-w-0">
+                    <span className="truncate">{loaders[loader].name}</span>
+                    <span className="truncate text-xs text-muted-foreground">
+                      {reason || t(`versions.loaderAbout.${loader}`)}
+                    </span>
+                  </span>
+                </DropdownMenuRadioItem>
+              );
+            })}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   );
 }

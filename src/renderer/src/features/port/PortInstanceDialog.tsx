@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -233,12 +234,11 @@ export function PortInstanceDialog({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-xl">
+      <DialogContent framed className="sm:max-w-xl">
         <DialogHeader className="min-w-0">
-          <DialogTitle className="flex min-w-0 items-center gap-2">
-            <ArrowRightLeft className="size-5 shrink-0" />
+          <DialogTitle className="min-w-0">
             <Hint content={t("port.title", { name: source.version.name })} variant="text" truncatedOnly>
-              <span className="truncate">
+              <span className="block truncate">
                 {t("port.title", { name: source.version.name })}
               </span>
             </Hint>
@@ -246,8 +246,8 @@ export function PortInstanceDialog({
           <DialogDescription>{t("port.description")}</DialogDescription>
         </DialogHeader>
 
-        <div className="flex min-w-0 flex-col gap-3">
-          <div className="grid grid-cols-2 gap-2">
+        <DialogBody className="flex flex-col gap-4">
+          <div className="grid grid-cols-2 gap-3">
             <div className="flex min-w-0 flex-col gap-1.5">
               <Label>{t("port.minecraftVersion")}</Label>
               <VirtualizedSelect
@@ -302,7 +302,7 @@ export function PortInstanceDialog({
             <Input
               id="port-name"
               value={name}
-              className="h-8"
+              className="h-9"
               onChange={(event) => {
                 setIsNameEdited(true);
                 setName(event.target.value);
@@ -313,7 +313,7 @@ export function PortInstanceDialog({
             )}
           </div>
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <label className="flex w-fit cursor-pointer items-center gap-2 text-sm">
               <Checkbox
                 checked={copySettings}
@@ -329,24 +329,24 @@ export function PortInstanceDialog({
               {t("port.copyWorlds")}
             </label>
             {copyWorlds && (
-              <p className="pl-6 text-xs text-muted-foreground">
+              <p className="pl-6 text-body text-muted-foreground">
                 {t("port.copyWorldsHint")}
               </p>
             )}
           </div>
 
           {isSameTarget ? (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-body text-muted-foreground">
               {t("port.sameTarget", { action: t("versions.duplicate") })}
             </p>
           ) : isChecking ? (
-            <p className="flex items-center gap-2 rounded-lg border border-border bg-surface-1 px-3 py-2 text-xs text-muted-foreground">
-              <Loader2 className="size-3.5 animate-spin" />
+            <p className="flex items-center gap-2 text-body text-muted-foreground">
+              <Loader2 className="size-4 animate-spin" />
               {t("port.checking", { target })}
             </p>
           ) : checkFailed ? (
-            <p className="flex items-center gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
-              <CircleAlert className="size-3.5 shrink-0" />
+            <p className="flex items-center gap-2 text-body text-destructive">
+              <CircleAlert className="size-4 shrink-0" />
               {t("port.checkFailed")}
             </p>
           ) : items ? (
@@ -356,7 +356,7 @@ export function PortInstanceDialog({
               emptyText={t("port.nothingToCheck")}
             />
           ) : null}
-        </div>
+        </DialogBody>
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>

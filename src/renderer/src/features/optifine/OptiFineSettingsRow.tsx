@@ -82,7 +82,7 @@ export function OptiFineSettingsRow({
         }}
       >
         {isSodium
-          ? t("optifine.row.sodiumAction")
+          ? t("optifine.sodium.action")
           : choice
             ? t("optifine.row.change")
             : t("optifine.row.add")}
