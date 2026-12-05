@@ -466,7 +466,7 @@ export function ProfileConnections({
         <DialogContent
           framed
           aria-describedby={undefined}
-          className="sm:max-w-md"
+          className="sm:max-w-lg"
         >
           <DialogHeader>
             <DialogTitle>{t("connections.title")}</DialogTitle>

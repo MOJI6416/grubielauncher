@@ -455,7 +455,7 @@ export function AgentProvidersView({
                     autoComplete="off"
                     spellCheck={false}
                     value={form.apiKey}
-                    className="font-mono"
+                    className="font-mono placeholder:font-sans"
                     placeholder={
                       form.hasStoredKey
                         ? t("agent.providers.apiKeyStored", {
@@ -559,7 +559,7 @@ export function AgentProvidersView({
                       id="agent-provider-model"
                       value={form.model}
                       spellCheck={false}
-                      className="font-mono"
+                      className="font-mono placeholder:font-sans"
                       placeholder={t("agent.providers.modelPlaceholder")}
                       onChange={(event) =>
                         setForm({ ...form, model: event.target.value })
