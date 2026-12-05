@@ -92,7 +92,7 @@
     "uuid": "UUID",
     "friendCode": "Friend code",
     "capabilities": "What this account gives",
-    "longNicknameHint": "The nickname is longer than 16 characters or uses unsupported characters — the game will refuse it. Sign in again to get a shortened nickname.",
+    "longNicknameHint": "The game won’t accept a nickname over 16 characters or with special characters. Sign in again to get a short one.",
     "offlineTitle": "Offline account",
     "offlineHint": "Plays without a password: singleplayer, local worlds and offline servers. Skins, friends and online servers stay unavailable.",
     "removeRisk": {
@@ -134,7 +134,7 @@
     },
     "auth": {
       "waitingTitle": "Finish signing in to {{provider}}",
-      "waitingHint": "The authorization page is open in your browser. Come back here once it is done — the launcher is waiting for the answer.",
+      "waitingHint": "Finish signing in in your browser — the launcher is waiting.",
       "exchanging": "Finishing the sign-in",
       "exchangingHint": "Checking the answer from the provider and saving the account.",
       "reopen": "Open the sign-in page again",
@@ -180,7 +180,7 @@
       "littleskin": "Skins on littleskin.cn, no Xbox needed",
       "yggdrasil": "Blessing Skin and other skin servers"
     },
-    "longNicknameOffline": "The nickname is longer than 16 characters or uses unsupported characters — the game will refuse it. Remove this account and create a new one with a shorter nickname.",
+    "longNicknameOffline": "The game won’t accept a nickname over 16 characters or with special characters. Replace this account with one that has a short nickname.",
     "upgradeTitle": "Switch to a full account",
     "upgradeHint": "Servers with a license check need Microsoft. Skins, friends and voice come with any of these accounts:",
     "welcomeTitle": "Add an account to play",
@@ -201,7 +201,7 @@
       "managedByProvider": "{{provider}} sets this nickname. Change it on the {{provider}} website — the launcher picks it up at the next session renewal.",
       "openProviderSite": "Change on {{provider}}",
       "dialogTitle": "New nickname",
-      "dialogHint": "It is shown on servers, to friends and on the website. The account stays linked to Discord, so friends, achievements, skins and progress on servers are kept.",
+      "dialogHint": "It is shown on servers, to friends and on the website. Friends, achievements, skins and progress are kept.",
       "rules": "3–16 characters: Latin letters, digits and _",
       "cooldownWarning": "You will not be able to change it again for 30 days.",
       "offlineServersWarning": "On servers that do not verify accounts (sign-in with /login) progress is tied to the nickname — there you will start as a new player.",
@@ -238,7 +238,7 @@
     "littleskin": "LittleSkin",
     "littleskinForm": {
       "title": "Sign in to LittleSkin",
-      "hint": "Enter the email or player name and the password of your LittleSkin account. The password goes only to littleskin.cn — the launcher does not save it.",
+      "hint": "Your LittleSkin email or player name and password. The password goes only to littleskin.cn and is not saved.",
       "login": "Email or player name",
       "password": "Password",
       "submit": "Sign in",
@@ -263,7 +263,7 @@
     "yggdrasilSkinSite": "server's site",
     "yggdrasilForm": {
       "title": "Sign in with an authlib-injector server",
-      "hint": "Any skin server with authlib-injector works, for example one running Blessing Skin. Enter the site address or drag its authlib-injector button here.",
+      "hint": "Any skin server with authlib-injector works. Enter the site address or drag its authlib-injector button here.",
       "address": "Server address",
       "next": "Continue",
       "credentialsHint": "Enter your account details on this server. The password goes only to {{host}} — the launcher does not save it.",

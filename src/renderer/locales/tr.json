@@ -92,7 +92,7 @@
     "uuid": "UUID",
     "friendCode": "Arkadaş kodu",
     "capabilities": "Bu hesap neler sağlar",
-    "longNicknameHint": "Kullanıcı adı 16 karakterden uzun ya da desteklenmeyen karakterler içeriyor — oyun bunu kabul etmeyecek. Kısaltılmış bir kullanıcı adı almak için yeniden giriş yapın.",
+    "longNicknameHint": "Oyun 16 karakterden uzun veya özel karakter içeren kullanıcı adını kabul etmez. Kısa bir ad almak için yeniden giriş yapın.",
     "offlineTitle": "Çevrim dışı hesap",
     "offlineHint": "Şifresiz oynar: tek oyunculu, yerel dünyalar ve çevrim dışı sunucular. Skinler, arkadaşlar ve çevrim içi sunucular kullanılamaz.",
     "removeRisk": {
@@ -134,7 +134,7 @@
     },
     "auth": {
       "waitingTitle": "{{provider}} girişini tamamlayın",
-      "waitingHint": "Yetkilendirme sayfası tarayıcınızda açık. İşlem bitince buraya dönün — başlatıcı yanıtı bekliyor.",
+      "waitingHint": "Girişi tarayıcıda tamamlayın; başlatıcı bekliyor.",
       "exchanging": "Giriş tamamlanıyor",
       "exchangingHint": "Sağlayıcının yanıtı kontrol ediliyor ve hesap kaydediliyor.",
       "reopen": "Giriş sayfasını yeniden aç",
@@ -180,7 +180,7 @@
       "littleskin": "Skinler littleskin.cn sitesinde, Xbox gerekmez",
       "yggdrasil": "Blessing Skin ve diğer skin sunucuları"
     },
-    "longNicknameOffline": "Kullanıcı adı 16 karakterden uzun ya da desteklenmeyen karakterler içeriyor — oyun bunu kabul etmeyecek. Bu hesabı kaldırıp daha kısa bir kullanıcı adıyla yenisini oluşturun.",
+    "longNicknameOffline": "Oyun 16 karakterden uzun veya özel karakter içeren kullanıcı adını kabul etmez. Bu hesabı kısa adlı yeni bir hesapla değiştirin.",
     "upgradeTitle": "Tam hesaba geçiş",
     "upgradeHint": "Lisans denetimi olan sunucular için Microsoft gerekir. Skinler, arkadaşlar ve sesli sohbet bu hesapların hepsinde vardır:",
     "welcomeTitle": "Oynamak için hesap ekleyin",
@@ -201,7 +201,7 @@
       "managedByProvider": "Bu kullanıcı adını {{provider}} belirler. Adı {{provider}} web sitesinde değiştirin — başlatıcı, oturum bir sonraki yenilendiğinde yeni adı alır.",
       "openProviderSite": "{{provider}} sitesinde değiştir",
       "dialogTitle": "Yeni kullanıcı adı",
-      "dialogHint": "Sunucularda, arkadaşlara ve web sitesinde gösterilir. Hesap Discord’a bağlı kalır; arkadaşlar, başarımlar, skinler ve sunuculardaki ilerleme korunur.",
+      "dialogHint": "Sunucularda, arkadaşlara ve web sitesinde gösterilir. Arkadaşlar, başarımlar, skinler ve ilerleme korunur.",
       "rules": "3–16 karakter: Latin harfleri, rakamlar ve _",
       "cooldownWarning": "30 gün boyunca tekrar değiştiremeyeceksiniz.",
       "offlineServersWarning": "Hesapları doğrulamayan sunucularda (/login ile giriş) ilerleme kullanıcı adına bağlıdır — orada yeni bir oyuncu olarak başlarsınız.",
@@ -238,7 +238,7 @@
     "littleskin": "LittleSkin",
     "littleskinForm": {
       "title": "LittleSkin’e giriş yapın",
-      "hint": "LittleSkin hesabınızın e-posta adresini veya oyuncu adını ve şifresini girin. Şifre yalnızca littleskin.cn sitesine gider — başlatıcı onu kaydetmez.",
+      "hint": "LittleSkin e-posta adresiniz veya oyuncu adınız ve şifreniz. Şifre yalnızca littleskin.cn’e gider ve kaydedilmez.",
       "login": "E-posta veya oyuncu adı",
       "password": "Şifre",
       "submit": "Giriş yap",
@@ -263,7 +263,7 @@
     "yggdrasilSkinSite": "sunucunun sitesi",
     "yggdrasilForm": {
       "title": "authlib-injector sunucusuyla giriş yap",
-      "hint": "authlib-injector destekleyen her skin sunucusu olur, örneğin Blessing Skin kullanan bir sunucu. Sitenin adresini girin veya sayfasındaki authlib-injector düğmesini buraya sürükleyin.",
+      "hint": "authlib-injector destekleyen her skin sunucusu olur. Sitenin adresini girin veya authlib-injector düğmesini buraya sürükleyin.",
       "address": "Sunucu adresi",
       "next": "Devam",
       "credentialsHint": "Bu sunucudaki hesabınızın bilgilerini girin. Şifre yalnızca {{host}} adresine gider — başlatıcı onu kaydetmez.",

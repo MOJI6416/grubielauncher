@@ -92,7 +92,7 @@
     "uuid": "UUID",
     "friendCode": "Kod znajomego",
     "capabilities": "Co daje to konto",
-    "longNicknameHint": "Nick ma ponad 16 znaków lub zawiera niedozwolone znaki — gra go odrzuci. Zaloguj się ponownie, aby otrzymać skrócony nick.",
+    "longNicknameHint": "Gra nie przyjmie nicku dłuższego niż 16 znaków ani ze znakami specjalnymi. Zaloguj się ponownie, aby dostać krótki.",
     "offlineTitle": "Konto offline",
     "offlineHint": "Gra bez hasła: tryb jednoosobowy, lokalne światy i serwery offline. Skiny, znajomi i serwery online pozostają niedostępne.",
     "removeRisk": {
@@ -134,7 +134,7 @@
     },
     "auth": {
       "waitingTitle": "Dokończ logowanie w serwisie {{provider}}",
-      "waitingHint": "Strona autoryzacji jest otwarta w przeglądarce. Wróć tutaj, gdy skończysz — launcher czeka na odpowiedź.",
+      "waitingHint": "Dokończ logowanie w przeglądarce — launcher czeka.",
       "exchanging": "Kończenie logowania",
       "exchangingHint": "Sprawdzanie odpowiedzi od dostawcy i zapisywanie konta.",
       "reopen": "Otwórz stronę logowania ponownie",
@@ -180,7 +180,7 @@
       "littleskin": "Skiny na littleskin.cn, bez Xboxa",
       "yggdrasil": "Blessing Skin i inne serwery skinów"
     },
-    "longNicknameOffline": "Nick ma ponad 16 znaków lub zawiera niedozwolone znaki — gra go odrzuci. Usuń to konto i utwórz nowe z krótszym nickiem.",
+    "longNicknameOffline": "Gra nie przyjmie nicku dłuższego niż 16 znaków ani ze znakami specjalnymi. Zastąp to konto nowym z krótkim nickiem.",
     "upgradeTitle": "Jak przejść na pełne konto",
     "upgradeHint": "Serwery z weryfikacją licencji wymagają konta Microsoft. Skiny, znajomi i czat głosowy działają z każdym z tych kont:",
     "welcomeTitle": "Dodaj konto, aby grać",
@@ -201,7 +201,7 @@
       "managedByProvider": "Ten nick ustala {{provider}}. Zmień go na stronie {{provider}} — launcher pobierze go przy następnym odnowieniu sesji.",
       "openProviderSite": "Zmień w serwisie {{provider}}",
       "dialogTitle": "Nowy nick",
-      "dialogHint": "Jest widoczny na serwerach, dla znajomych i na stronie. Konto pozostaje połączone z Discordem, więc znajomi, osiągnięcia, skiny i postęp na serwerach zostają.",
+      "dialogHint": "Jest widoczny na serwerach, dla znajomych i na stronie. Znajomi, osiągnięcia, skiny i postęp zostają.",
       "rules": "3–16 znaków: litery łacińskie, cyfry i _",
       "cooldownWarning": "Kolejna zmiana będzie możliwa dopiero za 30 dni.",
       "offlineServersWarning": "Na serwerach, które nie weryfikują kont (logowanie przez /login), postęp jest powiązany z nickiem — tam zaczniesz jako nowy gracz.",
@@ -238,7 +238,7 @@
     "littleskin": "LittleSkin",
     "littleskinForm": {
       "title": "Logowanie do LittleSkin",
-      "hint": "Wpisz e-mail lub nazwę gracza i hasło do konta LittleSkin. Hasło trafia tylko do littleskin.cn — launcher go nie zapisuje.",
+      "hint": "E-mail lub nazwa gracza i hasło do LittleSkin. Hasło trafia tylko do littleskin.cn i nie jest zapisywane.",
       "login": "E-mail lub nazwa gracza",
       "password": "Hasło",
       "submit": "Zaloguj się",
@@ -263,7 +263,7 @@
     "yggdrasilSkinSite": "strona serwera",
     "yggdrasilForm": {
       "title": "Logowanie przez serwer authlib-injector",
-      "hint": "Pasuje każdy serwer skinów z authlib-injector, na przykład z Blessing Skin. Wpisz adres strony albo przeciągnij tutaj jej przycisk authlib-injector.",
+      "hint": "Pasuje każdy serwer skinów z authlib-injector. Wpisz adres strony albo przeciągnij tutaj jej przycisk authlib-injector.",
       "address": "Adres serwera",
       "next": "Dalej",
       "credentialsHint": "Wpisz dane konta na tym serwerze. Hasło trafia tylko do {{host}} — launcher go nie zapisuje.",

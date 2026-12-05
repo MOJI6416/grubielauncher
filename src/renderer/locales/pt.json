@@ -92,7 +92,7 @@
     "uuid": "UUID",
     "friendCode": "Código de amigo",
     "capabilities": "O que esta conta oferece",
-    "longNicknameHint": "O apelido tem mais de 16 caracteres ou usa caracteres não suportados — o jogo vai recusá-lo. Entre de novo para receber um apelido encurtado.",
+    "longNicknameHint": "O jogo não aceita apelido com mais de 16 caracteres ou com caracteres especiais. Entre de novo para receber um curto.",
     "offlineTitle": "Conta offline",
     "offlineHint": "Joga sem senha: um jogador, mundos locais e servidores offline. Skins, amigos e servidores on-line ficam indisponíveis.",
     "removeRisk": {
@@ -134,7 +134,7 @@
     },
     "auth": {
       "waitingTitle": "Termine de entrar no {{provider}}",
-      "waitingHint": "A página de autorização está aberta no navegador. Volte aqui quando terminar — o launcher está esperando a resposta.",
+      "waitingHint": "Termine de entrar no navegador — o launcher está esperando.",
       "exchanging": "Finalizando o login",
       "exchangingHint": "Verificando a resposta do provedor e salvando a conta.",
       "reopen": "Abrir a página de login de novo",
@@ -180,7 +180,7 @@
       "littleskin": "Skins no littleskin.cn, sem precisar de Xbox",
       "yggdrasil": "Blessing Skin e outros servidores de skins"
     },
-    "longNicknameOffline": "O apelido tem mais de 16 caracteres ou usa caracteres não suportados — o jogo vai recusá-lo. Remova esta conta e crie uma nova com um apelido mais curto.",
+    "longNicknameOffline": "O jogo não aceita apelido com mais de 16 caracteres ou com caracteres especiais. Troque esta conta por uma com apelido curto.",
     "upgradeTitle": "Como mudar para uma conta completa",
     "upgradeHint": "Servidores com verificação de licença exigem Microsoft. Skins, amigos e voz vêm com qualquer uma destas contas:",
     "welcomeTitle": "Adicione uma conta para jogar",
@@ -201,7 +201,7 @@
       "managedByProvider": "Este apelido é definido pelo {{provider}}. Mude-o no site do {{provider}} — o launcher o atualiza na próxima renovação da sessão.",
       "openProviderSite": "Mudar no {{provider}}",
       "dialogTitle": "Novo apelido",
-      "dialogHint": "Ele aparece nos servidores, para os amigos e no site. A conta continua vinculada ao Discord, então amigos, conquistas, skins e progresso nos servidores são mantidos.",
+      "dialogHint": "Ele aparece nos servidores, para os amigos e no site. Amigos, conquistas, skins e progresso são mantidos.",
       "rules": "3–16 caracteres: letras latinas, números e _",
       "cooldownWarning": "Você não poderá mudá-lo de novo por 30 dias.",
       "offlineServersWarning": "Em servidores que não verificam contas (login com /login), o progresso fica ligado ao apelido — lá você vai começar como um jogador novo.",
@@ -238,7 +238,7 @@
     "littleskin": "LittleSkin",
     "littleskinForm": {
       "title": "Entrar no LittleSkin",
-      "hint": "Digite o e-mail ou o nome do jogador e a senha da sua conta LittleSkin. A senha vai só para o littleskin.cn — o launcher não a salva.",
+      "hint": "E-mail ou nome do jogador e senha do LittleSkin. A senha vai só para o littleskin.cn e não é salva.",
       "login": "E-mail ou nome do jogador",
       "password": "Senha",
       "submit": "Entrar",
@@ -263,7 +263,7 @@
     "yggdrasilSkinSite": "site do servidor",
     "yggdrasilForm": {
       "title": "Entrar com um servidor authlib-injector",
-      "hint": "Serve qualquer servidor de skins com authlib-injector, por exemplo um com Blessing Skin. Digite o endereço do site ou arraste para cá o botão authlib-injector dele.",
+      "hint": "Serve qualquer servidor de skins com authlib-injector. Digite o endereço do site ou arraste para cá o botão authlib-injector dele.",
       "address": "Endereço do servidor",
       "next": "Continuar",
       "credentialsHint": "Digite os dados da sua conta neste servidor. A senha vai só para o {{host}} — o launcher não a salva.",

@@ -92,7 +92,7 @@
     "uuid": "UUID",
     "friendCode": "Code ami",
     "capabilities": "Ce que ce compte permet",
-    "longNicknameHint": "Le pseudo dépasse 16 caractères ou contient des caractères non pris en charge — le jeu le refusera. Reconnectez-vous pour obtenir un pseudo raccourci.",
+    "longNicknameHint": "Le jeu refuse les pseudos de plus de 16 caractères ou avec des caractères spéciaux. Reconnectez-vous pour en obtenir un court.",
     "offlineTitle": "Compte hors ligne",
     "offlineHint": "Permet de jouer sans mot de passe : solo, mondes locaux et serveurs hors ligne. Les skins, les amis et les serveurs en ligne restent indisponibles.",
     "removeRisk": {
@@ -134,7 +134,7 @@
     },
     "auth": {
       "waitingTitle": "Terminez la connexion à {{provider}}",
-      "waitingHint": "La page d’autorisation est ouverte dans votre navigateur. Revenez ici une fois terminé — le launcher attend la réponse.",
+      "waitingHint": "Terminez la connexion dans votre navigateur — le launcher attend.",
       "exchanging": "Finalisation de la connexion",
       "exchangingHint": "Vérification de la réponse du fournisseur et enregistrement du compte.",
       "reopen": "Rouvrir la page de connexion",
@@ -180,7 +180,7 @@
       "littleskin": "Skins sur littleskin.cn, sans Xbox",
       "yggdrasil": "Blessing Skin et autres serveurs de skins"
     },
-    "longNicknameOffline": "Le pseudo dépasse 16 caractères ou contient des caractères non pris en charge — le jeu le refusera. Supprimez ce compte et créez-en un nouveau avec un pseudo plus court.",
+    "longNicknameOffline": "Le jeu refuse les pseudos de plus de 16 caractères ou avec des caractères spéciaux. Remplacez ce compte par un compte au pseudo court.",
     "upgradeTitle": "Passer à un compte complet",
     "upgradeHint": "Les serveurs qui vérifient la licence demandent Microsoft. Skins, amis et chat vocal viennent avec n’importe lequel de ces comptes :",
     "welcomeTitle": "Ajoutez un compte pour jouer",
@@ -201,7 +201,7 @@
       "managedByProvider": "Ce pseudo est défini par {{provider}}. Changez-le sur le site de {{provider}} — le launcher le récupérera au prochain renouvellement de la session.",
       "openProviderSite": "Changer sur {{provider}}",
       "dialogTitle": "Nouveau pseudo",
-      "dialogHint": "Il est affiché sur les serveurs, à vos amis et sur le site. Le compte reste lié à Discord : amis, succès, skins et progression sur les serveurs sont conservés.",
+      "dialogHint": "Il est affiché sur les serveurs, à vos amis et sur le site. Amis, succès, skins et progression sont conservés.",
       "rules": "3 à 16 caractères : lettres latines, chiffres et _",
       "cooldownWarning": "Vous ne pourrez plus le changer pendant 30 jours.",
       "offlineServersWarning": "Sur les serveurs qui ne vérifient pas les comptes (connexion via /login), la progression est liée au pseudo — vous y repartirez comme un nouveau joueur.",
@@ -238,7 +238,7 @@
     "littleskin": "LittleSkin",
     "littleskinForm": {
       "title": "Connexion à LittleSkin",
-      "hint": "Saisissez l’e-mail ou le nom de joueur et le mot de passe de votre compte LittleSkin. Le mot de passe n’est envoyé qu’à littleskin.cn — le launcher ne l’enregistre pas.",
+      "hint": "E-mail ou nom de joueur et mot de passe LittleSkin. Le mot de passe n’est envoyé qu’à littleskin.cn et n’est pas enregistré.",
       "login": "E-mail ou nom de joueur",
       "password": "Mot de passe",
       "submit": "Se connecter",
@@ -263,7 +263,7 @@
     "yggdrasilSkinSite": "site du serveur",
     "yggdrasilForm": {
       "title": "Se connecter avec un serveur authlib-injector",
-      "hint": "Tout serveur de skins avec authlib-injector convient, par exemple un serveur Blessing Skin. Saisissez l’adresse du site ou faites glisser ici son bouton authlib-injector.",
+      "hint": "Tout serveur de skins avec authlib-injector convient. Saisissez l’adresse du site ou faites glisser ici son bouton authlib-injector.",
       "address": "Adresse du serveur",
       "next": "Continuer",
       "credentialsHint": "Saisissez les identifiants de votre compte sur ce serveur. Le mot de passe n’est envoyé qu’à {{host}} — le launcher ne l’enregistre pas.",

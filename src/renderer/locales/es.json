@@ -92,7 +92,7 @@
     "uuid": "UUID",
     "friendCode": "Código de amigo",
     "capabilities": "Qué ofrece esta cuenta",
-    "longNicknameHint": "El nombre de usuario tiene más de 16 caracteres o usa caracteres no admitidos, y el juego lo rechazará. Vuelva a iniciar sesión para obtener un nombre acortado.",
+    "longNicknameHint": "El juego no acepta nombres de más de 16 caracteres o con caracteres especiales. Vuelva a iniciar sesión para obtener uno corto.",
     "offlineTitle": "Cuenta sin conexión",
     "offlineHint": "Juega sin contraseña: un jugador, mundos locales y servidores sin verificación. Las skins, los amigos y los servidores en línea no están disponibles.",
     "removeRisk": {
@@ -134,7 +134,7 @@
     },
     "auth": {
       "waitingTitle": "Termine de iniciar sesión en {{provider}}",
-      "waitingHint": "La página de autorización está abierta en su navegador. Vuelva aquí cuando termine: el launcher está esperando la respuesta.",
+      "waitingHint": "Termine de iniciar sesión en el navegador; el launcher está esperando.",
       "exchanging": "Terminando el inicio de sesión",
       "exchangingHint": "Comprobando la respuesta del proveedor y guardando la cuenta.",
       "reopen": "Volver a abrir la página de inicio de sesión",
@@ -180,7 +180,7 @@
       "littleskin": "Skins en littleskin.cn, sin Xbox",
       "yggdrasil": "Blessing Skin y otros servidores de skins"
     },
-    "longNicknameOffline": "El nombre de usuario tiene más de 16 caracteres o usa caracteres no admitidos, y el juego lo rechazará. Elimine esta cuenta y cree una nueva con un nombre más corto.",
+    "longNicknameOffline": "El juego no acepta nombres de más de 16 caracteres o con caracteres especiales. Reemplace esta cuenta por una con un nombre corto.",
     "upgradeTitle": "Pasar a una cuenta completa",
     "upgradeHint": "Los servidores con verificación de licencia requieren Microsoft. Las skins, los amigos y la voz vienen con cualquiera de estas cuentas:",
     "welcomeTitle": "Agregue una cuenta para jugar",
@@ -201,7 +201,7 @@
       "managedByProvider": "Este nombre lo define {{provider}}. Cámbielo en el sitio de {{provider}}: el launcher lo tomará en la próxima renovación de la sesión.",
       "openProviderSite": "Cambiar en {{provider}}",
       "dialogTitle": "Nuevo nombre de usuario",
-      "dialogHint": "Se muestra en los servidores, a sus amigos y en el sitio web. La cuenta sigue vinculada a Discord, así que se conservan los amigos, los logros, las skins y el progreso en los servidores.",
+      "dialogHint": "Se muestra en los servidores, a sus amigos y en el sitio web. Se conservan amigos, logros, skins y progreso.",
       "rules": "3–16 caracteres: letras latinas, números y _",
       "cooldownWarning": "No podrá volver a cambiarlo durante 30 días.",
       "offlineServersWarning": "En los servidores que no verifican cuentas (inicio de sesión con /login), el progreso está ligado al nombre de usuario: ahí empezará como un jugador nuevo.",
@@ -238,7 +238,7 @@
     "littleskin": "LittleSkin",
     "littleskinForm": {
       "title": "Iniciar sesión en LittleSkin",
-      "hint": "Ingrese el correo o el nombre de jugador y la contraseña de su cuenta de LittleSkin. La contraseña solo se envía a littleskin.cn; el launcher no la guarda.",
+      "hint": "Correo o nombre de jugador y contraseña de LittleSkin. La contraseña solo se envía a littleskin.cn y no se guarda.",
       "login": "Correo o nombre de jugador",
       "password": "Contraseña",
       "submit": "Iniciar sesión",
@@ -263,7 +263,7 @@
     "yggdrasilSkinSite": "sitio del servidor",
     "yggdrasilForm": {
       "title": "Iniciar sesión con un servidor authlib-injector",
-      "hint": "Sirve cualquier servidor de skins con authlib-injector, por ejemplo uno con Blessing Skin. Ingrese la dirección del sitio o arrastre aquí su botón de authlib-injector.",
+      "hint": "Sirve cualquier servidor de skins con authlib-injector. Ingrese la dirección del sitio o arrastre aquí su botón de authlib-injector.",
       "address": "Dirección del servidor",
       "next": "Continuar",
       "credentialsHint": "Ingrese los datos de su cuenta en este servidor. La contraseña solo se envía a {{host}}; el launcher no la guarda.",

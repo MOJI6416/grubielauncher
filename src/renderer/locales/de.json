@@ -92,7 +92,7 @@
     "uuid": "UUID",
     "friendCode": "Freundescode",
     "capabilities": "Was dieses Konto bietet",
-    "longNicknameHint": "Der Spielername ist länger als 16 Zeichen oder enthält nicht unterstützte Zeichen – das Spiel lehnt ihn ab. Melden Sie sich erneut an, um einen gekürzten Spielernamen zu erhalten.",
+    "longNicknameHint": "Das Spiel akzeptiert keinen Spielernamen über 16 Zeichen oder mit Sonderzeichen. Melden Sie sich erneut an, um einen kurzen zu erhalten.",
     "offlineTitle": "Offline-Konto",
     "offlineHint": "Spielt ohne Passwort: Einzelspieler, lokale Welten und Offline-Server. Skins, Freunde und Online-Server bleiben nicht verfügbar.",
     "removeRisk": {
@@ -134,7 +134,7 @@
     },
     "auth": {
       "waitingTitle": "Schließen Sie die Anmeldung bei {{provider}} ab",
-      "waitingHint": "Die Anmeldeseite ist in Ihrem Browser geöffnet. Kehren Sie hierher zurück, sobald Sie fertig sind – der Launcher wartet auf die Antwort.",
+      "waitingHint": "Schließen Sie die Anmeldung im Browser ab – der Launcher wartet.",
       "exchanging": "Anmeldung wird abgeschlossen",
       "exchangingHint": "Die Antwort des Anbieters wird geprüft und das Konto gespeichert.",
       "reopen": "Anmeldeseite erneut öffnen",
@@ -180,7 +180,7 @@
       "littleskin": "Skins auf littleskin.cn, ohne Xbox",
       "yggdrasil": "Blessing Skin und andere Skin-Server"
     },
-    "longNicknameOffline": "Der Spielername ist länger als 16 Zeichen oder enthält nicht unterstützte Zeichen – das Spiel lehnt ihn ab. Entfernen Sie dieses Konto und erstellen Sie ein neues mit einem kürzeren Spielernamen.",
+    "longNicknameOffline": "Das Spiel akzeptiert keinen Spielernamen über 16 Zeichen oder mit Sonderzeichen. Ersetzen Sie dieses Konto durch eines mit kurzem Namen.",
     "upgradeTitle": "Zu einem vollwertigen Konto wechseln",
     "upgradeHint": "Server mit Lizenzprüfung brauchen Microsoft. Skins, Freunde und Sprachchat gibt es mit jedem dieser Konten:",
     "welcomeTitle": "Konto hinzufügen und losspielen",
@@ -201,7 +201,7 @@
       "managedByProvider": "{{provider}} legt diesen Spielernamen fest. Ändern Sie ihn auf der Website von {{provider}} – der Launcher übernimmt ihn bei der nächsten Sitzungsverlängerung.",
       "openProviderSite": "Bei {{provider}} ändern",
       "dialogTitle": "Neuer Spielername",
-      "dialogHint": "Er wird auf Servern, bei Freunden und auf der Website angezeigt. Das Konto bleibt mit Discord verknüpft, daher bleiben Freunde, Erfolge, Skins und Fortschritt auf Servern erhalten.",
+      "dialogHint": "Er wird auf Servern, bei Freunden und auf der Website angezeigt. Freunde, Erfolge, Skins und Fortschritt bleiben erhalten.",
       "rules": "3–16 Zeichen: lateinische Buchstaben, Ziffern und _",
       "cooldownWarning": "Sie können ihn danach 30 Tage lang nicht erneut ändern.",
       "offlineServersWarning": "Auf Servern, die Konten nicht prüfen (Anmeldung mit /login), ist der Fortschritt an den Spielernamen gebunden – dort beginnen Sie als neuer Spieler.",
@@ -238,7 +238,7 @@
     "littleskin": "LittleSkin",
     "littleskinForm": {
       "title": "Bei LittleSkin anmelden",
-      "hint": "Geben Sie die E-Mail-Adresse oder den Spielernamen und das Passwort Ihres LittleSkin-Kontos ein. Das Passwort geht nur an littleskin.cn – der Launcher speichert es nicht.",
+      "hint": "E-Mail oder Spielername und Passwort Ihres LittleSkin-Kontos. Das Passwort geht nur an littleskin.cn und wird nicht gespeichert.",
       "login": "E-Mail oder Spielername",
       "password": "Passwort",
       "submit": "Anmelden",
@@ -263,7 +263,7 @@
     "yggdrasilSkinSite": "Seite des Servers",
     "yggdrasilForm": {
       "title": "Mit einem authlib-injector-Server anmelden",
-      "hint": "Jeder Skin-Server mit authlib-injector funktioniert, zum Beispiel einer mit Blessing Skin. Geben Sie die Adresse der Seite ein oder ziehen Sie deren authlib-injector-Schaltfläche hierher.",
+      "hint": "Jeder Skin-Server mit authlib-injector funktioniert. Geben Sie die Adresse ein oder ziehen Sie die authlib-injector-Schaltfläche hierher.",
       "address": "Serveradresse",
       "next": "Weiter",
       "credentialsHint": "Geben Sie die Daten Ihres Kontos auf diesem Server ein. Das Passwort geht nur an {{host}} – der Launcher speichert es nicht.",
