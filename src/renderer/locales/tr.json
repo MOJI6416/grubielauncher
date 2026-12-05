@@ -2297,11 +2297,6 @@
         "description": "Öğeleri gizle ve yeniden sırala",
         "keywords": "kenar çubuğu menü öğe sıra gizle kişiler haberler kurulumlar"
       },
-      "layoutDock": {
-        "title": "Kenar çubuğundaki kurulumlar",
-        "description": "Kenar çubuğunun kaç kurulum gösterdiği",
-        "keywords": "kenar çubuğu kurulum sınır sabitle gizle"
-      },
       "layoutHome": {
         "title": "“Oyna” ekranı blokları",
         "description": "Kart, istatistikler, “Devam et”",
@@ -5614,12 +5609,12 @@
     "nav": {
       "instances": "Kurulumlar",
       "newInstance": "Yeni kurulum",
-      "instance": "Kurulum",
       "people": "Kişiler",
       "wardrobe": "Gardırop",
       "profile": "Profil",
       "peopleNews": "Okunmamış ve istekler: {{value}}",
-      "peoplePlaying": "Oyundaki arkadaşlar: {{value}}"
+      "peoplePlaying": "Oyundaki arkadaşlar: {{value}}",
+      "catalog": "Katalog"
     },
     "palette": {
       "label": "Arama ve komutlar",
@@ -5680,10 +5675,13 @@
           "settings": "ayarlar bellek java",
           "arguments": "argümanlar parametreler",
           "statistics": "istatistikler oynama süresi",
-          "logs": "günlükler konsol"
+          "logs": "günlükler konsol",
+          "bisect": "suçluyu bul çökme crash bisect mod"
         },
         "screenshots": "ekran görüntüleri fotoğraflar f2 galeri screenshots",
-        "errorLog": "hata günlük arıza"
+        "errorLog": "hata günlük arıza",
+        "news": "haberler güncellemeler etkinlikler",
+        "catalog": "katalog modlar kaynak paketleri gölgelendiriciler indir"
       }
     },
     "tabs": {
@@ -7049,10 +7047,8 @@
     "moreSettings": "Diğer ayarlar",
     "reset": "Yerleşimi sıfırla",
     "done": "Bitti",
-    "pin": "Kenar çubuğuna sabitle",
+    "pin": "Sabitle",
     "unpin": "Sabitlemeyi kaldır",
-    "dockMore": "{{count}} tane daha",
-    "dockMoreHint": "Tüm kurulumlar “Oyna” ekranında",
     "nowHint": "İndirmeler, hatalar ve dünya paylaşımı burada görünür",
     "groups": {
       "sidebar": "Kenar çubuğu",
@@ -7062,16 +7058,7 @@
     "sidebar": {
       "title": "Öğeler ve sıra",
       "description": "“Oyna” ve “Ayarlar” gizlenemez",
-      "dock": "Kurulumlar",
       "now": "Şimdi"
-    },
-    "dock": {
-      "title": "Kenar çubuğundaki kurulumlar",
-      "description": "Sabitlenenler her zaman görünür, diğerleri son açılışa göre",
-      "all": "Tümü",
-      "hiddenCount": "Kenar çubuğundan gizlenen: {{count}}",
-      "showAll": "Tümünü göster",
-      "shownAll": "Tüm kurulumlar kenar çubuğuna geri döndü"
     },
     "home": {
       "title": "“Oyna” ekranı",
@@ -7597,7 +7584,6 @@
     "install": "Yükle"
   },
   "catalog": {
-    "title": "Mod kataloğu",
     "open": "Modlar",
     "searchPlaceholder": "Arayın ya da Modrinth veya CurseForge bağlantısı yapıştırın",
     "anyVersion": "Herhangi bir sürüm",

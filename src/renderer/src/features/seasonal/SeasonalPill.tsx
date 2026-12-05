@@ -56,7 +56,7 @@ export function SeasonalPill() {
           onClick={() => {
             if (!open) pill.onOpen?.();
           }}
-          className={`${pill.pillClassName} mr-1.5 flex size-7 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 transition-colors hover:border-input`}
+          className={`${pill.pillClassName} flex size-7 shrink-0 items-center justify-center rounded-lg bg-surface-2 transition-colors hover:bg-surface-3`}
           data-peak={event.isPeak}
         >
           <PixelSprite sprite={pill.sprite} />

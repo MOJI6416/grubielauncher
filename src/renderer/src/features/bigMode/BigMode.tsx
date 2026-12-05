@@ -31,7 +31,7 @@ import {
 } from "@renderer/features/instances/contentCounts";
 import { openNewInstance } from "@renderer/features/instances/newInstance";
 import { openInstanceScreen } from "@renderer/features/instances/openInstanceScreen";
-import { dockEntries } from "@renderer/features/layout/layout";
+import { pinnedFirst } from "@renderer/features/instances/library";
 import { LaunchStageStrip } from "@renderer/features/launch/LaunchStageStrip";
 import { launchProgressAtom } from "@renderer/features/launch/launchProgress";
 import { InstallStageStrip } from "@renderer/features/install/InstallStageStrip";
@@ -97,9 +97,9 @@ export function BigMode() {
 
   const ordered = useMemo(
     () =>
-      dockEntries(
+      pinnedFirst(
         [...versions].sort((a, b) => activityTime(b) - activityTime(a)),
-        { key: instanceKey, pinned, hidden: [], limit: 0 },
+        pinned,
       ),
     [versions, pinned],
   );

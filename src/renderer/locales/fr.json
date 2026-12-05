@@ -2321,11 +2321,6 @@
         "description": "Masquer et réordonner les éléments",
         "keywords": "barre latérale menu éléments ordre masquer personnes actualités instances"
       },
-      "layoutDock": {
-        "title": "Instances dans la barre",
-        "description": "Combien d’instances la barre affiche",
-        "keywords": "barre latérale instances limite épingler masquer"
-      },
       "layoutHome": {
         "title": "Blocs de « Jouer »",
         "description": "Carte, statistiques, « Continuer »",
@@ -5665,12 +5660,12 @@
     "nav": {
       "instances": "Instances",
       "newInstance": "Nouvelle instance",
-      "instance": "Instance",
       "people": "Personnes",
       "wardrobe": "Garde-robe",
       "profile": "Profil",
       "peopleNews": "Non lus et demandes : {{value}}",
-      "peoplePlaying": "Amis en jeu : {{value}}"
+      "peoplePlaying": "Amis en jeu : {{value}}",
+      "catalog": "Catalogue"
     },
     "palette": {
       "label": "Recherche et commandes",
@@ -5731,10 +5726,13 @@
           "settings": "paramètres mémoire java",
           "arguments": "arguments paramètres",
           "statistics": "statistiques temps de jeu",
-          "logs": "journaux console"
+          "logs": "journaux console",
+          "bisect": "trouver le coupable plantage crash bisect mod"
         },
         "screenshots": "captures images photos f2 galerie screenshots",
-        "errorLog": "erreurs journal échec"
+        "errorLog": "erreurs journal échec",
+        "news": "actualités nouveautés événements",
+        "catalog": "catalogue mods packs de ressources shaders télécharger"
       }
     },
     "tabs": {
@@ -7116,10 +7114,8 @@
     "moreSettings": "Plus de réglages",
     "reset": "Réinitialiser la disposition",
     "done": "Terminé",
-    "pin": "Épingler dans la barre latérale",
+    "pin": "Épingler",
     "unpin": "Désépingler",
-    "dockMore": "{{count}} de plus",
-    "dockMoreHint": "Toutes les instances sont sur « Jouer »",
     "nowHint": "Les téléchargements, erreurs et partages de monde apparaissent ici",
     "groups": {
       "sidebar": "Barre latérale",
@@ -7129,16 +7125,7 @@
     "sidebar": {
       "title": "Éléments et ordre",
       "description": "« Jouer » et « Paramètres » ne peuvent pas être masqués",
-      "dock": "Instances",
       "now": "En cours"
-    },
-    "dock": {
-      "title": "Instances dans la barre",
-      "description": "Les épinglées restent visibles, les autres par dernier lancement",
-      "all": "Toutes",
-      "hiddenCount": "Masquées de la barre : {{count}}",
-      "showAll": "Tout afficher",
-      "shownAll": "Toutes les instances sont de retour dans la barre latérale"
     },
     "home": {
       "title": "Écran « Jouer »",
@@ -7680,7 +7667,6 @@
     "install": "Installer"
   },
   "catalog": {
-    "title": "Catalogue de mods",
     "open": "Mods",
     "searchPlaceholder": "Recherche ou lien Modrinth et CurseForge",
     "anyVersion": "Toute version",

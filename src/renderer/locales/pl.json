@@ -2342,11 +2342,6 @@
         "description": "Ukryj i zmień kolejność elementów",
         "keywords": "panel boczny menu elementy kolejność ukryj ludzie aktualności instancje"
       },
-      "layoutDock": {
-        "title": "Instancje w panelu",
-        "description": "Ile instancji pokazuje panel boczny",
-        "keywords": "panel boczny instancje limit przypnij ukryj"
-      },
       "layoutHome": {
         "title": "Bloki ekranu „Graj”",
         "description": "Karta, statystyki, „Kontynuuj”",
@@ -5713,12 +5708,12 @@
     "nav": {
       "instances": "Instancje",
       "newInstance": "Nowa instancja",
-      "instance": "Instancja",
       "people": "Ludzie",
       "wardrobe": "Garderoba",
       "profile": "Profil",
       "peopleNews": "Nieprzeczytane i zaproszenia: {{value}}",
-      "peoplePlaying": "Znajomi w grze: {{value}}"
+      "peoplePlaying": "Znajomi w grze: {{value}}",
+      "catalog": "Katalog"
     },
     "palette": {
       "label": "Wyszukiwanie i polecenia",
@@ -5779,10 +5774,13 @@
           "settings": "ustawienia pamięć java",
           "arguments": "argumenty flagi",
           "statistics": "statystyki czas gry",
-          "logs": "logi konsola dziennik"
+          "logs": "logi konsola dziennik",
+          "bisect": "szukanie winowajcy crash awaria bisect mod"
         },
         "screenshots": "zrzuty ekranu zdjęcia f2 galeria screenshots",
-        "errorLog": "błędy dziennik awaria"
+        "errorLog": "błędy dziennik awaria",
+        "news": "aktualności nowości wydarzenia",
+        "catalog": "katalog mody paczki zasobów shadery pobierz"
       }
     },
     "tabs": {
@@ -7180,10 +7178,8 @@
     "moreSettings": "Więcej ustawień",
     "reset": "Przywróć układ",
     "done": "Gotowe",
-    "pin": "Przypnij w panelu",
+    "pin": "Przypnij",
     "unpin": "Odepnij",
-    "dockMore": "Jeszcze {{count}}",
-    "dockMoreHint": "Wszystkie instancje są na ekranie „Graj”",
     "nowHint": "Tu pojawiają się pobierania, błędy i udostępnianie świata",
     "groups": {
       "sidebar": "Panel boczny",
@@ -7193,16 +7189,7 @@
     "sidebar": {
       "title": "Elementy i kolejność",
       "description": "„Graj” i „Ustawień” nie da się ukryć",
-      "dock": "Instancje",
       "now": "Teraz"
-    },
-    "dock": {
-      "title": "Instancje w panelu",
-      "description": "Przypięte widać zawsze, resztę według ostatniego uruchomienia",
-      "all": "Wszystkie",
-      "hiddenCount": "Ukryte w panelu: {{count}}",
-      "showAll": "Pokaż wszystkie",
-      "shownAll": "Wszystkie instancje wróciły do panelu"
     },
     "home": {
       "title": "Ekran „Graj”",
@@ -7760,7 +7747,6 @@
     "install": "Zainstaluj"
   },
   "catalog": {
-    "title": "Katalog modów",
     "open": "Mody",
     "searchPlaceholder": "Szukaj lub wklej link do Modrinth i CurseForge",
     "anyVersion": "Dowolna wersja",

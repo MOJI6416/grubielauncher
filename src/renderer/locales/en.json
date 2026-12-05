@@ -2297,11 +2297,6 @@
         "description": "Hide and reorder sidebar items",
         "keywords": "sidebar menu items order hide people news dock"
       },
-      "layoutDock": {
-        "title": "Instances in the sidebar",
-        "description": "How many instances the sidebar shows",
-        "keywords": "sidebar dock instances limit pinned hidden"
-      },
       "layoutHome": {
         "title": "Play screen blocks",
         "description": "Instance card, statistics, Continue",
@@ -5614,12 +5609,12 @@
     "nav": {
       "instances": "Instances",
       "newInstance": "New instance",
-      "instance": "Instance",
       "people": "People",
       "wardrobe": "Wardrobe",
       "profile": "Profile",
       "peopleNews": "Unread and requests: {{value}}",
-      "peoplePlaying": "Friends in game: {{value}}"
+      "peoplePlaying": "Friends in game: {{value}}",
+      "catalog": "Catalog"
     },
     "palette": {
       "label": "Search and commands",
@@ -5680,10 +5675,13 @@
           "settings": "settings memory java",
           "arguments": "arguments jvm flags",
           "statistics": "statistics playtime stats",
-          "logs": "logs console journal"
+          "logs": "logs console journal",
+          "bisect": "find the culprit crash bisect mod"
         },
         "screenshots": "screenshots shots pictures f2 gallery feed",
-        "errorLog": "errors log failure"
+        "errorLog": "errors log failure",
+        "news": "news updates events",
+        "catalog": "catalog mods resource packs shaders download"
       }
     },
     "tabs": {
@@ -7049,10 +7047,8 @@
     "moreSettings": "More settings",
     "reset": "Reset layout",
     "done": "Done",
-    "pin": "Pin to the sidebar",
+    "pin": "Pin",
     "unpin": "Unpin",
-    "dockMore": "{{count}} more",
-    "dockMoreHint": "All instances are on the Play screen",
     "nowHint": "Downloads, errors and world sharing show up here",
     "groups": {
       "sidebar": "Sidebar",
@@ -7062,16 +7058,7 @@
     "sidebar": {
       "title": "Items and order",
       "description": "Play and Settings can't be hidden",
-      "dock": "Instances",
       "now": "Now"
-    },
-    "dock": {
-      "title": "Instances in the sidebar",
-      "description": "Pinned ones are always shown, the rest by last launch",
-      "all": "All",
-      "hiddenCount": "Hidden from the sidebar: {{count}}",
-      "showAll": "Show all",
-      "shownAll": "All instances are back in the sidebar"
     },
     "home": {
       "title": "Play screen",
@@ -7597,7 +7584,6 @@
     "install": "Install"
   },
   "catalog": {
-    "title": "Mod catalog",
     "open": "Mods",
     "searchPlaceholder": "Search, or paste a Modrinth or CurseForge link",
     "anyVersion": "Any version",

@@ -156,7 +156,7 @@ export function AccountSwitcher({
 
   const avatar = (
     <span className="relative shrink-0">
-      <AccountHead account={selectedAccount} size={30} />
+      <AccountHead account={selectedAccount} size={32} />
       {broken > 0 && (
         <SessionDot
           state="expired"
@@ -170,12 +170,12 @@ export function AccountSwitcher({
     <>
       {avatar}
 
-      <span className="grid min-w-0 flex-1">
-        <span className="truncate text-2xs leading-4 text-faint">
-          {t("accounts.playingAs")}
-        </span>
+      <span className="grid min-w-0 flex-1 gap-0.5">
         <span className="truncate text-sm leading-4 font-medium">
           {selectedAccount.nickname}
+        </span>
+        <span className="truncate text-xs leading-4 text-faint">
+          {providerName(selectedAccount.type, t)}
         </span>
       </span>
     </>

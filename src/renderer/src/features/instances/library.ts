@@ -194,6 +194,18 @@ export function sortLibrary<T extends InstanceLike>(
   });
 }
 
+export function pinnedFirst<T extends InstanceLike>(
+  instances: T[],
+  pinned: string[] | undefined,
+): T[] {
+  if (!pinned?.length) return instances;
+  const keys = new Set(pinned);
+  return [
+    ...instances.filter((instance) => keys.has(instanceKey(instance))),
+    ...instances.filter((instance) => !keys.has(instanceKey(instance))),
+  ];
+}
+
 export function selectLibrary<T extends InstanceLike>(
   instances: T[] | undefined | null,
   input: LibraryInput = {},

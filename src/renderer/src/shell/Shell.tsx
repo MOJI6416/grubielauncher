@@ -108,7 +108,7 @@ export function Shell({
       <TopBar onOpenPalette={openPalette} />
 
       <div className="flex min-h-0 flex-1">
-        <Sidebar runGame={runGame} />
+        <Sidebar />
 
         <main className="relative isolate min-h-0 min-w-0 flex-1 overflow-hidden px-4 py-3">
           <SeasonalBackdrop />

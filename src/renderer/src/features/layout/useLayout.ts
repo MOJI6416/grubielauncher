@@ -4,15 +4,12 @@ import {
   DEFAULT_INTERFACE_LAYOUT,
   type InterfaceLayout,
 } from "@/types/Settings";
-import { setDockHidden, setInstancePinned, withDockLists } from "@/shared/instancesFile";
+import { setInstancePinned } from "@/shared/instancesFile";
 import { settingsAtom } from "@renderer/stores/atoms";
 import { patchSettings } from "@renderer/utilities/persistSettings";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { showUndoToast } from "@renderer/utilities/undoToast";
-import {
-  instancesFileAtom,
-  updateInstancesFile,
-} from "@renderer/features/instances/instancesStore";
+import { updateInstancesFile } from "@renderer/features/instances/instancesStore";
 import { countFeature } from "@renderer/features/usage/usage";
 import { moveNav, setSlotHidden, type NavSlot } from "./layout";
 import {
@@ -24,8 +21,6 @@ import {
 
 interface EditSnapshot {
   layout: InterfaceLayout;
-  pinned: string[];
-  dockHidden: string[];
 }
 
 export const layoutEditingAtom = atom(false);
@@ -97,25 +92,10 @@ export function resetLayout(): void {
   restoreToast(i18n.t("layout.resetDone"), () => saveLayout(previous), RESET_TOAST);
 }
 
-function dockLists(): { pinned: string[]; dockHidden: string[] } {
-  const file = getDefaultStore().get(instancesFileAtom);
-  return { pinned: file.pinned ?? [], dockHidden: file.dockHidden ?? [] };
-}
-
-function sameList(a: string[], b: string[]): boolean {
-  return a.length === b.length && a.every((item, index) => item === b[index]);
-}
-
-function restoreDock(pinned: string[], dockHidden: string[]): void {
-  const current = dockLists();
-  if (sameList(current.pinned, pinned) && sameList(current.dockHidden, dockHidden)) return;
-  updateInstancesFile((file) => withDockLists(file, pinned, dockHidden));
-}
-
 export function startLayoutEditing(): void {
   const store = getDefaultStore();
   if (store.get(layoutEditingAtom)) return;
-  store.set(layoutSnapshotAtom, { layout: currentLayout(), ...dockLists() });
+  store.set(layoutSnapshotAtom, { layout: currentLayout() });
   store.set(layoutEditingAtom, true);
   countFeature("feature.layoutEdit");
 }
@@ -134,32 +114,10 @@ export function cancelLayoutEditing(): void {
   if (JSON.stringify(snapshot.layout) !== JSON.stringify(currentLayout())) {
     saveLayout(snapshot.layout);
   }
-  restoreDock(snapshot.pinned, snapshot.dockHidden);
 }
 
-export function pinInDock(key: string, pinned: boolean): void {
+export function setPinned(key: string, pinned: boolean): void {
   updateInstancesFile((file) => setInstancePinned(file, key, pinned));
-}
-
-export function setDockVisible(key: string, name: string, visible: boolean): void {
-  updateInstancesFile((file) => setDockHidden(file, key, !visible));
-  if (visible) return;
-  restoreToast(
-    i18n.t("layout.hiddenDone", { name }),
-    () => updateInstancesFile((file) => setDockHidden(file, key, false)),
-    HIDDEN_TOAST,
-  );
-}
-
-export function showWholeDock(): void {
-  const { pinned, dockHidden } = dockLists();
-  if (dockHidden.length === 0) return;
-  updateInstancesFile((file) => withDockLists(file, pinned, []));
-  showUndoToast(
-    i18n.t("layout.dock.shownAll"),
-    () => restoreDock(dockLists().pinned, dockHidden),
-    { id: RESET_TOAST },
-  );
 }
 
 function savePreset(values: PresetValues): Promise<boolean> {

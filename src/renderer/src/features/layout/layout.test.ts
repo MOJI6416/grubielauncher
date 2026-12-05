@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_INTERFACE_LAYOUT, type InterfaceLayout } from "@/types/Settings";
 import {
-  dockEntries,
   isLayoutCustomized,
   moveNav,
   orderedNav,
@@ -25,6 +24,7 @@ describe("orderedNav", () => {
       "wardrobe",
       "screenshots",
       "news",
+      "catalog",
       "settings",
     ]);
   });
@@ -32,7 +32,7 @@ describe("orderedNav", () => {
   it("keeps a custom order and ignores unknown entries", () => {
     expect(
       orderedNav(layout({ navOrder: ["news", "skins", "play", "people", "settings"] })),
-    ).toEqual(["news", "play", "people", "wardrobe", "screenshots", "settings"]);
+    ).toEqual(["news", "catalog", "play", "people", "wardrobe", "screenshots", "settings"]);
   });
 
   it("puts entries missing from an old saved order next to their usual neighbour", () => {
@@ -43,6 +43,7 @@ describe("orderedNav", () => {
       "wardrobe",
       "screenshots",
       "news",
+      "catalog",
     ]);
     expect(orderedNav(layout({ navOrder: ["news", "settings"] }))).toEqual([
       "play",
@@ -50,6 +51,7 @@ describe("orderedNav", () => {
       "wardrobe",
       "screenshots",
       "news",
+      "catalog",
       "settings",
     ]);
   });
@@ -65,6 +67,7 @@ describe("visibleNav", () => {
       "wardrobe",
       "screenshots",
       "news",
+      "catalog",
       "settings",
     ]);
   });
@@ -79,6 +82,7 @@ describe("moveNav and placeNav", () => {
       "wardrobe",
       "news",
       "screenshots",
+      "catalog",
       "settings",
     ]);
     expect(moveNav(moved, "news", 1).navOrder).toEqual([]);
@@ -97,12 +101,14 @@ describe("moveNav and placeNav", () => {
       "wardrobe",
       "screenshots",
       "news",
+      "catalog",
     ]);
     expect(placeNav(layout(), "play", null).navOrder).toEqual([
       "people",
       "wardrobe",
       "screenshots",
       "news",
+      "catalog",
       "settings",
       "play",
     ]);
@@ -150,28 +156,6 @@ describe("visibleTabs", () => {
 describe("isLayoutCustomized", () => {
   it("is false for the shipped layout only", () => {
     expect(isLayoutCustomized(layout())).toBe(false);
-    expect(isLayoutCustomized(layout({ dockLimit: 5 }))).toBe(true);
-  });
-});
-
-describe("dockEntries", () => {
-  const items = ["a", "b", "c", "d", "e"];
-  const options = { key: (item: string) => item, pinned: [] as string[], hidden: [] as string[], limit: 0 };
-
-  it("shows everything by default", () => {
-    expect(dockEntries(items, options)).toEqual(items);
-  });
-
-  it("puts pinned instances first in their pinned order", () => {
-    expect(dockEntries(items, { ...options, pinned: ["d", "b"] })).toEqual(["d", "b", "a", "c", "e"]);
-  });
-
-  it("drops hidden instances and ignores pins of deleted ones", () => {
-    expect(dockEntries(items, { ...options, pinned: ["zz"], hidden: ["a", "c"] })).toEqual(["b", "d", "e"]);
-  });
-
-  it("limits the recent part but always keeps pins", () => {
-    expect(dockEntries(items, { ...options, pinned: ["e", "d", "c"], limit: 2 })).toEqual(["e", "d", "c"]);
-    expect(dockEntries(items, { ...options, pinned: ["e"], limit: 3 })).toEqual(["e", "a", "b"]);
+    expect(isLayoutCustomized(layout({ instanceTab: "content" }))).toBe(true);
   });
 });

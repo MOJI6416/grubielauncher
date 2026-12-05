@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { useAtomValue } from "jotai";
 import {
+  Blocks,
   BookUser,
   Camera,
   LayoutGrid,
@@ -27,14 +27,12 @@ import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { SortMenu } from "@renderer/components/SortMenu";
 import {
   DEFAULT_INTERFACE_LAYOUT,
-  DOCK_LIMITS,
   type InstancesSort,
   type InstancesView,
   type InterfaceLayout,
   type TSettings,
 } from "@/types/Settings";
 import { Hint } from "@renderer/components/Hint";
-import { instanceDockHiddenAtom } from "@renderer/features/instances/instancesStore";
 import {
   DEFAULT_TAB_CHOICES,
   HIDEABLE_TABS,
@@ -51,7 +49,6 @@ import {
   resetLayout,
   resetLayoutPart,
   setSlotVisible,
-  showWholeDock,
   startLayoutEditing,
   updateLayout,
   useLayout,
@@ -73,6 +70,7 @@ const NAV_ICONS: Record<NavSlot, ReactNode> = {
   wardrobe: <Shirt className="size-4" />,
   screenshots: <Camera className="size-4" />,
   news: <Newspaper className="size-4" />,
+  catalog: <Blocks className="size-4" />,
   settings: <LSettings className="size-4" />,
 };
 
@@ -82,6 +80,7 @@ const NAV_LABELS: Record<NavSlot, string> = {
   wardrobe: "shell.nav.wardrobe",
   screenshots: "versions.screenshots.title",
   news: "news.title",
+  catalog: "shell.nav.catalog",
   settings: "settings.title",
 };
 
@@ -164,7 +163,6 @@ export function LayoutSection({
 }) {
   const { t } = useTranslation();
   const layout = useLayout();
-  const dockHidden = useAtomValue(instanceDockHiddenAtom);
   const isHeroHidden = isSlotHidden(layout, slotId.home("hero"));
 
   const slots = (ids: { id: string; label: string; disabled?: boolean }[]) => (
@@ -263,54 +261,6 @@ export function LayoutSection({
                 id: slotId.section(section),
                 label: t(`layout.sidebar.${section}`),
               })),
-            )}
-          </SettingRow>
-        )}
-
-        {visible("layoutDock") && (
-          <SettingRow
-            entry="layoutDock"
-            title={t("layout.dock.title")}
-            description={t("layout.dock.description")}
-            query={query}
-            changed={layout.dockLimit !== DEFAULT_INTERFACE_LAYOUT.dockLimit}
-            onReset={() =>
-              resetLayoutPart(t("layout.dock.title"), (current) => ({
-                ...current,
-                dockLimit: DEFAULT_INTERFACE_LAYOUT.dockLimit,
-              }))
-            }
-            control={
-              <SegmentedControl<string>
-                ariaLabel={t("layout.dock.title")}
-                value={String(layout.dockLimit)}
-                onChange={(value) =>
-                  updateLayout((current) => ({
-                    ...current,
-                    dockLimit: Number(value),
-                  }))
-                }
-                options={DOCK_LIMITS.map((limit) => ({
-                  value: String(limit),
-                  label: limit === 0 ? t("layout.dock.all") : String(limit),
-                }))}
-              />
-            }
-          >
-            {dockHidden.length > 0 && (
-              <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-                <span>
-                  {t("layout.dock.hiddenCount", { count: dockHidden.length })}
-                </span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-6 px-2 text-xs"
-                  onClick={showWholeDock}
-                >
-                  {t("layout.dock.showAll")}
-                </Button>
-              </div>
             )}
           </SettingRow>
         )}

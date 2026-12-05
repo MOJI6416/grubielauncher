@@ -7,6 +7,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useAtom, useAtomValue } from "jotai";
 import {
+  Blocks,
   BookUser,
   EyeOff,
   Gamepad2,
@@ -67,8 +68,6 @@ import {
   LazySettingsScreen,
 } from "@renderer/screens/lazyScreens";
 import { preloadProfileScreen } from "@renderer/screens/profile/ProfileScreen";
-import { InstanceDock } from "./InstanceDock";
-import type { RunGameParams } from "@renderer/features/launch/types";
 import { NowBlock } from "./NowBlock";
 import { VoicePanel } from "./VoicePanel";
 import { useSlidingIndicator } from "@renderer/utilities/useSlidingIndicator";
@@ -77,6 +76,7 @@ import { SeasonalSidebarWeb } from "@renderer/features/seasonal/SeasonalDecor";
 import { cn } from "@/lib/utils";
 import { useSidebarCollapsed } from "./sidebarCollapse";
 import { useZoneStyle } from "@renderer/features/theme/zoneStyle";
+import { countFeature } from "@renderer/features/usage/usage";
 import {
   isNavFixed,
   isSlotHidden,
@@ -102,7 +102,7 @@ const loadLanShareModal = () =>
 const LazyLanShareModal = lazyWithPreload(loadLanShareModal);
 
 const NAV_CLASS =
-  "relative flex h-8.5 w-full items-center gap-2.5 rounded-lg px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground not-aria-[current=page]:hover:bg-row-hover aria-[current=page]:text-foreground aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:cursor-not-allowed disabled:opacity-50";
+  "relative flex h-9 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground not-aria-[current=page]:hover:bg-row-hover aria-[current=page]:text-foreground aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:cursor-not-allowed disabled:opacity-50";
 
 type NavConfig = {
   icon: ReactNode;
@@ -169,7 +169,7 @@ function NavRow({
         {...dragProps(slot)}
       >
         <ReorderHandle slot={slot} label={label} index={index} count={count} />
-        <span className="relative shrink-0 text-faint">{icon}</span>
+        <span className="relative shrink-0 text-muted-foreground">{icon}</span>
         <Hint content={label} variant="text" side="right" truncatedOnly>
           <span className="min-w-0 flex-1 truncate text-left">{label}</span>
         </Hint>
@@ -208,7 +208,7 @@ function NavRow({
       aria-label={collapsed ? label : undefined}
       className={cn(NAV_CLASS, collapsed && "justify-center px-0")}
     >
-      <span className="relative shrink-0 text-faint">
+      <span className="relative shrink-0">
         {icon}
         {collapsed && badge && (
           <span
@@ -256,11 +256,7 @@ function isRoute(route: Route, name: Route["name"]): boolean {
   return route.name === name;
 }
 
-export function Sidebar({
-  runGame,
-}: {
-  runGame: (params: RunGameParams) => Promise<void>;
-}) {
+export function Sidebar() {
   const selectedAccount = useAtomValue(accountAtom);
   const isInternetOnline = useAtomValue(internetAtom);
   const isBackendOnline = useAtomValue(networkAtom);
@@ -282,7 +278,6 @@ export function Sidebar({
   const collapsed = useSidebarCollapsed();
   const layout = useLayout();
   const editing = useLayoutEditing();
-  const isDockVisible = !isSlotHidden(layout, slotId.section("dock"));
   const isNowVisible = !isSlotHidden(layout, slotId.section("now"));
   const navSlots = editing ? orderedNav(layout) : visibleNav(layout);
   const navDragProps = useNavDrag();
@@ -346,13 +341,13 @@ export function Sidebar({
 
   const navConfigs: Record<NavSlot, NavConfig> = {
     play: {
-      icon: <Play className="size-4" />,
+      icon: <Play className="size-4.5" />,
       label: t("nav.play"),
       current: isRoute(route, "home"),
       onSelect: () => navigate({ name: "home" }),
     },
     people: {
-      icon: <BookUser className="size-4" />,
+      icon: <BookUser className="size-4.5" />,
       label: t("shell.nav.people"),
       current: isRoute(route, "people"),
       disabled: isFriendsDisabled,
@@ -365,8 +360,8 @@ export function Sidebar({
                 content={t("shell.nav.peoplePlaying", { value: playingFriends })}
                 side="right"
               >
-                <span className="flex items-center gap-0.5 font-mono text-3xs tabular-nums text-success">
-                  <Gamepad2 className="size-3" />
+                <span className="flex items-center gap-1 text-xs tabular-nums text-success">
+                  <Gamepad2 className="size-3.5" />
                   {playingFriends}
                 </span>
               </Hint>
@@ -378,7 +373,7 @@ export function Sidebar({
                 })}
                 side="right"
               >
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-info/15 px-1 font-mono text-3xs leading-none tabular-nums text-info">
+                <span className="flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-info/15 px-1 text-2xs leading-none tabular-nums text-info">
                   {formatBadge(peopleNews)}
                 </span>
               </Hint>
@@ -390,7 +385,7 @@ export function Sidebar({
       onSelect: () => navigate({ name: "people" }),
     },
     wardrobe: {
-      icon: <Shirt className="size-4" />,
+      icon: <Shirt className="size-4.5" />,
       label: t("shell.nav.wardrobe"),
       current: isRoute(route, "wardrobe"),
       disabled: wardrobeBlocked !== null,
@@ -398,19 +393,28 @@ export function Sidebar({
       onSelect: () => navigate({ name: "wardrobe" }),
     },
     screenshots: {
-      icon: <Camera className="size-4" />,
+      icon: <Camera className="size-4.5" />,
       label: t("versions.screenshots.title"),
       current: isRoute(route, "screenshots"),
       onSelect: () => navigate({ name: "screenshots" }),
     },
     news: {
-      icon: <Newspaper className="size-4" />,
+      icon: <Newspaper className="size-4.5" />,
       label: t("news.title"),
       current: isRoute(route, "news"),
       onSelect: () => navigate({ name: "news" }),
     },
+    catalog: {
+      icon: <Blocks className="size-4.5" />,
+      label: t("shell.nav.catalog"),
+      current: isRoute(route, "catalog"),
+      onSelect: () => {
+        countFeature("sidebar.catalog");
+        navigate({ name: "catalog" });
+      },
+    },
     settings: {
-      icon: <LSettings className="size-4" />,
+      icon: <LSettings className="size-4.5" />,
       label: t("settings.title"),
       current: isRoute(route, "settings"),
       onPreload: () => preload(LazySettingsScreen.preload),
@@ -440,13 +444,13 @@ export function Sidebar({
     <>
       <aside
         className={cn(
-          "relative isolate flex shrink-0 flex-col border-r border-border bg-sidebar text-foreground",
-          collapsed ? "w-16" : "w-62",
+          "relative isolate flex shrink-0 flex-col bg-sidebar text-foreground",
+          collapsed ? "w-16" : "w-55",
         )}
         style={zoneStyle}
       >
         <SeasonalSidebarWeb />
-        <div className="flex min-h-0 flex-1 flex-col p-2.5">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pt-2 pb-3 [scrollbar-width:none]">
           <div
             ref={navIndicator.containerRef}
             className="relative flex shrink-0 flex-col gap-0.5"
@@ -468,14 +472,10 @@ export function Sidebar({
             ))}
           </div>
 
-          {(editing || isDockVisible) && <InstanceDock runGame={runGame} />}
-
-          {(editing || isNowVisible) && (
-            <NowBlock />
-          )}
+          {(editing || isNowVisible) && <NowBlock />}
         </div>
 
-        <div className="flex shrink-0 flex-col border-t border-border p-2">
+        <div className="flex shrink-0 flex-col gap-2 px-3 pb-3">
           <VoicePanel />
           <AccountSwitcher collapsed={collapsed} />
         </div>

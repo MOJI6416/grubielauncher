@@ -4,6 +4,7 @@ import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
   Bell,
+  Blocks,
   BookUser,
   Camera,
   Boxes,
@@ -15,6 +16,7 @@ import {
   LayoutTemplate,
   ListPlus,
   MonitorPlay,
+  Newspaper,
   PackageOpen,
   Paintbrush,
   PanelLeftClose,
@@ -116,6 +118,7 @@ const INSTANCE_TABS: InstanceTab[] = [
   "arguments",
   "statistics",
   "logs",
+  "bisect",
 ];
 
 const PALETTE_PREFIXES = [
@@ -147,10 +150,10 @@ type PaletteItem = Rankable & {
 };
 
 const ITEM_CLASS =
-  "flex h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-sm text-muted-foreground data-[selected=true]:bg-primary-soft-raised data-[selected=true]:text-foreground aria-disabled:opacity-50";
+  "flex h-9 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-sm text-muted-foreground data-[selected=true]:bg-row-selected data-[selected=true]:text-foreground aria-disabled:opacity-50";
 
 const GROUP_CLASS =
-  "[&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-3xs [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:tracking-[0.09em] [&_[cmdk-group-heading]]:text-faint [&_[cmdk-group-heading]]:uppercase";
+  "[&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-faint";
 
 function Highlight({ text, query }: { text: string; query: string }) {
   const ranges = useMemo(() => matchRanges(text, query), [text, query]);
@@ -292,6 +295,22 @@ export function CommandPalette({
         run: () => navigate({ name: "screenshots" }),
       },
       {
+        id: "nav:news",
+        section: "navigate",
+        title: t("news.title"),
+        keywords: words("news"),
+        icon: <Newspaper className="size-4 text-faint" />,
+        run: () => navigate({ name: "news" }),
+      },
+      {
+        id: "nav:catalog",
+        section: "navigate",
+        title: t("shell.nav.catalog"),
+        keywords: words("catalog"),
+        icon: <Blocks className="size-4 text-faint" />,
+        run: () => navigate({ name: "catalog" }),
+      },
+      {
         id: "nav:settings",
         section: "navigate",
         title: t("settings.title"),
@@ -428,6 +447,9 @@ export function CommandPalette({
 
       for (const tab of INSTANCE_TABS) {
         if (tab === "modpack" && !selected.version.modpack) continue;
+        if (tab === "bisect" && selected.version.loader.name === "vanilla") {
+          continue;
+        }
         list.push({
           id: `tab:${tab}`,
           section: "actions",
@@ -608,8 +630,8 @@ export function CommandPalette({
       shouldFilter={false}
       loop
       className="flex max-h-[28rem] flex-col"
-      overlayClassName="fixed inset-0 z-50 bg-scrim supports-backdrop-filter:backdrop-blur-xs"
-      contentClassName="fixed top-20 left-1/2 z-50 w-[38rem] -translate-x-1/2 overflow-hidden rounded-2xl border border-input bg-popover shadow-2xl"
+      overlayClassName="fixed inset-0 z-50 bg-scrim"
+      contentClassName="fixed top-20 left-1/2 z-50 w-[38rem] -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-popover shadow-2xl"
     >
       <DialogTitle className="sr-only">{t("shell.palette.label")}</DialogTitle>
       <DialogDescription className="sr-only">
@@ -619,7 +641,7 @@ export function CommandPalette({
       <div className="flex shrink-0 items-center gap-2 border-b border-border px-3.5">
         <Search className="size-4 shrink-0 text-faint" />
         {mode !== "all" && (
-          <span className="shrink-0 rounded-md bg-primary-soft-raised px-1.5 py-0.5 text-xs text-foreground">
+          <span className="shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 text-xs text-foreground">
             {t(`shell.palette.modes.${mode}`)}
           </span>
         )}
@@ -628,7 +650,7 @@ export function CommandPalette({
           value={raw}
           onValueChange={setRaw}
           placeholder={t("shell.palette.placeholder")}
-          className="h-12 min-w-0 flex-1 bg-transparent text-[0.95rem] text-foreground outline-none placeholder:text-faint"
+          className="h-12 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-faint"
         />
       </div>
 
@@ -643,7 +665,7 @@ export function CommandPalette({
                   onClick={() => setRaw(prefix)}
                   className="flex w-full items-center gap-2.5 rounded-lg px-1 py-0.5 text-left text-sm transition-colors hover:bg-row-hover"
                 >
-                  <kbd className="flex size-6 shrink-0 items-center justify-center rounded-md border border-border bg-surface-2 font-mono text-xs text-muted-foreground">
+                  <kbd className="flex size-6 shrink-0 items-center justify-center rounded-md bg-surface-3 text-xs text-muted-foreground">
                     {prefix}
                   </kbd>
                   <span className="text-muted-foreground">
@@ -685,7 +707,7 @@ export function CommandPalette({
                         variant="text"
                         truncatedOnly
                       >
-                        <span className="max-w-48 shrink-0 truncate font-mono text-2xs text-faint">
+                        <span className="max-w-48 shrink-0 truncate text-xs text-faint">
                           {(item as PaletteItem).hint}
                         </span>
                       </Hint>
@@ -707,7 +729,7 @@ export function CommandPalette({
         )}
       </Command.List>
 
-      <div className="flex h-8 shrink-0 items-center gap-3 border-t border-border px-3 text-3xs text-faint">
+      <div className="flex h-8 shrink-0 items-center gap-3 border-t border-border px-3 text-xs text-faint">
         <span className="flex items-center gap-1">
           <CornerDownLeft className="size-3" />
           {t("shell.palette.open")}
@@ -719,12 +741,12 @@ export function CommandPalette({
             onClick={() => setRaw(prefix)}
             className="flex items-center gap-1 rounded transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
-            <kbd className="font-mono text-2xs">{prefix}</kbd>
+            <kbd>{prefix}</kbd>
             {t(`shell.palette.modes.${prefixMode}`)}
           </button>
         ))}
         <span className="ml-auto flex items-center gap-1">
-          <kbd className="font-mono">Esc</kbd>
+          <kbd>Esc</kbd>
           {t("common.close")}
         </span>
       </div>

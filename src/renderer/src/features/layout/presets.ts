@@ -20,7 +20,7 @@ const PRESETS: Record<LayoutPresetId, PresetValues> = {
     instancesView: "list",
   },
   compact: {
-    interface: { ...DEFAULT_INTERFACE_LAYOUT, hidden: ["home.stats"], dockLimit: 10 },
+    interface: { ...DEFAULT_INTERFACE_LAYOUT, hidden: ["home.stats"] },
     sidebarCollapsed: true,
     instancesView: "compact",
   },

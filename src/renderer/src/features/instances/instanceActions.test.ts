@@ -82,6 +82,7 @@ describe("buildInstanceActions", () => {
       "port",
       "folder",
       "shortcut",
+      "pin",
       "tags",
     ]);
   });
@@ -201,6 +202,7 @@ describe("the same menu on the instance screen", () => {
         "export",
         "integrity",
         "run-command",
+        "pin",
         "tags",
       ],
       ["delete"],

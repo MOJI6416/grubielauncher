@@ -122,15 +122,15 @@ function NowRow({
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full flex-col justify-center gap-1 rounded-lg px-2.5 py-1.5 text-left text-sm text-muted-foreground transition-colors hover:bg-row-hover hover:text-foreground"
+      className="flex w-full flex-col justify-center gap-1 rounded-lg px-3 py-1.5 text-left text-sm text-muted-foreground transition-colors hover:bg-row-hover hover:text-foreground"
     >
       <span className="flex w-full items-center gap-2.5">
         <span className={`shrink-0 ${tone}`}>{icon}</span>
         <Hint content={label} variant="text" side="right" truncatedOnly>
-          <span className="min-w-0 flex-1 truncate text-[0.8rem]">{label}</span>
+          <span className="min-w-0 flex-1 truncate text-body">{label}</span>
         </Hint>
         {detail && (
-          <span className="shrink-0 font-mono text-3xs whitespace-nowrap tabular-nums text-faint">
+          <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
             {detail}
           </span>
         )}
@@ -138,7 +138,7 @@ function NowRow({
 
       {caption && (
         <Hint content={caption} variant="text" side="right" truncatedOnly>
-          <span className="block w-full truncate pl-6.5 text-2xs leading-4 text-faint">
+          <span className="block w-full truncate pl-6.5 text-xs leading-4 text-faint">
             {caption}
           </span>
         </Hint>
@@ -359,11 +359,11 @@ export function NowBlock() {
 
   if (editing) {
     return (
-      <div className="mt-3 border-t border-border pt-2.5">
-        <div className="flex items-center gap-1.5 pr-1 pl-2.5">
+      <div className="mt-4">
+        <div className="flex items-center gap-1.5 pr-1 pl-3">
           <span
             className={cn(
-              "text-3xs font-semibold tracking-[0.09em] text-faint uppercase",
+              "text-xs font-medium text-muted-foreground",
               isSectionHidden && "opacity-45",
             )}
           >
@@ -382,7 +382,7 @@ export function NowBlock() {
           (rows.length > 0 ? (
             <div className="flex flex-col gap-0.5">{rows}</div>
           ) : (
-            <p className="px-2.5 pt-0.5 text-2xs leading-snug text-faint">
+            <p className="px-3 pt-0.5 text-xs leading-snug text-faint">
               {t("layout.nowHint")}
             </p>
           ))}
@@ -393,9 +393,9 @@ export function NowBlock() {
   return (
     <Collapse show={rows.length > 0}>
       {rows.length > 0 ? (
-        <div className="mt-3 border-t border-border pt-2.5">
+        <div className="mt-4">
           {!collapsed && (
-            <span className="block px-2.5 pb-1 text-3xs font-semibold tracking-[0.09em] text-faint uppercase">
+            <span className="block px-3 pb-1 text-xs font-medium text-muted-foreground">
               {t("shell.now")}
             </span>
           )}

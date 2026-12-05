@@ -2297,11 +2297,6 @@
         "description": "Einträge ausblenden und umsortieren",
         "keywords": "seitenleiste menü einträge reihenfolge ausblenden leute neuigkeiten instanzen"
       },
-      "layoutDock": {
-        "title": "Instanzen in der Seitenleiste",
-        "description": "Wie viele Instanzen die Seitenleiste zeigt",
-        "keywords": "seitenleiste dock instanzen limit anheften ausblenden"
-      },
       "layoutHome": {
         "title": "Blöcke auf „Spielen“",
         "description": "Instanzkarte, Statistik, Weiterspielen",
@@ -5614,12 +5609,12 @@
     "nav": {
       "instances": "Instanzen",
       "newInstance": "Neue Instanz",
-      "instance": "Instanz",
       "people": "Leute",
       "wardrobe": "Garderobe",
       "profile": "Profil",
       "peopleNews": "Ungelesen und Anfragen: {{value}}",
-      "peoplePlaying": "Freunde im Spiel: {{value}}"
+      "peoplePlaying": "Freunde im Spiel: {{value}}",
+      "catalog": "Katalog"
     },
     "palette": {
       "label": "Suche und Befehle",
@@ -5680,10 +5675,13 @@
           "settings": "einstellungen arbeitsspeicher java",
           "arguments": "argumente flags",
           "statistics": "statistik spielzeit",
-          "logs": "logs konsole protokoll"
+          "logs": "logs konsole protokoll",
+          "bisect": "schuldigen finden absturz bisect mod"
         },
         "screenshots": "screenshots bilder fotos f2 galerie",
-        "errorLog": "Fehler Protokoll"
+        "errorLog": "Fehler Protokoll",
+        "news": "neuigkeiten updates ereignisse",
+        "catalog": "katalog mods ressourcenpakete shader herunterladen"
       }
     },
     "tabs": {
@@ -7049,10 +7047,8 @@
     "moreSettings": "Weitere Einstellungen",
     "reset": "Anordnung zurücksetzen",
     "done": "Fertig",
-    "pin": "In der Seitenleiste anheften",
+    "pin": "Anheften",
     "unpin": "Lösen",
-    "dockMore": "{{count}} weitere",
-    "dockMoreHint": "Alle Instanzen findest du auf „Spielen“",
     "nowHint": "Hier erscheinen Downloads, Fehler und Weltfreigabe",
     "groups": {
       "sidebar": "Seitenleiste",
@@ -7062,16 +7058,7 @@
     "sidebar": {
       "title": "Einträge und Reihenfolge",
       "description": "„Spielen“ und „Einstellungen“ lassen sich nicht ausblenden",
-      "dock": "Instanzen",
       "now": "Jetzt"
-    },
-    "dock": {
-      "title": "Instanzen in der Seitenleiste",
-      "description": "Angeheftete sind immer sichtbar, der Rest nach letztem Start",
-      "all": "Alle",
-      "hiddenCount": "Ausgeblendet: {{count}}",
-      "showAll": "Alle anzeigen",
-      "shownAll": "Alle Instanzen sind wieder in der Seitenleiste"
     },
     "home": {
       "title": "„Spielen“",
@@ -7597,7 +7584,6 @@
     "install": "Installieren"
   },
   "catalog": {
-    "title": "Mod-Katalog",
     "open": "Mods",
     "searchPlaceholder": "Suche oder Link zu Modrinth und CurseForge",
     "anyVersion": "Jede Version",

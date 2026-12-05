@@ -12,7 +12,6 @@ export interface InstancesFile {
   groups: InstanceGroup[];
   ungroupedCollapsed?: boolean;
   pinned?: string[];
-  dockHidden?: string[];
 }
 
 export const EMPTY_INSTANCES_FILE: InstancesFile = {
@@ -85,35 +84,19 @@ export function normalizeInstancesFile(raw: unknown): InstancesFile {
     order: stringList(source.order),
     groups: normalizeGroups(source.groups),
     ...(source.ungroupedCollapsed === true ? { ungroupedCollapsed: true } : {}),
-    ...optionalList("pinned", stringList(source.pinned)),
-    ...optionalList("dockHidden", stringList(source.dockHidden)),
+    ...pinnedList(stringList(source.pinned)),
   };
 }
 
-function optionalList<K extends "pinned" | "dockHidden">(
-  key: K,
-  list: string[],
-): Partial<Record<K, string[]>> {
-  return list.length ? ({ [key]: list } as Partial<Record<K, string[]>>) : {};
+function pinnedList(list: string[]): Pick<InstancesFile, "pinned"> {
+  return list.length ? { pinned: list } : {};
 }
 
-function withList(
-  file: InstancesFile,
-  key: "pinned" | "dockHidden",
-  list: string[],
-): InstancesFile {
+function withPinned(file: InstancesFile, list: string[]): InstancesFile {
   const next = { ...file };
-  if (list.length) next[key] = list;
-  else delete next[key];
+  if (list.length) next.pinned = list;
+  else delete next.pinned;
   return next;
-}
-
-export function withDockLists(
-  file: InstancesFile,
-  pinned: string[],
-  dockHidden: string[],
-): InstancesFile {
-  return withList(withList(file, "pinned", pinned), "dockHidden", dockHidden);
 }
 
 export function setInstancePinned(
@@ -122,18 +105,7 @@ export function setInstancePinned(
   pinned: boolean,
 ): InstancesFile {
   const current = (file.pinned ?? []).filter((item) => item !== key);
-  const next = withList(file, "pinned", pinned ? [...current, key] : current);
-  return pinned ? setDockHidden(next, key, false) : next;
-}
-
-export function setDockHidden(
-  file: InstancesFile,
-  key: string,
-  hidden: boolean,
-): InstancesFile {
-  const current = (file.dockHidden ?? []).filter((item) => item !== key);
-  const next = withList(file, "dockHidden", hidden ? [...current, key] : current);
-  return hidden ? setInstancePinned(next, key, false) : next;
+  return withPinned(file, pinned ? [...current, key] : current);
 }
 
 export function mergeLegacyOrganize(
@@ -174,7 +146,6 @@ export function renameInstanceKey(
       keys: group.keys.map(rename),
     })),
     ...(file.pinned ? { pinned: file.pinned.map(rename) } : {}),
-    ...(file.dockHidden ? { dockHidden: file.dockHidden.map(rename) } : {}),
   };
 }
 
@@ -197,14 +168,9 @@ export function forgetInstanceKey(
     })),
   };
 
-  return withList(
-    withList(
-      next,
-      "pinned",
-      (file.pinned ?? []).filter((item) => item !== key),
-    ),
-    "dockHidden",
-    (file.dockHidden ?? []).filter((item) => item !== key),
+  return withPinned(
+    next,
+    (file.pinned ?? []).filter((item) => item !== key),
   );
 }
 

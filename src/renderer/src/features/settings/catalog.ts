@@ -43,7 +43,6 @@ export type SettingsEntryId =
   | "layoutPresets"
   | "layoutCustomize"
   | "layoutSidebar"
-  | "layoutDock"
   | "layoutHome"
   | "layoutInstanceTab"
   | "layoutTabs"
@@ -181,7 +180,6 @@ export const SETTINGS_ENTRIES: SettingsEntryDef[] = [
   { id: "layoutCustomize", section: "layout", keys: ["interface"] },
   { id: "sidebarCollapsed", section: "layout", keys: ["sidebarCollapsed"] },
   { id: "layoutSidebar", section: "layout", keys: [] },
-  { id: "layoutDock", section: "layout", keys: [] },
   {
     id: "instancesView",
     section: "layout",

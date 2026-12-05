@@ -264,6 +264,7 @@ export const USAGE_FEATURES = [
   "gamepad.use",
   "bigMode.open",
   "bigMode.play",
+  "sidebar.catalog",
 ] as const;
 
 export type UsageFeature = (typeof USAGE_FEATURES)[number];

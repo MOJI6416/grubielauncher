@@ -10,8 +10,9 @@ export type NavSlot =
   | "wardrobe"
   | "screenshots"
   | "news"
+  | "catalog"
   | "settings";
-export type SidebarSection = "dock" | "now";
+export type SidebarSection = "now";
 export type HomeBlock = "hero" | "stats" | "continue";
 export type OverviewCard = "screenshots" | "notes" | "sessions";
 
@@ -21,10 +22,11 @@ export const NAV_SLOTS: NavSlot[] = [
   "wardrobe",
   "screenshots",
   "news",
+  "catalog",
   "settings",
 ];
 export const FIXED_NAV_SLOTS: NavSlot[] = ["play", "settings"];
-export const SIDEBAR_SECTIONS: SidebarSection[] = ["dock", "now"];
+export const SIDEBAR_SECTIONS: SidebarSection[] = ["now"];
 export const HOME_BLOCKS: HomeBlock[] = ["hero", "stats", "continue"];
 export const OVERVIEW_CARDS: OverviewCard[] = ["screenshots", "notes", "sessions"];
 export const HIDEABLE_TABS: InstanceTab[] = [
@@ -152,28 +154,4 @@ export function visibleTabs<T extends { id: InstanceTab }>(
 
 export function isLayoutCustomized(layout: InterfaceLayout): boolean {
   return JSON.stringify(layout) !== JSON.stringify(DEFAULT_INTERFACE_LAYOUT);
-}
-
-export function dockEntries<T>(
-  instances: T[],
-  options: {
-    key: (instance: T) => string;
-    pinned: string[];
-    hidden: string[];
-    limit: number;
-  },
-): T[] {
-  const byKey = new Map(instances.map((instance) => [options.key(instance), instance]));
-  const pinned = options.pinned
-    .map((key) => byKey.get(key))
-    .filter((instance): instance is T => !!instance);
-  const pinnedKeys = new Set(pinned.map(options.key));
-  const rest = instances.filter((instance) => {
-    const key = options.key(instance);
-    return !pinnedKeys.has(key) && !options.hidden.includes(key);
-  });
-  const restLimit =
-    options.limit > 0 ? Math.max(0, options.limit - pinned.length) : rest.length;
-
-  return [...pinned, ...rest.slice(0, restLimit)];
 }

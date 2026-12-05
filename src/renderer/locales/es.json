@@ -2321,11 +2321,6 @@
         "description": "Ocultar y reordenar elementos",
         "keywords": "barra lateral menú elementos orden ocultar personas noticias instancias"
       },
-      "layoutDock": {
-        "title": "Instancias en la barra",
-        "description": "Cuántas instancias muestra la barra lateral",
-        "keywords": "barra lateral instancias límite fijar ocultar"
-      },
       "layoutHome": {
         "title": "Bloques de «Jugar»",
         "description": "Tarjeta, estadísticas, «Continuar»",
@@ -5665,12 +5660,12 @@
     "nav": {
       "instances": "Instancias",
       "newInstance": "Nueva instancia",
-      "instance": "Instancia",
       "people": "Personas",
       "wardrobe": "Guardarropa",
       "profile": "Perfil",
       "peopleNews": "Sin leer y solicitudes: {{value}}",
-      "peoplePlaying": "Amigos jugando: {{value}}"
+      "peoplePlaying": "Amigos jugando: {{value}}",
+      "catalog": "Catálogo"
     },
     "palette": {
       "label": "Búsqueda y comandos",
@@ -5731,10 +5726,13 @@
           "settings": "configuración memoria java",
           "arguments": "argumentos parámetros",
           "statistics": "estadísticas tiempo de juego",
-          "logs": "registros consola"
+          "logs": "registros consola",
+          "bisect": "buscar culpable cierre crash bisect mod"
         },
         "screenshots": "capturas imágenes fotos f2 galería screenshots",
-        "errorLog": "errores registro fallo"
+        "errorLog": "errores registro fallo",
+        "news": "noticias novedades eventos",
+        "catalog": "catálogo mods paquetes de recursos shaders descargar"
       }
     },
     "tabs": {
@@ -7112,10 +7110,8 @@
     "moreSettings": "Más ajustes",
     "reset": "Restablecer la distribución",
     "done": "Listo",
-    "pin": "Fijar en la barra lateral",
+    "pin": "Fijar",
     "unpin": "Desfijar",
-    "dockMore": "{{count}} más",
-    "dockMoreHint": "Todas las instancias están en «Jugar»",
     "nowHint": "Aquí aparecen descargas, errores y el mundo compartido",
     "groups": {
       "sidebar": "Barra lateral",
@@ -7125,16 +7121,7 @@
     "sidebar": {
       "title": "Elementos y orden",
       "description": "«Jugar» y «Configuración» no se pueden ocultar",
-      "dock": "Instancias",
       "now": "Ahora"
-    },
-    "dock": {
-      "title": "Instancias en la barra",
-      "description": "Las fijadas siempre se ven; el resto, por último inicio",
-      "all": "Todas",
-      "hiddenCount": "Ocultas de la barra: {{count}}",
-      "showAll": "Mostrar todas",
-      "shownAll": "Todas las instancias vuelven a la barra lateral"
     },
     "home": {
       "title": "Pantalla «Jugar»",
@@ -7676,7 +7663,6 @@
     "install": "Instalar"
   },
   "catalog": {
-    "title": "Catálogo de mods",
     "open": "Mods",
     "searchPlaceholder": "Busca o pega un enlace de Modrinth o CurseForge",
     "anyVersion": "Cualquier versión",

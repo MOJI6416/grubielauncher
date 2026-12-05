@@ -25,7 +25,7 @@ export function StreamerPill() {
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="mr-1.5 flex h-7 shrink-0 items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-2 text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors hover:border-input hover:text-foreground"
+          className="flex h-7 shrink-0 items-center gap-1.5 rounded-lg bg-surface-2 px-2 text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground"
         >
           <MonitorPlay className="size-3.5" />
           {t("streamer.pill")}

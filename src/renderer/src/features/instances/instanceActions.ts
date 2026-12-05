@@ -9,6 +9,8 @@ import {
   FolderArchive,
   LayoutDashboard,
   MonitorDown,
+  Pin,
+  PinOff,
   Play,
   ScanLine,
   SquareTerminal,
@@ -27,6 +29,8 @@ import { playAsVersionAtom } from "@renderer/features/launch/atoms";
 import { navigate } from "@renderer/navigation/navigate";
 import { getDeleteCopy, isForeignPublication } from "./deleteGates";
 import { instanceKey } from "./selectors";
+import { instancePinnedAtom } from "./instancesStore";
+import { setPinned } from "@renderer/features/layout/useLayout";
 import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
@@ -244,6 +248,15 @@ export function buildInstanceActions(
       });
     }
   }
+
+  const key = instanceKey(instance);
+  const isPinned = store.get(instancePinnedAtom).includes(key);
+  tools.push({
+    id: "pin",
+    label: isPinned ? t("layout.unpin") : t("layout.pin"),
+    icon: isPinned ? PinOff : Pin,
+    onSelect: () => setPinned(key, !isPinned),
+  });
 
   if (context.onManageTags) {
     tools.push({
