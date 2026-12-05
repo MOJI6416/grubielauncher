@@ -7,13 +7,13 @@
     "gradient": 19
   },
   "components": {
-    "uppercase": 10,
-    "tracking": 12,
-    "fontMono": 33,
+    "uppercase": 9,
+    "tracking": 11,
+    "fontMono": 31,
     "gradient": 2,
-    "backdropBlur": 2,
-    "borderDashed": 5,
-    "microText": 10
+    "backdropBlur": 1,
+    "borderDashed": 2,
+    "microText": 9
   },
   "components/ui": {
     "tracking": 1,
@@ -110,10 +110,6 @@
     "borderDashed": 1,
     "microText": 8
   },
-  "features/modSets": {
-    "fontMono": 1,
-    "borderDashed": 1
-  },
   "features/modpack": {
     "uppercase": 1,
     "tracking": 1,
@@ -121,11 +117,7 @@
     "microText": 5
   },
   "features/mods": {
-    "uppercase": 2,
-    "tracking": 1,
-    "fontMono": 17,
-    "borderDashed": 6,
-    "microText": 15
+    "fontMono": 4
   },
   "features/newInstance": {
     "uppercase": 10,
@@ -254,14 +246,14 @@
     "microText": 1
   },
   "_total": {
-    "uppercase": 81,
-    "tracking": 90,
-    "fontMono": 469,
+    "uppercase": 78,
+    "tracking": 88,
+    "fontMono": 453,
     "bigRadius": 16,
     "gradient": 27,
-    "backdropBlur": 6,
-    "borderDashed": 50,
-    "microText": 297,
+    "backdropBlur": 5,
+    "borderDashed": 40,
+    "microText": 281,
     "settingDescription": 66
   }
 }
