@@ -124,7 +124,7 @@ export function InstanceIdentityCard({
   const nameProblem = instanceNameMessage(nameCheck, t);
 
   return (
-    <div className="surface-lit relative flex shrink-0 items-center gap-3.5 overflow-hidden rounded-2xl border border-border bg-card p-3">
+    <div className="relative flex shrink-0 items-center gap-3.5 overflow-hidden rounded-2xl border border-border bg-card p-3">
       {cover && (
         <>
           <img

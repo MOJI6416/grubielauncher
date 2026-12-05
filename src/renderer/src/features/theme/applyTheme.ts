@@ -54,4 +54,5 @@ export function applyThemeVariables(
   root.dataset.accent = isAccentId(accentId) ? accentId : DEFAULT_ACCENT;
   root.dataset.theme = theme.id;
   root.dataset.themeMode = theme.mode;
+  root.classList.toggle("dark", theme.mode !== "light");
 }

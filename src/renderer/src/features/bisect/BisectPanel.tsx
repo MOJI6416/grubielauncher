@@ -269,7 +269,7 @@ function SetupView({
   return (
     <div className="grid h-full min-h-0 grid-cols-[minmax(0,1fr)_306px] grid-rows-[minmax(0,1fr)] gap-3">
       <div className="flex min-h-0 flex-col gap-3">
-        <div className="surface-lit shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
+        <div className="shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
           <div className="flex items-center gap-2">
             <SquareSplitHorizontal className="size-4 shrink-0 text-faint" />
             <h2 className="text-sm font-medium">{t("bisect.title")}</h2>
@@ -377,7 +377,7 @@ function SetupView({
 
       <div className="flex min-h-0 flex-col gap-3">
         <HowCard />
-        <section className="surface-lit flex shrink-0 flex-col gap-1.5 rounded-xl border border-border bg-card p-3">
+        <section className="flex shrink-0 flex-col gap-1.5 rounded-xl border border-border bg-card p-3">
           <StatLine label={t("bisect.setup.suspects")} value={suspects} />
           <StatLine label={t("bisect.setup.kept")} value={kept.size} />
           <StatLine label={t("bisect.setup.runs")} value={`≈ ${runs}`} />
@@ -447,7 +447,7 @@ function ResultView({
   const blocked = isRunning ? t("bisect.closeGame") : undefined;
 
   return (
-    <div className="surface-lit shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
+    <div className="shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
       <div className="flex items-center gap-2">
         <Icon
           className={cn("size-4 shrink-0", good ? "text-success" : "text-warning")}
@@ -613,7 +613,7 @@ function SessionView({
             onUndo={() => void save(undoSession(session))}
           />
         ) : (
-          <div className="surface-lit shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
+          <div className="shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
             <div className="flex items-center gap-2">
               <SquareSplitHorizontal className="size-4 shrink-0 text-faint" />
               <h2 className="text-sm font-medium">
@@ -707,7 +707,7 @@ function SessionView({
 
       <div className="flex min-h-0 flex-col gap-3">
         <HowCard />
-        <section className="surface-lit flex shrink-0 flex-col gap-1.5 rounded-xl border border-border bg-card p-3">
+        <section className="flex shrink-0 flex-col gap-1.5 rounded-xl border border-border bg-card p-3">
           <StatLine
             label={t("bisect.session.started")}
             value={formatDate(session.startedAt, i18n.language) ?? "—"}

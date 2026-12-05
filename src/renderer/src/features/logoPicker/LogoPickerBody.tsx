@@ -19,7 +19,6 @@ import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import { Empty, EmptyDescription, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
-import { trackSpotlight } from "@renderer/utilities/spotlight";
 import type { TexturePack } from "./gameTextures";
 import {
   LOGO_CATEGORIES,
@@ -161,7 +160,6 @@ function Preview({
   const cardRef = useRef<HTMLDivElement>(null);
 
   const tilt = (event: PointerEvent<HTMLDivElement>) => {
-    trackSpotlight(event);
     const card = cardRef.current;
     if (!card || !canTilt) return;
     const box = event.currentTarget.getBoundingClientRect();
@@ -178,7 +176,7 @@ function Preview({
     <div
       onPointerMove={tilt}
       onPointerLeave={settle}
-      className="spotlight relative size-[76px] shrink-0 rounded-xl [perspective:320px]"
+      className="relative size-[76px] shrink-0 rounded-xl [perspective:320px]"
     >
       <div
         ref={cardRef}

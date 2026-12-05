@@ -109,7 +109,7 @@ export function ModpackArchivePanel(props: ModpackPanelProps) {
       )
     ) : (
       <>
-        <div className="surface-lit shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
+        <div className="shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
           <div className="flex min-w-0 items-center gap-2">
             <Hint content={currentLabel} variant="text" truncatedOnly>
               <span className="min-w-0 truncate font-mono text-base font-medium">
@@ -182,7 +182,7 @@ export function ModpackArchivePanel(props: ModpackPanelProps) {
         <div className="flex min-h-0 flex-col gap-3">{leftColumn}</div>
 
         <div className="flex min-h-0 flex-col gap-3">
-          <section className="surface-lit shrink-0 rounded-xl border border-border bg-card p-3">
+          <section className="shrink-0 rounded-xl border border-border bg-card p-3">
             <div className="flex items-center gap-3">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-surface-3">
                 <Archive className="size-5 text-faint" />

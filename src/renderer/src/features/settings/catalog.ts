@@ -38,8 +38,6 @@ export type SettingsEntryId =
   | "gamepad"
   | "bigMode"
   | "motion"
-  | "ambientTint"
-  | "backgroundGrain"
   | "seasonalDecor"
   | "sidebarCollapsed"
   | "layoutPresets"
@@ -182,8 +180,6 @@ export const SETTINGS_ENTRIES: SettingsEntryDef[] = [
   { id: "layoutPresets", section: "layout", keys: [] },
   { id: "layoutCustomize", section: "layout", keys: ["interface"] },
   { id: "sidebarCollapsed", section: "layout", keys: ["sidebarCollapsed"] },
-  { id: "ambientTint", section: "layout", keys: ["ambientTint"] },
-  { id: "backgroundGrain", section: "layout", keys: ["backgroundGrain"] },
   { id: "layoutSidebar", section: "layout", keys: [] },
   { id: "layoutDock", section: "layout", keys: [] },
   {

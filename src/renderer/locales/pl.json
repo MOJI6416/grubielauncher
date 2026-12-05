@@ -2058,10 +2058,6 @@
         "on": "Włączone",
         "off": "Wyłączone"
       },
-      "ambientTint": "Poświata okładki",
-      "ambientTintDescription": "Tło przyjmuje kolor okładki wybranej instancji",
-      "backgroundGrain": "Ziarno w tle",
-      "backgroundGrainDescription": "Lekki szum na całym oknie",
       "sidebarCollapsed": "Zwinięty panel boczny",
       "sidebarCollapsedDescription": "Tylko ikony — więcej miejsca na treść",
       "soundVolume": "Głośność",
@@ -2320,16 +2316,6 @@
         "title": "Animacje",
         "description": "Jak w systemie, włączone lub wyłączone",
         "keywords": "animacje ruch przejścia efekty wyłącz płynność"
-      },
-      "ambientTint": {
-        "title": "Poświata okładki",
-        "description": "Tło w kolorze okładki instancji",
-        "keywords": "poświata kolor tło okładka efekty"
-      },
-      "backgroundGrain": {
-        "title": "Ziarno w tle",
-        "description": "Lekki szum na oknie",
-        "keywords": "ziarno szum tło tekstura efekty"
       },
       "seasonalDecor": {
         "title": "Świąteczne dekoracje",

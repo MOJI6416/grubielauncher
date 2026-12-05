@@ -57,7 +57,10 @@ import {
   useLayout,
 } from "@renderer/features/layout/useLayout";
 import { SlotItem } from "@renderer/features/layout/SlotItem";
-import { ReorderHandle, useNavDrag } from "@renderer/features/layout/ReorderHandle";
+import {
+  ReorderHandle,
+  useNavDrag,
+} from "@renderer/features/layout/ReorderHandle";
 import { PresetCards } from "@renderer/features/layout/PresetCards";
 import { SettingRow, SettingsGroup } from "./SettingsPrimitives";
 import type { SettingsEntryId } from "./catalog";
@@ -115,9 +118,16 @@ function NavOrderList({ layout }: { layout: InterfaceLayout }) {
             hidden={hidden}
             icon={NAV_ICONS[slot]}
             lead={
-              <ReorderHandle slot={slot} label={label} index={index} count={order.length} />
+              <ReorderHandle
+                slot={slot}
+                label={label}
+                index={index}
+                count={order.length}
+              />
             }
-            onToggle={fixed ? undefined : () => setSlotVisible(id, label, hidden)}
+            onToggle={
+              fixed ? undefined : () => setSlotVisible(id, label, hidden)
+            }
             trail={
               fixed ? (
                 <Hint content={t("layout.alwaysVisible")}>
@@ -157,9 +167,7 @@ export function LayoutSection({
   const dockHidden = useAtomValue(instanceDockHiddenAtom);
   const isHeroHidden = isSlotHidden(layout, slotId.home("hero"));
 
-  const slots = (
-    ids: { id: string; label: string; disabled?: boolean }[],
-  ) => (
+  const slots = (ids: { id: string; label: string; disabled?: boolean }[]) => (
     <div className="mt-2.5 grid grid-cols-3 gap-1.5">
       {ids.map(({ id, label, disabled }) => {
         const hidden = isSlotHidden(layout, id);
@@ -200,7 +208,11 @@ export function LayoutSection({
             changed={isChanged("layoutCustomize")}
             onReset={resetLayout}
             control={
-              <Button variant="secondary" size="sm" onClick={startLayoutEditing}>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={startLayoutEditing}
+              >
                 <LayoutTemplate />
                 {t("layout.customizeAction")}
               </Button>
@@ -226,44 +238,6 @@ export function LayoutSection({
             }
           />
         )}
-
-        {visible("ambientTint") && (
-          <SettingRow
-            entry="ambientTint"
-            htmlFor="settings-ambientTint"
-            title={t("settings.interface.ambientTint")}
-            description={t("settings.interface.ambientTintDescription")}
-            query={query}
-            changed={isChanged("ambientTint")}
-            onReset={() => reset("ambientTint")}
-            control={
-              <Switch
-                id="settings-ambientTint"
-                checked={settings.ambientTint}
-                onCheckedChange={(value) => commit({ ambientTint: value })}
-              />
-            }
-          />
-        )}
-
-        {visible("backgroundGrain") && (
-          <SettingRow
-            entry="backgroundGrain"
-            htmlFor="settings-backgroundGrain"
-            title={t("settings.interface.backgroundGrain")}
-            description={t("settings.interface.backgroundGrainDescription")}
-            query={query}
-            changed={isChanged("backgroundGrain")}
-            onReset={() => reset("backgroundGrain")}
-            control={
-              <Switch
-                id="settings-backgroundGrain"
-                checked={settings.backgroundGrain}
-                onCheckedChange={(value) => commit({ backgroundGrain: value })}
-              />
-            }
-          />
-        )}
       </SettingsGroup>
 
       <SettingsGroup title={t("layout.groups.sidebar")}>
@@ -273,7 +247,9 @@ export function LayoutSection({
             title={t("layout.sidebar.title")}
             description={t("layout.sidebar.description")}
             query={query}
-            changed={layout.navOrder.length > 0 || hasPrefix(layout, "sidebar.")}
+            changed={
+              layout.navOrder.length > 0 || hasPrefix(layout, "sidebar.")
+            }
             onReset={() =>
               resetLayoutPart(t("layout.sidebar.title"), (current) => ({
                 ...clearPrefix(current, "sidebar."),
@@ -323,7 +299,9 @@ export function LayoutSection({
           >
             {dockHidden.length > 0 && (
               <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-                <span>{t("layout.dock.hiddenCount", { count: dockHidden.length })}</span>
+                <span>
+                  {t("layout.dock.hiddenCount", { count: dockHidden.length })}
+                </span>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -415,7 +393,9 @@ export function LayoutSection({
             title={t("layout.instance.defaultTab")}
             description={t("layout.instance.defaultTabDescription")}
             query={query}
-            changed={layout.instanceTab !== DEFAULT_INTERFACE_LAYOUT.instanceTab}
+            changed={
+              layout.instanceTab !== DEFAULT_INTERFACE_LAYOUT.instanceTab
+            }
             onReset={() =>
               resetLayoutPart(t("layout.instance.defaultTab"), (current) => ({
                 ...current,
@@ -427,7 +407,10 @@ export function LayoutSection({
                 value={layout.instanceTab}
                 onValueChange={(value) =>
                   value &&
-                  updateLayout((current) => ({ ...current, instanceTab: value }))
+                  updateLayout((current) => ({
+                    ...current,
+                    instanceTab: value,
+                  }))
                 }
               >
                 <SelectTrigger className="w-44">

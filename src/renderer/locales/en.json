@@ -2013,10 +2013,6 @@
         "on": "On",
         "off": "Off"
       },
-      "ambientTint": "Cover glow",
-      "ambientTintDescription": "The background takes the color of the selected instance's cover",
-      "backgroundGrain": "Background grain",
-      "backgroundGrainDescription": "Light noise over the whole window",
       "sidebarCollapsed": "Collapsed sidebar",
       "sidebarCollapsedDescription": "Icons only, more room for content",
       "soundVolume": "Volume",
@@ -2275,16 +2271,6 @@
         "title": "Animations",
         "description": "Follow system, on or off",
         "keywords": "animation motion transitions effects reduce smooth"
-      },
-      "ambientTint": {
-        "title": "Cover glow",
-        "description": "Background tinted by the instance cover",
-        "keywords": "glow tint background cover color effects"
-      },
-      "backgroundGrain": {
-        "title": "Background grain",
-        "description": "Light noise over the window",
-        "keywords": "grain noise background texture effects"
       },
       "seasonalDecor": {
         "title": "Holiday decorations",

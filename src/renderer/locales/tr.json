@@ -2013,10 +2013,6 @@
         "on": "Açık",
         "off": "Kapalı"
       },
-      "ambientTint": "Kapak parıltısı",
-      "ambientTintDescription": "Arka plan, seçili kurulumun kapağının rengini alır",
-      "backgroundGrain": "Arka plan greni",
-      "backgroundGrainDescription": "Tüm pencerenin üzerinde hafif bir parazit",
       "sidebarCollapsed": "Daraltılmış kenar çubuğu",
       "sidebarCollapsedDescription": "Yalnızca simgeler, içeriğe daha fazla yer",
       "soundVolume": "Ses düzeyi",
@@ -2275,16 +2271,6 @@
         "title": "Animasyonlar",
         "description": "Sistemdeki gibi, açık veya kapalı",
         "keywords": "animasyon hareket geçiş efekt kapat akıcılık"
-      },
-      "ambientTint": {
-        "title": "Kapak parıltısı",
-        "description": "Kurulum kapağı renginde arka plan",
-        "keywords": "parıltı renk arka plan kapak efekt"
-      },
-      "backgroundGrain": {
-        "title": "Arka plan greni",
-        "description": "Pencere üzerinde hafif parazit",
-        "keywords": "gren parazit arka plan doku efekt"
       },
       "seasonalDecor": {
         "title": "Bayram süslemeleri",

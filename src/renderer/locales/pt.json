@@ -2037,10 +2037,6 @@
         "on": "Ativadas",
         "off": "Desativadas"
       },
-      "ambientTint": "Brilho da capa",
-      "ambientTintDescription": "O fundo ganha a cor da capa da instância selecionada",
-      "backgroundGrain": "Granulado no fundo",
-      "backgroundGrainDescription": "Ruído leve sobre a janela inteira",
       "sidebarCollapsed": "Barra lateral recolhida",
       "sidebarCollapsedDescription": "Só ícones, mais espaço para o conteúdo",
       "soundVolume": "Volume",
@@ -2299,16 +2295,6 @@
         "title": "Animações",
         "description": "Como no sistema, ativadas ou desativadas",
         "keywords": "animação movimento transições efeitos desativar suavidade"
-      },
-      "ambientTint": {
-        "title": "Brilho da capa",
-        "description": "Fundo na cor da capa da instância",
-        "keywords": "brilho cor fundo capa efeitos"
-      },
-      "backgroundGrain": {
-        "title": "Granulado no fundo",
-        "description": "Ruído leve sobre a janela",
-        "keywords": "granulado ruído fundo textura efeitos"
       },
       "seasonalDecor": {
         "title": "Decoração de feriados",

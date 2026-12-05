@@ -309,7 +309,7 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
       )
     ) : (
       <>
-        <div className="surface-lit shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
+        <div className="shrink-0 rounded-xl border border-border bg-card px-3.5 py-3">
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
               <div className="flex min-w-0 items-center gap-2">
@@ -467,7 +467,7 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
         <div className="flex min-h-0 flex-col gap-3">{leftColumn}</div>
 
         <div className="flex min-h-0 flex-col gap-3">
-          <section className="surface-lit shrink-0 rounded-xl border border-border bg-card p-3">
+          <section className="shrink-0 rounded-xl border border-border bg-card p-3">
             <div className="flex items-center gap-3">
               {project?.iconUrl ? (
                 <img

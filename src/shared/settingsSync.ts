@@ -12,8 +12,6 @@ export const SYNCED_SETTING_KEYS = [
   "logFontSize",
   "interface",
   "sidebarCollapsed",
-  "ambientTint",
-  "backgroundGrain",
   "instancesView",
   "instancesSort",
   "startScreen",

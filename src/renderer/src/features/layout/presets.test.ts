@@ -41,13 +41,12 @@ describe("matchPreset", () => {
     ).toBeNull();
   });
 
-  it("leaves language, scale, sounds and effects out of presets", () => {
+  it("leaves language, scale, sounds and motion out of presets", () => {
     const changed = settings({
       lang: "ru",
       uiScale: 1.25,
       sounds: false,
-      ambientTint: false,
-      backgroundGrain: false,
+      motion: "off",
     });
     expect(matchPreset(changed)).toBe("standard");
     expect(Object.keys(currentPresetValues(changed)).sort()).toEqual([
@@ -56,8 +55,7 @@ describe("matchPreset", () => {
       "sidebarCollapsed",
     ]);
     for (const id of LAYOUT_PRESETS) {
-      expect(presetValues(id)).not.toHaveProperty("ambientTint");
-      expect(presetValues(id)).not.toHaveProperty("backgroundGrain");
+      expect(presetValues(id)).not.toHaveProperty("motion");
     }
   });
 });

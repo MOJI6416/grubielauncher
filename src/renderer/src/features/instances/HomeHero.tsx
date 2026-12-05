@@ -209,7 +209,7 @@ export function HomeHero({
   }
 
   return (
-    <section className="surface-lit relative flex h-full overflow-hidden rounded-2xl border border-border bg-card">
+    <section className="relative flex h-full overflow-hidden rounded-2xl border border-border bg-card">
       {image ? (
         <>
           <img
@@ -219,7 +219,6 @@ export function HomeHero({
             draggable={false}
             className={cn(
               "pointer-events-none absolute inset-y-0 right-0 h-full w-3/5 scale-110 object-cover opacity-45 blur-2xl select-none [mask-image:linear-gradient(to_right,transparent,black_60%)]",
-              waiting && "hero-drift",
             )}
           />
           <img
@@ -241,13 +240,7 @@ export function HomeHero({
       )}
 
       {waiting && (
-        <>
-          <span
-            aria-hidden
-            className="launch-glow absolute -bottom-20 -left-12 size-60 rounded-full"
-          />
-          <span aria-hidden className="milestone-marker" data-state="on" />
-        </>
+        <span aria-hidden className="milestone-marker" data-state="on" />
       )}
 
       <div className="relative flex min-w-0 flex-1 flex-col justify-between p-4">
@@ -388,7 +381,7 @@ export function HomeHero({
               <Button
                 size="lg"
                 disabled={!canPlay}
-                className="btn-sheen h-11 px-7 text-base font-semibold active:scale-[0.97] [&_svg]:size-5"
+                className="h-11 px-7 text-base font-semibold active:scale-[0.97] [&_svg]:size-5"
                 onClick={() => void runGame({ version: instance })}
               >
                 {isLaunching ? <Loader2 className="animate-spin" /> : <Play />}

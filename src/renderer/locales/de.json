@@ -2013,10 +2013,6 @@
         "on": "An",
         "off": "Aus"
       },
-      "ambientTint": "Leuchten vom Cover",
-      "ambientTintDescription": "Der Hintergrund nimmt die Farbe des Covers der gewählten Instanz an",
-      "backgroundGrain": "Hintergrundkörnung",
-      "backgroundGrainDescription": "Leichtes Rauschen über dem ganzen Fenster",
       "sidebarCollapsed": "Eingeklappte Seitenleiste",
       "sidebarCollapsedDescription": "Nur Symbole – mehr Platz für Inhalte",
       "soundVolume": "Lautstärke",
@@ -2275,16 +2271,6 @@
         "title": "Animationen",
         "description": "Wie im System, an oder aus",
         "keywords": "animation bewegung übergänge effekte aus flüssig"
-      },
-      "ambientTint": {
-        "title": "Leuchten vom Cover",
-        "description": "Hintergrund in der Farbe des Covers",
-        "keywords": "leuchten farbe hintergrund cover effekte"
-      },
-      "backgroundGrain": {
-        "title": "Hintergrundkörnung",
-        "description": "Leichtes Rauschen über dem Fenster",
-        "keywords": "körnung rauschen hintergrund textur effekte"
       },
       "seasonalDecor": {
         "title": "Festtagsdekoration",

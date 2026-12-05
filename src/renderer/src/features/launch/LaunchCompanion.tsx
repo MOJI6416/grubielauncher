@@ -102,8 +102,6 @@ export function LaunchCompanion({
             className={cn(
               "pointer-events-none absolute inset-0 size-full object-cover transition-opacity duration-1000 select-none",
               index === slides.current ? "opacity-60" : "opacity-0",
-              (index === slides.current || index === slides.previous) &&
-                "slide-drift",
             )}
           />
         ))
@@ -113,7 +111,7 @@ export function LaunchCompanion({
           alt=""
           aria-hidden
           draggable={false}
-          className="hero-drift pointer-events-none absolute inset-0 size-full object-cover opacity-40 blur-xl select-none"
+          className="pointer-events-none absolute inset-0 size-full object-cover opacity-40 blur-xl select-none"
         />
       ) : (
         <div

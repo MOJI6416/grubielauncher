@@ -2037,10 +2037,6 @@
         "on": "Activées",
         "off": "Désactivées"
       },
-      "ambientTint": "Halo de la couverture",
-      "ambientTintDescription": "Le fond prend la couleur de la couverture de l’instance sélectionnée",
-      "backgroundGrain": "Grain de fond",
-      "backgroundGrainDescription": "Léger bruit sur toute la fenêtre",
       "sidebarCollapsed": "Barre latérale réduite",
       "sidebarCollapsedDescription": "Icônes seules, plus de place pour le contenu",
       "soundVolume": "Volume",
@@ -2299,16 +2295,6 @@
         "title": "Animations",
         "description": "Comme le système, activées ou désactivées",
         "keywords": "animation mouvement transitions effets désactiver fluidité"
-      },
-      "ambientTint": {
-        "title": "Halo de la couverture",
-        "description": "Fond de la couleur de la couverture",
-        "keywords": "halo couleur fond couverture effets"
-      },
-      "backgroundGrain": {
-        "title": "Grain de fond",
-        "description": "Léger bruit sur la fenêtre",
-        "keywords": "grain bruit fond texture effets"
       },
       "seasonalDecor": {
         "title": "Décorations de fête",

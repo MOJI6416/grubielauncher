@@ -49,7 +49,7 @@ export function InstallStageStrip() {
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-foreground/10" aria-hidden>
         {indeterminate ? (
-          <div className="stage-sweep relative size-full" />
+          <div className="indeterminate relative size-full" />
         ) : (
           <div
             className="h-full rounded-full bg-info/80 transition-[width] duration-300 ease-swift"

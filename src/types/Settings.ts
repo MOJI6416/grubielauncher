@@ -105,7 +105,9 @@ function uniqueStrings(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return [
     ...new Set(
-      value.filter((item): item is string => typeof item === "string" && !!item),
+      value.filter(
+        (item): item is string => typeof item === "string" && !!item,
+      ),
     ),
   ];
 }
@@ -205,8 +207,6 @@ export type TSettings = {
   uiScale: number;
   logFontSize: number;
   motion: MotionSetting;
-  ambientTint: boolean;
-  backgroundGrain: boolean;
   highContrast: boolean;
   gamepad: boolean;
   bigModeOnStart: boolean;
@@ -288,8 +288,6 @@ export const DEFAULT_SETTINGS: TSettings = {
   uiScale: DEFAULT_UI_SCALE,
   logFontSize: DEFAULT_LOG_FONT_SIZE,
   motion: "system",
-  ambientTint: true,
-  backgroundGrain: true,
   highContrast: false,
   gamepad: true,
   bigModeOnStart: false,
@@ -364,11 +362,6 @@ export function normalizeSettings(
     uiScale: normalizeUiScale(value?.uiScale),
     logFontSize: normalizeLogFontSize(value?.logFontSize),
     motion: oneOf(value?.motion, MOTION_SETTINGS, DEFAULT_SETTINGS.motion),
-    ambientTint: booleanOr(value?.ambientTint, DEFAULT_SETTINGS.ambientTint),
-    backgroundGrain: booleanOr(
-      value?.backgroundGrain,
-      DEFAULT_SETTINGS.backgroundGrain,
-    ),
     highContrast: booleanOr(value?.highContrast, DEFAULT_SETTINGS.highContrast),
     gamepad: booleanOr(value?.gamepad, DEFAULT_SETTINGS.gamepad),
     bigModeOnStart: booleanOr(

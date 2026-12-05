@@ -10,7 +10,6 @@ import { Hint } from "@renderer/components/Hint";
 import { LoaderLabel } from "@renderer/components/Loaders";
 import { formatRelative } from "@renderer/utilities/date";
 import { resolveLocalImage } from "@renderer/utilities/localMedia";
-import { trackSpotlight } from "@renderer/utilities/spotlight";
 import { installingVersionAtom } from "@renderer/features/install/installUi";
 import { launchingVersionAtom } from "@renderer/features/launch/launchProgress";
 import { countMods } from "./contentCounts";
@@ -115,7 +114,7 @@ function WaitSweep({ name }: { name: string }) {
   return (
     <span
       aria-hidden
-      className="stage-sweep pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-info/15"
+      className="indeterminate pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-info/15"
     />
   );
 }
@@ -177,7 +176,6 @@ export function InstanceRow({
       aria-label={props.instance.version.name}
       onClick={props.onSelect}
       onDoubleClick={props.onOpen}
-      onPointerMove={trackSpotlight}
       onKeyDown={(event) => {
         if (event.key === "Enter") {
           event.preventDefault();
@@ -193,7 +191,7 @@ export function InstanceRow({
         }
       }}
       className={cn(
-        "spotlight group relative flex cursor-pointer items-center overflow-hidden px-2.5 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+        "group relative flex cursor-pointer items-center overflow-hidden px-2.5 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         compact ? "h-9 gap-2.5 rounded-lg" : "h-14 gap-3 rounded-xl",
         props.active ? "bg-row-selected" : "bg-surface-2 hover:bg-surface-3",
       )}
@@ -309,7 +307,6 @@ export function InstanceTile(props: InstanceCardProps) {
       aria-label={props.instance.version.name}
       onClick={props.onSelect}
       onDoubleClick={props.onOpen}
-      onPointerMove={trackSpotlight}
       onKeyDown={(event) => {
         if (event.key === "Enter") {
           event.preventDefault();
@@ -325,7 +322,7 @@ export function InstanceTile(props: InstanceCardProps) {
         }
       }}
       className={cn(
-        "spotlight surface-lit group relative flex h-38 cursor-pointer flex-col overflow-hidden rounded-xl bg-surface-2 text-left transition-colors hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset focus-visible:outline-none",
+        "group relative flex h-38 cursor-pointer flex-col overflow-hidden rounded-xl bg-surface-2 text-left transition-colors hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset focus-visible:outline-none",
         props.active && "bg-row-selected",
       )}
       {...props.dragProps}

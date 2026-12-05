@@ -23,7 +23,7 @@ export function StageSegments({
             index < current
               ? "bg-info/70"
               : index === current
-                ? "stage-sweep bg-info/20"
+                ? "indeterminate bg-info/20"
                 : "bg-foreground/10",
           )}
         />

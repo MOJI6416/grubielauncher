@@ -2037,10 +2037,6 @@
         "on": "Activadas",
         "off": "Desactivadas"
       },
-      "ambientTint": "Brillo de la portada",
-      "ambientTintDescription": "El fondo toma el color de la portada de la instancia seleccionada",
-      "backgroundGrain": "Grano de fondo",
-      "backgroundGrainDescription": "Ruido ligero sobre toda la ventana",
       "sidebarCollapsed": "Barra lateral contraída",
       "sidebarCollapsedDescription": "Solo íconos, más espacio para el contenido",
       "soundVolume": "Volumen",
@@ -2299,16 +2295,6 @@
         "title": "Animaciones",
         "description": "Como el sistema, activadas o desactivadas",
         "keywords": "animación movimiento transiciones efectos desactivar fluidez"
-      },
-      "ambientTint": {
-        "title": "Brillo de la portada",
-        "description": "Fondo del color de la portada",
-        "keywords": "brillo color fondo portada efectos"
-      },
-      "backgroundGrain": {
-        "title": "Grano de fondo",
-        "description": "Ruido ligero sobre la ventana",
-        "keywords": "grano ruido fondo textura efectos"
       },
       "seasonalDecor": {
         "title": "Decoración festiva",

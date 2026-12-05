@@ -16,8 +16,6 @@ describe("normalizeSettings", () => {
       uiScale: 1,
       logFontSize: 11,
       motion: "system",
-      ambientTint: true,
-      backgroundGrain: true,
       highContrast: false,
       soundVolume: 40,
       gameWindow: "minimize",
@@ -26,6 +24,17 @@ describe("normalizeSettings", () => {
       sidebarCollapsed: false,
       instancesView: "list",
     });
+  });
+
+  it("drops the removed background tint and grain switches", () => {
+    const settings = normalizeSettings({
+      lang: "ru",
+      ambientTint: false,
+      backgroundGrain: false,
+    } as Parameters<typeof normalizeSettings>[0]);
+
+    expect(settings).not.toHaveProperty("ambientTint");
+    expect(settings).not.toHaveProperty("backgroundGrain");
   });
 
   it("accepts every supported choice", () => {
