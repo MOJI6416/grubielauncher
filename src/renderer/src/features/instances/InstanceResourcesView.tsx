@@ -17,6 +17,7 @@ import { formatNumber } from "@renderer/utilities/numbers";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { Panel } from "./statisticsParts";
 import { Panel as LayoutPanel } from "@renderer/components/layout/Panel";
+import { HelpHint } from "@renderer/components/layout/HelpHint";
 import {
   StatGroup,
   type StatDelta,
@@ -373,11 +374,12 @@ export function InstanceResourcesView({
           </div>
         </Panel>
 
-        <Panel
+        <LayoutPanel
           title={t("versionStatistics.resources.adviceTitle")}
-          bodyClassName="flex flex-col gap-2 p-3"
+          action={<HelpHint content={t("versionStatistics.resources.about")} />}
+          bodyClassName="flex min-h-0 flex-col gap-2 overflow-y-auto px-4 pb-3"
         >
-          <p className="text-xs leading-relaxed text-foreground">
+          <p className="text-sm text-foreground">
             {!advice
               ? t("versionStatistics.resources.adviceNone")
               : advice.kind === "pauses"
@@ -400,10 +402,7 @@ export function InstanceResourcesView({
               })}
             </p>
           )}
-          <p className="mt-auto text-xs leading-snug text-faint">
-            {t("versionStatistics.resources.about")}
-          </p>
-        </Panel>
+        </LayoutPanel>
       </div>
 
       <div className="grid h-[200px] shrink-0 grid-cols-[minmax(0,1fr)_340px] gap-3">
