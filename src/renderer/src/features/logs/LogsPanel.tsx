@@ -583,20 +583,14 @@ export function LogsPanel({
           }
           emptyAction={
             content.failed ? (
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={() => setReadNonce((value) => value + 1)}
-                >
-                  <RefreshCw className="size-3.5" />
-                  {t("common.retry")}
-                </Button>
-                <Button size="sm" variant="ghost" onClick={openFolder}>
-                  <FolderOpen className="size-3.5" />
-                  {t("logs.openFolder")}
-                </Button>
-              </div>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => setReadNonce((value) => value + 1)}
+              >
+                <RefreshCw className="size-3.5" />
+                {t("common.retry")}
+              </Button>
             ) : null
           }
           actions={
