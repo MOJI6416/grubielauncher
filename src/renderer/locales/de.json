@@ -2938,7 +2938,7 @@
       "building": "3D wird aufgebaut · {{percent}} %",
       "limited": "Großes Schematic: Ebenen {{from}}–{{to}} von {{total}}",
       "limitedHint": "Als Ganzes passt es nicht in den Grafikspeicher. Verschieben Sie den Ebenenregler, um den Rest zu sehen.",
-      "noTextures": "Keine Spieltexturen – Blöcke werden als Farben gezeigt",
+      "noTextures": "Ohne Spieltexturen",
       "noTexturesHint": "Installieren Sie eine beliebige Minecraft-Version ab 1.13, dann nimmt der Launcher die Texturen daraus.",
       "otherTextures": "Texturen aus einer anderen Version",
       "otherTexturesHint": "Die Instanz ist älter als 1.13, daher stammen Blockmodelle aus der neuesten installierten Version.",

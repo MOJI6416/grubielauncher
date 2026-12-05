@@ -2938,7 +2938,7 @@
       "building": "Building 3D · {{percent}}%",
       "limited": "Large schematic: layers {{from}}–{{to}} of {{total}}",
       "limitedHint": "All of it would not fit into video memory. Move the layer slider to see the rest.",
-      "noTextures": "No game textures — blocks are shown as colours",
+      "noTextures": "No game textures",
       "noTexturesHint": "Install any Minecraft version from 1.13 up, and the launcher will take the textures from it.",
       "otherTextures": "Textures come from another version",
       "otherTexturesHint": "The instance is older than 1.13, so block models come from the newest installed version.",

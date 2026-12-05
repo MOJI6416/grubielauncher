@@ -2938,7 +2938,7 @@
       "building": "3B oluşturuluyor · %{{percent}}",
       "limited": "Büyük şema: {{total}} katmandan {{from}}–{{to}} arası",
       "limitedHint": "Tamamı ekran kartı belleğine sığmaz. Kalanını görmek için katman kaydırıcısını oynatın.",
-      "noTextures": "Oyun dokuları yok — bloklar renklerle gösteriliyor",
+      "noTextures": "Oyun dokuları yok",
       "noTexturesHint": "1.13 veya daha yeni herhangi bir Minecraft sürümünü kurun, başlatıcı dokuları oradan alır.",
       "otherTextures": "Dokular başka bir sürümden",
       "otherTexturesHint": "Kurulum 1.13'ten eski, bu yüzden blok modelleri yüklü en yeni sürümden alınır.",

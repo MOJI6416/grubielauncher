@@ -2989,7 +2989,7 @@
       "building": "Budowanie 3D · {{percent}}%",
       "limited": "Duży schemat: warstwy {{from}}–{{to}} z {{total}}",
       "limitedHint": "W całości nie zmieści się w pamięci karty graficznej. Przesuń suwak warstw, aby zobaczyć resztę.",
-      "noTextures": "Brak tekstur gry — bloki pokazano kolorami",
+      "noTextures": "Bez tekstur gry",
       "noTexturesHint": "Zainstaluj dowolną wersję Minecrafta od 1.13, a launcher weźmie z niej tekstury.",
       "otherTextures": "Tekstury z innej wersji",
       "otherTexturesHint": "Instancja jest starsza niż 1.13, więc modele bloków pochodzą z najnowszej zainstalowanej wersji.",

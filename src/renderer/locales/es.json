@@ -2965,7 +2965,7 @@
       "building": "Construyendo 3D · {{percent}} %",
       "limited": "Esquema grande: capas {{from}}–{{to}} de {{total}}",
       "limitedHint": "Entero no cabe en la memoria de la tarjeta gráfica. Mueve el control de capas para ver el resto.",
-      "noTextures": "Sin texturas del juego: los bloques se muestran con colores",
+      "noTextures": "Sin texturas del juego",
       "noTexturesHint": "Instala cualquier versión de Minecraft desde la 1.13 y el launcher tomará las texturas de ella.",
       "otherTextures": "Texturas de otra versión",
       "otherTexturesHint": "La instancia es anterior a 1.13, así que los modelos vienen de la versión instalada más nueva.",

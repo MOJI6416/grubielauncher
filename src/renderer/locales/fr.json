@@ -2965,7 +2965,7 @@
       "building": "Construction 3D · {{percent}} %",
       "limited": "Grand schéma : couches {{from}}–{{to}} sur {{total}}",
       "limitedHint": "Il ne tient pas entier dans la mémoire de la carte graphique. Déplacez le curseur des couches pour voir le reste.",
-      "noTextures": "Pas de textures du jeu : les blocs sont affichés en couleurs",
+      "noTextures": "Sans textures du jeu",
       "noTexturesHint": "Installez n’importe quelle version de Minecraft à partir de la 1.13 et le lanceur en prendra les textures.",
       "otherTextures": "Textures d’une autre version",
       "otherTexturesHint": "L’instance est antérieure à 1.13, les modèles viennent de la version installée la plus récente.",

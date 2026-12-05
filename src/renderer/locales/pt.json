@@ -2965,7 +2965,7 @@
       "building": "Montando o 3D · {{percent}}%",
       "limited": "Esquema grande: camadas {{from}}–{{to}} de {{total}}",
       "limitedHint": "Inteiro, ele não cabe na memória da placa de vídeo. Mova o controle de camadas para ver o resto.",
-      "noTextures": "Sem texturas do jogo — os blocos aparecem em cores",
+      "noTextures": "Sem texturas do jogo",
       "noTexturesHint": "Instale qualquer versão do Minecraft a partir da 1.13, e o launcher usará as texturas dela.",
       "otherTextures": "Texturas de outra versão",
       "otherTexturesHint": "A instância é anterior à 1.13, então os modelos vêm da versão instalada mais recente.",
