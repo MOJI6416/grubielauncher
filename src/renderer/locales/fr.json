@@ -2966,7 +2966,7 @@
     },
     "viewer": {
       "title": "Vue 3D du schéma",
-      "controls": "Le bouton gauche fait pivoter, le droit déplace, la molette zoome. Cliquez sur un bloc pour le retrouver dans les matériaux.",
+      "controls": "Clic gauche pour pivoter, droit pour déplacer, molette pour zoomer. Cliquez un bloc pour le trouver.",
       "loading": "Lecture du schéma…",
       "building": "Construction 3D · {{percent}} %",
       "limited": "Grand schéma : couches {{from}}–{{to}} sur {{total}}",
@@ -2974,7 +2974,7 @@
       "noTextures": "Pas de textures du jeu : les blocs sont affichés en couleurs",
       "noTexturesHint": "Installez n’importe quelle version de Minecraft à partir de la 1.13 et le lanceur en prendra les textures.",
       "otherTextures": "Textures d’une autre version",
-      "otherTexturesHint": "Cette instance utilise une version antérieure à la 1.13, le lanceur prend donc les modèles de blocs de la version installée la plus récente.",
+      "otherTexturesHint": "L’instance est antérieure à 1.13, les modèles viennent de la version installée la plus récente.",
       "noWebgl": "Vue 3D indisponible",
       "noWebglHint": "La carte graphique ou son pilote ne prend pas en charge WebGL 2. La liste des matériaux fonctionne sans elle.",
       "failed": "Impossible de construire la vue 3D",
@@ -4045,7 +4045,7 @@
       "count_one": "{{count}} chunk",
       "count_many": "{{count}} chunks",
       "count_other": "{{count}} chunks",
-      "empty": "Faites glisser sur la carte pour sélectionner des chunks. Maj ajoute, Alt retire, Ctrl inverse. Maintenez Espace ou le bouton droit de la souris pour déplacer la vue.",
+      "empty": "Faites glisser sur la carte pour sélectionner. Maj ajoute, Alt retire, Ctrl inverse.",
       "regions": "Régions",
       "size": "Sur le disque",
       "inhabited": "Temps à proximité",
@@ -4105,7 +4105,7 @@
       "compression": "Les données du chunk ne se décompressent pas : il est endommagé.",
       "nbt": "Les données du chunk ne sont pas un NBT valide : il est endommagé.",
       "position": "Le chunk déclare d’autres coordonnées que son emplacement. Le jeu l’ignorera.",
-      "unsupported": "Ce chunk utilise LZ4 ou une compression personnalisée que le launcher ne sait pas lire. Il peut tout de même être supprimé."
+      "unsupported": "Le chunk est compressé en LZ4 ou autrement, il est illisible. On peut quand même le supprimer."
     },
     "filter": {
       "title": "Sélectionner selon une condition",
@@ -4120,7 +4120,7 @@
         "fartherThan": "Loin d’un point"
       },
       "hints": {
-        "unvisited": "Chunks où les joueurs ont passé au plus le temps indiqué. Les supprimer réduit le monde sans perdre de constructions.",
+        "unvisited": "Chunks où les joueurs n’ont pas passé plus que le temps indiqué.",
         "incomplete": "Chunks que le jeu n’a générés que partiellement en chargeant leurs voisins.",
         "problems": "Chunks dont les données sont illisibles. Le jeu les régénère de toute façon.",
         "olderThan": "Chunks enregistrés pour la dernière fois avant le nombre de jours indiqué.",
@@ -4150,7 +4150,7 @@
     "confirm": {
       "deleteTitle": "Suppression de chunks",
       "delete": "{{count}} chunks dans {{regions}} régions ({{size}}) seront retirés des fichiers de région.",
-      "deleteHint": "Minecraft les régénérera au prochain chargement. Tout ce qui y a été construit sera perdu, entités et villages compris.",
+      "deleteHint": "Minecraft les recréera. Tout ce qui y est construit sera perdu, entités et villages compris.",
       "resetTitle": "Réinitialisation du temps à proximité",
       "reset": "Le temps d’occupation de {{count}} chunks dans {{regions}} régions sera remis à zéro.",
       "backup": "Créer d’abord une sauvegarde",
@@ -4194,7 +4194,7 @@
     "restored": "Monde restauré",
     "restoredSafety": "L’état précédent a été enregistré comme sauvegarde séparée — vous pouvez y revenir.",
     "restoredNoSafety": "Monde restauré, mais sans copie de sécurité",
-    "restoredNoSafetyHint": "Les fichiers précédents n’ont pas pu être archivés, ils ont donc été conservés dans le dossier .grubie-restore au lieu d’être supprimés.",
+    "restoredNoSafetyHint": "Les anciens fichiers n’ont pas pu être archivés, ils sont gardés dans le dossier .grubie-restore.",
     "restoreError": "Impossible de restaurer le monde",
     "restoreConfirmSafety": "Avant la restauration, le launcher enregistre l’état actuel comme sauvegarde séparée.",
     "deleted": "Sauvegarde supprimée",
@@ -4211,13 +4211,13 @@
     },
     "errors": {
       "worldMissing": "Le dossier du monde est introuvable ou ne contient pas de level.dat.",
-      "worldUnreadable": "Une partie du dossier du monde n’a pas pu être lue, la sauvegarde serait donc incomplète. Fermez les programmes qui utilisent ces fichiers et vérifiez les droits du dossier.",
+      "worldUnreadable": "Certains fichiers du monde sont illisibles. Fermez les programmes qui les utilisent et vérifiez les droits.",
       "worldTooLarge": "Le monde est trop volumineux, aucune sauvegarde n’est donc créée pour lui. Copiez le dossier du monde manuellement.",
-      "backupTooLarge": "Cette sauvegarde est trop volumineuse pour être restaurée automatiquement. Décompressez l’archive manuellement dans le dossier saves.",
+      "backupTooLarge": "Cette sauvegarde est trop lourde à restaurer. Extrayez l’archive dans le dossier saves.",
       "versionRunning": "Fermez le jeu avant de restaurer un monde.",
       "backupMissing": "Cette sauvegarde n’existe plus sur le disque.",
       "archiveInvalid": "L’archive de la sauvegarde est endommagée.",
-      "autoTooLarge": "Le monde dépasse 4 Go, les sauvegardes automatiques sont donc ignorées pour ne pas remplir le disque après chaque session. Créez des sauvegardes manuellement.",
+      "autoTooLarge": "Le monde dépasse 4 Go, les sauvegardes auto sont désactivées. Créez-les manuellement.",
       "notEnoughSpace": "Il n’y a pas assez d’espace libre sur le disque. Libérez de l’espace et réessayez.",
       "failed": "Vérifiez l’espace libre sur le disque et réessayez."
     },
@@ -4229,7 +4229,7 @@
     "unknownDate": "Date inconnue",
     "preservedTitle": "Fichiers de monde conservés",
     "preservedHint": "Restés après une restauration sans copie de secours. Supprimez-les quand ils ne servent plus.",
-    "preservedDeleteConfirm": "Ces fichiers de monde seront supprimés. S’ils contiennent une progression dont vous avez encore besoin, ouvrez d’abord le dossier et copiez-la ailleurs.",
+    "preservedDeleteConfirm": "Ces fichiers du monde seront supprimés. Copiez d’abord la progression utile depuis le dossier.",
     "preservedDeleted": "Fichiers conservés supprimés",
     "restoreConfirmDated": "Le monde sera remplacé par la sauvegarde du {{date}}.",
     "coversLastSession": "Plus récente que votre dernière session — rien n’est perdu",

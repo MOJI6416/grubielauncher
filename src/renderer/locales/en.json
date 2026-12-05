@@ -2939,7 +2939,7 @@
     },
     "viewer": {
       "title": "3D view of the schematic",
-      "controls": "Left mouse button rotates, right button pans, the wheel zooms. Click a block to find it in the materials.",
+      "controls": "Left button rotates, right pans, wheel zooms. Click a block to find it in materials.",
       "loading": "Reading the schematic…",
       "building": "Building 3D · {{percent}}%",
       "limited": "Large schematic: layers {{from}}–{{to}} of {{total}}",
@@ -2947,7 +2947,7 @@
       "noTextures": "No game textures — blocks are shown as colours",
       "noTexturesHint": "Install any Minecraft version from 1.13 up, and the launcher will take the textures from it.",
       "otherTextures": "Textures come from another version",
-      "otherTexturesHint": "This instance runs a version older than 1.13, so the launcher takes block models from the newest installed version.",
+      "otherTexturesHint": "The instance is older than 1.13, so block models come from the newest installed version.",
       "noWebgl": "3D view is not available",
       "noWebglHint": "The graphics card or its driver does not support WebGL 2. The materials list works without it.",
       "failed": "Couldn't build the 3D view",
@@ -4005,7 +4005,7 @@
       "title": "Selection",
       "count_one": "{{count}} chunk",
       "count_other": "{{count}} chunks",
-      "empty": "Drag on the map to select chunks. Shift adds, Alt removes, Ctrl toggles. Hold Space or the right mouse button to pan.",
+      "empty": "Drag on the map to select. Shift adds, Alt removes, Ctrl toggles.",
       "regions": "Regions",
       "size": "On disk",
       "inhabited": "Time nearby",
@@ -4063,7 +4063,7 @@
       "compression": "The chunk data does not decompress: it is damaged.",
       "nbt": "The chunk data is not valid NBT: it is damaged.",
       "position": "The chunk claims different coordinates than its slot. The game will discard it.",
-      "unsupported": "This chunk uses LZ4 or a custom compression the launcher cannot read. It can still be deleted."
+      "unsupported": "The chunk uses LZ4 or custom compression, so it can’t be read. It can still be deleted."
     },
     "filter": {
       "title": "Select by condition",
@@ -4078,7 +4078,7 @@
         "fartherThan": "Far from a point"
       },
       "hints": {
-        "unvisited": "Chunks where players spent at most the given time. Deleting them shrinks the world without losing builds.",
+        "unvisited": "Chunks where players spent no longer than the given time.",
         "incomplete": "Chunks the game generated only partly while loading their neighbours.",
         "problems": "Chunks whose data cannot be read. The game regenerates them anyway.",
         "olderThan": "Chunks last saved before the given number of days.",
@@ -4107,7 +4107,7 @@
     "confirm": {
       "deleteTitle": "Deleting chunks",
       "delete": "{{count}} chunks in {{regions}} regions ({{size}}) will be removed from the region files.",
-      "deleteHint": "Minecraft regenerates them the next time they are loaded. Anything built there is lost, entities and villages included.",
+      "deleteHint": "Minecraft will generate them again. Everything built there is lost, including entities and villages.",
       "resetTitle": "Resetting time nearby",
       "reset": "The inhabited time of {{count}} chunks in {{regions}} regions will be set to zero.",
       "backup": "Create a backup first",
@@ -4148,7 +4148,7 @@
     "restored": "World restored",
     "restoredSafety": "The previous state was saved as a separate backup — you can roll it back.",
     "restoredNoSafety": "World restored, but without a safety copy",
-    "restoredNoSafetyHint": "The previous files could not be archived, so they were kept in the .grubie-restore folder instead of being deleted.",
+    "restoredNoSafetyHint": "The previous files couldn’t be archived and were kept in the .grubie-restore folder.",
     "restoreError": "Couldn't restore the world",
     "restoreConfirmSafety": "Before restoring, the launcher saves the current state as a separate backup.",
     "deleted": "Backup deleted",
@@ -4165,13 +4165,13 @@
     },
     "errors": {
       "worldMissing": "The world folder is missing or has no level.dat.",
-      "worldUnreadable": "Part of the world folder could not be read, so the backup would be incomplete. Close the programs that hold these files and check the folder permissions.",
+      "worldUnreadable": "Some world files can’t be read. Close programs that hold them and check folder permissions.",
       "worldTooLarge": "The world is too large, so backups are not created for it. Copy the world folder manually.",
-      "backupTooLarge": "This backup is too large to restore automatically. Unpack the archive into the saves folder manually.",
+      "backupTooLarge": "This backup is too large to restore. Extract the archive into the saves folder manually.",
       "versionRunning": "Close the game before restoring a world.",
       "backupMissing": "This backup no longer exists on disk.",
       "archiveInvalid": "The backup archive is damaged.",
-      "autoTooLarge": "The world is larger than 4 GB, so automatic backups are skipped to keep the disk from filling up after every session. Create backups manually.",
+      "autoTooLarge": "The world is over 4 GB, so auto backups are off for it. Create backups manually.",
       "notEnoughSpace": "There is not enough free disk space for this. Free up some space and try again.",
       "failed": "Check free disk space and try again."
     },
@@ -4183,7 +4183,7 @@
     "unknownDate": "Date unknown",
     "preservedTitle": "Saved world files",
     "preservedHint": "Left over from a restore without a safety backup. Delete them once you no longer need them.",
-    "preservedDeleteConfirm": "These world files will be deleted. If they hold progress you still need, open the folder and copy it out first.",
+    "preservedDeleteConfirm": "These world files will be deleted. Copy any progress you need from the folder first.",
     "preservedDeleted": "Saved files deleted",
     "restoreConfirmDated": "The world will be replaced by the backup from {{date}}.",
     "coversLastSession": "Newer than your last session — nothing is lost",

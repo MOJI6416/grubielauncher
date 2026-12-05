@@ -2966,7 +2966,7 @@
     },
     "viewer": {
       "title": "Vista 3D do esquema",
-      "controls": "O botão esquerdo gira, o direito move e a roda aproxima. Clique num bloco para encontrá-lo nos materiais.",
+      "controls": "Botão esquerdo gira, direito move, roda aproxima. Clique num bloco para achá-lo nos materiais.",
       "loading": "Lendo o esquema…",
       "building": "Montando o 3D · {{percent}}%",
       "limited": "Esquema grande: camadas {{from}}–{{to}} de {{total}}",
@@ -2974,7 +2974,7 @@
       "noTextures": "Sem texturas do jogo — os blocos aparecem em cores",
       "noTexturesHint": "Instale qualquer versão do Minecraft a partir da 1.13, e o launcher usará as texturas dela.",
       "otherTextures": "Texturas de outra versão",
-      "otherTexturesHint": "Esta instância usa uma versão anterior à 1.13, então o launcher usa os modelos de blocos da versão instalada mais recente.",
+      "otherTexturesHint": "A instância é anterior à 1.13, então os modelos vêm da versão instalada mais recente.",
       "noWebgl": "A vista 3D não está disponível",
       "noWebglHint": "A placa de vídeo ou o driver não suporta WebGL 2. A lista de materiais funciona sem ela.",
       "failed": "Não foi possível montar a vista 3D",
@@ -4045,7 +4045,7 @@
       "count_one": "{{count}} chunk",
       "count_many": "{{count}} chunks",
       "count_other": "{{count}} chunks",
-      "empty": "Arraste no mapa para selecionar chunks. Shift adiciona, Alt remove, Ctrl alterna. Segure Espaço ou o botão direito do mouse para mover.",
+      "empty": "Arraste no mapa para selecionar. Shift adiciona, Alt remove, Ctrl alterna.",
       "regions": "Regiões",
       "size": "No disco",
       "inhabited": "Tempo por perto",
@@ -4105,7 +4105,7 @@
       "compression": "Os dados do chunk não descompactam: estão danificados.",
       "nbt": "Os dados do chunk não são NBT válido: estão danificados.",
       "position": "O chunk diz ter coordenadas diferentes das do seu lugar. O jogo vai descartá-lo.",
-      "unsupported": "Este chunk usa LZ4 ou uma compressão personalizada que o launcher não consegue ler. Mesmo assim, ele pode ser excluído."
+      "unsupported": "O chunk usa LZ4 ou compressão própria e não pode ser lido. Ainda é possível apagá-lo."
     },
     "filter": {
       "title": "Selecionar por condição",
@@ -4120,7 +4120,7 @@
         "fartherThan": "Longe de um ponto"
       },
       "hints": {
-        "unvisited": "Chunks onde os jogadores passaram no máximo o tempo indicado. Excluí-los encolhe o mundo sem perder construções.",
+        "unvisited": "Chunks onde os jogadores ficaram no máximo o tempo indicado.",
         "incomplete": "Chunks que o jogo gerou só em parte enquanto carregava os vizinhos.",
         "problems": "Chunks cujos dados não podem ser lidos. O jogo os gera de novo de qualquer forma.",
         "olderThan": "Chunks salvos pela última vez antes do número de dias indicado.",
@@ -4150,7 +4150,7 @@
     "confirm": {
       "deleteTitle": "Excluindo chunks",
       "delete": "{{count}} chunks em {{regions}} regiões ({{size}}) serão removidos dos arquivos de região.",
-      "deleteHint": "O Minecraft os gera de novo na próxima vez que forem carregados. Tudo o que foi construído ali se perde, inclusive entidades e vilas.",
+      "deleteHint": "O Minecraft vai gerá-los de novo. Tudo o que foi construído ali some, incluindo entidades e vilas.",
       "resetTitle": "Zerando o tempo por perto",
       "reset": "O tempo habitado de {{count}} chunks em {{regions}} regiões será zerado.",
       "backup": "Criar um backup antes",
@@ -4194,7 +4194,7 @@
     "restored": "Mundo restaurado",
     "restoredSafety": "O estado anterior foi salvo como um backup separado — você pode voltar para ele.",
     "restoredNoSafety": "Mundo restaurado, mas sem backup",
-    "restoredNoSafetyHint": "Não foi possível compactar os arquivos anteriores, então eles foram mantidos na pasta .grubie-restore em vez de serem excluídos.",
+    "restoredNoSafetyHint": "Os arquivos anteriores não puderam ser arquivados e ficaram na pasta .grubie-restore.",
     "restoreError": "Não foi possível restaurar o mundo",
     "restoreConfirmSafety": "Antes de restaurar, o launcher salva o estado atual como um backup separado.",
     "deleted": "Backup excluído",
@@ -4211,13 +4211,13 @@
     },
     "errors": {
       "worldMissing": "A pasta do mundo não existe ou não tem level.dat.",
-      "worldUnreadable": "Parte da pasta do mundo não pôde ser lida, então o backup ficaria incompleto. Feche os programas que estão usando esses arquivos e confira as permissões da pasta.",
+      "worldUnreadable": "Alguns arquivos do mundo não podem ser lidos. Feche os programas que os usam e confira as permissões.",
       "worldTooLarge": "O mundo é grande demais, então não são criados backups dele. Copie a pasta do mundo manualmente.",
-      "backupTooLarge": "Este backup é grande demais para restaurar automaticamente. Descompacte o arquivo na pasta saves manualmente.",
+      "backupTooLarge": "O backup é grande demais para restaurar. Extraia o arquivo na pasta saves manualmente.",
       "versionRunning": "Feche o jogo antes de restaurar um mundo.",
       "backupMissing": "Este backup não existe mais no disco.",
       "archiveInvalid": "O arquivo do backup está danificado.",
-      "autoTooLarge": "O mundo tem mais de 4 GB, então os backups automáticos são pulados para o disco não encher depois de cada sessão. Crie backups manualmente.",
+      "autoTooLarge": "O mundo tem mais de 4 GB, então não há backups automáticos. Crie backups manualmente.",
       "notEnoughSpace": "Não há espaço livre suficiente no disco para isso. Libere um pouco de espaço e tente de novo.",
       "failed": "Confira o espaço livre no disco e tente de novo."
     },
@@ -4229,7 +4229,7 @@
     "unknownDate": "Data desconhecida",
     "preservedTitle": "Arquivos de mundo guardados",
     "preservedHint": "Sobraram de uma restauração sem cópia de segurança. Apague-os quando não forem mais úteis.",
-    "preservedDeleteConfirm": "Estes arquivos de mundo serão excluídos. Se tiverem progresso de que você ainda precisa, abra a pasta e copie-o antes.",
+    "preservedDeleteConfirm": "Estes arquivos do mundo serão apagados. Copie antes da pasta o progresso de que precisa.",
     "preservedDeleted": "Arquivos guardados excluídos",
     "restoreConfirmDated": "O mundo será substituído pelo backup de {{date}}.",
     "coversLastSession": "Mais novo que a sua última sessão — nada se perde",

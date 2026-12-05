@@ -2990,7 +2990,7 @@
     },
     "viewer": {
       "title": "Widok 3D schematu",
-      "controls": "Lewy przycisk myszy obraca, prawy przesuwa, kółko przybliża. Kliknij blok, aby znaleźć go w materiałach.",
+      "controls": "Lewy przycisk obraca, prawy przesuwa, kółko przybliża. Kliknij blok, by znaleźć go w materiałach.",
       "loading": "Czytanie schematu…",
       "building": "Budowanie 3D · {{percent}}%",
       "limited": "Duży schemat: warstwy {{from}}–{{to}} z {{total}}",
@@ -2998,7 +2998,7 @@
       "noTextures": "Brak tekstur gry — bloki pokazano kolorami",
       "noTexturesHint": "Zainstaluj dowolną wersję Minecrafta od 1.13, a launcher weźmie z niej tekstury.",
       "otherTextures": "Tekstury z innej wersji",
-      "otherTexturesHint": "Ta instancja używa wersji starszej niż 1.13, więc launcher bierze modele bloków z najnowszej zainstalowanej wersji.",
+      "otherTexturesHint": "Instancja jest starsza niż 1.13, więc modele bloków pochodzą z najnowszej zainstalowanej wersji.",
       "noWebgl": "Widok 3D jest niedostępny",
       "noWebglHint": "Karta graficzna lub jej sterownik nie obsługuje WebGL 2. Lista materiałów działa i bez niego.",
       "failed": "Nie udało się zbudować widoku 3D",
@@ -4082,7 +4082,7 @@
       "count_few": "{{count}} chunki",
       "count_many": "{{count}} chunków",
       "count_other": "{{count}} chunku",
-      "empty": "Przeciągnij po mapie, aby zaznaczyć chunki. Shift dodaje, Alt usuwa, Ctrl przełącza. Przytrzymaj spację lub prawy przycisk myszy, aby przesuwać.",
+      "empty": "Przeciągnij po mapie, aby zaznaczyć. Shift dodaje, Alt usuwa, Ctrl przełącza.",
       "regions": "Regiony",
       "size": "Na dysku",
       "inhabited": "Czas w pobliżu",
@@ -4144,7 +4144,7 @@
       "compression": "Dane chunku nie dają się rozpakować: są uszkodzone.",
       "nbt": "Dane chunku nie są prawidłowym NBT: są uszkodzone.",
       "position": "Chunk podaje inne współrzędne niż jego miejsce. Gra go odrzuci.",
-      "unsupported": "Ten chunk używa LZ4 lub niestandardowej kompresji, której launcher nie potrafi odczytać. Nadal można go usunąć."
+      "unsupported": "Chunk jest skompresowany LZ4 lub nietypowo i nie da się go odczytać. Można go usunąć."
     },
     "filter": {
       "title": "Zaznacz według warunku",
@@ -4159,7 +4159,7 @@
         "fartherThan": "Daleko od punktu"
       },
       "hints": {
-        "unvisited": "Chunki, w których gracze spędzili najwyżej podany czas. Ich usunięcie zmniejsza świat bez utraty budowli.",
+        "unvisited": "Chunki, w których gracze byli nie dłużej niż podany czas.",
         "incomplete": "Chunki, które gra wygenerowała tylko częściowo podczas wczytywania sąsiednich.",
         "problems": "Chunki, których danych nie da się odczytać. Gra i tak wygeneruje je ponownie.",
         "olderThan": "Chunki ostatnio zapisane wcześniej niż podana liczba dni temu.",
@@ -4190,7 +4190,7 @@
     "confirm": {
       "deleteTitle": "Usuwanie chunków",
       "delete": "Chunki ({{count}}) w regionach ({{regions}}), łącznie {{size}}, zostaną usunięte z plików regionów.",
-      "deleteHint": "Minecraft wygeneruje je ponownie przy następnym wczytaniu. Wszystko, co tam zbudowano, przepadnie, łącznie z bytami i wioskami.",
+      "deleteHint": "Minecraft wygeneruje je ponownie. Wszystko zbudowane tam zniknie, łącznie z bytami i wioskami.",
       "resetTitle": "Resetowanie czasu w pobliżu",
       "reset": "Czas przebywania w chunkach ({{count}}) w regionach ({{regions}}) zostanie wyzerowany.",
       "backup": "Najpierw utwórz kopię zapasową",
@@ -4237,7 +4237,7 @@
     "restored": "Przywrócono świat",
     "restoredSafety": "Poprzedni stan zapisano jako osobną kopię zapasową — można do niego wrócić.",
     "restoredNoSafety": "Przywrócono świat, ale bez kopii bezpieczeństwa",
-    "restoredNoSafetyHint": "Nie udało się zarchiwizować poprzednich plików, więc zamiast je usuwać, zachowano je w folderze .grubie-restore.",
+    "restoredNoSafetyHint": "Poprzednich plików nie udało się zarchiwizować, są w folderze .grubie-restore.",
     "restoreError": "Nie udało się przywrócić świata",
     "restoreConfirmSafety": "Przed przywróceniem launcher zapisze obecny stan jako osobną kopię zapasową.",
     "deleted": "Usunięto kopię zapasową",
@@ -4254,13 +4254,13 @@
     },
     "errors": {
       "worldMissing": "Brak folderu świata lub nie ma w nim level.dat.",
-      "worldUnreadable": "Części folderu świata nie udało się odczytać, więc kopia byłaby niepełna. Zamknij programy, które trzymają te pliki, i sprawdź uprawnienia folderu.",
+      "worldUnreadable": "Części plików świata nie da się odczytać. Zamknij programy, które je trzymają, i sprawdź uprawnienia.",
       "worldTooLarge": "Świat jest za duży, więc nie są dla niego tworzone kopie zapasowe. Skopiuj folder świata ręcznie.",
-      "backupTooLarge": "Ta kopia zapasowa jest za duża, aby przywrócić ją automatycznie. Rozpakuj archiwum ręcznie do folderu saves.",
+      "backupTooLarge": "Kopia jest za duża do przywrócenia. Rozpakuj archiwum ręcznie do folderu saves.",
       "versionRunning": "Zamknij grę przed przywróceniem świata.",
       "backupMissing": "Tej kopii zapasowej nie ma już na dysku.",
       "archiveInvalid": "Archiwum kopii zapasowej jest uszkodzone.",
-      "autoTooLarge": "Świat ma ponad 4 GB, więc automatyczne kopie są pomijane, aby dysk nie zapełniał się po każdej sesji. Twórz kopie ręcznie.",
+      "autoTooLarge": "Świat ma ponad 4 GB, więc automatyczne kopie są wyłączone. Twórz kopie ręcznie.",
       "notEnoughSpace": "Brakuje wolnego miejsca na dysku. Zwolnij trochę miejsca i spróbuj ponownie.",
       "failed": "Sprawdź wolne miejsce na dysku i spróbuj ponownie."
     },
@@ -4272,7 +4272,7 @@
     "unknownDate": "Data nieznana",
     "preservedTitle": "Zachowane pliki świata",
     "preservedHint": "Zostały po przywróceniu bez kopii zapasowej. Usuń je, gdy nie będą potrzebne.",
-    "preservedDeleteConfirm": "Te pliki świata zostaną usunięte. Jeśli zawierają potrzebny postęp, najpierw otwórz folder i skopiuj go.",
+    "preservedDeleteConfirm": "Te pliki świata zostaną usunięte. Najpierw skopiuj z folderu potrzebny postęp.",
     "preservedDeleted": "Usunięto zachowane pliki",
     "restoreConfirmDated": "Świat zostanie zastąpiony kopią zapasową z {{date}}.",
     "coversLastSession": "Nowsza niż ostatnia sesja — nic nie przepadnie",

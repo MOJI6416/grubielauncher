@@ -2939,7 +2939,7 @@
     },
     "viewer": {
       "title": "3D-Ansicht des Schematics",
-      "controls": "Linke Maustaste dreht, rechte verschiebt, das Mausrad zoomt. Klicken Sie auf einen Block, um ihn in den Materialien zu finden.",
+      "controls": "Linke Taste dreht, rechte verschiebt, Mausrad zoomt. Klick auf einen Block zeigt ihn in den Materialien.",
       "loading": "Schematic wird gelesen …",
       "building": "3D wird aufgebaut · {{percent}} %",
       "limited": "Großes Schematic: Ebenen {{from}}–{{to}} von {{total}}",
@@ -2947,7 +2947,7 @@
       "noTextures": "Keine Spieltexturen – Blöcke werden als Farben gezeigt",
       "noTexturesHint": "Installieren Sie eine beliebige Minecraft-Version ab 1.13, dann nimmt der Launcher die Texturen daraus.",
       "otherTextures": "Texturen aus einer anderen Version",
-      "otherTexturesHint": "Diese Instanz nutzt eine Version vor 1.13, deshalb nimmt der Launcher die Blockmodelle aus der neuesten installierten Version.",
+      "otherTexturesHint": "Die Instanz ist älter als 1.13, daher stammen Blockmodelle aus der neuesten installierten Version.",
       "noWebgl": "3D-Ansicht nicht verfügbar",
       "noWebglHint": "Die Grafikkarte oder ihr Treiber unterstützt WebGL 2 nicht. Die Materialliste funktioniert auch ohne.",
       "failed": "3D-Ansicht konnte nicht aufgebaut werden",
@@ -4005,7 +4005,7 @@
       "title": "Auswahl",
       "count_one": "{{count}} Chunk",
       "count_other": "{{count}} Chunks",
-      "empty": "Ziehen Sie auf der Karte, um Chunks auszuwählen. Shift fügt hinzu, Alt entfernt, Ctrl schaltet um. Halten Sie die Leertaste oder die rechte Maustaste zum Verschieben.",
+      "empty": "Zum Auswählen über die Karte ziehen. Shift fügt hinzu, Alt entfernt, Strg schaltet um.",
       "regions": "Regionen",
       "size": "Speicherplatz",
       "inhabited": "Aufenthaltszeit",
@@ -4063,7 +4063,7 @@
       "compression": "Die Chunk-Daten lassen sich nicht entpacken: Sie sind beschädigt.",
       "nbt": "Die Chunk-Daten sind kein gültiges NBT: Sie sind beschädigt.",
       "position": "Der Chunk gibt andere Koordinaten an als sein Platz. Das Spiel verwirft ihn.",
-      "unsupported": "Dieser Chunk nutzt LZ4 oder eine eigene Kompression, die der Launcher nicht lesen kann. Löschen lässt er sich trotzdem."
+      "unsupported": "Der Chunk ist mit LZ4 oder unüblich komprimiert und nicht lesbar. Löschen geht trotzdem."
     },
     "filter": {
       "title": "Nach Bedingung auswählen",
@@ -4078,7 +4078,7 @@
         "fartherThan": "Weit von einem Punkt"
       },
       "hints": {
-        "unvisited": "Chunks, in denen Spieler höchstens die angegebene Zeit verbracht haben. Ihr Löschen verkleinert die Welt, ohne Bauten zu verlieren.",
+        "unvisited": "Chunks, in denen Spieler nicht länger als die angegebene Zeit waren.",
         "incomplete": "Chunks, die das Spiel beim Laden ihrer Nachbarn nur teilweise generiert hat.",
         "problems": "Chunks, deren Daten sich nicht lesen lassen. Das Spiel generiert sie ohnehin neu.",
         "olderThan": "Chunks, die zuletzt vor der angegebenen Anzahl von Tagen gespeichert wurden.",
@@ -4107,7 +4107,7 @@
     "confirm": {
       "deleteTitle": "Chunks löschen",
       "delete": "{{count}} Chunks in {{regions}} Regionen ({{size}}) werden aus den Regionsdateien entfernt.",
-      "deleteHint": "Minecraft generiert sie beim nächsten Laden neu. Alles, was dort gebaut wurde, geht verloren, einschließlich Objekten und Dörfern.",
+      "deleteHint": "Minecraft erzeugt sie neu. Alles Gebaute dort geht verloren, auch Wesen und Dörfer.",
       "resetTitle": "Aufenthaltszeit zurücksetzen",
       "reset": "Die Aufenthaltszeit von {{count}} Chunks in {{regions}} Regionen wird auf null gesetzt.",
       "backup": "Zuerst ein Backup erstellen",
@@ -4148,7 +4148,7 @@
     "restored": "Welt wiederhergestellt",
     "restoredSafety": "Der vorherige Zustand wurde als separates Backup gespeichert – Sie können ihn zurückholen.",
     "restoredNoSafety": "Welt wiederhergestellt, aber ohne Sicherheitskopie",
-    "restoredNoSafetyHint": "Die vorherigen Dateien ließen sich nicht archivieren, daher wurden sie im Ordner .grubie-restore aufbewahrt statt gelöscht.",
+    "restoredNoSafetyHint": "Die bisherigen Dateien ließen sich nicht archivieren und liegen im Ordner .grubie-restore.",
     "restoreError": "Welt konnte nicht wiederhergestellt werden",
     "restoreConfirmSafety": "Vor dem Wiederherstellen speichert der Launcher den aktuellen Zustand als separates Backup.",
     "deleted": "Backup gelöscht",
@@ -4165,13 +4165,13 @@
     },
     "errors": {
       "worldMissing": "Der Weltordner fehlt oder enthält keine level.dat.",
-      "worldUnreadable": "Ein Teil des Weltordners ließ sich nicht lesen, daher wäre das Backup unvollständig. Schließen Sie die Programme, die diese Dateien belegen, und prüfen Sie die Ordnerberechtigungen.",
+      "worldUnreadable": "Einige Weltdateien sind nicht lesbar. Programme schließen, die sie belegen, und Ordnerrechte prüfen.",
       "worldTooLarge": "Die Welt ist zu groß, daher werden für sie keine Backups erstellt. Kopieren Sie den Weltordner manuell.",
-      "backupTooLarge": "Dieses Backup ist zu groß für eine automatische Wiederherstellung. Entpacken Sie das Archiv manuell in den Ordner saves.",
+      "backupTooLarge": "Dieses Backup ist zu groß zum Wiederherstellen. Archiv manuell in den Ordner saves entpacken.",
       "versionRunning": "Schließen Sie das Spiel, bevor Sie eine Welt wiederherstellen.",
       "backupMissing": "Dieses Backup existiert nicht mehr auf der Festplatte.",
       "archiveInvalid": "Das Backup-Archiv ist beschädigt.",
-      "autoTooLarge": "Die Welt ist größer als 4 GB, daher werden automatische Backups übersprungen, damit die Festplatte nicht nach jeder Sitzung vollläuft. Erstellen Sie Backups manuell.",
+      "autoTooLarge": "Die Welt ist größer als 4 GB, Auto-Backups sind dafür aus. Backups manuell erstellen.",
       "notEnoughSpace": "Dafür ist nicht genug freier Speicherplatz vorhanden. Geben Sie etwas Platz frei und versuchen Sie es erneut.",
       "failed": "Prüfen Sie den freien Speicherplatz und versuchen Sie es erneut."
     },
@@ -4183,7 +4183,7 @@
     "unknownDate": "Datum unbekannt",
     "preservedTitle": "Gespeicherte Weltdateien",
     "preservedHint": "Übrig nach einer Wiederherstellung ohne Sicherheitskopie. Löschen, wenn nicht mehr nötig.",
-    "preservedDeleteConfirm": "Diese Weltdateien werden gelöscht. Wenn sie noch benötigten Fortschritt enthalten, öffnen Sie vorher den Ordner und kopieren Sie ihn heraus.",
+    "preservedDeleteConfirm": "Diese Weltdateien werden gelöscht. Benötigten Fortschritt vorher aus dem Ordner kopieren.",
     "preservedDeleted": "Gespeicherte Dateien gelöscht",
     "restoreConfirmDated": "Die Welt wird durch das Backup vom {{date}} ersetzt.",
     "coversLastSession": "Neuer als Ihre letzte Sitzung – nichts geht verloren",

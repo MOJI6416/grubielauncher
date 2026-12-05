@@ -2939,7 +2939,7 @@
     },
     "viewer": {
       "title": "Şemanın 3B görünümü",
-      "controls": "Sol fare tuşu döndürür, sağ tuş kaydırır, tekerlek yakınlaştırır. Malzemelerde bulmak için bir bloğa tıklayın.",
+      "controls": "Sol tuş döndürür, sağ kaydırır, tekerlek yakınlaştırır. Bir bloğa tıklayınca malzemelerde bulunur.",
       "loading": "Şema okunuyor…",
       "building": "3B oluşturuluyor · %{{percent}}",
       "limited": "Büyük şema: {{total}} katmandan {{from}}–{{to}} arası",
@@ -2947,7 +2947,7 @@
       "noTextures": "Oyun dokuları yok — bloklar renklerle gösteriliyor",
       "noTexturesHint": "1.13 veya daha yeni herhangi bir Minecraft sürümünü kurun, başlatıcı dokuları oradan alır.",
       "otherTextures": "Dokular başka bir sürümden",
-      "otherTexturesHint": "Bu kurulum 1.13'ten eski bir sürüm kullanıyor, bu yüzden başlatıcı blok modellerini kurulu en yeni sürümden alır.",
+      "otherTexturesHint": "Kurulum 1.13'ten eski, bu yüzden blok modelleri yüklü en yeni sürümden alınır.",
       "noWebgl": "3B görünüm kullanılamıyor",
       "noWebglHint": "Ekran kartı veya sürücüsü WebGL 2 desteklemiyor. Malzeme listesi onsuz da çalışır.",
       "failed": "3B görünüm oluşturulamadı",
@@ -4005,7 +4005,7 @@
       "title": "Seçim",
       "count_one": "{{count}} yığın",
       "count_other": "{{count}} yığın",
-      "empty": "Yığın seçmek için harita üzerinde sürükleyin. Shift ekler, Alt çıkarır, Ctrl değiştirir. Kaydırmak için Boşluk tuşunu veya sağ fare düğmesini basılı tutun.",
+      "empty": "Seçmek için harita üzerinde sürükleyin. Shift ekler, Alt çıkarır, Ctrl değiştirir.",
       "regions": "Bölgeler",
       "size": "Diskte",
       "inhabited": "Yakında geçen süre",
@@ -4063,7 +4063,7 @@
       "compression": "Yığın verileri açılamıyor: hasarlı.",
       "nbt": "Yığın verileri geçerli NBT değil: hasarlı.",
       "position": "Yığın, yuvasından farklı koordinatlar bildiriyor. Oyun onu atacak.",
-      "unsupported": "Bu yığın, başlatıcının okuyamadığı LZ4 veya özel bir sıkıştırma kullanıyor. Yine de silinebilir."
+      "unsupported": "Chunk LZ4 veya özel biçimde sıkıştırılmış, okunamıyor. Yine de silinebilir."
     },
     "filter": {
       "title": "Koşula göre seç",
@@ -4078,7 +4078,7 @@
         "fartherThan": "Bir noktadan uzak"
       },
       "hints": {
-        "unvisited": "Oyuncuların en fazla belirtilen süreyi geçirdiği yığınlar. Onları silmek, yapıları kaybetmeden dünyayı küçültür.",
+        "unvisited": "Oyuncuların belirtilen süreden uzun kalmadığı chunk'lar.",
         "incomplete": "Oyunun komşularını yüklerken yalnızca kısmen oluşturduğu yığınlar.",
         "problems": "Verileri okunamayan yığınlar. Oyun onları zaten yeniden oluşturur.",
         "olderThan": "Belirtilen gün sayısından önce son kez kaydedilen yığınlar.",
@@ -4107,7 +4107,7 @@
     "confirm": {
       "deleteTitle": "Yığınlar siliniyor",
       "delete": "{{regions}} bölgedeki {{count}} yığın ({{size}}) bölge dosyalarından kaldırılacak.",
-      "deleteHint": "Minecraft onları bir sonraki yüklenişlerinde yeniden oluşturur. Orada inşa edilen her şey, varlıklar ve köyler dahil kaybolur.",
+      "deleteHint": "Minecraft onları yeniden oluşturur. Oradaki tüm yapılar, varlıklar ve köyler dahil kaybolur.",
       "resetTitle": "Yakında geçen süre sıfırlanıyor",
       "reset": "{{regions}} bölgedeki {{count}} yığında geçirilen süre sıfırlanacak.",
       "backup": "Önce yedek oluştur",
@@ -4148,7 +4148,7 @@
     "restored": "Dünya geri yüklendi",
     "restoredSafety": "Önceki durum ayrı bir yedek olarak kaydedildi — ona geri dönebilirsiniz.",
     "restoredNoSafety": "Dünya geri yüklendi, ancak güvenlik kopyası olmadan",
-    "restoredNoSafetyHint": "Önceki dosyalar arşivlenemedi, bu yüzden silinmek yerine .grubie-restore klasöründe tutuldu.",
+    "restoredNoSafetyHint": "Önceki dosyalar arşivlenemedi, .grubie-restore klasöründe tutuldu.",
     "restoreError": "Dünya geri yüklenemedi",
     "restoreConfirmSafety": "Başlatıcı, geri yüklemeden önce mevcut durumu ayrı bir yedek olarak kaydeder.",
     "deleted": "Yedek silindi",
@@ -4165,13 +4165,13 @@
     },
     "errors": {
       "worldMissing": "Dünya klasörü eksik veya level.dat içermiyor.",
-      "worldUnreadable": "Dünya klasörünün bir kısmı okunamadı, bu yüzden yedek eksik olurdu. Bu dosyaları tutan programları kapatın ve klasör izinlerini kontrol edin.",
+      "worldUnreadable": "Bazı dünya dosyaları okunamıyor. Onları tutan programları kapatın ve klasör izinlerini kontrol edin.",
       "worldTooLarge": "Dünya çok büyük, bu yüzden onun için yedek oluşturulmuyor. Dünya klasörünü elle kopyalayın.",
-      "backupTooLarge": "Bu yedek otomatik geri yüklemek için çok büyük. Arşivi saves klasörüne elle açın.",
+      "backupTooLarge": "Yedek geri yüklemek için çok büyük. Arşivi saves klasörüne elle çıkarın.",
       "versionRunning": "Bir dünyayı geri yüklemeden önce oyunu kapatın.",
       "backupMissing": "Bu yedek artık diskte yok.",
       "archiveInvalid": "Yedek arşivi hasarlı.",
-      "autoTooLarge": "Dünya 4 GB’tan büyük, bu yüzden diskin her oturumdan sonra dolmaması için otomatik yedekler atlanıyor. Yedekleri elle oluşturun.",
+      "autoTooLarge": "Dünya 4 GB'tan büyük, otomatik yedekler kapalı. Yedekleri elle oluşturun.",
       "notEnoughSpace": "Bunun için diskte yeterli boş alan yok. Biraz yer açıp tekrar deneyin.",
       "failed": "Diskteki boş alanı kontrol edip tekrar deneyin."
     },
@@ -4183,7 +4183,7 @@
     "unknownDate": "Tarih bilinmiyor",
     "preservedTitle": "Saklanan dünya dosyaları",
     "preservedHint": "Güvenlik yedeği olmadan yapılan geri yüklemeden kaldı. Gerekmediğinde silin.",
-    "preservedDeleteConfirm": "Bu dünya dosyaları silinecek. Hâlâ ihtiyaç duyduğunuz bir ilerleme içeriyorsa önce klasörü açıp kopyalayın.",
+    "preservedDeleteConfirm": "Bu dünya dosyaları silinecek. Gereken ilerlemeyi önce klasörden kopyalayın.",
     "preservedDeleted": "Saklanan dosyalar silindi",
     "restoreConfirmDated": "Dünya, {{date}} tarihli yedekle değiştirilecek.",
     "coversLastSession": "Son oturumunuzdan daha yeni — hiçbir şey kaybolmaz",
