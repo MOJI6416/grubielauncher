@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { Loader } from "@/types/Loader";
 import { LoaderIcon } from "@renderer/components/Loaders";
 import { resolveLocalImage } from "@renderer/utilities/localMedia";
+import { toFileUrl } from "@renderer/utilities/exportVersion";
 import { useThumbnail } from "@renderer/features/screenshots/thumbnails";
 import { sortScreenshots } from "./instanceOverview";
 import { useInstanceDataRevision } from "./instanceRevision";
@@ -67,6 +68,19 @@ function useLatestScreenshot(folder: string | undefined): string | null {
   if (!folder) return null;
   if (found?.key === key) return found.path;
   return cached?.path ?? null;
+}
+
+export function useCoverPicture(
+  image: string | null | undefined,
+  folder: string | undefined,
+): string | null {
+  const logo = resolveLocalImage(image);
+  const shot = useLatestScreenshot(logo ? undefined : folder);
+  const shotUrl = useMemo(
+    () => (shot ? resolveLocalImage(toFileUrl(shot)) : null),
+    [shot],
+  );
+  return logo || shotUrl;
 }
 
 function ShotImage({ path, eager }: { path: string; eager?: boolean }) {

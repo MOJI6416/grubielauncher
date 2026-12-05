@@ -2638,8 +2638,7 @@
     "copyShareLink": "Haga clic para copiar el enlace",
     "ownerTooltip": "Dueño: {{nickname}}",
     "ownerUpdatesHint": "Instancia de {{nickname}}, las actualizaciones vienen del autor",
-    "synchronizeDescription": "Descargar del servidor la última versión de la instancia",
-    "syncReplacesFiles": "Sincronizar reemplaza los archivos de la instancia por los publicados: se pierden los cambios locales en configuraciones y mundos.",
+    "syncReplacesFiles": "Se perderán tus cambios en configuraciones y mundos",
     "syncInterrupted": "La sincronización no terminó",
     "syncInterruptedHint": "Algunos archivos de la instancia ya se reemplazaron. Use «Reparar» para que la instancia vuelva a coincidir con su versión publicada.",
     "syncServers": {
@@ -2695,9 +2694,6 @@
       "empty": "Todavía no hay etiquetas",
       "add": "Agregue una etiqueta y presione Enter",
       "remove": "Quitar etiqueta"
-    },
-    "sections": {
-      "publishing": "Publicación y servidor"
     },
     "playAnotherInstance": "Iniciar otra instancia",
     "playAnotherShort": "Iniciar otra",
@@ -2755,8 +2751,6 @@
       "title": "¿Descartar los cambios sin guardar?",
       "body": "La instancia vuelve a su estado guardado. Se descartará: {{kinds}}."
     },
-    "launchProfileLegend": "violeta: sus propios argumentos",
-    "removeLogo": "Quitar logo",
     "repair": "Reparar",
     "repairHint": "Faltan archivos del juego: el launcher los volverá a descargar.",
     "integrityHint": "Vuelve a descargar archivos del juego y mods que faltan o están dañados",
@@ -2769,24 +2763,24 @@
       "installing": "El servidor ya se está instalando: espere a que termine.",
       "offline": "Se necesita conexión a internet para descargar el núcleo del servidor."
     },
-    "launchProfileHint": "Así se ve el inicio con la configuración y los argumentos actuales.",
     "facts": {
       "title": "Detalles",
       "modpack": "Modpack",
       "java": "Java",
       "diskUsage": "En el disco",
-      "launchProfile": "Perfil de inicio",
       "javaNotInstalled": "Java {{major}} aún no está descargado: el launcher lo descargará al iniciar.",
       "javaProblem": {
         "missing": "no encontrada",
         "untrusted": "fuera de la lista del launcher",
         "not_installed": "aún sin descargar"
-      }
+      },
+      "loaderUpdate": "Hay una versión {{version}}",
+      "folder": "Carpeta",
+      "link": "Enlace"
     },
     "screenshots": {
       "title": "Capturas de pantalla",
       "empty": "Todavía no hay capturas",
-      "emptyHint": "Presione F2 en el juego: las capturas aparecerán aquí.",
       "copy": "Copiar imagen",
       "showInFolder": "Mostrar en la carpeta",
       "openExternal": "Abrir en el visor del sistema",
@@ -2802,14 +2796,7 @@
     "readOnlyHint": "Esta instancia es de otro jugador: puede jugarla y renombrarla, pero no cambiar su contenido.",
     "chip": {
       "offline": "Sin conexión",
-      "installing": "Instalando",
       "readOnly": "Solo lectura"
-    },
-    "activity": {
-      "title": "Por dónde empezar",
-      "contentHint": "Mods, paquetes de recursos, shaders y paquetes de datos",
-      "serversHint": "Agregue un servidor: aparecerá en el juego",
-      "settingsHint": "Memoria y argumentos de inicio de esta instancia"
     },
     "notes": {
       "title": "Notas",
@@ -2876,7 +2863,6 @@
     },
     "updateLoader": "Actualizar la versión del cargador",
     "legacyLoaders": "Para versiones antiguas",
-    "launchProfileDropped": "No se pasará al iniciar",
     "savedInline": "Cambios guardados",
     "viewLabel": "Vista",
     "emptyNoAccount": "Primero agregue una cuenta.",
@@ -2893,7 +2879,28 @@
       "saveAndPlay": "Guardar y jugar"
     },
     "renamed": "Instancia renombrada a «{{name}}»",
-    "renameApply": "Renombrar"
+    "renameApply": "Renombrar",
+    "overview": {
+      "attention": "Requiere atención",
+      "details": "Detalles",
+      "modpackUpdate": "Actualización del modpack: {{from}} → {{to}}",
+      "loaderUpdate": "Actualización de {{loader}}: {{from}} → {{to}}",
+      "modUpdates_one": "{{count}} mod se puede actualizar",
+      "modUpdates_many": "{{count}} mods se pueden actualizar",
+      "modUpdates_other": "{{count}} mods se pueden actualizar",
+      "show": "Mostrar",
+      "continue": "Continuar",
+      "continueEmpty": "Los mundos y servidores aparecerán aquí al jugar",
+      "online": "{{players}} en línea",
+      "quickUnsupportedServer": "Esta versión del juego no puede entrar a un servidor directamente",
+      "open": "Abrir",
+      "join": "Entrar",
+      "activity": "Últimos {{days}} días",
+      "allStatistics": "Todas las estadísticas"
+    },
+    "meta": {
+      "memory": "{{value}} GB de RAM"
+    }
   },
   "port": {
     "title": "Pasar «{{name}}» a otra versión",
@@ -3283,21 +3290,14 @@
     "unavailableHint": "Necesita una cuenta en línea y una conexión activa con los servicios de Grubie Launcher."
   },
   "arguments": {
-    "title": "Argumentos de inicio",
-    "subtitle": "Se agregan a la memoria y los flags de la configuración",
-    "notSavedHint": "Los argumentos de inicio no están guardados. Si cierra la ventana, se descartarán.",
     "jvm": "Argumentos de la JVM",
     "game": "Argumentos del juego",
-    "alert": "Cambiar los argumentos puede hacer que el juego falle",
     "presets": "Plantillas:",
     "catalogTitle": "Flags más usados",
     "readOnly": "Estos argumentos los define el autor de la instancia",
     "rawMode": "Modo texto",
     "addPlaceholder": "Agregue un flag y presione Enter",
     "empty": "No hay argumentos",
-    "preview": "Comando final",
-    "previewNoteJvm": "La memoria y el recolector de basura vienen de la configuración",
-    "previewNoteGame": "El launcher completa el inicio de sesión, el UUID y las rutas",
     "fromSettings": "De la configuración:",
     "fromInstance": "De la instancia:",
     "optimizedOff": "recolector de basura estándar",
@@ -5737,9 +5737,9 @@
       "modpack": "Modpack",
       "content": "Contenido",
       "worlds": "Mundos",
-      "servers": "Lista de servidores",
+      "servers": "Servidores",
       "settings": "Configuración",
-      "server": "Servidor de la instancia",
+      "server": "Servidor",
       "logs": "Registros",
       "statistics": "Estadísticas",
       "configs": "Configs",
@@ -5766,10 +5766,8 @@
       "newer": "Más reciente que el recomendado (Java {{major}}): suele funcionar",
       "legacyRisk": "Esta versión espera Java 8: con mods puede que no inicie",
       "tooOld": "Necesita Java {{major}} o posterior: con este no iniciará",
-      "missing": "Este Java ya no se encuentra: elija otro",
-      "manual": "manual"
+      "missing": "Este Java ya no se encuentra: elija otro"
     },
-    "resetToGlobal": "Volver al valor del launcher",
     "groups": {
       "performance": "Memoria y rendimiento",
       "compatibility": "Java y gráficos",
@@ -6035,7 +6033,6 @@
     "downloadFailedHint": "La nueva versión no se descargó desde {{site}}. Revise su conexión y vuelva a intentarlo.",
     "downloadsCount": "Descargas: {{value}}",
     "upToDate": "Tiene la última versión del modpack.",
-    "updateAvailable": "{{title}}: está disponible la versión {{version}}",
     "updateTo": "Actualizar a {{version}}",
     "switchTo": "Cambiar a {{version}}",
     "newInstance": "Nueva instancia con {{version}}",

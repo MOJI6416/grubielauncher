@@ -77,14 +77,6 @@ export interface InstanceActionContext {
   screen?: InstanceScreenTools;
 }
 
-export const OVERVIEW_TILE_IDS = [
-  "folder",
-  "integrity",
-  "export",
-  "shortcut",
-  "play-as",
-] as const;
-
 export async function createDesktopShortcut(
   instance: Version,
   t: TFunction,

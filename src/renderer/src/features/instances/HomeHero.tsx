@@ -221,7 +221,9 @@ export function HomeHero({
         {ownerMark && (
           <OwnerMark
             nickname={ownerMark.nickname}
+            type={ownerMark.type}
             image={ownerMark.image}
+            size={24}
             hint={
               instance.version.downloadedVersion
                 ? t("versions.ownerUpdatesHint", {
@@ -229,7 +231,7 @@ export function HomeHero({
                   })
                 : undefined
             }
-            className="absolute -right-1.5 -bottom-1.5 size-6 ring-surface-2"
+            className="absolute -right-1.5 -bottom-1.5"
           />
         )}
       </div>

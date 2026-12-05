@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildInstanceTabs, fitTabs, resolveActiveTab } from "./instanceTabs";
+import {
+  buildInstanceTabs,
+  resolveActiveTab,
+  splitInstanceTabs,
+} from "./instanceTabs";
 
 const base = {
   contentCount: 0,
@@ -18,32 +22,33 @@ describe("buildInstanceTabs", () => {
       "content",
       "worlds",
       "settings",
-      "arguments",
       "logs",
     ]);
   });
 
-  it("keeps logs last so launch history stays reachable", () => {
+  it("has no arguments tab, arguments live inside settings", () => {
     const tabs = buildInstanceTabs({
       ...base,
       hasConfigs: true,
       hasStatistics: true,
       hasServerManager: true,
       hasOwnServer: true,
+      hasModpack: true,
+      hasBisect: true,
     });
 
-    expect(tabs.at(-1)?.id).toBe("logs");
     expect(tabs.map((tab) => tab.id)).toEqual([
       "overview",
       "content",
       "worlds",
       "servers",
+      "settings",
+      "modpack",
       "server",
       "configs",
-      "settings",
-      "arguments",
       "statistics",
       "logs",
+      "bisect",
     ]);
   });
 
@@ -59,19 +64,14 @@ describe("buildInstanceTabs", () => {
     expect(tabs.map((tab) => tab.id)).toContain("server");
   });
 
-  it("shows the modpack tab next to the overview for linked packs", () => {
+  it("marks the modpack tab when an update is out", () => {
     const tabs = buildInstanceTabs({
       ...base,
       hasModpack: true,
       hasModpackUpdate: true,
     });
 
-    expect(tabs.map((tab) => tab.id).slice(0, 3)).toEqual([
-      "overview",
-      "modpack",
-      "content",
-    ]);
-    expect(tabs[1].alert).toBe(true);
+    expect(tabs.find((tab) => tab.id === "modpack")?.alert).toBe(true);
   });
 
   it("carries counters for content, worlds and servers", () => {
@@ -94,17 +94,37 @@ describe("buildInstanceTabs", () => {
     expect(tabs.some((tab) => tab.id === "servers")).toBe(false);
   });
 
-  it("marks settings when they hold unsaved changes", () => {
-    const tabs = buildInstanceTabs({ ...base, hasUnsavedSettings: true });
-    expect(tabs.find((tab) => tab.id === "settings")?.alert).toBe(true);
-    expect(tabs.find((tab) => tab.id === "arguments")?.alert).toBe(false);
-    expect(tabs.find((tab) => tab.id === "content")?.alert).toBeUndefined();
-  });
+  it("marks settings for unsaved settings or arguments", () => {
+    const settings = buildInstanceTabs({ ...base, hasUnsavedSettings: true });
+    expect(settings.find((tab) => tab.id === "settings")?.alert).toBe(true);
+    expect(settings.find((tab) => tab.id === "content")?.alert).toBeUndefined();
 
-  it("marks arguments on their own tab", () => {
-    const tabs = buildInstanceTabs({ ...base, hasUnsavedArguments: true });
-    expect(tabs.find((tab) => tab.id === "arguments")?.alert).toBe(true);
-    expect(tabs.find((tab) => tab.id === "settings")?.alert).toBe(false);
+    const args = buildInstanceTabs({ ...base, hasUnsavedArguments: true });
+    expect(args.find((tab) => tab.id === "settings")?.alert).toBe(true);
+  });
+});
+
+describe("splitInstanceTabs", () => {
+  it("keeps five tabs on the bar and the rest under More", () => {
+    const { primary, more } = splitInstanceTabs(
+      buildInstanceTabs({
+        ...base,
+        hasServerManager: true,
+        hasStatistics: true,
+        hasModpack: true,
+        hasModpackUpdate: true,
+      }),
+    );
+
+    expect(primary.map((tab) => tab.id)).toEqual([
+      "overview",
+      "content",
+      "worlds",
+      "servers",
+      "settings",
+    ]);
+    expect(more.map((tab) => tab.id)).toEqual(["modpack", "statistics", "logs"]);
+    expect(more.some((tab) => tab.alert)).toBe(true);
   });
 });
 
@@ -119,29 +139,15 @@ describe("resolveActiveTab", () => {
     expect(resolveActiveTab(tabs, "statistics")).toBe("statistics");
   });
 
+  it("opens settings for the old arguments tab", () => {
+    expect(resolveActiveTab(buildInstanceTabs(base), "arguments")).toBe(
+      "settings",
+    );
+  });
+
   it("falls back to overview without a request", () => {
     expect(resolveActiveTab(buildInstanceTabs(base), undefined)).toBe(
       "overview",
     );
-  });
-});
-
-describe("fitTabs", () => {
-  const widths = [80, 90, 100, 70, 110, 120];
-
-  it("shows every tab when they all fit, without the more button", () => {
-    expect(fitTabs(widths, 0, 570, 60)).toEqual([0, 1, 2, 3, 4, 5]);
-  });
-
-  it("keeps the leading tabs that fit next to the more button", () => {
-    expect(fitTabs(widths, 1, 400, 60)).toEqual([0, 1, 2, 3]);
-  });
-
-  it("keeps the open tab on the bar when it would overflow", () => {
-    expect(fitTabs(widths, 5, 400, 60)).toEqual([0, 1, 5]);
-  });
-
-  it("shows only the open tab when nothing else fits", () => {
-    expect(fitTabs(widths, 4, 150, 60)).toEqual([4]);
   });
 });

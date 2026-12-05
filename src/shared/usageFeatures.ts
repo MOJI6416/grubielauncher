@@ -268,6 +268,10 @@ export const USAGE_FEATURES = [
   "home.continue",
   "home.newInstance",
   "home.newInstanceMenu",
+  "instance.moreMenu",
+  "instance.continue",
+  "manage.share",
+  "manage.rename",
 ] as const;
 
 export type UsageFeature = (typeof USAGE_FEATURES)[number];

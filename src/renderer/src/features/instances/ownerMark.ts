@@ -4,6 +4,7 @@ import { isOwner, parseVersionOwner } from "@renderer/utilities/versionPure";
 
 export interface OwnerMarkInfo {
   nickname: string;
+  type?: string;
   image?: string;
 }
 
@@ -29,5 +30,5 @@ export function resolveOwnerMark(
     (entry) => entry.type === owner.type && entry.nickname === owner.nickname,
   );
 
-  return { nickname: owner.nickname, image: known?.image };
+  return { nickname: owner.nickname, type: owner.type, image: known?.image };
 }

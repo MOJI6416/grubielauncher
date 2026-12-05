@@ -2660,8 +2660,7 @@
     "copyShareLink": "Kliknij, aby skopiować link",
     "ownerTooltip": "Właściciel: {{nickname}}",
     "ownerUpdatesHint": "Instancja {{nickname}}, aktualizacje przychodzą od autora",
-    "synchronizeDescription": "Pobierz najnowszą wersję instancji z serwera",
-    "syncReplacesFiles": "Synchronizacja zastępuje pliki instancji opublikowanymi — lokalne zmiany w konfiguracjach i światach przepadną.",
+    "syncReplacesFiles": "Twoje zmiany w konfiguracjach i światach przepadną",
     "syncInterrupted": "Synchronizacja nie została ukończona",
     "syncInterruptedHint": "Część plików instancji została już zastąpiona. Uruchom „Napraw”, aby przywrócić zgodność instancji z jej wersją.",
     "syncServers": {
@@ -2717,9 +2716,6 @@
       "empty": "Brak tagów",
       "add": "Dodaj tag i naciśnij Enter",
       "remove": "Usuń tag"
-    },
-    "sections": {
-      "publishing": "Publikacja i serwer"
     },
     "playAnotherInstance": "Uruchom inną instancję",
     "playAnotherShort": "Uruchom inną",
@@ -2777,8 +2773,6 @@
       "title": "Odrzucić niezapisane zmiany?",
       "body": "Instancja wróci do zapisanego stanu. Zostanie odrzucone: {{kinds}}."
     },
-    "launchProfileLegend": "fioletowe — własne argumenty",
-    "removeLogo": "Usuń logo",
     "repair": "Napraw",
     "repairHint": "Brakuje plików gry — launcher pobierze je ponownie.",
     "integrityHint": "Pobiera ponownie brakujące i uszkodzone pliki gry i modów",
@@ -2791,24 +2785,24 @@
       "installing": "Serwer jest już instalowany — poczekaj na zakończenie.",
       "offline": "Do pobrania rdzenia serwera potrzebne jest połączenie z internetem."
     },
-    "launchProfileHint": "Tak wygląda uruchomienie przy obecnych ustawieniach i argumentach.",
     "facts": {
       "title": "Szczegóły",
       "modpack": "Modpack",
       "java": "Java",
       "diskUsage": "Na dysku",
-      "launchProfile": "Profil uruchomienia",
       "javaNotInstalled": "Java {{major}} nie jest jeszcze pobrana — launcher pobierze ją przy uruchomieniu.",
       "javaProblem": {
         "missing": "nie znaleziono",
         "untrusted": "spoza listy launchera",
         "not_installed": "jeszcze nie pobrana"
-      }
+      },
+      "loaderUpdate": "Dostępna jest wersja {{version}}",
+      "folder": "Folder",
+      "link": "Link"
     },
     "screenshots": {
       "title": "Zrzuty ekranu",
       "empty": "Brak zrzutów ekranu",
-      "emptyHint": "Naciśnij F2 w grze — zrzuty pojawią się tutaj.",
       "copy": "Kopiuj obraz",
       "showInFolder": "Pokaż w folderze",
       "openExternal": "Otwórz w przeglądarce systemowej",
@@ -2824,14 +2818,7 @@
     "readOnlyHint": "Ta instancja należy do innego gracza: można w nią grać i zmienić jej nazwę, ale nie zawartość.",
     "chip": {
       "offline": "Offline",
-      "installing": "Instalowanie",
       "readOnly": "Tylko odczyt"
-    },
-    "activity": {
-      "title": "Od czego zacząć",
-      "contentHint": "Mody, paczki zasobów, shadery i paczki danych",
-      "serversHint": "Dodaj serwer — pojawi się w grze",
-      "settingsHint": "Pamięć i argumenty uruchamiania tej instancji"
     },
     "notes": {
       "title": "Notatki",
@@ -2898,7 +2885,6 @@
     },
     "updateLoader": "Aktualizuj wersję loadera",
     "legacyLoaders": "Dla starych wersji",
-    "launchProfileDropped": "Nie zostanie przekazane przy uruchomieniu",
     "savedInline": "Zapisano zmiany",
     "viewLabel": "Widok",
     "emptyNoAccount": "Najpierw dodaj konto.",
@@ -2915,7 +2901,29 @@
       "saveAndPlay": "Zapisz i graj"
     },
     "renamed": "Zmieniono nazwę instancji na „{{name}}”",
-    "renameApply": "Zmień nazwę"
+    "renameApply": "Zmień nazwę",
+    "overview": {
+      "attention": "Wymaga uwagi",
+      "details": "Szczegóły",
+      "modpackUpdate": "Aktualizacja modpacka: {{from}} → {{to}}",
+      "loaderUpdate": "Aktualizacja {{loader}}: {{from}} → {{to}}",
+      "modUpdates_one": "{{count}} mod można zaktualizować",
+      "modUpdates_few": "{{count}} mody można zaktualizować",
+      "modUpdates_many": "{{count}} modów można zaktualizować",
+      "modUpdates_other": "{{count}} moda można zaktualizować",
+      "show": "Pokaż",
+      "continue": "Kontynuuj",
+      "continueEmpty": "Światy i serwery pojawią się tu po grze",
+      "online": "{{players}} online",
+      "quickUnsupportedServer": "Ta wersja gry nie może dołączyć do serwera bezpośrednio",
+      "open": "Otwórz",
+      "join": "Dołącz",
+      "activity": "Ostatnie {{days}} dni",
+      "allStatistics": "Wszystkie statystyki"
+    },
+    "meta": {
+      "memory": "{{value}} GB RAM"
+    }
   },
   "port": {
     "title": "Przenoszenie „{{name}}”",
@@ -3311,21 +3319,14 @@
     "unavailableHint": "Wymaga konta online i aktywnego połączenia z usługami Grubie Launcher."
   },
   "arguments": {
-    "title": "Argumenty uruchamiania",
-    "subtitle": "Dodawane do pamięci i flag z ustawień",
-    "notSavedHint": "Argumenty uruchamiania nie są zapisane. Zamknięcie okna je odrzuci.",
     "jvm": "Argumenty JVM",
     "game": "Argumenty gry",
-    "alert": "Zmiana argumentów może zakłócić działanie gry",
     "presets": "Szablony:",
     "catalogTitle": "Często używane flagi",
     "readOnly": "Te argumenty ustala autor instancji",
     "rawMode": "Tryb tekstowy",
     "addPlaceholder": "Dodaj flagę i naciśnij Enter",
     "empty": "Nie ustawiono argumentów",
-    "preview": "Wynikowe polecenie",
-    "previewNoteJvm": "Pamięć i odśmiecacz pamięci pochodzą z ustawień",
-    "previewNoteGame": "Login, UUID i ścieżki uzupełnia launcher",
     "fromSettings": "Z ustawień:",
     "fromInstance": "Z instancji:",
     "optimizedOff": "standardowy odśmiecacz pamięci",
@@ -5785,9 +5786,9 @@
       "modpack": "Modpack",
       "content": "Zawartość",
       "worlds": "Światy",
-      "servers": "Lista serwerów",
+      "servers": "Serwery",
       "settings": "Ustawienia",
-      "server": "Serwer instancji",
+      "server": "Serwer",
       "logs": "Logi",
       "statistics": "Statystyki",
       "configs": "Konfiguracje",
@@ -5814,10 +5815,8 @@
       "newer": "Nowsza niż zalecana (Java {{major}}) — zwykle działa",
       "legacyRisk": "Ta wersja oczekuje Javy 8 — z modami może się nie uruchomić",
       "tooOld": "Wymaga Javy {{major}} lub nowszej — z tą się nie uruchomi",
-      "missing": "Tej Javy już nie ma — wybierz inną",
-      "manual": "ręcznie"
+      "missing": "Tej Javy już nie ma — wybierz inną"
     },
-    "resetToGlobal": "Przywróć wartość launchera",
     "groups": {
       "performance": "Pamięć i wydajność",
       "compatibility": "Java i grafika",
@@ -6093,7 +6092,6 @@
     "downloadFailedHint": "Nowa wersja nie pobrała się z {{site}}. Sprawdź połączenie i spróbuj ponownie.",
     "downloadsCount": "Pobrania: {{value}}",
     "upToDate": "Masz najnowszą wersję modpacka.",
-    "updateAvailable": "{{title}}: dostępna jest wersja {{version}}",
     "updateTo": "Aktualizuj do {{version}}",
     "switchTo": "Przełącz na {{version}}",
     "newInstance": "Nowa instancja z {{version}}",

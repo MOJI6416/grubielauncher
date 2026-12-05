@@ -2,10 +2,11 @@ import { DragEvent, ReactNode } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { CopyPlus, Play } from "@/components/icons";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Version } from "@renderer/classes/Version";
+import type { AccountType } from "@/types/Account";
+import { AccountHead } from "@renderer/features/accounts/AccountHead";
 import { Hint } from "@renderer/components/Hint";
 import { getLoaderInfo } from "@renderer/components/Loaders";
 import { formatRelative } from "@renderer/utilities/date";
@@ -45,27 +46,34 @@ export interface InstanceCardProps {
 
 export function OwnerMark({
   nickname,
+  type,
   image,
   hint,
+  size = 16,
   className,
 }: {
   nickname: string;
+  type?: string;
   image?: string;
   hint?: string;
+  size?: number;
   className?: string;
 }) {
   const { t } = useTranslation();
 
   return (
     <Hint content={hint ?? t("versions.ownerTooltip", { nickname })}>
-      <Avatar
-        className={cn("size-4 bg-surface-3 ring-2 ring-surface-2", className)}
-      >
-        {image && <AvatarImage src={image} alt={nickname} />}
-        <AvatarFallback className="text-4xs">
-          {nickname.slice(0, 2).toUpperCase()}
-        </AvatarFallback>
-      </Avatar>
+      <span className={cn("shrink-0", className)}>
+        <AccountHead
+          account={{
+            type: (type ?? "plain") as AccountType,
+            nickname,
+            headUrl: image ?? null,
+          }}
+          size={size}
+          className="rounded-md ring-2 ring-surface-2"
+        />
+      </span>
     </Hint>
   );
 }
