@@ -143,7 +143,7 @@ export function ModSetPicker({
       </div>
 
       {status && (
-        <p className="px-2.5 pb-2 text-2xs leading-snug text-muted-foreground">
+        <p className="px-2.5 pb-2 text-xs text-muted-foreground">
           {status}
         </p>
       )}

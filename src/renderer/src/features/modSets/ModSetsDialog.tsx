@@ -10,7 +10,6 @@ import {
   Star,
   Trash2,
 } from "@/components/icons";
-import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Hint } from "@renderer/components/Hint";
 import {
@@ -24,6 +23,7 @@ import type { ILocalProject } from "@/types/ModManager";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -117,10 +117,7 @@ function ImportCollectionView({
   return (
     <>
       <DialogHeader className="min-w-0">
-        <DialogTitle className="flex min-w-0 items-center gap-2">
-          <Download className="size-5 shrink-0" />
-          <span className="truncate">{t("modSets.importTitle")}</span>
-        </DialogTitle>
+        <DialogTitle>{t("modSets.importTitle")}</DialogTitle>
         <DialogDescription>{t("modSets.importDescription")}</DialogDescription>
       </DialogHeader>
 
@@ -196,12 +193,7 @@ function SaveSetView({
   return (
     <>
       <DialogHeader className="min-w-0">
-        <DialogTitle className="flex min-w-0 items-center gap-2">
-          <Layers className="size-5 shrink-0" />
-          <Hint content={t("modSets.saveTitle")} variant="text" truncatedOnly>
-            <span className="truncate">{t("modSets.saveTitle")}</span>
-          </Hint>
-        </DialogTitle>
+        <DialogTitle>{t("modSets.saveTitle")}</DialogTitle>
         <DialogDescription>{t("modSets.saveDescription")}</DialogDescription>
       </DialogHeader>
 
@@ -326,29 +318,22 @@ function ApplySetView({
   return (
     <>
       <DialogHeader className="min-w-0">
-        <DialogTitle className="flex min-w-0 items-center gap-2">
-          <Layers className="size-5 shrink-0" />
-          <Hint content={t("modSets.applyTitle")} variant="text" truncatedOnly>
-            <span className="truncate">{t("modSets.applyTitle")}</span>
-          </Hint>
-        </DialogTitle>
+        <DialogTitle>{t("modSets.applyTitle")}</DialogTitle>
         <DialogDescription>
           {t("modSets.applyDescription", { target: targetLabel })}
         </DialogDescription>
       </DialogHeader>
 
-      <div className="flex min-w-0 flex-col gap-3">
+      <DialogBody className="flex min-w-0 flex-col gap-3">
         {!sets ? (
           <div className="flex flex-col gap-1">
             <Skeleton className="h-9 w-full rounded-lg" />
             <Skeleton className="h-9 w-full rounded-lg" />
           </div>
         ) : sets.length === 0 ? (
-          <Empty className="gap-2 rounded-lg border border-dashed border-border p-4">
-            <EmptyDescription className="text-xs">
-              {t("modSets.empty")}
-            </EmptyDescription>
-          </Empty>
+          <p className="py-4 text-center text-body text-muted-foreground">
+            {t("modSets.empty")}
+          </p>
         ) : (
           <div
             role="listbox"
@@ -385,7 +370,7 @@ function ApplySetView({
                         "flex h-9 min-w-0 flex-1 items-center gap-2 rounded-lg px-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                         set.id === selectedId
                           ? "bg-row-selected"
-                          : "hover:bg-row-hover",
+                          : "bg-surface-2 hover:bg-surface-3",
                       )}
                     >
                       {isFavoritesSet(set) ? (
@@ -400,11 +385,11 @@ function ApplySetView({
                         variant="text"
                         truncatedOnly
                       >
-                        <span className="min-w-0 flex-1 truncate text-sm">
+                        <span className="min-w-0 flex-1 truncate text-body">
                           {isFavoritesSet(set) ? t("modSets.favorites") : set.name}
                         </span>
                       </Hint>
-                      <span className="shrink-0 font-mono text-xs whitespace-nowrap text-faint tabular-nums">
+                      <span className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
                         {t("modSets.items", { count: set.items.length })}
                       </span>
                     </button>
@@ -412,11 +397,11 @@ function ApplySetView({
                       <Button
                         size="icon"
                         variant="ghost"
-                        className="size-9 text-faint hover:bg-destructive/15 hover:text-destructive"
+                        className="text-faint hover:bg-destructive/15 hover:text-destructive"
                         aria-label={t("modSets.delete")}
                         onClick={() => void remove(set.id)}
                       >
-                        <Trash2 className="size-4" />
+                        <Trash2 />
                       </Button>
                     </Hint>
                   </div>
@@ -427,13 +412,13 @@ function ApplySetView({
         )}
 
         {isResolving ? (
-          <p className="flex items-center gap-2 rounded-lg border border-border bg-surface-1 px-3 py-2 text-xs text-muted-foreground">
-            <Loader2 className="size-3.5 animate-spin" />
+          <p className="flex items-center gap-2 text-body text-muted-foreground">
+            <Loader2 className="size-4 shrink-0 animate-spin" />
             {t("port.checking", { target: targetLabel })}
           </p>
         ) : failed ? (
-          <p className="flex items-center gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
-            <CircleAlert className="size-3.5 shrink-0" />
+          <p className="flex items-center gap-2 text-body text-destructive">
+            <CircleAlert className="size-4 shrink-0" />
             {t("port.checkFailed")}
           </p>
         ) : items ? (
@@ -444,7 +429,7 @@ function ApplySetView({
             groupsKey="modSets.groups"
           />
         ) : null}
-      </div>
+      </DialogBody>
 
       <DialogFooter>
         <Button variant="outline" onClick={onClose}>
@@ -482,7 +467,10 @@ export function ModSetsDialog({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent
+        framed={view.kind === "apply"}
+        className="sm:max-w-lg"
+      >
         {view.kind === "save" ? (
           <SaveSetView
             mods={view.mods}

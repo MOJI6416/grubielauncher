@@ -11,6 +11,7 @@ import { ArrowRight, CircleAlert, FileBox } from "@/components/icons";
 import { ILocalIdentifyMatch, Provider } from "@/types/ModManager";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -74,36 +75,40 @@ export function IdentifyLocalDialog({
 
   return (
     <Dialog open onOpenChange={(open) => (open ? undefined : onClose())}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent framed className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{t("modManager.identifyTitle")}</DialogTitle>
           <DialogDescription>{t("modManager.identifyHint")}</DialogDescription>
         </DialogHeader>
 
-        <div className="flex h-7 items-center gap-2">
-          <Button
-            size="sm"
-            variant="ghost"
-            className="h-7 px-2 text-xs"
-            onClick={() =>
-              setSelected(
+        <DialogBody className="flex max-h-[24rem] flex-col gap-2">
+          <div className="flex h-7 shrink-0 items-center gap-2">
+            <Button
+              size="xs"
+              variant="ghost"
+              className="-ml-2"
+              onClick={() =>
+                setSelected(
+                  allSelected
+                    ? new Set()
+                    : new Set(report.matches.map((match) => match.key)),
+                )
+              }
+            >
+              {t(
                 allSelected
-                  ? new Set()
-                  : new Set(report.matches.map((match) => match.key)),
-              )
-            }
-          >
-            {t(allSelected ? "modManager.clearSelection" : "modManager.selectAll")}
-          </Button>
-          <span className="ml-auto font-mono text-xs tabular-nums text-faint">
-            {t("modManager.identifyFound", {
-              found: report.matches.length,
-              total: report.total,
-            })}
-          </span>
-        </div>
+                  ? "modManager.clearSelection"
+                  : "modManager.selectAll",
+              )}
+            </Button>
+            <span className="ml-auto text-xs tabular-nums text-faint">
+              {t("modManager.identifyFound", {
+                found: report.matches.length,
+                total: report.total,
+              })}
+            </span>
+          </div>
 
-        <div className="-mx-1 max-h-[19rem] min-h-0 overflow-y-auto px-1">
           <div className="flex flex-col gap-1">
             {report.matches.map((match) => {
               const isSelected = selected.has(match.key);
@@ -118,7 +123,7 @@ export function IdentifyLocalDialog({
                   onClick={(event) =>
                     toggle(match.key, readSelectionGesture(event, true))
                   }
-                  className="flex h-14 w-full min-w-0 items-center gap-2.5 rounded-lg bg-surface-2 px-2.5 text-left transition-colors hover:bg-surface-3"
+                  className="flex h-13 w-full min-w-0 items-center gap-3 rounded-xl bg-surface-2 px-2.5 text-left transition-colors hover:bg-surface-3 aria-pressed:bg-row-selected"
                 >
                   <Checkbox
                     checked={isSelected}
@@ -126,7 +131,7 @@ export function IdentifyLocalDialog({
                     className="pointer-events-none shrink-0"
                   />
 
-                  <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-surface-1 text-faint">
+                  <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-3 text-faint">
                     <ProjectIcon
                       src={match.project.iconUrl}
                       size={36}
@@ -136,22 +141,35 @@ export function IdentifyLocalDialog({
 
                   <div className="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
                     <div className="flex min-w-0 items-center gap-1.5">
-                      <ContentProviderIcon provider={match.provider} className="size-3 text-faint" />
-                      <Hint content={match.project.title} variant="text" truncatedOnly>
-                        <span className="truncate text-sm leading-4 text-foreground">
+                      <ContentProviderIcon
+                        provider={match.provider}
+                        className="size-3.5 shrink-0 text-faint"
+                      />
+                      <Hint
+                        content={match.project.title}
+                        variant="text"
+                        truncatedOnly
+                      >
+                        <span className="truncate text-sm font-semibold text-foreground">
                           {match.project.title}
                         </span>
                       </Hint>
-                      <Hint content={match.version.versionNumber || match.version.name} variant="text" truncatedOnly>
-                        <span className="shrink-0 truncate font-mono text-2xs text-faint">
+                      <Hint
+                        content={
+                          match.version.versionNumber || match.version.name
+                        }
+                        variant="text"
+                        truncatedOnly
+                      >
+                        <span className="shrink-0 truncate text-xs text-faint">
                           {match.version.versionNumber || match.version.name}
                         </span>
                       </Hint>
                     </div>
                     <Hint content={fileName} variant="text" truncatedOnly>
-                      <span className="flex min-w-0 items-center gap-1 text-xs leading-4 text-faint">
-                        <ArrowRight className="size-3 shrink-0" />
-                        <span className="truncate">{fileName}</span>
+                      <span className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
+                        <ArrowRight className="size-3.5 shrink-0 text-faint" />
+                        <span className="truncate font-mono">{fileName}</span>
                       </span>
                     </Hint>
                   </div>
@@ -159,24 +177,26 @@ export function IdentifyLocalDialog({
               );
             })}
           </div>
-        </div>
 
-        {(notFound > 0 || unavailable) && (
-          <div className="flex flex-col gap-1 text-xs text-muted-foreground">
-            {notFound > 0 && (
-              <p>{t("modManager.identifyNotFound", { count: notFound })}</p>
-            )}
-            {unavailable && (
-              <p className="flex items-center gap-1.5 text-warning">
-                <CircleAlert className="size-3.5 shrink-0" />
-                {t("modManager.identifyUnavailable", { providers: unavailable })}
-              </p>
-            )}
-          </div>
-        )}
+          {(notFound > 0 || unavailable) && (
+            <div className="flex shrink-0 flex-col gap-1 pt-1 text-body text-muted-foreground">
+              {notFound > 0 && (
+                <p>{t("modManager.identifyNotFound", { count: notFound })}</p>
+              )}
+              {unavailable && (
+                <p className="flex items-center gap-1.5 text-warning">
+                  <CircleAlert className="size-4 shrink-0" />
+                  {t("modManager.identifyUnavailable", {
+                    providers: unavailable,
+                  })}
+                </p>
+              )}
+            </div>
+          )}
+        </DialogBody>
 
         <DialogFooter>
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="outline" onClick={onClose}>
             {t("common.cancel")}
           </Button>
           <Button

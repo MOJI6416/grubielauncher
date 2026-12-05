@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FolderPen, FolderPlus } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -30,14 +29,12 @@ export function ModGroupDialog({
   const { t } = useTranslation();
   const [draft, setDraft] = useState(initialName);
   const name = normalizeGroupName(draft);
-  const Icon = isRename ? FolderPen : FolderPlus;
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader className="min-w-0">
-          <DialogTitle className="flex min-w-0 items-center gap-2">
-            <Icon className="size-5 shrink-0" />
+          <DialogTitle className="flex min-w-0 items-center">
             <Hint
               content={t(
                 isRename ? "modGroups.renameTitle" : "modGroups.createTitle",
@@ -78,7 +75,7 @@ export function ModGroupDialog({
         </form>
 
         <DialogFooter>
-          <Button type="button" variant="secondary" onClick={onClose}>
+          <Button type="button" variant="outline" onClick={onClose}>
             {t("common.cancel")}
           </Button>
           <Button type="submit" form={MOD_GROUP_FORM_ID} disabled={!name}>
