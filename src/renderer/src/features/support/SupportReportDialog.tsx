@@ -19,6 +19,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -46,7 +47,6 @@ import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { uiJournal } from "@renderer/utilities/journal";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { showFailureToast } from "@renderer/utilities/failures";
-import { Hint } from "@renderer/components/Hint";
 import {
   collectSupportUiState,
   formatReportBytes,
@@ -208,28 +208,16 @@ export function SupportReportDialog({
       }}
     >
       <DialogContent
+        framed
         showCloseButton={!busy}
-        className="flex max-h-[85vh] flex-col gap-0 overflow-hidden p-0 sm:max-w-lg"
+        className="max-h-[85vh] sm:max-w-lg"
       >
-        <DialogHeader className="shrink-0 gap-0 border-b border-border bg-surface-1 px-4 py-3 text-left">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <div className="grid size-9 shrink-0 place-items-center rounded-lg border border-border bg-surface-2 text-muted-foreground">
-              <LifeBuoy className="size-4" />
-            </div>
-            <div className="min-w-0 flex-1 pr-8">
-              <Hint content={t("supportReport.title")} variant="text" truncatedOnly>
-                <DialogTitle className="truncate text-sm">
-                  {t("supportReport.title")}
-                </DialogTitle>
-              </Hint>
-              <DialogDescription className="mt-0.5 text-xs">
-                {t("supportReport.description")}
-              </DialogDescription>
-            </div>
-          </div>
+        <DialogHeader>
+          <DialogTitle>{t("supportReport.title")}</DialogTitle>
+          <DialogDescription>{t("supportReport.description")}</DialogDescription>
         </DialogHeader>
 
-        <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-4 py-3">
+        <DialogBody className="flex flex-col gap-3">
           {stage.kind === "form" && (
             <>
               <div className="grid gap-1.5">
@@ -310,7 +298,7 @@ export function SupportReportDialog({
                 </span>
               </label>
 
-              <div className="rounded-xl border border-border bg-surface-2 p-3">
+              <div className="rounded-xl bg-surface-2 px-4 py-3">
                 <p className="mb-1.5 text-xs font-medium text-muted-foreground">
                   {t("supportReport.includedTitle")}
                 </p>
@@ -356,7 +344,7 @@ export function SupportReportDialog({
               <button
                 type="button"
                 onClick={() => void copyCode(stage.code)}
-                className="rounded-xl border border-border bg-surface-2 px-5 py-3 font-mono text-2xl tracking-widest text-foreground tabular-nums transition-colors hover:bg-surface-3"
+                className="rounded-xl bg-surface-2 px-5 py-3 font-mono text-2xl text-foreground tabular-nums transition-colors hover:bg-surface-3"
               >
                 {stage.code}
               </button>
@@ -376,7 +364,7 @@ export function SupportReportDialog({
           )}
 
           {stage.kind === "failed" && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-destructive/35 bg-destructive/10 p-3">
+            <div className="flex items-start gap-2.5 rounded-xl bg-destructive/10 px-4 py-3">
               <TriangleAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
               <div className="grid gap-1">
                 <p className="text-sm text-foreground">
@@ -390,9 +378,9 @@ export function SupportReportDialog({
               </div>
             </div>
           )}
-        </div>
+        </DialogBody>
 
-        <DialogFooter className="m-0 shrink-0 gap-2 border-t border-border bg-surface-2 px-4 py-3">
+        <DialogFooter>
           {stage.kind === "form" && (
             <>
               {contactMissing && (
@@ -400,7 +388,7 @@ export function SupportReportDialog({
                   {t("supportReport.contactNeeded")}
                 </p>
               )}
-              <Button variant="ghost" onClick={onClose}>
+              <Button variant="outline" onClick={onClose}>
                 {t("common.cancel")}
               </Button>
               <Button disabled={contactMissing} onClick={() => void start()}>
@@ -438,7 +426,7 @@ export function SupportReportDialog({
                   {t("supportReport.saveToFile")}
                 </Button>
               ) : (
-                <Button variant="ghost" onClick={onClose}>
+                <Button variant="outline" onClick={onClose}>
                   {t("common.cancel")}
                 </Button>
               )}

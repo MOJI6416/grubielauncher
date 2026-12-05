@@ -100,7 +100,7 @@ export function ErrorLogView() {
 
   if (groups.length === 0) {
     return (
-      <Empty className="border border-dashed border-border bg-card py-10">
+      <Empty className="rounded-xl bg-surface-2 py-10">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <BellOff />
@@ -114,9 +114,6 @@ export function ErrorLogView() {
 
   return (
     <div className="flex flex-col gap-1.5">
-      <p className="px-0.5 pb-1 text-xs text-faint">
-        {t("errorLog.description")}
-      </p>
       {groups.map((group) => {
         const expanded = open === group.id;
         const crash = group.crashKey ? aiCrashes[group.crashKey] : undefined;
@@ -124,9 +121,9 @@ export function ErrorLogView() {
         return (
           <div
             key={group.id}
-            className="rounded-xl border border-border bg-card"
+            className="rounded-xl bg-surface-2"
           >
-            <div className="flex min-w-0 items-start gap-2 p-2.5">
+            <div className="flex min-w-0 items-start gap-2 px-4 py-3">
               {group.details ? (
                 <Hint content={t("errorLog.details")}>
                   <button
@@ -162,7 +159,7 @@ export function ErrorLogView() {
               {group.count > 1 && (
                 <Badge
                   variant="secondary"
-                  className="shrink-0 font-mono text-3xs tabular-nums"
+                  className="shrink-0 text-xs tabular-nums"
                 >
                   ×{group.count}
                 </Badge>
@@ -206,7 +203,7 @@ export function ErrorLogView() {
             </div>
 
             {expanded && group.details && (
-              <pre className="mx-2.5 mb-2.5 max-h-56 overflow-auto rounded-lg bg-surface-1 p-2.5 font-mono text-2xs leading-relaxed whitespace-pre-wrap text-muted-foreground [overflow-wrap:anywhere]">
+              <pre className="mx-4 mb-3 max-h-56 overflow-auto rounded-lg bg-surface-1 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-muted-foreground [overflow-wrap:anywhere]">
                 {redact.text(group.details)}
               </pre>
             )}
