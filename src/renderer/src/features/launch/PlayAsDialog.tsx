@@ -77,7 +77,7 @@ export function PlayAsDialog({
                       {redact.text(account.nickname)}
                     </span>
                   </Hint>
-                  <span className="flex min-w-0 items-center gap-1 text-2xs text-faint">
+                  <span className="flex min-w-0 items-center gap-1 text-xs text-faint">
                     <ProviderIcon type={account.type} size={11} />
                     <Hint content={broken ? t("playAs.sessionBroken") : isCurrent ? t("playAs.current", { provider: providerName(account.type, t) }) : providerName(account.type, t)} variant="text" truncatedOnly>
                       <span className="truncate">

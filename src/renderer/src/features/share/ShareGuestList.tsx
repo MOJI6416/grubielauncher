@@ -4,6 +4,8 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import type { ShareRemovedGuest } from "@/types/Share";
+import type { IUser } from "@/types/IUser";
+import { PlayerHead } from "@renderer/features/accounts/AccountHead";
 import {
   guestDisplayName,
   guestSecondaryName,
@@ -16,6 +18,7 @@ import { TransportBadge } from "./TransportBadge";
 export function ShareGuestList({
   rows,
   removed = [],
+  faces,
   nowMs,
   isOpenForGuests,
   disabled = false,
@@ -24,6 +27,7 @@ export function ShareGuestList({
 }: {
   rows: ShareGuestRow[];
   removed?: ShareRemovedGuest[];
+  faces?: Map<string, IUser>;
   nowMs: number;
   isOpenForGuests: boolean;
   disabled?: boolean;
@@ -48,21 +52,26 @@ export function ShareGuestList({
         const name = guestDisplayName(row, t("share.panel.guests.unknown"));
         const secondary = guestSecondaryName(row);
         const kickLabel = t("share.panel.guests.kick", { name });
+        const face = row.userId ? faces?.get(row.userId) : undefined;
 
         return (
           <li
             key={row.key}
             className="flex h-9 items-center gap-2.5 rounded-lg px-1"
           >
-            <Avatar className="size-6 shrink-0">
-              <AvatarFallback className="text-2xs">
-                {row.isKnown ? (
-                  name.slice(0, 2).toUpperCase()
-                ) : (
-                  <UserRound className="size-3 text-faint" />
-                )}
-              </AvatarFallback>
-            </Avatar>
+            {face ? (
+              <PlayerHead user={face} size={24} />
+            ) : (
+              <Avatar className="size-6 shrink-0">
+                <AvatarFallback className="text-2xs">
+                  {row.isKnown ? (
+                    name.slice(0, 2).toUpperCase()
+                  ) : (
+                    <UserRound className="size-3 text-faint" />
+                  )}
+                </AvatarFallback>
+              </Avatar>
+            )}
 
             <Hint content={name} variant="text" truncatedOnly>
               <span className="min-w-0 flex-1 truncate text-sm">{name}</span>

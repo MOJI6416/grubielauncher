@@ -1,11 +1,11 @@
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Languages } from "@/components/icons";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { settingsAtom } from "@renderer/stores/atoms";
 import { Hint } from "@renderer/components/Hint";
+import { SettingRow } from "@renderer/features/settings/SettingsPrimitives";
 import {
   modTranslationLocale,
   supportsModTranslation,
@@ -54,47 +54,41 @@ export function ModTranslationRow({
   const line = describeTranslation(status, t);
 
   return (
-    <div className="flex flex-col gap-1.5 px-3 py-2.5">
-      <div className="flex items-center gap-2">
-        <Languages
-          className={cn(
-            "size-4 shrink-0",
-            enabled ? "text-info" : "text-faint",
-          )}
-        />
-        <Hint content={t("modTranslations.title")} variant="text" truncatedOnly>
-          <span className="min-w-0 flex-1 truncate text-sm">
-            {t("modTranslations.title")}
-          </span>
-        </Hint>
-        <Switch
-          aria-label={t("modTranslations.title")}
-          disabled={disabled || switching || !status}
-          checked={enabled}
-          onCheckedChange={toggle}
-        />
-      </div>
-      <div className="flex items-center gap-2 pl-6">
+    <SettingRow
+      title={t("modTranslations.title")}
+      hint={enabled ? undefined : line.text}
+      control={
+        <span className="flex items-center gap-2">
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            className="text-muted-foreground"
+            onClick={onOpen}
+          >
+            {t("modTranslations.panel.open")}
+          </Button>
+          <Switch
+            aria-label={t("modTranslations.title")}
+            disabled={disabled || switching || !status}
+            checked={enabled}
+            onCheckedChange={toggle}
+          />
+        </span>
+      }
+    >
+      {enabled && (
         <Hint variant="text" truncatedOnly content={line.text}>
-          <span
+          <p
             className={cn(
-              "min-w-0 flex-1 truncate text-2xs",
+              "truncate text-xs",
               line.tone === "warning" ? "text-warning" : "text-faint",
             )}
           >
             {line.text}
-          </span>
+          </p>
         </Hint>
-        <Button
-          type="button"
-          size="xs"
-          variant="ghost"
-          className="shrink-0 text-muted-foreground"
-          onClick={onOpen}
-        >
-          {t("modTranslations.panel.open")}
-        </Button>
-      </div>
-    </div>
+      )}
+    </SettingRow>
   );
 }

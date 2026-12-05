@@ -31,3 +31,11 @@ describe("ru.json copy budget", () => {
     ).toEqual([]);
   });
 });
+
+describe("copy metrics", () => {
+  it("counts an i18next format as the bare placeholder the player sees", async () => {
+    const { visibleText } = await import("../../../scripts/copy-metrics.mjs");
+    expect(visibleText("{{count, number}} чанков")).toBe("{{count}} чанков");
+    expect(visibleText("{{value}} МБ")).toBe("{{value}} МБ");
+  });
+});

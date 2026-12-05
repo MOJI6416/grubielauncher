@@ -26,7 +26,6 @@ import {
   writeLauncherState,
 } from "@renderer/utilities/launcherState";
 import { openNewInstance } from "@renderer/features/instances/newInstance";
-import { BrandMark } from "@renderer/shell/BrandMark";
 import { useDataLocationChooser } from "@renderer/features/dataLocation/useDataLocationChooser";
 import { PathRows, PathText } from "@renderer/features/dataLocation/PathRows";
 import { DriveChoices } from "@renderer/features/dataLocation/DriveChoices";
@@ -196,9 +195,8 @@ export function Onboarding() {
           mainRef.current?.focus();
         }}
       >
-        <DialogHeader className="gap-3 pr-12">
-          <BrandMark className="size-6 text-foreground" />
-          <DialogTitle className="text-base">
+        <DialogHeader className="pr-12">
+          <DialogTitle>
             {plan
               ? plan.kind === "move"
                 ? t("settings.dataLocation.moveTitle")

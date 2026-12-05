@@ -316,7 +316,7 @@ function ArgEditor({
                 value={draft}
                 spellCheck={false}
                 placeholder={t("arguments.addPlaceholder")}
-                className="h-7 min-w-40 flex-1 bg-transparent px-1 font-mono text-xs outline-none placeholder:text-muted-foreground"
+                className="h-7 min-w-40 flex-1 bg-transparent px-1 font-mono text-xs outline-none placeholder:font-sans placeholder:text-muted-foreground"
                 onChange={(event) => setDraft(event.target.value)}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}

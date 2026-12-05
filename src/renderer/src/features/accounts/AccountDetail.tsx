@@ -338,12 +338,12 @@ export function AccountDetail({
 
       <section className="grid gap-2">
         <h3 className="text-sm font-semibold">{t("accounts.capabilities")}</h3>
-        <div className="grid grid-cols-3 gap-1.5">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-1">
           {providerFeatures(account.type).map((feature) => (
             <span
               key={feature.key}
-              className={`inline-flex min-w-0 items-center gap-2 rounded-lg bg-surface-3 px-2.5 py-1.5 text-xs ${
-                feature.available ? "text-muted-foreground" : "text-faint"
+              className={`inline-flex min-w-0 items-center gap-2 py-1 text-sm ${
+                feature.available ? "text-foreground" : "text-faint"
               }`}
             >
               {feature.available ? (

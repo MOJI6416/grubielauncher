@@ -332,7 +332,7 @@ export function CommunityBrowser({
         {(catalog.items.length > 0 ||
           catalog.isLoadingMore ||
           catalog.loadMoreError) && (
-          <footer className="flex h-7 shrink-0 items-center gap-2 border-t border-border px-2.5 text-2xs text-faint">
+          <footer className="flex h-7 shrink-0 items-center gap-2 border-t border-border px-2.5 text-xs text-faint">
             {catalog.isLoadingMore ? (
               <>
                 <Loader2 className="size-3 animate-spin" />

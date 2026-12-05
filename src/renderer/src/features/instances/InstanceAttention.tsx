@@ -56,7 +56,7 @@ function Row({
           <Hint content={detail} variant="text" truncatedOnly>
             <span
               className={cn(
-                "truncate text-xs",
+                "line-clamp-2 text-xs",
                 detailTone === "warning" ? "text-warning" : "text-muted-foreground",
               )}
             >

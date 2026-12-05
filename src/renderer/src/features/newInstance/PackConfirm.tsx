@@ -84,7 +84,7 @@ export function PackConfirm({
       ? t("packContent.unknownFooter")
       : optional.total > 0
         ? t("packContent.optionalFooter")
-        : t("newInstance.afterInstallHint");
+        : "";
 
   const sizes = [
     t("sizes.0"),
@@ -288,11 +288,13 @@ export function PackConfirm({
           onToggle={onToggleOptional}
           onToggleInstall={onToggleInstall}
           footer={
-            <Hint content={footerText} variant="text" truncatedOnly>
-              <span className="min-w-0 truncate text-xs text-faint">
-                {footerText}
-              </span>
-            </Hint>
+            footerText ? (
+              <Hint content={footerText} variant="text" truncatedOnly>
+                <span className="min-w-0 truncate text-xs text-faint">
+                  {footerText}
+                </span>
+              </Hint>
+            ) : undefined
           }
         />
       </div>

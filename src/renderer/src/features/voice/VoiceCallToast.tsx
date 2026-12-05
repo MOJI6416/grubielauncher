@@ -96,7 +96,7 @@ export function VoiceCallToast() {
                 variant="text"
                 truncatedOnly
               >
-                <p className="truncate text-2xs leading-4 text-warning">
+                <p className="truncate text-xs leading-4 text-warning">
                   {t("voiceCall.willLeaveRoom", { room: leavingRoom })}
                 </p>
               </Hint>
@@ -107,7 +107,7 @@ export function VoiceCallToast() {
                   variant="text"
                   truncatedOnly
                 >
-                  <p className="truncate text-2xs leading-4 text-faint">
+                  <p className="truncate text-xs leading-4 text-faint">
                     {t("voiceCall.peerPlaying", { version: activity })}
                   </p>
                 </Hint>

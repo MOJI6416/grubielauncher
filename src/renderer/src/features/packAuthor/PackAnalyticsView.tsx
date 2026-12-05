@@ -1,18 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  CalendarDays,
-  Clock,
-  Download,
-  GitBranch,
-  Info,
-  PlaySquare,
-  ShieldAlert,
-  TriangleAlert,
-  UserCheck,
-  Users,
-  type IconComponent,
-} from "@/components/icons";
+import { Info, TriangleAlert, Users } from "@/components/icons";
 import type {
   IModpackAnalytics,
   IModpackAnalyticsBuild,
@@ -33,7 +21,12 @@ import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { formatDay } from "@renderer/utilities/date";
 import { formatDuration } from "@renderer/utilities/duration";
 import { formatNumber } from "@renderer/utilities/numbers";
-import { Fact, Panel } from "@renderer/features/instances/statisticsParts";
+import { Panel } from "@renderer/features/instances/statisticsParts";
+import { Panel as LayoutPanel } from "@renderer/components/layout/Panel";
+import {
+  StatGroup,
+  type StatItem,
+} from "@renderer/components/layout/StatGroup";
 import {
   ANALYTICS_DAYS,
   crashLevel,
@@ -150,15 +143,8 @@ function AnalyticsBody({ analytics }: { analytics: IModpackAnalytics }) {
   const format = (value: number) =>
     metric === "playSeconds" ? formatDuration(value) : formatNumber(value);
 
-  const facts: {
-    icon: IconComponent;
-    label: string;
-    value: string;
-    note?: string;
-    hint?: string;
-  }[] = [
+  const facts: StatItem[] = [
     {
-      icon: Download,
       label: t("packAuthor.analytics.installs"),
       value: formatNumber(analytics.installs),
       hint: t("packAuthor.analytics.installsHint", {
@@ -166,13 +152,11 @@ function AnalyticsBody({ analytics }: { analytics: IModpackAnalytics }) {
       }),
     },
     {
-      icon: Users,
       label: t("packAuthor.analytics.players"),
       value: formatNumber(analytics.players),
       hint: t("packAuthor.analytics.playersHint"),
     },
     {
-      icon: UserCheck,
       label: t("packAuthor.analytics.activeWeek"),
       value: formatNumber(analytics.active.week),
       hint: t("packAuthor.analytics.activeHint", {
@@ -181,17 +165,14 @@ function AnalyticsBody({ analytics }: { analytics: IModpackAnalytics }) {
       }),
     },
     {
-      icon: Clock,
       label: t("packAuthor.analytics.playTime"),
       value: formatDuration(analytics.playSeconds),
     },
     {
-      icon: PlaySquare,
       label: t("packAuthor.analytics.sessions"),
       value: formatNumber(analytics.sessions),
     },
     {
-      icon: ShieldAlert,
       label: t("packAuthor.analytics.crashRate"),
       value:
         overallRate != null && overallReliable
@@ -203,22 +184,16 @@ function AnalyticsBody({ analytics }: { analytics: IModpackAnalytics }) {
 
   return (
     <>
-      <div className="grid shrink-0 grid-cols-6 gap-2">
-        {facts.map((fact) => (
-          <Fact
-            key={fact.label}
-            icon={fact.icon}
-            label={fact.label}
-            value={fact.value}
-            hint={fact.hint}
-          />
-        ))}
-      </div>
+      <LayoutPanel className="shrink-0" bodyClassName="px-4 py-3">
+        <StatGroup
+          items={facts}
+          className="flex-nowrap justify-between gap-x-6"
+        />
+      </LayoutPanel>
 
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
         <Panel
           title={t("packAuthor.analytics.byDay")}
-          icon={CalendarDays}
           hint={t("versionStatistics.lastDays", { days: ANALYTICS_DAYS })}
           bodyClassName="flex flex-col"
         >
@@ -263,7 +238,6 @@ function AnalyticsBody({ analytics }: { analytics: IModpackAnalytics }) {
 
         <Panel
           title={t("packAuthor.analytics.byBuild")}
-          icon={GitBranch}
           bodyClassName="flex flex-col overflow-y-auto py-1"
         >
           {analytics.builds.length === 0 ? (

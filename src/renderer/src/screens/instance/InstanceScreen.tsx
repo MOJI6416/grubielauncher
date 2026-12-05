@@ -734,7 +734,7 @@ export function InstanceScreen({
         <div className="mt-2 shrink-0">
           <InstanceTabBar
             items={shownTabs}
-            active={activeTab}
+            active={share.isShareModal ? null : activeTab}
             onSelect={(tab) => {
               share.setShareModal(false);
               setActiveTab(tab);

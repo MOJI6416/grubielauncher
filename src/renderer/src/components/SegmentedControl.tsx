@@ -125,7 +125,7 @@ export function SegmentedControl<T extends string>({
             {option.icon}
             {showLabel && <span className="truncate">{option.label}</span>}
             {showLabel && option.count !== undefined && (
-              <span className="font-mono text-2xs text-faint tabular-nums">
+              <span className="text-xs text-faint tabular-nums">
                 {option.count}
               </span>
             )}

@@ -126,6 +126,8 @@ export function ShareStatus({
   meta?: string;
   isServer?: boolean;
 }) {
+  const { t } = useTranslation();
+
   return (
     <div className="grid gap-2.5 px-4 pt-3 pb-3.5">
       <div className="flex min-w-0 items-center gap-2">
@@ -140,9 +142,11 @@ export function ShareStatus({
           </span>
         </Hint>
         {meta && (
-          <span className="shrink-0 text-xs text-faint tabular-nums">
-            {meta}
-          </span>
+          <Hint content={t("share.panel.openFor")}>
+            <span className="shrink-0 text-xs text-faint tabular-nums">
+              {meta}
+            </span>
+          </Hint>
         )}
       </div>
 

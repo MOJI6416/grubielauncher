@@ -43,7 +43,7 @@ export function InstanceTabBar({
   onSelect,
 }: {
   items: InstanceTabItem[];
-  active: InstanceTab;
+  active: InstanceTab | null;
   onSelect: (tab: InstanceTab) => void;
 }) {
   const { t } = useTranslation();
@@ -96,8 +96,9 @@ export function InstanceTabBar({
         }
       }}
     >
-      {primary.map((item) => {
+      {primary.map((item, index) => {
         const selected = item.id === active;
+        const reachable = selected || (active === null && index === 0);
 
         return (
           <button
@@ -109,7 +110,7 @@ export function InstanceTabBar({
             aria-selected={selected}
             aria-controls="instance-tabpanel"
             data-indicator-active={selected}
-            tabIndex={selected ? 0 : -1}
+            tabIndex={reachable ? 0 : -1}
             onClick={() => onSelect(item.id)}
             className={cn(
               TAB,

@@ -17,6 +17,58 @@ function textOf(value: ReactNode): string | undefined {
     : undefined;
 }
 
+export function KeyValueRow({
+  label,
+  value,
+  hint,
+  mono,
+  onSelect,
+}: Omit<KeyValueItem, "id">) {
+  const body = (
+    <>
+      <dt className="shrink-0 text-sm text-muted-foreground">{label}</dt>
+      <span className="flex min-w-0 flex-1 justify-end">
+        <Hint
+          content={hint ?? textOf(value)}
+          variant="text"
+          truncatedOnly={!hint}
+        >
+          <dd
+            className={cn(
+              "min-w-0 truncate text-right text-sm text-foreground",
+              mono && "font-mono text-body",
+            )}
+          >
+            {value}
+          </dd>
+        </Hint>
+      </span>
+    </>
+  );
+
+  return onSelect ? (
+    <button
+      type="button"
+      onClick={onSelect}
+      className="-mx-2 flex h-8 min-w-0 items-center gap-4 rounded-lg px-2 text-left transition-colors hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+    >
+      {body}
+    </button>
+  ) : (
+    <div className="flex h-8 min-w-0 items-center gap-4">{body}</div>
+  );
+}
+
+export function KeyValueList({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  return <dl className={cn("flex min-w-0 flex-col", className)}>{children}</dl>;
+}
+
 export function KeyValue({
   items,
   className,
@@ -25,52 +77,10 @@ export function KeyValue({
   className?: string;
 }) {
   return (
-    <dl className={cn("flex min-w-0 flex-col", className)}>
-      {items.map((item) => {
-        const value = (
-          <Hint
-            content={item.hint ?? textOf(item.value)}
-            variant="text"
-            truncatedOnly={!item.hint}
-          >
-            <dd
-              className={cn(
-                "min-w-0 truncate text-right text-sm text-foreground",
-                item.mono && "font-mono text-body",
-              )}
-            >
-              {item.value}
-            </dd>
-          </Hint>
-        );
-
-        const body = (
-          <>
-            <dt className="shrink-0 text-sm text-muted-foreground">
-              {item.label}
-            </dt>
-            <span className="flex min-w-0 flex-1 justify-end">{value}</span>
-          </>
-        );
-
-        return item.onSelect ? (
-          <button
-            key={item.id ?? item.label}
-            type="button"
-            onClick={item.onSelect}
-            className="-mx-2 flex h-8 min-w-0 items-center gap-4 rounded-lg px-2 text-left transition-colors hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          >
-            {body}
-          </button>
-        ) : (
-          <div
-            key={item.id ?? item.label}
-            className="flex h-8 min-w-0 items-center gap-4"
-          >
-            {body}
-          </div>
-        );
-      })}
-    </dl>
+    <KeyValueList className={className}>
+      {items.map(({ id, ...item }) => (
+        <KeyValueRow key={id ?? item.label} {...item} />
+      ))}
+    </KeyValueList>
   );
 }

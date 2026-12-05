@@ -159,7 +159,7 @@ export function DeviceSelect({
       </Select>
 
       {isBroken ? (
-        <p className="flex items-center gap-1.5 text-2xs leading-4 text-warning">
+        <p className="flex items-center gap-1.5 text-xs leading-4 text-warning">
           <AlertTriangle className="size-3 shrink-0" />
           <Hint
             content={t(micIssueHintKey(issue))}
@@ -180,7 +180,7 @@ export function DeviceSelect({
         </p>
       ) : (
         selection.isMissing && (
-          <p className="flex items-center gap-1.5 text-2xs leading-4 text-warning">
+          <p className="flex items-center gap-1.5 text-xs leading-4 text-warning">
             <AlertTriangle className="size-3 shrink-0" />
             {t("voice.deviceGoneHint")}
           </p>
@@ -437,7 +437,7 @@ export function MicLevelTest() {
         >
           <p
             className={cn(
-              "truncate text-2xs leading-4",
+              "truncate text-xs leading-4",
               isSilent ? "text-warning" : "text-faint",
             )}
           >

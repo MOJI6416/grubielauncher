@@ -71,7 +71,7 @@ export function OrphanFolders({ folders }: { folders: string[] }) {
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="flex h-7 shrink-0 items-center gap-1.5 self-start rounded-lg px-1.5 text-2xs text-faint transition-colors hover:bg-surface-2 hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="flex h-7 shrink-0 items-center gap-1.5 self-start rounded-lg px-1.5 text-xs text-faint transition-colors hover:bg-surface-2 hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           <FolderSearch className="size-3.5" />
           {t("home.orphans.title", { count: folders.length })}

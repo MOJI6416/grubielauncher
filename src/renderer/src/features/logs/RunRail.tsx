@@ -47,16 +47,18 @@ export function RunRail({
                 ? FileText
                 : CircleCheck;
 
+        const status = failed
+          ? t(`logs.exit.${exit.verdict}`)
+          : run.recovered
+            ? t("logs.exit.recovered")
+            : t("logs.exit.ok");
+        const statusInline = failed || run.recovered;
         const detail = live
           ? elapsed
           : run.kind === "file"
             ? run.sources.report?.name || run.sources.log?.name || ""
             : [
-                failed
-                  ? t(`logs.exit.${exit.verdict}`)
-                  : run.recovered
-                    ? t("logs.exit.recovered")
-                    : t("logs.exit.ok"),
+                statusInline ? status : null,
                 run.durationSec
                   ? formatDuration(run.durationSec, { withSeconds: true })
                   : null,
@@ -77,16 +79,23 @@ export function RunRail({
               active ? "bg-row-selected" : "hover:bg-row-hover",
             )}
           >
-            <Icon
-              className={cn(
-                "size-3.5 shrink-0",
-                live
-                  ? "text-success"
-                  : failed
-                    ? "text-destructive"
-                    : "text-faint",
-              )}
-            />
+            <Hint content={live || run.kind === "file" ? undefined : status}>
+              <Icon
+                aria-label={
+                  live || run.kind === "file" || statusInline
+                    ? undefined
+                    : status
+                }
+                className={cn(
+                  "size-3.5 shrink-0",
+                  live
+                    ? "text-success"
+                    : failed
+                      ? "text-destructive"
+                      : "text-faint",
+                )}
+              />
+            </Hint>
 
             <div className="min-w-0 flex-1">
               <Hint

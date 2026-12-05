@@ -114,6 +114,7 @@ export function ModpackBrowser({
   stage,
   progressPercent,
   extractPercent,
+  pending,
   onPick,
 }: {
   isBusy: boolean;
@@ -121,13 +122,16 @@ export function ModpackBrowser({
   stage: ModpackDownloadStage;
   progressPercent: number;
   extractPercent: number | null;
+  pending?: IProject;
   onPick: (project: IProject, version: IProjectVersion) => void;
 }) {
   const { t } = useTranslation();
   const settings = useAtomValue(settingsAtom);
   const language = settings.lang || "en";
 
-  const [provider, setProvider] = useState<Provider>(Provider.CURSEFORGE);
+  const [provider, setProvider] = useState<Provider>(
+    pending?.provider ?? Provider.CURSEFORGE,
+  );
   const [rawQuery, setRawQuery] = useState("");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("");
@@ -373,7 +377,7 @@ export function ModpackBrowser({
             setLoader(value === "any" ? undefined : (value as Loader))
           }
         >
-          <SelectTrigger size="sm" className="w-40 shrink-0">
+          <SelectTrigger size="sm" className="min-w-40 shrink-0">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -570,7 +574,26 @@ export function ModpackBrowser({
         </section>
 
         <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
-          {!detail.project ? (
+          {!detail.project && pending && isBusy && stage ? (
+            <div className="flex h-full flex-col items-center justify-center gap-4 px-6">
+              <InstanceCover
+                image={pending.iconUrl}
+                className="size-16 rounded-xl"
+              />
+              <Hint content={pending.title} variant="text" truncatedOnly>
+                <p className="max-w-full truncate text-sm font-semibold">
+                  {pending.title}
+                </p>
+              </Hint>
+              <div className="w-full max-w-64">
+                <PackStageProgress
+                  stage={stage}
+                  progressPercent={progressPercent}
+                  extractPercent={extractPercent}
+                />
+              </div>
+            </div>
+          ) : !detail.project ? (
             <Empty className="h-full px-6">
               <EmptyHeader>
                 <EmptyMedia variant="icon">

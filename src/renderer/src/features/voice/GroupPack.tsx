@@ -96,14 +96,14 @@ export function GroupPack({
           <Loader2 className="size-3.5 animate-spin text-faint" />
         )}
         {details && (
-          <span className="min-w-0 truncate text-2xs text-muted-foreground">
+          <span className="min-w-0 truncate text-xs text-muted-foreground">
             {details}
           </span>
         )}
       </div>
 
       {packCode && installed && (
-        <span className="flex shrink-0 items-center gap-1 text-2xs text-muted-foreground">
+        <span className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
           <Check className="size-3.5" />
           {t("groups.pack.installed")}
         </span>
@@ -139,7 +139,7 @@ export function GroupPack({
               </Button>
             </DropdownMenuTrigger>
           </Hint>
-          <DropdownMenuContent align="end" className="w-60">
+          <DropdownMenuContent align="end" className="min-w-60">
             {choices.length === 0 ? (
               <DropdownMenuItem disabled>
                 {t("groups.pack.noChoices")}

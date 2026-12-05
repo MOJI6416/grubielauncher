@@ -356,22 +356,25 @@ export function AccountsPanel() {
                                     {providerName(account.type, t)}
                                   </span>
                                 </Hint>
-                                {session.state !== "offline" && (
-                                  <>
-                                    <span aria-hidden>·</span>
-                                    <Hint
-                                      content={t(
-                                        `accounts.session.${session.state}`,
-                                      )}
-                                      variant="text"
-                                      truncatedOnly
-                                    >
-                                      <span className="truncate">
-                                        {t(`accounts.session.${session.state}`)}
-                                      </span>
-                                    </Hint>
-                                  </>
-                                )}
+                                {session.state !== "offline" &&
+                                  session.state !== "active" && (
+                                    <>
+                                      <span aria-hidden>·</span>
+                                      <Hint
+                                        content={t(
+                                          `accounts.session.${session.state}`,
+                                        )}
+                                        variant="text"
+                                        truncatedOnly
+                                      >
+                                        <span className="truncate">
+                                          {t(
+                                            `accounts.session.${session.state}`,
+                                          )}
+                                        </span>
+                                      </Hint>
+                                    </>
+                                  )}
                               </span>
                             </span>
 

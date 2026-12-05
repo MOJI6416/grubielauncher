@@ -257,6 +257,16 @@ export function PlayTogether() {
     [friends, inviteQuery, joinedUserIds, sendingInviteIds, sentInviteIds],
   );
 
+  const guestFaces = useMemo(
+    () =>
+      new Map(
+        friends.flatMap((friend) =>
+          friend.user?._id ? [[friend.user._id, friend.user] as const] : [],
+        ),
+      ),
+    [friends],
+  );
+
   const invitableCount = countInvitable(inviteCandidates);
 
   const reportError = useCallback(
@@ -915,9 +925,11 @@ export function PlayTogether() {
               {t("share.panel.target.allowlistOn")}
             </p>
           )}
-          {isOpenForGuests && accessMode !== "invite" && (
-            <div className="flex min-w-0 items-center gap-2">
-              {visibility.effective === "public" && address ? (
+          {isOpenForGuests &&
+            accessMode !== "invite" &&
+            visibility.effective === "public" &&
+            address && (
+              <div className="flex min-w-0 items-center gap-2">
                 <Hint
                   content={
                     isAddressRevealed && !redact.active
@@ -933,14 +945,9 @@ export function PlayTogether() {
                       : address.masked}
                   </span>
                 </Hint>
-              ) : (
-                <p className="min-w-0 flex-1 text-xs text-muted-foreground">
-                  {t("share.panel.address.friends")}
-                </p>
-              )}
-              {addressActions}
-            </div>
-          )}
+                {addressActions}
+              </div>
+            )}
         </Panel>
       </div>
 
@@ -993,6 +1000,7 @@ export function PlayTogether() {
               <ShareGuestList
                 rows={guestRows}
                 removed={removedGuests}
+                faces={guestFaces}
                 nowMs={nowMs}
                 isOpenForGuests={isOpenForGuests}
                 disabled={!shareState.sessionId}

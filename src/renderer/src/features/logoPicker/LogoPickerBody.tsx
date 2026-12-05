@@ -194,7 +194,7 @@ function Preview({
             className="size-full animate-in object-cover duration-(--dur) fade-in-0 zoom-in-90"
           />
         ) : (
-          <span className="flex size-full items-center justify-center p-2 text-center text-3xs leading-tight text-faint">
+          <span className="flex size-full items-center justify-center p-2 text-center text-xs leading-tight text-faint">
             {placeholder}
           </span>
         )}
