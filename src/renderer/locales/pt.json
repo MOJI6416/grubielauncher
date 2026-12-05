@@ -2322,9 +2322,9 @@
         "keywords": "barra lateral menu itens ordem ocultar pessoas notícias instâncias"
       },
       "layoutHome": {
-        "title": "Blocos da tela “Jogar”",
-        "description": "Cartão, estatísticas, “Continuar”",
-        "keywords": "início jogar cartão estatísticas continuar ocultar"
+        "title": "Cartão da instância",
+        "description": "Acima da lista de instâncias",
+        "keywords": "início jogar cartão hero ocultar"
       },
       "layoutInstanceTab": {
         "title": "Aba ao abrir",
@@ -2716,7 +2716,6 @@
     "deleteBusyHint": "O launcher está ocupado com outra instalação ou remoção. Espere terminar e tente de novo.",
     "groups": {
       "create": "Novo grupo",
-      "button": "Grupo",
       "placeholder": "Nome do grupo",
       "hint": "Arraste uma instância até o cabeçalho de um grupo para movê-la para lá.",
       "ungrouped": "Sem grupo",
@@ -6200,13 +6199,6 @@
     }
   },
   "home": {
-    "continue": {
-      "title": "Continuar",
-      "all": "Tudo",
-      "empty": "Os mundos e servidores desta instância vão aparecer aqui.",
-      "quickUnsupported": "Esta versão do Minecraft não consegue entrar direto em um mundo.",
-      "quickUnsupportedServer": "Esta versão do Minecraft não consegue entrar em um servidor direto ao iniciar."
-    },
     "noSelection": {
       "title": "Nenhuma instância selecionada",
       "hint": "Escolha uma instância na biblioteca abaixo — ela vai aparecer aqui."
@@ -6231,7 +6223,10 @@
     },
     "hiddenByFilter_one": "{{count}} oculta",
     "hiddenByFilter_many": "{{count}} ocultas",
-    "hiddenByFilter_other": "{{count}} ocultas"
+    "hiddenByFilter_other": "{{count}} ocultas",
+    "continueTo": "Continuar “{{name}}”",
+    "played": "jogado {{when}}",
+    "newMenu": "Outras formas"
   },
   "logs": {
     "searchPlaceholder": "Buscar no log",
@@ -7124,13 +7119,7 @@
       "now": "Agora"
     },
     "home": {
-      "title": "Tela “Jogar”",
-      "rowTitle": "Blocos da tela “Jogar”",
-      "description": "O cartão da última instância acima da lista",
-      "hero": "Cartão da instância",
-      "stats": "Estatísticas",
-      "continue": "“Continuar”",
-      "needsHero": "Este bloco faz parte do cartão da instância. Mostre o cartão primeiro"
+      "hero": "Cartão da instância"
     },
     "instance": {
       "defaultTab": "Aba ao abrir",
@@ -7663,7 +7652,6 @@
     "install": "Instalar"
   },
   "catalog": {
-    "open": "Mods",
     "searchPlaceholder": "Pesquise ou cole um link do Modrinth ou CurseForge",
     "anyVersion": "Qualquer versão",
     "anyLoader": "Qualquer carregador",

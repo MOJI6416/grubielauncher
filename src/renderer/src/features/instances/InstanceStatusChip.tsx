@@ -5,9 +5,9 @@ import { Hint } from "@renderer/components/Hint";
 import { InstanceStatusKind } from "./instanceStatus";
 
 const TONE: Record<InstanceStatusKind, string> = {
-  running: "border-success/30 bg-success/12 text-success",
-  broken: "border-destructive/30 bg-destructive/12 text-destructive",
-  update: "border-warning/30 bg-warning/12 text-warning",
+  running: "bg-success/12 text-success",
+  broken: "bg-destructive/12 text-destructive",
+  update: "bg-warning/12 text-warning",
 };
 
 export function InstanceStatusChip({
@@ -31,7 +31,7 @@ export function InstanceStatusChip({
   const chip = (
     <span
       className={cn(
-        "flex h-5 shrink-0 items-center gap-1.5 rounded-md border px-1.5 text-3xs font-medium whitespace-nowrap",
+        "flex h-5 shrink-0 items-center gap-1.5 rounded-md px-1.5 text-xs font-medium whitespace-nowrap",
         TONE[kind],
         className,
       )}
@@ -43,7 +43,7 @@ export function InstanceStatusChip({
       {kind === "broken" && <TriangleAlert className="size-3 shrink-0" />}
       <span className="truncate">{label}</span>
       {detail && (
-        <span className="font-mono tabular-nums opacity-80">{detail}</span>
+        <span className="tabular-nums opacity-80">{detail}</span>
       )}
     </span>
   );

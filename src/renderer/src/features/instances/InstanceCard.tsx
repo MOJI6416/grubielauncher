@@ -7,13 +7,12 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Version } from "@renderer/classes/Version";
 import { Hint } from "@renderer/components/Hint";
-import { LoaderLabel } from "@renderer/components/Loaders";
+import { getLoaderInfo } from "@renderer/components/Loaders";
 import { formatRelative } from "@renderer/utilities/date";
-import { resolveLocalImage } from "@renderer/utilities/localMedia";
 import { installingVersionAtom } from "@renderer/features/install/installUi";
 import { launchingVersionAtom } from "@renderer/features/launch/launchProgress";
 import { countMods } from "./contentCounts";
-import { InstanceArt, loaderTint } from "./InstanceArt";
+import { InstanceCover } from "./InstanceCover";
 import { InstanceStatusChip } from "./InstanceStatusChip";
 import { InstanceUpdateBadge } from "./InstanceUpdateBadge";
 import { InstanceStatusKind } from "./instanceStatus";
@@ -71,40 +70,6 @@ export function OwnerMark({
   );
 }
 
-function TileBackdrop({ instance }: { instance: Version }) {
-  const source = resolveLocalImage(instance.version.image);
-
-  if (!source) {
-    return (
-      <span
-        aria-hidden
-        className={cn(
-          "pointer-events-none absolute inset-0 bg-gradient-to-b to-transparent",
-          loaderTint(instance.version.loader.name),
-        )}
-      />
-    );
-  }
-
-  return (
-    <>
-      <img
-        src={source}
-        alt=""
-        aria-hidden
-        draggable={false}
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 size-full scale-125 object-cover opacity-45 blur-md select-none"
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/25 to-background/60"
-      />
-    </>
-  );
-}
-
 function WaitSweep({ name }: { name: string }) {
   const launching = useAtomValue(launchingVersionAtom);
   const installing = useAtomValue(installingVersionAtom);
@@ -131,27 +96,31 @@ function Meta({
   const { t } = useTranslation();
   const modsCount = countMods(instance.version.loader.mods);
   const tagList = tags.map((tag) => `#${tag}`).join(" ");
+  const loader = getLoaderInfo(instance.version.loader.name);
 
   return (
     <span
       className={cn(
-        "flex min-w-0 items-center gap-2 text-2xs text-faint",
+        "flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground",
         className,
       )}
     >
-      <LoaderLabel
-        className="shrink-0"
-        loader={instance.version.loader.name}
+      <span
+        aria-hidden
+        className={`size-1.5 shrink-0 rounded-full ${loader.dot}`}
       />
-      <span className="shrink-0 font-mono">{instance.version.version.id}</span>
+      <span className="shrink-0">
+        {loader.name} {instance.version.version.id}
+      </span>
       {modsCount > 0 && (
         <span className="shrink-0">
+          {"· "}
           {t("modManager.modsCount", { count: modsCount })}
         </span>
       )}
       {tags.length > 0 && (
         <Hint content={tagList} variant="text" truncatedOnly>
-          <span className="truncate">{tagList}</span>
+          <span className="min-w-0 truncate text-faint">{tagList}</span>
         </Hint>
       )}
     </span>
@@ -191,31 +160,21 @@ export function InstanceRow({
         }
       }}
       className={cn(
-        "group relative flex cursor-pointer items-center overflow-hidden px-2.5 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-        compact ? "h-9 gap-2.5 rounded-lg" : "h-14 gap-3 rounded-xl",
+        "group relative flex shrink-0 cursor-pointer items-center overflow-hidden transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+        compact
+          ? "h-9 gap-2.5 rounded-lg pr-2 pl-2"
+          : "h-13 gap-3.5 rounded-xl pr-2 pl-2.5",
         props.active ? "bg-row-selected" : "bg-surface-2 hover:bg-surface-3",
       )}
       {...props.dragProps}
     >
-      {props.active && (
-        <span
-          className={cn(
-            "absolute left-0 w-0.75 rounded-full bg-primary",
-            compact ? "top-2 bottom-2" : "top-3 bottom-3",
-          )}
-        />
-      )}
-
       <div className="relative shrink-0">
-        <InstanceArt
+        <InstanceCover
           morph={`library:${props.itemKey}`}
-          name={props.instance.version.name}
           image={props.instance.version.image}
-          className={
-            compact
-              ? "size-6 rounded-md text-4xs"
-              : "size-10 rounded-lg text-xs"
-          }
+          folder={props.instance.versionPath}
+          loader={props.instance.version.loader.name}
+          className={compact ? "size-6 rounded-md" : "size-9 rounded-lg"}
         />
         {props.ownerNickname && (
           <OwnerMark
@@ -237,7 +196,12 @@ export function InstanceRow({
           variant="text"
           truncatedOnly
         >
-          <span className="truncate text-sm font-medium text-foreground">
+          <span
+            className={cn(
+              "truncate text-sm text-foreground",
+              compact ? "font-medium" : "font-semibold",
+            )}
+          >
             {props.instance.version.name}
           </span>
         </Hint>
@@ -259,11 +223,11 @@ export function InstanceRow({
           ),
         )}
 
-      <span className="hidden min-w-20 shrink-0 text-right font-mono text-2xs whitespace-nowrap text-muted-foreground tabular-nums xl:block">
+      <span className="hidden w-16 shrink-0 text-right text-body whitespace-nowrap text-muted-foreground tabular-nums xl:block">
         {formatDuration(props.playtime, { empty: "" })}
       </span>
 
-      <span className="min-w-24 shrink-0 text-right font-mono text-2xs whitespace-nowrap text-faint tabular-nums">
+      <span className="w-24 shrink-0 text-right text-xs whitespace-nowrap text-faint tabular-nums">
         {props.lastLaunchedAt
           ? formatRelative(props.lastLaunchedAt)
           : t("versions.never")}
@@ -335,16 +299,15 @@ export function InstanceTile(props: InstanceCardProps) {
       )}
 
       <div className="relative h-23 shrink-0 overflow-hidden bg-surface-3">
-        <TileBackdrop instance={props.instance} />
-
-        <InstanceArt
+        <InstanceCover
           morph={`library:${props.itemKey}`}
-          name={props.instance.version.name}
           image={props.instance.version.image}
-          className="absolute top-1/2 left-1/2 size-13 -translate-x-1/2 -translate-y-1/2 rounded-xl text-base shadow-lg shadow-background/40 ring-1 ring-border/60"
+          folder={props.instance.versionPath}
+          loader={props.instance.version.loader.name}
+          className="absolute top-1/2 left-1/2 size-14 -translate-x-1/2 -translate-y-1/2 rounded-xl"
         />
 
-        <div className="absolute inset-0 flex items-center justify-center gap-1 bg-background/70 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+        <div className="absolute inset-0 flex items-center justify-center gap-1 bg-surface-3/85 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
           <Hint content={playLabel}>
             <Button
               variant="ghost"
@@ -398,7 +361,7 @@ export function InstanceTile(props: InstanceCardProps) {
           variant="text"
           truncatedOnly
         >
-          <span className="truncate text-[0.8rem] font-medium text-foreground">
+          <span className="truncate text-body font-medium text-foreground">
             {props.instance.version.name}
           </span>
         </Hint>

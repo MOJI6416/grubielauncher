@@ -214,7 +214,9 @@ export function CommandPalette({
     { name: "people" },
     { accountType: account?.type ?? null },
   );
-  const onlineHint = onlineBlocked ? t(blockReasonShortKey(onlineBlocked)) : undefined;
+  const onlineHint = onlineBlocked
+    ? t(blockReasonShortKey(onlineBlocked))
+    : undefined;
   const runningHint = isRunning ? t("shell.palette.blockedRunning") : undefined;
 
   const items = useMemo<PaletteItem[]>(() => {

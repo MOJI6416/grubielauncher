@@ -36,7 +36,6 @@ import { Hint } from "@renderer/components/Hint";
 import {
   DEFAULT_TAB_CHOICES,
   HIDEABLE_TABS,
-  HOME_BLOCKS,
   OVERVIEW_CARDS,
   SIDEBAR_SECTIONS,
   isNavFixed,
@@ -165,17 +164,15 @@ export function LayoutSection({
   const layout = useLayout();
   const isHeroHidden = isSlotHidden(layout, slotId.home("hero"));
 
-  const slots = (ids: { id: string; label: string; disabled?: boolean }[]) => (
+  const slots = (ids: { id: string; label: string }[]) => (
     <div className="mt-2.5 grid grid-cols-3 gap-1.5">
-      {ids.map(({ id, label, disabled }) => {
+      {ids.map(({ id, label }) => {
         const hidden = isSlotHidden(layout, id);
         return (
           <SlotItem
             key={id}
             label={label}
             hidden={hidden}
-            disabled={disabled}
-            disabledReason={t("layout.home.needsHero")}
             onToggle={() => setSlotVisible(id, label, hidden)}
           />
         );
@@ -315,24 +312,29 @@ export function LayoutSection({
         {visible("layoutHome") && (
           <SettingRow
             entry="layoutHome"
-            title={t("layout.home.rowTitle")}
-            description={t("layout.home.description")}
+            htmlFor="settings-layoutHome"
+            title={t("layout.home.hero")}
             query={query}
-            changed={hasPrefix(layout, "home.")}
+            changed={isHeroHidden}
             onReset={() =>
-              resetLayoutPart(t("layout.home.rowTitle"), (current) =>
+              resetLayoutPart(t("layout.home.hero"), (current) =>
                 clearPrefix(current, "home."),
               )
             }
-          >
-            {slots(
-              HOME_BLOCKS.map((block) => ({
-                id: slotId.home(block),
-                label: t(`layout.home.${block}`),
-                disabled: block !== "hero" && isHeroHidden,
-              })),
-            )}
-          </SettingRow>
+            control={
+              <Switch
+                id="settings-layoutHome"
+                checked={!isHeroHidden}
+                onCheckedChange={() =>
+                  setSlotVisible(
+                    slotId.home("hero"),
+                    t("layout.home.hero"),
+                    isHeroHidden,
+                  )
+                }
+              />
+            }
+          />
         )}
       </SettingsGroup>
 

@@ -2298,9 +2298,9 @@
         "keywords": "sidebar menu items order hide people news dock"
       },
       "layoutHome": {
-        "title": "Play screen blocks",
-        "description": "Instance card, statistics, Continue",
-        "keywords": "home play hero card statistics continue hide"
+        "title": "Instance card",
+        "description": "Above the instance list",
+        "keywords": "home play hero card hide"
       },
       "layoutInstanceTab": {
         "title": "Tab to open",
@@ -2691,7 +2691,6 @@
     "deleteBusyHint": "The launcher is busy with another install or removal. Wait for it to finish and try again.",
     "groups": {
       "create": "New group",
-      "button": "Group",
       "placeholder": "Group name",
       "hint": "Drag an instance onto a group header to move it there.",
       "ungrouped": "Ungrouped",
@@ -6145,13 +6144,6 @@
     }
   },
   "home": {
-    "continue": {
-      "title": "Continue",
-      "all": "All",
-      "empty": "Worlds and servers of this instance will show up here.",
-      "quickUnsupported": "This Minecraft version cannot jump straight into a world.",
-      "quickUnsupportedServer": "This Minecraft version cannot join a server straight from launch."
-    },
     "noSelection": {
       "title": "No instance selected",
       "hint": "Pick an instance in the library below — it will show up here."
@@ -6174,7 +6166,10 @@
       "longestSession": "Longest session"
     },
     "hiddenByFilter_one": "{{count}} hidden",
-    "hiddenByFilter_other": "{{count}} hidden"
+    "hiddenByFilter_other": "{{count}} hidden",
+    "continueTo": "Continue “{{name}}”",
+    "played": "played {{when}}",
+    "newMenu": "More ways"
   },
   "logs": {
     "searchPlaceholder": "Search the log",
@@ -7061,13 +7056,7 @@
       "now": "Now"
     },
     "home": {
-      "title": "Play screen",
-      "rowTitle": "Play screen blocks",
-      "description": "The card of the last instance above the list",
-      "hero": "Instance card",
-      "stats": "Statistics",
-      "continue": "Continue",
-      "needsHero": "This block is part of the instance card. Show the card first"
+      "hero": "Instance card"
     },
     "instance": {
       "defaultTab": "Tab to open",
@@ -7584,7 +7573,6 @@
     "install": "Install"
   },
   "catalog": {
-    "open": "Mods",
     "searchPlaceholder": "Search, or paste a Modrinth or CurseForge link",
     "anyVersion": "Any version",
     "anyLoader": "Any loader",

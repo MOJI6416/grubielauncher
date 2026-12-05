@@ -2,7 +2,6 @@ import { Suspense, useEffect, useState } from "react";
 import type { SkinViewer } from "skinview3d";
 import { cn } from "@/lib/utils";
 import { Version } from "@renderer/classes/Version";
-import { loaderTint } from "@renderer/features/instances/InstanceArt";
 import { useInstanceScreenshots } from "@renderer/features/instances/useInstanceScreenshots";
 import { useOwnSkin } from "@renderer/features/skins/useOwnSkin";
 import { lazyWithPreload } from "@renderer/utilities/lazyPreload";
@@ -86,43 +85,22 @@ export function LaunchCompanion({
     return () => window.clearInterval(timer);
   }, [screenshots.length, visible]);
 
-  const art = resolveLocalImage(instance.version.image);
-
   return (
-    <div className="relative h-full overflow-hidden border-l border-border bg-surface-1">
-      {screenshots.length > 0 ? (
-        screenshots.map((url, index) => (
-          <img
-            key={url}
-            src={url}
-            alt=""
-            aria-hidden
-            draggable={false}
-            decoding="async"
-            className={cn(
-              "pointer-events-none absolute inset-0 size-full object-cover transition-opacity duration-1000 select-none",
-              index === slides.current ? "opacity-60" : "opacity-0",
-            )}
-          />
-        ))
-      ) : art ? (
+    <div className="relative h-full overflow-hidden bg-surface-3">
+      {screenshots.map((url, index) => (
         <img
-          src={art}
+          key={url}
+          src={url}
           alt=""
           aria-hidden
           draggable={false}
-          className="pointer-events-none absolute inset-0 size-full object-cover opacity-40 blur-xl select-none"
-        />
-      ) : (
-        <div
+          decoding="async"
           className={cn(
-            "pointer-events-none absolute inset-0 bg-gradient-to-b to-transparent",
-            loaderTint(instance.version.loader.name),
+            "pointer-events-none absolute inset-0 size-full object-cover transition-opacity duration-1000 select-none",
+            index === slides.current ? "opacity-50" : "opacity-0",
           )}
         />
-      )}
-
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface-1 via-surface-1/25 to-surface-1/10" />
+      ))}
 
       {skin?.skin && runnerReady && (
         <div className="pointer-events-none absolute inset-x-0 top-3 bottom-6 animate-in duration-500 fade-in">
@@ -146,7 +124,7 @@ export function LaunchCompanion({
 
       {caption && (
         <Hint content={caption} variant="text" truncatedOnly>
-          <p className="absolute inset-x-3 bottom-2 truncate text-center text-3xs text-muted-foreground">
+          <p className="absolute inset-x-0 bottom-0 truncate bg-surface-3/85 px-2 py-1 text-center text-xs text-muted-foreground">
             {caption}
           </p>
         </Hint>

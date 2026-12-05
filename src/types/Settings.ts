@@ -91,7 +91,7 @@ export type InterfaceLayout = {
   instanceTab: string;
 };
 
-const RETIRED_SLOTS = ["sidebar.dock"];
+const RETIRED_SLOTS = ["sidebar.dock", "home.stats", "home.continue"];
 
 export const DEFAULT_INTERFACE_LAYOUT: InterfaceLayout = {
   hidden: [],

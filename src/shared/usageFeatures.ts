@@ -265,6 +265,9 @@ export const USAGE_FEATURES = [
   "bigMode.open",
   "bigMode.play",
   "sidebar.catalog",
+  "home.continue",
+  "home.newInstance",
+  "home.newInstanceMenu",
 ] as const;
 
 export type UsageFeature = (typeof USAGE_FEATURES)[number];

@@ -2298,9 +2298,9 @@
         "keywords": "kenar çubuğu menü öğe sıra gizle kişiler haberler kurulumlar"
       },
       "layoutHome": {
-        "title": "“Oyna” ekranı blokları",
-        "description": "Kart, istatistikler, “Devam et”",
-        "keywords": "ana ekran oyna kart istatistik devam gizle"
+        "title": "Kurulum kartı",
+        "description": "Kurulum listesinin üstünde",
+        "keywords": "ana ekran oyna kart hero gizle"
       },
       "layoutInstanceTab": {
         "title": "Açılışta sekme",
@@ -2691,7 +2691,6 @@
     "deleteBusyHint": "Başlatıcı başka bir kurulum veya kaldırma işlemiyle meşgul. Bitmesini bekleyip tekrar deneyin.",
     "groups": {
       "create": "Yeni grup",
-      "button": "Grup",
       "placeholder": "Grup adı",
       "hint": "Bir kurulumu oraya taşımak için grup başlığının üzerine sürükleyin.",
       "ungrouped": "Grupsuz",
@@ -6145,13 +6144,6 @@
     }
   },
   "home": {
-    "continue": {
-      "title": "Devam et",
-      "all": "Tümü",
-      "empty": "Bu kurulumun dünyaları ve sunucuları burada görünecek.",
-      "quickUnsupported": "Bu Minecraft sürümü doğrudan bir dünyaya giremiyor.",
-      "quickUnsupportedServer": "Bu Minecraft sürümü başlatılır başlatılmaz bir sunucuya katılamıyor."
-    },
     "noSelection": {
       "title": "Kurulum seçilmedi",
       "hint": "Aşağıdaki kütüphaneden bir kurulum seçin — burada görünecek."
@@ -6174,7 +6166,10 @@
       "longestSession": "En uzun oturum"
     },
     "hiddenByFilter_one": "{{count}} gizli",
-    "hiddenByFilter_other": "{{count}} gizli"
+    "hiddenByFilter_other": "{{count}} gizli",
+    "continueTo": "Devam et: {{name}}",
+    "played": "{{when}} oynandı",
+    "newMenu": "Diğer yollar"
   },
   "logs": {
     "searchPlaceholder": "Günlükte ara",
@@ -7061,13 +7056,7 @@
       "now": "Şimdi"
     },
     "home": {
-      "title": "“Oyna” ekranı",
-      "rowTitle": "“Oyna” ekranı blokları",
-      "description": "Listenin üstündeki son kurulum kartı",
-      "hero": "Kurulum kartı",
-      "stats": "İstatistikler",
-      "continue": "“Devam et”",
-      "needsHero": "Bu blok kurulum kartının bir parçası. Önce kartı gösterin"
+      "hero": "Kurulum kartı"
     },
     "instance": {
       "defaultTab": "Açılışta sekme",
@@ -7584,7 +7573,6 @@
     "install": "Yükle"
   },
   "catalog": {
-    "open": "Modlar",
     "searchPlaceholder": "Arayın ya da Modrinth veya CurseForge bağlantısı yapıştırın",
     "anyVersion": "Herhangi bir sürüm",
     "anyLoader": "Herhangi bir yükleyici",

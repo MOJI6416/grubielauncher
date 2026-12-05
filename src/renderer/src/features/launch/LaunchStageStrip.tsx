@@ -68,7 +68,7 @@ export function LaunchStageStrip({ progress }: { progress: LaunchProgress }) {
             )}
           </span>
         </Hint>
-        <span className="ml-auto flex shrink-0 items-baseline gap-2 font-mono text-2xs text-faint tabular-nums">
+        <span className="ml-auto flex shrink-0 items-baseline gap-2 text-xs text-faint tabular-nums">
           <span>
             {index + 1}/{progress.plan.length}
           </span>

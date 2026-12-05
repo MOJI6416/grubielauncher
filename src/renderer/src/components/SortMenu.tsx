@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowDownWideNarrow } from "lucide-react";
+import { ArrowDownWideNarrow, ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,6 +23,7 @@ export function SortMenu<T extends string>({
   options,
   onChange,
   disabled = false,
+  labelled = false,
   className,
   children,
 }: {
@@ -30,6 +31,7 @@ export function SortMenu<T extends string>({
   options: SortOption<T>[];
   onChange: (value: T) => void;
   disabled?: boolean;
+  labelled?: boolean;
   className?: string;
   children?: ReactNode;
 }) {
@@ -41,20 +43,31 @@ export function SortMenu<T extends string>({
 
   return (
     <DropdownMenu>
-      <Hint content={label}>
+      <Hint content={labelled ? undefined : label}>
         <DropdownMenuTrigger asChild disabled={disabled}>
-          <Button
-            variant="outline"
-            size="icon-sm"
-            aria-label={label}
-            className={cn("size-8 shrink-0", className)}
-          >
-            <ArrowDownWideNarrow className="size-3.5" />
-          </Button>
+          {labelled ? (
+            <Button
+              variant="ghost"
+              aria-label={label}
+              className={cn("shrink-0 gap-1.5 text-body", className)}
+            >
+              {current?.label ?? t("common.sort")}
+              <ChevronDown className="size-3.5 text-faint" />
+            </Button>
+          ) : (
+            <Button
+              variant="outline"
+              size="icon-sm"
+              aria-label={label}
+              className={cn("size-8 shrink-0", className)}
+            >
+              <ArrowDownWideNarrow className="size-3.5" />
+            </Button>
+          )}
         </DropdownMenuTrigger>
       </Hint>
       <DropdownMenuContent align="end" className="min-w-44">
-        <DropdownMenuLabel className="text-2xs text-faint">
+        <DropdownMenuLabel className="text-xs text-faint">
           {t("common.sort")}
         </DropdownMenuLabel>
         <DropdownMenuRadioGroup

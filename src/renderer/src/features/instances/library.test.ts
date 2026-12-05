@@ -208,6 +208,28 @@ describe("sortLibrary", () => {
     ).toBe(old);
   });
 
+  it("puts pinned instances right after the running ones", () => {
+    expect(
+      sortLibrary([fresh, old, never], {
+        pinned: ["/never", "/old"],
+        runningKeys: ["/fresh"],
+      }),
+    ).toEqual([fresh, old, never]);
+    expect(
+      sortLibrary([fresh, old, never], { sort: "name", pinned: ["/old"] }),
+    ).toEqual([old, fresh, never]);
+  });
+
+  it("keeps pinned instances in place in the manual order", () => {
+    expect(
+      sortLibrary([old, fresh, never], {
+        sort: "manual",
+        manualOrder: ["/never", "/fresh", "/old"],
+        pinned: ["/old"],
+      }),
+    ).toEqual([never, fresh, old]);
+  });
+
   it("sorts by playtime and falls back to the name", () => {
     expect(
       sortLibrary([old, fresh, never], {

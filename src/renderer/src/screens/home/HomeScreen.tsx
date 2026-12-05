@@ -1,12 +1,7 @@
 import { useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import {
-  AnimatePresence,
-  LazyMotion,
-  domAnimation,
-  m,
-} from "motion/react";
+import { AnimatePresence, LazyMotion, domAnimation, m } from "motion/react";
 import { useReducedMotionPreference } from "@/lib/motionPreference";
 import { LayoutGrid } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -25,24 +20,24 @@ import { instanceKey } from "@renderer/features/instances/selectors";
 import { useInstanceStatsSync } from "@renderer/features/instances/instanceStats";
 import type { RunGameParams } from "@renderer/features/launch/types";
 import { isSlotHidden, slotId } from "@renderer/features/layout/layout";
-import {
-  useLayout,
-  useLayoutEditing,
-} from "@renderer/features/layout/useLayout";
-import { HomeLayoutBar } from "@renderer/features/layout/HomeLayoutBar";
+import { useLayout } from "@renderer/features/layout/useLayout";
 
-const HERO_HEIGHT = 190;
+const HERO_HEIGHT = 176;
 
 function HeroPlaceholder() {
   const { t } = useTranslation();
 
   return (
-    <section className="flex h-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-card px-6 text-center">
+    <section className="flex h-full flex-col items-center justify-center gap-3 rounded-xl bg-surface-2 px-6 text-center">
       <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-faint">
         <LayoutGrid className="size-5" />
       </span>
       <div className="flex min-w-0 flex-col gap-1 text-center">
-        <Hint content={t("home.noSelection.title")} variant="text" truncatedOnly>
+        <Hint
+          content={t("home.noSelection.title")}
+          variant="text"
+          truncatedOnly
+        >
           <p className="truncate text-base font-semibold text-foreground">
             {t("home.noSelection.title")}
           </p>
@@ -78,7 +73,6 @@ export function HomeScreen({
     setTagsEditor({ key, name });
 
   const layout = useLayout();
-  const editing = useLayoutEditing();
   const hasHero =
     (!versionsLoaded || versions.length > 0) &&
     !isSlotHidden(layout, slotId.home("hero"));
@@ -89,9 +83,7 @@ export function HomeScreen({
       : "empty";
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3">
-      {editing && <HomeLayoutBar />}
-
+    <div className="flex h-full min-h-0 flex-col gap-4">
       {hasHero && (
         <LazyMotion features={domAnimation}>
           <div
@@ -109,7 +101,7 @@ export function HomeScreen({
                 className="absolute inset-0"
               >
                 {!versionsLoaded ? (
-                  <Skeleton className="size-full rounded-2xl" />
+                  <Skeleton className="size-full rounded-xl" />
                 ) : selected ? (
                   <HomeHero
                     instance={selected}

@@ -1,4 +1,11 @@
-import { DragEvent, Fragment, useEffect, useMemo, useRef, useState } from "react";
+import {
+  DragEvent,
+  Fragment,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { showFailureToast } from "@renderer/utilities/failures";
@@ -6,6 +13,7 @@ import {
   ArrowDown,
   ArrowRightLeft,
   ArrowUp,
+  ChevronDown,
   ChevronRight,
   CloudDownload,
   Ellipsis,
@@ -19,6 +27,7 @@ import {
   ListFilter,
   Rows4,
   PackagePlus,
+  Plus,
   Search,
   SearchX,
   Tag,
@@ -26,9 +35,7 @@ import {
   TriangleAlert,
   LogIn,
   X,
-  Blocks,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Collapse } from "@/components/ui/collapse";
 import {
@@ -48,6 +55,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
@@ -60,7 +69,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -151,15 +159,12 @@ import {
   sortLibrary,
   toggleFilter,
 } from "./library";
-import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { SortMenu } from "@renderer/components/SortMenu";
-import {
-  RemovalItem,
-  RemovalList,
-} from "@renderer/components/RemovalCollapse";
+import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
 import { showUndoToast } from "@renderer/utilities/undoToast";
 import { openAddAccount } from "@renderer/features/accounts/addAccountRequest";
 import { PopularModpacks } from "./PopularModpacks";
+import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
 
@@ -413,7 +418,8 @@ export function InstanceLibrary({
         });
         const next = { ...file, groups };
 
-        return snapshot.ungroupedCollapsed !== (next.ungroupedCollapsed === true)
+        return snapshot.ungroupedCollapsed !==
+          (next.ungroupedCollapsed === true)
           ? toggleUngrouped(next)
           : next;
       }),
@@ -527,6 +533,52 @@ export function InstanceLibrary({
     });
   };
 
+  const importFromFile = async () => {
+    const filePaths = await api.other.openFileDialog(false, [
+      { name: "Modpack", extensions: ["zip", "mrpack"] },
+    ]);
+    if (!filePaths.length) return;
+    openNewInstance({ importFilePath: filePaths[0] });
+  };
+
+  const newMenu = [
+    {
+      id: "custom",
+      icon: PackagePlus,
+      label: t("newInstance.sources.custom"),
+      disabled: !account,
+      onSelect: () => openNewInstance(),
+    },
+    {
+      id: "catalog",
+      icon: Layers3,
+      label: t("newInstance.sources.catalog"),
+      disabled: !account,
+      onSelect: () => openNewInstance({ source: "catalog" }),
+    },
+    {
+      id: "file",
+      icon: FolderInput,
+      label: t("addVersion.tabs.fromFile"),
+      disabled: !account,
+      onSelect: () => void importFromFile(),
+    },
+    {
+      id: "launchers",
+      icon: ArrowRightLeft,
+      label: t("newInstance.sources.launchers"),
+      disabled: !account,
+      onSelect: () => openNewInstance({ source: "launchers" }),
+    },
+    {
+      id: "group",
+      icon: FolderPlus,
+      label: t("versions.groups.create"),
+      disabled: false,
+      onSelect: onCreateGroup,
+    },
+  ];
+
   const groupItems = (itemKey: string) => (
     <>
       <ContextMenuItem
@@ -559,245 +611,285 @@ export function InstanceLibrary({
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
       {!versionsLoaded ? (
-        <div className="mb-2.5 flex h-9 shrink-0 items-center gap-2">
-          <Skeleton className="h-9 w-56 rounded-lg" />
+        <div className="mb-3 flex h-9 shrink-0 items-center gap-2">
+          <Skeleton className="h-9 w-full max-w-90 rounded-lg" />
           <Skeleton className="h-9 w-28 rounded-lg" />
-          <Skeleton className="h-9 w-24 rounded-lg" />
-          <Skeleton className="h-9 w-18 rounded-lg" />
-          <Skeleton className="ml-auto h-9 w-32 rounded-lg" />
+          <Skeleton className="ml-auto h-9 w-36 rounded-lg" />
         </div>
       ) : (
         hasInstances && (
-          <div className="mb-2.5 flex h-9 shrink-0 items-center gap-2">
-            <div className="relative w-56 shrink-0">
-              <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
-              <Input
-                value={query}
-                placeholder={t("versions.searchPlaceholder")}
-                className="h-9 pl-8"
-                onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key !== "ArrowDown") return;
-                  if (focusOption(1)) event.preventDefault();
-                }}
-              />
-            </div>
+          <div className="mb-3 flex shrink-0 flex-col gap-2">
+            <div className="flex h-9 min-w-0 items-center gap-2">
+              <label className="flex h-9 w-full max-w-90 min-w-0 items-center gap-2 rounded-lg bg-surface-2 pr-1 pl-3 focus-within:ring-2 focus-within:ring-ring">
+                <Search className="size-4 shrink-0 text-faint" />
+                <input
+                  value={query}
+                  placeholder={t("versions.searchPlaceholder")}
+                  aria-label={t("versions.searchPlaceholder")}
+                  className="h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-faint"
+                  onChange={(event) => setQuery(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape" && query) {
+                      event.preventDefault();
+                      setQuery("");
+                      return;
+                    }
+                    if (event.key !== "ArrowDown") return;
+                    if (focusOption(1)) event.preventDefault();
+                  }}
+                />
+                <DropdownMenu>
+                  <Hint content={t("versions.filters.title")}>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon-xs"
+                        aria-label={t("versions.filters.title")}
+                        className={cn(
+                          "relative shrink-0",
+                          filterCount > 0 && "text-foreground",
+                        )}
+                      >
+                        <ListFilter />
+                        {filterCount > 0 && (
+                          <span className="absolute -top-0.5 -right-0.5 flex size-3.5 items-center justify-center rounded-full bg-info text-2xs leading-none text-background tabular-nums">
+                            {filterCount}
+                          </span>
+                        )}
+                      </Button>
+                    </DropdownMenuTrigger>
+                  </Hint>
+                  <DropdownMenuContent align="end" className="w-56">
+                    {facetCount === 0 && (
+                      <div className="px-2 py-2.5 text-center">
+                        {organizeUnreadable ? (
+                          <p className="flex items-start gap-1.5 text-left text-xs text-warning">
+                            <TriangleAlert className="mt-px size-3.5 shrink-0" />
+                            {t("versions.organizeLoadFailed")}
+                          </p>
+                        ) : (
+                          <>
+                            <p className="text-xs text-muted-foreground">
+                              {t("versions.filters.empty")}
+                            </p>
+                            <p className="mt-1 text-xs text-faint">
+                              {t("versions.filters.emptyHint")}
+                            </p>
+                          </>
+                        )}
+                      </div>
+                    )}
 
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="secondary" size="sm" className="h-9 shrink-0">
-                  <ListFilter />
-                  {t("versions.filters.title")}
-                  {filterCount > 0 && (
-                    <span className="ml-0.5 flex size-4 items-center justify-center rounded-full bg-info/15 font-mono text-3xs text-info">
-                      {filterCount}
-                    </span>
-                  )}
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-56">
-                {facetCount === 0 && (
-                  <div className="px-2 py-2.5 text-center">
-                    {organizeUnreadable ? (
-                      <p className="flex items-start gap-1.5 text-left text-xs text-warning">
-                        <TriangleAlert className="mt-px size-3.5 shrink-0" />
-                        {t("versions.organizeLoadFailed")}
-                      </p>
-                    ) : (
+                    {facets.loader.length > 0 && (
                       <>
-                        <p className="text-xs text-muted-foreground">
-                          {t("versions.filters.empty")}
-                        </p>
-                        <p className="mt-1 text-xs text-faint">
-                          {t("versions.filters.emptyHint")}
-                        </p>
+                        <DropdownMenuLabel>
+                          {t("versions.loader")}
+                        </DropdownMenuLabel>
+                        {facets.loader.map((loader) => (
+                          <DropdownMenuCheckboxItem
+                            key={`loader-${loader}`}
+                            checked={filters.loader.includes(loader)}
+                            onSelect={(event) => event.preventDefault()}
+                            onCheckedChange={() => flip("loader", loader)}
+                          >
+                            <LoaderLabel loader={loader} />
+                          </DropdownMenuCheckboxItem>
+                        ))}
                       </>
                     )}
-                  </div>
-                )}
 
-                {facets.loader.length > 0 && (
-                  <>
-                    <DropdownMenuLabel>
-                      {t("versions.loader")}
-                    </DropdownMenuLabel>
-                    {facets.loader.map((loader) => (
-                      <DropdownMenuCheckboxItem
-                        key={`loader-${loader}`}
-                        checked={filters.loader.includes(loader)}
-                        onSelect={(event) => event.preventDefault()}
-                        onCheckedChange={() => flip("loader", loader)}
-                      >
-                        <LoaderLabel loader={loader} />
-                      </DropdownMenuCheckboxItem>
-                    ))}
-                  </>
-                )}
+                    {facets.state.length > 0 && (
+                      <>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuCheckboxItem
+                          checked={filters.state.includes("behind")}
+                          onSelect={(event) => event.preventDefault()}
+                          onCheckedChange={() => flip("state", "behind")}
+                        >
+                          <span className="flex items-center gap-2">
+                            <CloudDownload className="size-3.5 text-warning" />
+                            {t("versions.state.needsUpdate")}
+                          </span>
+                        </DropdownMenuCheckboxItem>
+                      </>
+                    )}
 
-                {facets.state.length > 0 && (
-                  <>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuCheckboxItem
-                      checked={filters.state.includes("behind")}
-                      onSelect={(event) => event.preventDefault()}
-                      onCheckedChange={() => flip("state", "behind")}
-                    >
-                      <span className="flex items-center gap-2">
-                        <CloudDownload className="size-3.5 text-warning" />
-                        {t("versions.state.needsUpdate")}
-                      </span>
-                    </DropdownMenuCheckboxItem>
-                  </>
-                )}
+                    {facets.tag.length > 0 && (
+                      <>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuLabel>
+                          {t("versions.tags.manage")}
+                        </DropdownMenuLabel>
+                        {facets.tag.map((tag) => (
+                          <DropdownMenuCheckboxItem
+                            key={`tag-${tag}`}
+                            checked={filters.tag.includes(tag)}
+                            onSelect={(event) => event.preventDefault()}
+                            onCheckedChange={() => flip("tag", tag)}
+                          >
+                            <span className="flex items-center gap-2">
+                              <Tag className="size-3.5 text-faint" />
+                              {tag}
+                            </span>
+                          </DropdownMenuCheckboxItem>
+                        ))}
+                      </>
+                    )}
 
-                {facets.tag.length > 0 && (
-                  <>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuLabel>
-                      {t("versions.tags.manage")}
-                    </DropdownMenuLabel>
-                    {facets.tag.map((tag) => (
-                      <DropdownMenuCheckboxItem
-                        key={`tag-${tag}`}
-                        checked={filters.tag.includes(tag)}
-                        onSelect={(event) => event.preventDefault()}
-                        onCheckedChange={() => flip("tag", tag)}
-                      >
-                        <span className="flex items-center gap-2">
-                          <Tag className="size-3.5 text-faint" />
-                          {tag}
-                        </span>
-                      </DropdownMenuCheckboxItem>
-                    ))}
-                  </>
-                )}
+                    {filterCount > 0 && (
+                      <>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                          onSelect={() => setFilters(EMPTY_LIBRARY_FILTERS)}
+                        >
+                          <X />
+                          <span>{t("versions.clearFilters")}</span>
+                        </DropdownMenuItem>
+                      </>
+                    )}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </label>
 
-                {filterCount > 0 && (
-                  <>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      onSelect={() => setFilters(EMPTY_LIBRARY_FILTERS)}
-                    >
-                      <X />
-                      <span>{t("versions.clearFilters")}</span>
-                    </DropdownMenuItem>
-                  </>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            <Button
-              variant="secondary"
-              size="sm"
-              className="h-9 shrink-0"
-              onClick={onCreateGroup}
-            >
-              <FolderPlus />
-              {t("versions.groups.button")}
-            </Button>
-
-            <SortMenu
-              value={sort}
-              options={LIBRARY_SORTS.map((option) => ({
-                value: option,
-                label: t(`versions.sort.${option}`),
-              }))}
-              onChange={(value) =>
-                void patchSettings({ instancesSort: value }).catch((error) =>
-                  showFailureToast(t("settings.saveFailed"), error, {
-                    channels: ["fs:writeJSON"],
-                  }),
-                )
-              }
-              className="size-9"
-            />
-
-            <SegmentedControl
-              iconOnly
-              value={view}
-              ariaLabel={t("versions.viewLabel")}
-              options={VIEW_MODES.map((mode) => ({
-                value: mode,
-                label: t(VIEW_LABELS[mode]),
-                icon: <ViewIcon mode={mode} />,
-              }))}
-              onChange={(mode) =>
-                void patchSettings({ instancesView: mode }).catch((error) =>
-                  showFailureToast(t("settings.saveFailed"), error, {
-                    channels: ["fs:writeJSON"],
-                  }),
-                )
-              }
-              className="h-9 p-1"
-            />
-
-            <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden">
-              {activeFilters.slice(0, 3).map(({ facet, value }) => (
-                <Badge
-                  key={`${facet}:${value}`}
-                  variant="secondary"
-                  className="shrink-0 gap-1 pr-1"
+              <SortMenu
+                labelled
+                value={sort}
+                options={LIBRARY_SORTS.map((option) => ({
+                  value: option,
+                  label: t(`versions.sort.${option}`),
+                }))}
+                onChange={(value) =>
+                  void patchSettings({ instancesSort: value }).catch((error) =>
+                    showFailureToast(t("settings.saveFailed"), error, {
+                      channels: ["fs:writeJSON"],
+                    }),
+                  )
+                }
+              >
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel className="text-xs text-faint">
+                  {t("versions.viewLabel")}
+                </DropdownMenuLabel>
+                <DropdownMenuRadioGroup
+                  value={view}
+                  onValueChange={(mode) =>
+                    void patchSettings({
+                      instancesView: mode as InstancesView,
+                    }).catch((error) =>
+                      showFailureToast(t("settings.saveFailed"), error, {
+                        channels: ["fs:writeJSON"],
+                      }),
+                    )
+                  }
                 >
-                  <Hint
-                    content={facetLabel(facet, value)}
-                    variant="text"
-                    truncatedOnly
+                  {VIEW_MODES.map((mode) => (
+                    <DropdownMenuRadioItem key={mode} value={mode}>
+                      <ViewIcon mode={mode} />
+                      {t(VIEW_LABELS[mode])}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </SortMenu>
+
+              <span className="flex-1" />
+
+              <div className="flex shrink-0 items-center">
+                <Hint
+                  content={account ? undefined : t("versions.emptyNoAccount")}
+                >
+                  <Button
+                    variant="outline"
+                    className="rounded-r-none border-r-0 text-body"
+                    data-focus-key="new-instance"
+                    disabled={!account}
+                    onClick={() => {
+                      countFeature("home.newInstance");
+                      openNewInstance();
+                    }}
                   >
-                    <span className="max-w-28 truncate">
-                      {facetLabel(facet, value)}
-                    </span>
-                  </Hint>
-                  <Hint content={t("versions.clearFilters")}>
-                    <button
-                      type="button"
-                      className="rounded-full p-0.5 hover:bg-foreground/10"
-                      aria-label={t("versions.clearFilters")}
-                      onClick={() => flip(facet, value)}
-                    >
-                      <X className="size-3" />
-                    </button>
-                  </Hint>
-                </Badge>
-              ))}
-              {activeFilters.length > 3 && (
-                <span className="shrink-0 font-mono text-2xs text-faint">
-                  +{activeFilters.length - 3}
-                </span>
-              )}
-              {hiddenCount > 0 && (
-                <Hint content={t("versions.clearFilters")} variant="text">
-                  <button
-                    type="button"
-                    onClick={reset}
-                    className="shrink-0 rounded text-2xs text-faint transition-colors hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                  >
-                    {t("home.hiddenByFilter", { count: hiddenCount })}
-                  </button>
+                    <Plus />
+                    {t("versions.create")}
+                  </Button>
                 </Hint>
-              )}
+                <DropdownMenu>
+                  <Hint content={t("home.newMenu")}>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        className="w-8 rounded-l-none"
+                        aria-label={t("home.newMenu")}
+                      >
+                        <ChevronDown />
+                      </Button>
+                    </DropdownMenuTrigger>
+                  </Hint>
+                  <DropdownMenuContent align="end" className="w-52">
+                    {newMenu.map((item) => (
+                      <Fragment key={item.id}>
+                        {item.id === "group" && <DropdownMenuSeparator />}
+                        <DropdownMenuItem
+                          disabled={item.disabled}
+                          onSelect={() => {
+                            countFeature("home.newInstanceMenu");
+                            item.onSelect();
+                          }}
+                        >
+                          <item.icon />
+                          <span>{item.label}</span>
+                        </DropdownMenuItem>
+                      </Fragment>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
             </div>
 
-            <Button
-              variant="secondary"
-              className="h-9 shrink-0"
-              onClick={() => navigate({ name: "catalog" })}
-            >
-              <Blocks />
-              {t("catalog.open")}
-            </Button>
-
-            <Hint content={account ? undefined : t("versions.emptyNoAccount")}>
-              <Button
-                variant="secondary"
-                className="h-9 shrink-0"
-                data-focus-key="new-instance"
-                disabled={!account}
-                onClick={() => openNewInstance()}
-              >
-                <PackagePlus />
-                {t("versions.create")}
-              </Button>
-            </Hint>
+            {(activeFilters.length > 0 || hiddenCount > 0) && (
+              <div className="flex min-w-0 items-center gap-1.5 overflow-hidden">
+                {activeFilters.slice(0, 4).map(({ facet, value }) => (
+                  <span
+                    key={`${facet}:${value}`}
+                    className="flex h-7 shrink-0 items-center gap-1 rounded-lg bg-surface-2 pr-1 pl-2.5 text-xs text-foreground"
+                  >
+                    <Hint
+                      content={facetLabel(facet, value)}
+                      variant="text"
+                      truncatedOnly
+                    >
+                      <span className="max-w-32 truncate">
+                        {facetLabel(facet, value)}
+                      </span>
+                    </Hint>
+                    <Hint content={t("versions.clearFilters")}>
+                      <button
+                        type="button"
+                        className="flex size-5 items-center justify-center rounded-md text-faint hover:bg-surface-3 hover:text-foreground"
+                        aria-label={t("versions.clearFilters")}
+                        onClick={() => flip(facet, value)}
+                      >
+                        <X className="size-3" />
+                      </button>
+                    </Hint>
+                  </span>
+                ))}
+                {activeFilters.length > 4 && (
+                  <span className="shrink-0 text-xs text-faint tabular-nums">
+                    +{activeFilters.length - 4}
+                  </span>
+                )}
+                {hiddenCount > 0 && (
+                  <Button
+                    variant="ghost"
+                    size="xs"
+                    onClick={reset}
+                    className="shrink-0 text-muted-foreground"
+                  >
+                    {t("home.hiddenByFilter", { count: hiddenCount })}
+                  </Button>
+                )}
+              </div>
+            )}
           </div>
         )
       )}
@@ -828,7 +920,7 @@ export function InstanceLibrary({
           ))}
         </div>
       ) : versionsUnreadable ? (
-        <Empty className="min-h-0 flex-1 border border-destructive/40 bg-surface-2">
+        <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <FolderSearch className="text-destructive" />
@@ -854,7 +946,7 @@ export function InstanceLibrary({
           </div>
         </Empty>
       ) : !hasInstances ? (
-        <Empty className="min-h-0 flex-1 border border-dashed border-border bg-card">
+        <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <PackagePlus />
@@ -871,7 +963,10 @@ export function InstanceLibrary({
               <>
                 <Button
                   data-focus-key="new-instance"
-                  onClick={() => openNewInstance()}
+                  onClick={() => {
+                    countFeature("home.newInstance");
+                    openNewInstance();
+                  }}
                 >
                   <PackagePlus />
                   {t("versions.create")}
@@ -885,13 +980,7 @@ export function InstanceLibrary({
                 </Button>
                 <Button
                   variant="secondary"
-                  onClick={async () => {
-                    const filePaths = await api.other.openFileDialog(false, [
-                      { name: "Modpack", extensions: ["zip", "mrpack"] },
-                    ]);
-                    if (!filePaths.length) return;
-                    openNewInstance({ importFilePath: filePaths[0] });
-                  }}
+                  onClick={() => void importFromFile()}
                 >
                   <FolderInput />
                   {t("addVersion.tabs.fromFile")}
@@ -922,7 +1011,7 @@ export function InstanceLibrary({
           <PopularModpacks className="mt-4" />
         </Empty>
       ) : visible.length === 0 ? (
-        <Empty className="min-h-0 flex-1 border border-dashed border-border bg-card">
+        <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <SearchX />
@@ -963,17 +1052,21 @@ export function InstanceLibrary({
                       }}
                       className={cn(
                         "sticky top-0 z-10 flex h-7 shrink-0 items-center gap-2 bg-background px-1",
-                        isDragging && "rounded-lg border border-dashed border-input",
+                        isDragging && "rounded-lg bg-row-hover",
                       )}
                     >
                       {isFiltering ? (
                         <span className="flex min-w-0 flex-1 items-center gap-1.5 pl-5">
-                          <Hint content={entry.name} variant="text" truncatedOnly>
-                            <span className="truncate text-3xs font-semibold tracking-[0.09em] text-faint uppercase">
+                          <Hint
+                            content={entry.name}
+                            variant="text"
+                            truncatedOnly
+                          >
+                            <span className="truncate text-xs font-medium text-muted-foreground">
                               {entry.name}
                             </span>
                           </Hint>
-                          <span className="shrink-0 font-mono text-3xs text-faint">
+                          <span className="shrink-0 text-xs text-faint tabular-nums">
                             {entry.count}
                           </span>
                         </span>
@@ -995,12 +1088,16 @@ export function InstanceLibrary({
                               !entry.collapsed && "rotate-90",
                             )}
                           />
-                          <Hint content={entry.name} variant="text" truncatedOnly>
-                            <span className="truncate text-3xs font-semibold tracking-[0.09em] text-faint uppercase">
+                          <Hint
+                            content={entry.name}
+                            variant="text"
+                            truncatedOnly
+                          >
+                            <span className="truncate text-xs font-medium text-muted-foreground">
                               {entry.name}
                             </span>
                           </Hint>
-                          <span className="shrink-0 font-mono text-3xs text-faint">
+                          <span className="shrink-0 text-xs text-faint tabular-nums">
                             {entry.count}
                           </span>
                         </button>
@@ -1021,19 +1118,27 @@ export function InstanceLibrary({
                             </DropdownMenuTrigger>
                           </Hint>
                           <DropdownMenuContent align="end" className="w-52">
-                            {groupActions(entry.id, entry.name).map((action) => (
-                              <Fragment key={action.id}>
-                                {action.destructive && <DropdownMenuSeparator />}
-                                <DropdownMenuItem
-                                  variant={action.destructive ? "destructive" : "default"}
-                                  disabled={action.disabled}
-                                  onSelect={action.onSelect}
-                                >
-                                  <action.icon />
-                                  <span>{action.label}</span>
-                                </DropdownMenuItem>
-                              </Fragment>
-                            ))}
+                            {groupActions(entry.id, entry.name).map(
+                              (action) => (
+                                <Fragment key={action.id}>
+                                  {action.destructive && (
+                                    <DropdownMenuSeparator />
+                                  )}
+                                  <DropdownMenuItem
+                                    variant={
+                                      action.destructive
+                                        ? "destructive"
+                                        : "default"
+                                    }
+                                    disabled={action.disabled}
+                                    onSelect={action.onSelect}
+                                  >
+                                    <action.icon />
+                                    <span>{action.label}</span>
+                                  </DropdownMenuItem>
+                                </Fragment>
+                              ),
+                            )}
                           </DropdownMenuContent>
                         </DropdownMenu>
                       )}
@@ -1050,7 +1155,9 @@ export function InstanceLibrary({
                           <Fragment key={action.id}>
                             {action.destructive && <ContextMenuSeparator />}
                             <ContextMenuItem
-                              variant={action.destructive ? "destructive" : "default"}
+                              variant={
+                                action.destructive ? "destructive" : "default"
+                              }
                               disabled={action.disabled}
                               onSelect={action.onSelect}
                             >
@@ -1219,19 +1326,19 @@ export function InstanceLibrary({
                   )}
                 >
                   {section.header && renderEntry(section.header)}
-                  {view === "grid"
-                    ? section.items.length > 0 && (
-                        <div className="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-3">
-                          <RemovalList sourceKeys={instanceKeys}>
-                            {section.items.map(renderEntry)}
-                          </RemovalList>
-                        </div>
-                      )
-                    : (
+                  {view === "grid" ? (
+                    section.items.length > 0 && (
+                      <div className="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-3">
                         <RemovalList sourceKeys={instanceKeys}>
                           {section.items.map(renderEntry)}
                         </RemovalList>
-                      )}
+                      </div>
+                    )
+                  ) : (
+                    <RemovalList sourceKeys={instanceKeys}>
+                      {section.items.map(renderEntry)}
+                    </RemovalList>
+                  )}
                 </div>
               );
             })}
@@ -1261,7 +1368,6 @@ export function InstanceLibrary({
           onClose={() => setRenamingGroup(null)}
         />
       )}
-
     </section>
   );
 }

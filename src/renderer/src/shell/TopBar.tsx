@@ -1,6 +1,12 @@
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { ChevronLeft, ChevronRight, Search, Sparkles, WifiOff } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  Sparkles,
+  WifiOff,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CollapseInline } from "@/components/ui/collapse";
 import { Hint } from "@renderer/components/Hint";
@@ -71,7 +77,8 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
       <div
         className="flex min-w-0 items-center gap-3"
         style={{
-          paddingLeft: "max(0.875rem, calc(env(titlebar-area-x, 0px) + 0.25rem))",
+          paddingLeft:
+            "max(0.875rem, calc(env(titlebar-area-x, 0px) + 0.25rem))",
         }}
       >
         <span className="relative flex size-4 shrink-0 items-center justify-center">

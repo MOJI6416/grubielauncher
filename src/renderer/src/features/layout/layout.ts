@@ -13,7 +13,7 @@ export type NavSlot =
   | "catalog"
   | "settings";
 export type SidebarSection = "now";
-export type HomeBlock = "hero" | "stats" | "continue";
+export type HomeBlock = "hero";
 export type OverviewCard = "screenshots" | "notes" | "sessions";
 
 export const NAV_SLOTS: NavSlot[] = [
@@ -27,7 +27,7 @@ export const NAV_SLOTS: NavSlot[] = [
 ];
 export const FIXED_NAV_SLOTS: NavSlot[] = ["play", "settings"];
 export const SIDEBAR_SECTIONS: SidebarSection[] = ["now"];
-export const HOME_BLOCKS: HomeBlock[] = ["hero", "stats", "continue"];
+export const HOME_BLOCKS: HomeBlock[] = ["hero"];
 export const OVERVIEW_CARDS: OverviewCard[] = ["screenshots", "notes", "sessions"];
 export const HIDEABLE_TABS: InstanceTab[] = [
   "worlds",

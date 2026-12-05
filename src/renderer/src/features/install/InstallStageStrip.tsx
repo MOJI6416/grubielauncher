@@ -33,7 +33,7 @@ export function InstallStageStrip() {
               : t(stageLabelKey(progress.stage, progress.operation))}
           </span>
         </Hint>
-        <span className="ml-auto flex shrink-0 items-baseline gap-2 font-mono text-2xs text-faint tabular-nums">
+        <span className="ml-auto flex shrink-0 items-baseline gap-2 text-xs text-faint tabular-nums">
           {index !== -1 && plan.length > 1 && (
             <span>
               {index + 1}/{plan.length}

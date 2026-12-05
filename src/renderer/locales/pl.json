@@ -2343,9 +2343,9 @@
         "keywords": "panel boczny menu elementy kolejność ukryj ludzie aktualności instancje"
       },
       "layoutHome": {
-        "title": "Bloki ekranu „Graj”",
-        "description": "Karta, statystyki, „Kontynuuj”",
-        "keywords": "strona główna graj karta statystyki kontynuuj ukryj"
+        "title": "Karta instancji",
+        "description": "Nad listą instancji",
+        "keywords": "strona główna graj karta hero ukryj"
       },
       "layoutInstanceTab": {
         "title": "Karta przy otwarciu",
@@ -2738,7 +2738,6 @@
     "deleteBusyHint": "Launcher jest zajęty inną instalacją lub usuwaniem. Poczekaj na zakończenie i spróbuj ponownie.",
     "groups": {
       "create": "Nowa grupa",
-      "button": "Grupa",
       "placeholder": "Nazwa grupy",
       "hint": "Przeciągnij instancję na nagłówek grupy, aby ją tam przenieść.",
       "ungrouped": "Bez grupy",
@@ -6260,13 +6259,6 @@
     }
   },
   "home": {
-    "continue": {
-      "title": "Kontynuuj",
-      "all": "Wszystko",
-      "empty": "Tu pojawią się światy i serwery tej instancji.",
-      "quickUnsupported": "Ta wersja Minecrafta nie potrafi wejść prosto do świata.",
-      "quickUnsupportedServer": "Ta wersja Minecrafta nie potrafi dołączyć do serwera zaraz po uruchomieniu."
-    },
     "noSelection": {
       "title": "Nie wybrano instancji",
       "hint": "Wybierz instancję w bibliotece poniżej — pojawi się tutaj."
@@ -6293,7 +6285,10 @@
     "hiddenByFilter_one": "{{count}} ukryta",
     "hiddenByFilter_few": "{{count}} ukryte",
     "hiddenByFilter_many": "{{count}} ukrytych",
-    "hiddenByFilter_other": "{{count}} ukrytej"
+    "hiddenByFilter_other": "{{count}} ukrytej",
+    "continueTo": "Kontynuuj „{{name}}”",
+    "played": "grano {{when}}",
+    "newMenu": "Inne sposoby"
   },
   "logs": {
     "searchPlaceholder": "Szukaj w logu",
@@ -7192,13 +7187,7 @@
       "now": "Teraz"
     },
     "home": {
-      "title": "Ekran „Graj”",
-      "rowTitle": "Bloki ekranu „Graj”",
-      "description": "Karta ostatniej instancji nad listą",
-      "hero": "Karta instancji",
-      "stats": "Statystyki",
-      "continue": "„Kontynuuj”",
-      "needsHero": "Ten blok jest częścią karty instancji. Najpierw pokaż kartę"
+      "hero": "Karta instancji"
     },
     "instance": {
       "defaultTab": "Karta przy otwarciu",
@@ -7747,7 +7736,6 @@
     "install": "Zainstaluj"
   },
   "catalog": {
-    "open": "Mody",
     "searchPlaceholder": "Szukaj lub wklej link do Modrinth i CurseForge",
     "anyVersion": "Dowolna wersja",
     "anyLoader": "Dowolny loader",

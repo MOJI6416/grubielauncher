@@ -2298,9 +2298,9 @@
         "keywords": "seitenleiste menü einträge reihenfolge ausblenden leute neuigkeiten instanzen"
       },
       "layoutHome": {
-        "title": "Blöcke auf „Spielen“",
-        "description": "Instanzkarte, Statistik, Weiterspielen",
-        "keywords": "startseite spielen karte statistik weiterspielen ausblenden"
+        "title": "Instanzkarte",
+        "description": "Über der Instanzliste",
+        "keywords": "startseite spielen karte hero ausblenden"
       },
       "layoutInstanceTab": {
         "title": "Tab beim Öffnen",
@@ -2691,7 +2691,6 @@
     "deleteBusyHint": "Der Launcher ist mit einer anderen Installation oder Entfernung beschäftigt. Warten Sie, bis sie abgeschlossen ist, und versuchen Sie es erneut.",
     "groups": {
       "create": "Neue Gruppe",
-      "button": "Gruppe",
       "placeholder": "Gruppenname",
       "hint": "Ziehen Sie eine Instanz auf eine Gruppenüberschrift, um sie dorthin zu verschieben.",
       "ungrouped": "Ohne Gruppe",
@@ -6145,13 +6144,6 @@
     }
   },
   "home": {
-    "continue": {
-      "title": "Weiterspielen",
-      "all": "Alle",
-      "empty": "Welten und Server dieser Instanz erscheinen hier.",
-      "quickUnsupported": "Diese Minecraft-Version kann nicht direkt in eine Welt springen.",
-      "quickUnsupportedServer": "Diese Minecraft-Version kann beim Start nicht direkt einem Server beitreten."
-    },
     "noSelection": {
       "title": "Keine Instanz gewählt",
       "hint": "Wählen Sie unten in der Bibliothek eine Instanz – sie erscheint dann hier."
@@ -6174,7 +6166,10 @@
       "longestSession": "Längste Sitzung"
     },
     "hiddenByFilter_one": "{{count}} ausgeblendet",
-    "hiddenByFilter_other": "{{count}} ausgeblendet"
+    "hiddenByFilter_other": "{{count}} ausgeblendet",
+    "continueTo": "„{{name}}“ fortsetzen",
+    "played": "gespielt {{when}}",
+    "newMenu": "Weitere Wege"
   },
   "logs": {
     "searchPlaceholder": "Log durchsuchen",
@@ -7061,13 +7056,7 @@
       "now": "Jetzt"
     },
     "home": {
-      "title": "„Spielen“",
-      "rowTitle": "Blöcke auf „Spielen“",
-      "description": "Karte der letzten Instanz über der Liste",
-      "hero": "Instanzkarte",
-      "stats": "Statistik",
-      "continue": "„Weiterspielen“",
-      "needsHero": "Dieser Block gehört zur Instanzkarte. Blenden Sie zuerst die Karte ein"
+      "hero": "Instanzkarte"
     },
     "instance": {
       "defaultTab": "Tab beim Öffnen",
@@ -7584,7 +7573,6 @@
     "install": "Installieren"
   },
   "catalog": {
-    "open": "Mods",
     "searchPlaceholder": "Suche oder Link zu Modrinth und CurseForge",
     "anyVersion": "Jede Version",
     "anyLoader": "Jeder Loader",

@@ -2322,9 +2322,9 @@
         "keywords": "barre latérale menu éléments ordre masquer personnes actualités instances"
       },
       "layoutHome": {
-        "title": "Blocs de « Jouer »",
-        "description": "Carte, statistiques, « Continuer »",
-        "keywords": "accueil jouer carte statistiques continuer masquer"
+        "title": "Carte d’instance",
+        "description": "Au-dessus de la liste des instances",
+        "keywords": "accueil jouer carte hero masquer"
       },
       "layoutInstanceTab": {
         "title": "Onglet à l’ouverture",
@@ -2716,7 +2716,6 @@
     "deleteBusyHint": "Le launcher est occupé par une autre installation ou suppression. Attendez qu’elle se termine et réessayez.",
     "groups": {
       "create": "Nouveau groupe",
-      "button": "Groupe",
       "placeholder": "Nom du groupe",
       "hint": "Faites glisser une instance sur l’en-tête d’un groupe pour l’y déplacer.",
       "ungrouped": "Sans groupe",
@@ -6204,13 +6203,6 @@
     }
   },
   "home": {
-    "continue": {
-      "title": "Continuer",
-      "all": "Tout",
-      "empty": "Les mondes et serveurs de cette instance s’afficheront ici.",
-      "quickUnsupported": "Cette version de Minecraft ne peut pas entrer directement dans un monde.",
-      "quickUnsupportedServer": "Cette version de Minecraft ne peut pas rejoindre un serveur directement au lancement."
-    },
     "noSelection": {
       "title": "Aucune instance choisie",
       "hint": "Choisissez une instance dans la bibliothèque ci-dessous — elle s’affichera ici."
@@ -6235,7 +6227,10 @@
     },
     "hiddenByFilter_one": "{{count}} masquée",
     "hiddenByFilter_many": "{{count}} masquées",
-    "hiddenByFilter_other": "{{count}} masquées"
+    "hiddenByFilter_other": "{{count}} masquées",
+    "continueTo": "Reprendre « {{name}} »",
+    "played": "joué {{when}}",
+    "newMenu": "Autres façons"
   },
   "logs": {
     "searchPlaceholder": "Rechercher dans le journal",
@@ -7128,13 +7123,7 @@
       "now": "En cours"
     },
     "home": {
-      "title": "Écran « Jouer »",
-      "rowTitle": "Blocs de « Jouer »",
-      "description": "La carte de la dernière instance au-dessus de la liste",
-      "hero": "Carte d’instance",
-      "stats": "Statistiques",
-      "continue": "« Continuer »",
-      "needsHero": "Ce bloc fait partie de la carte d’instance. Affichez d’abord la carte"
+      "hero": "Carte d’instance"
     },
     "instance": {
       "defaultTab": "Onglet à l’ouverture",
@@ -7667,7 +7656,6 @@
     "install": "Installer"
   },
   "catalog": {
-    "open": "Mods",
     "searchPlaceholder": "Recherche ou lien Modrinth et CurseForge",
     "anyVersion": "Toute version",
     "anyLoader": "Tout loader",

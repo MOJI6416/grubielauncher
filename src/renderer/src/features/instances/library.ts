@@ -21,6 +21,7 @@ export interface LibraryInput {
   playtime?: Record<string, number>;
   lastLaunch?: Record<string, number>;
   runningKeys?: string[];
+  pinned?: string[];
   sort?: LibrarySort;
   manualOrder?: string[];
 }
@@ -170,6 +171,7 @@ export function sortLibrary<T extends InstanceLike>(
   }
 
   const running = new Set(input.runningKeys ?? []);
+  const pinned = new Set(input.pinned ?? []);
   const playtime = input.playtime ?? {};
   const lastLaunch = input.lastLaunch ?? {};
   const activityOf = (instance: T) =>
@@ -179,6 +181,10 @@ export function sortLibrary<T extends InstanceLike>(
     const aRunning = running.has(instanceKey(a));
     const bRunning = running.has(instanceKey(b));
     if (aRunning !== bRunning) return aRunning ? -1 : 1;
+
+    const aPinned = pinned.has(instanceKey(a));
+    const bPinned = pinned.has(instanceKey(b));
+    if (aPinned !== bPinned) return aPinned ? -1 : 1;
 
     if (sort === "name") return byName(a, b);
 

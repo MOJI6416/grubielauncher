@@ -2322,9 +2322,9 @@
         "keywords": "barra lateral menú elementos orden ocultar personas noticias instancias"
       },
       "layoutHome": {
-        "title": "Bloques de «Jugar»",
-        "description": "Tarjeta, estadísticas, «Continuar»",
-        "keywords": "inicio jugar tarjeta estadísticas continuar ocultar"
+        "title": "Tarjeta de instancia",
+        "description": "Sobre la lista de instancias",
+        "keywords": "inicio jugar tarjeta hero ocultar"
       },
       "layoutInstanceTab": {
         "title": "Pestaña al abrir",
@@ -2716,7 +2716,6 @@
     "deleteBusyHint": "El launcher está ocupado con otra instalación o eliminación. Espere a que termine y vuelva a intentarlo.",
     "groups": {
       "create": "Nuevo grupo",
-      "button": "Grupo",
       "placeholder": "Nombre del grupo",
       "hint": "Arrastre una instancia al encabezado de un grupo para moverla ahí.",
       "ungrouped": "Sin grupo",
@@ -6200,13 +6199,6 @@
     }
   },
   "home": {
-    "continue": {
-      "title": "Continuar",
-      "all": "Todo",
-      "empty": "Aquí aparecerán los mundos y servidores de esta instancia.",
-      "quickUnsupported": "Esta versión de Minecraft no puede entrar directamente a un mundo.",
-      "quickUnsupportedServer": "Esta versión de Minecraft no puede conectarse a un servidor directamente al iniciar."
-    },
     "noSelection": {
       "title": "No hay ninguna instancia seleccionada",
       "hint": "Elija una instancia en la biblioteca de abajo: aparecerá aquí."
@@ -6231,7 +6223,10 @@
     },
     "hiddenByFilter_one": "{{count}} oculta",
     "hiddenByFilter_many": "{{count}} ocultas",
-    "hiddenByFilter_other": "{{count}} ocultas"
+    "hiddenByFilter_other": "{{count}} ocultas",
+    "continueTo": "Continuar «{{name}}»",
+    "played": "jugado {{when}}",
+    "newMenu": "Otras formas"
   },
   "logs": {
     "searchPlaceholder": "Buscar en el registro",
@@ -7124,13 +7119,7 @@
       "now": "Ahora"
     },
     "home": {
-      "title": "Pantalla «Jugar»",
-      "rowTitle": "Bloques de «Jugar»",
-      "description": "La tarjeta de la última instancia sobre la lista",
-      "hero": "Tarjeta de instancia",
-      "stats": "Estadísticas",
-      "continue": "«Continuar»",
-      "needsHero": "Este bloque forma parte de la tarjeta de instancia. Muestre primero la tarjeta"
+      "hero": "Tarjeta de instancia"
     },
     "instance": {
       "defaultTab": "Pestaña al abrir",
@@ -7663,7 +7652,6 @@
     "install": "Instalar"
   },
   "catalog": {
-    "open": "Mods",
     "searchPlaceholder": "Busca o pega un enlace de Modrinth o CurseForge",
     "anyVersion": "Cualquier versión",
     "anyLoader": "Cualquier cargador",
