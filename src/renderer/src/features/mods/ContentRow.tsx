@@ -433,15 +433,17 @@ export const ContentRow = memo(function ContentRow({
                       t(isEnabled ? "modManager.disable" : "modManager.enable")
                     }
                   >
-                    <Switch
-                      checked={isEnabled}
-                      disabled={isBusy || fileMissing || locked}
-                      aria-label={entry.title}
-                      className="mx-1"
-                      onCheckedChange={(next) =>
-                        actions.onToggleEnabled(entry, next)
-                      }
-                    />
+                    <span className="inline-flex">
+                      <Switch
+                        checked={isEnabled}
+                        disabled={isBusy || fileMissing || locked}
+                        aria-label={entry.title}
+                        className="mx-1"
+                        onCheckedChange={(next) =>
+                          actions.onToggleEnabled(entry, next)
+                        }
+                      />
+                    </span>
                   </Hint>
                 )}
               </>

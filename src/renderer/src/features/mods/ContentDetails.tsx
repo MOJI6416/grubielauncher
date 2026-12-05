@@ -565,7 +565,7 @@ export function ContentDetails({
                   <Hint content={lockedHint} wrapperClassName="min-w-0 flex-1">
                     <Button
                       variant="outline"
-                      className="w-full"
+                      className="min-w-0 flex-1 shrink"
                       disabled={isBusy || Boolean(lockedHint) || primary.disabled}
                       onClick={primary.run}
                     >
@@ -587,15 +587,17 @@ export function ContentDetails({
                       t(isEnabled ? "modManager.disable" : "modManager.enable")
                     }
                   >
-                    <Switch
-                      checked={isEnabled}
-                      disabled={isBusy || Boolean(lockedHint)}
-                      aria-label={t(
-                        isEnabled ? "modManager.disable" : "modManager.enable",
-                      )}
-                      className="mx-1"
-                      onCheckedChange={onToggleEnabled}
-                    />
+                    <span className="inline-flex">
+                      <Switch
+                        checked={isEnabled}
+                        disabled={isBusy || Boolean(lockedHint)}
+                        aria-label={t(
+                          isEnabled ? "modManager.disable" : "modManager.enable",
+                        )}
+                        className="mx-1"
+                        onCheckedChange={onToggleEnabled}
+                      />
+                    </span>
                   </Hint>
                 )}
 

@@ -541,7 +541,7 @@ export function ContentToolbar({
         </Hint>
       )}
 
-      <span className="flex-1" />
+      <span className="ml-auto" />
 
       {!isModpacks && (
         <AskAgentButton
