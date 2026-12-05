@@ -40,7 +40,7 @@ export function FileDropHost() {
 
     const resolveDragContext = (): DragContext => {
       if (store.get(installActiveAtom)) return "blocked";
-      if (document.querySelectorAll('[role="dialog"]').length > 0)
+      if (document.querySelector('[role="dialog"], [role="alertdialog"]'))
         return "blocked";
       if (isNewInstanceScreenRef.current) return "addVersion";
       return "main";
@@ -152,10 +152,12 @@ export function FileDropHost() {
   if (!isFileDragOver) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center bg-background/80 backdrop-blur-sm">
-      <div className="rounded-xl border-2 border-dashed border-primary bg-card px-10 py-8 text-center shadow-lg">
-        <p className="text-lg font-semibold">{t("addVersion.dropTitle")}</p>
-        <p className="mt-1 text-sm text-muted-foreground">
+    <div className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center bg-scrim">
+      <div className="rounded-xl border-2 border-primary bg-surface-2 px-10 py-8 text-center">
+        <p className="text-base font-semibold text-foreground">
+          {t("addVersion.dropTitle")}
+        </p>
+        <p className="mt-1 text-body text-muted-foreground">
           {t("addVersion.dropDescription")}
         </p>
       </div>

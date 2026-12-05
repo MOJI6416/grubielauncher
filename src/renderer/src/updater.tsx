@@ -166,7 +166,7 @@ const App = () => {
 
   return (
     <div className="flex h-screen items-center justify-center text-foreground">
-      <div className="h-full w-full rounded-xl border bg-card p-5 text-center shadow-xl">
+      <div className="h-full w-full rounded-xl border border-border bg-card p-5 text-center">
         <img
           width={48}
           height={48}
@@ -189,8 +189,8 @@ const App = () => {
 
         <div className="mt-4 space-y-2">
           <Progress
-            value={status === "checking" ? 12 : percent}
-            className={status === "checking" ? "animate-pulse" : undefined}
+            value={status === "checking" ? 100 : percent}
+            className={status === "checking" ? "progress-sweep" : undefined}
           />
           <Hint content={detail} variant="text" truncatedOnly>
             <p className="line-clamp-2 text-xs text-muted-foreground tabular-nums">

@@ -17,6 +17,19 @@ function launchedAt(value: Date | string | null | undefined): number {
   return Number.isFinite(time) ? time : 0;
 }
 
+export function recentTrayInstances<T extends TrayInstanceSource>(
+  instances: T[],
+): T[] {
+  return instances
+    .filter((instance) => instance.installed && instance.name)
+    .sort(
+      (a, b) =>
+        launchedAt(b.lastLaunch) - launchedAt(a.lastLaunch) ||
+        a.name.localeCompare(b.name),
+    )
+    .slice(0, TRAY_MAX_INSTANCES);
+}
+
 export function buildTrayModel({
   lang,
   accent,
@@ -57,21 +70,13 @@ export function buildTrayModel({
   const playing = [...new Set(running)];
   const runningSet = new Set(playing);
 
-  const recent = instances
-    .filter((instance) => instance.installed && instance.name)
-    .sort(
-      (a, b) =>
-        launchedAt(b.lastLaunch) - launchedAt(a.lastLaunch) ||
-        a.name.localeCompare(b.name),
-    )
-    .slice(0, TRAY_MAX_INSTANCES)
-    .map((instance) => ({
-      name: instance.name,
-      running: runningSet.has(instance.name),
-      ...(instance.image ? { image: instance.image } : {}),
-      ...(instance.minecraft ? { minecraft: instance.minecraft } : {}),
-      ...(instance.loader ? { loader: instance.loader } : {}),
-    }));
+  const recent = recentTrayInstances(instances).map((instance) => ({
+    name: instance.name,
+    running: runningSet.has(instance.name),
+    ...(instance.image ? { image: instance.image } : {}),
+    ...(instance.minecraft ? { minecraft: instance.minecraft } : {}),
+    ...(instance.loader ? { loader: instance.loader } : {}),
+  }));
 
   const voice = isVoiceLive(session.state)
     ? {

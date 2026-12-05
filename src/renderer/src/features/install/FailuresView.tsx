@@ -124,7 +124,7 @@ export function FailuresView({ info }: { info: DownloaderFailuresInfo }) {
             {t("downloadFailures.title")}
           </span>
         </Hint>
-        <span className="shrink-0 font-mono text-xs tabular-nums text-destructive">
+        <span className="shrink-0 text-xs tabular-nums text-destructive">
           {info.failedItems}
         </span>
       </header>
@@ -169,13 +169,11 @@ export function FailuresView({ info }: { info: DownloaderFailuresInfo }) {
             return (
               <article
                 key={group.key}
-                className={`min-w-0 rounded-lg border bg-surface-2 p-2.5 ${
-                  group.retryable ? "border-border" : "border-destructive/30"
-                }`}
+                className="min-w-0 rounded-lg bg-surface-2 p-2.5"
               >
                 <div className="flex min-w-0 items-start gap-2">
                   <span
-                    className={`mt-px shrink-0 rounded px-1.5 py-0.5 font-mono text-3xs ${
+                    className={`shrink-0 rounded-md px-1.5 font-mono text-xs leading-5 ${
                       group.retryable
                         ? "bg-surface-3 text-muted-foreground"
                         : "bg-destructive/15 text-destructive"
@@ -183,16 +181,16 @@ export function FailuresView({ info }: { info: DownloaderFailuresInfo }) {
                   >
                     {group.code}
                   </span>
-                  <span className="min-w-0 flex-1 text-xs leading-4 text-foreground">
+                  <span className="min-w-0 flex-1 text-xs leading-5 text-foreground">
                     {described.reason}
                   </span>
-                  <span className="mt-0.5 shrink-0 font-mono text-2xs tabular-nums text-faint">
+                  <span className="shrink-0 text-xs leading-5 tabular-nums text-faint">
                     ×{group.items.length}
                   </span>
                 </div>
 
                 {described.hint && (
-                  <p className="mt-1 text-2xs leading-4 text-muted-foreground">
+                  <p className="mt-1 text-xs leading-4 text-muted-foreground">
                     {described.hint}
                   </p>
                 )}
@@ -205,7 +203,7 @@ export function FailuresView({ info }: { info: DownloaderFailuresInfo }) {
                       variant="text"
                       truncatedOnly
                     >
-                      <li className="truncate font-mono text-2xs text-faint">
+                      <li className="truncate font-mono text-xs text-faint">
                         {item.fileName}
                       </li>
                     </Hint>

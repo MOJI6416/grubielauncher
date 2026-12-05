@@ -307,7 +307,7 @@
     "runErrorJavaUnavailable": "O launcher não encontrou um Java para este servidor. Verifique a conexão e reinstale os arquivos do servidor.",
     "runErrorNotManaged": "Este servidor foi iniciado fora do launcher. Feche o processo Java dele no gerenciador de tarefas.",
     "syncFailed": "Não foi possível copiar os arquivos para o servidor",
-    "syncAfterRestart": "O servidor está rodando: os arquivos copiados valem depois que você reiniciá-lo",
+    "syncAfterRestart": "Vale após reiniciar o servidor",
     "runErrorMissing": "O script de inicialização do servidor está faltando. Reinstale o servidor.",
     "runErrorNotRunning": "O servidor não está rodando.",
     "runErrorUnreadable": "O launcher não consegue ler o script de inicialização do servidor. Reinstale os arquivos do servidor.",
@@ -351,7 +351,7 @@
     "partRecord": "registro do servidor",
     "settingsUnreadable": "Não foi possível ler o server.properties",
     "settingsUnreadableHint": "O launcher não consegue ler o arquivo de configurações do servidor. Ele pode estar bloqueado por outro programa, ou a pasta do servidor pode estar indisponível.",
-    "closeHint": "O launcher vai enviar stop e esperar o mundo ser salvo. Os jogadores serão desconectados.",
+    "closeHint": "O mundo será salvo e os jogadores, desconectados.",
     "closeStopAndQuit": "Parar e fechar",
     "applyAfterRestart": "vale depois que o servidor reiniciar",
     "runErrorChosenJava": "O Java escolhido para este servidor está indisponível — escolha outro nas configurações do servidor.",
@@ -820,8 +820,8 @@
     "dependenciesFailed": "Não foi possível carregar as dependências",
     "dependenciesUnresolved": "A fonte não informou as dependências. Confira manualmente ou tente mais tarde.",
     "dependenciesMissing": "Não há versão de {{names}} para a sua versão do jogo e loader — “{{title}}” pode não iniciar.",
-    "quarantinedTitle": "{{count}} arquivo(s) que não estão mais nesta instância foram movidos para a quarentena",
-    "quarantinedHint": "Abra o gerenciador de conteúdo para restaurá-los",
+    "quarantinedTitle": "Não estão mais na instância: {{count}}",
+    "quarantinedHint": "Restaure-os em Excluídos recentemente, na aba Conteúdo",
     "trashCount": "Excluídos recentemente: {{count}}",
     "trashHint": "Os arquivos são mantidos por {{days}} dias e depois removidos de vez",
     "trashRestore": "Restaurar",
@@ -1211,11 +1211,11 @@
       "loaderVersionNotFound": "Não foi possível identificar a versão do loader pelo manifesto do modpack. O launcher não vai trocá-la pela versão mais recente.",
       "errorUnsupported": "O arquivo não foi reconhecido como modpack. Suportados: .mrpack, pacotes zip do CurseForge e exportações do Grubie, Prism ou MultiMC."
     },
-    "dropTitle": "Solte para importar a instância",
-    "dropDescription": "Suporta .mrpack e .zip (GrubieLauncher, CurseForge, Modrinth, Prism)",
-    "dropUnsupported": "Este arquivo não parece um modpack — era esperado .mrpack ou .zip",
-    "dropNoAccount": "Selecione uma conta primeiro e solte a instância de novo",
-    "dropNoPath": "O launcher não consegue ler este arquivo de onde ele foi arrastado — salve-o em uma pasta no disco e solte de novo",
+    "dropTitle": "Solte o arquivo",
+    "dropDescription": "Uma instância .mrpack ou .zip, ou um arquivo de tema",
+    "dropUnsupported": "É preciso um arquivo .mrpack ou .zip",
+    "dropNoAccount": "Escolha uma conta primeiro",
+    "dropNoPath": "Arquivo ilegível — salve-o no disco",
     "preview": {
       "title": "Será criado",
       "content": "Conteúdo",
@@ -1629,8 +1629,8 @@
     "busy": "Linha ocupada — já existe uma chamada ativa",
     "offline": "Este jogador está offline",
     "error": "A chamada falhou",
-    "tooSoon": "Aguarde um pouco antes de ligar de novo para este jogador",
-    "rateLimited": "Chamadas demais — espere um pouco.",
+    "tooSoon": "Ligue de novo daqui a pouco",
+    "rateLimited": "Chamadas demais, aguarde",
     "notificationTitle": "Chamada recebida",
     "notificationBody": "{{nickname}} está ligando para você",
     "peerPlaying": "Jogando {{version}}",
@@ -1641,7 +1641,7 @@
     "body": "{{nickname}} convida você para o grupo “{{group}}”",
     "accept": "Aceitar",
     "joined": "Você entrou no grupo “{{group}}”",
-    "gone": "Este convite não é mais válido — ele expirou ou o grupo foi removido",
+    "gone": "O convite expirou",
     "acceptFailed": "Não foi possível aceitar o convite"
   },
   "settings": {
@@ -2433,7 +2433,7 @@
     "updateAheadHint": "Provavelmente publicada de outro dispositivo: publicar daqui substitui a cópia do servidor por esta instância.",
     "hostChanged": "O anfitrião alterou a instância",
     "runWithoutUpdating": "Iniciar sem atualizar",
-    "updateCheckFailedHint": "O launcher não recebeu resposta do servidor, então não se sabe se o anfitrião atualizou esta instância. Tente de novo ou inicie a versão que você já tem.",
+    "updateCheckFailedHint": "Não se sabe se o anfitrião alterou a instância.",
     "publicUpdate": "Você compartilhou esta instância. Quer atualizá-la para todos?",
     "notSavedHint": "As alterações da instância não foram salvas. Fechar as descarta.",
     "updateError": "Falha ao atualizar a instância",
@@ -2696,7 +2696,7 @@
     "configNotSavedAsk": "Sair sem salvar o arquivo?",
     "closeUnsavedQuestion": "Fechar o launcher sem salvar?",
     "updateBeforeLaunchQuestion": "Atualizar a instância antes de iniciar?",
-    "updateCheckFailedQuestion": "A atualização da instância não foi verificada. Tentar de novo?",
+    "updateCheckFailedQuestion": "Verificar a atualização de novo?",
     "playAsk": {
       "title": "Salvar as alterações e jogar?",
       "body": "Não salvo: {{kinds}}. O jogo vai iniciar com elas.",
@@ -2853,11 +2853,11 @@
       "ok": "Todos os serviços estão disponíveis",
       "backend": "Os serviços do Grubie estão temporariamente indisponíveis."
     },
-    "updateFailed": "A atualização do launcher falhou — você está em uma versão antiga",
-    "updateLoopTitle": "Uma versão mais antiga iniciou depois da atualização",
-    "updateLoopHint": "Depois da tentativa de atualizar para {{version}}, este arquivo ainda inicia a versão mais antiga: {{path}}. Abra o launcher instalado pelo atalho dele ou reinstale-o. A atualização automática foi pausada temporariamente para evitar instalações repetidas.",
+    "updateFailed": "O launcher não foi atualizado",
+    "updateLoopTitle": "A versão antiga está abrindo",
+    "updateLoopHint": "{{path}} abre a versão antiga — inicie o launcher pelo atalho ou reinstale-o.",
     "updateSignatureTitle": "A atualização não foi instalada",
-    "updateSignatureHint": "A versão {{version}} não é assinada pela equipe do Grubie Launcher, então o arquivo baixado foi excluído. Você pode continuar jogando na versão atual. Se isso se repetir, baixe o launcher em grubielauncher.com.",
+    "updateSignatureHint": "A versão {{version}} não tinha assinatura da Grubie e foi apagada — se acontecer de novo, baixe o launcher em grubielauncher.com.",
     "startupNoVersion": "Nenhuma instância selecionada para iniciar",
     "startupNoVersionHint": "Escolha uma instância na lista à esquerda ou instale uma nova.",
     "startupNoAccount": "Nenhuma conta ativa",
@@ -3827,9 +3827,8 @@
   },
   "whatsNew": {
     "fallbackTitle": "Launcher atualizado para {{version}}",
-    "fallbackSubtitle": "A lista de mudanças desta versão ainda não está disponível.",
     "milestone": "Grande lançamento",
-    "offlineDescription": "A lista completa de mudanças vai aparecer quando houver internet ou quando a versão for publicada.",
+    "offlineDescription": "A lista de mudanças ainda não está disponível.",
     "highlights": "Destaques",
     "fixes": "Correções",
     "open": "Abrir",
@@ -4662,7 +4661,7 @@
   "downloadFailures": {
     "title": "Alguns arquivos não foram baixados",
     "notRetryable": "Tentar de novo não vai resolver estes erros",
-    "retryNoInstance": "Não dá para tentar de novo daqui: a instância não está na lista. Comece a instalação pela tela dela.",
+    "retryNoInstance": "A instância não está na lista — não dá para tentar de novo",
     "summary_one": "Baixado {{completed}} de {{count}} arquivo",
     "summary_many": "Baixados {{completed}} de {{count}} arquivos",
     "summary_other": "Baixados {{completed}} de {{count}} arquivos"
@@ -4719,7 +4718,6 @@
     "resume": "Retomar",
     "paused": "Pausado",
     "pausing": "Pausando — esperando a etapa atual",
-    "overallLabel": "Total",
     "loaderTitle": "Mudando a versão do loader",
     "checkingFiles": "Verificando arquivos… {{done}} de {{total}}"
   },
@@ -4846,7 +4844,7 @@
   },
   "closeChoice": {
     "title": "Minimizar para a bandeja ou sair?",
-    "description": "Na bandeja o launcher continua rodando: as chamadas continuam, os amigos veem você on-line e os downloads seguem. Você pode sair a qualquer momento pelo ícone da bandeja.",
+    "description": "Na bandeja, chamadas e downloads continuam.",
     "remember": "Lembrar minha escolha",
     "rememberHint": "Você pode mudar isso em “{{path}}”",
     "tray": "Minimizar para a bandeja",
@@ -4860,7 +4858,7 @@
     "partTitle": "Uma parte da interface travou"
   },
   "ipcError": {
-    "fileOperation": "A operação com o arquivo falhou. Confira o espaço disponível no disco e as permissões."
+    "fileOperation": "Falha ao trabalhar com arquivos"
   },
   "news": {
     "loadFailed": "Não foi possível carregar as notícias",
@@ -5956,7 +5954,6 @@
     "title": "Central de tarefas",
     "open": "Central de tarefas",
     "empty": "Nada em andamento",
-    "emptyHint": "Instalações, atualizações e verificações de arquivos aparecem aqui.",
     "stages": "Etapas",
     "queued": "Na fila",
     "recent": "Recentes",
@@ -5973,13 +5970,13 @@
     "notifyDoneBody": "{{name}} está pronta para jogar",
     "notifyPartialTitle": "Instalada com erros",
     "notifyPartialBody": "{{name}}: {{count}} arquivos não foram baixados",
-    "closeHint": "Fechar o launcher vai interromper a instalação — os arquivos já baixados ficam incompletos e a instância vai precisar ser instalada de novo.",
-    "closeHintNamed": "Fechar o launcher vai interromper a instalação de “{{name}}” — os arquivos já baixados ficam incompletos e a instância vai precisar ser instalada de novo.",
+    "closeHint": "A instalação para e a instância terá de ser instalada de novo.",
+    "closeHintNamed": "A instalação de “{{name}}” para e terá de ser refeita.",
     "closeStopAndQuit": "Interromper e fechar",
     "closeQuestion": "Interromper a instalação e fechar o launcher?",
     "cancelInstallTitle": "Cancelar a instalação de “{{name}}”?",
     "cancelTaskTitle": "Interromper a tarefa de “{{name}}”?",
-    "cancelTaskBody": "A tarefa para na etapa atual. Para concluí-la, execute-a de novo.",
+    "cancelTaskBody": "A tarefa para na etapa atual e pode ser executada de novo.",
     "cancelKeep": "Continuar",
     "cancelTask": "Interromper"
   },
@@ -6443,13 +6440,13 @@
     "quit": "Sair",
     "playing": "Jogando",
     "hintTitle": "O Grubie Launcher continua rodando",
-    "hintBody": "Chamadas, amigos e jogos continuam. Para sair, use o ícone da bandeja.",
+    "hintBody": "Chamadas e jogos continuam; para sair, use o ícone da bandeja.",
     "installUpdate": "Atualizar para {{version}}"
   },
   "appUpdate": {
     "pill": "Atualizar {{version}}",
     "title": "A versão {{version}} está pronta",
-    "description": "A atualização já foi baixada. O launcher reinicia e a instala — leva menos de um minuto.",
+    "description": "O launcher reinicia em menos de um minuto.",
     "install": "Atualizar",
     "failed": "Não foi possível instalar a atualização",
     "callWarning": "Sua chamada atual cai enquanto o launcher reinicia.",
@@ -6460,15 +6457,15 @@
     "check": {
       "action": "Verificar atualizações",
       "upToDate": "Você está na versão mais recente",
-      "downloading": "Baixando a versão {{version}} — quando terminar, “Atualizar” aparecerá aqui",
-      "unsupported": "Esta versão do launcher não se atualiza sozinha — baixe a nova em grubielauncher.com",
+      "downloading": "Baixando a versão {{version}}",
+      "unsupported": "Esta cópia não se atualiza sozinha — a nova versão está em grubielauncher.com",
       "rejected": "A versão {{version}} não passou na verificação de assinatura e não foi instalada"
     },
     "whatsNew": "Novidades da {{version}}",
     "notesUnavailable": "A lista de mudanças está indisponível",
-    "notesUnavailableHint": "As notas desta versão ainda não foram publicadas ou o servidor Grubie não respondeu. Você pode instalar a atualização mesmo assim.",
+    "notesUnavailableHint": "As notas ainda não foram publicadas — dá para atualizar sem elas.",
     "errors": {
-      "unknown": "Não foi possível baixar a atualização. O launcher continua na versão atual e tentará de novo mais tarde.",
+      "unknown": "A atualização não foi baixada — o launcher tentará mais tarde.",
       "target": "Servidor de atualizações",
       "later": "O launcher tentará de novo mais tarde.",
       "startAnyway": "O launcher vai abrir na versão atual."
@@ -6484,7 +6481,7 @@
     "playing": "Jogando {{name}}",
     "idle": "Rodando em segundo plano",
     "running": "Jogando",
-    "noInstances": "Ainda não há instâncias — crie uma no launcher.",
+    "noInstances": "Ainda não há instâncias",
     "updateReady": "A atualização {{version}} está pronta",
     "unmute": "Ativar microfone",
     "undeafen": "Ativar som"
@@ -6535,7 +6532,7 @@
     },
     "dedupeOffer": {
       "title": "Dados movidos para outra unidade",
-      "description": "Mods, pacotes de recursos e shaders idênticos das instâncias viraram cópias separadas. Junte-os de novo para recuperar o espaço.",
+      "description": "Arquivos iguais das instâncias viraram cópias — junte-os para liberar espaço.",
       "action": "Unir",
       "running": "Juntando arquivos idênticos…"
     },
@@ -7154,9 +7151,9 @@
     "preLaunchTimedOut": "Ele não terminou em 2 minutos."
   },
   "launchMemory": {
-    "title": "Pouca memória livre. Iniciar mesmo assim?",
-    "text": "Há {{free}} GB livres, mas o jogo tem {{allocated}} GB alocados. O resto vai para o arquivo de paginação e o jogo vai travar.",
-    "hint": "Feche o navegador e outros programas ou diminua a memória nas configurações da instância.",
+    "title": "Iniciar com pouca memória?",
+    "text": "Há {{free}} GB livres, mas o jogo tem {{allocated}} GB alocados — ele vai travar.",
+    "hint": "Feche outros programas ou reduza a memória da instância.",
     "playAnyway": "Iniciar"
   },
   "playAs": {
@@ -7170,7 +7167,7 @@
   "deepLinkLaunch": {
     "title": "Entrar em um servidor por um link?",
     "body": "Um link quer iniciar “{{instance}}” e se conectar a {{server}}.",
-    "hint": "Atalhos criados pelo launcher abrem sem esta pergunta. Continue só se você confia na origem do link.",
+    "hint": "Continue só se confiar na origem do link.",
     "confirm": "Iniciar e entrar"
   },
   "packContent": {
@@ -7773,14 +7770,14 @@
     "title": "Mod complementar",
     "toggle": "Adicionar o mod complementar",
     "hintOff": "Amigos, convites, “Jogar junto” e chat de voz dentro do jogo",
-    "hintOn": "A versão {{version}} é instalada a cada inicialização. No jogo: a tecla G ou o botão Grubie no menu de pausa",
+    "hintOn": "Versão {{version}}; no jogo, tecla G ou o botão Grubie no menu de pausa",
     "toggleFailed": "Não foi possível alternar o mod complementar",
     "joining": "Conectando ao mundo de {{nickname}} dentro do jogo",
     "hangTitle": "O jogo não responde há {{seconds}} s",
     "hangMods": "Parece ser este mod: {{mods}}",
     "hangUnknown": "Não foi possível identificar o mod — detalhes no registro do launcher",
     "servers": {
-      "none": "O progresso em servidores só conta com o mod complementar. Ative-o nas configurações da instância",
+      "none": "O progresso em servidores só conta com o mod complementar — ative-o nas configurações da instância",
       "counted_one": "O progresso de {{count}} servidor é contado pelo mod complementar",
       "counted_many": "O progresso de {{count}} servidores é contado pelo mod complementar",
       "counted_other": "O progresso de {{count}} servidores é contado pelo mod complementar"
@@ -7789,14 +7786,13 @@
   },
   "gamepad": {
     "connected": "Controle conectado",
-    "connectedDescription": "O direcional move o foco, A pressiona e B volta. Para TV ou Steam Deck existe o modo grande — botão ⧉."
+    "connectedDescription": "O direcional move o foco, A seleciona e B volta."
   },
   "bigMode": {
     "name": "Modo grande",
     "open": "Abrir",
     "inGame": "Jogando agora",
     "emptyTitle": "Ainda não há instâncias",
-    "emptyDescription": "Crie sua primeira instância e ela aparecerá aqui como um bloco grande.",
     "exit": "Sair do modo grande"
   }
 }

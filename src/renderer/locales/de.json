@@ -307,7 +307,7 @@
     "runErrorJavaUnavailable": "Der Launcher hat keine Java-Laufzeit für diesen Server gefunden. Prüfen Sie Ihre Verbindung und installieren Sie die Serverdateien neu.",
     "runErrorNotManaged": "Dieser Server wurde außerhalb des Launchers gestartet. Beenden Sie seinen Java-Prozess im Task-Manager.",
     "syncFailed": "Dateien konnten nicht auf den Server kopiert werden",
-    "syncAfterRestart": "Der Server läuft: Die kopierten Dateien wirken nach einem Neustart des Servers",
+    "syncAfterRestart": "Gilt nach dem Serverneustart",
     "runErrorMissing": "Das Startskript des Servers fehlt. Installieren Sie den Server neu.",
     "runErrorNotRunning": "Der Server läuft nicht.",
     "runErrorUnreadable": "Der Launcher kann das Startskript des Servers nicht lesen. Installieren Sie die Serverdateien neu.",
@@ -351,7 +351,7 @@
     "partRecord": "Servereintrag",
     "settingsUnreadable": "server.properties konnte nicht gelesen werden",
     "settingsUnreadableHint": "Der Launcher kann die Einstellungsdatei des Servers nicht lesen. Sie ist womöglich von einem anderen Programm gesperrt, oder der Serverordner ist nicht verfügbar.",
-    "closeHint": "Der Launcher sendet stop und wartet, bis die Welt gespeichert ist. Die Verbindung der Spieler wird getrennt.",
+    "closeHint": "Die Welt wird gespeichert, Spieler werden getrennt.",
     "closeStopAndQuit": "Stoppen und schließen",
     "applyAfterRestart": "wirkt nach einem Neustart des Servers",
     "runErrorChosenJava": "Das für diesen Server gewählte Java ist nicht verfügbar – wählen Sie in den Servereinstellungen ein anderes.",
@@ -818,8 +818,8 @@
     "dependenciesFailed": "Abhängigkeiten konnten nicht geladen werden",
     "dependenciesUnresolved": "Die Quelle hat keine Abhängigkeiten geliefert. Prüfen Sie sie selbst oder versuchen Sie es später.",
     "dependenciesMissing": "Für Ihre Spielversion und Ihren Loader gibt es keine Version von {{names}} – „{{title}}“ startet möglicherweise nicht.",
-    "quarantinedTitle": "{{count}} Datei(en), die nicht mehr zu dieser Instanz gehören, wurden in Quarantäne verschoben",
-    "quarantinedHint": "Öffnen Sie die Inhaltsverwaltung, um sie wiederherzustellen",
+    "quarantinedTitle": "Nicht mehr in der Instanz: {{count}}",
+    "quarantinedHint": "Wiederherstellen über „Kürzlich gelöscht“ im Tab „Inhalt“",
     "trashCount": "Kürzlich gelöscht: {{count}}",
     "trashHint": "Dateien werden {{days}} Tage aufbewahrt und dann endgültig entfernt",
     "trashRestore": "Wiederherstellen",
@@ -1194,11 +1194,11 @@
       "loaderVersionNotFound": "Die Loader-Version aus dem Modpack-Manifest konnte nicht ermittelt werden. Der Launcher ersetzt sie nicht durch die neueste Version.",
       "errorUnsupported": "Die Datei wurde nicht als Modpack erkannt. Unterstützt: .mrpack, CurseForge-ZIP-Pakete und Exporte aus Grubie, Prism oder MultiMC."
     },
-    "dropTitle": "Ablegen, um die Instanz zu importieren",
-    "dropDescription": "Unterstützt .mrpack und .zip (GrubieLauncher, CurseForge, Modrinth, Prism)",
-    "dropUnsupported": "Diese Datei sieht nicht nach einem Modpack aus – erwartet wird .mrpack oder .zip",
-    "dropNoAccount": "Wählen Sie zuerst ein Konto und legen Sie die Instanz dann erneut ab",
-    "dropNoPath": "Der Launcher kann diese Datei von dort, woher sie gezogen wurde, nicht lesen – speichern Sie sie in einem Ordner auf der Festplatte und legen Sie sie erneut ab",
+    "dropTitle": "Datei ablegen",
+    "dropDescription": "Instanz als .mrpack oder .zip oder eine Themendatei",
+    "dropUnsupported": ".mrpack- oder .zip-Datei nötig",
+    "dropNoAccount": "Wählen Sie zuerst ein Konto",
+    "dropNoPath": "Datei nicht lesbar – erst speichern",
     "preview": {
       "title": "Wird erstellt",
       "content": "Inhalt",
@@ -1608,8 +1608,8 @@
     "busy": "Besetzt – es gibt bereits einen aktiven Anruf",
     "offline": "Dieser Spieler ist offline",
     "error": "Anruf fehlgeschlagen",
-    "tooSoon": "Bitte warten Sie einen Moment, bevor Sie diesen Spieler erneut anrufen",
-    "rateLimited": "Zu viele Anrufe — warten Sie kurz.",
+    "tooSoon": "Bitte etwas später anrufen",
+    "rateLimited": "Zu viele Anrufe, bitte warten",
     "notificationTitle": "Eingehender Anruf",
     "notificationBody": "{{nickname}} ruft Sie an",
     "peerPlaying": "Spielt {{version}}",
@@ -1620,7 +1620,7 @@
     "body": "{{nickname}} lädt Sie in die Gruppe „{{group}}“ ein",
     "accept": "Annehmen",
     "joined": "Sie sind der Gruppe „{{group}}“ beigetreten",
-    "gone": "Diese Einladung ist nicht mehr gültig – sie ist abgelaufen oder die Gruppe wurde entfernt",
+    "gone": "Die Einladung ist abgelaufen",
     "acceptFailed": "Einladung konnte nicht angenommen werden"
   },
   "settings": {
@@ -2408,7 +2408,7 @@
     "updateAheadHint": "Wahrscheinlich von einem anderen Gerät veröffentlicht: Eine Veröffentlichung von hier ersetzt die Serverkopie durch diese Instanz.",
     "hostChanged": "Der Gastgeber hat die Instanz geändert",
     "runWithoutUpdating": "Ohne Update starten",
-    "updateCheckFailedHint": "Der Launcher hat keine Antwort vom Server erhalten, daher ist unklar, ob der Gastgeber diese Instanz aktualisiert hat. Versuchen Sie es erneut oder starten Sie die vorhandene Version.",
+    "updateCheckFailedHint": "Unklar, ob der Gastgeber die Instanz geändert hat.",
     "publicUpdate": "Sie haben diese Instanz geteilt. Möchten Sie sie für alle aktualisieren?",
     "notSavedHint": "Die Änderungen an der Instanz sind nicht gespeichert. Beim Schließen gehen sie verloren.",
     "updateError": "Instanz konnte nicht aktualisiert werden",
@@ -2671,7 +2671,7 @@
     "configNotSavedAsk": "Verlassen, ohne die Datei zu speichern?",
     "closeUnsavedQuestion": "Launcher ohne Speichern schließen?",
     "updateBeforeLaunchQuestion": "Instanz vor dem Start aktualisieren?",
-    "updateCheckFailedQuestion": "Update der Instanz nicht geprüft. Erneut versuchen?",
+    "updateCheckFailedQuestion": "Update erneut prüfen?",
     "playAsk": {
       "title": "Änderungen speichern und spielen?",
       "body": "Nicht gespeichert: {{kinds}}. Das Spiel startet dann mit ihnen.",
@@ -2827,11 +2827,11 @@
       "ok": "Alle Dienste sind verfügbar",
       "backend": "Die Grubie-Dienste sind vorübergehend nicht verfügbar."
     },
-    "updateFailed": "Launcher-Update fehlgeschlagen – Sie nutzen eine alte Version",
-    "updateLoopTitle": "Nach dem Update startete eine ältere Version",
-    "updateLoopHint": "Nach dem Versuch, auf {{version}} zu aktualisieren, startet diese Datei weiterhin die ältere Version: {{path}}. Öffnen Sie den installierten Launcher über seine Verknüpfung oder installieren Sie ihn neu. Das automatische Update ist vorübergehend pausiert, um wiederholte Installationen zu vermeiden.",
+    "updateFailed": "Launcher nicht aktualisiert",
+    "updateLoopTitle": "Die alte Version startet",
+    "updateLoopHint": "{{path}} öffnet die alte Version – starten Sie den Launcher über die Verknüpfung oder installieren Sie ihn neu.",
     "updateSignatureTitle": "Das Update wurde nicht installiert",
-    "updateSignatureHint": "Version {{version}} ist nicht vom Grubie-Launcher-Team signiert, deshalb wurde die heruntergeladene Datei gelöscht. Sie können mit der aktuellen Version weiterspielen. Wenn das erneut passiert, laden Sie den Launcher von grubielauncher.com herunter.",
+    "updateSignatureHint": "Version {{version}} war nicht von Grubie signiert und wurde gelöscht – passiert das erneut, laden Sie den Launcher von grubielauncher.com.",
     "startupNoVersion": "Keine Instanz zum Starten gewählt",
     "startupNoVersionHint": "Wählen Sie links in der Liste eine Instanz oder installieren Sie eine neue.",
     "startupNoAccount": "Kein aktives Konto",
@@ -3792,9 +3792,8 @@
   },
   "whatsNew": {
     "fallbackTitle": "Launcher auf {{version}} aktualisiert",
-    "fallbackSubtitle": "Die Änderungsliste für diese Version ist noch nicht verfügbar.",
     "milestone": "Meilenstein",
-    "offlineDescription": "Die vollständige Änderungsliste erscheint, sobald Internet verfügbar ist oder das Release veröffentlicht wird.",
+    "offlineDescription": "Die Änderungsliste ist noch nicht verfügbar.",
     "highlights": "Höhepunkte",
     "fixes": "Behoben",
     "open": "Öffnen",
@@ -4616,7 +4615,7 @@
   "downloadFailures": {
     "title": "Einige Dateien wurden nicht heruntergeladen",
     "notRetryable": "Bei diesen Fehlern hilft ein erneuter Versuch nicht",
-    "retryNoInstance": "Von hier aus nicht wiederholbar: Die Instanz ist nicht in der Liste. Starten Sie die Installation über ihren eigenen Bildschirm.",
+    "retryNoInstance": "Instanz nicht in der Liste – Wiederholen nicht möglich",
     "summary_one": "{{completed}} von {{count}} Datei heruntergeladen",
     "summary_other": "{{completed}} von {{count}} Dateien heruntergeladen"
   },
@@ -4672,7 +4671,6 @@
     "resume": "Fortsetzen",
     "paused": "Pausiert",
     "pausing": "Wird pausiert – der aktuelle Schritt wird abgewartet",
-    "overallLabel": "Gesamt",
     "loaderTitle": "Loader-Version wird gewechselt",
     "checkingFiles": "Dateien werden geprüft… {{done}} von {{total}}"
   },
@@ -4799,7 +4797,7 @@
   },
   "closeChoice": {
     "title": "In den Infobereich minimieren oder beenden?",
-    "description": "Im Infobereich läuft der Launcher weiter: Anrufe bleiben verbunden, Freunde sehen Sie online, Downloads laufen weiter. Beenden können Sie jederzeit über das Symbol im Infobereich.",
+    "description": "Im Infobereich laufen Anrufe und Downloads weiter.",
     "remember": "Auswahl merken",
     "rememberHint": "Ändern können Sie das unter „{{path}}“",
     "tray": "In den Infobereich",
@@ -4813,7 +4811,7 @@
     "partTitle": "Ein Teil der Oberfläche ist abgestürzt"
   },
   "ipcError": {
-    "fileOperation": "Dateivorgang fehlgeschlagen. Prüfen Sie den freien Speicherplatz und die Berechtigungen."
+    "fileOperation": "Dateivorgang fehlgeschlagen"
   },
   "news": {
     "loadFailed": "Neuigkeiten konnten nicht geladen werden",
@@ -5901,7 +5899,6 @@
     "title": "Aufgabenzentrale",
     "open": "Aufgabenzentrale",
     "empty": "Nichts läuft",
-    "emptyHint": "Installationen, Updates und Dateiprüfungen erscheinen hier.",
     "stages": "Stufen",
     "queued": "In Warteschlange",
     "recent": "Zuletzt",
@@ -5917,13 +5914,13 @@
     "notifyDoneBody": "{{name}} ist spielbereit",
     "notifyPartialTitle": "Mit Fehlern installiert",
     "notifyPartialBody": "{{name}}: {{count}} Dateien wurden nicht heruntergeladen",
-    "closeHint": "Das Schließen des Launchers unterbricht die Installation – bereits heruntergeladene Dateien bleiben unfertig, und die Instanz muss erneut installiert werden.",
-    "closeHintNamed": "Das Schließen des Launchers unterbricht die Installation von „{{name}}“ – bereits heruntergeladene Dateien bleiben unfertig, und die Instanz muss erneut installiert werden.",
+    "closeHint": "Die Installation bricht ab und muss neu gestartet werden.",
+    "closeHintNamed": "Die Installation von „{{name}}“ bricht ab und muss neu gestartet werden.",
     "closeStopAndQuit": "Unterbrechen und schließen",
     "closeQuestion": "Installation abbrechen und Launcher schließen?",
     "cancelInstallTitle": "Installation von „{{name}}“ abbrechen?",
     "cancelTaskTitle": "Aufgabe für „{{name}}“ abbrechen?",
-    "cancelTaskBody": "Die Aufgabe stoppt beim aktuellen Schritt. Starten Sie sie erneut, um sie abzuschließen.",
+    "cancelTaskBody": "Die Aufgabe stoppt beim aktuellen Schritt und lässt sich erneut starten.",
     "cancelKeep": "Weitermachen",
     "cancelTask": "Abbrechen"
   },
@@ -6379,13 +6376,13 @@
     "quit": "Beenden",
     "playing": "Spielt",
     "hintTitle": "Grubie Launcher läuft weiter",
-    "hintBody": "Anrufe, Freunde und Spiele laufen weiter. Beenden über das Symbol im Infobereich.",
+    "hintBody": "Anrufe und Spiele laufen weiter, beenden über das Symbol im Infobereich.",
     "installUpdate": "Auf {{version}} aktualisieren"
   },
   "appUpdate": {
     "pill": "Update {{version}}",
     "title": "Version {{version}} ist bereit",
-    "description": "Das Update ist bereits heruntergeladen. Der Launcher startet neu und installiert es – das dauert weniger als eine Minute.",
+    "description": "Der Launcher startet in weniger als einer Minute neu.",
     "install": "Aktualisieren",
     "failed": "Update konnte nicht installiert werden",
     "callWarning": "Ihr laufender Anruf bricht ab, während der Launcher neu startet.",
@@ -6396,15 +6393,15 @@
     "check": {
       "action": "Nach Updates suchen",
       "upToDate": "Sie haben die neueste Version",
-      "downloading": "Version {{version}} wird heruntergeladen – danach erscheint hier „Aktualisieren“",
-      "unsupported": "Dieser Launcher-Build aktualisiert sich nicht selbst – die neue Version gibt es auf grubielauncher.com",
+      "downloading": "Version {{version}} wird geladen",
+      "unsupported": "Diese Kopie aktualisiert sich nicht selbst – die neue Version gibt es auf grubielauncher.com",
       "rejected": "Version {{version}} hat die Signaturprüfung nicht bestanden und wurde nicht installiert"
     },
     "whatsNew": "Was ist neu in {{version}}",
     "notesUnavailable": "Änderungsliste nicht verfügbar",
-    "notesUnavailableHint": "Die Beschreibung ist noch nicht veröffentlicht oder der Grubie-Server hat nicht geantwortet. Das Update lässt sich trotzdem installieren.",
+    "notesUnavailableHint": "Die Notizen sind noch nicht veröffentlicht – das Update geht auch ohne sie.",
     "errors": {
-      "unknown": "Das Update konnte nicht heruntergeladen werden. Der Launcher läuft mit der aktuellen Version weiter und versucht es später erneut.",
+      "unknown": "Das Update wurde nicht geladen – der Launcher versucht es später erneut.",
       "target": "Update-Server",
       "later": "Der Launcher versucht es später erneut.",
       "startAnyway": "Der Launcher startet mit der aktuellen Version."
@@ -6420,7 +6417,7 @@
     "playing": "Spielt {{name}}",
     "idle": "Läuft im Hintergrund",
     "running": "Spielt",
-    "noInstances": "Noch keine Instanzen – erstellen Sie eine im Launcher.",
+    "noInstances": "Noch keine Instanzen",
     "updateReady": "Update {{version}} ist bereit",
     "unmute": "Mikrofon einschalten",
     "undeafen": "Ton einschalten"
@@ -6471,7 +6468,7 @@
     },
     "dedupeOffer": {
       "title": "Daten auf ein anderes Laufwerk verschoben",
-      "description": "Identische Mods, Ressourcenpakete und Shader Ihrer Instanzen sind jetzt einzelne Kopien. Führen Sie sie wieder zusammen, um den Platz zurückzugewinnen.",
+      "description": "Gleiche Instanzdateien wurden zu Kopien – führen Sie sie zusammen, um Platz freizugeben.",
       "action": "Zusammenführen",
       "running": "Identische Dateien werden zusammengeführt…"
     },
@@ -7090,9 +7087,9 @@
     "preLaunchTimedOut": "Er wurde nicht innerhalb von 2 Minuten beendet."
   },
   "launchMemory": {
-    "title": "Zu wenig freier Arbeitsspeicher. Trotzdem starten?",
-    "text": "Frei sind {{free}} GB, dem Spiel sind aber {{allocated}} GB zugewiesen. Der Rest landet in der Auslagerungsdatei – das Spiel wird hängen.",
-    "hint": "Schließen Sie den Browser und andere Programme oder verringern Sie den Speicher in den Instanzeinstellungen.",
+    "title": "Trotz wenig Speicher starten?",
+    "text": "Frei sind {{free}} GB, dem Spiel sind {{allocated}} GB zugewiesen – es wird hängen.",
+    "hint": "Schließen Sie andere Programme oder verringern Sie den Speicher der Instanz.",
     "playAnyway": "Starten"
   },
   "playAs": {
@@ -7106,7 +7103,7 @@
   "deepLinkLaunch": {
     "title": "Über einen Link einem Server beitreten?",
     "body": "Ein Link möchte „{{instance}}“ starten und sich mit {{server}} verbinden.",
-    "hint": "Vom Launcher erstellte Verknüpfungen öffnen sich ohne diese Frage. Fahren Sie nur fort, wenn Sie der Quelle des Links vertrauen.",
+    "hint": "Fahren Sie nur fort, wenn Sie der Quelle des Links vertrauen.",
     "confirm": "Starten und beitreten"
   },
   "packContent": {
@@ -7679,14 +7676,14 @@
     "title": "Begleit-Mod",
     "toggle": "Begleit-Mod hinzufügen",
     "hintOff": "Freunde, Einladungen, „Zusammen spielen“ und Sprachchat direkt im Spiel",
-    "hintOn": "Version {{version}} wird bei jedem Start installiert. Im Spiel: Taste G oder die Schaltfläche Grubie im Pausenmenü",
+    "hintOn": "Version {{version}}, im Spiel Taste G oder die Grubie-Schaltfläche im Pausenmenü",
     "toggleFailed": "Der Begleit-Mod konnte nicht umgeschaltet werden",
     "joining": "Verbindung zur Welt von {{nickname}} direkt im Spiel",
     "hangTitle": "Das Spiel reagiert seit {{seconds}} s nicht",
     "hangMods": "Vermutlich liegt es an dieser Mod: {{mods}}",
     "hangUnknown": "Die Mod ließ sich nicht bestimmen – Details im Launcher-Protokoll",
     "servers": {
-      "none": "Fortschritt auf Servern zählt nur mit dem Begleit-Mod. Schalten Sie ihn in den Einstellungen der Instanz ein",
+      "none": "Fortschritt auf Servern zählt nur mit dem Begleit-Mod – schalten Sie ihn in den Instanzeinstellungen ein",
       "counted_one": "Fortschritt von {{count}} Server wird über den Begleit-Mod gezählt",
       "counted_other": "Fortschritt von {{count}} Servern wird über den Begleit-Mod gezählt"
     },
@@ -7694,14 +7691,13 @@
   },
   "gamepad": {
     "connected": "Gamepad verbunden",
-    "connectedDescription": "Das Steuerkreuz bewegt den Fokus, A drückt, B geht zurück. Für Fernseher und Steam Deck gibt es den großen Modus – Taste ⧉."
+    "connectedDescription": "Steuerkreuz bewegt den Fokus, A wählt aus, B geht zurück."
   },
   "bigMode": {
     "name": "Großer Modus",
     "open": "Öffnen",
     "inGame": "Gerade im Spiel",
     "emptyTitle": "Noch keine Instanzen",
-    "emptyDescription": "Erstellen Sie Ihre erste Instanz – sie erscheint hier als große Kachel.",
     "exit": "Großen Modus verlassen"
   }
 }

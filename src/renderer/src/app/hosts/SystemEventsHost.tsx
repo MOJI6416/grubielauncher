@@ -44,10 +44,14 @@ export function SystemEventsHost() {
     if (!devMode) return;
 
     const onError = (event: ErrorEvent) => {
-      toast.error(`[devMode] ${event.message}`, { duration: 12000 });
+      toast.error("[devMode] error", {
+        description: event.message,
+        duration: 12000,
+      });
     };
     const onRejection = (event: PromiseRejectionEvent) => {
-      toast.error(`[devMode] ${describe(event.reason).slice(0, 300)}`, {
+      toast.error("[devMode] unhandled rejection", {
+        description: describe(event.reason).slice(0, 300),
         duration: 12000,
       });
     };

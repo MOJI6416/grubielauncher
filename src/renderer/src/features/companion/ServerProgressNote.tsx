@@ -16,7 +16,7 @@ export function ServerProgressNote() {
     <div className="flex shrink-0 items-center gap-2 px-1">
       <Server className="size-3.5 shrink-0 text-faint" />
       <Hint content={text} variant="text" truncatedOnly>
-        <p className="min-w-0 flex-1 truncate text-2xs text-faint">{text}</p>
+        <p className="min-w-0 flex-1 truncate text-xs text-faint">{text}</p>
       </Hint>
     </div>
   );

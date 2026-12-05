@@ -59,23 +59,23 @@ export function CloseChoiceHost() {
         if (!open && !busy) setOpen(false);
       }}
     >
-      <DialogContent className="sm:max-w-md">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("closeChoice.title")}</DialogTitle>
           <DialogDescription>{t("closeChoice.description")}</DialogDescription>
         </DialogHeader>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-border bg-surface-2 px-3 py-2.5 text-sm transition-colors hover:bg-row-hover">
+        <label className="flex min-w-0 cursor-pointer items-start gap-2.5">
           <Checkbox
             className="mt-0.5"
             checked={remember}
             onCheckedChange={(checked) => setRemember(checked === true)}
           />
-          <span className="grid min-w-0 gap-1">
-            <span className="leading-none">{t("closeChoice.remember")}</span>
-            <span className="text-xs leading-4 text-muted-foreground">
+          <span className="grid min-w-0 gap-0.5">
+            <span className="text-sm">{t("closeChoice.remember")}</span>
+            <span className="text-xs text-faint">
               {t("closeChoice.rememberHint", {
-                path: `${t("settings.title")} → ${t("settings.sections.system")}`,
+                path: `${t("settings.title")} → ${t("settings.sections.launcher")}`,
               })}
             </span>
           </span>
@@ -83,7 +83,7 @@ export function CloseChoiceHost() {
 
         <DialogFooter>
           <Button
-            variant="secondary"
+            variant="outline"
             disabled={busy !== null}
             onClick={() => void choose("quit")}
           >

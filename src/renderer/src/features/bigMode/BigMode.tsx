@@ -15,7 +15,7 @@ import {
 } from "@renderer/stores/atoms";
 import { navigate } from "@renderer/navigation/navigate";
 import { AccountHead } from "@renderer/features/accounts/AccountHead";
-import { InstanceArt } from "@renderer/features/instances/InstanceArt";
+import { InstanceCover } from "@renderer/features/instances/InstanceCover";
 import {
   activityTime,
   instanceKey,
@@ -77,7 +77,7 @@ function useStage() {
 
 function ButtonGlyph({ label }: { label: string }) {
   return (
-    <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface-3 font-mono text-sm font-semibold text-foreground">
+    <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface-3 text-sm font-semibold text-foreground">
       {label}
     </span>
   );
@@ -191,7 +191,7 @@ export function BigMode() {
           <span className="flex size-12 items-center justify-center rounded-xl bg-surface-2 text-primary">
             <BrandMark className="size-6" />
           </span>
-          <span className="font-display text-2xl font-semibold tracking-tight text-foreground">
+          <span className="font-display text-2xl font-semibold text-foreground">
             Grubie Launcher
           </span>
           {account && (
@@ -207,13 +207,13 @@ export function BigMode() {
         </header>
 
         {selected ? (
-          <section className="flex min-h-0 flex-1 items-center gap-10 rounded-3xl bg-card px-10 py-8">
-            <InstanceArt
-              name={selected.version.name}
+          <section className="flex min-h-0 flex-1 items-center gap-10 rounded-xl bg-surface-2 px-10 py-8">
+            <InstanceCover
               image={selected.version.image}
+              folder={selected.versionPath}
+              loader={selected.version.loader.name}
               eager
-              className="size-48 rounded-3xl"
-              textClassName="font-mono text-6xl"
+              className="size-48 rounded-xl"
             />
             <div className="flex min-w-0 flex-1 flex-col gap-5">
               <div className="flex min-w-0 flex-col gap-2">
@@ -222,15 +222,15 @@ export function BigMode() {
                   variant="text"
                   truncatedOnly
                 >
-                  <h1 className="truncate font-display text-5xl leading-tight font-semibold tracking-tight text-foreground">
+                  <h1 className="truncate font-display text-5xl leading-tight font-semibold text-foreground">
                     {selected.version.name}
                   </h1>
                 </Hint>
                 <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-xl text-muted-foreground">
-                  <span className="font-mono tabular-nums">
+                  <LoaderLabel loader={selected.version.loader.name} />
+                  <span className="tabular-nums">
                     {selected.version.version?.id}
                   </span>
-                  <LoaderLabel loader={selected.version.loader.name} />
                   {modsCount > 0 && (
                     <span>
                       {t("modManager.modsCount", { count: modsCount })}
@@ -282,7 +282,7 @@ export function BigMode() {
                     data-gamepad-entry
                     disabled={!canPlay}
                     onClick={() => play(selected)}
-                    className="h-16 gap-3 rounded-2xl px-10 text-2xl font-semibold [&_svg]:size-7"
+                    className="h-16 gap-3 px-10 text-2xl font-semibold [&_svg]:size-7"
                   >
                     {isLaunching ? (
                       <Loader2 className="animate-spin" />
@@ -296,17 +296,17 @@ export function BigMode() {
                     size="lg"
                     data-gamepad-entry
                     onClick={signIn}
-                    className="h-16 gap-3 rounded-2xl px-10 text-2xl font-semibold [&_svg]:size-7"
+                    className="h-16 gap-3 px-10 text-2xl font-semibold [&_svg]:size-7"
                   >
                     <LogIn />
                     {t("accounts.signIn")}
                   </Button>
                 )}
                 <Button
-                  variant="secondary"
+                  variant="outline"
                   size="lg"
                   onClick={() => openInLauncher(selected)}
-                  className="h-16 rounded-2xl px-8 text-xl"
+                  className="h-16 px-8 text-xl"
                 >
                   {t("versions.openInstance")}
                 </Button>
@@ -314,16 +314,11 @@ export function BigMode() {
             </div>
           </section>
         ) : (
-          <section className="flex min-h-0 flex-1 flex-col items-center justify-center gap-5 rounded-3xl bg-card p-10 text-center">
+          <section className="flex min-h-0 flex-1 flex-col items-center justify-center gap-5 rounded-xl bg-surface-2 p-10 text-center">
             <PackagePlus className="size-16 text-faint" />
-            <div className="flex flex-col gap-2">
-              <p className="font-display text-4xl font-semibold text-foreground">
-                {t("bigMode.emptyTitle")}
-              </p>
-              <p className="text-xl text-muted-foreground">
-                {t("bigMode.emptyDescription")}
-              </p>
-            </div>
+            <p className="font-display text-4xl font-semibold text-foreground">
+              {t("bigMode.emptyTitle")}
+            </p>
             <Button
               size="lg"
               data-gamepad-entry
@@ -331,7 +326,7 @@ export function BigMode() {
                 closeBigMode();
                 openNewInstance();
               }}
-              className="h-14 rounded-2xl px-8 text-xl"
+              className="h-14 px-8 text-xl"
             >
               <PackagePlus />
               {t("shell.nav.newInstance")}
@@ -343,7 +338,7 @@ export function BigMode() {
           <section className="flex shrink-0 flex-col gap-3">
             <p className="text-lg font-semibold text-muted-foreground">
               {t("shell.nav.instances")}
-              <span className="ml-2 font-mono text-base text-faint tabular-nums">
+              <span className="ml-2 text-base text-faint tabular-nums">
                 {ordered.length}
               </span>
             </p>
@@ -371,16 +366,16 @@ export function BigMode() {
                       aria-label={instance.version.name}
                       data-gamepad-current={isSelected || undefined}
                       className={cn(
-                        "flex w-36 flex-col gap-2 rounded-2xl p-2 text-left transition-[transform,background-color] duration-(--dur-fast) outline-none",
-                        "hover:bg-surface-2 focus:scale-105 focus:bg-surface-2 focus:ring-4 focus:ring-ring",
-                        isSelected && "bg-surface-2",
+                        "flex w-36 flex-col gap-2 rounded-xl p-2 text-left transition-[transform,background-color] duration-(--dur-fast) outline-none",
+                        "hover:bg-row-hover focus:scale-105 focus:ring-4 focus:ring-ring",
+                        isSelected && "bg-row-selected",
                       )}
                     >
-                      <InstanceArt
-                        name={instance.version.name}
+                      <InstanceCover
                         image={instance.version.image}
+                        folder={instance.versionPath}
+                        loader={instance.version.loader.name}
                         className="size-32 rounded-xl"
-                        textClassName="font-mono text-4xl"
                       />
                       <Hint
                         content={instance.version.name}
@@ -412,7 +407,7 @@ export function BigMode() {
             variant="ghost"
             size="lg"
             onClick={closeBigMode}
-            className="ml-auto h-10 gap-2.5 rounded-xl px-3 text-lg text-muted-foreground"
+            className="ml-auto h-10 gap-2.5 px-3 text-lg text-muted-foreground"
           >
             <ButtonGlyph label="B" />
             {t("bigMode.exit")}

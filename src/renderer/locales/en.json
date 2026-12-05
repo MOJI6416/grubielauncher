@@ -307,7 +307,7 @@
     "runErrorJavaUnavailable": "The launcher could not find a Java runtime for this server. Check your connection and reinstall the server files.",
     "runErrorNotManaged": "This server was started outside the launcher. Close its Java process in the task manager.",
     "syncFailed": "Could not copy files to the server",
-    "syncAfterRestart": "The server is running: the copied files will take effect after you restart it",
+    "syncAfterRestart": "Applies after the server restarts",
     "runErrorMissing": "The server start script is missing. Reinstall the server.",
     "runErrorNotRunning": "The server is not running.",
     "runErrorUnreadable": "The launcher cannot read the server start script. Reinstall the server files.",
@@ -351,7 +351,7 @@
     "partRecord": "server record",
     "settingsUnreadable": "Could not read server.properties",
     "settingsUnreadableHint": "The launcher cannot read the server settings file. It may be locked by another program or the server folder may be unavailable.",
-    "closeHint": "The launcher will send stop and wait for the world to save. Players will be disconnected.",
+    "closeHint": "The world is saved and players are disconnected.",
     "closeStopAndQuit": "Stop and close",
     "applyAfterRestart": "takes effect after the server restarts",
     "runErrorChosenJava": "The Java chosen for this server is unavailable — pick another one in the server settings.",
@@ -818,8 +818,8 @@
     "dependenciesFailed": "Could not load dependencies",
     "dependenciesUnresolved": "The source didn't answer about dependencies. Check them yourself or try again later.",
     "dependenciesMissing": "No version of {{names}} fits your game version and loader — “{{title}}” may not start.",
-    "quarantinedTitle": "{{count}} file(s) no longer in this instance were moved to quarantine",
-    "quarantinedHint": "Open the content manager to restore them",
+    "quarantinedTitle": "No longer in this instance: {{count}}",
+    "quarantinedHint": "Restore them from Recently deleted on the Content tab",
     "trashCount": "Recently deleted: {{count}}",
     "trashHint": "Files are kept for {{days}} days, then removed for good",
     "trashRestore": "Restore",
@@ -1194,11 +1194,11 @@
       "loaderVersionNotFound": "Could not resolve the loader version from the modpack manifest. The launcher will not replace it with the latest version.",
       "errorUnsupported": "The file was not recognized as a modpack. Supported: .mrpack, CurseForge zip packs and exports from Grubie, Prism or MultiMC."
     },
-    "dropTitle": "Drop to import the instance",
-    "dropDescription": "Supports .mrpack and .zip (GrubieLauncher, CurseForge, Modrinth, Prism)",
-    "dropUnsupported": "This file does not look like a modpack — .mrpack or .zip expected",
-    "dropNoAccount": "Select an account first, then drop the instance again",
-    "dropNoPath": "The launcher cannot read this file from where it was dragged — save it to a folder on disk and drop it again",
+    "dropTitle": "Drop the file",
+    "dropDescription": "An .mrpack or .zip instance, or a theme file",
+    "dropUnsupported": "An .mrpack or .zip file is needed",
+    "dropNoAccount": "Choose an account first",
+    "dropNoPath": "File unreadable — save it to disk",
     "preview": {
       "title": "Will be created",
       "content": "Content",
@@ -1608,8 +1608,8 @@
     "busy": "Line is busy — there is already an active call",
     "offline": "This player is offline",
     "error": "Call failed",
-    "tooSoon": "Please wait a moment before calling this player again",
-    "rateLimited": "Too many calls — wait a moment.",
+    "tooSoon": "Call again a bit later",
+    "rateLimited": "Too many calls, please wait",
     "notificationTitle": "Incoming call",
     "notificationBody": "{{nickname}} is calling you",
     "peerPlaying": "Playing {{version}}",
@@ -1620,7 +1620,7 @@
     "body": "{{nickname}} invites you to the group \"{{group}}\"",
     "accept": "Accept",
     "joined": "You joined the group \"{{group}}\"",
-    "gone": "This invitation is no longer valid — it expired or the group was removed",
+    "gone": "The invite has expired",
     "acceptFailed": "Could not accept the invitation"
   },
   "settings": {
@@ -2408,7 +2408,7 @@
     "updateAheadHint": "Likely published from another device: publishing from here replaces the server copy with this instance.",
     "hostChanged": "Host changed the instance",
     "runWithoutUpdating": "Run without updating",
-    "updateCheckFailedHint": "The launcher got no answer from the server, so it's unknown whether the host updated this instance. Try again or run the version you already have.",
+    "updateCheckFailedHint": "It's unknown whether the host changed the instance.",
     "publicUpdate": "You shared this instance, do you want to update it for everyone?",
     "notSavedHint": "The instance changes are not saved. Closing drops them.",
     "updateError": "Failed to update the instance",
@@ -2671,7 +2671,7 @@
     "configNotSavedAsk": "Leave without saving the file?",
     "closeUnsavedQuestion": "Close the launcher without saving?",
     "updateBeforeLaunchQuestion": "Update the instance before launching?",
-    "updateCheckFailedQuestion": "The instance update check failed. Try again?",
+    "updateCheckFailedQuestion": "Check for the update again?",
     "playAsk": {
       "title": "Save changes and play?",
       "body": "Not saved: {{kinds}}. The game will start with them.",
@@ -2827,11 +2827,11 @@
       "ok": "All services are available",
       "backend": "Grubie services are temporarily unavailable."
     },
-    "updateFailed": "Launcher update failed — you are on an old version",
-    "updateLoopTitle": "An older version started after the update",
-    "updateLoopHint": "After attempting to update to {{version}}, this file still starts the older version: {{path}}. Open the installed launcher from its shortcut or reinstall it. Auto-update is temporarily paused to avoid repeated installation.",
+    "updateFailed": "The launcher didn't update",
+    "updateLoopTitle": "The old version keeps starting",
+    "updateLoopHint": "{{path}} opens the old version — start the launcher from its shortcut or reinstall it.",
     "updateSignatureTitle": "The update was not installed",
-    "updateSignatureHint": "Version {{version}} is not signed by the Grubie Launcher team, so the downloaded file was deleted. You can keep playing on the current version. If this happens again, download the launcher from grubielauncher.com.",
+    "updateSignatureHint": "Version {{version}} wasn't signed by Grubie and was deleted — if this happens again, download the launcher from grubielauncher.com.",
     "startupNoVersion": "No instance selected to launch",
     "startupNoVersionHint": "Pick an instance in the list on the left or install a new one.",
     "startupNoAccount": "No active account",
@@ -3792,9 +3792,8 @@
   },
   "whatsNew": {
     "fallbackTitle": "Launcher updated to {{version}}",
-    "fallbackSubtitle": "The change list for this version is not available yet.",
     "milestone": "Milestone",
-    "offlineDescription": "The full change list will appear when internet is available or the release is published.",
+    "offlineDescription": "The list of changes isn't available yet.",
     "highlights": "Highlights",
     "fixes": "Fixed",
     "open": "Open",
@@ -4616,7 +4615,7 @@
   "downloadFailures": {
     "title": "Some files were not downloaded",
     "notRetryable": "Retrying will not help with these errors",
-    "retryNoInstance": "Can't retry from here: the instance is not in the list. Start the install from its own screen.",
+    "retryNoInstance": "The instance isn't in the list — can't retry",
     "summary_one": "Downloaded {{completed}} of {{count}} file",
     "summary_other": "Downloaded {{completed}} of {{count}} files"
   },
@@ -4672,7 +4671,6 @@
     "resume": "Resume",
     "paused": "Paused",
     "pausing": "Pausing — waiting for the current step",
-    "overallLabel": "Total",
     "loaderTitle": "Changing loader version",
     "checkingFiles": "Checking files… {{done}} of {{total}}"
   },
@@ -4799,7 +4797,7 @@
   },
   "closeChoice": {
     "title": "Minimize to tray or quit?",
-    "description": "In the tray the launcher keeps running: calls stay connected, friends see you online, downloads carry on. Quit any time from the tray icon.",
+    "description": "In the tray, calls and downloads keep going.",
     "remember": "Remember my choice",
     "rememberHint": "You can change it in {{path}}",
     "tray": "Minimize to tray",
@@ -4813,7 +4811,7 @@
     "partTitle": "Part of the interface crashed"
   },
   "ipcError": {
-    "fileOperation": "File operation failed. Check available disk space and permissions."
+    "fileOperation": "File operation failed"
   },
   "news": {
     "loadFailed": "Could not load the news",
@@ -5901,7 +5899,6 @@
     "title": "Task center",
     "open": "Task center",
     "empty": "Nothing is running",
-    "emptyHint": "Installs, updates and file checks show up here.",
     "stages": "Stages",
     "queued": "Queued",
     "recent": "Recent",
@@ -5917,13 +5914,13 @@
     "notifyDoneBody": "{{name}} is ready to play",
     "notifyPartialTitle": "Installed with errors",
     "notifyPartialBody": "{{name}}: {{count}} files were not downloaded",
-    "closeHint": "Closing the launcher will interrupt the installation — already downloaded files stay unfinished and the build will need to be installed again.",
-    "closeHintNamed": "Closing the launcher will interrupt the installation of «{{name}}» — already downloaded files stay unfinished and the build will need to be installed again.",
+    "closeHint": "The install stops and the instance has to be installed again.",
+    "closeHintNamed": "Installing «{{name}}» stops and it has to be installed again.",
     "closeStopAndQuit": "Interrupt and close",
     "closeQuestion": "Stop the installation and close the launcher?",
     "cancelInstallTitle": "Cancel installing “{{name}}”?",
     "cancelTaskTitle": "Stop the task for “{{name}}”?",
-    "cancelTaskBody": "The task stops at its current step. Run it again to finish.",
+    "cancelTaskBody": "The task stops at its current step and can be run again.",
     "cancelKeep": "Keep going",
     "cancelTask": "Stop"
   },
@@ -6379,13 +6376,13 @@
     "quit": "Quit",
     "playing": "Playing",
     "hintTitle": "Grubie Launcher keeps running",
-    "hintBody": "Calls, friends and games carry on. Quit from the tray icon.",
+    "hintBody": "Calls and games carry on; quit from the tray icon.",
     "installUpdate": "Update to {{version}}"
   },
   "appUpdate": {
     "pill": "Update {{version}}",
     "title": "Version {{version}} is ready",
-    "description": "The update is already downloaded. The launcher restarts and installs it — it takes less than a minute.",
+    "description": "The launcher restarts in under a minute.",
     "install": "Update",
     "failed": "Couldn't install the update",
     "callWarning": "Your current call drops while the launcher restarts.",
@@ -6396,15 +6393,15 @@
     "check": {
       "action": "Check for updates",
       "upToDate": "You have the latest version",
-      "downloading": "Downloading version {{version}} — “Update” will appear here when it is done",
-      "unsupported": "This launcher build does not update itself — get the new version at grubielauncher.com",
+      "downloading": "Downloading version {{version}}",
+      "unsupported": "This copy doesn't update itself — get the new version at grubielauncher.com",
       "rejected": "Version {{version}} failed the signature check and was not installed"
     },
     "whatsNew": "What's new in {{version}}",
     "notesUnavailable": "Release notes are unavailable",
-    "notesUnavailableHint": "The notes for this version are not published yet or the Grubie server did not answer. You can still install the update.",
+    "notesUnavailableHint": "The notes aren't published yet — the update works without them.",
     "errors": {
-      "unknown": "The update could not be downloaded. The launcher keeps running on the current version and will try again later.",
+      "unknown": "The update didn't download — the launcher will try again later.",
       "target": "Update server",
       "later": "The launcher will try again later.",
       "startAnyway": "The launcher will start on the current version."
@@ -6420,7 +6417,7 @@
     "playing": "Playing {{name}}",
     "idle": "Running in the background",
     "running": "Playing",
-    "noInstances": "No instances yet — create one in the launcher.",
+    "noInstances": "No instances yet",
     "updateReady": "Update {{version}} is ready",
     "unmute": "Unmute microphone",
     "undeafen": "Unmute sound"
@@ -6471,7 +6468,7 @@
     },
     "dedupeOffer": {
       "title": "Data moved to another drive",
-      "description": "Identical mods, resource packs and shaders of your instances became separate copies. Merge them again to win the space back.",
+      "description": "Identical instance files became copies — merge them to free up space.",
       "action": "Merge",
       "running": "Merging identical files…"
     },
@@ -7090,9 +7087,9 @@
     "preLaunchTimedOut": "It did not finish within 2 minutes."
   },
   "launchMemory": {
-    "title": "Not enough free memory. Launch anyway?",
-    "text": "{{free}} GB is free, but the game is given {{allocated}} GB. The rest goes to the page file, and the game will freeze.",
-    "hint": "Close the browser and other programs, or lower the memory in the instance settings.",
+    "title": "Launch with low memory?",
+    "text": "{{free}} GB is free but the game is given {{allocated}} GB — it will freeze.",
+    "hint": "Close other programs or lower the instance memory.",
     "playAnyway": "Launch"
   },
   "playAs": {
@@ -7106,7 +7103,7 @@
   "deepLinkLaunch": {
     "title": "Join a server from a link?",
     "body": "A link asks to launch “{{instance}}” and connect to {{server}}.",
-    "hint": "Shortcuts made by the launcher open without this question. Continue only if you trust where the link came from.",
+    "hint": "Continue only if you trust where the link came from.",
     "confirm": "Launch and join"
   },
   "packContent": {
@@ -7679,14 +7676,14 @@
     "title": "Companion mod",
     "toggle": "Add the companion mod",
     "hintOff": "Friends, invites, Play together and voice chat right in the game",
-    "hintOn": "Version {{version}} is installed at every launch. In the game: the G key or the Grubie button in the pause menu",
+    "hintOn": "Version {{version}}; in game press G or the Grubie button in the pause menu",
     "toggleFailed": "Could not switch the companion mod",
     "joining": "Joining {{nickname}}'s world right in the game",
     "hangTitle": "The game has not responded for {{seconds}} s",
     "hangMods": "It looks like this mod: {{mods}}",
     "hangUnknown": "Could not tell which mod — details are in the launcher log",
     "servers": {
-      "none": "Progress on servers counts only with the companion mod. Turn it on in the instance settings",
+      "none": "Server progress counts only with the companion mod — turn it on in the instance settings",
       "counted_one": "Progress from {{count}} server is counted through the companion mod",
       "counted_other": "Progress from {{count}} servers is counted through the companion mod"
     },
@@ -7694,14 +7691,13 @@
   },
   "gamepad": {
     "connected": "Gamepad connected",
-    "connectedDescription": "The D-pad moves the focus, A presses, B goes back. For a TV or a Steam Deck there is big mode — the ⧉ button."
+    "connectedDescription": "D-pad moves focus, A selects, B goes back."
   },
   "bigMode": {
     "name": "Big mode",
     "open": "Open",
     "inGame": "In game now",
     "emptyTitle": "No instances yet",
-    "emptyDescription": "Create your first instance and it will show up here as a big tile.",
     "exit": "Leave big mode"
   }
 }

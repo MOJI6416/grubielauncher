@@ -307,7 +307,7 @@
     "runErrorJavaUnavailable": "Başlatıcı bu sunucu için bir Java ortamı bulamadı. Bağlantınızı kontrol edin ve sunucu dosyalarını yeniden kurun.",
     "runErrorNotManaged": "Bu sunucu başlatıcının dışında başlatıldı. Java işlemini görev yöneticisinden kapatın.",
     "syncFailed": "Dosyalar sunucuya kopyalanamadı",
-    "syncAfterRestart": "Sunucu çalışıyor: kopyalanan dosyalar sunucuyu yeniden başlattıktan sonra etkinleşir",
+    "syncAfterRestart": "Sunucu yeniden başlayınca uygulanır",
     "runErrorMissing": "Sunucu başlatma betiği eksik. Sunucuyu yeniden kurun.",
     "runErrorNotRunning": "Sunucu çalışmıyor.",
     "runErrorUnreadable": "Başlatıcı sunucu başlatma betiğini okuyamıyor. Sunucu dosyalarını yeniden kurun.",
@@ -351,7 +351,7 @@
     "partRecord": "sunucu kaydı",
     "settingsUnreadable": "server.properties okunamadı",
     "settingsUnreadableHint": "Başlatıcı sunucu ayarları dosyasını okuyamıyor. Dosya başka bir program tarafından kilitlenmiş ya da sunucu klasörü erişilemez olabilir.",
-    "closeHint": "Başlatıcı stop komutunu gönderip dünyanın kaydedilmesini bekleyecek. Oyuncuların bağlantısı kesilecek.",
+    "closeHint": "Dünya kaydedilir, oyuncuların bağlantısı kesilir.",
     "closeStopAndQuit": "Durdur ve kapat",
     "applyAfterRestart": "sunucu yeniden başlayınca geçerli olur",
     "runErrorChosenJava": "Bu sunucu için seçilen Java kullanılamıyor — sunucu ayarlarından başka bir Java seçin.",
@@ -818,8 +818,8 @@
     "dependenciesFailed": "Bağımlılıklar yüklenemedi",
     "dependenciesUnresolved": "Kaynak bağımlılıkları bildirmedi. Kendiniz kontrol edin veya sonra tekrar deneyin.",
     "dependenciesMissing": "Oyun sürümünüz ve yükleyiciniz için {{names}} sürümü yok — “{{title}}” başlamayabilir.",
-    "quarantinedTitle": "Artık bu kurulumda olmayan {{count}} dosya karantinaya taşındı",
-    "quarantinedHint": "Geri yüklemek için içerik yöneticisini açın",
+    "quarantinedTitle": "Artık kurulumda yok: {{count}}",
+    "quarantinedHint": "İçerik sekmesindeki Son silinenler bölümünden geri yükleyin",
     "trashCount": "Son silinenler: {{count}}",
     "trashHint": "Dosyalar {{days}} gün saklanır, sonra kalıcı olarak silinir",
     "trashRestore": "Geri yükle",
@@ -1194,11 +1194,11 @@
       "loaderVersionNotFound": "Yükleyici sürümü mod paketi manifestinden çözümlenemedi. Başlatıcı onu en son sürümle değiştirmeyecek.",
       "errorUnsupported": "Dosya bir mod paketi olarak tanınmadı. Desteklenenler: .mrpack, CurseForge zip paketleri ve Grubie, Prism ya da MultiMC dışa aktarımları."
     },
-    "dropTitle": "Kurulumu içe aktarmak için bırakın",
-    "dropDescription": ".mrpack ve .zip desteklenir (GrubieLauncher, CurseForge, Modrinth, Prism)",
-    "dropUnsupported": "Bu dosya bir mod paketine benzemiyor — .mrpack veya .zip bekleniyor",
-    "dropNoAccount": "Önce bir hesap seçin, sonra kurulumu yeniden bırakın",
-    "dropNoPath": "Başlatıcı bu dosyayı sürüklendiği yerden okuyamıyor — diskte bir klasöre kaydedip yeniden bırakın",
+    "dropTitle": "Dosyayı bırakın",
+    "dropDescription": ".mrpack veya .zip kurulum ya da tema dosyası",
+    "dropUnsupported": ".mrpack veya .zip dosyası gerekli",
+    "dropNoAccount": "Önce bir hesap seçin",
+    "dropNoPath": "Dosya okunamıyor, önce diske kaydedin",
     "preview": {
       "title": "Oluşturulacak",
       "content": "İçerik",
@@ -1608,8 +1608,8 @@
     "busy": "Hat meşgul — zaten etkin bir arama var",
     "offline": "Bu oyuncu çevrim dışı",
     "error": "Arama başarısız",
-    "tooSoon": "Bu oyuncuyu tekrar aramadan önce lütfen biraz bekleyin",
-    "rateLimited": "Çok fazla arama — biraz bekleyin.",
+    "tooSoon": "Biraz sonra yeniden arayın",
+    "rateLimited": "Çok fazla arama, lütfen bekleyin",
     "notificationTitle": "Gelen arama",
     "notificationBody": "{{nickname}} sizi arıyor",
     "peerPlaying": "{{version}} oynuyor",
@@ -1620,7 +1620,7 @@
     "body": "{{nickname}} sizi “{{group}}” grubuna davet ediyor",
     "accept": "Kabul et",
     "joined": "“{{group}}” grubuna katıldınız",
-    "gone": "Bu davet artık geçerli değil — süresi doldu veya grup kaldırıldı",
+    "gone": "Davetin süresi doldu",
     "acceptFailed": "Davet kabul edilemedi"
   },
   "settings": {
@@ -2408,7 +2408,7 @@
     "updateAheadHint": "Muhtemelen başka bir cihazdan yayımlandı: buradan yayımlamak sunucudaki kopyayı bu kurulumla değiştirir.",
     "hostChanged": "Sahibi kurulumu değiştirdi",
     "runWithoutUpdating": "Güncellemeden başlat",
-    "updateCheckFailedHint": "Başlatıcı sunucudan yanıt alamadı, bu yüzden sahibinin bu kurulumu güncelleyip güncellemediği bilinmiyor. Tekrar deneyin veya elinizdeki sürümü başlatın.",
+    "updateCheckFailedHint": "Sahibinin kurulumu değiştirip değiştirmediği bilinmiyor.",
     "publicUpdate": "Bu kurulumu paylaştınız, herkes için güncellemek istiyor musunuz?",
     "notSavedHint": "Kurulumdaki değişiklikler kaydedilmedi. Kapatırsanız kaybolurlar.",
     "updateError": "Kurulum güncellenemedi",
@@ -2671,7 +2671,7 @@
     "configNotSavedAsk": "Dosya kaydedilmeden çıkılsın mı?",
     "closeUnsavedQuestion": "Başlatıcı kaydetmeden kapatılsın mı?",
     "updateBeforeLaunchQuestion": "Kurulum başlatmadan önce güncellensin mi?",
-    "updateCheckFailedQuestion": "Kurulum güncellemesi denetlenemedi. Yeniden denensin mi?",
+    "updateCheckFailedQuestion": "Güncelleme yeniden denetlensin mi?",
     "playAsk": {
       "title": "Değişiklikler kaydedilip oynansın mı?",
       "body": "Kaydedilmedi: {{kinds}}. Oyun bu değişikliklerle başlar.",
@@ -2827,11 +2827,11 @@
       "ok": "Tüm hizmetler kullanılabilir",
       "backend": "Grubie hizmetleri geçici olarak kullanılamıyor."
     },
-    "updateFailed": "Başlatıcı güncellenemedi — eski bir sürümdesiniz",
-    "updateLoopTitle": "Güncellemeden sonra eski bir sürüm başladı",
-    "updateLoopHint": "{{version}} sürümüne güncelleme denendikten sonra bu dosya hâlâ eski sürümü başlatıyor: {{path}}. Kurulu başlatıcıyı kısayolundan açın veya yeniden kurun. Tekrarlanan kurulumu önlemek için otomatik güncelleme geçici olarak duraklatıldı.",
+    "updateFailed": "Başlatıcı güncellenmedi",
+    "updateLoopTitle": "Eski sürüm açılıyor",
+    "updateLoopHint": "{{path}} eski sürümü açıyor — başlatıcıyı kısayolundan açın veya yeniden kurun.",
     "updateSignatureTitle": "Güncelleme kurulmadı",
-    "updateSignatureHint": "{{version}} sürümü Grubie Launcher ekibi tarafından imzalanmamış, bu yüzden indirilen dosya silindi. Mevcut sürümde oynamaya devam edebilirsiniz. Bu tekrar olursa başlatıcıyı grubielauncher.com adresinden indirin.",
+    "updateSignatureHint": "{{version}} sürümü Grubie imzası taşımadığı için silindi — tekrar olursa başlatıcıyı grubielauncher.com'dan indirin.",
     "startupNoVersion": "Başlatmak için kurulum seçilmedi",
     "startupNoVersionHint": "Soldaki listeden bir kurulum seçin veya yenisini kurun.",
     "startupNoAccount": "Etkin hesap yok",
@@ -3792,9 +3792,8 @@
   },
   "whatsNew": {
     "fallbackTitle": "Başlatıcı {{version}} sürümüne güncellendi",
-    "fallbackSubtitle": "Bu sürümün değişiklik listesi henüz mevcut değil.",
     "milestone": "Dönüm noktası",
-    "offlineDescription": "Tam değişiklik listesi internet bağlantısı olunca veya sürüm yayımlanınca görünecek.",
+    "offlineDescription": "Değişiklik listesi henüz yok.",
     "highlights": "Öne çıkanlar",
     "fixes": "Düzeltildi",
     "open": "Aç",
@@ -4616,7 +4615,7 @@
   "downloadFailures": {
     "title": "Bazı dosyalar indirilmedi",
     "notRetryable": "Yeniden denemek bu hatalarda işe yaramaz",
-    "retryNoInstance": "Buradan yeniden denenemez: kurulum listede yok. Kurulumu kendi ekranından başlatın.",
+    "retryNoInstance": "Kurulum listede yok — yeniden denenemez",
     "summary_one": "{{count}} dosyadan {{completed}} tanesi indirildi",
     "summary_other": "{{count}} dosyadan {{completed}} tanesi indirildi"
   },
@@ -4672,7 +4671,6 @@
     "resume": "Sürdür",
     "paused": "Duraklatıldı",
     "pausing": "Duraklatılıyor — mevcut adım bekleniyor",
-    "overallLabel": "Toplam",
     "loaderTitle": "Yükleyici sürümü değiştiriliyor",
     "checkingFiles": "Dosyalar denetleniyor… {{done}}/{{total}}"
   },
@@ -4799,7 +4797,7 @@
   },
   "closeChoice": {
     "title": "Tepsiye küçültülsün mü, çıkılsın mı?",
-    "description": "Tepside başlatıcı çalışmaya devam eder: aramalar bağlı kalır, arkadaşlarınız sizi çevrim içi görür, indirmeler sürer. İstediğiniz zaman tepsi simgesinden çıkabilirsiniz.",
+    "description": "Tepside aramalar ve indirmeler sürer.",
     "remember": "Seçimimi hatırla",
     "rememberHint": "Bunu “{{path}}” bölümünden değiştirebilirsiniz",
     "tray": "Tepsiye küçült",
@@ -4813,7 +4811,7 @@
     "partTitle": "Arayüzün bir bölümü çöktü"
   },
   "ipcError": {
-    "fileOperation": "Dosya işlemi başarısız. Diskteki boş alanı ve izinleri kontrol edin."
+    "fileOperation": "Dosya işlemi başarısız"
   },
   "news": {
     "loadFailed": "Haberler yüklenemedi",
@@ -5901,7 +5899,6 @@
     "title": "Görev merkezi",
     "open": "Görev merkezi",
     "empty": "Çalışan bir şey yok",
-    "emptyHint": "Kurulumlar, güncellemeler ve dosya denetimleri burada görünür.",
     "stages": "Aşamalar",
     "queued": "Sırada",
     "recent": "Son işlemler",
@@ -5917,13 +5914,13 @@
     "notifyDoneBody": "{{name}} oynamaya hazır",
     "notifyPartialTitle": "Hatalarla kuruldu",
     "notifyPartialBody": "{{name}}: {{count}} dosya indirilmedi",
-    "closeHint": "Başlatıcıyı kapatmak kurulumu yarıda keser — indirilen dosyalar tamamlanmamış kalır ve kurulumun yeniden yapılması gerekir.",
-    "closeHintNamed": "Başlatıcıyı kapatmak «{{name}}» kurulumunu yarıda keser — indirilen dosyalar tamamlanmamış kalır ve kurulumun yeniden yapılması gerekir.",
+    "closeHint": "Kurulum durur ve baştan yapılması gerekir.",
+    "closeHintNamed": "«{{name}}» kurulumu durur ve baştan yapılması gerekir.",
     "closeStopAndQuit": "Yarıda kes ve kapat",
     "closeQuestion": "Kurulum durdurulup başlatıcı kapatılsın mı?",
     "cancelInstallTitle": "“{{name}}” kurulumu iptal edilsin mi?",
     "cancelTaskTitle": "“{{name}}” görevi durdurulsun mu?",
-    "cancelTaskBody": "Görev şu anki adımda durur. Bitirmek için yeniden başlatın.",
+    "cancelTaskBody": "Görev şu anki adımda durur, yeniden başlatılabilir.",
     "cancelKeep": "Devam et",
     "cancelTask": "Durdur"
   },
@@ -6379,13 +6376,13 @@
     "quit": "Çıkış",
     "playing": "Oynuyor",
     "hintTitle": "Grubie Launcher çalışmaya devam ediyor",
-    "hintBody": "Aramalar, arkadaşlar ve oyunlar sürüyor. Tepsi simgesinden çıkış yapın.",
+    "hintBody": "Aramalar ve oyunlar sürer; tepsi simgesinden çıkabilirsiniz.",
     "installUpdate": "{{version}} sürümüne güncelle"
   },
   "appUpdate": {
     "pill": "Güncelleme {{version}}",
     "title": "{{version}} sürümü hazır",
-    "description": "Güncelleme zaten indirildi. Başlatıcı yeniden başlayıp onu kurar — bir dakikadan kısa sürer.",
+    "description": "Başlatıcı bir dakikadan kısa sürede yeniden başlar.",
     "install": "Güncelle",
     "failed": "Güncelleme kurulamadı",
     "callWarning": "Başlatıcı yeniden başlarken mevcut aramanız kesilir.",
@@ -6396,15 +6393,15 @@
     "check": {
       "action": "Güncellemeleri denetle",
       "upToDate": "En son sürümü kullanıyorsunuz",
-      "downloading": "{{version}} sürümü indiriliyor — bitince burada “Güncelle” görünecek",
-      "unsupported": "Bu başlatıcı derlemesi kendini güncellemez — yeni sürümü grubielauncher.com’dan indirin",
+      "downloading": "{{version}} sürümü indiriliyor",
+      "unsupported": "Bu kopya kendini güncellemez — yeni sürüm grubielauncher.com'da",
       "rejected": "{{version}} sürümü imza denetimini geçemedi ve kurulmadı"
     },
     "whatsNew": "{{version}} sürümünde neler yeni",
     "notesUnavailable": "Değişiklik listesi kullanılamıyor",
-    "notesUnavailableHint": "Bu sürümün notları henüz yayımlanmadı ya da Grubie sunucusu yanıt vermedi. Güncellemeyi yine de kurabilirsiniz.",
+    "notesUnavailableHint": "Notlar henüz yayımlanmadı — güncelleme onlarsız da olur.",
     "errors": {
-      "unknown": "Güncelleme indirilemedi. Başlatıcı mevcut sürümle çalışmaya devam ediyor ve daha sonra yeniden deneyecek.",
+      "unknown": "Güncelleme indirilemedi — başlatıcı daha sonra yeniden deneyecek.",
       "target": "Güncelleme sunucusu",
       "later": "Başlatıcı daha sonra yeniden deneyecek.",
       "startAnyway": "Başlatıcı mevcut sürümle açılacak."
@@ -6420,7 +6417,7 @@
     "playing": "{{name}} oynanıyor",
     "idle": "Arka planda çalışıyor",
     "running": "Oynuyor",
-    "noInstances": "Henüz kurulum yok — başlatıcıda bir tane oluşturun.",
+    "noInstances": "Henüz kurulum yok",
     "updateReady": "{{version}} güncellemesi hazır",
     "unmute": "Mikrofonu aç",
     "undeafen": "Sesi aç"
@@ -6471,7 +6468,7 @@
     },
     "dedupeOffer": {
       "title": "Veriler başka bir sürücüye taşındı",
-      "description": "Kurulumlarınızdaki aynı modlar, kaynak paketleri ve gölgelendiriciler ayrı kopyalara dönüştü. Yeri geri kazanmak için onları yeniden birleştirin.",
+      "description": "Kurulumların aynı dosyaları kopyaya dönüştü — yer açmak için birleştirin.",
       "action": "Birleştir",
       "running": "Aynı dosyalar birleştiriliyor…"
     },
@@ -7090,9 +7087,9 @@
     "preLaunchTimedOut": "2 dakika içinde bitmedi."
   },
   "launchMemory": {
-    "title": "Boş bellek az. Yine de başlatılsın mı?",
-    "text": "{{free}} GB boş, ancak oyuna {{allocated}} GB ayrıldı. Gerisi sayfa dosyasına gider ve oyun donar.",
-    "hint": "Tarayıcıyı ve diğer programları kapatın ya da kurulum ayarlarından belleği azaltın.",
+    "title": "Düşük bellekle başlatılsın mı?",
+    "text": "{{free}} GB boş, oyuna {{allocated}} GB ayrıldı — oyun donacak.",
+    "hint": "Diğer programları kapatın veya kurulumun belleğini azaltın.",
     "playAnyway": "Başlat"
   },
   "playAs": {
@@ -7106,7 +7103,7 @@
   "deepLinkLaunch": {
     "title": "Bağlantıdan bir sunucuya katılınsın mı?",
     "body": "Bir bağlantı “{{instance}}” kurulumunu başlatıp {{server}} sunucusuna bağlanmak istiyor.",
-    "hint": "Başlatıcının oluşturduğu kısayollar bu soru olmadan açılır. Yalnızca bağlantının kaynağına güveniyorsanız devam edin.",
+    "hint": "Yalnızca bağlantının kaynağına güveniyorsanız devam edin.",
     "confirm": "Başlat ve katıl"
   },
   "packContent": {
@@ -7679,14 +7676,14 @@
     "title": "Yardımcı mod",
     "toggle": "Yardımcı modu ekle",
     "hintOff": "Arkadaşlar, davetler, Birlikte oyna ve sesli sohbet doğrudan oyunda",
-    "hintOn": "{{version}} sürümü her başlatmada kurulur. Oyunda: G tuşu veya duraklatma menüsündeki Grubie düğmesi",
+    "hintOn": "Sürüm {{version}}; oyunda G tuşu veya duraklatma menüsündeki Grubie düğmesi",
     "toggleFailed": "Yardımcı mod değiştirilemedi",
     "joining": "{{nickname}} adlı oyuncunun dünyasına oyunda bağlanılıyor",
     "hangTitle": "Oyun {{seconds}} sn'dir yanıt vermiyor",
     "hangMods": "Görünüşe göre şu mod: {{mods}}",
     "hangUnknown": "Mod belirlenemedi — ayrıntılar başlatıcı günlüğünde",
     "servers": {
-      "none": "Sunuculardaki ilerleme yalnızca yardımcı modla sayılır. Onu örnek ayarlarından açın",
+      "none": "Sunucu ilerlemesi yalnızca yardımcı modla sayılır — kurulum ayarlarından açın",
       "counted_one": "{{count}} sunucudaki ilerleme yardımcı mod üzerinden sayıldı",
       "counted_other": "{{count}} sunucudaki ilerleme yardımcı mod üzerinden sayıldı"
     },
@@ -7694,14 +7691,13 @@
   },
   "gamepad": {
     "connected": "Oyun kumandası bağlandı",
-    "connectedDescription": "Yön tuşları odağı taşır, A basar, B geri döner. Televizyon ve Steam Deck için büyük mod var: ⧉ düğmesi."
+    "connectedDescription": "Yön tuşları odağı taşır, A seçer, B geri döner."
   },
   "bigMode": {
     "name": "Büyük mod",
     "open": "Aç",
     "inGame": "Şu an oyunda",
     "emptyTitle": "Henüz kurulum yok",
-    "emptyDescription": "İlk kurulumunuzu oluşturun, burada büyük bir kutucuk olarak görünecek.",
     "exit": "Büyük moddan çık"
   }
 }

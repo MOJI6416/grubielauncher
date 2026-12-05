@@ -294,7 +294,7 @@ export function LaunchHost() {
           ]}
         >
           {lostServers.length > 0 && (
-            <ul className="grid gap-1 rounded-lg border border-border bg-surface-2 px-3 py-2">
+            <ul className="grid gap-1 rounded-lg bg-surface-2 px-3 py-2">
               {lostServers.map((name) => (
                 <Hint key={name} content={name} variant="text" truncatedOnly>
                   <li className="truncate text-xs text-foreground">{name}</li>

@@ -67,7 +67,6 @@ import {
 } from "./installUi";
 import {
   Empty,
-  EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
@@ -85,7 +84,7 @@ const OUTCOME_TONE: Record<TaskOutcome, string> = {
 
 function SectionLabel({ children }: { children: string }) {
   return (
-    <p className="px-3.5 pb-1.5 text-3xs font-semibold tracking-[0.09em] text-faint uppercase">
+    <p className="px-3.5 pb-1.5 text-xs font-medium text-muted-foreground">
       {children}
     </p>
   );
@@ -95,10 +94,10 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0 rounded-lg bg-surface-2 px-2 py-1.5">
       <Hint content={label} variant="text" truncatedOnly>
-        <p className="truncate text-3xs text-faint">{label}</p>
+        <p className="truncate text-xs text-muted-foreground">{label}</p>
       </Hint>
       <Hint content={value} variant="text" truncatedOnly>
-        <p className="truncate font-mono text-xs tabular-nums text-foreground">
+        <p className="truncate text-xs tabular-nums text-foreground">
           {value}
         </p>
       </Hint>
@@ -115,10 +114,10 @@ function MirrorChip() {
   return (
     <Hint content={t(`mirror.modes.${mode}.hint`)}>
       <span
-        className={`flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-3xs ${
+        className={`flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-xs ${
           mode === "mirror-cooldown"
-            ? "border-warning/40 text-warning"
-            : "border-border text-muted-foreground"
+            ? "bg-warning/15 text-warning"
+            : "bg-surface-3 text-muted-foreground"
         }`}
       >
         <Globe className="size-3" />
@@ -209,14 +208,11 @@ function ActiveTask() {
           </span>
         </Hint>
         {progress.operation !== "install" && (
-          <span className="shrink-0 rounded bg-surface-3 px-1.5 py-0.5 text-3xs text-muted-foreground">
+          <span className="shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 text-xs text-muted-foreground">
             <OperationTitle operation={progress.operation} />
           </span>
         )}
-        <span className="shrink-0 text-3xs text-faint">
-          {t("installationProgress.overallLabel")}
-        </span>
-        <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+        <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
           {progress.isIndeterminate ? "…" : `${percent}%`}
         </span>
       </div>
@@ -251,7 +247,7 @@ function ActiveTask() {
           </span>
         </Hint>
         {eta !== null && eta > 0 && !isPaused && (
-          <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
+          <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
             {t("taskCenter.remaining")} {format.seconds(eta)}
           </span>
         )}
@@ -259,7 +255,7 @@ function ActiveTask() {
 
       <p className="mt-1 flex h-4 min-w-0 items-center gap-1.5">
         {fileName && groupLabel && (
-          <span className="shrink-0 rounded bg-surface-3 px-1.5 py-0.5 text-3xs text-muted-foreground">
+          <span className="shrink-0 rounded-md bg-surface-3 px-1.5 text-xs text-muted-foreground">
             {groupLabel}
           </span>
         )}
@@ -269,7 +265,7 @@ function ActiveTask() {
           truncatedOnly
         >
           <span
-            className={`min-w-0 flex-1 truncate text-2xs text-faint ${fileName ? "font-mono" : "tabular-nums"}`}
+            className={`min-w-0 flex-1 truncate text-xs text-faint ${fileName ? "font-mono" : "tabular-nums"}`}
           >
             {checkingText || fileName || details || ""}
           </span>
@@ -281,11 +277,11 @@ function ActiveTask() {
           <div className="mt-2.5 rounded-lg bg-surface-2 px-2 py-1.5">
             <div className="flex min-w-0 items-center gap-2">
               <Hint content={subTitle} variant="text" truncatedOnly>
-                <span className="min-w-0 flex-1 truncate text-2xs text-muted-foreground">
+                <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
                   {subTitle}
                 </span>
               </Hint>
-              <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
+              <span className="shrink-0 text-xs tabular-nums text-faint">
                 {clampPercent(sub.progressPercent)}%
               </span>
             </div>
@@ -458,7 +454,7 @@ function StageLog() {
                     {t(stageLabelKey(row.stage, progress.operation))}
                   </span>
                 </Hint>
-                <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
+                <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
                   {row.event
                     ? format.elapsed(stageElapsed(row.event, now))
                     : ""}
@@ -519,7 +515,7 @@ function HistoryRow({ record }: { record: TaskRecord }) {
       {record.outcome === "partial" && record.failures ? (
         <button
           type="button"
-          className="shrink-0 text-2xs text-warning underline-offset-2 hover:underline"
+          className="shrink-0 text-xs text-warning underline-offset-2 hover:underline"
           onClick={() => {
             setFailures(record.failures ?? null);
             setView("failures");
@@ -528,7 +524,7 @@ function HistoryRow({ record }: { record: TaskRecord }) {
           {t("taskCenter.showFailures")}
         </button>
       ) : (
-        <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
+        <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
           {record.bytes > 0 ? `${format.bytes(record.bytes)} · ` : ""}
           {format.elapsed(taskDuration(record))}
         </span>
@@ -565,9 +561,6 @@ function TasksEmpty() {
           <HardDriveDownload />
         </EmptyMedia>
         <EmptyTitle>{t("taskCenter.empty")}</EmptyTitle>
-        <EmptyDescription className="text-xs text-faint">
-          {t("taskCenter.emptyHint")}
-        </EmptyDescription>
       </EmptyHeader>
     </Empty>
   );
