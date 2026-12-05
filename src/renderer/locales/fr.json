@@ -1234,26 +1234,21 @@
     "dropNoPath": "Le launcher ne peut pas lire ce fichier depuis l’endroit d’où il a été glissé — enregistrez-le dans un dossier sur le disque et déposez-le à nouveau",
     "preview": {
       "title": "Sera créé",
-      "namePlaceholder": "Sans titre",
       "content": "Contenu",
       "servers": "Serveurs",
       "gameSettings": "Paramètres du jeu",
       "extraFiles": "Fichiers supplémentaires",
       "arguments": "Arguments de lancement",
-      "authorNote": "Mot de l’auteur",
       "author": "Auteur du pack",
       "installs": "Installations",
       "folder": "Dossier"
     },
     "help": {
       "fromServer": {
-        "1": "Le code du pack est la fin d’un lien grubielauncher.com/pack/… — le lien lui-même fonctionne aussi.",
-        "2": "Le launcher télécharge exactement les mêmes mods, configs et serveurs que l’auteur.",
-        "3": "Quand l’auteur met à jour le pack, vous êtes prévenu et pouvez vous synchroniser."
+        "1": "Le code du pack est la fin d’un lien grubielauncher.com/pack/… — le lien lui-même fonctionne aussi."
       },
       "fromFile": {
-        "2": "Vous pouvez simplement déposer le fichier sur la fenêtre du launcher — l’import démarre tout seul.",
-        "3": "La version du chargeur vient du manifeste : le launcher ne la remplacera pas par la plus récente."
+        "2": "Vous pouvez simplement déposer le fichier sur la fenêtre du launcher — l’import démarre tout seul."
       }
     }
   },
@@ -4906,7 +4901,6 @@
     "paused": "En pause",
     "pausing": "Mise en pause — fin de l’étape en cours",
     "overallLabel": "Total",
-    "nowDownloading": "En cours de téléchargement",
     "loaderTitle": "Changement de version du chargeur",
     "checkingFiles": "Vérification des fichiers… {{done}} sur {{total}}"
   },
@@ -6432,10 +6426,7 @@
       "modpack": "Modpack du catalogue"
     },
     "server": {
-      "title": "Instance pour un serveur",
       "description": "Le launcher interroge le serveur, récupère sa version et configure la connexion rapide.",
-      "hint1": "Le serveur est ajouté tout de suite à la liste et à la connexion rapide.",
-      "hint2": "Pour un serveur moddé, choisissez vous-même le chargeur et les mods.",
       "probe": "Vérifier",
       "offline": "Le serveur n’a pas répondu. Vérifiez l’adresse.",
       "modded": "Moddé",

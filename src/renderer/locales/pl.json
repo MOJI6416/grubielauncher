@@ -1251,26 +1251,21 @@
     "dropNoPath": "Launcher nie może odczytać tego pliku z miejsca, z którego go przeciągnięto — zapisz go w folderze na dysku i upuść ponownie",
     "preview": {
       "title": "Zostanie utworzone",
-      "namePlaceholder": "Bez nazwy",
       "content": "Zawartość",
       "servers": "Serwery",
       "gameSettings": "Ustawienia gry",
       "extraFiles": "Dodatkowe pliki",
       "arguments": "Argumenty uruchamiania",
-      "authorNote": "Od autora",
       "author": "Autor paczki",
       "installs": "Instalacje",
       "folder": "Folder"
     },
     "help": {
       "fromServer": {
-        "1": "Kod paczki to końcówka linku grubielauncher.com/pack/… — sam link też zadziała.",
-        "2": "Launcher pobiera dokładnie te same mody, konfiguracje i serwery, które ma autor.",
-        "3": "Gdy autor zaktualizuje paczkę, pojawi się powiadomienie i będzie można ją zsynchronizować."
+        "1": "Kod paczki to końcówka linku grubielauncher.com/pack/… — sam link też zadziała."
       },
       "fromFile": {
-        "2": "Plik można po prostu upuścić na okno launchera — import zacznie się sam.",
-        "3": "Wersja loadera pochodzi z manifestu: launcher nie zamieni jej na najnowszą."
+        "2": "Plik można po prostu upuścić na okno launchera — import zacznie się sam."
       }
     }
   },
@@ -4950,7 +4945,6 @@
     "paused": "Wstrzymano",
     "pausing": "Wstrzymywanie — oczekiwanie na bieżący krok",
     "overallLabel": "Łącznie",
-    "nowDownloading": "Teraz pobierane",
     "loaderTitle": "Zmiana wersji loadera",
     "checkingFiles": "Sprawdzamy pliki… {{done}} z {{total}}"
   },
@@ -6493,10 +6487,7 @@
       "modpack": "Modpack z katalogu"
     },
     "server": {
-      "title": "Instancja pod serwer",
       "description": "Launcher sprawdzi serwer, pobierze jego wersję i ustawi szybkie dołączanie.",
-      "hint1": "Serwer od razu trafi na listę i do szybkiego łączenia.",
-      "hint2": "Dla serwera z modami wybierz loader i mody samodzielnie.",
       "probe": "Sprawdź",
       "offline": "Serwer nie odpowiedział. Sprawdź adres.",
       "modded": "Z modami",

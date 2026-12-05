@@ -1217,26 +1217,21 @@
     "dropNoPath": "Der Launcher kann diese Datei von dort, woher sie gezogen wurde, nicht lesen – speichern Sie sie in einem Ordner auf der Festplatte und legen Sie sie erneut ab",
     "preview": {
       "title": "Wird erstellt",
-      "namePlaceholder": "Unbenannt",
       "content": "Inhalt",
       "servers": "Server",
       "gameSettings": "Spieleinstellungen",
       "extraFiles": "Zusätzliche Dateien",
       "arguments": "Startargumente",
-      "authorNote": "Vom Autor",
       "author": "Autor des Pakets",
       "installs": "Installationen",
       "folder": "Ordner"
     },
     "help": {
       "fromServer": {
-        "1": "Der Paketcode ist das Ende eines grubielauncher.com/pack/…-Links – der Link selbst funktioniert auch.",
-        "2": "Der Launcher lädt genau dieselben Mods, Konfigurationen und Server herunter wie beim Autor.",
-        "3": "Wenn der Autor das Paket aktualisiert, erhalten Sie einen Hinweis und können synchronisieren."
+        "1": "Der Paketcode ist das Ende eines grubielauncher.com/pack/…-Links – der Link selbst funktioniert auch."
       },
       "fromFile": {
-        "2": "Sie können die Datei einfach auf das Launcher-Fenster ziehen – der Import startet von selbst.",
-        "3": "Die Loader-Version stammt aus dem Manifest: Der Launcher tauscht sie nicht gegen die neueste aus."
+        "2": "Sie können die Datei einfach auf das Launcher-Fenster ziehen – der Import startet von selbst."
       }
     }
   },
@@ -4859,7 +4854,6 @@
     "paused": "Pausiert",
     "pausing": "Wird pausiert – der aktuelle Schritt wird abgewartet",
     "overallLabel": "Gesamt",
-    "nowDownloading": "Wird gerade heruntergeladen",
     "loaderTitle": "Loader-Version wird gewechselt",
     "checkingFiles": "Dateien werden geprüft… {{done}} von {{total}}"
   },
@@ -6368,10 +6362,7 @@
       "modpack": "Modpack aus dem Katalog"
     },
     "server": {
-      "title": "Instanz für einen Server",
       "description": "Der Launcher pingt den Server an, übernimmt seine Version und richtet den Schnellbeitritt ein.",
-      "hint1": "Der Server wird sofort zur Liste und zur Schnellverbindung hinzugefügt.",
-      "hint2": "Für einen Server mit Mods wählen Sie Loader und Mods selbst.",
       "probe": "Prüfen",
       "offline": "Der Server hat nicht geantwortet. Prüfen Sie die Adresse.",
       "modded": "Mit Mods",

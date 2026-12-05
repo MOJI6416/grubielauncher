@@ -23,13 +23,13 @@ export function PackStageProgress({
 
   return (
     <div className="grid gap-1.5">
-      <div className="flex items-center gap-2 text-xs text-muted-foreground">
-        <Loader2 className="size-3.5 animate-spin" />
+      <div className="flex items-center gap-2 text-body text-muted-foreground">
+        <Loader2 className="size-4 animate-spin" />
         <Hint content={label} variant="text" truncatedOnly>
           <span className="min-w-0 flex-1 truncate">{label}</span>
         </Hint>
         {percent !== null && (
-          <span className="font-mono tabular-nums text-faint">{percent}%</span>
+          <span className="text-foreground tabular-nums">{percent}%</span>
         )}
       </div>
       <Progress

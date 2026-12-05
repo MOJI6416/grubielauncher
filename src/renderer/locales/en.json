@@ -1217,26 +1217,21 @@
     "dropNoPath": "The launcher cannot read this file from where it was dragged — save it to a folder on disk and drop it again",
     "preview": {
       "title": "Will be created",
-      "namePlaceholder": "Untitled",
       "content": "Content",
       "servers": "Servers",
       "gameSettings": "Game settings",
       "extraFiles": "Extra files",
       "arguments": "Launch arguments",
-      "authorNote": "From the author",
       "author": "Pack author",
       "installs": "Installs",
       "folder": "Folder"
     },
     "help": {
       "fromServer": {
-        "1": "The pack code is the tail of a grubielauncher.com/pack/… link — the link itself works too.",
-        "2": "The launcher downloads exactly the same mods, configs and servers the author has.",
-        "3": "When the author updates the pack you get a notice and can sync to it."
+        "1": "The pack code is the tail of a grubielauncher.com/pack/… link — the link itself works too."
       },
       "fromFile": {
-        "2": "You can simply drop the file onto the launcher window — the import starts on its own.",
-        "3": "The loader version comes from the manifest: the launcher will not swap it for the latest one."
+        "2": "You can simply drop the file onto the launcher window — the import starts on its own."
       }
     }
   },
@@ -4859,7 +4854,6 @@
     "paused": "Paused",
     "pausing": "Pausing — waiting for the current step",
     "overallLabel": "Total",
-    "nowDownloading": "Downloading now",
     "loaderTitle": "Changing loader version",
     "checkingFiles": "Checking files… {{done}} of {{total}}"
   },
@@ -6368,10 +6362,7 @@
       "modpack": "Modpack from the catalog"
     },
     "server": {
-      "title": "Instance for a server",
       "description": "The launcher pings the server, takes its version and sets up quick join.",
-      "hint1": "The server is added to the list and to quick connect right away.",
-      "hint2": "For a modded server pick the loader and the mods yourself.",
       "probe": "Check",
       "offline": "The server did not answer. Check the address.",
       "modded": "Modded",

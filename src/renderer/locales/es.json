@@ -1234,26 +1234,21 @@
     "dropNoPath": "El launcher no puede leer este archivo desde donde se arrastró: guárdelo en una carpeta del disco y vuelva a soltarlo",
     "preview": {
       "title": "Se creará",
-      "namePlaceholder": "Sin título",
       "content": "Contenido",
       "servers": "Servidores",
       "gameSettings": "Opciones del juego",
       "extraFiles": "Archivos extra",
       "arguments": "Argumentos de inicio",
-      "authorNote": "Del autor",
       "author": "Autor del paquete",
       "installs": "Instalaciones",
       "folder": "Carpeta"
     },
     "help": {
       "fromServer": {
-        "1": "El código del paquete es la parte final de un enlace grubielauncher.com/pack/…; el enlace completo también sirve.",
-        "2": "El launcher descarga exactamente los mismos mods, configuraciones y servidores que tiene el autor.",
-        "3": "Cuando el autor actualice el paquete, recibirá un aviso y podrá sincronizarse."
+        "1": "El código del paquete es la parte final de un enlace grubielauncher.com/pack/…; el enlace completo también sirve."
       },
       "fromFile": {
-        "2": "Puede simplemente soltar el archivo en la ventana del launcher: la importación empieza sola.",
-        "3": "La versión del cargador sale del manifiesto: el launcher no la cambiará por la más reciente."
+        "2": "Puede simplemente soltar el archivo en la ventana del launcher: la importación empieza sola."
       }
     }
   },
@@ -4906,7 +4901,6 @@
     "paused": "En pausa",
     "pausing": "Pausando: esperando a que termine el paso actual",
     "overallLabel": "Total",
-    "nowDownloading": "Descargando ahora",
     "loaderTitle": "Cambiando la versión del cargador",
     "checkingFiles": "Comprobando archivos… {{done}} de {{total}}"
   },
@@ -6428,10 +6422,7 @@
       "modpack": "Modpack del catálogo"
     },
     "server": {
-      "title": "Instancia para un servidor",
       "description": "El launcher consulta el servidor, toma su versión y configura la conexión rápida.",
-      "hint1": "El servidor se agrega de inmediato a la lista y a la conexión rápida.",
-      "hint2": "Para un servidor con mods, elija usted el cargador y los mods.",
       "probe": "Comprobar",
       "offline": "El servidor no respondió. Revise la dirección.",
       "modded": "Con mods",

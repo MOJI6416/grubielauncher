@@ -1217,26 +1217,21 @@
     "dropNoPath": "Başlatıcı bu dosyayı sürüklendiği yerden okuyamıyor — diskte bir klasöre kaydedip yeniden bırakın",
     "preview": {
       "title": "Oluşturulacak",
-      "namePlaceholder": "Adsız",
       "content": "İçerik",
       "servers": "Sunucular",
       "gameSettings": "Oyun ayarları",
       "extraFiles": "Ek dosyalar",
       "arguments": "Başlatma argümanları",
-      "authorNote": "Yazardan",
       "author": "Paket yazarı",
       "installs": "Kurulum sayısı",
       "folder": "Klasör"
     },
     "help": {
       "fromServer": {
-        "1": "Paket kodu, grubielauncher.com/pack/… bağlantısının sonundaki kısımdır — bağlantının kendisi de çalışır.",
-        "2": "Başlatıcı, yazardaki modların, yapılandırmaların ve sunucuların tamamen aynısını indirir.",
-        "3": "Yazar paketi güncellediğinde bir bildirim alır ve onunla eşitleyebilirsiniz."
+        "1": "Paket kodu, grubielauncher.com/pack/… bağlantısının sonundaki kısımdır — bağlantının kendisi de çalışır."
       },
       "fromFile": {
-        "2": "Dosyayı başlatıcı penceresine bırakmanız yeterli — içe aktarma kendiliğinden başlar.",
-        "3": "Yükleyici sürümü manifestten alınır: başlatıcı onu en son sürümle değiştirmez."
+        "2": "Dosyayı başlatıcı penceresine bırakmanız yeterli — içe aktarma kendiliğinden başlar."
       }
     }
   },
@@ -4859,7 +4854,6 @@
     "paused": "Duraklatıldı",
     "pausing": "Duraklatılıyor — mevcut adım bekleniyor",
     "overallLabel": "Toplam",
-    "nowDownloading": "Şu anda indiriliyor",
     "loaderTitle": "Yükleyici sürümü değiştiriliyor",
     "checkingFiles": "Dosyalar denetleniyor… {{done}}/{{total}}"
   },
@@ -6368,10 +6362,7 @@
       "modpack": "Katalogdan mod paketi"
     },
     "server": {
-      "title": "Sunucu için kurulum",
       "description": "Başlatıcı sunucuya ping atar, sürümünü alır ve hızlı katılmayı ayarlar.",
-      "hint1": "Sunucu hemen listeye ve hızlı bağlanmaya eklenir.",
-      "hint2": "Modlu bir sunucu için yükleyiciyi ve modları kendiniz seçin.",
       "probe": "Denetle",
       "offline": "Sunucu yanıt vermedi. Adresi kontrol edin.",
       "modded": "Modlu",

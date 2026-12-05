@@ -1234,26 +1234,21 @@
     "dropNoPath": "O launcher não consegue ler este arquivo de onde ele foi arrastado — salve-o em uma pasta no disco e solte de novo",
     "preview": {
       "title": "Será criado",
-      "namePlaceholder": "Sem nome",
       "content": "Conteúdo",
       "servers": "Servidores",
       "gameSettings": "Configurações do jogo",
       "extraFiles": "Arquivos extras",
       "arguments": "Argumentos de inicialização",
-      "authorNote": "Do autor",
       "author": "Autor do pacote",
       "installs": "Instalações",
       "folder": "Pasta"
     },
     "help": {
       "fromServer": {
-        "1": "O código do pacote é o final de um link grubielauncher.com/pack/… — o próprio link também funciona.",
-        "2": "O launcher baixa exatamente os mesmos mods, configs e servidores que o autor tem.",
-        "3": "Quando o autor atualizar o pacote, você recebe um aviso e pode sincronizar."
+        "1": "O código do pacote é o final de um link grubielauncher.com/pack/… — o próprio link também funciona."
       },
       "fromFile": {
-        "2": "Você pode simplesmente soltar o arquivo na janela do launcher — a importação começa sozinha.",
-        "3": "A versão do loader vem do manifesto: o launcher não vai trocá-la pela mais recente."
+        "2": "Você pode simplesmente soltar o arquivo na janela do launcher — a importação começa sozinha."
       }
     }
   },
@@ -4906,7 +4901,6 @@
     "paused": "Pausado",
     "pausing": "Pausando — esperando a etapa atual",
     "overallLabel": "Total",
-    "nowDownloading": "Baixando agora",
     "loaderTitle": "Mudando a versão do loader",
     "checkingFiles": "Verificando arquivos… {{done}} de {{total}}"
   },
@@ -6428,10 +6422,7 @@
       "modpack": "Modpack do catálogo"
     },
     "server": {
-      "title": "Instância para um servidor",
       "description": "O launcher consulta o servidor, pega a versão dele e configura a entrada rápida.",
-      "hint1": "O servidor é adicionado à lista e à conexão rápida na hora.",
-      "hint2": "Para um servidor com mods, escolha o loader e os mods você mesmo.",
       "probe": "Verificar",
       "offline": "O servidor não respondeu. Confira o endereço.",
       "modded": "Com mods",
