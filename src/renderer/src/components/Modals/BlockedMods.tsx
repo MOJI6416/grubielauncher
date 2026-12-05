@@ -1,6 +1,9 @@
 import {
   Dialog,
+  DialogBody,
   DialogContent,
+  DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -15,7 +18,6 @@ import {
   Lock,
   Replace,
   Search,
-  ShieldAlert,
   SkipForward,
   TriangleAlert,
   Undo2,
@@ -27,8 +29,6 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
 import { cn } from "@/lib/utils";
 import { IProject, Provider, ProjectType } from "@/types/ModManager";
@@ -462,8 +462,8 @@ export function BlockedMods({
   return (
     <Dialog open>
       <DialogContent
-        aria-describedby={undefined}
-        className="grid max-h-[min(38rem,calc(100vh-3rem))] grid-cols-[minmax(0,1fr)] grid-rows-[auto_auto_minmax(0,1fr)_auto] gap-0 overflow-hidden p-0 sm:max-w-lg"
+        framed
+        className="max-h-[min(38rem,calc(100vh-3rem))] overflow-hidden sm:max-w-lg"
         showCloseButton={false}
         onClick={(event) => event.stopPropagation()}
         onEscapeKeyDown={(event) => event.preventDefault()}
@@ -489,26 +489,16 @@ export function BlockedMods({
         }}
         onDrop={handleDrop}
       >
-        <DialogHeader className="flex-row items-center gap-2 border-b border-border px-4 py-3">
-          <ShieldAlert className="size-4 shrink-0 text-warning" />
-          <Hint content={t("blockedMods.title")} variant="text" truncatedOnly>
-            <DialogTitle className="min-w-0 flex-1 truncate pr-0 text-sm">
-              {t("blockedMods.title")}
-            </DialogTitle>
-          </Hint>
-        </DialogHeader>
+        <DialogHeader>
+          <DialogTitle>{t("blockedMods.title")}</DialogTitle>
+          <DialogDescription>{t("blockedMods.description")}</DialogDescription>
 
-        <div className="grid gap-2.5 border-b border-border bg-surface-2 px-4 py-3">
-          <p className="text-xs leading-4 text-muted-foreground">
-            {t("blockedMods.description")}
-          </p>
-
-          <div className="grid gap-1.5">
-            <div className="flex items-center justify-between gap-3 text-xs">
+          <div className="mt-2 grid gap-1.5">
+            <div className="flex items-center justify-between gap-3 text-body">
               <span className="text-muted-foreground">
                 {t("blockedMods.progress")}
               </span>
-              <span className="font-mono tabular-nums text-faint">
+              <span className="tabular-nums text-foreground">
                 {handledCount - skippedCount}/{blockedMods.length}
               </span>
             </div>
@@ -520,14 +510,14 @@ export function BlockedMods({
               }
             />
           </div>
-        </div>
+        </DialogHeader>
 
-        <ScrollArea className="min-h-0">
-          <div className="grid gap-2 px-4 py-3">
-            <div className="flex h-6 items-center gap-2">
-              <span className="text-3xs font-semibold tracking-[0.09em] text-faint uppercase">
+        <DialogBody>
+          <div className="grid gap-2 pb-1">
+            <div className="flex h-7 items-center gap-2">
+              <h3 className="text-sm font-semibold text-foreground">
                 {t("blockedMods.files")}
-              </span>
+              </h3>
               <Button
                 size="xs"
                 variant="ghost"
@@ -564,7 +554,7 @@ export function BlockedMods({
                 return (
                   <div
                     key={key}
-                    className="grid gap-2 rounded-lg border border-border bg-surface-2 p-2"
+                    className="grid gap-2 rounded-xl bg-surface-2 p-2.5"
                   >
                     <div className="flex items-center gap-2.5">
                       {state === "missing" ? (
@@ -577,7 +567,7 @@ export function BlockedMods({
 
                       <div className="grid min-w-0 flex-1">
                         <Hint content={mod.fileName} variant="text">
-                          <span className="min-w-0 truncate text-sm">
+                          <span className="min-w-0 truncate text-sm font-semibold">
                             {mod.modTitle || mod.fileName}
                           </span>
                         </Hint>
@@ -592,7 +582,7 @@ export function BlockedMods({
                         >
                           <span
                             className={cn(
-                              "min-w-0 truncate text-2xs",
+                              "min-w-0 truncate text-xs",
                               state === "missing"
                                 ? "text-faint"
                                 : state === "skipped"
@@ -613,7 +603,7 @@ export function BlockedMods({
                             <Hint content={t("game.download")}>
                               <Button
                                 size="icon-sm"
-                                variant="secondary"
+                                variant="outline"
                                 aria-label={t("game.download")}
                                 onClick={async () => {
                                   try {
@@ -670,7 +660,7 @@ export function BlockedMods({
                     </div>
 
                     {isSubstitutePanelOpen && onSubstitute && (
-                      <div className="grid gap-2 rounded-md border border-border bg-background/40 p-2">
+                      <div className="grid gap-2 rounded-lg bg-surface-3 p-2">
                         <div className="flex items-center gap-2">
                           <Input
                             value={searchQuery}
@@ -684,11 +674,11 @@ export function BlockedMods({
                               }
                             }}
                             placeholder={t("blockedMods.searchPlaceholder")}
-                            className="h-7 text-xs"
+                            className="h-8 text-body"
                           />
                           <Button
                             size="sm"
-                            variant="secondary"
+                            variant="outline"
                             className="shrink-0"
                             onClick={() => void handleSearch()}
                             disabled={isSearching}
@@ -708,7 +698,7 @@ export function BlockedMods({
                               <button
                                 key={project.id}
                                 type="button"
-                                className="flex h-8 items-center gap-2 rounded-md px-1.5 text-left transition-colors hover:bg-row-hover disabled:opacity-60"
+                                className="flex h-8 items-center gap-2 rounded-lg px-1.5 text-left transition-colors hover:bg-surface-2 disabled:opacity-60"
                                 disabled={substituting?.key === key}
                                 onClick={() =>
                                   void handlePickSubstitute(mod, project)
@@ -718,17 +708,17 @@ export function BlockedMods({
                                   <img
                                     src={project.iconUrl}
                                     alt=""
-                                    className="size-5 shrink-0 rounded"
+                                    className="size-6 shrink-0 rounded-md"
                                   />
                                 ) : (
-                                  <span className="size-5 shrink-0 rounded bg-surface-3" />
+                                  <span className="size-6 shrink-0 rounded-md bg-surface-2" />
                                 )}
                                 <Hint
                                   content={project.title}
                                   variant="text"
                                   truncatedOnly
                                 >
-                                  <span className="min-w-0 flex-1 truncate text-xs">
+                                  <span className="min-w-0 flex-1 truncate text-body">
                                     {project.title}
                                   </span>
                                 </Hint>
@@ -743,7 +733,7 @@ export function BlockedMods({
                           !isSearching && (
                             <p
                               className={cn(
-                                "px-1 text-2xs leading-4",
+                                "px-1 text-xs",
                                 searchOutcome === "failed"
                                   ? "text-destructive"
                                   : searchOutcome === "empty"
@@ -769,35 +759,31 @@ export function BlockedMods({
 
               {filteredMods.length === 0 &&
                 (skippedCount > 0 ? (
-                  <Empty className="h-20 flex-row gap-2 rounded-lg border border-dashed border-border p-0">
+                  <p className="flex h-16 items-center justify-center gap-2 rounded-xl bg-surface-2 text-body text-muted-foreground">
                     <SkipForward className="size-4 shrink-0 text-warning" />
-                    <EmptyDescription className="text-xs">
-                      {t("blockedMods.emptySkipped", { count: skippedCount })}
-                    </EmptyDescription>
-                  </Empty>
+                    {t("blockedMods.emptySkipped", { count: skippedCount })}
+                  </p>
                 ) : (
-                  <Empty className="h-20 flex-row gap-2 rounded-lg border border-dashed border-border p-0">
+                  <p className="flex h-16 items-center justify-center gap-2 rounded-xl bg-surface-2 text-body text-muted-foreground">
                     <CheckCircle2 className="size-4 shrink-0 text-success" />
-                    <EmptyDescription className="text-xs">
-                      {t("blockedMods.empty")}
-                    </EmptyDescription>
-                  </Empty>
+                    {t("blockedMods.empty")}
+                  </p>
                 ))}
             </div>
 
-            <div className="grid gap-1.5 rounded-lg border border-border bg-surface-2 p-2">
-              <div className="flex h-6 items-center gap-2">
+            <div className="mt-2 grid gap-1.5 rounded-xl bg-surface-2 p-2.5">
+              <div className="flex h-7 items-center gap-2">
                 <button
                   type="button"
                   className="flex min-w-0 items-center gap-2 text-left"
                   aria-expanded={isFoldersOpen}
                   onClick={() => setIsFoldersOpen((prev) => !prev)}
                 >
-                  <Folder className="size-3.5 shrink-0 text-faint" />
-                  <span className="text-xs">
+                  <Folder className="size-4 shrink-0 text-faint" />
+                  <span className="text-body text-foreground">
                     {t("blockedMods.watchedFolders")}
                   </span>
-                  <span className="font-mono text-2xs tabular-nums text-faint">
+                  <span className="text-xs tabular-nums text-faint">
                     {watchedFolders.length}
                   </span>
                 </button>
@@ -817,14 +803,14 @@ export function BlockedMods({
                 watchedFolders.map((folder) => (
                   <div
                     key={folder.path}
-                    className="flex h-7 items-center gap-2 rounded-md bg-background/40 px-2"
+                    className="flex h-8 items-center gap-2 rounded-lg bg-surface-3 px-2"
                   >
                     <Hint
                       content={redact.path(folder.path)}
                       variant="text"
                       truncatedOnly
                     >
-                      <span className="min-w-0 flex-1 truncate font-mono text-2xs text-muted-foreground">
+                      <span className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
                         {redact.path(folder.path)}
                       </span>
                     </Hint>
@@ -842,54 +828,46 @@ export function BlockedMods({
                       </Hint>
                     ) : (
                       <Lock
-                        className="size-3 shrink-0 text-faint"
+                        className="size-3.5 shrink-0 text-faint"
                         aria-label={t("blockedMods.defaultFolder")}
                       />
                     )}
                   </div>
                 ))}
 
-              <p className="text-2xs leading-4 text-faint">
-                {t("blockedMods.dropHint")}
-              </p>
+              <p className="text-xs text-faint">{t("blockedMods.dropHint")}</p>
             </div>
-          </div>
-        </ScrollArea>
 
-        <div className="grid gap-2 border-t border-border bg-surface-2 px-4 py-3">
-          {skippedCount > 0 && (
-            <p className="flex items-start gap-2 text-xs leading-4 text-warning">
-              <TriangleAlert className="mt-px size-3.5 shrink-0" />
-              {t("blockedMods.skipWarning")}
-            </p>
-          )}
-
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            <Button
-              variant="ghost"
-              className="text-destructive hover:text-destructive"
-              onClick={() => onClose(null)}
-            >
-              {t("blockedMods.cancelInstall")}
-            </Button>
-
-            {missingCount === 0 ? (
-              <Button onClick={() => onClose(blockedMods)}>
-                {t("blockedMods.continueWithSkipped")}
-              </Button>
-            ) : (
-              <Button onClick={handleOpenAll}>
-                <ExternalLink />
-                {t("blockedMods.openAll")}
-              </Button>
+            {skippedCount > 0 && (
+              <p className="mt-1 flex items-start gap-2 text-body text-warning">
+                <TriangleAlert className="mt-0.5 size-4 shrink-0" />
+                {t("blockedMods.skipWarning")}
+              </p>
             )}
           </div>
-        </div>
+        </DialogBody>
+
+        <DialogFooter>
+          <Button variant="outline" onClick={() => onClose(null)}>
+            {t("blockedMods.cancelInstall")}
+          </Button>
+
+          {missingCount === 0 ? (
+            <Button onClick={() => onClose(blockedMods)}>
+              {t("blockedMods.continueWithSkipped")}
+            </Button>
+          ) : (
+            <Button onClick={handleOpenAll}>
+              <ExternalLink />
+              {t("blockedMods.openAll")}
+            </Button>
+          )}
+        </DialogFooter>
 
         {isDragOver && (
-          <div className="pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-primary bg-background/85 text-primary backdrop-blur-sm">
+          <div className="pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-center gap-2 rounded-xl bg-surface-1 text-primary ring-2 ring-primary ring-inset">
             <Upload className="size-7" />
-            <p className="text-sm font-medium">
+            <p className="text-sm font-medium text-foreground">
               {t("blockedMods.dropOverlay")}
             </p>
           </div>

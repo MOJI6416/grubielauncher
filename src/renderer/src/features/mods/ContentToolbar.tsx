@@ -1,25 +1,27 @@
 import { Dispatch, SetStateAction } from "react";
 import {
+  ChevronDown,
+  Download,
+  Ellipsis,
   FilePlus2,
+  FileSearch,
+  GitBranch,
   HardDrive,
   Info,
-  Download,
   Layers,
-  Library,
+  ListFilter,
   Loader2,
   Package,
+  PackageSearch,
   Plus,
-  RotateCw,
-  ScanSearch,
-  SquareSplitHorizontal,
+  RefreshCw,
   Search,
-  SlidersHorizontal,
+  SquareSplitHorizontal,
 } from "@/components/icons";
 import { ProjectType, Provider } from "@/types/ModManager";
 import { IVersion } from "@/types/IVersion";
 import { Loader } from "@/types/Loader";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -32,10 +34,14 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
+import { countFeature } from "@renderer/features/usage/usage";
 import {
   Popover,
   PopoverContent,
@@ -109,6 +115,7 @@ export interface ContentToolbarProps {
   providers: readonly Provider[];
   rawQuery: string;
   scope: Scope;
+  browseScope: Scope;
   searchRef: RefObject<HTMLInputElement | null>;
   setCatalogFilters: Dispatch<SetStateAction<string[]>>;
   setCatalogLoader: Dispatch<SetStateAction<Loader | null>>;
@@ -134,6 +141,7 @@ export interface ContentToolbarProps {
   };
   version: IVersion | undefined;
 }
+
 
 function providerName(provider: Provider): string {
   return provider === Provider.CURSEFORGE ? "CurseForge" : "Modrinth";
@@ -180,6 +188,7 @@ export function ContentToolbar({
   providers,
   rawQuery,
   scope,
+  browseScope,
   searchRef,
   setCatalogFilters,
   setCatalogLoader,
@@ -301,210 +310,170 @@ export function ContentToolbar({
           }),
         }));
 
+  const filterCount =
+    scope === "library" ? libraryFilterCount : catalogFilters.length;
+  const catalogProviders = providers.filter(
+    (provider) =>
+      provider === Provider.CURSEFORGE || provider === Provider.MODRINTH,
+  );
+  const canManage = scope === "library" && canEdit && !isModpacks;
+  const canIdentify = canManage && isOnline && identifiable.length > 0;
+  const locked = Boolean(lockedHint);
+  const searchLabel =
+    scope === "library"
+      ? t("modManager.searchLibrary")
+      : t("browser.search");
+
   return (
-    <>
-      <div className="@container flex shrink-0 flex-wrap items-center gap-2 pb-2.5">
+    <div className="mb-3 flex h-9 min-w-0 shrink-0 items-center gap-2">
+      {!isModpacks && (
+        <SegmentedControl
+          value={scope === "library" ? "library" : "catalog"}
+          ariaLabel={t("modManager.source")}
+          options={[
+            {
+              value: "library",
+              label: t("modManager.library"),
+              hint:
+                projectTypes.length > 1
+                  ? undefined
+                  : withCount(t("modManager.library"), libraryEntries.length),
+            },
+            {
+              value: "catalog",
+              label: t("modManager.catalog"),
+              disabled: !canBrowse,
+            },
+          ]}
+          onChange={(next) =>
+            setScope(next === "library" ? "library" : browseScope)
+          }
+        />
+      )}
+
+      {scope !== "library" && catalogProviders.length > 1 && (
         <SegmentedControl
           iconOnly
           value={scope}
           ariaLabel={t("modManager.source")}
-          options={[
-            ...(!isModpacks
-              ? [
-                  {
-                    value: "library" as Scope,
-                    label: t("modManager.library"),
-                    icon: <Library className="size-4" />,
-                    hint: withCount(
-                      t("modManager.library"),
-                      projectTypes.length > 1
-                        ? undefined
-                        : libraryEntries.length,
-                    ),
-                  },
-                ]
-              : []),
-            ...providers
-              .filter(
-                (provider) =>
-                  provider === Provider.CURSEFORGE ||
-                  provider === Provider.MODRINTH,
-              )
-              .map((provider) => ({
-                value: provider as Scope,
-                label: providerName(provider),
-                icon: (
-                  <ContentProviderIcon provider={provider} className="size-4" />
-                ),
-                disabled: !canBrowse,
-              })),
-          ]}
+          options={catalogProviders.map((provider) => ({
+            value: provider as Scope,
+            label: providerName(provider),
+            icon: <ContentProviderIcon provider={provider} />,
+            disabled: !canBrowse,
+          }))}
           onChange={setScope}
         />
+      )}
 
-        {!isModpacks && projectTypes.length > 1 && (
-          <SegmentedControl
-            iconOnly="inactive"
-            value={projectType}
-            ariaLabel={t("modManager.contentType")}
-            options={projectTypes.map((type) => {
-              const Icon = PROJECT_TYPE_ICONS[type] ?? Package;
-              const label = t(`modManager.projectTypes.${type}`);
-              return {
-                value: type,
+      {!isModpacks && projectTypes.length > 1 && (
+        <SegmentedControl
+          iconOnly="inactive"
+          value={projectType}
+          ariaLabel={t("modManager.contentType")}
+          options={projectTypes.map((type) => {
+            const Icon = PROJECT_TYPE_ICONS[type] ?? Package;
+            const label = t(`modManager.projectTypes.${type}`);
+            return {
+              value: type,
+              label,
+              icon: <Icon />,
+              hint: withCount(
                 label,
-                icon: <Icon className="size-4" />,
-                hint: withCount(
-                  label,
-                  scope === "library" ? (typeCounts.get(type) ?? 0) : undefined,
-                ),
-              };
-            })}
-            onChange={setProjectType}
-          />
-        )}
+                scope === "library" ? (typeCounts.get(type) ?? 0) : undefined,
+              ),
+            };
+          })}
+          onChange={setProjectType}
+        />
+      )}
 
-        {isModpacks && (
-          <>
-            <div className="w-28 shrink-0">
-              <VirtualizedSelect
-                size="sm"
-                aria-label={t("versions.version")}
-                value={version?.id || ""}
-                placeholder={t("versions.version")}
-                searchPlaceholder={t("common.search")}
-                emptyText={t("common.notFound")}
-                options={gameVersions.map((item) => ({
-                  value: item.id,
-                  label: item.id,
-                }))}
-                onValueChange={(value) =>
-                  setVersion(gameVersions.find((item) => item.id === value))
-                }
-              />
-            </div>
-
-            <Select
-              value={loader || ""}
-              onValueChange={(value: Loader) => setLoader(value)}
-            >
-              <SelectTrigger size="sm" className="w-32 shrink-0">
-                <SelectValue placeholder={t("versions.loader")} />
-              </SelectTrigger>
-              <SelectContent>
-                {(["forge", "neoforge", "fabric", "quilt"] as Loader[]).map(
-                  (item) => (
-                    <SelectItem key={item} value={item}>
-                      <LoaderLabel loader={item} />
-                    </SelectItem>
-                  ),
-                )}
-              </SelectContent>
-            </Select>
-          </>
-        )}
-
-        <div className="relative min-w-32 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
-          <Input
-            ref={searchRef}
-            value={rawQuery}
-            className="h-8 pr-8 pl-8"
-            placeholder={
-              scope === "library"
-                ? t("modManager.searchLibrary")
-                : t("browser.search")
-            }
-            onChange={(event) => setRawQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape" && rawQuery) {
-                event.preventDefault();
-                event.stopPropagation();
-                setRawQuery("");
-              }
-            }}
-          />
-          {(listBusy || (scope === "library" && updateCheck.isChecking)) && (
-            <Loader2 className="absolute top-1/2 right-2.5 size-4 -translate-y-1/2 animate-spin text-faint" />
-          )}
-        </div>
-
-        {scope === "library" ? (
-          <SortMenu
-            value={librarySort}
-            options={LIBRARY_SORTS.map((value) => ({
-              value,
-              label: t(`modManager.librarySorts.${value}`),
-            }))}
-            onChange={(value: LibrarySort) => setLibrarySort(value)}
-          />
-        ) : (
-          <SortMenu
-            value={catalogSort}
-            disabled={meta.sorts.length === 0}
-            options={meta.sorts.map((value) => ({
-              value,
-              label: t(`modManager.sorts.${value}`),
-            }))}
-            onChange={setCatalogSort}
-          />
-        )}
-
-        {scope !== "library" && loaderOptions.length > 0 && (
-          <Hint
-            content={t(catalogLoaderHintKey(loader))}
-            side="bottom"
-            className="max-w-64"
-          >
-            <div className="shrink-0">
-              <Select
-                value={browseLoader ?? loaderOptions[0]}
-                onValueChange={(value: Loader) =>
-                  setCatalogLoader(value === loader ? null : value)
-                }
-              >
-                <SelectTrigger
-                  size="sm"
-                  className="w-fit min-w-32"
-                  aria-label={t("modManager.catalogLoader")}
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {loaderOptions.map((item) => (
-                    <SelectItem key={item} value={item}>
-                      <LoaderLabel loader={item} />
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </Hint>
-        )}
-
-        <Popover onOpenChange={(open) => !open && setFilterQuery("")}>
-          <PopoverTrigger asChild>
-            <Button
+      {isModpacks && (
+        <>
+          <div className="w-28 shrink-0">
+            <VirtualizedSelect
               size="sm"
-              variant="outline"
-              className="h-8 shrink-0 px-2.5"
-              aria-label={t("modManager.filter")}
-            >
-              <SlidersHorizontal className="size-4" />
-              <span className="hidden @5xl:inline">
-                {t("modManager.filter")}
-              </span>
-              {(scope === "library"
-                ? libraryFilterCount
-                : catalogFilters.length) > 0 && (
-                <span className="ml-0.5 rounded-sm bg-info/15 px-1 font-mono text-3xs text-info tabular-nums">
-                  {scope === "library"
-                    ? libraryFilterCount
-                    : catalogFilters.length}
-                </span>
+              aria-label={t("versions.version")}
+              value={version?.id || ""}
+              placeholder={t("versions.version")}
+              searchPlaceholder={t("common.search")}
+              emptyText={t("common.notFound")}
+              options={gameVersions.map((item) => ({
+                value: item.id,
+                label: item.id,
+              }))}
+              onValueChange={(value) =>
+                setVersion(gameVersions.find((item) => item.id === value))
+              }
+            />
+          </div>
+
+          <Select
+            value={loader || ""}
+            onValueChange={(value: Loader) => setLoader(value)}
+          >
+            <SelectTrigger size="sm" className="w-32 shrink-0">
+              <SelectValue placeholder={t("versions.loader")} />
+            </SelectTrigger>
+            <SelectContent>
+              {(["forge", "neoforge", "fabric", "quilt"] as Loader[]).map(
+                (item) => (
+                  <SelectItem key={item} value={item}>
+                    <LoaderLabel loader={item} />
+                  </SelectItem>
+                ),
               )}
-            </Button>
-          </PopoverTrigger>
+            </SelectContent>
+          </Select>
+        </>
+      )}
+
+      <label className="flex h-9 w-full max-w-90 min-w-36 flex-1 items-center gap-2 rounded-lg bg-surface-2 pr-1 pl-3 focus-within:ring-2 focus-within:ring-ring">
+        {listBusy || (scope === "library" && updateCheck.isChecking) ? (
+          <Loader2 className="size-4 shrink-0 animate-spin text-faint" />
+        ) : (
+          <Search className="size-4 shrink-0 text-faint" />
+        )}
+        <input
+          ref={searchRef}
+          value={rawQuery}
+          placeholder={searchLabel}
+          aria-label={searchLabel}
+          className="h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-faint"
+          onChange={(event) => setRawQuery(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && rawQuery) {
+              event.preventDefault();
+              event.stopPropagation();
+              setRawQuery("");
+            }
+          }}
+        />
+        <Popover onOpenChange={(open) => !open && setFilterQuery("")}>
+          <Hint
+            content={
+              filterCount > 0
+                ? withCount(t("modManager.filter"), filterCount)
+                : t("modManager.filter")
+            }
+          >
+            <PopoverTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon-xs"
+                aria-label={t("modManager.filter")}
+                className={cn(
+                  "relative shrink-0",
+                  filterCount > 0 && "text-foreground",
+                )}
+              >
+                <ListFilter />
+                {filterCount > 0 && (
+                  <span className="absolute top-1 right-1 size-1.5 rounded-full bg-info" />
+                )}
+              </Button>
+            </PopoverTrigger>
+          </Hint>
           <PopoverContent align="end" className="w-72 p-0">
             <FilterOptionList
               sections={filterSectionsForScope}
@@ -516,186 +485,214 @@ export function ContentToolbar({
             />
           </PopoverContent>
         </Popover>
+      </label>
 
-        {onFindCulprit && (
-          <Hint content={t("bisect.entry.library")} side="bottom">
-            <Button
-              size="icon-sm"
-              variant="outline"
-              className="size-8 shrink-0"
-              disabled={isBusy}
-              aria-label={t("bisect.entry.library")}
-              onClick={onFindCulprit}
-            >
-              <SquareSplitHorizontal className="size-4" />
-            </Button>
-          </Hint>
-        )}
+      {scope === "library" ? (
+        <SortMenu
+          labelled
+          value={librarySort}
+          options={LIBRARY_SORTS.map((value) => ({
+            value,
+            label: t(`modManager.librarySorts.${value}`),
+          }))}
+          onChange={(value: LibrarySort) => setLibrarySort(value)}
+        />
+      ) : (
+        <SortMenu
+          labelled
+          value={catalogSort}
+          disabled={meta.sorts.length === 0}
+          options={meta.sorts.map((value) => ({
+            value,
+            label: t(`modManager.sorts.${value}`),
+          }))}
+          onChange={setCatalogSort}
+        />
+      )}
 
-        {scope === "library" &&
-          canEdit &&
-          !isModpacks &&
-          isOnline &&
-          identifiable.length > 0 && (
-            <Hint
-              content={
-                lockedHint ??
-                (isIdentifying
-                  ? t("modManager.identifySearching")
-                  : t("modManager.identifyAction"))
+      {scope !== "library" && loaderOptions.length > 0 && (
+        <Hint
+          content={t(catalogLoaderHintKey(loader))}
+          side="bottom"
+          className="max-w-64"
+        >
+          <div className="shrink-0">
+            <Select
+              value={browseLoader ?? loaderOptions[0]}
+              onValueChange={(value: Loader) =>
+                setCatalogLoader(value === loader ? null : value)
               }
-              side="bottom"
             >
-              <Button
-                size="icon-sm"
-                variant="outline"
-                className="size-8 shrink-0"
-                disabled={isBusy || isIdentifying || Boolean(lockedHint)}
-                aria-label={t("modManager.identifyAction")}
-                onClick={() => void identifyLocal()}
+              <SelectTrigger
+                className="w-fit min-w-32"
+                aria-label={t("modManager.catalogLoader")}
               >
-                {isIdentifying ? (
-                  <Loader2 className="size-4 animate-spin" />
-                ) : (
-                  <ScanSearch className="size-4" />
-                )}
-              </Button>
-            </Hint>
-          )}
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {loaderOptions.map((item) => (
+                  <SelectItem key={item} value={item}>
+                    <LoaderLabel loader={item} />
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </Hint>
+      )}
 
-        {scope === "library" && canEdit && !isModpacks && (
-          <DropdownMenu>
-            <Hint content={t("modSets.title")} side="bottom">
-              <DropdownMenuTrigger asChild>
-                <Button
-                  size="icon-sm"
-                  variant="outline"
-                  className="size-8 shrink-0"
-                  disabled={isBusy}
-                  aria-label={t("modSets.title")}
-                >
-                  <Layers className="size-4" />
-                </Button>
-              </DropdownMenuTrigger>
-            </Hint>
-            <DropdownMenuContent align="end" className="w-72">
-              <DropdownMenuLabel className="text-xs leading-snug font-normal text-muted-foreground">
-                {t("modSets.explain")}
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator />
+      <span className="ml-auto" />
+
+      {!isModpacks && (
+        <AskAgentButton
+          variant="ghost"
+          className="size-9 shrink-0"
+          prompt={t("agent.prompts.mods", {
+            loader: loader ?? "",
+            version: version?.id ?? "",
+          })}
+        />
+      )}
+
+      {canManage && (
+        <DropdownMenu>
+          <Hint content={t("common.more")}>
+            <DropdownMenuTrigger asChild>
+              <Button
+                size="icon"
+                variant="ghost"
+                className="shrink-0"
+                aria-label={t("common.more")}
+              >
+                <Ellipsis />
+              </Button>
+            </DropdownMenuTrigger>
+          </Hint>
+          <DropdownMenuContent align="end" className="min-w-56">
+            <DropdownMenuItem
+              disabled={isBusy || updateCheck.isChecking}
+              onSelect={() => updateCheck.check(true)}
+            >
+              <RefreshCw />
+              {t("modManager.checkUpdates")}
+            </DropdownMenuItem>
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger disabled={isBusy}>
+                <GitBranch />
+                {t("modManager.updateChannel.title")}
+              </DropdownMenuSubTrigger>
+              <DropdownMenuSubContent className="min-w-56">
+                <UpdateChannelItems
+                  instanceChannel={updateChannel.instance}
+                  inheritedChannel={updateChannel.inherited}
+                  onChange={updateChannel.onChange}
+                />
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+            <DropdownMenuSeparator />
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger disabled={isBusy}>
+                <Layers />
+                {t("modSets.title")}
+              </DropdownMenuSubTrigger>
+              <DropdownMenuSubContent className="min-w-56">
+                <Hint content={lockedHint} side="left" wrapperClassName="grid">
+                  <DropdownMenuItem
+                    disabled={!canApplySet || locked}
+                    onSelect={() => openSets("apply")}
+                  >
+                    <Layers />
+                    {t("modSets.apply")}
+                  </DropdownMenuItem>
+                </Hint>
+                <DropdownMenuItem onSelect={() => openSets("save")}>
+                  <FilePlus2 />
+                  {t("modSets.saveAll")}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => openSets("import")}>
+                  <Download />
+                  {t("modSets.importCollection")}
+                </DropdownMenuItem>
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+            {onFindCulprit && (
+              <DropdownMenuItem disabled={isBusy} onSelect={onFindCulprit}>
+                <SquareSplitHorizontal />
+                {t("modManager.findCulprit")}
+              </DropdownMenuItem>
+            )}
+            {canIdentify && (
               <Hint content={lockedHint} side="left" wrapperClassName="grid">
                 <DropdownMenuItem
-                  disabled={!canApplySet || Boolean(lockedHint)}
-                  onSelect={() => openSets("apply")}
+                  disabled={isBusy || isIdentifying || locked}
+                  onSelect={() => void identifyLocal()}
                 >
-                  <Layers />
-                  {t("modSets.apply")}
+                  {isIdentifying ? (
+                    <Loader2 className="animate-spin" />
+                  ) : (
+                    <FileSearch />
+                  )}
+                  {t("modManager.identifyAction")}
                 </DropdownMenuItem>
               </Hint>
-              <DropdownMenuItem onSelect={() => openSets("save")}>
-                <FilePlus2 />
-                {t("modSets.saveAll")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => openSets("import")}>
-                <Download />
-                {t("modSets.importCollection")}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
 
-        {scope === "library" && canEdit && !isModpacks && (
-          <DropdownMenu>
-            <Hint content={t("modManager.updatesMenu")} side="bottom">
-              <DropdownMenuTrigger asChild disabled={isBusy}>
-                <Button
-                  size="icon-sm"
-                  variant="outline"
-                  className="size-8 shrink-0"
-                  aria-label={t("modManager.updatesMenu")}
-                >
-                  {updateCheck.isChecking ? (
-                    <Loader2 className="size-4 animate-spin" />
-                  ) : (
-                    <RotateCw className="size-4" />
-                  )}
-                </Button>
-              </DropdownMenuTrigger>
-            </Hint>
-            <DropdownMenuContent align="end" className="w-64">
-              <UpdateChannelItems
-                instanceChannel={updateChannel.instance}
-                inheritedChannel={updateChannel.inherited}
-                onCheck={() => updateCheck.check(true)}
-                onChange={updateChannel.onChange}
-              />
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
-
-        {canEdit && !isModpacks && lockedHint && (
-          <Hint content={lockedHint} side="bottom">
+      {canManage && (
+        <div className="flex shrink-0 items-center">
+          <Hint content={lockedHint}>
             <Button
-              size="sm"
               variant="outline"
-              className="h-8 shrink-0"
-              disabled
+              className="rounded-r-none border-r-0 text-body"
+              disabled={isBusy || locked || !canBrowse}
+              onClick={() => {
+                countFeature("mods.add");
+                setScope(browseScope);
+              }}
             >
               <Plus />
               {t("common.add")}
             </Button>
           </Hint>
-        )}
-
-        {canEdit && !isModpacks && !lockedHint && (
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                size="sm"
-                variant="outline"
-                className="h-8 shrink-0"
-                disabled={isBusy}
+            <Hint content={lockedHint ?? t("modManager.addWays")}>
+              <DropdownMenuTrigger asChild disabled={isBusy || locked}>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="w-8 rounded-l-none"
+                  aria-label={t("modManager.addWays")}
+                >
+                  <ChevronDown />
+                </Button>
+              </DropdownMenuTrigger>
+            </Hint>
+            <DropdownMenuContent align="end" className="min-w-52">
+              <DropdownMenuItem
+                disabled={!canBrowse}
+                onSelect={() => {
+                  countFeature("mods.addMenu");
+                  setScope(browseScope);
+                }}
               >
-                <Plus />
-                {t("common.add")}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="min-w-48">
-              {providers
-                .filter(
-                  (provider) =>
-                    provider === Provider.CURSEFORGE ||
-                    provider === Provider.MODRINTH,
-                )
-                .map((provider) => (
-                  <DropdownMenuItem
-                    key={provider}
-                    disabled={!canBrowse}
-                    onSelect={() => setScope(provider as Scope)}
-                  >
-                    <ContentProviderIcon provider={provider} />
-                    {providerName(provider)}
-                  </DropdownMenuItem>
-                ))}
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onSelect={() => void pickLocalFiles()}>
+                <PackageSearch />
+                {t("modManager.browseCatalog")}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onSelect={() => {
+                  countFeature("mods.addMenu");
+                  void pickLocalFiles();
+                }}
+              >
                 <HardDrive />
                 {t("modManager.addFromDisk")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-        )}
-
-        {!isModpacks && (
-          <AskAgentButton
-            className="size-8 shrink-0"
-            prompt={t("agent.prompts.mods", {
-              loader: loader ?? "",
-              version: version?.id ?? "",
-            })}
-          />
-        )}
-      </div>
-    </>
+        </div>
+      )}
+    </div>
   );
 }

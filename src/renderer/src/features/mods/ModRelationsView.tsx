@@ -20,10 +20,12 @@ function Group({
 }) {
   return (
     <section className="flex flex-col gap-1">
-      <h4 className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+      <h4 className="flex items-center gap-1.5 text-sm font-semibold text-foreground [&>svg]:size-4 [&>svg]:text-faint">
         {icon}
         {title}
-        <span className="font-mono text-3xs text-faint tabular-nums">{count}</span>
+        <span className="text-xs font-normal text-faint tabular-nums">
+          {count}
+        </span>
       </h4>
       <div className="flex flex-col gap-0.5">{children}</div>
     </section>
@@ -50,15 +52,15 @@ function ModLine({
         <span
           className={
             tone === "warning"
-              ? "min-w-0 flex-1 truncate text-xs text-warning"
-              : "min-w-0 flex-1 truncate text-xs text-foreground"
+              ? "min-w-0 flex-1 truncate text-body text-warning"
+              : "min-w-0 flex-1 truncate text-body text-foreground"
           }
         >
           {label}
         </span>
       </Hint>
-      {note && <span className="shrink-0 text-2xs text-faint">{note}</span>}
-      {mod && onOpen && <ChevronRight className="size-3.5 shrink-0 text-faint" />}
+      {note && <span className="shrink-0 text-xs text-faint">{note}</span>}
+      {mod && onOpen && <ChevronRight className="size-4 shrink-0 text-faint" />}
     </>
   );
 
@@ -66,7 +68,7 @@ function ModLine({
     return (
       <button
         type="button"
-        className="flex h-7 min-w-0 items-center gap-2 rounded-md px-2 text-left transition-colors hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        className="-mx-1.5 flex h-8 min-w-0 items-center gap-2 rounded-lg px-1.5 text-left transition-colors hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         onClick={() => onOpen(mod)}
       >
         {content}
@@ -74,7 +76,7 @@ function ModLine({
     );
   }
 
-  return <div className="flex h-7 min-w-0 items-center gap-2 px-2">{content}</div>;
+  return <div className="flex h-8 min-w-0 items-center gap-2">{content}</div>;
 }
 
 function declared(
@@ -114,14 +116,11 @@ export function ModRelationsView({
     relations.conflicts.length === 0;
 
   return (
-    <div className="mb-3 flex flex-col gap-3 rounded-lg bg-surface-2 p-2.5">
-      <p className="text-2xs leading-snug text-faint">
-        {t("modManager.relations.hint")}
-      </p>
+    <div className="flex flex-col gap-4">
 
       {relations.requires.length > 0 && (
         <Group
-          icon={<CircleAlert className="size-3.5" />}
+          icon={<CircleAlert />}
           title={t("modManager.relations.requires")}
           count={relations.requires.length}
         >
@@ -133,7 +132,7 @@ export function ModRelationsView({
 
       {relations.requiredBy.length > 0 && (
         <Group
-          icon={<Link2 className="size-3.5" />}
+          icon={<Link2 />}
           title={t("modManager.relations.requiredBy")}
           count={relations.requiredBy.length}
         >
@@ -145,7 +144,7 @@ export function ModRelationsView({
 
       {relations.optional.length > 0 && (
         <Group
-          icon={<CircleHelp className="size-3.5" />}
+          icon={<CircleHelp />}
           title={t("modManager.relations.optional")}
           count={relations.optional.length}
         >
@@ -155,14 +154,14 @@ export function ModRelationsView({
 
       {relations.embedded.length > 0 && (
         <Group
-          icon={<PackageCheck className="size-3.5" />}
+          icon={<PackageCheck />}
           title={t("modManager.relations.embedded")}
           count={relations.embedded.length}
         >
           {relations.embedded.map((id) => (
-            <div key={id} className="flex h-7 min-w-0 items-center px-2">
+            <div key={id} className="flex h-8 min-w-0 items-center">
               <Hint content={id} variant="text" truncatedOnly>
-                <span className="truncate font-mono text-2xs text-muted-foreground">
+                <span className="truncate font-mono text-xs text-muted-foreground">
                   {id}
                 </span>
               </Hint>
@@ -173,7 +172,7 @@ export function ModRelationsView({
 
       {relations.conflicts.length > 0 && (
         <Group
-          icon={<Ban className="size-3.5" />}
+          icon={<Ban />}
           title={t("modManager.relations.conflicts")}
           count={relations.conflicts.length}
         >
@@ -188,7 +187,7 @@ export function ModRelationsView({
         </div>
       ) : (
         isEmpty && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-body text-muted-foreground">
             {t("modManager.relations.none")}
           </p>
         )

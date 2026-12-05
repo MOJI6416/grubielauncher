@@ -1,6 +1,7 @@
 import { IAddedLocalProject, IProject, ProjectType } from "@/types/ModManager";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -140,6 +141,7 @@ export function ImportLocalDialog({
       }}
     >
       <DialogContent
+        framed
         className="sm:max-w-lg"
         onPointerDownOutside={(event) => {
           if (isLoading) event.preventDefault();
@@ -165,40 +167,48 @@ export function ImportLocalDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex h-7 items-center gap-2">
-          <Button
-            size="sm"
-            variant="ghost"
-            className="h-7 px-2 text-xs"
-            disabled={isLoading || validCount === 0}
-            onClick={toggleAll}
-          >
-            {t(
-              allSelected ? "modManager.clearSelection" : "modManager.selectAll",
-            )}
-          </Button>
-          {selectedDisabledCount > 0 && (
-            <label className="flex h-7 min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 text-xs text-muted-foreground transition-colors hover:bg-row-hover hover:text-foreground">
-              <Checkbox
-                checked={enableDisabled}
-                disabled={isLoading}
-                onCheckedChange={(value) => setEnableDisabled(value === true)}
-              />
-              <Hint content={t("modManager.importEnableDisabled", { count: selectedDisabledCount })} variant="text" truncatedOnly>
-                <span className="truncate">
-                  {t("modManager.importEnableDisabled", {
+        <DialogBody className="flex max-h-[24rem] flex-col gap-2">
+          <div className="flex h-7 shrink-0 items-center gap-2">
+            <Button
+              size="xs"
+              variant="ghost"
+              className="-ml-2"
+              disabled={isLoading || validCount === 0}
+              onClick={toggleAll}
+            >
+              {t(
+                allSelected
+                  ? "modManager.clearSelection"
+                  : "modManager.selectAll",
+              )}
+            </Button>
+            {selectedDisabledCount > 0 && (
+              <label className="flex h-7 min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2 text-xs text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground">
+                <Checkbox
+                  checked={enableDisabled}
+                  disabled={isLoading}
+                  onCheckedChange={(value) => setEnableDisabled(value === true)}
+                />
+                <Hint
+                  content={t("modManager.importEnableDisabled", {
                     count: selectedDisabledCount,
                   })}
-                </span>
-              </Hint>
-            </label>
-          )}
-          <span className="ml-auto font-mono text-xs tabular-nums text-faint">
-            {selectedCount}/{validCount}
-          </span>
-        </div>
+                  variant="text"
+                  truncatedOnly
+                >
+                  <span className="truncate">
+                    {t("modManager.importEnableDisabled", {
+                      count: selectedDisabledCount,
+                    })}
+                  </span>
+                </Hint>
+              </label>
+            )}
+            <span className="ml-auto text-xs tabular-nums text-faint">
+              {selectedCount}/{validCount}
+            </span>
+          </div>
 
-        <div className="-mx-1 max-h-[21rem] min-h-0 overflow-y-auto px-1">
           <div className="flex flex-col gap-1">
             {projects.map((item, index) => {
               const isValid = item.status === "valid";
@@ -230,7 +240,7 @@ export function ImportLocalDialog({
                   onClick={(event) =>
                     toggle(index, readSelectionGesture(event, true))
                   }
-                  className="flex h-14 w-full min-w-0 items-center gap-2.5 rounded-lg bg-surface-2 px-2.5 text-left transition-colors hover:bg-surface-3 disabled:cursor-default disabled:opacity-60 disabled:hover:bg-surface-2"
+                  className="flex h-13 w-full min-w-0 items-center gap-3 rounded-xl bg-surface-2 px-2.5 text-left transition-colors hover:bg-surface-3 aria-pressed:bg-row-selected disabled:cursor-default disabled:opacity-60 disabled:hover:bg-surface-2"
                 >
                   <Checkbox
                     checked={isSelected}
@@ -239,7 +249,7 @@ export function ImportLocalDialog({
                     className="pointer-events-none shrink-0"
                   />
 
-                  <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-surface-1 text-faint">
+                  <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-3 text-faint">
                     <ProjectIcon
                       src={item.project.iconUrl}
                       size={36}
@@ -253,34 +263,34 @@ export function ImportLocalDialog({
                       variant="text"
                       truncatedOnly
                     >
-                      <span className="truncate text-sm leading-4 text-foreground">
+                      <span className="truncate text-sm font-semibold text-foreground">
                         {item.project.title}
                       </span>
                     </Hint>
                     <Hint content={meta} variant="text" truncatedOnly>
-                      <span className="truncate text-xs leading-4 text-faint">
+                      <span className="truncate text-xs text-muted-foreground">
                         {meta || item.project.description}
                       </span>
                     </Hint>
                   </div>
 
                   {isValid && item.disabled && !enableDisabled && (
-                    <span className="flex shrink-0 items-center gap-1 rounded-sm bg-surface-3 px-1.5 py-0.5 text-3xs leading-3 font-medium text-muted-foreground">
-                      <PowerOff className="size-2.5" />
+                    <span className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
+                      <PowerOff className="size-3.5" />
                       {t("modManager.importWillBeDisabled")}
                     </span>
                   )}
 
                   {isDuplicate && (
-                    <span className="flex shrink-0 items-center gap-1 rounded-sm bg-warning/15 px-1.5 py-0.5 text-3xs leading-3 font-medium text-warning">
-                      <PackageCheck className="size-2.5" />
+                    <span className="flex shrink-0 items-center gap-1 text-xs text-warning">
+                      <PackageCheck className="size-3.5" />
                       {t("modManager.installed")}
                     </span>
                   )}
 
                   {!isValid && !isDuplicate && (
-                    <span className="flex shrink-0 items-center gap-1 rounded-sm bg-destructive/15 px-1.5 py-0.5 text-3xs leading-3 font-medium text-destructive">
-                      <CircleAlert className="size-2.5" />
+                    <span className="flex shrink-0 items-center gap-1 text-xs text-destructive">
+                      <CircleAlert className="size-3.5" />
                       {t("modManager.broken")}
                     </span>
                   )}
@@ -288,10 +298,10 @@ export function ImportLocalDialog({
               );
             })}
           </div>
-        </div>
+        </DialogBody>
 
         <DialogFooter>
-          <Button variant="secondary" onClick={onClose} disabled={isLoading}>
+          <Button variant="outline" onClick={onClose} disabled={isLoading}>
             {t("common.cancel")}
           </Button>
 

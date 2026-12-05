@@ -66,10 +66,10 @@
     "multiSentence": 18
   },
   "blockedMods": {
-    "chars": 1166,
+    "chars": 1000,
     "explanatory": 4,
-    "long": 1,
-    "multiSentence": 5
+    "long": 0,
+    "multiSentence": 3
   },
   "browser": {
     "chars": 5,
@@ -366,22 +366,22 @@
     "multiSentence": 0
   },
   "modGroups": {
-    "chars": 422,
+    "chars": 393,
     "explanatory": 1,
     "long": 0,
     "multiSentence": 1
   },
   "modManager": {
-    "chars": 10243,
-    "explanatory": 33,
-    "long": 17,
-    "multiSentence": 27
+    "chars": 8850,
+    "explanatory": 28,
+    "long": 0,
+    "multiSentence": 12
   },
   "modSets": {
-    "chars": 1759,
-    "explanatory": 6,
-    "long": 4,
-    "multiSentence": 4
+    "chars": 1473,
+    "explanatory": 5,
+    "long": 0,
+    "multiSentence": 1
   },
   "modTranslations": {
     "chars": 1937,
@@ -708,9 +708,9 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 198342,
-    "explanatory": 842,
-    "long": 346,
-    "multiSentence": 497
+    "chars": 196468,
+    "explanatory": 836,
+    "long": 324,
+    "multiSentence": 477
   }
 }

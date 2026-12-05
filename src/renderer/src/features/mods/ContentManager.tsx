@@ -75,6 +75,7 @@ import {
   ContentEntry,
   buildLibraryEntries,
   entryKey,
+  canToggleType,
   fromCatalogProject,
   isSameLocalProject,
   withInstalled,
@@ -155,7 +156,13 @@ import {
 import { TrashEntry, listTrash, trashFolder, trashPaths } from "./trash";
 import { useDetailPanelWidth } from "./detailWidth";
 import { installQueue } from "@renderer/features/install/installQueue";
-import { ROW_HEIGHT } from "./ContentRow";
+import { ROW_HEIGHT, type ContentRowActions } from "./ContentRow";
+import {
+  type ContentActionContext,
+  detailContentActions,
+  installedContentActions,
+  rowContentActions,
+} from "./contentActions";
 import { GROUP_HEADER_HEIGHT, type GroupHeaderActions } from "./GroupHeader";
 import { ModGroupDialog } from "./ModGroupDialog";
 import { DetailProgress } from "./ContentDetails";
@@ -717,10 +724,9 @@ export function ContentManager({
     () => ({
       instance: instanceChannel,
       inherited: inheritedChannel,
-      effective: effectiveChannel,
       onChange: changeUpdateChannel,
     }),
-    [changeUpdateChannel, effectiveChannel, inheritedChannel, instanceChannel],
+    [changeUpdateChannel, inheritedChannel, instanceChannel],
   );
 
   const updateCheck = useUpdateCheck({
@@ -2626,51 +2632,10 @@ export function ContentManager({
     [openDetail],
   );
 
-  const rowActions = useMemo(
-    () => ({
-      onOpen: openRow,
-      onSelect: selectRow,
-      onInstall: (entry: ContentEntry) => void installProject(entry),
-      onUpdate: (entry: ContentEntry) => applyUpdateFor([entry.key]),
-      onDelete: (entry: ContentEntry) => removeEntries([entry]),
-      onRestore: restoreEntry,
-      onToggleEnabled: (entry: ContentEntry, enabled: boolean) =>
-        void setEnabledFor([entry], enabled),
-      onAuthor: (entry: ContentEntry) => {
-        const author = entry.project?.author;
-        if (author) filterByAuthor(entry.provider, author);
-      },
-      onDragStart: startRowDrag,
-      onDragEnd: endRowDrag,
-    }),
-    [
-      applyUpdateFor,
-      endRowDrag,
-      filterByAuthor,
-      installProject,
-      openRow,
-      removeEntries,
-      restoreEntry,
-      selectRow,
-      setEnabledFor,
-      startRowDrag,
-    ],
-  );
-
   const selectedEntries = useMemo(
     () => rows.filter((entry) => selection.has(entry.key)),
     [rows, selection],
   );
-  const selectedCheckable = useMemo(
-    () =>
-      selectedEntries.filter(
-        (entry) => entry.installed && isCheckableProject(entry.installed),
-      ),
-    [selectedEntries],
-  );
-  const selectionAllPinned =
-    selectedCheckable.length > 0 &&
-    selectedCheckable.every((entry) => entry.installed?.pinned === true);
 
   const [setsDialog, setSetsDialog] = useState<ModSetsDialogMode | null>(null);
   const setsTarget =
@@ -2932,6 +2897,169 @@ export function ContentManager({
   const createGroupFor = useCallback((entries: ContentEntry[]) => {
     setGroupDialog({ kind: "create", keys: entries.map((entry) => entry.key) });
   }, []);
+
+  const showEntryFile = useCallback(
+    async (entry: ContentEntry) => {
+      if (!instancePath || !entry.fileName) return;
+      const folder = await folderNameForType(entry.projectType);
+      const path = await api.path.join(
+        instancePath,
+        folder,
+        fileStates.disabled.has(entry.key)
+          ? `${entry.fileName}.disabled`
+          : entry.fileName,
+      );
+      await api.shell.showItemInFolder(path);
+    },
+    [fileStates.disabled, instancePath],
+  );
+
+  const actionContext = useMemo<ContentActionContext>(
+    () => ({
+      t,
+      canEdit: canEdit && !isModpacks,
+      isBusy,
+      lockedHint,
+      isEnabled: (entry) =>
+        fileStates.ready
+          ? !fileStates.disabled.has(entry.key)
+          : !entry.markedDisabled,
+      canToggle: (entry) =>
+        canEdit &&
+        !isModpacks &&
+        canToggleType(entry.projectType) &&
+        Boolean(instancePath) &&
+        fileStates.present.has(entry.key),
+      hasUpdate: (entry) => updateCheck.updatable.has(entry.key),
+      hasFile: (entry) =>
+        Boolean(instancePath) && fileStates.present.has(entry.key),
+      groups: canGroup ? modGroups.groups.groups : null,
+      canFindCulprit,
+      onUpdate: (entries) => applyUpdateFor(entries.map((entry) => entry.key)),
+      onSetEnabled: (entries, enabled) => void setEnabledFor(entries, enabled),
+      onSetPinned: setPinnedFor,
+      onMoveToGroup: moveToGroup,
+      onCreateGroup: createGroupFor,
+      onSaveToSet: saveToSet,
+      onFindCulprit: openBisect,
+      onDelete: (entries) => {
+        void removeEntries(entries);
+        setSelection((prev) => {
+          if (!entries.some((entry) => prev.has(entry.key))) return prev;
+          const next = new Set(prev);
+          for (const entry of entries) next.delete(entry.key);
+          return next;
+        });
+      },
+      onRestore: restoreEntry,
+      onInstall: (entry) => void installProject(entry),
+      onOpenPage: (entry) => {
+        if (entry.url) void api.shell.openExternal(entry.url);
+      },
+      onShowFile: (entry) => void showEntryFile(entry),
+      onInstallElsewhere: (entry) => {
+        if (entry.project)
+          openCatalogInstall({ kind: "project", project: entry.project });
+      },
+    }),
+    [
+      applyUpdateFor,
+      canEdit,
+      canFindCulprit,
+      canGroup,
+      createGroupFor,
+      fileStates,
+      installProject,
+      instancePath,
+      isBusy,
+      isModpacks,
+      lockedHint,
+      modGroups.groups.groups,
+      moveToGroup,
+      openBisect,
+      removeEntries,
+      restoreEntry,
+      saveToSet,
+      setEnabledFor,
+      setPinnedFor,
+      showEntryFile,
+      t,
+      updateCheck.updatable,
+    ],
+  );
+
+  const menuStateRef = useLatestRef({
+    context: actionContext,
+    rows,
+    selection,
+    isLibrary: scope === "library",
+  });
+
+  const menuFor = useCallback(
+    (entry: ContentEntry) => {
+      const { context, rows, selection, isLibrary } = menuStateRef.current;
+      const targets =
+        selection.has(entry.key) && selection.size > 1
+          ? rows.filter((row) => selection.has(row.key))
+          : [entry];
+      return rowContentActions(context, entry, targets, isLibrary);
+    },
+    [menuStateRef],
+  );
+
+  const onMenuAction = useCallback(() => {
+    countFeature("mods.rowMenu");
+  }, []);
+
+  const detailActions = useCallback(
+    (
+      entry: ContentEntry,
+      extra: {
+        isFavorite: boolean;
+        onToggleFavorite?: () => void;
+        onInstallElsewhere?: () => void;
+      },
+    ) => detailContentActions(actionContext, entry, extra),
+    [actionContext],
+  );
+
+  const selectionActions = useMemo(
+    () => installedContentActions(actionContext, selectedEntries),
+    [actionContext, selectedEntries],
+  );
+
+  const rowActions = useMemo<ContentRowActions>(
+    () => ({
+      onOpen: openRow,
+      onSelect: selectRow,
+      onInstall: (entry: ContentEntry) => void installProject(entry),
+      onUpdate: (entry: ContentEntry) => applyUpdateFor([entry.key]),
+      onRestore: restoreEntry,
+      onToggleEnabled: (entry: ContentEntry, enabled: boolean) =>
+        void setEnabledFor([entry], enabled),
+      onAuthor: (entry: ContentEntry) => {
+        const author = entry.project?.author;
+        if (author) filterByAuthor(entry.provider, author);
+      },
+      menuFor,
+      onMenuAction,
+      onDragStart: startRowDrag,
+      onDragEnd: endRowDrag,
+    }),
+    [
+      applyUpdateFor,
+      endRowDrag,
+      filterByAuthor,
+      installProject,
+      menuFor,
+      onMenuAction,
+      openRow,
+      restoreEntry,
+      selectRow,
+      setEnabledFor,
+      startRowDrag,
+    ],
+  );
 
   const submitGroupDialog = (name: string) => {
     if (!groupDialog) return;
@@ -3375,7 +3503,7 @@ export function ContentManager({
         }}
       >
         {isDropActive && (
-          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-primary bg-primary-veil text-sm font-medium text-foreground">
+          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 rounded-xl bg-primary-veil text-sm font-medium text-foreground ring-2 ring-primary">
             <FilePlus2 className="size-4" />
             {canEdit
               ? (lockedHint ?? t("modManager.selectLocalsHint"))
@@ -3386,6 +3514,7 @@ export function ContentManager({
         <ContentToolbar
           browseLoader={browseLoader}
           canBrowse={canBrowse}
+          browseScope={browseScope}
           canEdit={canEdit}
           catalogFilters={catalogFilters}
           catalogProvider={catalogProvider}
@@ -3450,7 +3579,6 @@ export function ContentManager({
           duplicates={duplicates}
           conflicts={modIdConflicts.conflicts.length}
           onKeepOneVersion={() => setIsConflictDialogOpen(true)}
-          onFindCulprit={canFindCulprit ? openBisect : undefined}
           onOpenBisect={() => openBisect()}
           filterChips={filterChips}
           foreignFiles={foreignFiles}
@@ -3459,23 +3587,13 @@ export function ContentManager({
           libraryEntries={libraryEntries}
           libraryFacets={libraryFacets}
           loader={loader}
-          projectType={projectType}
           removeDuplicateRecords={removeDuplicateRecords}
-          removeEntries={removeEntries}
           removeFilterChip={removeFilterChip}
-          saveToSet={saveToSet}
-          canGroup={canGroup}
-          groups={modGroups.groups.groups}
-          moveToGroup={moveToGroup}
-          createGroupFor={createGroupFor}
-          selectedCheckable={selectedCheckable}
-          selectedEntries={selectedEntries}
           selection={selection}
-          selectionAllPinned={selectionAllPinned}
+          selectionActions={selectionActions}
+          onMenuAction={onMenuAction}
           setCatalogLoader={setCatalogLoader}
-          setEnabledFor={setEnabledFor}
           setLibraryFacets={setLibraryFacets}
-          setPinnedFor={setPinnedFor}
           setQuery={setQuery}
           setRawQuery={setRawQuery}
           setSelection={setSelection}
@@ -3484,7 +3602,6 @@ export function ContentManager({
           uncheckedCount={uncheckedCount}
           updatableCount={updatableCount}
           updateCheck={updateCheck}
-          updateChannel={updateChannelControl}
         />
 
         <ContentListPane
@@ -3561,7 +3678,8 @@ export function ContentManager({
           setIsClearTrashOpen={setIsClearTrashOpen}
           listElement={listElement}
           setListElement={setListElement}
-          setPinnedFor={setPinnedFor}
+          detailActions={detailActions}
+          librarySort={librarySort}
           setScope={changeScope}
           browseScope={browseScope}
           showTrashBar={showTrashBar}

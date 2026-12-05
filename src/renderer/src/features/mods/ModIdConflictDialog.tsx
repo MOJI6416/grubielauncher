@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CopyX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -34,16 +34,13 @@ export function ModIdConflictDialog({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent framed className="sm:max-w-lg">
         <DialogHeader className="min-w-0">
-          <DialogTitle className="flex min-w-0 items-center gap-2">
-            <CopyX className="size-5 shrink-0" />
-            <span className="truncate">{t("modManager.conflict.title")}</span>
-          </DialogTitle>
+          <DialogTitle>{t("modManager.conflict.title")}</DialogTitle>
           <DialogDescription>{t("modManager.conflict.text")}</DialogDescription>
         </DialogHeader>
 
-        <div className="flex max-h-80 flex-col gap-3 overflow-y-auto">
+        <DialogBody className="flex max-h-80 flex-col gap-4">
           {conflicts.map((conflict) => {
             const keeper = keepers[conflict.modId] ?? pickKeeper(conflict.files);
             const newest = pickKeeper(conflict.files);
@@ -51,9 +48,11 @@ export function ModIdConflictDialog({
               setKeepers((previous) => ({ ...previous, [conflict.modId]: fileName }));
             return (
               <section key={conflict.modId} className="flex flex-col gap-1">
-                <h3 className="text-xs font-medium text-foreground">
+                <h3 className="text-sm font-semibold text-foreground">
                   {conflict.files[0]?.title || conflict.modId}
-                  <span className="ml-1.5 font-mono text-faint">{conflict.modId}</span>
+                  <span className="ml-1.5 font-mono text-xs font-normal text-faint">
+                    {conflict.modId}
+                  </span>
                 </h3>
                 <div
                   role="radiogroup"
@@ -79,10 +78,10 @@ export function ModIdConflictDialog({
                         tabIndex={checked ? 0 : -1}
                         onClick={() => pick(file.fileName)}
                         className={cn(
-                          "flex h-9 min-w-0 items-center gap-2 rounded-lg border px-2.5 text-left transition-colors",
+                          "flex h-9 min-w-0 items-center gap-2 rounded-lg px-2.5 text-left transition-colors",
                           checked
-                            ? "border-border bg-row-selected"
-                            : "border-transparent bg-surface-2 hover:bg-row-hover",
+                            ? "bg-row-selected"
+                            : "bg-surface-2 hover:bg-surface-3",
                         )}
                       >
                         <span
@@ -94,19 +93,19 @@ export function ModIdConflictDialog({
                           )}
                         />
                         <Hint content={file.fileName} variant="text" truncatedOnly>
-                          <span className="min-w-0 flex-1 truncate text-xs text-foreground">
+                          <span className="min-w-0 flex-1 truncate font-mono text-xs text-foreground">
                             {file.fileName}
                           </span>
                         </Hint>
                         {file.fileName === newest && (
-                          <span className="shrink-0 text-3xs text-info">
+                          <span className="shrink-0 text-xs text-info">
                             {t("modManager.conflict.newest")}
                           </span>
                         )}
-                        <span className="shrink-0 font-mono text-2xs whitespace-nowrap tabular-nums text-faint">
+                        <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
                           {file.version || "—"}
                         </span>
-                        <span className="shrink-0 font-mono text-2xs whitespace-nowrap tabular-nums text-faint">
+                        <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
                           {formatBytes(file.size, sizeUnits)}
                         </span>
                       </button>
@@ -116,7 +115,7 @@ export function ModIdConflictDialog({
               </section>
             );
           })}
-        </div>
+        </DialogBody>
 
         <DialogFooter>
           <Button type="button" variant="outline" onClick={onClose}>
@@ -124,7 +123,6 @@ export function ModIdConflictDialog({
           </Button>
           <Button
             type="button"
-            variant="secondary"
             disabled={extras.length === 0}
             onClick={() => {
               onApply(extras);
