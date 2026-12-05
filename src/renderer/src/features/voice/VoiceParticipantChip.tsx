@@ -97,8 +97,8 @@ export function VoiceParticipantChip({
   );
 
   const shell = cn(
-    "flex shrink-0 items-center gap-2 rounded-lg border px-1.5 transition-colors",
-    compact ? "h-8 w-[116px]" : "h-11 w-[136px]",
+    "flex min-w-14 flex-1 basis-0 items-center gap-2 rounded-lg border px-1.5 transition-colors",
+    compact ? "h-8 max-w-[116px]" : "h-11 max-w-[136px]",
     isSpeaking
       ? "border-success/40 bg-success/10"
       : "border-transparent bg-surface-2",

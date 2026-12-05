@@ -492,7 +492,7 @@ export function VoiceCallBar({ className }: { className?: string }) {
                             participant.identity,
                             selfId,
                           )}
-                          className="w-full"
+                          className="w-full max-w-none flex-none"
                           onKick={() =>
                             setKickTarget({
                               identity: participant.identity,
