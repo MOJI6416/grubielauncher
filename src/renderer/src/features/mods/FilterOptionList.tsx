@@ -156,7 +156,7 @@ export function FilterOptionList({
               )}
             >
               {section.title && (
-                <p className="flex items-center gap-1.5 px-2 py-1 text-2xs font-medium text-faint uppercase">
+                <p className="flex items-center gap-1.5 px-2 py-1 text-xs font-medium text-muted-foreground">
                   {section.title}
                 </p>
               )}
@@ -172,7 +172,7 @@ export function FilterOptionList({
                     setHighlighted(option.key);
                   }}
                   onPointerMove={() => setHighlighted(option.key)}
-                  className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-left text-sm transition-colors disabled:opacity-40 data-[highlighted]:bg-row-hover"
+                  className="flex h-8 w-full items-center gap-2 rounded-lg px-2 text-left text-body transition-colors disabled:opacity-40 data-[highlighted]:bg-row-hover"
                 >
                   <Checkbox
                     checked={option.checked}
@@ -184,7 +184,7 @@ export function FilterOptionList({
                     </span>
                   </Hint>
                   {option.count !== undefined && (
-                    <span className="shrink-0 font-mono text-xs tabular-nums text-faint">
+                    <span className="shrink-0 text-xs tabular-nums text-faint">
                       {option.count}
                     </span>
                   )}

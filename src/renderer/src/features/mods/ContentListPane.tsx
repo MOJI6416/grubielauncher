@@ -63,6 +63,7 @@ import {
   canToggleType,
 } from "./entries";
 import { TRASH_MAX_AGE_DAYS, TrashEntry } from "./trash";
+import { StatusLine } from "./StatusLine";
 import { ContentRow, type ContentRowActions } from "./ContentRow";
 import type { ContentActionSections } from "./contentActions";
 import { GroupHeader, type GroupHeaderActions } from "./GroupHeader";
@@ -353,14 +354,16 @@ export function ContentListPane({
     <div ref={splitRef} className="flex min-h-0 min-w-0 flex-1 gap-4">
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col gap-2">
         {shaderSupport && shaderSupport.state !== "ready" && (
-          <StatusLine icon={<SunMoon className="text-warning" />}>
-            <span className="min-w-0 flex-1 truncate text-body text-foreground">
-              {shaderSupport.state === "missing"
+          <StatusLine
+            icon={<SunMoon className="text-warning" />}
+            text={
+              shaderSupport.state === "missing"
                 ? t("modManager.shaderLoader.missing", {
                     loader: shaderSupport.title,
                   })
-                : t("modManager.shaderLoader.unsupported")}
-            </span>
+                : t("modManager.shaderLoader.unsupported")
+            }
+          >
             {shaderSupport.state === "missing" && canInstallShaderLoader && (
               <Button
                 size="xs"
@@ -603,20 +606,12 @@ export function ContentListPane({
           catalog.error &&
           !catalog.isLoadingMore &&
           rows.length > 0 && (
-            <StatusLine icon={<CircleAlert className="text-destructive" />}>
-              <Hint
-                content={t("modManager.searchFailedSource", {
-                  source: catalogSourceName(scope),
-                })}
-                variant="text"
-                truncatedOnly
-              >
-                <span className="min-w-0 flex-1 truncate text-body text-foreground">
-                  {t("modManager.searchFailedSource", {
-                    source: catalogSourceName(scope),
-                  })}
-                </span>
-              </Hint>
+            <StatusLine
+              icon={<CircleAlert className="text-destructive" />}
+              text={t("modManager.searchFailedSource", {
+                source: catalogSourceName(scope),
+              })}
+            >
               <Button
                 size="xs"
                 variant="outline"
@@ -629,17 +624,11 @@ export function ContentListPane({
           )}
 
         {showTrashBar && (
-          <StatusLine icon={<Undo2 />}>
-            <Hint
-              content={t("modManager.trashHint", { days: TRASH_MAX_AGE_DAYS })}
-              className="max-w-64"
-            >
-              <span className="min-w-0 flex-1 truncate text-body text-foreground">
-                {t("modManager.trashCount", {
-                  count: restorableTrash.length,
-                })}
-              </span>
-            </Hint>
+          <StatusLine
+            icon={<Undo2 />}
+            text={t("modManager.trashCount", { count: restorableTrash.length })}
+            hint={t("modManager.trashHint", { days: TRASH_MAX_AGE_DAYS })}
+          >
             <Hint content={lockedHint}>
               <Button
                 size="xs"
@@ -848,21 +837,6 @@ export function ContentListPane({
           onOpenInstalled={openInstalled}
         />
       )}
-    </div>
-  );
-}
-
-function StatusLine({
-  icon,
-  children,
-}: {
-  icon: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <div className="flex h-10 shrink-0 items-center gap-2 rounded-xl bg-surface-2 pr-2 pl-3 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg:not([class*='text-'])]:text-faint">
-      {icon}
-      {children}
     </div>
   );
 }

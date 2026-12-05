@@ -96,7 +96,7 @@ export function GroupHeader({
             }
           : undefined
       }
-      className="flex h-9 min-w-0 items-center gap-1 rounded-md border-b border-border/60 px-1 transition-colors data-[drop-over]:bg-primary-soft data-[drop-target]:outline-1 data-[drop-target]:-outline-offset-1 data-[drop-target]:outline-primary/30 data-[drop-target]:outline-dashed data-[drop-over]:outline-primary"
+      className="flex h-9 min-w-0 items-center gap-1 rounded-lg px-1 transition-colors data-[drop-over]:bg-row-selected data-[drop-over]:ring-2 data-[drop-over]:ring-primary data-[drop-target]:bg-float-hover"
     >
       <button
         type="button"
@@ -108,7 +108,7 @@ export function GroupHeader({
             : t(collapsed ? "modGroups.expand" : "modGroups.collapse")
         }
         onClick={() => actions.onToggleCollapsed(groupId)}
-        className="flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-md px-1.5 text-left transition-colors enabled:hover:bg-row-hover"
+        className="flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-lg px-1.5 text-left transition-colors enabled:hover:bg-surface-2"
       >
         <ChevronRight
           className={cn(
@@ -120,14 +120,14 @@ export function GroupHeader({
         <Hint content={title} variant="text" truncatedOnly>
           <span
             className={cn(
-              "min-w-0 truncate text-2xs font-semibold tracking-[0.06em] uppercase",
-              allDisabled ? "text-faint line-through" : "text-muted-foreground",
+              "min-w-0 truncate text-body font-semibold",
+              allDisabled ? "text-faint line-through" : "text-foreground",
             )}
           >
             {title}
           </span>
         </Hint>
-        <span className="shrink-0 font-mono text-3xs text-faint tabular-nums">
+        <span className="shrink-0 text-xs text-faint tabular-nums">
           {count}
         </span>
       </button>
@@ -147,9 +147,9 @@ export function GroupHeader({
             onClick={() => actions.onSetEnabled(entries, allDisabled)}
           >
             {allDisabled ? (
-              <PowerOff className="size-4" />
+              <PowerOff />
             ) : (
-              <Power className="size-4" />
+              <Power />
             )}
           </Button>
         </Hint>
@@ -165,11 +165,11 @@ export function GroupHeader({
                 className="text-faint hover:text-foreground"
                 aria-label={t("modGroups.menu")}
               >
-                <Ellipsis className="size-4" />
+                <Ellipsis />
               </Button>
             </DropdownMenuTrigger>
           </Hint>
-          <DropdownMenuContent align="end">
+          <DropdownMenuContent align="end" className="min-w-44">
             <DropdownMenuItem onSelect={() => actions.onRename(groupId, name)}>
               <FolderPen />
               {t("modGroups.rename")}
@@ -186,7 +186,7 @@ export function GroupHeader({
       )}
     </div>
     </ContextMenuTrigger>
-    <ContextMenuContent>
+    <ContextMenuContent className="min-w-44">
       <ContextMenuItem onSelect={() => actions.onRename(groupId, name)}>
         <FolderPen />
         {t("modGroups.rename")}

@@ -1,47 +1,36 @@
 import { Dispatch, SetStateAction } from "react";
 import {
-  CheckCheck,
-  ChevronDown,
   CircleArrowUp,
   CloudOff,
   Copy,
   CopyX,
+  Ellipsis,
   FolderInput,
-  FolderPlus,
-  FolderTree,
-  Layers,
-  ListFilter,
   ListRestart,
-  Pin,
-  PinOff,
   Plug,
-  PowerOff,
   SquareSplitHorizontal,
-  Trash2,
   X,
 } from "@/components/icons";
-import { ProjectType } from "@/types/ModManager";
 import { Loader } from "@/types/Loader";
 import { Button } from "@/components/ui/button";
 import { Collapse } from "@/components/ui/collapse";
-import { Hint } from "@renderer/components/Hint";
-import { getLoaderInfo } from "@renderer/components/Loaders";
-import { ContentEntry, canToggleType } from "./entries";
-import { LibraryFacet } from "./filters";
-import type { TFunction } from "i18next";
-import type { UpdateCheckResult } from "./useUpdateCheck";
-import type { UpdateChannel } from "@/shared/updateChannel";
-import { UpdateChannelItems } from "./UpdateChannelMenu";
-
-import type { CatalogFilterChip, DuplicateMarks } from "./filters";
-import { type ModGroup, UNGROUPED_ID } from "./modGroups";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Hint } from "@renderer/components/Hint";
+import { getLoaderInfo } from "@renderer/components/Loaders";
+import type { TFunction } from "i18next";
+import { ContentEntry } from "./entries";
+import type { CatalogFilterChip, DuplicateMarks, LibraryFacet } from "./filters";
+import type { UpdateCheckResult } from "./useUpdateCheck";
+import { StatusLine } from "./StatusLine";
+import {
+  ContentMenuItems,
+  type ContentAction,
+  type installedContentActions,
+} from "./contentActions";
 
 export interface ContentStatusBarProps {
   addForeignFiles: () => Promise<void>;
@@ -60,7 +49,6 @@ export interface ContentStatusBarProps {
   duplicates: DuplicateMarks;
   conflicts: number;
   onKeepOneVersion: () => void;
-  onFindCulprit?: (entries: ContentEntry[]) => void;
   onOpenBisect: () => void;
   filterChips: { key: LibraryFacet; label: string }[] | CatalogFilterChip[];
   foreignFiles: string[];
@@ -69,23 +57,13 @@ export interface ContentStatusBarProps {
   libraryEntries: ContentEntry[];
   libraryFacets: LibraryFacet[];
   loader: Loader | undefined;
-  projectType: ProjectType;
   removeDuplicateRecords: (targets: ContentEntry[]) => void;
-  removeEntries: (targets: ContentEntry[]) => Promise<void>;
   removeFilterChip: (key: string) => void;
-  saveToSet: (entries: ContentEntry[]) => void;
-  canGroup: boolean;
-  groups: ModGroup[];
-  moveToGroup: (entries: ContentEntry[], groupId: string) => void;
-  createGroupFor: (entries: ContentEntry[]) => void;
-  selectedCheckable: ContentEntry[];
-  selectedEntries: ContentEntry[];
   selection: Set<string>;
-  selectionAllPinned: boolean;
+  selectionActions: ReturnType<typeof installedContentActions>;
+  onMenuAction: (action: ContentAction) => void;
   setCatalogLoader: Dispatch<SetStateAction<Loader | null>>;
-  setEnabledFor: (entries: ContentEntry[], enabled: boolean) => Promise<void>;
   setLibraryFacets: Dispatch<SetStateAction<LibraryFacet[]>>;
-  setPinnedFor: (targets: ContentEntry[], pinned: boolean) => void;
   setQuery: Dispatch<SetStateAction<string>>;
   setRawQuery: Dispatch<SetStateAction<string>>;
   setSelection: Dispatch<SetStateAction<Set<string>>>;
@@ -94,28 +72,47 @@ export interface ContentStatusBarProps {
   uncheckedCount: number;
   updatableCount: number;
   updateCheck: UpdateCheckResult;
-  updateChannel: {
-    instance: UpdateChannel | null;
-    inherited: UpdateChannel;
-    effective: UpdateChannel;
-    onChange: (channel: UpdateChannel | null) => void;
-  };
+}
+
+function ActionButton({
+  action,
+  onAction,
+}: {
+  action: ContentAction;
+  onAction: (action: ContentAction) => void;
+}) {
+  const Icon = action.icon;
+  return (
+    <Hint content={action.disabled ? action.hint : undefined}>
+      <Button
+        size="xs"
+        variant="ghost"
+        className={
+          action.destructive
+            ? "text-destructive hover:bg-destructive/15 hover:text-destructive"
+            : undefined
+        }
+        disabled={action.disabled}
+        onClick={() => {
+          onAction(action);
+          action.onSelect?.();
+        }}
+      >
+        {Icon && <Icon />}
+        {action.label}
+      </Button>
+    </Hint>
+  );
 }
 
 export function ContentStatusBar({
   addForeignFiles,
   applyUpdateFor,
   bar,
-  saveToSet,
-  canGroup,
-  groups,
-  moveToGroup,
-  createGroupFor,
   clearFilterChips,
   duplicates,
   conflicts,
   onKeepOneVersion,
-  onFindCulprit,
   onOpenBisect,
   filterChips,
   foreignFiles,
@@ -124,18 +121,13 @@ export function ContentStatusBar({
   libraryEntries,
   libraryFacets,
   loader,
-  projectType,
   removeDuplicateRecords,
-  removeEntries,
   removeFilterChip,
-  selectedCheckable,
-  selectedEntries,
   selection,
-  selectionAllPinned,
+  selectionActions,
+  onMenuAction,
   setCatalogLoader,
-  setEnabledFor,
   setLibraryFacets,
-  setPinnedFor,
   setQuery,
   setRawQuery,
   setSelection,
@@ -144,459 +136,248 @@ export function ContentStatusBar({
   uncheckedCount,
   updatableCount,
   updateCheck,
-  updateChannel,
 }: ContentStatusBarProps) {
   const locked = Boolean(lockedHint);
+  const runSelection = (action: ContentAction) => {
+    onMenuAction(action);
+  };
 
   return (
     <>
       <Collapse show={filterChips.length > 0}>
         {filterChips.length > 0 ? (
-          <div className="mb-2 flex h-7 items-center gap-1.5 overflow-x-auto">
+          <div className="mb-2 flex h-7 min-w-0 items-center gap-1.5 overflow-x-auto">
             {filterChips.map((chip) => (
               <button
                 key={chip.key}
                 type="button"
-                className="flex h-6 shrink-0 items-center gap-1 rounded-md bg-surface-2 px-2 text-xs text-muted-foreground transition-colors hover:bg-surface-3 hover:text-foreground"
+                className="flex h-7 max-w-48 shrink-0 items-center gap-1 rounded-lg bg-surface-2 pr-1.5 pl-2.5 text-xs text-foreground transition-colors hover:bg-surface-3"
                 onClick={() => removeFilterChip(chip.key)}
               >
-                {chip.label}
-                <X className="size-3" />
+                <Hint content={chip.label} variant="text" truncatedOnly>
+                  <span className="min-w-0 truncate">{chip.label}</span>
+                </Hint>
+                <X className="size-3 shrink-0 text-faint" />
               </button>
             ))}
-            <button
-              type="button"
-              className="flex h-6 shrink-0 items-center gap-1 rounded-md px-2 text-xs text-faint transition-colors hover:text-foreground"
+            <Button
+              size="xs"
+              variant="ghost"
+              className="shrink-0 text-muted-foreground"
               onClick={clearFilterChips}
             >
-              <ListRestart className="size-3" />
+              <ListRestart />
               {t("modManager.resetFilters")}
-            </button>
+            </Button>
           </div>
         ) : null}
       </Collapse>
 
       <Collapse show={bar !== null}>
-        {bar === "selection" ? (
-          <div className="mb-2.5 flex h-9 items-center gap-2 rounded-lg border border-primary/40 bg-primary-soft px-2.5">
-            <span className="text-xs font-medium text-foreground">
-              {t("modManager.selectedCount", { count: selection.size })}
-            </span>
-
-            <div className="ml-auto flex items-center gap-1">
-              <Hint content={lockedHint}>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="h-7 px-2 text-xs"
-                  disabled={isBusy || locked}
-                  onClick={() =>
-                    applyUpdateFor(selectedEntries.map((item) => item.key))
-                  }
-                >
-                  <CircleArrowUp className="size-3.5" />
-                  {t("common.update")}
-                </Button>
-              </Hint>
-
-              {canGroup && (
+        <div className="pb-2">
+          {bar === "selection" ? (
+            <StatusLine
+              className="bg-row-selected"
+              text={t("modManager.selectedCount", { count: selection.size })}
+            >
+              {selectionActions.main.map((action) => (
+                <ActionButton
+                  key={action.id}
+                  action={action}
+                  onAction={runSelection}
+                />
+              ))}
+              {selectionActions.more.length > 0 && (
                 <DropdownMenu>
-                  <Hint content={t("modGroups.explain")} className="max-w-64">
+                  <Hint content={t("common.more")}>
                     <DropdownMenuTrigger asChild>
                       <Button
-                        size="sm"
+                        size="icon-xs"
                         variant="ghost"
-                        className="h-7 px-2 text-xs"
-                        disabled={isBusy}
+                        aria-label={t("common.more")}
                       >
-                        <FolderTree className="size-3.5" />
-                        {t("modGroups.toGroup")}
+                        <Ellipsis />
                       </Button>
                     </DropdownMenuTrigger>
                   </Hint>
-                  <DropdownMenuContent align="end" className="max-h-72">
-                    {groups.map((group) => (
-                      <DropdownMenuItem
-                        key={group.id}
-                        onSelect={() => moveToGroup(selectedEntries, group.id)}
-                      >
-                        <FolderTree />
-                        <Hint content={group.name} variant="text" truncatedOnly>
-                          <span className="min-w-0 truncate">{group.name}</span>
-                        </Hint>
-                      </DropdownMenuItem>
-                    ))}
-                    <DropdownMenuItem
-                      onSelect={() => createGroupFor(selectedEntries)}
-                    >
-                      <FolderPlus />
-                      {t("modGroups.newGroup")}
-                    </DropdownMenuItem>
-                    {groups.length > 0 && (
-                      <>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem
-                          onSelect={() =>
-                            moveToGroup(selectedEntries, UNGROUPED_ID)
-                          }
-                        >
-                          <X />
-                          {t("modGroups.ungroup")}
-                        </DropdownMenuItem>
-                      </>
-                    )}
+                  <DropdownMenuContent align="end" className="min-w-52">
+                    <ContentMenuItems
+                      menu="dropdown"
+                      sections={selectionActions.more}
+                      onAction={runSelection}
+                    />
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}
-
-              {selectedCheckable.length > 0 && (
-                <Hint content={t("modSets.explain")} className="max-w-64">
+              {selectionActions.remove && (
+                <ActionButton
+                  action={selectionActions.remove}
+                  onAction={runSelection}
+                />
+              )}
+              <Hint content={t("modManager.clearSelection")}>
+                <Button
+                  size="icon-xs"
+                  variant="ghost"
+                  aria-label={t("modManager.clearSelection")}
+                  onClick={() => setSelection(new Set())}
+                >
+                  <X />
+                </Button>
+              </Hint>
+            </StatusLine>
+          ) : bar === "foreign" ? (
+            <StatusLine
+              icon={<FolderInput />}
+              text={t("modManager.foreignFiles", { count: foreignFiles.length })}
+              hint={t("modManager.foreignHint")}
+            >
+              <Hint content={lockedHint}>
+                <Button
+                  size="xs"
+                  variant="ghost"
+                  disabled={isBusy || locked}
+                  onClick={() => void trashForeignFiles()}
+                >
+                  {t("modManager.foreignTrash")}
+                </Button>
+              </Hint>
+              <Hint content={lockedHint}>
+                <Button
+                  size="xs"
+                  variant="outline"
+                  disabled={isBusy || locked}
+                  onClick={() => void addForeignFiles()}
+                >
+                  {t("modManager.foreignAdd")}
+                </Button>
+              </Hint>
+            </StatusLine>
+          ) : bar === "updates" ? (
+            <StatusLine
+              icon={<CircleArrowUp className="text-warning" />}
+              text={t("modManager.availableUpdates", { count: updatableCount })}
+            >
+              {!libraryFacets.includes("update") && (
+                <Button
+                  size="xs"
+                  variant="ghost"
+                  onClick={() => setLibraryFacets(["update"])}
+                >
+                  {t("modManager.updatesShow")}
+                </Button>
+              )}
+              <Hint content={lockedHint}>
+                <Button
+                  size="xs"
+                  variant="outline"
+                  disabled={isBusy || locked}
+                  onClick={() => applyUpdateFor([...updateCheck.updatable])}
+                >
+                  {t("modManager.updateAll")}
+                </Button>
+              </Hint>
+            </StatusLine>
+          ) : bar === "unchecked" ? (
+            <StatusLine
+              icon={<CloudOff />}
+              text={t("modManager.uncheckedUpdates", { count: uncheckedCount })}
+            />
+          ) : bar === "connector" ? (
+            <StatusLine
+              icon={<Plug />}
+              text={t("modManager.connectorHint", {
+                loader: getLoaderInfo(loader).name,
+              })}
+            >
+              <Button
+                size="xs"
+                variant="outline"
+                onClick={() => {
+                  setCatalogLoader(null);
+                  setRawQuery("Sinytra Connector");
+                  setQuery("Sinytra Connector");
+                }}
+              >
+                {t("modManager.connectorFind")}
+              </Button>
+            </StatusLine>
+          ) : bar === "bisect" ? (
+            <StatusLine
+              icon={<SquareSplitHorizontal className="text-info" />}
+              text={t("bisect.locked")}
+            >
+              <Button size="xs" variant="outline" onClick={onOpenBisect}>
+                {t("bisect.continue")}
+              </Button>
+            </StatusLine>
+          ) : bar === "conflicts" ? (
+            <StatusLine
+              icon={<CopyX className="text-warning" />}
+              text={t("modManager.conflict.bar", { count: conflicts })}
+              hint={t("modManager.conflict.barHint")}
+            >
+              {!libraryFacets.includes("duplicate") && (
+                <Button
+                  size="xs"
+                  variant="ghost"
+                  onClick={() => setLibraryFacets(["duplicate"])}
+                >
+                  {t("modManager.duplicatesShow")}
+                </Button>
+              )}
+              <Hint content={lockedHint}>
+                <Button
+                  size="xs"
+                  variant="outline"
+                  disabled={isBusy || locked}
+                  onClick={onKeepOneVersion}
+                >
+                  {t("modManager.conflict.keepOne")}
+                </Button>
+              </Hint>
+            </StatusLine>
+          ) : bar === "duplicates" ? (
+            <StatusLine
+              icon={<Copy className="text-warning" />}
+              text={t("modManager.duplicatesFound", { count: duplicates.groups })}
+              hint={t("modManager.duplicatesHint")}
+            >
+              {!libraryFacets.includes("duplicate") && (
+                <Button
+                  size="xs"
+                  variant="ghost"
+                  onClick={() => setLibraryFacets(["duplicate"])}
+                >
+                  {t("modManager.duplicatesShow")}
+                </Button>
+              )}
+              {duplicates.extra.size > 0 && (
+                <Hint content={lockedHint}>
                   <Button
-                    size="sm"
-                    variant="ghost"
-                    className="h-7 px-2 text-xs"
-                    disabled={isBusy}
-                    onClick={() => saveToSet(selectedCheckable)}
+                    size="xs"
+                    variant="outline"
+                    disabled={isBusy || locked}
+                    onClick={() => {
+                      removeDuplicateRecords(
+                        libraryEntries.filter((entry) =>
+                          duplicates.extra.has(entry.key),
+                        ),
+                      );
+                      if (duplicates.extra.size === duplicates.all.size) {
+                        setLibraryFacets((prev) =>
+                          prev.filter((facet) => facet !== "duplicate"),
+                        );
+                      }
+                    }}
                   >
-                    <Layers className="size-3.5" />
-                    {t("modSets.toSet")}
+                    {t("modManager.duplicatesRemove")}
                   </Button>
                 </Hint>
               )}
-
-              {selectedCheckable.length > 0 && (
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="h-7 px-2 text-xs"
-                  disabled={isBusy}
-                  onClick={() =>
-                    setPinnedFor(selectedCheckable, !selectionAllPinned)
-                  }
-                >
-                  {selectionAllPinned ? (
-                    <PinOff className="size-3.5" />
-                  ) : (
-                    <Pin className="size-3.5" />
-                  )}
-                  {t(
-                    selectionAllPinned ? "modManager.unpin" : "modManager.pin",
-                  )}
-                </Button>
-              )}
-
-              {canToggleType(projectType) && (
-                <>
-                  <Hint content={lockedHint}>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="h-7 px-2 text-xs"
-                      disabled={isBusy || locked}
-                      onClick={() => void setEnabledFor(selectedEntries, true)}
-                    >
-                      <CheckCheck className="size-3.5" />
-                      {t("modManager.enable")}
-                    </Button>
-                  </Hint>
-
-                  <Hint content={lockedHint}>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="h-7 px-2 text-xs"
-                      disabled={isBusy || locked}
-                      onClick={() => void setEnabledFor(selectedEntries, false)}
-                    >
-                      <PowerOff className="size-3.5" />
-                      {t("modManager.disable")}
-                    </Button>
-                  </Hint>
-                </>
-              )}
-
-              {onFindCulprit &&
-                projectType === ProjectType.MOD &&
-                selectedEntries.length >= 2 && (
-                  <Hint content={t("bisect.entry.selectionHint")} className="max-w-64">
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="h-7 px-2 text-xs"
-                      disabled={isBusy}
-                      onClick={() => onFindCulprit(selectedEntries)}
-                    >
-                      <SquareSplitHorizontal className="size-3.5" />
-                      {t("bisect.entry.selection")}
-                    </Button>
-                  </Hint>
-                )}
-
-              <Hint content={lockedHint}>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="h-7 px-2 text-xs text-destructive hover:bg-destructive/15 hover:text-destructive"
-                  disabled={isBusy || locked}
-                  onClick={() => {
-                    removeEntries(selectedEntries);
-                    setSelection(new Set());
-                  }}
-                >
-                  <Trash2 className="size-3.5" />
-                  {t("common.delete")}
-                </Button>
-              </Hint>
-
-              <Hint content={t("common.cancel")}>
-                <Button
-                  size="icon-sm"
-                  variant="ghost"
-                  className="size-7"
-                  aria-label={t("common.cancel")}
-                  onClick={() => setSelection(new Set())}
-                >
-                  <X className="size-3.5" />
-                </Button>
-              </Hint>
-            </div>
-          </div>
-        ) : bar === "foreign" ? (
-          <div className="mb-2.5 flex h-9 items-center gap-2 rounded-lg border border-border bg-surface-2 px-2.5">
-            <FolderInput className="size-4 shrink-0 text-faint" />
-            <Hint content={t("modManager.foreignHint")}>
-              <span className="min-w-0 flex-1 truncate text-xs text-foreground">
-                {t("modManager.foreignFiles", {
-                  count: foreignFiles.length,
-                })}
-              </span>
-            </Hint>
-            <Hint content={lockedHint}>
-              <Button
-                size="sm"
-                variant="ghost"
-                className="h-7 shrink-0 px-2.5 text-xs"
-                disabled={isBusy || locked}
-                onClick={() => void trashForeignFiles()}
-              >
-                {t("modManager.foreignTrash")}
-              </Button>
-            </Hint>
-            <Hint content={lockedHint}>
-              <Button
-                size="sm"
-                variant="secondary"
-                className="h-7 shrink-0 px-2.5 text-xs"
-                disabled={isBusy || locked}
-                onClick={() => void addForeignFiles()}
-              >
-                {t("modManager.foreignAdd")}
-              </Button>
-            </Hint>
-          </div>
-        ) : bar === "updates" ? (
-          <div className="mb-2.5 flex h-9 items-center gap-2 rounded-lg border border-warning/40 bg-surface-2 px-2.5">
-            <CircleArrowUp className="size-4 shrink-0 text-warning" />
-            <Hint
-              content={t("modManager.availableUpdates", {
-                count: updatableCount,
-              })}
-              variant="text"
-              truncatedOnly
-            >
-              <span className="min-w-0 flex-1 truncate text-xs text-foreground">
-                {t("modManager.availableUpdates", { count: updatableCount })}
-              </span>
-            </Hint>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild disabled={isBusy}>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="h-7 shrink-0 gap-1 px-2 text-xs text-muted-foreground"
-                  aria-label={t("modManager.updateChannel.title")}
-                >
-                  {t(`modManager.updateChannel.short.${updateChannel.effective}`)}
-                  <ChevronDown className="size-3.5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-64">
-                <UpdateChannelItems
-                  instanceChannel={updateChannel.instance}
-                  inheritedChannel={updateChannel.inherited}
-                  onChange={updateChannel.onChange}
-                />
-              </DropdownMenuContent>
-            </DropdownMenu>
-            {!libraryFacets.includes("update") && (
-              <Button
-                size="sm"
-                variant="ghost"
-                className="h-7 shrink-0 px-2.5 text-xs"
-                onClick={() => setLibraryFacets(["update"])}
-              >
-                <ListFilter className="size-3.5" />
-                {t("modManager.updatesShow")}
-              </Button>
-            )}
-            <Hint content={lockedHint}>
-              <Button
-                size="sm"
-                variant="secondary"
-                className="h-7 shrink-0 px-2.5 text-xs"
-                disabled={isBusy || locked}
-                onClick={() => applyUpdateFor([...updateCheck.updatable])}
-              >
-                {t("modManager.updateAll")}
-              </Button>
-            </Hint>
-          </div>
-        ) : bar === "unchecked" ? (
-          <div className="mb-2.5 flex h-9 items-center gap-2 rounded-lg border border-border bg-surface-2 px-2.5">
-            <CloudOff className="size-4 shrink-0 text-faint" />
-            <Hint
-              content={t("modManager.uncheckedUpdates", {
-                count: uncheckedCount,
-              })}
-              variant="text"
-              truncatedOnly
-            >
-              <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
-                {t("modManager.uncheckedUpdates", { count: uncheckedCount })}
-              </span>
-            </Hint>
-            <Button
-              size="sm"
-              variant="ghost"
-              className="h-7 shrink-0 px-2.5 text-xs"
-              disabled={isBusy || updateCheck.isChecking}
-              onClick={() => updateCheck.check(true)}
-            >
-              {t("modManager.retryCheck")}
-            </Button>
-          </div>
-        ) : bar === "connector" ? (
-          <div className="mb-2.5 flex h-9 items-center gap-2 rounded-lg border border-border bg-surface-2 px-2.5">
-            <Plug className="size-4 shrink-0 text-faint" />
-            <Hint
-              content={t("modManager.connectorHint", {
-                loader: getLoaderInfo(loader).name,
-              })}
-              variant="text"
-              truncatedOnly
-            >
-              <span className="min-w-0 flex-1 truncate text-xs text-foreground">
-                {t("modManager.connectorHint", {
-                  loader: getLoaderInfo(loader).name,
-                })}
-              </span>
-            </Hint>
-            <Button
-              size="sm"
-              variant="secondary"
-              className="h-7 shrink-0 px-2.5 text-xs"
-              onClick={() => {
-                setCatalogLoader(null);
-                setRawQuery("Sinytra Connector");
-                setQuery("Sinytra Connector");
-              }}
-            >
-              {t("modManager.connectorFind")}
-            </Button>
-          </div>
-        ) : bar === "bisect" ? (
-          <div className="mb-2.5 flex h-9 items-center gap-2 rounded-lg border border-info/40 bg-surface-2 px-2.5">
-            <SquareSplitHorizontal className="size-4 shrink-0 text-info" />
-            <Hint content={t("bisect.locked")} variant="text" truncatedOnly>
-              <span className="min-w-0 flex-1 truncate text-xs text-foreground">
-                {t("bisect.locked")}
-              </span>
-            </Hint>
-            <Button
-              size="sm"
-              variant="secondary"
-              className="h-7 shrink-0 px-2.5 text-xs"
-              onClick={onOpenBisect}
-            >
-              {t("bisect.continue")}
-            </Button>
-          </div>
-        ) : bar === "conflicts" ? (
-          <div className="mb-2.5 flex h-9 items-center gap-2 rounded-lg border border-warning/40 bg-surface-2 px-2.5">
-            <CopyX className="size-4 shrink-0 text-warning" />
-            <Hint content={t("modManager.conflict.barHint")} className="max-w-72">
-              <span className="min-w-0 flex-1 truncate text-xs text-foreground">
-                {t("modManager.conflict.bar", { count: conflicts })}
-              </span>
-            </Hint>
-            {!libraryFacets.includes("duplicate") && (
-              <Button
-                size="sm"
-                variant="ghost"
-                className="h-7 shrink-0 px-2.5 text-xs"
-                onClick={() => setLibraryFacets(["duplicate"])}
-              >
-                {t("modManager.duplicatesShow")}
-              </Button>
-            )}
-            <Hint content={lockedHint}>
-              <Button
-                size="sm"
-                variant="secondary"
-                className="h-7 shrink-0 px-2.5 text-xs"
-                disabled={isBusy || locked}
-                onClick={onKeepOneVersion}
-              >
-                {t("modManager.conflict.keepOne")}
-              </Button>
-            </Hint>
-          </div>
-        ) : bar === "duplicates" ? (
-          <div className="mb-2.5 flex h-9 items-center gap-2 rounded-lg border border-warning/40 bg-surface-2 px-2.5">
-            <Copy className="size-4 shrink-0 text-warning" />
-            <Hint content={t("modManager.duplicatesHint")}>
-              <span className="min-w-0 flex-1 truncate text-xs text-foreground">
-                {t("modManager.duplicatesFound", {
-                  count: duplicates.groups,
-                })}
-              </span>
-            </Hint>
-            {!libraryFacets.includes("duplicate") && (
-              <Button
-                size="sm"
-                variant="ghost"
-                className="h-7 shrink-0 px-2.5 text-xs"
-                onClick={() => setLibraryFacets(["duplicate"])}
-              >
-                {t("modManager.duplicatesShow")}
-              </Button>
-            )}
-            {duplicates.extra.size > 0 && (
-              <Hint content={lockedHint}>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  className="h-7 shrink-0 px-2.5 text-xs"
-                  disabled={isBusy || locked}
-                  onClick={() => {
-                    removeDuplicateRecords(
-                      libraryEntries.filter((entry) =>
-                        duplicates.extra.has(entry.key),
-                      ),
-                    );
-                    if (duplicates.extra.size === duplicates.all.size) {
-                      setLibraryFacets((prev) =>
-                        prev.filter((facet) => facet !== "duplicate"),
-                      );
-                    }
-                  }}
-                >
-                  {t("modManager.duplicatesRemove")}
-                </Button>
-              </Hint>
-            )}
-          </div>
-        ) : null}
+            </StatusLine>
+          ) : null}
+        </div>
       </Collapse>
     </>
   );

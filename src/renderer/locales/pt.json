@@ -786,7 +786,6 @@
   },
   "modManager": {
     "title": "Gerenciador de mods",
-    "sort": "Ordenar",
     "filter": "Filtrar",
     "library": "Biblioteca",
     "versionsTab": "Versões",
@@ -851,18 +850,14 @@
     "trashCleared": "Excluídos de vez: {{count}}",
     "trashClearFailed": "Alguns arquivos não puderam ser excluídos — o jogo ainda pode estar com eles abertos",
     "trashHide": "Ocultar",
-    "trashHideHint": "Oculta esta barra até que algo mais seja excluído. Os arquivos continuam na lixeira.",
     "trashReasons": {
       "updated": "Substituído por uma atualização",
       "removed": "Removido da instância",
       "foreign": "Não adicionado pelo launcher"
     },
     "detailResize": "Largura do painel",
-    "detailResizeHint": "Arraste para redimensionar. Clique duas vezes para redefinir.",
     "pin": "Fixar versão",
     "unpin": "Desafixar",
-    "pinHint": "“Atualizar tudo” vai deixar este mod de lado. Você ainda pode instalar uma versão manualmente.",
-    "unpinHint": "O mod volta a ser atualizado junto com os outros.",
     "pinned": "Versão fixada — “Atualizar tudo” a deixa de lado",
     "pinnedWithUpdate": "Versão fixada. Atualização disponível: {{version}}",
     "pinnedDone": "Versões fixadas: {{count}}",
@@ -891,7 +886,6 @@
       "Updated": "Atualizações"
     },
     "goToWebsite": "Ir para o site",
-    "availableUpdate": "Atualização disponível",
     "checkUpdates": "Procurar atualizações",
     "updateAll": "Atualizar tudo",
     "installed": "Instalado",
@@ -929,7 +923,6 @@
     "uncheckedUpdates_other": "{{count}} mods não puderam ser verificados",
     "notChecked": "A verificação de atualização deste mod falhou",
     "notInCatalog": "Não encontrado no CurseForge nem no Modrinth: a origem deste arquivo é desconhecida",
-    "retryCheck": "Verificar de novo",
     "sides": {
       "client": "Cliente",
       "server": "Servidor",
@@ -1036,7 +1029,6 @@
     "foreignTrash": "Mover para a lixeira",
     "foreignTrashed": "Movidos para excluídos recentemente: {{count}}",
     "foreignTrashFailed": "Alguns arquivos não puderam ser movidos",
-    "duplicateBadge": "Duplicado",
     "duplicateHint": "Este mod já está na instância em outra entrada — do CurseForge, do Modrinth ou o mesmo arquivo. Esta cópia está sobrando.",
     "duplicateReviewHint": "Este mod está instalado do CurseForge e do Modrinth como arquivos diferentes — os dois seriam carregados no jogo. Mantenha uma cópia e exclua a outra.",
     "duplicatesFound_one": "{{count}} mod está instalado duas vezes",
@@ -1046,7 +1038,6 @@
     "duplicatesShow": "Mostrar",
     "duplicatesRemove": "Remover cópias extras",
     "identifyAction": "Encontrar mods locais no CurseForge e no Modrinth",
-    "identifySearching": "Procurando no CurseForge e no Modrinth…",
     "identifyTitle": "Encontrados nos sites",
     "identifyHint": "Os mods vinculados passam a receber atualizações. Nada é baixado de novo — os arquivos já correspondem.",
     "identifyFound": "{{found}} de {{total}}",
@@ -1123,7 +1114,6 @@
       "mixed_many": "{{count}} itens",
       "mixed_other": "{{count}} itens"
     },
-    "updatesMenu": "Atualizações",
     "updateChannel": {
       "title": "Quais versões oferecer",
       "inherit": "Como nas configurações do launcher ({{channel}})",
@@ -1163,7 +1153,6 @@
     "disabledWithDependencies": "Dependências que nada mais usa também foram desativadas: {{names}}",
     "relations": {
       "tab": "Relações",
-      "hint": "Nesta instância, pela página do mod no catálogo e pelo próprio arquivo.",
       "requires": "Precisa de",
       "requiredBy": "Necessário para",
       "optional": "Funciona com (opcional)",
@@ -1185,7 +1174,6 @@
       "apply_many": "Remover {{count}} cópias",
       "apply_other": "Remover {{count}} cópias",
       "rowHint": "A pasta mods tem várias versões deste mod — o jogo vai travar ou carregar a errada",
-      "badge": "Várias versões",
       "bar_one": "{{count}} mod está na pasta em várias versões",
       "bar_many": "{{count}} mods estão na pasta em várias versões",
       "bar_other": "{{count}} mods estão na pasta em várias versões",
@@ -1212,7 +1200,8 @@
     "overviewTab": "Visão geral",
     "disabledState": "Desativado",
     "findCulprit": "Encontrar o culpado",
-    "showFile": "Mostrar na pasta"
+    "showFile": "Mostrar na pasta",
+    "catalog": "Catálogo"
   },
   "nav": {
     "play": "Jogar"
@@ -2984,7 +2973,6 @@
       "unchecked": "Não foi possível verificar — não serão adicionados",
       "localMod": "Mods locais — não serão adicionados"
     },
-    "explain": "Um conjunto é uma lista salva de mods do Modrinth e do CurseForge. Você pode adicioná-lo a qualquer instância.",
     "importCollection": "Importar coleção do Modrinth…",
     "importTitle": "Importar coleção do Modrinth",
     "importDescription": "A coleção vira um conjunto de mods: adicione-o a qualquer instância e as versões serão escolhidas para ela.",

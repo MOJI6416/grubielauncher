@@ -785,7 +785,6 @@
   },
   "modManager": {
     "title": "Mod yöneticisi",
-    "sort": "Sırala",
     "filter": "Filtre",
     "library": "Kütüphane",
     "versionsTab": "Sürümler",
@@ -849,18 +848,14 @@
     "trashCleared": "Kalıcı olarak silindi: {{count}}",
     "trashClearFailed": "Bazı dosyalar silinemedi — oyun onları hâlâ açık tutuyor olabilir",
     "trashHide": "Gizle",
-    "trashHideHint": "Başka bir şey silinene kadar bu çubuğu gizler. Dosyalar çöp kutusunda kalır.",
     "trashReasons": {
       "updated": "Güncellemeyle değiştirildi",
       "removed": "Kurulumdan kaldırıldı",
       "foreign": "Başlatıcı tarafından eklenmedi"
     },
     "detailResize": "Panel genişliği",
-    "detailResizeHint": "Boyutlandırmak için sürükleyin. Sıfırlamak için çift tıklayın.",
     "pin": "Sürümü sabitle",
     "unpin": "Sabitlemeyi kaldır",
-    "pinHint": "“Tümünü güncelle” bu moda dokunmaz. Yine de bir sürümü elle kurabilirsiniz.",
-    "unpinHint": "Mod yeniden diğerleriyle birlikte güncellenecek.",
     "pinned": "Sürüm sabitlendi — “Tümünü güncelle” ona dokunmaz",
     "pinnedWithUpdate": "Sürüm sabitlendi. Güncelleme var: {{version}}",
     "pinnedDone": "Sabitlenen sürüm: {{count}}",
@@ -889,7 +884,6 @@
       "Updated": "Güncellemeler"
     },
     "goToWebsite": "Web sitesine git",
-    "availableUpdate": "Güncelleme var",
     "checkUpdates": "Güncellemeleri denetle",
     "updateAll": "Tümünü güncelle",
     "installed": "Kurulu",
@@ -924,7 +918,6 @@
     "uncheckedUpdates_other": "{{count}} mod denetlenemedi",
     "notChecked": "Bu mod için güncelleme denetimi başarısız oldu",
     "notInCatalog": "CurseForge’da ve Modrinth’te bulunamadı: bu dosyanın kaynağı bilinmiyor",
-    "retryCheck": "Yeniden denetle",
     "sides": {
       "client": "İstemci",
       "server": "Sunucu",
@@ -1030,7 +1023,6 @@
     "foreignTrash": "Çöp kutusuna taşı",
     "foreignTrashed": "Son silinenlere taşındı: {{count}}",
     "foreignTrashFailed": "Bazı dosyalar taşınamadı",
-    "duplicateBadge": "Kopya",
     "duplicateHint": "Bu mod kurulumda zaten başka bir kayıtla var — CurseForge’dan, Modrinth’ten veya aynı dosyadan. Bu kopya fazladan.",
     "duplicateReviewHint": "Bu mod hem CurseForge’dan hem Modrinth’ten farklı dosyalar olarak kurulu — ikisi de oyunda yüklenir. Bir kopyayı tutup diğerini silin.",
     "duplicatesFound_one": "{{count}} mod iki kez kurulu",
@@ -1039,7 +1031,6 @@
     "duplicatesShow": "Göster",
     "duplicatesRemove": "Fazla kopyaları kaldır",
     "identifyAction": "Yerel modları CurseForge ve Modrinth’te bul",
-    "identifySearching": "CurseForge ve Modrinth’te aranıyor…",
     "identifyTitle": "Sitelerde bulundu",
     "identifyHint": "Bağlanan modlar güncelleme almaya başlar. Hiçbir şey yeniden indirilmez — dosyalar zaten eşleşiyor.",
     "identifyFound": "{{found}} / {{total}}",
@@ -1109,7 +1100,6 @@
       "mixed_one": "{{count}} öğe",
       "mixed_other": "{{count}} öğe"
     },
-    "updatesMenu": "Güncellemeler",
     "updateChannel": {
       "title": "Hangi sürümler önerilsin",
       "inherit": "Başlatıcı ayarlarındaki gibi ({{channel}})",
@@ -1149,7 +1139,6 @@
     "disabledWithDependencies": "Başka hiçbir şeyin kullanmadığı bağımlılıklar da devre dışı bırakıldı: {{names}}",
     "relations": {
       "tab": "İlişkiler",
-      "hint": "Bu kurulumda, modun katalog sayfasına ve dosyasına göre.",
       "requires": "Gerektirir",
       "requiredBy": "Gerektirenler",
       "optional": "Birlikte çalışır (isteğe bağlı)",
@@ -1170,7 +1159,6 @@
       "apply_one": "{{count}} kopyayı kaldır",
       "apply_other": "{{count}} kopyayı kaldır",
       "rowHint": "mods klasöründe bu modun birkaç sürümü var — oyun çöker ya da yanlış olanı yükler",
-      "badge": "Birkaç sürüm",
       "bar_one": "{{count}} mod klasörde birkaç sürüm hâlinde duruyor",
       "bar_other": "{{count}} mod klasörde birkaç sürüm hâlinde duruyor",
       "barHint": "Aynı mod farklı dosyalarda — oyun çöker ya da yanlış sürümü yükler",
@@ -1195,7 +1183,8 @@
     "overviewTab": "Genel bakış",
     "disabledState": "Devre dışı",
     "findCulprit": "Suçluyu bul",
-    "showFile": "Klasörde göster"
+    "showFile": "Klasörde göster",
+    "catalog": "Katalog"
   },
   "nav": {
     "play": "Oyna"
@@ -2959,7 +2948,6 @@
       "unchecked": "Kontrol edilemedi — eklenmeyecek",
       "localMod": "Yerel modlar — eklenmeyecek"
     },
-    "explain": "Set, Modrinth ve CurseForge modlarının kayıtlı bir listesidir. Herhangi bir kuruluma ekleyebilirsiniz.",
     "importCollection": "Modrinth koleksiyonunu içe aktar…",
     "importTitle": "Modrinth koleksiyonunu içe aktar",
     "importDescription": "Koleksiyon bir mod setine dönüşür: herhangi bir kuruluma ekleyin, sürümler ona göre seçilir.",

@@ -785,7 +785,6 @@
   },
   "modManager": {
     "title": "Mod Manager",
-    "sort": "Sort",
     "filter": "Filter",
     "library": "Library",
     "versionsTab": "Versions",
@@ -849,18 +848,14 @@
     "trashCleared": "Deleted permanently: {{count}}",
     "trashClearFailed": "Some files couldn't be deleted — the game may still have them open",
     "trashHide": "Hide",
-    "trashHideHint": "Hide this bar until something else is deleted. The files stay in the trash.",
     "trashReasons": {
       "updated": "Replaced by an update",
       "removed": "Removed from the instance",
       "foreign": "Not added by the launcher"
     },
     "detailResize": "Panel width",
-    "detailResizeHint": "Drag to resize. Double-click to reset.",
     "pin": "Pin version",
     "unpin": "Unpin",
-    "pinHint": "“Update all” will leave this mod alone. You can still install a version by hand.",
-    "unpinHint": "The mod will be updated together with the rest again.",
     "pinned": "Version pinned — “Update all” leaves it alone",
     "pinnedWithUpdate": "Version pinned. Update available: {{version}}",
     "pinnedDone": "Version pinned: {{count}}",
@@ -889,7 +884,6 @@
       "Updated": "Updates"
     },
     "goToWebsite": "Go to website",
-    "availableUpdate": "Update available",
     "checkUpdates": "Check for updates",
     "updateAll": "Update all",
     "installed": "Installed",
@@ -924,7 +918,6 @@
     "uncheckedUpdates_other": "{{count}} mods could not be checked",
     "notChecked": "Update check failed for this mod",
     "notInCatalog": "Not found on CurseForge or Modrinth: where this file comes from is unknown",
-    "retryCheck": "Check again",
     "sides": {
       "client": "Client",
       "server": "Server",
@@ -1030,7 +1023,6 @@
     "foreignTrash": "Move to trash",
     "foreignTrashed": "Moved to recently deleted: {{count}}",
     "foreignTrashFailed": "Some files could not be moved",
-    "duplicateBadge": "Duplicate",
     "duplicateHint": "This mod is already in the instance under another entry — from CurseForge, Modrinth or the same file. This copy is extra.",
     "duplicateReviewHint": "This mod is installed from both CurseForge and Modrinth as different files — both would load in the game. Keep one copy and delete the other.",
     "duplicatesFound_one": "{{count}} mod is installed twice",
@@ -1039,7 +1031,6 @@
     "duplicatesShow": "Show",
     "duplicatesRemove": "Remove extra copies",
     "identifyAction": "Find local mods on CurseForge and Modrinth",
-    "identifySearching": "Looking them up on CurseForge and Modrinth…",
     "identifyTitle": "Found on the sites",
     "identifyHint": "Linked mods start getting updates. Nothing is downloaded again — the files already match.",
     "identifyFound": "{{found}} of {{total}}",
@@ -1109,7 +1100,6 @@
       "mixed_one": "{{count}} item",
       "mixed_other": "{{count}} items"
     },
-    "updatesMenu": "Updates",
     "updateChannel": {
       "title": "Which versions to offer",
       "inherit": "As in launcher settings ({{channel}})",
@@ -1149,7 +1139,6 @@
     "disabledWithDependencies": "Dependencies nothing else uses were turned off too: {{names}}",
     "relations": {
       "tab": "Links",
-      "hint": "In this instance, from the mod’s catalog page and its own file.",
       "requires": "Needs",
       "requiredBy": "Needed by",
       "optional": "Works with (optional)",
@@ -1170,7 +1159,6 @@
       "apply_one": "Remove {{count}} copy",
       "apply_other": "Remove {{count}} copies",
       "rowHint": "The mods folder holds several versions of this mod — the game will crash or load the wrong one",
-      "badge": "Several versions",
       "bar_one": "{{count}} mod is in the folder in several versions",
       "bar_other": "{{count}} mods are in the folder in several versions",
       "barHint": "The same mod in different files — the game will crash or load the wrong version",
@@ -1195,7 +1183,8 @@
     "overviewTab": "Overview",
     "disabledState": "Disabled",
     "findCulprit": "Find the culprit",
-    "showFile": "Show in folder"
+    "showFile": "Show in folder",
+    "catalog": "Catalog"
   },
   "nav": {
     "play": "Play"
@@ -2959,7 +2948,6 @@
       "unchecked": "Could not be checked — will not be added",
       "localMod": "Local mods — will not be added"
     },
-    "explain": "A set is a saved list of Modrinth and CurseForge mods. You can add it to any instance.",
     "importCollection": "Import a Modrinth collection…",
     "importTitle": "Import a Modrinth collection",
     "importDescription": "The collection becomes a mod set: add it to any instance, versions are picked for it.",

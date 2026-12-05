@@ -160,6 +160,7 @@ import { ROW_HEIGHT, type ContentRowActions } from "./ContentRow";
 import {
   type ContentActionContext,
   detailContentActions,
+  installedContentActions,
   rowContentActions,
 } from "./contentActions";
 import { GROUP_HEADER_HEIGHT, type GroupHeaderActions } from "./GroupHeader";
@@ -723,10 +724,9 @@ export function ContentManager({
     () => ({
       instance: instanceChannel,
       inherited: inheritedChannel,
-      effective: effectiveChannel,
       onChange: changeUpdateChannel,
     }),
-    [changeUpdateChannel, effectiveChannel, inheritedChannel, instanceChannel],
+    [changeUpdateChannel, inheritedChannel, instanceChannel],
   );
 
   const updateCheck = useUpdateCheck({
@@ -2636,16 +2636,6 @@ export function ContentManager({
     () => rows.filter((entry) => selection.has(entry.key)),
     [rows, selection],
   );
-  const selectedCheckable = useMemo(
-    () =>
-      selectedEntries.filter(
-        (entry) => entry.installed && isCheckableProject(entry.installed),
-      ),
-    [selectedEntries],
-  );
-  const selectionAllPinned =
-    selectedCheckable.length > 0 &&
-    selectedCheckable.every((entry) => entry.installed?.pinned === true);
 
   const [setsDialog, setSetsDialog] = useState<ModSetsDialogMode | null>(null);
   const setsTarget =
@@ -2952,7 +2942,15 @@ export function ContentManager({
       onCreateGroup: createGroupFor,
       onSaveToSet: saveToSet,
       onFindCulprit: openBisect,
-      onDelete: (entries) => void removeEntries(entries),
+      onDelete: (entries) => {
+        void removeEntries(entries);
+        setSelection((prev) => {
+          if (!entries.some((entry) => prev.has(entry.key))) return prev;
+          const next = new Set(prev);
+          for (const entry of entries) next.delete(entry.key);
+          return next;
+        });
+      },
       onRestore: restoreEntry,
       onInstall: (entry) => void installProject(entry),
       onOpenPage: (entry) => {
@@ -3023,6 +3021,11 @@ export function ContentManager({
       },
     ) => detailContentActions(actionContext, entry, extra),
     [actionContext],
+  );
+
+  const selectionActions = useMemo(
+    () => installedContentActions(actionContext, selectedEntries),
+    [actionContext, selectedEntries],
   );
 
   const rowActions = useMemo<ContentRowActions>(
@@ -3511,6 +3514,7 @@ export function ContentManager({
         <ContentToolbar
           browseLoader={browseLoader}
           canBrowse={canBrowse}
+          browseScope={browseScope}
           canEdit={canEdit}
           catalogFilters={catalogFilters}
           catalogProvider={catalogProvider}
@@ -3575,7 +3579,6 @@ export function ContentManager({
           duplicates={duplicates}
           conflicts={modIdConflicts.conflicts.length}
           onKeepOneVersion={() => setIsConflictDialogOpen(true)}
-          onFindCulprit={canFindCulprit ? openBisect : undefined}
           onOpenBisect={() => openBisect()}
           filterChips={filterChips}
           foreignFiles={foreignFiles}
@@ -3584,23 +3587,13 @@ export function ContentManager({
           libraryEntries={libraryEntries}
           libraryFacets={libraryFacets}
           loader={loader}
-          projectType={projectType}
           removeDuplicateRecords={removeDuplicateRecords}
-          removeEntries={removeEntries}
           removeFilterChip={removeFilterChip}
-          saveToSet={saveToSet}
-          canGroup={canGroup}
-          groups={modGroups.groups.groups}
-          moveToGroup={moveToGroup}
-          createGroupFor={createGroupFor}
-          selectedCheckable={selectedCheckable}
-          selectedEntries={selectedEntries}
           selection={selection}
-          selectionAllPinned={selectionAllPinned}
+          selectionActions={selectionActions}
+          onMenuAction={onMenuAction}
           setCatalogLoader={setCatalogLoader}
-          setEnabledFor={setEnabledFor}
           setLibraryFacets={setLibraryFacets}
-          setPinnedFor={setPinnedFor}
           setQuery={setQuery}
           setRawQuery={setRawQuery}
           setSelection={setSelection}
@@ -3609,7 +3602,6 @@ export function ContentManager({
           uncheckedCount={uncheckedCount}
           updatableCount={updatableCount}
           updateCheck={updateCheck}
-          updateChannel={updateChannelControl}
         />
 
         <ContentListPane
