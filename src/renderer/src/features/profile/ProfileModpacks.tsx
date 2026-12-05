@@ -280,17 +280,22 @@ function UnpublishedPanel({
   const account = useAtomValue(accountAtom);
   const versions = useAtomValue(versionsAtom);
 
-  const candidates = useMemo(() => {
-    const shared = publishedShareCodes(published);
-
-    return versions
-      .filter((version) =>
+  const own = useMemo(
+    () =>
+      versions.filter((version) =>
         isOwner(
           version.version.owner,
           account ?? undefined,
           version.version.ownerId,
         ),
-      )
+      ),
+    [versions, account],
+  );
+
+  const candidates = useMemo(() => {
+    const shared = publishedShareCodes(published);
+
+    return own
       .filter((version) => {
         const code = version.version.shareCode;
         return !code || !shared.has(code);
@@ -301,13 +306,15 @@ function UnpublishedPanel({
         loader: version.version.loader?.name ?? "vanilla",
         mc: version.version.version?.id ?? "",
       }));
-  }, [published, versions, account]);
+  }, [published, own]);
 
   const emptyText = !isKnown
     ? t("ownModpacks.notPublishedUnknown")
     : versions.length === 0
       ? t("ownModpacks.notPublishedNoInstances")
-      : t("ownModpacks.notPublishedEmpty");
+      : own.length === 0
+        ? t("ownModpacks.notPublishedNoOwn")
+        : t("ownModpacks.notPublishedEmpty");
 
   return (
     <Panel
