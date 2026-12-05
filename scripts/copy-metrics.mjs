@@ -94,8 +94,14 @@ export function isExplanatoryKey(key) {
     );
 }
 
+const FORMAT_SPEC = /\{\{\s*([^,}]+?)\s*,[^}]*\}\}/g;
+
+export function visibleText(text) {
+  return text.replace(FORMAT_SPEC, "{{$1}}");
+}
+
 export function isLong(text) {
-  return text.length > LONG_LIMIT;
+  return visibleText(text).length > LONG_LIMIT;
 }
 
 export function isMultiSentence(text) {
@@ -116,7 +122,7 @@ export function measureEntry({ key, value }) {
     key,
     value,
     section: sectionOf(key),
-    chars: value.length,
+    chars: visibleText(value).length,
     explanatory: isExplanatoryKey(key),
     long: isLong(value),
     multiSentence: isMultiSentence(value),
