@@ -486,7 +486,6 @@
     "muteSaveError": "Failed to save the notification setting",
     "enableNotifications": "Enable notifications",
     "disableNotifications": "Disable notifications",
-    "deleteAlert": "{{nickname}} disappears from your friends list, and you from theirs.",
     "noFriends": "No friends",
     "requestSent": "Request sent",
     "requestQueued": "No connection to the Grubie server — we will send the request once it is back",
@@ -569,8 +568,6 @@
     "inviteSent": "Invite sent",
     "inviteNotifiedTelegram": "Your friend is away — we pinged them on Telegram.",
     "openSharePanel": "Open access",
-    "shareBuildTitle": "Share an instance",
-    "noPublishedBuilds": "Publish an instance first, then you can send it in chat.",
     "friendBuildNotPublished": "Your friend's instance is not published, so the launcher cannot prepare the same game files.",
     "friendNoJoinTarget": "Your friend is in game, but not on a server and has not opened a world for friends.",
     "gameInviteTitle": "Game invite",
@@ -645,7 +642,6 @@
     "sortName": "By name",
     "lastSeen": "Offline · {{value}}",
     "nothingFound": "Nobody found",
-    "nothingFoundHint": "Try another name or clear the filter.",
     "noFriendsHint": "Add a friend by code — you will see who is online and what they play.",
     "listLoadError": "Could not load your friends list",
     "noRequestsHint": "Incoming and sent requests, as well as group invites, will show up here.",
@@ -678,8 +674,6 @@
     "deleteAction": "Remove from friends",
     "acceptRequest": "Accept request",
     "declineRequest": "Decline request",
-    "chatAttachModpackHint": "The modpack goes into the chat as a card — friends install it in one click.",
-    "chatGroupInviteHint": "The invite goes into the chat with the group code.",
     "chatSticker": "Sticker",
     "chatImageTooLarge": "Skipped images larger than 16 MB: {{count}}",
     "chatImagesLimit": "You can attach up to {{count}} images at once",
@@ -724,7 +718,6 @@
       "wantsToBeFriend": "Minecraft friend request",
       "requestSent": "Minecraft request sent",
       "incoming": "Microsoft requests",
-      "outgoing": "Sent to Microsoft",
       "addHint": "The request goes through Microsoft: your friend sees it in Minecraft 26.2 or later, or in their own launcher.",
       "namePlaceholder": "Minecraft name",
       "sent": "Request sent to {{name}}",
@@ -772,8 +765,6 @@
       "places": "Where friends play",
       "voice": "Voice rooms",
       "requests": "New requests",
-      "allRequests": "All requests ({{value}})",
-      "openRequests": "All requests",
       "quietTitle": "All quiet",
       "quietHint": "Servers your friends play on, group voice rooms and new requests will show up here.",
       "ready": "“{{name}}” is already installed",
@@ -1611,7 +1602,6 @@
       "clear": "Remove the modpack"
     },
     "overview": {
-      "quietTitle": "Nobody in voice yet",
       "noGroupsHint": "A group has its own chat and voice room. Create one or join by code on the left."
     }
   },
@@ -3363,7 +3353,6 @@
     "catalogPublicBanned": "Publishing to the catalog is restricted by an administrator. You can still share the link.",
     "downloadedOtherFilesHint": "This instance has downloaded mods or a modpack, which often come with already configured config files — open the additional files selector and pick all directory files so they get published too.",
     "panel": {
-      "close": "Collapse panel",
       "start": "Open access",
       "starting": "Opening access…",
       "stop": "Close access",
@@ -3433,7 +3422,6 @@
         "closeAndReopen": "Close access and open it again."
       },
       "howTo": {
-        "title": "How to open a world",
         "one": "Enter the world you want to share.",
         "two": "Press Esc and choose «Open to LAN».",
         "three": "Press «Start LAN World» — the launcher picks it up."
@@ -3450,7 +3438,6 @@
         "publicShort": "Public"
       },
       "address": {
-        "title": "Shared world",
         "friends": "Friends join from the launcher — no address to type.",
         "copy": "Copy address",
         "reveal": "Show address",
@@ -3507,7 +3494,13 @@
       "target": {
         "server": "Server of “{{name}}”",
         "allowlistOn": "The server allowlist is on: a friend gets in only if their name is on it (Players tab)."
-      }
+      },
+      "otherAccount": {
+        "title": "Another account is sharing the world",
+        "description": "Switch to the account that opened access."
+      },
+      "stopTitle": "Close access to the world?",
+      "stopText": "Guests will be dropped from the world right away."
     },
     "publish": {
       "filesTitle": "Additional files",

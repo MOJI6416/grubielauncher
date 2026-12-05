@@ -486,7 +486,6 @@
     "muteSaveError": "Bildirim ayarı kaydedilemedi",
     "enableNotifications": "Bildirimleri aç",
     "disableNotifications": "Bildirimleri kapat",
-    "deleteAlert": "{{nickname}} arkadaş listenizden, siz de onun listesinden kaldırılırsınız.",
     "noFriends": "Arkadaş yok",
     "requestSent": "İstek gönderildi",
     "requestQueued": "Grubie sunucusuyla bağlantı yok — bağlantı geri gelince isteği göndereceğiz",
@@ -569,8 +568,6 @@
     "inviteSent": "Davet gönderildi",
     "inviteNotifiedTelegram": "Arkadaşınız uzakta — ona Telegram’dan haber verdik.",
     "openSharePanel": "Erişimi aç",
-    "shareBuildTitle": "Kurulum paylaş",
-    "noPublishedBuilds": "Önce bir kurulum yayımlayın, sonra onu sohbette gönderebilirsiniz.",
     "friendBuildNotPublished": "Arkadaşınızın kurulumu yayımlanmamış, bu yüzden başlatıcı aynı oyun dosyalarını hazırlayamıyor.",
     "friendNoJoinTarget": "Arkadaşınız oyunda, ancak bir sunucuda değil ve arkadaşlar için bir dünya açmadı.",
     "gameInviteTitle": "Oyun daveti",
@@ -645,7 +642,6 @@
     "sortName": "Ada göre",
     "lastSeen": "Çevrim dışı · {{value}}",
     "nothingFound": "Kimse bulunamadı",
-    "nothingFoundHint": "Başka bir ad deneyin veya filtreyi temizleyin.",
     "noFriendsHint": "Kodla bir arkadaş ekleyin — kimin çevrim içi olduğunu ve ne oynadığını göreceksiniz.",
     "listLoadError": "Arkadaş listeniz yüklenemedi",
     "noRequestsHint": "Gelen ve gönderilen istekler ile grup davetleri burada görünecek.",
@@ -678,8 +674,6 @@
     "deleteAction": "Arkadaşlardan çıkar",
     "acceptRequest": "İsteği kabul et",
     "declineRequest": "İsteği reddet",
-    "chatAttachModpackHint": "Mod paketi sohbete kart olarak gider — arkadaşlarınız tek tıkla kurar.",
-    "chatGroupInviteHint": "Davet, grup koduyla birlikte sohbete gider.",
     "chatSticker": "Çıkartma",
     "chatImageTooLarge": "16 MB’tan büyük olduğu için atlanan görsel: {{count}}",
     "chatImagesLimit": "Tek seferde en fazla {{count}} görsel ekleyebilirsiniz",
@@ -724,7 +718,6 @@
       "wantsToBeFriend": "Minecraft arkadaşlık isteği",
       "requestSent": "Minecraft isteği gönderildi",
       "incoming": "Microsoft istekleri",
-      "outgoing": "Microsoft'a gönderilenler",
       "addHint": "İstek Microsoft üzerinden gider: arkadaşın onu Minecraft 26.2 veya üstünde ya da kendi başlatıcısında görür.",
       "namePlaceholder": "Minecraft adı",
       "sent": "{{name}} kişisine istek gönderildi",
@@ -772,8 +765,6 @@
       "places": "Arkadaşların oynadığı yerler",
       "voice": "Ses odaları",
       "requests": "Yeni istekler",
-      "allRequests": "Tüm istekler ({{value}})",
-      "openRequests": "Tüm istekler",
       "quietTitle": "Şimdilik sessiz",
       "quietHint": "Arkadaşlarınızın oynadığı sunucular, grupların ses odaları ve yeni istekler burada görünecek.",
       "ready": "“{{name}}” zaten kurulu",
@@ -1611,7 +1602,6 @@
       "clear": "Mod paketini kaldır"
     },
     "overview": {
-      "quietTitle": "Seste henüz kimse yok",
       "noGroupsHint": "Grubun kendi sohbeti ve ses odası var. Soldan bir grup oluşturun veya kodla katılın."
     }
   },
@@ -3363,7 +3353,6 @@
     "catalogPublicBanned": "Kataloğa yayımlama bir yönetici tarafından kısıtlandı. Bağlantıyı yine de paylaşabilirsiniz.",
     "downloadedOtherFilesHint": "Bu kurulumda indirilmiş modlar veya bir mod paketi var; bunlar genellikle önceden yapılandırılmış dosyalarla gelir — ek dosyalar seçicisini açın ve onların da yayımlanması için tüm klasör dosyalarını seçin.",
     "panel": {
-      "close": "Paneli daralt",
       "start": "Erişimi aç",
       "starting": "Erişim açılıyor…",
       "stop": "Erişimi kapat",
@@ -3433,7 +3422,6 @@
         "closeAndReopen": "Erişimi kapatıp yeniden açın."
       },
       "howTo": {
-        "title": "Bir dünya nasıl açılır",
         "one": "Paylaşmak istediğiniz dünyaya girin.",
         "two": "Esc’ye basın ve «Yerel Ağda Paylaş»ı seçin.",
         "three": "«Yerel Ağ Dünyası Başlat»a basın — başlatıcı onu algılar."
@@ -3450,7 +3438,6 @@
         "publicShort": "Herkese açık"
       },
       "address": {
-        "title": "Ortak dünya",
         "friends": "Arkadaşlar başlatıcıdan katılır — adres yazmaya gerek yok.",
         "copy": "Adresi kopyala",
         "reveal": "Adresi göster",
@@ -3507,7 +3494,13 @@
       "target": {
         "server": "“{{name}}” sunucusu",
         "allowlistOn": "Sunucuda izin listesi açık: arkadaşınız yalnızca adı listedeyse girebilir (Oyuncular sekmesi)."
-      }
+      },
+      "otherAccount": {
+        "title": "Dünyayı başka bir hesap paylaşıyor",
+        "description": "Erişimi açan hesaba geç."
+      },
+      "stopTitle": "Dünyaya erişim kapatılsın mı?",
+      "stopText": "Misafirler dünyadan hemen çıkarılır."
     },
     "publish": {
       "filesTitle": "Ek dosyalar",

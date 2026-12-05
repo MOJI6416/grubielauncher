@@ -4,9 +4,7 @@ import {
   Copy,
   Headphones,
   PhoneCall,
-  Play,
   Send,
-  Shirt,
   User,
   UserMinus,
   Volume,
@@ -22,16 +20,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { formatDate } from "@renderer/utilities/date";
 import type { FriendEntry } from "./friendsList";
-import { canJoinFriend } from "./presence";
 import { isDmRoomWith } from "./voiceRoom";
 
 export interface FriendMenuActions {
-  onJoin: (friendId: string) => void;
   onInvite: (friendId: string) => void;
   onStartCall: (friendId: string) => void;
   onInviteToVoice?: (friendId: string) => void;
   onViewProfile: (friendId: string) => void;
-  onViewSkin: (friendId: string) => void;
   onToggleMute: (friendId: string) => void;
   onCopyNickname: (friendId: string) => void;
   onRemove: (friendId: string) => void;
@@ -40,7 +35,6 @@ export interface FriendMenuActions {
 export function FriendMenuItems({
   menu,
   entry,
-  isGameRunning,
   isCallBusy,
   ownUserId,
   voiceRoomId,
@@ -49,7 +43,6 @@ export function FriendMenuItems({
 }: {
   menu: "dropdown" | "context";
   entry: FriendEntry;
-  isGameRunning: boolean;
   isCallBusy: boolean;
   ownUserId?: string;
   voiceRoomId?: string;
@@ -61,10 +54,6 @@ export function FriendMenuItems({
     menu === "context" ? ContextMenuSeparator : DropdownMenuSeparator;
   const { friend, presence, isMuted } = entry;
   const id = friend.user._id;
-  const canJoin = canJoinFriend(presence, isGameRunning);
-  const canViewSkin = !(
-    friend.user.platform === "microsoft" && !friend.user.uuid
-  );
   const isCallDisabled = isCallBusy || isDmRoomWith(voiceRoomId, ownUserId, id);
   const lastSeen = presence.lastActiveAt
     ? formatDate(new Date(presence.lastActiveAt))
@@ -80,13 +69,6 @@ export function FriendMenuItems({
           </Item>
           <Separator />
         </>
-      )}
-
-      {presence.hasJoinTarget && (
-        <Item disabled={!canJoin} onSelect={() => actions.onJoin(id)}>
-          <Play />
-          {t("friends.join")}
-        </Item>
       )}
 
       <Item disabled={!friend.isOnline} onSelect={() => actions.onInvite(id)}>
@@ -117,11 +99,6 @@ export function FriendMenuItems({
       <Item onSelect={() => actions.onViewProfile(id)}>
         <User />
         {t("friends.openProfile")}
-      </Item>
-
-      <Item disabled={!canViewSkin} onSelect={() => actions.onViewSkin(id)}>
-        <Shirt />
-        {t("skinView.title")}
       </Item>
 
       <Item onSelect={() => actions.onCopyNickname(id)}>

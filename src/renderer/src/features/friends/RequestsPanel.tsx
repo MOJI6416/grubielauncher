@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Panel } from "@renderer/components/layout/Panel";
+import { groupInitials } from "@renderer/features/voice/groupList";
 import type { TFunction } from "i18next";
 import { toast } from "sonner";
-import { Award, Check, Inbox, Loader2, Users, X } from "@/components/icons";
+import { Award, Check, Inbox, Loader2, UserPlus, X } from "@/components/icons";
 import { PlayerHead } from "@renderer/features/accounts/AccountHead";
 import { Hint } from "@renderer/components/Hint";
 import { Button } from "@/components/ui/button";
@@ -32,8 +34,7 @@ interface RequestsPanelProps {
   groupInvites: IGroupInvite[];
   incoming: IFriendRequest[];
   pendingRequestIds: string[];
-  addFriend: ReactNode;
-  footer: ReactNode;
+  onAddFriend: () => void;
   onAccept: (requestId: string) => void;
   onReject: (requestId: string) => void;
   onAcceptGroupInvite: (inviteId: string) => boolean;
@@ -60,10 +61,10 @@ function Section({
   if (keys.size === 0) return null;
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <p className="flex items-center gap-1.5 px-0.5 text-3xs font-medium tracking-wide text-faint uppercase">
+    <div className="flex flex-col">
+      <p className="flex h-7 items-center gap-1.5 px-2 text-xs font-medium text-muted-foreground">
         {label}
-        <span className="font-mono tabular-nums">{keys.size}</span>
+        <span className="text-faint tabular-nums">{keys.size}</span>
       </p>
       <RemovalList sourceKeys={keys}>{children}</RemovalList>
     </div>
@@ -134,33 +135,31 @@ export function GroupInviteRow({
   });
 
   return (
-    <div className="flex h-14 w-full min-w-0 items-center gap-2.5 rounded-lg px-2 transition-colors hover:bg-row-hover">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-info/15">
-        <Users className="size-4 text-info" />
+    <div className="flex h-13 w-full min-w-0 items-center gap-3 rounded-xl px-2 transition-colors hover:bg-row-hover">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-3 text-xs font-semibold text-muted-foreground">
+        {groupInitials(invite.group.name)}
       </span>
-      <div className="min-w-0 flex-1">
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <Hint content={invite.group.name} variant="text" truncatedOnly>
           <p className="truncate text-sm font-medium">{invite.group.name}</p>
         </Hint>
         <Hint content={invitedBy} variant="text" truncatedOnly>
-          <p className="truncate text-2xs leading-4 text-muted-foreground">
-            {invitedBy}
-          </p>
+          <p className="truncate text-xs text-muted-foreground">{invitedBy}</p>
         </Hint>
       </div>
       <div className="flex shrink-0 items-center gap-1">
         <Hint content={t("groups.accept")}>
           <Button
             size="icon-sm"
-            variant="secondary"
+            variant="outline"
             disabled={isAnswered}
             aria-label={t("groups.accept")}
             onClick={() => answers.accept(invite._id)}
           >
             {isAnswered && !isDeclined ? (
-              <Loader2 className="size-4 animate-spin" />
+              <Loader2 className="animate-spin" />
             ) : (
-              <Check size={18} />
+              <Check />
             )}
           </Button>
         </Hint>
@@ -173,11 +172,7 @@ export function GroupInviteRow({
             aria-label={t("groups.decline")}
             onClick={() => answers.decline(invite._id)}
           >
-            {isDeclined ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <X size={18} />
-            )}
+            {isDeclined ? <Loader2 className="animate-spin" /> : <X />}
           </Button>
         </Hint>
       </div>
@@ -210,13 +205,13 @@ export function RequestRow({
   );
 
   return (
-    <div className="flex h-14 w-full min-w-0 items-center gap-2.5 rounded-lg px-2 transition-colors hover:bg-row-hover">
+    <div className="flex h-13 w-full min-w-0 items-center gap-1 rounded-xl pr-2 transition-colors hover:bg-row-hover">
       <button
         type="button"
-        className="flex min-w-0 flex-1 items-center gap-2.5 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex h-full min-w-0 flex-1 items-center gap-3 rounded-xl pl-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
         onClick={onViewProfile}
       >
-        <PlayerHead user={request.user} size={36} />
+        <PlayerHead user={request.user} size={36} className="rounded-lg" />
 
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="flex min-w-0 items-center gap-1.5">
@@ -229,8 +224,8 @@ export function RequestRow({
               <PlatformIcon platform={request.user.platform} />
             </span>
             {level >= 2 && (
-              <span className="inline-flex shrink-0 items-center gap-0.5 rounded border border-primary/30 px-1 text-3xs leading-4 font-medium text-primary">
-                <Award className="size-2.5" />
+              <span className="inline-flex shrink-0 items-center gap-0.5 text-xs text-muted-foreground tabular-nums">
+                <Award className="size-3.5 text-faint" />
                 {level}
               </span>
             )}
@@ -240,7 +235,7 @@ export function RequestRow({
             variant="text"
             truncatedOnly
           >
-            <span className="truncate text-2xs leading-4 text-muted-foreground">
+            <span className="truncate text-xs text-muted-foreground">
               {t("friends.wantsToBeFriend")}
             </span>
           </Hint>
@@ -251,15 +246,15 @@ export function RequestRow({
         <Hint content={t("friends.acceptRequest")}>
           <Button
             size="icon-sm"
-            variant="secondary"
+            variant="outline"
             disabled={isPending}
             aria-label={t("friends.acceptRequest")}
             onClick={onAccept}
           >
             {isPending && !isRejecting ? (
-              <Loader2 className="size-4 animate-spin" />
+              <Loader2 className="animate-spin" />
             ) : (
-              <Check size={18} />
+              <Check />
             )}
           </Button>
         </Hint>
@@ -273,9 +268,9 @@ export function RequestRow({
             onClick={onReject}
           >
             {isPending && isRejecting ? (
-              <Loader2 className="size-4 animate-spin" />
+              <Loader2 className="animate-spin" />
             ) : (
-              <X size={18} />
+              <X />
             )}
           </Button>
         </Hint>
@@ -308,8 +303,7 @@ export function RequestsPanel({
   groupInvites,
   incoming,
   pendingRequestIds,
-  addFriend,
-  footer,
+  onAddFriend,
   onAccept,
   onReject,
   onAcceptGroupInvite,
@@ -345,74 +339,76 @@ export function RequestsPanel({
     [incoming],
   );
 
+  if (total === 0) {
+    return (
+      <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <Inbox />
+          </EmptyMedia>
+          <EmptyTitle>{t("friends.noRequests")}</EmptyTitle>
+          <EmptyDescription>{t("friends.noRequestsHint")}</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button variant="outline" onClick={onAddFriend}>
+            <UserPlus />
+            {t("friends.addFriend")}
+          </Button>
+        </EmptyContent>
+      </Empty>
+    );
+  }
+
   return (
-    <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card">
-      <div className="flex min-h-0 flex-1 flex-col p-2">
-      {total === 0 ? (
-        <Empty className="min-h-0 px-8">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Inbox />
-            </EmptyMedia>
-            <EmptyTitle>{t("friends.noRequests")}</EmptyTitle>
-            <EmptyDescription className="text-xs leading-5">
-              {t("friends.noRequestsHint")}
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>{addFriend}</EmptyContent>
-        </Empty>
-      ) : (
-        <ScrollArea className="min-h-0 flex-1">
-          <div className="flex flex-col gap-4 pr-2">
-            <Section label={t("friends.incomingRequests")} keys={incomingKeys}>
-              {incoming.map((request) => (
-                <RemovalItem key={request.requestId} itemKey={request.requestId}>
-                  <RequestRow
-                    request={request}
-                    isPending={pending.has(request.requestId)}
-                    isRejecting={rejected.has(request.requestId)}
-                    onAccept={() => onAccept(request.requestId)}
-                    onReject={() => {
-                      rejected.mark(request.requestId);
-                      onReject(request.requestId);
-                    }}
-                    onViewProfile={() => onViewProfile(request.user._id)}
-                    t={t}
-                  />
-                </RemovalItem>
-              ))}
-            </Section>
+    <Panel className="flex-1" bodyClassName="flex flex-col p-2">
+      <ScrollArea className="min-h-0 flex-1">
+        <div className="flex flex-col gap-2">
+          <Section label={t("friends.incomingRequests")} keys={incomingKeys}>
+            {incoming.map((request) => (
+              <RemovalItem key={request.requestId} itemKey={request.requestId}>
+                <RequestRow
+                  request={request}
+                  isPending={pending.has(request.requestId)}
+                  isRejecting={rejected.has(request.requestId)}
+                  onAccept={() => onAccept(request.requestId)}
+                  onReject={() => {
+                    rejected.mark(request.requestId);
+                    onReject(request.requestId);
+                  }}
+                  onViewProfile={() => onViewProfile(request.user._id)}
+                  t={t}
+                />
+              </RemovalItem>
+            ))}
+          </Section>
 
-            <Section label={t("groups.invites")} keys={inviteKeys}>
-              {groupInvites.map((invite) => (
-                <RemovalItem key={invite._id} itemKey={invite._id}>
-                  <GroupInviteRow invite={invite} answers={answers} t={t} />
-                </RemovalItem>
-              ))}
-            </Section>
+          <Section label={t("groups.invites")} keys={inviteKeys}>
+            {groupInvites.map((invite) => (
+              <RemovalItem key={invite._id} itemKey={invite._id}>
+                <GroupInviteRow invite={invite} answers={answers} t={t} />
+              </RemovalItem>
+            ))}
+          </Section>
 
-            <Section
-              label={t("friends.microsoft.incoming")}
-              keys={msIncomingKeys}
-            >
-              {msIncoming.map((request) => (
-                <RemovalItem key={request.profileId} itemKey={request.profileId}>
-                  <MsRequestRow
-                    request={request}
-                    isIncoming
-                    isPending={msPending.has(request.profileId)}
-                    onAccept={() => ms?.onAccept(request.profileId)}
-                    onReject={() => ms?.onRemove(request.profileId)}
-                    t={t}
-                  />
-                </RemovalItem>
-              ))}
-            </Section>
-          </div>
-        </ScrollArea>
-      )}
-      </div>
-      <div className="shrink-0 border-t border-border p-3">{footer}</div>
-    </div>
+          <Section
+            label={t("friends.microsoft.incoming")}
+            keys={msIncomingKeys}
+          >
+            {msIncoming.map((request) => (
+              <RemovalItem key={request.profileId} itemKey={request.profileId}>
+                <MsRequestRow
+                  request={request}
+                  isIncoming
+                  isPending={msPending.has(request.profileId)}
+                  onAccept={() => ms?.onAccept(request.profileId)}
+                  onReject={() => ms?.onRemove(request.profileId)}
+                  t={t}
+                />
+              </RemovalItem>
+            ))}
+          </Section>
+        </div>
+      </ScrollArea>
+    </Panel>
   );
 }

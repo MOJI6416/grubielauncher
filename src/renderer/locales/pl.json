@@ -486,7 +486,6 @@
     "muteSaveError": "Nie udało się zapisać ustawienia powiadomień",
     "enableNotifications": "Włącz powiadomienia",
     "disableNotifications": "Wyłącz powiadomienia",
-    "deleteAlert": "{{nickname}} zniknie z Twojej listy znajomych, a Ty — z listy tej osoby.",
     "noFriends": "Brak znajomych",
     "requestSent": "Wysłano zaproszenie",
     "requestQueued": "Brak połączenia z serwerem Grubie — wyślemy zaproszenie, gdy połączenie wróci",
@@ -571,8 +570,6 @@
     "inviteSent": "Wysłano zaproszenie",
     "inviteNotifiedTelegram": "Znajomego nie ma — powiadomiliśmy go na Telegramie.",
     "openSharePanel": "Otwórz dostęp",
-    "shareBuildTitle": "Udostępnij instancję",
-    "noPublishedBuilds": "Najpierw opublikuj instancję, potem można ją wysłać na czacie.",
     "friendBuildNotPublished": "Instancja znajomego nie jest opublikowana, więc launcher nie może przygotować tych samych plików gry.",
     "friendNoJoinTarget": "Znajomy jest w grze, ale nie na serwerze i nie otworzył świata dla znajomych.",
     "gameInviteTitle": "Zaproszenie do gry",
@@ -647,7 +644,6 @@
     "sortName": "Według nazwy",
     "lastSeen": "Offline · {{value}}",
     "nothingFound": "Nikogo nie znaleziono",
-    "nothingFoundHint": "Spróbuj innej nazwy lub wyczyść filtr.",
     "noFriendsHint": "Dodaj znajomego po kodzie — zobaczysz, kto jest online i w co gra.",
     "listLoadError": "Nie udało się wczytać listy znajomych",
     "noRequestsHint": "Tutaj pojawią się zaproszenia przychodzące i wysłane, a także zaproszenia do grup.",
@@ -680,8 +676,6 @@
     "deleteAction": "Usuń ze znajomych",
     "acceptRequest": "Przyjmij zaproszenie",
     "declineRequest": "Odrzuć zaproszenie",
-    "chatAttachModpackHint": "Modpack trafi na czat jako karta — znajomi zainstalują go jednym kliknięciem.",
-    "chatGroupInviteHint": "Zaproszenie trafi na czat z kodem grupy.",
     "chatSticker": "Naklejka",
     "chatImageTooLarge": "Pominięto obrazy większe niż 16 MB: {{count}}",
     "chatImagesLimit": "Naraz można dołączyć do {{count}} obrazów",
@@ -726,7 +720,6 @@
       "wantsToBeFriend": "Zaproszenie do znajomych Minecraft",
       "requestSent": "Zaproszenie Minecraft wysłane",
       "incoming": "Zaproszenia Microsoft",
-      "outgoing": "Wysłane do Microsoft",
       "addHint": "Zaproszenie pójdzie przez Microsoft: znajomy zobaczy je w Minecraft 26.2 lub nowszym albo w swoim launcherze.",
       "namePlaceholder": "Nick w Minecraft",
       "sent": "Wysłano zaproszenie do {{name}}",
@@ -774,8 +767,6 @@
       "places": "Gdzie grają znajomi",
       "voice": "Pokoje głosowe",
       "requests": "Nowe zaproszenia",
-      "allRequests": "Wszystkie zaproszenia ({{value}})",
-      "openRequests": "Wszystkie zaproszenia",
       "quietTitle": "Na razie cisza",
       "quietHint": "Tu pojawią się serwery, na których grają znajomi, pokoje głosowe grup i nowe zaproszenia.",
       "ready": "„{{name}}” jest już zainstalowana",
@@ -1653,7 +1644,6 @@
       "clear": "Usuń modpack"
     },
     "overview": {
-      "quietTitle": "Na razie nikogo w rozmowie",
       "noGroupsHint": "Grupa ma własny czat i pokój głosowy. Utwórz grupę lub dołącz kodem po lewej."
     }
   },
@@ -3428,7 +3418,6 @@
     "catalogPublicBanned": "Publikację w katalogu ograniczył administrator. Link nadal można udostępniać.",
     "downloadedOtherFilesHint": "Ta instancja ma pobrane mody lub modpack, które często zawierają już skonfigurowane pliki konfiguracji — otwórz wybór dodatkowych plików i zaznacz wszystkie pliki katalogu, aby też zostały opublikowane.",
     "panel": {
-      "close": "Zwiń panel",
       "start": "Otwórz dostęp",
       "starting": "Otwieranie dostępu…",
       "stop": "Zamknij dostęp",
@@ -3498,7 +3487,6 @@
         "closeAndReopen": "Zamknij dostęp i otwórz go ponownie."
       },
       "howTo": {
-        "title": "Jak otworzyć świat",
         "one": "Wejdź do świata, który chcesz udostępnić.",
         "two": "Naciśnij Esc i wybierz „Udostępnij w LAN”.",
         "three": "Naciśnij „Uruchom świat w sieci LAN” — launcher go wykryje."
@@ -3515,7 +3503,6 @@
         "publicShort": "Publiczny"
       },
       "address": {
-        "title": "Wspólny świat",
         "friends": "Znajomi dołączają z launchera — nie trzeba wpisywać adresu.",
         "copy": "Kopiuj adres",
         "reveal": "Pokaż adres",
@@ -3574,7 +3561,13 @@
       "target": {
         "server": "Serwer paczki „{{name}}”",
         "allowlistOn": "Na serwerze włączona jest biała lista: znajomy wejdzie tylko, jeśli jego nick jest na liście (karta „Gracze”)."
-      }
+      },
+      "otherAccount": {
+        "title": "Świat udostępnia inne konto",
+        "description": "Przełącz się na konto, z którego otwarto dostęp."
+      },
+      "stopTitle": "Zamknąć dostęp do świata?",
+      "stopText": "Goście od razu wyjdą ze świata."
     },
     "publish": {
       "filesTitle": "Dodatkowe pliki",

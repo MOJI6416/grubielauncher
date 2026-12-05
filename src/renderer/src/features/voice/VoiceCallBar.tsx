@@ -115,7 +115,7 @@ function LevelMeter({ level }: { level: number }) {
   );
 }
 
-export function VoiceCallBar({ inline = false }: { inline?: boolean } = {}) {
+export function VoiceCallBar({ className }: { className?: string }) {
   const session = useAtomValue(voiceSessionAtom);
   const account = useAtomValue(accountAtom);
   const authData = useAtomValue(authDataAtom);
@@ -230,7 +230,7 @@ export function VoiceCallBar({ inline = false }: { inline?: boolean } = {}) {
           </Button>
         </PopoverTrigger>
       </Hint>
-      <PopoverContent align="end" side="top" className="w-64 p-2">
+      <PopoverContent align="end" side="bottom" className="w-64 p-2">
         <p className="mb-1.5 px-1 text-xs text-muted-foreground">
           {t("groups.inviteToVoiceHint")}
         </p>
@@ -282,9 +282,8 @@ export function VoiceCallBar({ inline = false }: { inline?: boolean } = {}) {
   return (
     <section
       className={cn(
-        "flex h-[88px] items-stretch gap-3 overflow-hidden rounded-xl border bg-card px-3 py-2",
-        isLive ? "border-border" : "border-warning/40",
-        inline ? "w-full" : "fixed right-4 bottom-4 z-50 w-[720px]",
+        "flex h-[72px] shrink-0 items-stretch gap-3 overflow-hidden border-b border-border px-3 py-2",
+        className,
       )}
     >
       <div className="flex w-[188px] shrink-0 flex-col justify-center gap-1">
@@ -302,7 +301,7 @@ export function VoiceCallBar({ inline = false }: { inline?: boolean } = {}) {
           </Hint>
         </div>
 
-        <div className="flex min-w-0 items-center gap-1.5 text-2xs text-muted-foreground">
+        <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
           <Hint
             content={t(voiceStatusKey(session.state))}
             variant="text"
@@ -313,7 +312,7 @@ export function VoiceCallBar({ inline = false }: { inline?: boolean } = {}) {
           {isLive && session.connectedAt > 0 && (
             <>
               <span className="text-faint">·</span>
-              <span className="shrink-0 font-mono tabular-nums text-faint">
+              <span className="shrink-0 text-faint tabular-nums">
                 {formatClock(now - session.connectedAt)}
               </span>
             </>
@@ -327,7 +326,7 @@ export function VoiceCallBar({ inline = false }: { inline?: boolean } = {}) {
           <div className="flex min-w-0 items-center gap-1.5">
             <span
               className={cn(
-                "flex h-4 shrink-0 items-center rounded px-1 font-mono text-4xs tracking-wide",
+                "flex h-5 shrink-0 items-center rounded px-1.5 text-xs font-medium",
                 session.pttPressed
                   ? "bg-success/20 text-success"
                   : "bg-surface-3 text-faint",
@@ -340,7 +339,7 @@ export function VoiceCallBar({ inline = false }: { inline?: boolean } = {}) {
               variant="text"
               truncatedOnly
             >
-              <span className="min-w-0 truncate text-3xs text-faint">
+              <span className="min-w-0 truncate text-xs text-faint">
                 {session.pttBindLabel || t("settings.voicePttKeyNone")}
               </span>
             </Hint>
@@ -352,7 +351,7 @@ export function VoiceCallBar({ inline = false }: { inline?: boolean } = {}) {
 
       <div className="flex min-w-0 flex-1 items-center">
         {micIssueTitle ? (
-          <div className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg border border-warning/40 bg-surface-1 px-2.5 py-2">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg bg-warning/10 px-2.5 py-2">
             <AlertTriangle className="size-4 shrink-0 text-warning" />
             <div className="min-w-0 flex-1">
               <Hint content={t(micIssueTitle)} variant="text" truncatedOnly>
@@ -365,7 +364,7 @@ export function VoiceCallBar({ inline = false }: { inline?: boolean } = {}) {
                 variant="text"
                 truncatedOnly
               >
-                <p className="line-clamp-2 text-2xs leading-4 text-muted-foreground">
+                <p className="truncate text-xs text-muted-foreground">
                   {t(micIssueHintKey(session.micIssue))}
                 </p>
               </Hint>
@@ -419,7 +418,7 @@ export function VoiceCallBar({ inline = false }: { inline?: boolean } = {}) {
                 variant="text"
                 truncatedOnly
               >
-                <p className="line-clamp-2 text-2xs leading-4 text-faint">
+                <p className="truncate text-xs text-faint">
                   {roomKind === "direct"
                     ? t("voice.aloneDirectHint")
                     : t("voice.aloneHint")}
@@ -467,7 +466,7 @@ export function VoiceCallBar({ inline = false }: { inline?: boolean } = {}) {
                 <PopoverTrigger asChild>
                   <button
                     type="button"
-                    className="flex h-8 shrink-0 items-center rounded-lg border border-transparent bg-surface-2 px-2.5 font-mono text-2xs tabular-nums text-muted-foreground transition-colors outline-none hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-ring"
+                    className="flex h-8 shrink-0 items-center rounded-lg bg-surface-3 px-2.5 text-xs text-muted-foreground tabular-nums transition-colors outline-none hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring"
                     aria-label={t("voice.moreParticipants", {
                       count: roster.hidden,
                     })}
@@ -475,7 +474,11 @@ export function VoiceCallBar({ inline = false }: { inline?: boolean } = {}) {
                     +{roster.hidden}
                   </button>
                 </PopoverTrigger>
-                <PopoverContent align="end" side="top" className="w-56 p-1.5">
+                <PopoverContent
+                  align="end"
+                  side="bottom"
+                  className="w-56 p-1.5"
+                >
                   <div className="flex flex-col gap-1">
                     {participants
                       .slice(participants.length - roster.hidden)
@@ -579,7 +582,7 @@ export function VoiceCallBar({ inline = false }: { inline?: boolean } = {}) {
               </Button>
             </PopoverTrigger>
           </Hint>
-          <PopoverContent align="end" side="top" className="w-80 p-3">
+          <PopoverContent align="end" side="bottom" className="w-80 p-3">
             <VoiceAudioPanel />
           </PopoverContent>
         </Popover>

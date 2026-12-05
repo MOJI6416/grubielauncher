@@ -486,7 +486,6 @@
     "muteSaveError": "Falha ao salvar a configuração de notificações",
     "enableNotifications": "Ativar notificações",
     "disableNotifications": "Desativar notificações",
-    "deleteAlert": "{{nickname}} sai da sua lista de amigos, e você da lista dele.",
     "noFriends": "Sem amigos",
     "requestSent": "Pedido enviado",
     "requestQueued": "Sem conexão com o servidor do Grubie — vamos enviar o pedido quando a conexão voltar",
@@ -570,8 +569,6 @@
     "inviteSent": "Convite enviado",
     "inviteNotifiedTelegram": "Seu amigo está ausente — avisamos ele no Telegram.",
     "openSharePanel": "Abrir acesso",
-    "shareBuildTitle": "Compartilhar uma instância",
-    "noPublishedBuilds": "Publique uma instância primeiro; depois você pode enviá-la no chat.",
     "friendBuildNotPublished": "A instância do seu amigo não está publicada, então o launcher não consegue preparar os mesmos arquivos do jogo.",
     "friendNoJoinTarget": "Seu amigo está no jogo, mas não em um servidor, e não abriu um mundo para os amigos.",
     "gameInviteTitle": "Convite para jogar",
@@ -646,7 +643,6 @@
     "sortName": "Por nome",
     "lastSeen": "Offline · {{value}}",
     "nothingFound": "Ninguém encontrado",
-    "nothingFoundHint": "Tente outro nome ou limpe o filtro.",
     "noFriendsHint": "Adicione um amigo por código — você vai ver quem está on-line e o que está jogando.",
     "listLoadError": "Não foi possível carregar sua lista de amigos",
     "noRequestsHint": "Os pedidos recebidos e enviados, além dos convites para grupos, aparecem aqui.",
@@ -679,8 +675,6 @@
     "deleteAction": "Remover dos amigos",
     "acceptRequest": "Aceitar pedido",
     "declineRequest": "Recusar pedido",
-    "chatAttachModpackHint": "O modpack vai para o chat como um cartão — os amigos o instalam com um clique.",
-    "chatGroupInviteHint": "O convite vai para o chat com o código do grupo.",
     "chatSticker": "Figurinha",
     "chatImageTooLarge": "Imagens maiores que 16 MB ignoradas: {{count}}",
     "chatImagesLimit": "Você pode anexar até {{count}} imagens de uma vez",
@@ -725,7 +719,6 @@
       "wantsToBeFriend": "Pedido de amizade do Minecraft",
       "requestSent": "Pedido do Minecraft enviado",
       "incoming": "Pedidos da Microsoft",
-      "outgoing": "Enviados à Microsoft",
       "addHint": "O pedido vai pela Microsoft: seu amigo o verá no Minecraft 26.2 ou mais recente, ou no launcher dele.",
       "namePlaceholder": "Nome no Minecraft",
       "sent": "Pedido enviado a {{name}}",
@@ -773,8 +766,6 @@
       "places": "Onde seus amigos jogam",
       "voice": "Salas de voz",
       "requests": "Pedidos novos",
-      "allRequests": "Todos os pedidos ({{value}})",
-      "openRequests": "Todos os pedidos",
       "quietTitle": "Tudo tranquilo",
       "quietHint": "Aqui aparecem os servidores onde seus amigos jogam, as salas de voz dos grupos e os pedidos novos.",
       "ready": "“{{name}}” já está instalada",
@@ -1632,7 +1623,6 @@
       "clear": "Remover o modpack"
     },
     "overview": {
-      "quietTitle": "Ninguém na voz ainda",
       "noGroupsHint": "Um grupo tem seu próprio chat e sala de voz. Crie um ou entre com um código à esquerda."
     }
   },
@@ -3397,7 +3387,6 @@
     "catalogPublicBanned": "A publicação no catálogo foi restringida por um administrador. Você ainda pode compartilhar o link.",
     "downloadedOtherFilesHint": "Esta instância tem mods ou um modpack baixados, que costumam vir com arquivos de configuração já ajustados — abra o seletor de arquivos extras e escolha todos os arquivos da pasta para que eles também sejam publicados.",
     "panel": {
-      "close": "Recolher o painel",
       "start": "Abrir acesso",
       "starting": "Abrindo o acesso…",
       "stop": "Fechar acesso",
@@ -3467,7 +3456,6 @@
         "closeAndReopen": "Feche o acesso e abra de novo."
       },
       "howTo": {
-        "title": "Como abrir um mundo",
         "one": "Entre no mundo que você quer compartilhar.",
         "two": "Pressione Esc e escolha “Abrir em LAN”.",
         "three": "Clique em “Iniciar mundo em LAN” — o launcher o detecta."
@@ -3484,7 +3472,6 @@
         "publicShort": "Público"
       },
       "address": {
-        "title": "Mundo compartilhado",
         "friends": "Os amigos entram pelo launcher — sem digitar endereço.",
         "copy": "Copiar endereço",
         "reveal": "Mostrar endereço",
@@ -3542,7 +3529,13 @@
       "target": {
         "server": "Servidor de “{{name}}”",
         "allowlistOn": "A lista de permissão do servidor está ligada: um amigo só entra se o nome dele estiver nela (aba Jogadores)."
-      }
+      },
+      "otherAccount": {
+        "title": "Outra conta está compartilhando o mundo",
+        "description": "Mude para a conta que abriu o acesso."
+      },
+      "stopTitle": "Fechar o acesso ao mundo?",
+      "stopText": "Os convidados sairão do mundo na hora."
     },
     "publish": {
       "filesTitle": "Arquivos extras",

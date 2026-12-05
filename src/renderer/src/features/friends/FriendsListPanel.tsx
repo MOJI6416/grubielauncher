@@ -1,11 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { TFunction } from "i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { SearchX, Search, X } from "@/components/icons";
@@ -14,12 +7,12 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
-  EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
+import { Panel } from "@renderer/components/layout/Panel";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { SortMenu } from "@renderer/components/SortMenu";
 import type { MsFriend } from "@/shared/msFriends";
@@ -35,8 +28,8 @@ import {
   type FriendSort,
 } from "./friendsList";
 
-const SECTION_HEIGHT = 26;
-const ROW_HEIGHT = 48;
+const SECTION_HEIGHT = 28;
+const ROW_HEIGHT = 52;
 
 const FILTERS: FriendFilter[] = ["all", "online", "unread"];
 
@@ -66,7 +59,6 @@ interface FriendsListPanelProps extends FriendRowActions {
   onQueryChange: (value: string) => void;
   onFilterChange: (value: FriendFilter) => void;
   onSortChange: (value: FriendSort) => void;
-  addFriend: ReactNode;
   msFriends: MsFriend[];
   guestLinks: ShareGuestLink[];
   onCopyMsNickname: (name: string) => void;
@@ -111,7 +103,6 @@ export function FriendsListPanel({
   onQueryChange,
   onFilterChange,
   onSortChange,
-  addFriend,
   msFriends,
   guestLinks,
   onCopyMsNickname,
@@ -191,7 +182,10 @@ export function FriendsListPanel({
   );
 
   return (
-    <div className="flex h-full min-h-0 w-[300px] shrink-0 flex-col gap-2 overflow-hidden rounded-xl border border-border bg-card p-2">
+    <Panel
+      className="w-[300px] shrink-0"
+      bodyClassName="flex flex-col gap-2 p-2"
+    >
       <div className="flex shrink-0 items-center gap-1.5">
         <div className="relative min-w-0 flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
@@ -199,7 +193,7 @@ export function FriendsListPanel({
             value={query}
             placeholder={t("friends.searchPlaceholder")}
             aria-label={t("friends.searchPlaceholder")}
-            className="h-8 pr-7 pl-8 text-xs"
+            className="h-8 pr-7 pl-8 text-sm"
             onChange={(event) => onQueryChange(event.target.value)}
             onKeyDown={handleSearchKeyDown}
           />
@@ -216,8 +210,6 @@ export function FriendsListPanel({
             </Hint>
           )}
         </div>
-
-        {addFriend}
       </div>
 
       <div className="flex shrink-0 items-center justify-between gap-1">
@@ -249,16 +241,15 @@ export function FriendsListPanel({
         >
           {[3, 4].map((count, group) => (
             <div key={group} className="flex shrink-0 flex-col">
-              <div className="flex h-6 shrink-0 items-center gap-1.5 px-2">
-                <Skeleton className="h-2 w-16 rounded" />
-                <Skeleton className="h-2 w-3 rounded" />
+              <div className="flex h-7 shrink-0 items-center gap-1.5 px-2">
+                <Skeleton className="h-2.5 w-16 rounded" />
               </div>
               {Array.from({ length: count }).map((_, index) => (
                 <div
                   key={index}
-                  className="flex h-12 shrink-0 items-center gap-2 px-2"
+                  className="flex h-13 shrink-0 items-center gap-3 px-2"
                 >
-                  <Skeleton className="size-8 shrink-0 rounded-md" />
+                  <Skeleton className="size-9 shrink-0 rounded-lg" />
                   <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <Skeleton className="h-3 w-24 rounded" />
                     <Skeleton className="h-2.5 w-32 rounded" />
@@ -275,9 +266,6 @@ export function FriendsListPanel({
               <SearchX />
             </EmptyMedia>
             <EmptyTitle>{t("friends.nothingFound")}</EmptyTitle>
-            <EmptyDescription className="text-xs leading-5">
-              {t("friends.nothingFoundHint")}
-            </EmptyDescription>
           </EmptyHeader>
           <Button
             size="sm"
@@ -314,11 +302,11 @@ export function FriendsListPanel({
                   style={{ transform: `translateY(${item.start}px)` }}
                 >
                   {row.type === "section" || row.type === "msSection" ? (
-                    <p className="flex h-6 items-center gap-1.5 px-2 text-3xs font-medium tracking-wide text-faint uppercase">
+                    <p className="flex h-7 items-center gap-1.5 px-2 text-xs font-medium text-muted-foreground">
                       {row.type === "section"
                         ? t(SECTION_LABEL[row.kind])
                         : t("friends.microsoft.section")}
-                      <span className="font-mono tabular-nums">
+                      <span className="text-faint tabular-nums">
                         {row.count}
                       </span>
                     </p>
@@ -348,6 +336,6 @@ export function FriendsListPanel({
           </div>
         </div>
       )}
-    </div>
+    </Panel>
   );
 }

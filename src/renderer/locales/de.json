@@ -486,7 +486,6 @@
     "muteSaveError": "Benachrichtigungseinstellung konnte nicht gespeichert werden",
     "enableNotifications": "Benachrichtigungen aktivieren",
     "disableNotifications": "Benachrichtigungen deaktivieren",
-    "deleteAlert": "{{nickname}} und Sie verschwinden gegenseitig aus Ihren Freundeslisten.",
     "noFriends": "Keine Freunde",
     "requestSent": "Anfrage gesendet",
     "requestQueued": "Keine Verbindung zum Grubie-Server – wir senden die Anfrage, sobald die Verbindung wieder steht",
@@ -569,8 +568,6 @@
     "inviteSent": "Einladung gesendet",
     "inviteNotifiedTelegram": "Ihr Freund ist nicht da – wir haben ihn über Telegram benachrichtigt.",
     "openSharePanel": "Zugang öffnen",
-    "shareBuildTitle": "Instanz teilen",
-    "noPublishedBuilds": "Veröffentlichen Sie zuerst eine Instanz, dann können Sie sie im Chat senden.",
     "friendBuildNotPublished": "Die Instanz Ihres Freundes ist nicht veröffentlicht, daher kann der Launcher nicht dieselben Spieldateien vorbereiten.",
     "friendNoJoinTarget": "Ihr Freund ist im Spiel, aber nicht auf einem Server und hat keine Welt für Freunde geöffnet.",
     "gameInviteTitle": "Spieleinladung",
@@ -645,7 +642,6 @@
     "sortName": "Nach Name",
     "lastSeen": "Offline · {{value}}",
     "nothingFound": "Niemand gefunden",
-    "nothingFoundHint": "Versuchen Sie einen anderen Namen oder setzen Sie den Filter zurück.",
     "noFriendsHint": "Fügen Sie einen Freund per Code hinzu – Sie sehen dann, wer online ist und was gespielt wird.",
     "listLoadError": "Freundesliste konnte nicht geladen werden",
     "noRequestsHint": "Hier erscheinen eingehende und gesendete Anfragen sowie Gruppeneinladungen.",
@@ -678,8 +674,6 @@
     "deleteAction": "Aus Freunden entfernen",
     "acceptRequest": "Anfrage annehmen",
     "declineRequest": "Anfrage ablehnen",
-    "chatAttachModpackHint": "Das Modpack erscheint als Karte im Chat – Freunde installieren es mit einem Klick.",
-    "chatGroupInviteHint": "Die Einladung erscheint mit dem Gruppencode im Chat.",
     "chatSticker": "Sticker",
     "chatImageTooLarge": "Bilder größer als 16 MB übersprungen: {{count}}",
     "chatImagesLimit": "Sie können bis zu {{count}} Bilder auf einmal anhängen",
@@ -724,7 +718,6 @@
       "wantsToBeFriend": "Minecraft-Freundschaftsanfrage",
       "requestSent": "Minecraft-Anfrage gesendet",
       "incoming": "Microsoft-Anfragen",
-      "outgoing": "An Microsoft gesendet",
       "addHint": "Die Anfrage geht über Microsoft: Dein Freund sieht sie in Minecraft 26.2 oder neuer oder in seinem Launcher.",
       "namePlaceholder": "Minecraft-Name",
       "sent": "Anfrage an {{name}} gesendet",
@@ -772,8 +765,6 @@
       "places": "Wo Freunde spielen",
       "voice": "Sprachräume",
       "requests": "Neue Anfragen",
-      "allRequests": "Alle Anfragen ({{value}})",
-      "openRequests": "Alle Anfragen",
       "quietTitle": "Gerade ist es ruhig",
       "quietHint": "Hier erscheinen Server, auf denen Ihre Freunde spielen, Sprachräume von Gruppen und neue Anfragen.",
       "ready": "„{{name}}“ ist bereits installiert",
@@ -1611,7 +1602,6 @@
       "clear": "Modpack entfernen"
     },
     "overview": {
-      "quietTitle": "Noch niemand im Sprachchat",
       "noGroupsHint": "Eine Gruppe hat einen eigenen Chat und Sprachraum. Erstellen Sie eine oder treten Sie links per Code bei."
     }
   },
@@ -3363,7 +3353,6 @@
     "catalogPublicBanned": "Das Veröffentlichen im Katalog wurde von einem Administrator eingeschränkt. Den Link können Sie weiterhin teilen.",
     "downloadedOtherFilesHint": "Diese Instanz enthält heruntergeladene Mods oder ein Modpack, die oft schon fertig eingerichtete Konfigurationsdateien mitbringen – öffnen Sie die Auswahl der zusätzlichen Dateien und wählen Sie alle Dateien des Verzeichnisses, damit sie mitveröffentlicht werden.",
     "panel": {
-      "close": "Bereich einklappen",
       "start": "Zugang öffnen",
       "starting": "Zugang wird geöffnet…",
       "stop": "Zugang schließen",
@@ -3433,7 +3422,6 @@
         "closeAndReopen": "Schließen Sie den Zugang und öffnen Sie ihn erneut."
       },
       "howTo": {
-        "title": "So öffnen Sie eine Welt",
         "one": "Betreten Sie die Welt, die Sie teilen möchten.",
         "two": "Drücken Sie Esc und wählen Sie „Im LAN öffnen“.",
         "three": "Drücken Sie „LAN-Welt starten“ – der Launcher erkennt sie."
@@ -3450,7 +3438,6 @@
         "publicShort": "Öffentlich"
       },
       "address": {
-        "title": "Geteilte Welt",
         "friends": "Freunde treten aus dem Launcher bei – keine Adresse nötig.",
         "copy": "Adresse kopieren",
         "reveal": "Adresse zeigen",
@@ -3507,7 +3494,13 @@
       "target": {
         "server": "Server von „{{name}}“",
         "allowlistOn": "Die Server-Whitelist ist aktiv: Ein Freund kommt nur herein, wenn sein Name darauf steht (Tab „Spieler“)."
-      }
+      },
+      "otherAccount": {
+        "title": "Ein anderes Konto teilt die Welt",
+        "description": "Wechsle zum Konto, mit dem der Zugang geöffnet wurde."
+      },
+      "stopTitle": "Zugang zur Welt schließen?",
+      "stopText": "Gäste werden sofort aus der Welt getrennt."
     },
     "publish": {
       "filesTitle": "Zusätzliche Dateien",
