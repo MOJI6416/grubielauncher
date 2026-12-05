@@ -18,8 +18,8 @@
     "multiSentence": 5
   },
   "addVersion": {
-    "chars": 1442,
-    "explanatory": 4,
+    "chars": 1189,
+    "explanatory": 3,
     "long": 4,
     "multiSentence": 6
   },
@@ -96,7 +96,7 @@
     "multiSentence": 1
   },
   "common": {
-    "chars": 537,
+    "chars": 530,
     "explanatory": 2,
     "long": 1,
     "multiSentence": 1
@@ -246,7 +246,7 @@
     "multiSentence": 0
   },
   "installationProgress": {
-    "chars": 1032,
+    "chars": 1014,
     "explanatory": 0,
     "long": 0,
     "multiSentence": 0
@@ -312,10 +312,10 @@
     "multiSentence": 3
   },
   "launcherImport": {
-    "chars": 2397,
+    "chars": 2204,
     "explanatory": 5,
-    "long": 3,
-    "multiSentence": 3
+    "long": 2,
+    "multiSentence": 2
   },
   "layout": {
     "chars": 1112,
@@ -414,10 +414,10 @@
     "multiSentence": 0
   },
   "newInstance": {
-    "chars": 3838,
-    "explanatory": 13,
-    "long": 4,
-    "multiSentence": 8
+    "chars": 3151,
+    "explanatory": 9,
+    "long": 3,
+    "multiSentence": 7
   },
   "news": {
     "chars": 559,
@@ -426,13 +426,13 @@
     "multiSentence": 0
   },
   "onboarding": {
-    "chars": 470,
-    "explanatory": 5,
+    "chars": 462,
+    "explanatory": 4,
     "long": 1,
     "multiSentence": 1
   },
   "optifine": {
-    "chars": 2178,
+    "chars": 2092,
     "explanatory": 0,
     "long": 5,
     "multiSentence": 6
@@ -456,9 +456,9 @@
     "multiSentence": 4
   },
   "packContent": {
-    "chars": 834,
+    "chars": 714,
     "explanatory": 2,
-    "long": 3,
+    "long": 1,
     "multiSentence": 3
   },
   "playAs": {
@@ -708,9 +708,9 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 196355,
-    "explanatory": 835,
-    "long": 324,
-    "multiSentence": 477
+    "chars": 194983,
+    "explanatory": 829,
+    "long": 320,
+    "multiSentence": 475
   }
 }
