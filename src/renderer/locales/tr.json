@@ -2360,7 +2360,7 @@
     "copyName": "{{name}} kopyası",
     "duplicating": "“{{name}}” kopyalanıyor…",
     "duplicated": "“{{name}}” kopyası oluşturuldu",
-    "duplicatedHint": "Kopya yayına bağlı değildir: güncelleme almaz ve ayrıca yayımlanabilir.",
+    "duplicatedHint": "Kopya yayından güncelleme almaz ve ayrıca yayımlanabilir.",
     "duplicateError": "Kurulum kopyalanamadı",
     "duplicateErrorHint": "Diskteki boş alanı kontrol edip tekrar deneyin.",
     "shortcutHint": "Kurulumu başlatıcı olmadan masaüstünden başlatır",
@@ -2391,10 +2391,10 @@
     "updated": "Kurulum güncellendi",
     "share": "Paylaş",
     "publish": "Güncellemeyi yayımla",
-    "savesInfo": "Dünyalarıyla birlikte kurulum klasörü sistem çöp kutusuna gider. Çöp kutusu boşaltılana kadar oradan geri alabilirsiniz.",
-    "worldsUnknownHint": "saves klasörü okunamadı. Hâlâ dünya içeriyorsa klasörle birlikte çöp kutusuna giderler.",
-    "worldsLostHint_one": "{{count}} dünya klasörle birlikte çöp kutusuna gidiyor. Saklamak istediğiniz bir kopya için önce kurulumu dışa aktarın.",
-    "worldsLostHint_other": "{{count}} dünya klasörle birlikte çöp kutusuna gidiyor. Saklamak istediğiniz bir kopya için önce kurulumu dışa aktarın.",
+    "savesInfo": "Kurulum klasörü dünyalarıyla birlikte çöp kutusuna gider ve kutu boşaltılana kadar geri alınabilir.",
+    "worldsUnknownHint": "Dünyalar klasörü açılamadı — içinde dünya varsa klasörle birlikte çöp kutusuna gider.",
+    "worldsLostHint_one": "{{count}} dünya klasörle birlikte çöp kutusuna gidiyor — kopya için önce kurulumu dışa aktarın.",
+    "worldsLostHint_other": "{{count}} dünya klasörle birlikte çöp kutusuna gidiyor — kopya için önce kurulumu dışa aktarın.",
     "hostInfo": "Bu kurulumun sahibi sizsiniz, artık indirilemeyecek",
     "completeRemoval": "Tamamen kaldır",
     "willReturn": "Geri dön",
@@ -2404,7 +2404,7 @@
     "deletedHint": "Sistem çöp kutusu klasörü kabul etmedi, bu yüzden kalıcı olarak silindi.",
     "trashed": "Kurulum çöp kutusuna taşındı",
     "trashedHint": "Klasör, siz boşaltana kadar sistem çöp kutusunda kalır.",
-    "updateAheadHint": "Muhtemelen başka bir cihazdan yayımlandı: buradan yayımlamak sunucudaki kopyayı bu kurulumla değiştirir.",
+    "updateAheadHint": "Bu bilgisayardan yayımlamak, sunucudaki daha yeni sürümün yerini alır.",
     "hostChanged": "Sahibi kurulumu değiştirdi",
     "runWithoutUpdating": "Güncellemeden başlat",
     "updateCheckFailedHint": "Başlatıcı sunucudan yanıt alamadı, bu yüzden sahibinin bu kurulumu güncelleyip güncellemediği bilinmiyor. Tekrar deneyin veya elinizdeki sürümü başlatın.",
@@ -2421,7 +2421,7 @@
     "logoSaveError": "Logo kaydedilemedi",
     "organizeSaveFailed": "Etiketler, gruplar ve sıra kaydedilemedi",
     "organizeLoadFailed": "Etiketler, gruplar ve sıra okunamadı",
-    "organizeLoadFailedHint": "instances.json hasarlı veya meşgul. Dosyanın üzerine yazılmaması için gruplar, etiketler ve sıra kilitlendi — dosya yeniden okunabilir olunca başlatıcıyı yeniden başlatın.",
+    "organizeLoadFailedHint": "instances.json bozuk ya da kullanımda, bu yüzden gruplar ve etiketler kilitli — başlatıcıyı yeniden başlatın.",
     "publishError": "Kurulum yayımlanamadı",
     "deleteError": "Kurulum silinemedi",
     "createingServer": "Sunucu oluşturuluyor",
@@ -2439,7 +2439,7 @@
     "ownerUpdatesHint": "{{nickname}} kurulumu, güncellemeler yazardan gelir",
     "syncReplacesFiles": "Yapılandırmalarda ve dünyalarda yaptığın düzenlemeler kaybolacak",
     "syncInterrupted": "Eşitleme tamamlanmadı",
-    "syncInterruptedHint": "Bazı kurulum dosyaları zaten değiştirildi. Kurulumu yapısıyla yeniden uyumlu hâle getirmek için «Onar»ı çalıştırın.",
+    "syncInterruptedHint": "Bazı dosyalar zaten değiştirildi — kurulumun bütünlüğünü denetleyin.",
     "syncServers": {
       "hint": "Kurulumun sunucu listesi, sahibinin listesiyle değiştirilecek. Bu kayıtlar sizin — eşitlemeden sonra kaybolacaklar:",
       "unknownHint": "Kurulumun sunucu listesi okunamadı. Eşitleme servers.dat dosyasını sahibinin listesiyle değiştirir — kendi kayıtlarınız kaybolur.",
@@ -2461,7 +2461,7 @@
     "updateLogo": "Logoyu güncelle",
     "versionShareDel": "Yayından kaldır",
     "shareGone": "Yayın kaldırıldı: {{name}}",
-    "shareGoneHint": "Kurulum sunucudan kaldırıldı, bu yüzden bağlantı silindi. Kurulumun kendisi bu bilgisayarda kalır ve yeniden yayımlanabilir.",
+    "shareGoneHint": "Kurulum bu bilgisayarda duruyor ve yeniden yayımlanabilir.",
     "searchPlaceholder": "Kurulum bul",
     "create": "Yeni kurulum",
     "never": "Hiç başlatılmadı",
@@ -2504,9 +2504,9 @@
     "loaderListLoadError": "Yükleyici sürüm listesi yüklenemedi",
     "serverCoreLoadError": "Sunucu çekirdeği listesi yüklenemedi",
     "modpackGoneHint": "Sunucu bu paketin artık var olmadığını söylüyor: kaldırılmış veya yayından çekilmiş.",
-    "modpackUnavailableHint": "Sunucu yanıt vermedi. Yayımlanmış pakete dokunulmadı — daha sonra tekrar deneyin.",
-    "deleteErrorHint": "Kurulum dosyaları oyun veya bir antivirüs tarafından kilitlenmiş olabilir. Oyunu kapatıp tekrar deneyin.",
-    "deleteBusyHint": "Başlatıcı başka bir kurulum veya kaldırma işlemiyle meşgul. Bitmesini bekleyip tekrar deneyin.",
+    "modpackUnavailableHint": "Grubie sunucusu yanıt vermedi, yayımlanan kurulum değişmedi — daha sonra tekrar deneyin.",
+    "deleteErrorHint": "Dosyalar oyun ya da bir antivirüs tarafından kullanılıyor olabilir — oyunu kapatıp tekrar deneyin.",
+    "deleteBusyHint": "Başlatıcı başka bir kurulum veya kaldırma işlemiyle meşgul — bitmesini bekleyip tekrar deneyin.",
     "groups": {
       "create": "Yeni grup",
       "placeholder": "Grup adı",
@@ -2545,10 +2545,10 @@
     },
     "runCommand": "Başlatma komutu",
     "runCommandError": "Başlatma komutu oluşturulamadı",
-    "runCommandErrorHint": "Kurulum henüz kurulmamış olabilir veya Java bulunamadı. Bütünlük denetimi çalıştırıp tekrar deneyin.",
+    "runCommandErrorHint": "Kurulum yüklenmemiş ya da Java bulunamamış olabilir — bütünlüğü denetleyip tekrar deneyin.",
     "resetConfirm": {
       "title": "Kaydedilmemiş değişiklikler atılsın mı?",
-      "body": "Kurulum kayıtlı hâline döner. Atılacaklar: {{kinds}}."
+      "body": "Kaybolacak: {{kinds}}."
     },
     "repair": "Onar",
     "repairHint": "Oyun dosyaları eksik — başlatıcı onları yeniden indirecek.",
@@ -2613,23 +2613,23 @@
     },
     "shareBlocked": {
       "unsaved": "Önce kurulumu kaydedin — yayımlama kaydedileni yükler.",
-      "otherAccount": "Bu yayını {{nickname}} hesabı yönetiyor. Değiştirmek için o hesaba geçin.",
+      "otherAccount": "Bu yayını yalnızca {{nickname}} hesabı değiştirebilir — o hesaba geçin.",
       "plainAccount": "Çevrim dışı hesap kurulum yayımlayamaz."
     },
     "deleteBlocked": {
       "noAccount": "Bu kurulumu silmek için bir hesap seçin.",
-      "remoteUnavailable": "Yayın şu anda kaldırılamıyor: bunun için internet ve giriş yapılmış bir hesap gerekir. Kurulum yalnızca bu bilgisayardan silinecek.",
-      "notOwner": "Bu yayını yalnızca {{nickname}} hesabı kaldırabilir. Kurulum yalnızca bu bilgisayardan silinecek.",
-      "notOwnerUnknown": "Bu yayını yalnızca kurulumu yayımlayan oyuncu kaldırabilir. Kurulum yalnızca bu bilgisayardan silinecek."
+      "remoteUnavailable": "İnternet ve oturum açılmış hesap olmadan kurulum yalnızca bu bilgisayardan silinir.",
+      "notOwner": "Kurulum yalnızca bu bilgisayardan silinir, çünkü yayını yalnızca {{nickname}} hesabı kaldırabilir.",
+      "notOwnerUnknown": "Kurulum yalnızca bu bilgisayardan silinir, çünkü yayını yalnızca onu yayımlayan kaldırabilir."
     },
     "deleteCopy": {
-      "info": "Bu kurulum başka bir oyuncuya ait. Dünyalarıyla birlikte kopyanız sistem çöp kutusuna gider — yayın yerinde kalır.",
+      "info": "Kopyanız dünyalarıyla birlikte çöp kutusuna gider, diğer oyuncunun yayını ise yerinde kalır.",
       "confirm": "Kopyayı sil",
       "menu": "Kopyamı sil",
       "trashed": "Kopyanız çöp kutusuna taşındı",
-      "trashedHint": "Klasör, siz boşaltana kadar sistem çöp kutusunda kalır. Kurulum hâlâ yayında.",
+      "trashedHint": "Klasör siz boşaltana kadar çöp kutusunda kalır, yayın ise değişmedi.",
       "deleted": "Kopyanız silindi",
-      "deletedHint": "Sistem çöp kutusu klasörü kabul etmedi, bu yüzden kalıcı olarak silindi. Kurulum hâlâ yayında.",
+      "deletedHint": "Çöp kutusu klasörü kabul etmediği için kalıcı olarak silindi, yayın ise yerinde kaldı.",
       "ask": "“{{name}}” kopyanız silinsin mi?"
     },
     "playBlocked": {
@@ -2651,9 +2651,9 @@
       "publishedAhead": "Yayımlanan sürüm bu kurulumdan daha yeni",
       "publishSectionTitle": "Sunucuda neler değişecek"
     },
-    "deleteRemoteErrorHint": "Sunucu yayını kaldırmayı reddetti. Bu bilgisayarda hiçbir şey silinmedi — daha sonra tekrar deneyin.",
+    "deleteRemoteErrorHint": "Grubie sunucusu yayını kaldırmadı, bu bilgisayardaki kurulum sağlam — daha sonra tekrar deneyin.",
     "libraryUnreadable": "Kurulum listesi okunamadı",
-    "libraryUnreadableHint": "versions klasörü açılmadı. Hiçbir şey silinmedi — kurulumlar diskte duruyor. Klasörü ve sürücüyü kontrol edip tekrar deneyin.",
+    "libraryUnreadableHint": "Kurulumlar hâlâ diskte — versions klasörünü ve sürücüyü kontrol edip tekrar deneyin.",
     "rejected": {
       "tooLong": "Açılmadı: klasör adı {{max}} karakterden uzun",
       "unreadable": "Açılmadı: version.json okunamıyor",
@@ -2673,7 +2673,7 @@
     "updateCheckFailedQuestion": "Kurulum güncellemesi denetlenemedi. Yeniden denensin mi?",
     "playAsk": {
       "title": "Değişiklikler kaydedilip oynansın mı?",
-      "body": "Kaydedilmedi: {{kinds}}. Oyun bu değişikliklerle başlar.",
+      "body": "Kaydedilmedi: {{kinds}} — oyun bu değişikliklerle açılacak.",
       "saveAndPlay": "Kaydet ve oyna"
     },
     "renamed": "Kurulumun adı «{{name}}» olarak değiştirildi",
@@ -3001,23 +3001,23 @@
     "jumps": "Zıplamalar",
     "km": "km",
     "loadFailed": "İstatistikler okunamadı",
-    "loadFailedHint": "statistics.json dosyası var ama açılamadı. Tekrar deneyin — oyun çalışıyorsa kapanmasını bekleyin.",
+    "loadFailedHint": "statistics.json açılamadı — oyun açıksa kapanmasını bekleyip tekrar deneyin.",
     "resources": {
       "viewLabel": "Gösterilecek",
       "viewGame": "Oyun",
       "viewResources": "Kaynaklar",
       "empty": "Henüz ölçüm yok",
-      "emptyHint": "Bir sonraki başlatmadan sonra görünürler: launcher oyunun ne kadar bellek kullandığını, ne kadar sürede yüklendiğini ve çöp toplayıcının takılmalara yol açıp açmadığını kaydeder.",
+      "emptyHint": "Bellek, yükleme ve takılmalar bir sonraki başlatmadan sonra görünür.",
       "heap": "Oyun belleği",
-      "heapHint": "Çöp toplamadan sonra dolu kalan bellek: oyunun tüm modlarıyla gerçekten ihtiyaç duyduğu miktar. Son başlatmadaki olağan değer.",
+      "heapHint": "Oyunun modlarıyla gerçekten ihtiyaç duyduğu bellek — son başlatmadaki olağan değer.",
       "heapPeak": "Bellek zirvesi",
       "ofAllocated": "/ {{allocated}}",
       "process": "İşlem RAM'i",
-      "processHint": "Oyunun tamamının bilgisayar belleğinden ne kadar kullandığı, Görev Yöneticisi'ndeki gibi. JVM optimizasyonu açıkken bu neredeyse her zaman ayrılan miktarın tamamıdır.",
+      "processHint": "Oyunun tüm belleği, Görev Yöneticisi'ndeki gibi; optimizasyonla neredeyse ayrılanın tamamı.",
       "load": "Yükleme",
       "loadHint": "Başlatmadan ana menüye kadar: oyunun modları ve dokuları yüklediği süre",
       "pauses": "Takılmalar",
-      "pausesHint": "Yüklemeden sonra çöp toplayıcının 100 ms'den uzun duraklamaları. Bu anlarda oyun saniyenin bir kesri kadar donar.",
+      "pausesHint": "Yüklemeden sonra Java belleği temizlerken yaşanan 100 ms'den uzun donmalar.",
       "pausesNone": "yok",
       "pausesLongest": "en fazla {{value}}",
       "mods": "Modlar",
@@ -3028,17 +3028,17 @@
       "hintHeap": "Olağan {{typical}}, zirve {{peak}}, ayrılan {{allocated}}",
       "adviceTitle": "Bellek önerisi",
       "adviceNone": "Bellek ölçümleri biriktiğinde öneri görünür.",
-      "advicePauses_one": "Son başlatmalarda çöp toplayıcıdan kaynaklanan en fazla {{count}} belirgin takılma oldu. Oyun ayarlarında “JVM optimizasyonu”nu açın: duraklamaları kısaltır.",
-      "advicePauses_other": "Son başlatmalarda çöp toplayıcıdan kaynaklanan en fazla {{count}} belirgin takılma oldu. Oyun ayarlarında “JVM optimizasyonu”nu açın: duraklamaları kısaltır.",
+      "advicePauses_one": "Son başlatmalarda en fazla {{count}} belirgin takılma oldu — ayarlardan optimizasyonu açın.",
+      "advicePauses_other": "Son başlatmalarda en fazla {{count}} belirgin takılma oldu — ayarlardan optimizasyonu açın.",
       "advice": {
-        "tight": "Oyun ayrılan {{allocated}} belleğin {{peak}} kadarını kullandı: bellek sınırda, çöp toplayıcı daha sık çalışıyor ve oyun takılıyor. Kuruluma {{suggest}} ayırın.",
-        "tightMax": "Oyun ayrılan {{allocated}} belleğin {{peak}} kadarını kullandı: bellek sınırda ve bu bilgisayar daha fazlasını veremez. Daha hafif modlar veya daha kısa görüş mesafesi yardımcı olur.",
-        "excess": "Oyuna yaklaşık {{peak}} yetiyor, ama {{allocated}} ayrılmış. Gerisi boşta duruyor: {{suggest}} değerine düşürüp belleği sisteme bırakabilirsiniz.",
-        "ok": "{{allocated}} ayrıldı, oyun en fazla {{peak}} kullandı. Pay yeterli: değiştirecek bir şey yok."
+        "tight": "Oyun {{allocated}} belleğin {{peak}} kadarını kullandı, bellek sınırda — kuruluma {{suggest}} verin.",
+        "tightMax": "Azami {{allocated}} bellekte zirve {{peak}} — görüş mesafesini düşürün ya da ağır modları kaldırın.",
+        "excess": "Oyuna {{allocated}} belleğin yaklaşık {{peak}} kadarı yetiyor — {{suggest}} değerine düşürün.",
+        "ok": "{{allocated}} ayrıldı, oyun en fazla {{peak}} kullandı — pay yeterli."
       },
       "basedOn_one": "{{count}} başlatmaya göre",
       "basedOn_other": "{{count}} başlatmaya göre",
-      "about": "Ölçüm oyunu yavaşlatmaz: launcher Java'nın çöp toplayıcı günlüğünü okur ve 15 saniyede bir işlemin belleğine bakar. FPS bu yolla ölçülemez: bunun için oyunun içinde bir mod gerekir.",
+      "about": "Ölçümler oyunu yavaşlatmaz ama FPS göstermez — bunun için bir mod gerekir.",
       "changesTitle": "Neler değişti",
       "changesEmpty": "İlk ölçümden bu yana modlar ve ayarlar değişmedi.",
       "loadChart": "Başlatmalara göre yükleme",
@@ -3053,8 +3053,8 @@
         "java": "Java {{from}} → {{to}}",
         "loader": "Yükleyici {{from}} → {{to}}",
         "minecraft": "Minecraft {{from}} → {{to}}",
-        "optimizedOn": "JVM optimizasyonu açıldı",
-        "optimizedOff": "JVM optimizasyonu kapatıldı"
+        "optimizedOn": "Java optimizasyonu açıldı",
+        "optimizedOff": "Java optimizasyonu kapatıldı"
       },
       "units": {
         "mb": "MB",
@@ -3090,7 +3090,7 @@
     "fromSettings": "Ayarlar’dan:",
     "fromInstance": "Kurulumdan:",
     "optimizedOff": "standart çöp toplayıcı",
-    "optimizedHint": "Ayarlar’daki optimize edilmiş G1GC seti otomatik olarak eklenir. Tam listeyi geçerli komutta görün.",
+    "optimizedHint": "Ayarlar'daki G1GC seti kendiliğinden eklenir — tüm bayrakları görmek için tıklayın.",
     "diag": {
       "malformed": "{{flag}} sözdizimi hatası içeriyor gibi görünüyor",
       "duplicate": "{{flag}} zaten eklendi — sonuncusu geçerli olur",
@@ -3102,8 +3102,8 @@
       "remove": "Kaldır",
       "moveToGame": "Oyun’a taşı",
       "moveToJvm": "JVM’e taşı",
-      "dangerous": "Başlatıcı {{flag}} bayrağını Java’ya iletmeyecek: yalnızca bellek, GC, modül ve sistem özelliği bayraklarına izin verilir. Kendiniz eklemediyseniz kaldırın.",
-      "dangerousGame": "Başlatıcı {{flag}} argümanını oyuna iletmeyecek: bu tür argümanlar üçüncü taraf kod yükleyebilir. Kendiniz eklemediyseniz kaldırın."
+      "dangerous": "Başlatıcı {{flag}} bayrağını Java'ya iletmez: yalnızca bellek, GC, modül ve -D özellik bayraklarına izin var.",
+      "dangerousGame": "Başlatıcı {{flag}} argümanını oyuna iletmez — bu tür argümanlar yabancı kod yükleyebilir."
     },
     "catalog": {
       "utf8": "UTF-8 kodlaması",
@@ -3136,12 +3136,12 @@
     "dropped": {
       "title_one": "{{count}} argüman başlatmada atılacak",
       "title_other": "{{count}} argüman başlatmada atılacak",
-      "hint": "Başlatıcı, yabancı kod yükleyebilen veya dosyaların üzerine yazabilen argümanları reddeder."
+      "hint": "Bu tür argümanlar yabancı kod yükleyebilir ya da dosyaların üzerine yazabilir."
     }
   },
   "jvmFlags": {
-    "title": "JVM optimizasyonu ne yapar",
-    "intro": "Minecraft sunucularında ve büyük mod paketlerinde yaygın olan, ayarlanmış bir çöp toplayıcı bayrakları seti (Aikar's flags). Java belleği küçük adımlarla boşaltır, bu yüzden oyun daha az takılır. Aşağıdaki her bayrak başlatma komutuna eklenir.",
+    "title": "Java optimizasyonu ne yapar",
+    "intro": "Java için Aikar bayrakları: bellek küçük adımlarla boşaltılır, oyun daha az takılır.",
     "whatsInside": "Neler içerir",
     "groups": {
       "memory": "Bellek",
@@ -3152,27 +3152,27 @@
       "auto": "Kendiliğinden eklenir"
     },
     "flags": {
-      "heap": "Başlangıç belleği en büyük değere eşittir: Java ayrılan belleğin tamamını hemen alır ve büyütmek için duraklamaz.",
-      "AlwaysPreTouch": "Başlangıçta bu belleğin her sayfasına dokunur. Açılış biraz uzar ama oyun yeni belleği ilk kez kullanırken takılmaz.",
-      "UseG1GC": "G1 toplayıcısını kullanır: oyunu tek ve uzun bir temizlik için dondurmak yerine belleği küçük bölgeler halinde temizler.",
+      "heap": "Başlangıç belleği azami değere eşittir, böylece Java onu büyütmek için hiç duraklamaz.",
+      "AlwaysPreTouch": "Tüm bu belleği başlangıçta hazırlar: açılış biraz uzar ama oyunda takılma olmaz.",
+      "UseG1GC": "G1 toplayıcı belleği tek uzun duraklama yerine küçük bölgeler hâlinde temizler.",
       "MaxGCPauseMillis": "G1'den her duraklamayı 200 ms'nin altında tutmasını ister.",
       "ParallelRefProcEnabled": "Nesneler arası referansları birkaç iş parçacığında işler, bu da duraklamaları kısaltır.",
-      "DisableExplicitGC": "Modların kendilerinin istediği tam temizlikleri (System.gc()) yok sayar; bunlar donmaların sık bir nedenidir.",
-      "G1NewSizePercent": "Belleğin en az %30'unu yeni nesnelere ayırır. Minecraft her tick'te binlercesini oluşturur ve geniş bir alan daha seyrek dolar.",
+      "DisableExplicitGC": "Modların System.gc() ile istediği toplamaları yok sayar — donmaların sık bir nedeni.",
+      "G1NewSizePercent": "Belleğin en az %30'unu yeni nesnelere verir — Minecraft her tick'te binlercesini oluşturur.",
       "G1MaxNewSizePercent": "Bu alanın belleğin %40'ına kadar büyümesine izin verir.",
-      "SurvivorRatio": "Ara alanı (survivor) küçültür: Minecraft nesneleri genellikle ya hemen gereksiz olur ya da uzun yaşar.",
-      "MaxTenuringThreshold": "Bir temizlikten sağ çıkan nesne, ileri geri kopyalanmak yerine hemen uzun ömürlü verilere taşınır.",
-      "InitiatingHeapOccupancyPercent": "Bellek %15 dolduğunda uzun ömürlü verileri arka planda işaretlemeye başlar: son anda değil, önceden.",
+      "SurvivorRatio": "Survivor alanını küçültür: Minecraft nesneleri ya hemen gereksizleşir ya da uzun yaşar.",
+      "MaxTenuringThreshold": "Bir toplamadan sağ çıkan nesne, gereksiz kopyalama olmadan doğrudan uzun ömürlü verilere geçer.",
+      "InitiatingHeapOccupancyPercent": "Uzun ömürlü verileri son anda değil, bellek %15 dolunca işaretlemeye başlar.",
       "G1MixedGCCountTarget": "Uzun ömürlü verilerin temizliğini 4 geçişe yayar, böylece her biri kısa olur.",
       "G1MixedGCLiveThresholdPercent": "Canlı verisi %90'ın altında olan bölgeleri temizler, böylece her geçişte daha fazla yer açılır.",
       "G1HeapWastePercent": "Kırıntılar için ek temizlik başlatmamak adına %5'e kadar kalan çöpe göz yumar.",
-      "G1ReservePercent": "Ani artışlar için belleğin %20'sini yedekte tutar. Yedek olmadan Java'nın yeri dolabilir ve uzun bir tam temizlik yapabilir.",
-      "G1HeapRegionSize": "Belleği 8 MB'lık bölgelere ayırır; böylece chunk verileri gibi büyük nesneler daha seyrek \"devasa\" sayılıp yavaş yoldan işlenir.",
+      "G1ReservePercent": "Ani artışlar uzun bir tam toplamaya yol açmasın diye belleğin %20'sini yedekte tutar.",
+      "G1HeapRegionSize": "Belleği 8 MB'lık bölgelere ayırır, böylece chunk verileri yavaş yola daha az düşer.",
       "G1RSetUpdatingPauseTimePercent": "Bir duraklamanın en fazla %5'ini referans kayıtlarına harcar, gerisi arka planda yapılır.",
-      "UnlockExperimentalVMOptions": "Deneysel bayraklara izin verir: o olmadan yeni nesne alanının iki boyut bayrağı çalışmazdı.",
-      "PerfDisableSharedMem": "Java'nın performans istatistiklerini diskteki bir dosyaya yazmasını engeller; yavaş bir diskte bu, nadir donmalara yol açar.",
-      "UseCompactObjectHeaders": "Java 25 ve sonrası: kompakt nesne başlıkları, aynı oyun daha az bellek kullanır. Kurulum argümanları bunu belirlemiyorsa kendiliğinden eklenir.",
-      "lwjglUnsafeAgent": "Java 25'te Minecraft 26.1–26.2: LWJGL 3.4.0–3.4.1 için bellek erişiminde kaybedilen FPS'i geri getiren küçük bir yama. Kendiliğinden indirilir ve etkinleştirilir."
+      "UnlockExperimentalVMOptions": "Deneysel bayraklara izin verir; yeni nesnelerin iki boyut bayrağı buna ihtiyaç duyar.",
+      "PerfDisableSharedMem": "Java'nın diske istatistik yazmasını engeller — yavaş diskte bu nadir donmalara yol açar.",
+      "UseCompactObjectHeaders": "Java 25 ve sonrası: kompakt nesne başlıkları sayesinde aynı oyun daha az bellek kullanır.",
+      "lwjglUnsafeAgent": "Java 25'te Minecraft 26.1–26.2: kaybolan FPS'i geri getiren bir LWJGL 3.4.0–3.4.1 yaması."
     }
   },
   "selectPaths": {
@@ -4744,7 +4744,7 @@
   },
   "aiCrash": {
     "title": "Yapay zekâ ile çökme analizi",
-    "consentDescription": "Günlükten yollar, oyuncu adları ve belirteçler temizlenir, ardından bir yapay zekâ modelinin teşhis koyduğu sunucumuza gönderilir.",
+    "consentDescription": "Yollar, takma adlar ve giriş verileri çıkarılmış günlük Grubie sunucusuna gider ve nedeni orada yapay zekâ bulur.",
     "sentItems": "Neler gönderilecek",
     "fact": {
       "chars": "Günlük karakterleri",
@@ -4780,7 +4780,7 @@
     "errors": {
       "noLog": "Analiz edilecek günlük yok.",
       "unauthorized": "Yapay zekâ analizini kullanmak için Grubie hesabınıza giriş yapın.",
-      "rateLimited": "Yapay zekâ analizi sınırına ulaştınız. Daha sonra tekrar deneyin.",
+      "rateLimited": "Yapay zekâ analizi sınırına ulaştınız — daha sonra tekrar deneyin.",
       "unavailable": "Yapay zekâ analizi şu anda kullanılamıyor."
     },
     "askAgent": "Asistana sor",
@@ -5582,9 +5582,9 @@
       },
       "hint": {
         "mods": "Ne modların kendisinde ne de topluluk paketlerinde bulunan metinleri Grubie sunucusunda yapay zekâ çevirir.",
-        "packs": "Mod paketinin kendi yüklediği kaynak paketlerindeki metinler: Paxi, OpenLoader, Global Packs, KubeJS.",
-        "books": "Lavender ve Patchouli kitapları. Çeviri, orijinalin yanına kendi kaynak paketimize eklenir; yazarın dosyaları değişmez.",
-        "quests": "FTB Quests kendi çeviri dosyasını alır. QuestZ bölümleri yedek olarak İngilizce metinle yeniden yazılır; çeviriyi kapattığınızda orijinal geri gelir."
+        "packs": "Paxi, OpenLoader, Global Packs ve KubeJS'in yüklediği paketlerin metinleri.",
+        "books": "Lavender ve Patchouli kitapları ayrı bir kaynak paketinde çevrilir, yazarın dosyaları değişmez.",
+        "quests": "FTB Quests kendi çeviri dosyasını alır, QuestZ ise çeviri kapatılınca özgün hâline döner."
       },
       "empty": {
         "mods": "Yapay zekâya iş kalmadı: modlar kendileri ya da topluluk paketleriyle çevrilmiş",
@@ -5794,15 +5794,15 @@
     "noChangelog": "Yazar bu sürümdeki değişiklikleri açıklamamış.",
     "changelogFailed": "Değişiklik günlüğü {{site}} sitesinden yüklenemedi.",
     "loadFailed": "Mod paketi {{site}} sitesinden yüklenemedi",
-    "loadFailedHint": "Kurulum her zamanki gibi çalışıyor. Bağlantınızı kontrol edip tekrar deneyin.",
-    "downloadFailedHint": "Yeni sürüm {{site}} sitesinden indirilmedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "loadFailedHint": "Kurulum her zamanki gibi çalışıyor — bağlantınızı kontrol edip tekrar deneyin.",
+    "downloadFailedHint": "Yeni sürüm {{site}} sitesinden indirilemedi — bağlantınızı kontrol edip tekrar deneyin.",
     "downloadsCount": "İndirmeler: {{value}}",
     "upToDate": "Mod paketinin en son sürümüne sahipsiniz.",
     "updateTo": "{{version}} sürümüne güncelle",
     "switchTo": "{{version}} sürümüne geç",
     "newInstance": "{{version}} ile yeni kurulum",
     "otherGame": "Bu sürüm Minecraft {{version}} için",
-    "otherGameHint": "Bir kurulumun oyun sürümü değiştirilemez. Yeni bir kurulum oluşturulacak ve mevcut kurulum olduğu gibi kalacak.",
+    "otherGameHint": "Oyun sürümü değiştirilemez — mod paketi yeni bir kurulum olarak yüklenir, mevcut kurulum olduğu gibi kalır.",
     "otherProject": "Bu dosya başka bir mod paketine ait: {{title}}",
     "loaderMissing": "Bu mod paketi sürümünün ihtiyaç duyduğu yükleyici sürümü bulunamadı.",
     "openSite": "{{site}} sitesinde aç",
@@ -5824,7 +5824,7 @@
     },
     "blocked": {
       "downloaded": "Bu kurulumu yazarı güncelliyor: yeni sürümler Grubie üzerinden gelir.",
-      "noBase": "Bu kurulum güncellenemez: başlatıcı neyin mod paketinden geldiğini bilmiyor. Bu, dışa aktarılmış kopyalarda olur.",
+      "noBase": "Başlatıcı mod paketinden neyin geldiğini bilmiyor — dışa aktarılmış kopyalarda böyle olur.",
       "unsaved": "Önce değişikliklerinizi kaydedin veya sıfırlayın.",
       "running": "Kurulumu güncellemek için oyunu kapatın.",
       "offline": "{{site}} ile bağlantı yok."
@@ -5834,7 +5834,7 @@
       "olderTitle": "Eski sürüme geçişin değiştirecekleri",
       "apply": "Güncelle",
       "switch": "Geç",
-      "olderWarning": "Bu eski bir sürüm. Daha yeni modlarla açılmış bir dünya yüklenmeyebilir — önce dünyalarınızı yedekleyin.",
+      "olderWarning": "Daha yeni modlarla açılmış dünyalar yüklenmeyebilir — önce onları yedekleyin.",
       "loader": "Yükleyici sürümü {{version}} olarak değişir",
       "own": "Kendi eklediğiniz modlar kalır: {{count}}",
       "removedByUser": "Kaldırdığınız mod paketi modları geri gelmeyecek: {{count}}",
@@ -5876,7 +5876,7 @@
       "source": "Arşivden kuruldu",
       "noLabel": "Sürüm belirtilmemiş",
       "how": "Güncelleme nasıl yapılır",
-      "howMods": "Yazarın modları güncellenir. Kendi eklediğiniz veya kapattığınız modlar olduğu gibi kalır.",
+      "howMods": "Yazarın modları güncellenir, sizin eklediğiniz ya da kapattığınız modlar olduğu gibi kalır.",
       "howConfigs": "Değiştirdiğiniz ayar dosyaları yazarın sürümüyle değiştirilir; kopyalarınız geri almak için saklanır.",
       "howKept": "Dünyalara, oyun ayarlarına ve sunucu listesine dokunulmaz.",
       "howPreview": "Uygulamadan önce başlatıcı neyin değişeceğini gösterir, sonrasında önceki sürüme dönmenize izin verir."
@@ -6012,7 +6012,7 @@
     "more": "Günlük işlemleri",
     "copyLog": "Günlüğü kopyala",
     "readFailedTitle": "{{name}} okunamadı",
-    "readFailedHint": "Dosya diskte, ancak başlatıcı onu okuyamadı: başka bir program tarafından kilitlenmiş veya hasarlı olabilir.",
+    "readFailedHint": "Dosya diskte var ama başka bir program tarafından kullanılıyor ya da bozuk olabilir.",
     "emptyTitle": "Henüz günlük yok",
     "emptyHint": "İlk çalıştırmadan sonra görünürler: oyun günlüğü, çökme raporu ve çalıştırma geçmişi.",
     "noFileTitle": "Bu çalıştırmanın günlüğü saklanmadı",
@@ -6045,7 +6045,7 @@
       "native": "JVM dökümü"
     },
     "sourceHint": {
-      "console": "Başlatıcı izlerken oyun işleminin yazdırdığı her şey — günlük dosyasına hiç ulaşmayan satırlar dahil.",
+      "console": "Oyunun konsola yazdığı her şey, günlük dosyasına geçmeyen satırlar dahil.",
       "log": "Oyunun kendisinin logs klasörüne yazdığı günlük dosyası.",
       "report": "Oyunun çöktüğünde yazdığı crash-reports dosyası.",
       "debug": "debug.log — ayrıntılı günlük, yalnızca oyuna tutması söylendiyse.",
@@ -6330,7 +6330,7 @@
       "downgrade": "Bazı modlar eski bir yükleyici sürümünde açılmayabilir.",
       "published": "Geçişten sonra onu oyuncularınız için yayımlamanız önerilecek.",
       "server": "Kurulumun sunucusu kendi yükleyici sürümünü korur.",
-      "generation": "Bu farklı bir Ornithe eşleme nesli. Modlar yalnızca derlendikleri nesille çalışır."
+      "generation": "Bu başka bir Ornithe nesli — modlar yalnızca derlendikleri nesille çalışır."
     },
     "actions": {
       "update": "{{version}} sürümüne güncelle",
@@ -6362,11 +6362,11 @@
     },
     "ornithe": {
       "title": "Modlar başka bir Ornithe nesli için derlenmiş",
-      "switchHint": "{{mods}}: gen{{generation}} için derlenmiş, kurulum ise gen{{current}} kullanıyor. Yükleyiciyi değiştirin, oyun açılacak.",
+      "switchHint": "{{mods}}: gen{{generation}} için derlenmiş, kurulum ise gen{{current}} kullanıyor — yükleyiciyi değiştirin.",
       "switchAction": "gen{{generation}} nesline geç",
       "switching": "Yükleyici {{version}} sürümüne geçiriliyor…",
       "mixedTitle": "Farklı Ornithe nesilleri için modlar",
-      "mixedHint": "Kurulum gen{{current}} kullanıyor, ancak {{mods}} gen{{generation}} için derlenmiş. Onları kaldırın veya gen{{current}} için sürümlerini kurun.",
+      "mixedHint": "{{mods}}: gen{{generation}} için derlenmiş — bunları kaldırın ya da gen{{current}} sürümlerini kurun.",
       "more": "{{list}} ve {{count}} tane daha"
     }
   },
@@ -6568,7 +6568,7 @@
     "list": {
       "title": "Jar modları",
       "add": "Dosya ekle",
-      "empty": "Eski sürümler için yapılmış .jar veya .zip modları ekleyin — ModLoader, Better Than Wolves ve benzerleri. Dosyaları oyunun üzerine minecraft.jar içine yazılır.",
+      "empty": "Eski sürümler için .jar veya .zip modları ekleyin, örneğin ModLoader ya da Better Than Wolves.",
       "missing": "Dosya bulunamadı",
       "moveUp": "Yukarı taşı",
       "moveDown": "Aşağı taşı",
@@ -6586,7 +6586,7 @@
     "notes": {
       "title": "Nasıl çalışır",
       "order": "Modlar yukarıdan aşağıya uygulanır: iki mod aynı dosyayı değiştirdiğinde alttaki kazanır.",
-      "untouched": "Orijinal dosyalara dokunulmaz: yamalı jar, META-INF imzaları olmadan başlatma sırasında oluşturulur.",
+      "untouched": "Özgün dosyalar değişmez: yamalı jar başlatma sırasında oluşturulur.",
       "local": "Jar modları bu bilgisayarda kalır ve mod paketiyle birlikte yayımlanmaz."
     }
   },
@@ -6782,12 +6782,12 @@
       "openSettings": "Kurulum ayarları",
       "notInstalled": "Java {{major}} kurulu değil — bütünlük denetimini çalıştırın",
       "rosettaMissing": "Bu sürüm Apple Silicon'da Rosetta 2 gerektirir",
-      "rosettaHint": "Eski Minecraft sürümlerinde M serisi çipler için kütüphane yoktur, bu yüzden oyun Apple'ın çeviricisiyle çalışır. Kurulum bir dakika sürer ve Mac parolanızı ister.",
+      "rosettaHint": "Kurulum yaklaşık bir dakika sürer ve Mac parolanızı ister.",
       "installRosetta": "Rosetta'yı yükle",
       "rosettaInstalling": "Rosetta 2 yükleniyor…",
       "rosettaPrompt": "Grubie Launcher, eski Minecraft sürümlerini çalıştırmak için Rosetta 2'yi yüklemek istiyor.",
       "rosettaInstalled": "Rosetta 2 yüklendi — oyunu yeniden başlatın",
-      "rosettaFailed": "Rosetta 2 yüklenemedi. Terminal'de yükleyebilirsiniz: softwareupdate --install-rosetta"
+      "rosettaFailed": "Rosetta 2 yüklenemedi — Terminal'de yükleyin: softwareupdate --install-rosetta"
     }
   },
   "seasonal": {
@@ -7049,13 +7049,13 @@
   "launchSettings": {
     "gpu": {
       "title": "Ekran kartı",
-      "description": "İki ekran kartlı dizüstü bilgisayarda oyun seçtiğiniz kartta açılır. “Otomatik” seçimi sisteme bırakır.",
+      "description": "İki ekran kartlı dizüstü bilgisayarlar için; “Otomatik” seçimi sisteme bırakır.",
       "auto": "Otomatik",
       "discrete": "Harici",
       "integrated": "Dahili"
     },
     "backend": {
-      "title": "Grafik API'si",
+      "title": "Grafik motoru",
       "game": "Oyundaki gibi",
       "opengl": "OpenGL",
       "vulkan": "Vulkan",
@@ -7067,10 +7067,10 @@
       "title": "Linux'ta başlatma",
       "hint": "Tüm kurulumlar için; bir kurulum kendi ayarlarında farklısını belirleyebilir.",
       "gameMode": "GameMode",
-      "gameModeDescription": "Feral GameMode, oyun sürerken işlemciyi ve ekran kartını performans moduna alır.",
+      "gameModeDescription": "Oyun süresince işlemciyi ve ekran kartını performans moduna geçirir.",
       "mangoHud": "MangoHud",
       "mangoHudDescription": "Oyunun üstünde FPS, yük ve sıcaklıkları gösteren bir katman.",
-      "missing": "Sistemde bulunamadı — {{name}} paketini kurun. O olmadan oyun her zamanki gibi açılır.",
+      "missing": "Sistemde bulunamadı — {{name}} paketini yükleyin; o olmadan oyun her zamanki gibi açılır.",
       "wrapper": "Sarmalayıcı komut",
       "wrapperDescription": "Oyun bu program üzerinden açılır, örneğin prime-run veya gamescope -f --.",
       "wrapperBroken": "Bir tırnak kapanmamış, bu yüzden sarmalayıcı atlanır.",
@@ -7078,11 +7078,11 @@
       "envDescription": "Her satıra bir tane: AD=değer.",
       "envInvalid": "“{{line}}” satırı atlandı: AD=değer biçimini kullanın.",
       "preLaunch": "Başlatmadan önce",
-      "preLaunchDescription": "Bir kabuk komutu. Hata verirse oyun açılmaz. $INST_NAME, $INST_DIR, $INST_MC_DIR ve $INST_JAVA kullanılabilir.",
+      "preLaunchDescription": "Komut başarısız olursa oyun açılmaz; $INST_NAME, $INST_DIR, $INST_MC_DIR ve $INST_JAVA kullanılabilir.",
       "postExit": "Oyun kapandıktan sonra",
       "postExitDescription": "Oyun kapandığında çalışır; çıkış kodu $INST_EXIT_CODE içindedir.",
       "configure": "Ayarla",
-      "inheritedHint": "Şu anda başlatıcının genel ayarları geçerli. Bu kurulum için kendi ayarlarınızı belirlemek üzere “Başlatıcıdan devralındı” düğmesine tıklayın.",
+      "inheritedHint": "Şu an başlatıcının genel ayarları geçerli — burada yapılan her değişiklik bu kurulum için ayrı ayar oluşturur.",
       "summaryWrapper": "sarmalayıcı",
       "summaryEnv": "değişkenler",
       "summaryHooks": "komutlar",
@@ -7091,7 +7091,7 @@
   },
   "launchHooks": {
     "preLaunchFailed": "Başlatma öncesi komut oyunun açılmasını engelledi",
-    "preLaunchExitCode": "{{code}} koduyla sonlandı. Linux başlatma ayarlarından düzeltin.",
+    "preLaunchExitCode": "Çıkış kodu {{code}} — komutu “Linux'ta başlatma” ayarlarında düzeltin.",
     "preLaunchTimedOut": "2 dakika içinde bitmedi."
   },
   "launchMemory": {
@@ -7104,7 +7104,7 @@
     "menu": "Hesapla başlat…",
     "hint": "Başka bir hesapla tek seferlik başlatma; seçili hesap değişmez",
     "title": "Hesapla başlat",
-    "description": "“{{name}}” kurulumu. Başlatıcıda seçili hesap değişmez.",
+    "description": "“{{name}}” için tek seferlik başlatma — başlatıcıda seçili hesap değişmez.",
     "current": "{{provider}} · şu an seçili",
     "sessionBroken": "Yeniden giriş yapın"
   },
@@ -7117,10 +7117,10 @@
   "packContent": {
     "optional": "İsteğe bağlı",
     "optionalShort": "isteğe bağlı",
-    "optionalHint": "Yazar bunları isteğe bağlı işaretledi. İşaretsiz dosyalar kapalı indirilir.",
+    "optionalHint": "İşaretlenmeyen dosyalar kapalı olarak indirilir.",
     "optionalFooter": "İşaretsiz dosyalar kapalı indirilir; daha sonra İçerik bölümünden açabilirsiniz",
     "unknown": "Bulunamadı",
-    "unknownHint": "Bu dosyalar CurseForge ve Modrinth'te yok. Yalnızca güvendiğiniz yazarınkileri işaretleyin.",
+    "unknownHint": "Bu dosyalar CurseForge ve Modrinth'te yok — yalnızca yazarına güvendiklerinizi işaretleyin.",
     "unknownRow": "CurseForge’da ve Modrinth’te bulunamadı",
     "uncheckedRow": "CurseForge ve Modrinth’te kontrol edilemedi",
     "unknownFooter": "CurseForge’da veya Modrinth’te olmayan işaretsiz dosyalar kurulmaz",
@@ -7131,7 +7131,7 @@
     "notFound": "Hiçbir şey bulunamadı",
     "enabledOf": "{{enabled}} / {{total}}",
     "empty": "Bu mod paketinde mod veya paket yok",
-    "failed": "İçerik {{site}} üzerinden okunamadı. Tekrar deneyin ya da mod paketini kurun; içerik bir sonraki adımda görünür.",
+    "failed": "{{site}} içeriği yüklenemedi — tekrar deneyin ya da bir sonraki adımda görün.",
     "tabs": {
       "overview": "Genel bakış",
       "contents": "İçerik"
@@ -7197,7 +7197,7 @@
     "title": "Ortak oyun ayarları",
     "connect": "Bağla",
     "disconnect": "Bağlantıyı kes",
-    "offHint": "Bu kurulumun kontrolleri, grafikleri, sunucuları ve geri kalanı kendine ait. Bağlandığında bunlar bir yedeğe kaydedilir.",
+    "offHint": "Bu kurulumun kendi ayarları var — bağlanınca bir yedeğe kaydedilir.",
     "pending": "Ortak ayarlar ilk başlatmada uygulanır",
     "connected": "Kurulum artık ortak ayarları kullanıyor",
     "disconnected": "Bağlantı kesildi: kurulumun kendi ayarları geri geldi",
@@ -7214,10 +7214,10 @@
     },
     "groupHints": {
       "controls": "Tuşlar, fare ve hassasiyet; mod tuşları da dahil.",
-      "video": "Grafikler, parlaklık, görüş alanı, arayüz boyutu ve ses düzeyi. Görüş mesafesi, mipmap ve oluşturma motoru kuruluma özel kalır.",
-      "servers": "Herhangi bir kurulumda eklenen sunucu hepsinde görünür. Mod paketinin sunucuları yalnızca o pakette kalır.",
-      "packs": "Etkin kaynak paketleri. Her kurulum yalnızca kendi sürümüne uygun paketleri alır.",
-      "hotbars": "Yaratıcı moddaki kaydedilmiş hızlı erişim çubukları. Aynı ya da daha yeni sürümdeki kurulumlara geçer.",
+      "video": "Grafikler, parlaklık, görüş alanı, arayüz ve ses; görüş mesafesi, mipmap ve oluşturma motoru hariç.",
+      "servers": "Herhangi bir kuruluma eklenen sunucu hepsinde görünür, mod paketinin sunucuları ise yalnızca onda kalır.",
+      "packs": "Etkin kaynak paketleri, ama her kurulum yalnızca kendi sürümüne uyanları alır.",
+      "hotbars": "Yaratıcı modun hızlı erişim çubukları aynı ya da daha yeni sürümlü kurulumlara geçer.",
       "history": "Sohbetteki son 50 komut."
     },
     "blocked": {
@@ -7415,12 +7415,12 @@
       "current": "güncel",
       "fewSessions": "az oturum",
       "buildSince": "{{date}} tarihinden beri",
-      "since": "Oturumlar {{date}} tarihinden beri sayılıyor. Yalnızca toplamları görürsünüz, oyuncuların takma adlarını asla.",
-      "noSessionsYet": "Sayım başladığından beri mod paketini kimse oynamadı. Yalnızca toplamları görürsünüz, oyuncuların takma adlarını asla.",
+      "since": "Oturumlar {{date}} tarihinden beri sayılıyor; yalnızca toplamları, takma adlar olmadan görürsünüz.",
+      "noSessionsYet": "Sayım başladığından beri kimse oynamadı — yalnızca toplamları, takma adlar olmadan göreceksiniz.",
       "failed": "Analiz yüklenemedi",
-      "failedHint": "Grubie sunucusu yanıt vermedi. Bir dakika sonra tekrar deneyin.",
+      "failedHint": "Grubie sunucusu yanıt vermedi — bir dakika sonra tekrar deneyin.",
       "unavailable": "Analiz henüz kullanılamıyor",
-      "unavailableHint": "Grubie sunucusu henüz oturumları saymıyor. Güncellemesinden sonra görünecek.",
+      "unavailableHint": "Analiz, Grubie sunucusu oturumları saymaya başlayınca görünecek.",
       "activePlayersCount_one": "30 günde {{count}} oyuncu",
       "activePlayersCount_other": "30 günde {{count}} oyuncu",
       "installsHint_one": "Tekrar bir gün sonra sayılır; toplam {{count}} hesap",
@@ -7486,7 +7486,7 @@
   },
   "bisect": {
     "title": "Suçluyu bul",
-    "intro": "Sihirbaz modların bir kısmını kapatır, siz oyunu başlatıp sorunun sürüp sürmediğini söylersiniz. Birkaç başlatmadan sonra tek bir mod ya da bir çift kalır. Sihirbazdan çıktığınızda tüm modlar eski hâline döner.",
+    "intro": "Sihirbaz birkaç başlatmada suçlu modu bulur, ardından tüm modları eski hâline getirir.",
     "search": "Mod bul",
     "notFound": "Hiçbir şey bulunamadı",
     "closeGame": "Devam etmek için oyunu kapatın",
@@ -7497,25 +7497,25 @@
     "continue": "Devam et",
     "locked": "Suçlu aranıyor — modları sihirbazdan çıktıktan sonra değiştirebilirsiniz",
     "reminder": "“{{name}}” içindeki suçlu araması bitmedi",
-    "reminderHint": "Şu anda bazı modlar kapalı. Aramaya devam edin ya da sihirbazdan çıkın — modlar eski hâline döner.",
+    "reminderHint": "Bazı modlar kapalı — aramaya devam edin ya da onları geri getirmek için sihirbazdan çıkın.",
     "finished": "Modlar eski hâline döndü",
     "finishedDisabled_one": "Modlar eski hâline döndü, suçlu kapalı",
     "finishedDisabled_other": "Modlar eski hâline döndü, {{count}} mod kapalı",
     "renameFailed_one": "{{count}} dosya değiştirilemedi",
     "renameFailed_other": "{{count}} dosya değiştirilemedi",
-    "renameFailedHint": "Dosyayı başka bir program kullanıyor. Onu kapatıp adımı tekrarlayın.",
+    "renameFailedHint": "Dosyayı başka bir program kullanıyor — onu kapatıp adımı tekrarlayın.",
     "reason": {
       "running": "Önce oyunu kapatın — oyun açıkken mod dosyaları kilitlidir.",
       "exists": "Bu kurulumda zaten bir arama sürüyor.",
       "missing": "Bu kurulumdaki arama zaten bitti.",
-      "changed": "Mod klasörü değişti. Sihirbazı yeniden açın."
+      "changed": "Mod klasörü değişti — sihirbazı yeniden açın."
     },
     "how": {
       "title": "Nasıl çalışır",
       "split": "Sihirbaz şüphelilerin bir kısmını kapatır; onlara bağlı modlar da birlikte kapanır",
       "play": "Oyunu başlatıp soruna yol açan şeyi tekrarlarsınız",
       "answer": "“Hâlâ var” ya da “Geçti” diye yanıtlarsınız — şüpheli listesi yarıya iner",
-      "restore": "Sihirbazdan çıktığınızda modlar eski hâline döner — başlatıcı aramanın ortasında kapansa bile"
+      "restore": "Sihirbazdan çıkınca modlar eski hâline döner, başlatıcı aramanın ortasında kapansa bile"
     },
     "setup": {
       "keepTitle": "Açık bırak",
@@ -7529,7 +7529,7 @@
     },
     "duplicates": {
       "title": "Önce aynı modun kopyaları",
-      "text": "Bir mod klasörde birkaç kez var. İlk başlatma tek bir sürümle yapılır; hangisinin kalacağını seçin."
+      "text": "Bir mod klasörde birkaç kez var — ilk başlatma için sürümü seçin."
     },
     "list": {
       "extra": "fazla kopya",
@@ -7542,11 +7542,11 @@
       "run": "Başlatma {{number}}",
       "left_one": "yaklaşık {{count}} başlatma kaldı",
       "left_other": "yaklaşık {{count}} başlatma kaldı",
-      "duplicates_one": "Modun fazla kopyası kapatıldı. Oyunu başlatın ve sorunun sürüp sürmediğine bakın.",
-      "duplicates_other": "Fazla kopyalar kapatıldı ({{count}}). Oyunu başlatın ve sorunun sürüp sürmediğine bakın.",
-      "test": "{{total}} şüpheli moddan {{enabled}} tanesi açık. Oyunu başlatın, soruna yol açan şeyi tekrarlayın, oyunu kapatın ve yanıtlayın.",
+      "duplicates_one": "Fazla kopya kapatıldı — oyunu başlatıp sorunun sürüp sürmediğine bakın.",
+      "duplicates_other": "Kapatılan fazla kopya: {{count}} — oyunu başlatıp sorunun sürüp sürmediğine bakın.",
+      "test": "{{total}} şüpheliden {{enabled}} tanesi açık: sorunu oyunda tekrarlayın, oyunu kapatın ve yanıtlayın.",
       "crashed": "Oyun bir hatayla kapandı",
-      "contradiction": "Bu yanıt {{number}}. başlatmayla çelişiyor — sorun her seferinde ortaya çıkmıyor olabilir. Yeniden deneyin ya da geri dönün.",
+      "contradiction": "Bu yanıt {{number}}. başlatmayla çelişiyor: yeniden denetleyin ya da geri dönün.",
       "launch": "Oyunu başlat",
       "running": "Oyun açık — denetleyip kapatın",
       "yes": "Hâlâ var",
@@ -7559,31 +7559,31 @@
     "result": {
       "found": {
         "title": "Suçlu bulundu",
-        "text": "Bu modla sorun var, onsuz yok. Diğer modların bir suçu yok."
+        "text": "Bu modla sorun var, onsuz yok — diğer modların bir suçu yok."
       },
       "foundMany": {
         "title": "Modların bir birleşimi",
-        "text": "Sorun yalnızca bu modlar birlikte açıkken ortaya çıkıyor. Güncellemelerine bakın ya da yalnızca birini tutun."
+        "text": "Sorun yalnızca bu modlar birlikte açıkken çıkıyor — güncellemelerine bakın ya da yalnızca birini bırakın."
       },
       "duplicatesFound": {
         "title": "Neden: aynı modun kopyaları",
-        "text": "Tek sürümle sorun geçti. Fazla kopyaları şimdi kapatın, kütüphaneden silin."
+        "text": "Tek sürümle sorun geçti — fazla kopyaları şimdi kapatın, kütüphanede silin."
       },
       "notInSuspects": {
         "title": "Sorun bu modlarda değil",
-        "text": "Tüm şüpheliler kapalıyken bile sorun sürdü. Neden, açık bıraktığınız modlarda, ayarlarda ya da oyunun kendisinde."
+        "text": "Tüm şüpheliler kapalıyken de sorun sürdü — neden diğer modlarda, ayarlarda ya da oyunun kendisinde."
       },
       "notReproduced": {
         "title": "Sorun ortaya çıkmadı",
-        "text": "Tüm modlar açıkken sorun ortaya çıkmadı. Her seferinde olmuyorsa geri dönüp yeniden deneyin."
+        "text": "Tüm modlar açıkken sorun çıkmadı — her seferinde olmuyorsa geri dönüp yeniden denetleyin."
       },
       "inconsistent": {
         "title": "Yanıtlar çelişiyor",
-        "text": "Sorun yalnızca bazen ortaya çıkıyor gibi. Bir adım geri dönüp daha dikkatli denetleyin."
+        "text": "Sorun her seferinde çıkmıyor gibi — bir adım geri dönüp daha dikkatli denetleyin."
       },
       "tooMany": {
         "title": "Aynı anda çok fazla mod",
-        "text": "Sorun üçten fazla moda bağlı. Şimdiye kadar bulunanlar bunlar — aralarındaki bağlara ve güncellemelere bakın."
+        "text": "Sorun üçten fazla moda bağlı — şimdiye kadar bulunanların ilişkilerine ve güncellemelerine bakın."
       },
       "disableCulprits_one": "Kapat ve çık",
       "disableCulprits_other": "Kapat ve çık",
@@ -7595,8 +7595,8 @@
   },
   "modpackScan": {
     "unlisted": "“{{name}}” katalogdan kaldırıldı",
-    "unlistedHint_one": "{{files}} içinde bilinen kötü amaçlı kod bulundu. Dosya sunucudan silindi — modu değiştirip kurulumu yeniden yayımlayın.",
-    "unlistedHint_other": "{{files}} içinde bilinen kötü amaçlı kod bulundu. Dosyalar sunucudan silindi — modları değiştirip kurulumu yeniden yayımlayın.",
+    "unlistedHint_one": "{{files}} içinde kötü amaçlı kod bulundu — modu değiştirip kurulumu yeniden yayımlayın.",
+    "unlistedHint_other": "{{files}} içinde kötü amaçlı kod bulundu — modları değiştirip kurulumu yeniden yayımlayın.",
     "open": "Kurulumu aç"
   },
   "optifine": {
@@ -7612,7 +7612,7 @@
     },
     "sodium": {
       "better": "Bu sürümde Sodium + Iris daha iyi",
-      "why": "Yeni sürümlerde OptiFine modlarla anlaşamaz. Sodium daha hızlı, Iris aynı shader'ları kullanır.",
+      "why": "Yeni sürümlerde OptiFine modlarla anlaşamaz, Sodium daha hızlıdır ve Iris aynı shader'ları kullanır.",
       "action": "Sodium'a geç"
     },
     "list": {
@@ -7637,8 +7637,8 @@
     },
     "notes": {
       "terms": "Dosya resmi optifine.net sitesinden indirilir ve yalnızca bu bilgisayarda saklanır; biz onu dağıtmıyoruz. İndirme başarısız olursa OptiFine sayfası açılır: oradaki Download düğmesine tıklayın.",
-      "forgeOlder": "Bu OptiFine sürümü Forge {{version}} veya daha yenisini gerektirir. Forge’u yükleyici kartından güncelleyin ya da daha eski bir OptiFine sürümü seçin.",
-      "shaders": "Gölgelendiriciler oyunda açılır: Seçenekler → Görüntü Ayarları → Shaders. Gölgelendirici paketlerini shaderpacks klasörüne koyun."
+      "forgeOlder": "Forge {{version}} veya daha yenisi gerekli — Forge'u güncelleyin ya da daha eski bir OptiFine seçin.",
+      "shaders": "Gölgelendirici paketlerini shaderpacks klasörüne koyup açın: Seçenekler → Görüntü Ayarları → Shaders."
     },
     "actions": {
       "download": "{{edition}} indir ve kur",
@@ -7668,14 +7668,14 @@
     },
     "errors": {
       "fileMissing": "OptiFine dosyası bu bilgisayarda yok; OptiFine’ı kurulum ayarlarından yeniden kurun.",
-      "patchFailed": "Resmi OptiFine yükleyicisi oyunu yamalayamadı. Kurulumun dosyalarını denetleyip yeniden deneyin.",
+      "patchFailed": "OptiFine yükleyicisi oyunu yamalayamadı — kurulumun bütünlüğünü denetleyip tekrar deneyin.",
       "invalidFile": "OptiFine dosyası bozuk; yeniden indirin."
     },
     "create": {
       "none": "Kurma",
       "stored": "Dosya zaten indirildi",
       "willDownload": "Kurulum oluşturulurken resmi optifine.net sitesinden indirilecek",
-      "skipped": "Kurulum OptiFine olmadan oluşturuldu: dosya indirilmedi. Kurulum ayarlarından ekleyebilirsiniz.",
+      "skipped": "Kurulum OptiFine olmadan oluşturuldu — onu daha sonra kurulum ayarlarından ekleyin.",
       "sodiumAdded": "Sodium ve Iris kurulacak",
       "sodiumFailed": "Bu sürüm için Sodium ve Iris bulunamadı"
     }

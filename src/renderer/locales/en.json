@@ -2360,7 +2360,7 @@
     "copyName": "{{name}} copy",
     "duplicating": "Copying “{{name}}”…",
     "duplicated": "Copy “{{name}}” created",
-    "duplicatedHint": "The copy is not tied to the publication: it receives no updates and can be published on its own.",
+    "duplicatedHint": "The copy gets no updates from the publication and can be published on its own.",
     "duplicateError": "Couldn't copy the instance",
     "duplicateErrorHint": "Check the free space on the disk and try again.",
     "shortcutHint": "Launch the instance from the desktop without the launcher",
@@ -2391,10 +2391,10 @@
     "updated": "Instance updated",
     "share": "Share",
     "publish": "Publish the update",
-    "savesInfo": "The instance folder with its worlds goes to the system trash. You can take it back from there until the trash is emptied.",
-    "worldsUnknownHint": "The saves folder could not be read. If it still holds worlds, they go to the trash with the folder.",
-    "worldsLostHint_one": "{{count}} world goes to the trash with the folder. Export the instance first if you want a copy you keep.",
-    "worldsLostHint_other": "{{count}} worlds go to the trash with the folder. Export the instance first if you want a copy you keep.",
+    "savesInfo": "The instance folder and its worlds go to the trash, where you can restore them until it is emptied.",
+    "worldsUnknownHint": "The saves folder did not open — any worlds in it go to the trash with it.",
+    "worldsLostHint_one": "{{count}} world goes to the trash with the folder — export the instance first to keep a copy.",
+    "worldsLostHint_other": "{{count}} worlds go to the trash with the folder — export the instance first to keep a copy.",
     "hostInfo": "You are the host of this instance, it will no longer be available for download",
     "completeRemoval": "Complete removal",
     "willReturn": "Go back",
@@ -2404,7 +2404,7 @@
     "deletedHint": "The system trash refused the folder, so it was erased for good.",
     "trashed": "Instance moved to the trash",
     "trashedHint": "The folder stays in the system trash until you empty it.",
-    "updateAheadHint": "Likely published from another device: publishing from here replaces the server copy with this instance.",
+    "updateAheadHint": "Publishing from this computer replaces the newer version on the server.",
     "hostChanged": "Host changed the instance",
     "runWithoutUpdating": "Run without updating",
     "updateCheckFailedHint": "The launcher got no answer from the server, so it's unknown whether the host updated this instance. Try again or run the version you already have.",
@@ -2421,7 +2421,7 @@
     "logoSaveError": "Failed to save the logo",
     "organizeSaveFailed": "Failed to save tags, groups and order",
     "organizeLoadFailed": "Failed to read tags, groups and order",
-    "organizeLoadFailedHint": "instances.json is damaged or busy. Groups, tags and order are locked so the file is not overwritten — restart the launcher once it can be read again.",
+    "organizeLoadFailedHint": "instances.json is damaged or busy, so groups and tags are locked — restart the launcher.",
     "publishError": "Failed to publish the instance",
     "deleteError": "Failed to delete the instance",
     "createingServer": "Creating server",
@@ -2439,7 +2439,7 @@
     "ownerUpdatesHint": "{{nickname}}'s instance, updates come from the author",
     "syncReplacesFiles": "Your edits to configs and worlds will be lost",
     "syncInterrupted": "Synchronisation did not finish",
-    "syncInterruptedHint": "Some instance files have already been replaced. Run «Repair» to bring the instance back in line with its build.",
+    "syncInterruptedHint": "Some files are already replaced — check the instance integrity.",
     "syncServers": {
       "hint": "The instance server list will be replaced with the host's. These entries are yours — after the sync they will be gone:",
       "unknownHint": "The instance server list could not be read. Syncing replaces servers.dat with the host list — any entries of your own will be gone.",
@@ -2461,7 +2461,7 @@
     "updateLogo": "Update logo",
     "versionShareDel": "Unpublish",
     "shareGone": "Publication removed: {{name}}",
-    "shareGoneHint": "The instance is gone from the server, so the link was removed. The instance itself stays on this computer and can be published again.",
+    "shareGoneHint": "The instance stays on this computer and can be published again.",
     "searchPlaceholder": "Find an instance",
     "create": "New instance",
     "never": "Never launched",
@@ -2504,9 +2504,9 @@
     "loaderListLoadError": "Could not load the loader version list",
     "serverCoreLoadError": "Could not load the server core list",
     "modpackGoneHint": "The server says this pack no longer exists: it was removed or unpublished.",
-    "modpackUnavailableHint": "The server did not answer. The published pack is untouched — try again later.",
-    "deleteErrorHint": "Instance files may be locked by the game or an antivirus. Close the game and try again.",
-    "deleteBusyHint": "The launcher is busy with another install or removal. Wait for it to finish and try again.",
+    "modpackUnavailableHint": "The Grubie server did not answer and the published instance is untouched — try again later.",
+    "deleteErrorHint": "The files may be locked by the game or an antivirus — close the game and try again.",
+    "deleteBusyHint": "The launcher is busy with another install or removal — wait for it to finish and try again.",
     "groups": {
       "create": "New group",
       "placeholder": "Group name",
@@ -2545,10 +2545,10 @@
     },
     "runCommand": "Launch command",
     "runCommandError": "Could not build the launch command",
-    "runCommandErrorHint": "The instance may not be installed yet, or Java was not found. Run an integrity check and try again.",
+    "runCommandErrorHint": "The instance may not be installed or Java is missing — check integrity and try again.",
     "resetConfirm": {
       "title": "Discard unsaved changes?",
-      "body": "The instance returns to its saved state. Will be discarded: {{kinds}}."
+      "body": "Will be lost: {{kinds}}."
     },
     "repair": "Repair",
     "repairHint": "Game files are missing — the launcher will download them again.",
@@ -2613,23 +2613,23 @@
     },
     "shareBlocked": {
       "unsaved": "Save the instance first — publishing uploads what is saved.",
-      "otherAccount": "This publication is managed by the {{nickname}} account. Switch to it to make changes.",
+      "otherAccount": "Only the {{nickname}} account can change this publication — switch to it.",
       "plainAccount": "An offline account cannot publish instances."
     },
     "deleteBlocked": {
       "noAccount": "Pick an account to delete this instance.",
-      "remoteUnavailable": "The publication can't be removed right now: that needs the internet and a signed-in account. The instance will only be deleted from this computer.",
-      "notOwner": "Only the {{nickname}} account can take this publication down. The instance will be deleted from this computer only.",
-      "notOwnerUnknown": "Only the player who published this instance can take it down. The instance will be deleted from this computer only."
+      "remoteUnavailable": "Without internet and a signed-in account, the instance is deleted from this computer only.",
+      "notOwner": "The instance is deleted from this computer only: just the {{nickname}} account can take the publication down.",
+      "notOwnerUnknown": "The instance is deleted from this computer only: just its publisher can take the publication down."
     },
     "deleteCopy": {
-      "info": "This instance belongs to another player. Your copy, with its worlds, goes to the system trash — the publication stays up.",
+      "info": "Your copy and its worlds go to the trash, and the other player's publication stays up.",
       "confirm": "Delete the copy",
       "menu": "Delete my copy",
       "trashed": "Your copy moved to the trash",
-      "trashedHint": "The folder stays in the system trash until you empty it. The instance is still published.",
+      "trashedHint": "The folder stays in the trash until you empty it, and the publication is untouched.",
       "deleted": "Your copy is deleted",
-      "deletedHint": "The system trash refused the folder, so it was erased for good. The instance is still published.",
+      "deletedHint": "The trash refused the folder, so it was erased for good, and the publication stays up.",
       "ask": "Delete your copy of “{{name}}”?"
     },
     "playBlocked": {
@@ -2651,9 +2651,9 @@
       "publishedAhead": "The published version is newer than this instance",
       "publishSectionTitle": "What will change on the server"
     },
-    "deleteRemoteErrorHint": "The server refused to remove the publication. Nothing was deleted on this computer — try again later.",
+    "deleteRemoteErrorHint": "The Grubie server did not take the publication down and the instance here is intact — try again later.",
     "libraryUnreadable": "Couldn't read the instance list",
-    "libraryUnreadableHint": "The versions folder did not open. Nothing was deleted — the instances stay on disk. Check the folder and the drive, then try again.",
+    "libraryUnreadableHint": "Your instances are still on disk — check the versions folder and the drive, then try again.",
     "rejected": {
       "tooLong": "Not opened: the folder name is longer than {{max}} characters",
       "unreadable": "Not opened: version.json can't be read",
@@ -2673,7 +2673,7 @@
     "updateCheckFailedQuestion": "The instance update check failed. Try again?",
     "playAsk": {
       "title": "Save changes and play?",
-      "body": "Not saved: {{kinds}}. The game will start with them.",
+      "body": "Not saved: {{kinds}} — the game will start with these changes.",
       "saveAndPlay": "Save and play"
     },
     "renamed": "Instance renamed to “{{name}}”",
@@ -3001,23 +3001,23 @@
     "jumps": "Jumps",
     "km": "km",
     "loadFailed": "Statistics could not be read",
-    "loadFailedHint": "The statistics.json file exists but could not be opened. Try again — if the game is running, wait until it exits.",
+    "loadFailedHint": "statistics.json did not open — if the game is running, wait for it to close and try again.",
     "resources": {
       "viewLabel": "What to show",
       "viewGame": "Game",
       "viewResources": "Resources",
       "empty": "No measurements yet",
-      "emptyHint": "They appear after the next launch: the launcher records how much memory the game took, how long it loaded and whether the garbage collector caused stutters.",
+      "emptyHint": "Memory, loading time and stutters appear after the next launch.",
       "heap": "Game memory",
-      "heapHint": "Memory in use after garbage collection — what the game with all its mods actually needs. The usual value during the last launch.",
+      "heapHint": "How much memory the game with its mods really needs — the usual value in the last launch.",
       "heapPeak": "Memory peak",
       "ofAllocated": "of {{allocated}}",
       "process": "Process RAM",
-      "processHint": "How much of the computer's memory the whole game took, as in Task Manager. With JVM optimization this is almost always the full allocation.",
+      "processHint": "All the game's memory, as in Task Manager; with optimization it is close to the allocation.",
       "load": "Loading",
       "loadHint": "From launch to the main menu: the time the game spent loading mods and textures",
       "pauses": "Stutters",
-      "pausesHint": "Garbage collector pauses longer than 100 ms after loading. At those moments the game freezes for a split second.",
+      "pausesHint": "Freezes longer than 100 ms after loading, while Java clears memory.",
       "pausesNone": "none",
       "pausesLongest": "up to {{value}}",
       "mods": "Mods",
@@ -3028,17 +3028,17 @@
       "hintHeap": "Usually {{typical}}, peak {{peak}}, allocated {{allocated}}",
       "adviceTitle": "Memory advice",
       "adviceNone": "Advice appears once there are memory measurements.",
-      "advicePauses_one": "Recent launches had up to {{count}} noticeable garbage collector stutter. Turn on “JVM optimization” in the game settings — it shortens the pauses.",
-      "advicePauses_other": "Recent launches had up to {{count}} noticeable garbage collector stutters. Turn on “JVM optimization” in the game settings — it shortens the pauses.",
+      "advicePauses_one": "Up to {{count}} noticeable stutter in recent launches — turn on optimization in the settings.",
+      "advicePauses_other": "Up to {{count}} noticeable stutters in recent launches — turn on optimization in the settings.",
       "advice": {
-        "tight": "The game used up to {{peak}} of the {{allocated}} allocated — memory is tight, so the garbage collector runs more often and the game stutters. Give the instance {{suggest}}.",
-        "tightMax": "The game used up to {{peak}} of the {{allocated}} allocated — memory is tight, and this computer can't give more. Lighter mods or a shorter render distance will help.",
-        "excess": "The game needs about {{peak}}, but {{allocated}} is allocated. The rest sits idle — you can lower it to {{suggest}} and leave the memory to the system.",
-        "ok": "{{allocated}} allocated, the game used up to {{peak}}. That's a healthy margin — nothing to change."
+        "tight": "The game used up to {{peak}} of {{allocated}}, memory is tight — give the instance {{suggest}}.",
+        "tightMax": "Peak {{peak}} at the maximum of {{allocated}} — lower the render distance or remove heavy mods.",
+        "excess": "The game needs about {{peak}} of {{allocated}} — lower it to {{suggest}}.",
+        "ok": "{{allocated}} allocated, the game used up to {{peak}} — a healthy margin."
       },
       "basedOn_one": "Based on {{count}} launch",
       "basedOn_other": "Based on {{count}} launches",
-      "about": "Measuring doesn't slow the game down: the launcher reads Java's garbage collector log and checks the process memory every 15 seconds. FPS can't be measured this way — that needs a mod inside the game.",
+      "about": "Measuring does not slow the game, but it cannot show FPS — that needs a mod.",
       "changesTitle": "What changed",
       "changesEmpty": "Mods and settings haven't changed since the first measurement.",
       "loadChart": "Loading by launch",
@@ -3053,8 +3053,8 @@
         "java": "Java {{from}} → {{to}}",
         "loader": "Loader {{from}} → {{to}}",
         "minecraft": "Minecraft {{from}} → {{to}}",
-        "optimizedOn": "JVM optimization turned on",
-        "optimizedOff": "JVM optimization turned off"
+        "optimizedOn": "Java optimization turned on",
+        "optimizedOff": "Java optimization turned off"
       },
       "units": {
         "mb": "MB",
@@ -3090,7 +3090,7 @@
     "fromSettings": "From Settings:",
     "fromInstance": "From instance:",
     "optimizedOff": "standard garbage collector",
-    "optimizedHint": "The optimized G1GC set from Settings is added automatically. See the full list in the effective command.",
+    "optimizedHint": "The G1GC set from Settings is added automatically — click to see every flag.",
     "diag": {
       "malformed": "{{flag}} looks like it has a syntax error",
       "duplicate": "{{flag}} is already added — the last one wins",
@@ -3102,8 +3102,8 @@
       "remove": "Remove",
       "moveToGame": "Move to Game",
       "moveToJvm": "Move to JVM",
-      "dangerous": "The launcher will not pass {{flag}} to Java: only memory, GC, module and system-property flags are allowed. Remove it if you did not add it yourself.",
-      "dangerousGame": "The launcher will not pass {{flag}} to the game: such arguments can load third-party code. Remove it if you did not add it yourself."
+      "dangerous": "The launcher will not pass {{flag}} to Java: only memory, GC, module and -D property flags are allowed.",
+      "dangerousGame": "The launcher will not pass {{flag}} to the game — such arguments can load third-party code."
     },
     "catalog": {
       "utf8": "UTF-8 encoding",
@@ -3136,12 +3136,12 @@
     "dropped": {
       "title_one": "{{count}} argument will be dropped at launch",
       "title_other": "{{count}} arguments will be dropped at launch",
-      "hint": "The launcher refuses arguments that can load foreign code or overwrite files."
+      "hint": "Such arguments can load third-party code or overwrite files."
     }
   },
   "jvmFlags": {
-    "title": "What the JVM optimization does",
-    "intro": "A tuned set of garbage collector flags (Aikar's flags), widely used on Minecraft servers and in big modpacks. Java frees memory in small steps, so the game stutters less. Every flag below is added to the launch command.",
+    "title": "What Java optimization does",
+    "intro": "Aikar's flags for Java: memory is freed in small steps, so the game stutters less.",
     "whatsInside": "What's inside",
     "groups": {
       "memory": "Memory",
@@ -3152,27 +3152,27 @@
       "auto": "Added automatically"
     },
     "flags": {
-      "heap": "The starting heap equals the maximum: Java takes all the allocated memory right away and never pauses to grow it.",
-      "AlwaysPreTouch": "Touches every page of that memory at launch. Startup takes a bit longer, but there are no hitches when the game first uses new memory.",
-      "UseG1GC": "Uses the G1 collector: it cleans memory in small regions instead of freezing the game for one long sweep.",
+      "heap": "The starting heap equals the maximum, so Java never pauses to grow it.",
+      "AlwaysPreTouch": "Touches all that memory at launch: startup is a bit longer, but there are no hitches in game.",
+      "UseG1GC": "The G1 collector cleans memory in small regions instead of one long pause.",
       "MaxGCPauseMillis": "Asks G1 to keep each pause under 200 ms.",
       "ParallelRefProcEnabled": "Processes references between objects in several threads, which shortens pauses.",
-      "DisableExplicitGC": "Ignores full collections that mods request themselves (System.gc()), a common cause of freezes.",
-      "G1NewSizePercent": "Gives at least 30% of the memory to new objects. Minecraft creates thousands of them every tick, and a roomy area fills up less often.",
+      "DisableExplicitGC": "Ignores the collections mods request via System.gc(), a common cause of freezes.",
+      "G1NewSizePercent": "Gives at least 30% of the memory to new objects, which Minecraft creates by the thousand every tick.",
       "G1MaxNewSizePercent": "Lets that area grow up to 40% of the memory.",
-      "SurvivorRatio": "Shrinks the in-between survivor area: Minecraft objects are usually either dropped at once or kept for a long time.",
-      "MaxTenuringThreshold": "An object that survives one collection moves to long-lived data at once instead of being copied back and forth.",
-      "InitiatingHeapOccupancyPercent": "Starts marking long-lived data in the background once memory is 15% full: early, not at the last moment.",
+      "SurvivorRatio": "Shrinks the survivor area: Minecraft objects are either dropped at once or kept for long.",
+      "MaxTenuringThreshold": "An object that survives one collection moves straight to long-lived data without extra copying.",
+      "InitiatingHeapOccupancyPercent": "Starts marking long-lived data at 15% memory use, not at the last moment.",
       "G1MixedGCCountTarget": "Spreads the cleanup of long-lived data over 4 passes so each one stays short.",
       "G1MixedGCLiveThresholdPercent": "Cleans regions with less than 90% live data, so each pass frees more space.",
       "G1HeapWastePercent": "Tolerates up to 5% of leftover garbage, so no extra collections run for crumbs.",
-      "G1ReservePercent": "Keeps 20% of the memory in reserve for spikes. Without it, Java can hit the ceiling and run a long full collection.",
-      "G1HeapRegionSize": "Splits memory into 8 MB regions, so big objects like chunk data are less often treated as \"huge\" and handled the slow way.",
+      "G1ReservePercent": "Keeps 20% of the memory in reserve so spikes do not cause a long full collection.",
+      "G1HeapRegionSize": "Splits memory into 8 MB regions so chunk data less often takes the slow path.",
       "G1RSetUpdatingPauseTimePercent": "Spends at most 5% of a pause on bookkeeping of references; the rest happens in the background.",
-      "UnlockExperimentalVMOptions": "Allows experimental flags: without it, the two size flags for new objects would not work.",
-      "PerfDisableSharedMem": "Stops Java from writing performance stats to a file on disk, which causes rare freezes on a slow drive.",
-      "UseCompactObjectHeaders": "Java 25 and newer: compact object headers, so the same game takes less memory. Added by itself unless the instance arguments set it.",
-      "lwjglUnsafeAgent": "Minecraft 26.1–26.2 on Java 25: a small patch for LWJGL 3.4.0–3.4.1 that brings back the FPS lost in its memory access. Downloaded and added by itself."
+      "UnlockExperimentalVMOptions": "Allows experimental flags, which the two new-object size flags need.",
+      "PerfDisableSharedMem": "Stops Java from writing stats to disk, which causes rare freezes on a slow drive.",
+      "UseCompactObjectHeaders": "Java 25 and newer: compact object headers, so the same game takes less memory.",
+      "lwjglUnsafeAgent": "Minecraft 26.1–26.2 on Java 25: an LWJGL 3.4.0–3.4.1 patch that brings back lost FPS."
     }
   },
   "selectPaths": {
@@ -4744,7 +4744,7 @@
   },
   "aiCrash": {
     "title": "AI crash analysis",
-    "consentDescription": "The log is stripped of paths, player names and tokens, then sent to our server, where an AI model diagnoses it.",
+    "consentDescription": "The log, without paths, nicknames and sign-in data, goes to the Grubie server, where AI finds the cause.",
     "sentItems": "What will be sent",
     "fact": {
       "chars": "Log characters",
@@ -4780,7 +4780,7 @@
     "errors": {
       "noLog": "There is no log to analyze.",
       "unauthorized": "Sign in to your Grubie account to use AI analysis.",
-      "rateLimited": "You have reached the AI analysis limit. Try again later.",
+      "rateLimited": "You have reached the AI analysis limit — try again later.",
       "unavailable": "AI analysis is unavailable right now."
     },
     "askAgent": "Ask the assistant",
@@ -5582,9 +5582,9 @@
       },
       "hint": {
         "mods": "Strings found neither in the mods themselves nor in community packs are translated by AI on the Grubie server.",
-        "packs": "Text from resource packs the modpack loads on its own: Paxi, OpenLoader, Global Packs, KubeJS.",
-        "books": "Lavender and Patchouli books. The translation goes into our resource pack next to the original; the author's files stay unchanged.",
-        "quests": "FTB Quests gets its own translation file. QuestZ chapters are rewritten with the English text as a fallback, and the original comes back when you turn translation off."
+        "packs": "Text from packs loaded by Paxi, OpenLoader, Global Packs and KubeJS.",
+        "books": "Lavender and Patchouli books are translated in a separate resource pack; the author's files stay unchanged.",
+        "quests": "FTB Quests gets its own translation file, and QuestZ goes back to the original when translation is off."
       },
       "empty": {
         "mods": "Nothing left for AI: the mods are translated by themselves or by community packs",
@@ -5794,15 +5794,15 @@
     "noChangelog": "The author did not describe the changes in this version.",
     "changelogFailed": "Could not load the changelog from {{site}}.",
     "loadFailed": "Could not load the modpack from {{site}}",
-    "loadFailedHint": "The instance works as usual. Check your connection and try again.",
-    "downloadFailedHint": "The new version did not download from {{site}}. Check your connection and try again.",
+    "loadFailedHint": "The instance works as usual — check your connection and try again.",
+    "downloadFailedHint": "The new version did not download from {{site}} — check your connection and try again.",
     "downloadsCount": "Downloads: {{value}}",
     "upToDate": "You have the latest version of the modpack.",
     "updateTo": "Update to {{version}}",
     "switchTo": "Switch to {{version}}",
     "newInstance": "New instance with {{version}}",
     "otherGame": "This version is for Minecraft {{version}}",
-    "otherGameHint": "The game version of an instance cannot be changed. A new instance will be created and the current one stays as it is.",
+    "otherGameHint": "The game version can't change — the modpack installs as a new instance and this one stays as is.",
     "otherProject": "This file belongs to another modpack: {{title}}",
     "loaderMissing": "The loader version this modpack version needs was not found.",
     "openSite": "Open on {{site}}",
@@ -5824,7 +5824,7 @@
     },
     "blocked": {
       "downloaded": "The author of this instance updates it: new versions arrive through Grubie.",
-      "noBase": "This instance cannot be updated: the launcher does not know what came from the modpack. This happens with exported copies.",
+      "noBase": "The launcher doesn't know what came from the modpack — this happens with exported copies.",
       "unsaved": "Save or reset your changes first.",
       "running": "Close the game to update the instance.",
       "offline": "No connection to {{site}}."
@@ -5834,7 +5834,7 @@
       "olderTitle": "Here is what switching to the older version changes",
       "apply": "Update",
       "switch": "Switch",
-      "olderWarning": "This is an older version. A world opened with newer mods may fail to load — back up your worlds first.",
+      "olderWarning": "Worlds opened with newer mods may fail to load — back them up first.",
       "loader": "Loader version changes to {{version}}",
       "own": "Mods you added yourself stay: {{count}}",
       "removedByUser": "Modpack mods you removed will not come back: {{count}}",
@@ -5876,7 +5876,7 @@
       "source": "Installed from an archive",
       "noLabel": "Version not set",
       "how": "How the update works",
-      "howMods": "The author's mods are updated. Mods you added or turned off yourself stay as they are.",
+      "howMods": "The author's mods update, and mods you added or turned off stay as they are.",
       "howConfigs": "Settings files you changed are replaced with the author's version; your copies are kept for rollback.",
       "howKept": "Worlds, game settings and the server list are left alone.",
       "howPreview": "Before applying, the launcher shows what will change, and afterwards lets you go back to the previous version."
@@ -6012,7 +6012,7 @@
     "more": "Log actions",
     "copyLog": "Copy the log",
     "readFailedTitle": "Could not read {{name}}",
-    "readFailedHint": "The file is on disk but the launcher could not read it: it may be locked by another program or damaged.",
+    "readFailedHint": "The file is on disk but may be locked by another program or damaged.",
     "emptyTitle": "No logs yet",
     "emptyHint": "They appear after the first run: the game log, the crash report and the run history.",
     "noFileTitle": "The log of this run was not kept",
@@ -6045,7 +6045,7 @@
       "native": "JVM dump"
     },
     "sourceHint": {
-      "console": "Everything the game process printed while the launcher was watching it — including lines that never reach the log file.",
+      "console": "Everything the game printed to the console, including lines missing from the log file.",
       "log": "The log file the game itself writes to the logs folder.",
       "report": "The crash-reports file the game wrote when it fell over.",
       "debug": "debug.log — the verbose log, only if the game was told to keep one.",
@@ -6330,7 +6330,7 @@
       "downgrade": "Some mods may not start on an older loader version.",
       "published": "After the switch you will be offered to publish it for your players.",
       "server": "The instance server keeps its own loader version.",
-      "generation": "This is a different Ornithe mapping generation. Mods only work with the generation they were built for."
+      "generation": "This is another Ornithe generation — mods only work with the one they were built for."
     },
     "actions": {
       "update": "Update to {{version}}",
@@ -6362,11 +6362,11 @@
     },
     "ornithe": {
       "title": "Mods were built for another Ornithe generation",
-      "switchHint": "{{mods}}: built for gen{{generation}}, while the instance runs gen{{current}}. Switch the loader and the game will start.",
+      "switchHint": "{{mods}}: built for gen{{generation}}, while the instance runs gen{{current}} — switch the loader.",
       "switchAction": "Switch to gen{{generation}}",
       "switching": "Switching the loader to {{version}}…",
       "mixedTitle": "Mods for different Ornithe generations",
-      "mixedHint": "The instance runs gen{{current}}, but {{mods}} were built for gen{{generation}}. Remove them or install versions for gen{{current}}.",
+      "mixedHint": "{{mods}}: built for gen{{generation}} — remove them or install versions for gen{{current}}.",
       "more": "{{list}} and {{count}} more"
     }
   },
@@ -6568,7 +6568,7 @@
     "list": {
       "title": "Jar mods",
       "add": "Add files",
-      "empty": "Add .jar or .zip mods made for old versions — ModLoader, Better Than Wolves and the like. Their files are written into minecraft.jar on top of the game.",
+      "empty": "Add .jar or .zip mods for old versions, like ModLoader or Better Than Wolves.",
       "missing": "File not found",
       "moveUp": "Move up",
       "moveDown": "Move down",
@@ -6586,7 +6586,7 @@
     "notes": {
       "title": "How it works",
       "order": "Mods apply from top to bottom: when two mods change the same file, the lower one wins.",
-      "untouched": "The original files stay untouched: the patched jar is built at launch, without the META-INF signatures.",
+      "untouched": "The original files stay untouched: the patched jar is built at launch.",
       "local": "Jar mods stay on this computer and are not published with the modpack."
     }
   },
@@ -6782,12 +6782,12 @@
       "openSettings": "Instance settings",
       "notInstalled": "Java {{major}} is not installed — run the integrity check",
       "rosettaMissing": "This version needs Rosetta 2 on Apple Silicon",
-      "rosettaHint": "Older Minecraft versions have no libraries for M-series chips, so the game runs through Apple's translator. Installing it takes a minute and asks for your Mac password.",
+      "rosettaHint": "Installing takes about a minute and asks for your Mac password.",
       "installRosetta": "Install Rosetta",
       "rosettaInstalling": "Installing Rosetta 2…",
       "rosettaPrompt": "Grubie Launcher wants to install Rosetta 2 to run older Minecraft versions.",
       "rosettaInstalled": "Rosetta 2 is installed — start the game again",
-      "rosettaFailed": "Rosetta 2 was not installed. You can install it in Terminal: softwareupdate --install-rosetta"
+      "rosettaFailed": "Rosetta 2 was not installed — install it in Terminal: softwareupdate --install-rosetta"
     }
   },
   "seasonal": {
@@ -7049,13 +7049,13 @@
   "launchSettings": {
     "gpu": {
       "title": "Graphics card",
-      "description": "On a laptop with two graphics cards the game starts on the one you pick. Auto leaves the choice to the system.",
+      "description": "For laptops with two graphics cards; Auto leaves the choice to the system.",
       "auto": "Auto",
       "discrete": "Dedicated",
       "integrated": "Integrated"
     },
     "backend": {
-      "title": "Graphics API",
+      "title": "Renderer",
       "game": "As in game",
       "opengl": "OpenGL",
       "vulkan": "Vulkan",
@@ -7067,10 +7067,10 @@
       "title": "Launching on Linux",
       "hint": "For every instance; an instance can set its own in its settings.",
       "gameMode": "GameMode",
-      "gameModeDescription": "Feral GameMode switches the CPU and GPU to performance mode while you play.",
+      "gameModeDescription": "Switches the CPU and GPU to performance mode while you play.",
       "mangoHud": "MangoHud",
       "mangoHudDescription": "An overlay with FPS, load and temperatures on top of the game.",
-      "missing": "Not found on this system — install the {{name}} package. Without it the game starts as usual.",
+      "missing": "Not found on this system — install the {{name}} package; without it the game starts as usual.",
       "wrapper": "Wrapper command",
       "wrapperDescription": "The game starts through this program, for example prime-run or gamescope -f --.",
       "wrapperBroken": "A quote is not closed, so the wrapper is skipped.",
@@ -7078,11 +7078,11 @@
       "envDescription": "One per line: NAME=value.",
       "envInvalid": "The line “{{line}}” is skipped: use NAME=value.",
       "preLaunch": "Before launch",
-      "preLaunchDescription": "A shell command. If it fails, the game does not start. $INST_NAME, $INST_DIR, $INST_MC_DIR and $INST_JAVA are available.",
+      "preLaunchDescription": "If the command fails, the game does not start; $INST_NAME, $INST_DIR, $INST_MC_DIR and $INST_JAVA are available.",
       "postExit": "After the game closes",
       "postExitDescription": "Runs once the game has closed; the exit code is in $INST_EXIT_CODE.",
       "configure": "Set up",
-      "inheritedHint": "The launcher-wide settings apply now. Click “Inherited from launcher” to set this instance's own.",
+      "inheritedHint": "Launcher-wide settings apply now — any change here sets this instance's own.",
       "summaryWrapper": "wrapper",
       "summaryEnv": "variables",
       "summaryHooks": "commands",
@@ -7091,7 +7091,7 @@
   },
   "launchHooks": {
     "preLaunchFailed": "The pre-launch command stopped the game from starting",
-    "preLaunchExitCode": "It exited with code {{code}}. Fix it in the Linux launch settings.",
+    "preLaunchExitCode": "Exit code {{code}} — fix the command in the “Launching on Linux” settings.",
     "preLaunchTimedOut": "It did not finish within 2 minutes."
   },
   "launchMemory": {
@@ -7104,7 +7104,7 @@
     "menu": "Launch with account…",
     "hint": "One launch with another account; the selected account stays the same",
     "title": "Launch with account",
-    "description": "Instance “{{name}}”. The launcher's selected account does not change.",
+    "description": "One launch of “{{name}}” — the launcher's selected account stays the same.",
     "current": "{{provider}} · selected now",
     "sessionBroken": "Sign in again"
   },
@@ -7117,10 +7117,10 @@
   "packContent": {
     "optional": "Optional",
     "optionalShort": "optional",
-    "optionalHint": "The author marked these as optional. Unticked files download turned off.",
+    "optionalHint": "Unticked files download turned off.",
     "optionalFooter": "Unchecked files are downloaded turned off — you can turn them on later in Content",
     "unknown": "Not found",
-    "unknownHint": "These files are not on CurseForge or Modrinth. Tick only the ones whose author you trust.",
+    "unknownHint": "These files are not on CurseForge or Modrinth — tick only those whose author you trust.",
     "unknownRow": "Not found on CurseForge or Modrinth",
     "uncheckedRow": "Could not be checked on CurseForge and Modrinth",
     "unknownFooter": "Unticked files that are not on CurseForge or Modrinth will not be installed",
@@ -7131,7 +7131,7 @@
     "notFound": "Nothing found",
     "enabledOf": "{{enabled}} of {{total}}",
     "empty": "This modpack has no mods or packs",
-    "failed": "Couldn't read the contents from {{site}}. Try again, or install the modpack — the contents show on the next step.",
+    "failed": "The contents from {{site}} did not load — try again or see them on the next step.",
     "tabs": {
       "overview": "Overview",
       "contents": "Contents"
@@ -7197,7 +7197,7 @@
     "title": "Shared game settings",
     "connect": "Connect",
     "disconnect": "Disconnect",
-    "offHint": "This instance keeps its own controls, graphics, servers and the rest. Connecting saves them to a backup.",
+    "offHint": "This instance has its own settings — connecting saves them to a backup.",
     "pending": "Shared settings are applied on the first launch",
     "connected": "The instance now uses shared settings",
     "disconnected": "Disconnected: the instance's own settings are back",
@@ -7214,10 +7214,10 @@
     },
     "groupHints": {
       "controls": "Key bindings, mouse and sensitivity, mod keys included.",
-      "video": "Graphics, brightness, field of view, interface scale and volume. Render distance, mipmaps and the render backend stay with the instance.",
-      "servers": "A server added in any instance shows up in all of them. Servers from a modpack stay in that modpack.",
-      "packs": "Enabled resource packs. An instance only gets the packs made for its version.",
-      "hotbars": "Saved creative hotbars. They move to instances of the same or a newer version.",
+      "video": "Graphics, brightness, field of view, interface and sound, except render distance, mipmaps and renderer.",
+      "servers": "A server added in any instance shows up in all of them, and modpack servers stay in their modpack.",
+      "packs": "Enabled resource packs, though an instance gets only those that fit its version.",
+      "hotbars": "Creative hotbars carry over to instances of the same or a newer version.",
       "history": "The last 50 chat commands."
     },
     "blocked": {
@@ -7415,12 +7415,12 @@
       "current": "current",
       "fewSessions": "few sessions",
       "buildSince": "since {{date}}",
-      "since": "Sessions are counted since {{date}}. You see totals only — never the players’ nicknames.",
-      "noSessionsYet": "Nobody has played the modpack since sessions started being counted. You see totals only — never the players’ nicknames.",
+      "since": "Sessions counted since {{date}}; you see totals only, without nicknames.",
+      "noSessionsYet": "Nobody has played since counting began — you will see totals only, without nicknames.",
       "failed": "Could not load the analytics",
-      "failedHint": "The Grubie server did not answer. Try again in a minute.",
+      "failedHint": "The Grubie server did not answer — try again in a minute.",
       "unavailable": "Analytics is not available yet",
-      "unavailableHint": "The Grubie server does not count sessions yet. It will appear after its update.",
+      "unavailableHint": "Analytics will appear once the Grubie server starts counting sessions.",
       "activePlayersCount_one": "{{count}} player in 30 days",
       "activePlayersCount_other": "{{count}} players in 30 days",
       "installsHint_one": "Counted with a repeat after a day; {{count}} account in total",
@@ -7486,7 +7486,7 @@
   },
   "bisect": {
     "title": "Find the culprit",
-    "intro": "The wizard switches part of your mods off, you launch the game and say whether the problem is still there. After a few runs it is down to one mod or a pair. When you leave the wizard, every mod comes back as it was.",
+    "intro": "In a few runs the wizard finds the culprit mod, then puts every mod back as it was.",
     "search": "Find a mod",
     "notFound": "Nothing found",
     "closeGame": "Close the game to continue",
@@ -7497,25 +7497,25 @@
     "continue": "Continue",
     "locked": "The culprit search is running — you can change mods after you leave the wizard",
     "reminder": "The culprit search in “{{name}}” is not finished",
-    "reminderHint": "Some mods are switched off right now. Continue the search or leave the wizard — the mods will come back as they were.",
+    "reminderHint": "Some mods are off — continue the search or leave the wizard to bring them back.",
     "finished": "Mods are back as they were",
     "finishedDisabled_one": "Mods are back as they were, the culprit is off",
     "finishedDisabled_other": "Mods are back as they were, {{count}} mods are off",
     "renameFailed_one": "Could not switch {{count}} file",
     "renameFailed_other": "Could not switch {{count}} files",
-    "renameFailedHint": "Another program is holding the file. Close it and repeat the step.",
+    "renameFailedHint": "Another program is holding the file — close it and repeat the step.",
     "reason": {
       "running": "Close the game first — while it runs, the mod files are locked.",
       "exists": "A search is already running in this instance.",
       "missing": "The search in this instance has already finished.",
-      "changed": "The mods folder has changed. Open the wizard again."
+      "changed": "The mods folder has changed — open the wizard again."
     },
     "how": {
       "title": "How it works",
       "split": "The wizard switches part of the suspects off; mods that depend on them go off together",
       "play": "You launch the game and repeat what caused the problem",
       "answer": "You answer “Still there” or “Gone” — the list of suspects halves",
-      "restore": "When you leave the wizard, mods come back as they were — even if the launcher was closed mid-search"
+      "restore": "When you leave the wizard, mods come back as they were, even if the launcher closed mid-search"
     },
     "setup": {
       "keepTitle": "Keep on",
@@ -7529,7 +7529,7 @@
     },
     "duplicates": {
       "title": "First, copies of one mod",
-      "text": "One mod sits in the folder several times. The first run uses a single version; choose which one to keep."
+      "text": "One mod is in the folder several times — choose the version for the first run."
     },
     "list": {
       "extra": "extra copy",
@@ -7542,11 +7542,11 @@
       "run": "Run {{number}}",
       "left_one": "about {{count}} run left",
       "left_other": "about {{count}} runs left",
-      "duplicates_one": "The extra copy of the mod is off. Launch the game and check whether the problem is still there.",
-      "duplicates_other": "The extra copies of mods are off ({{count}}). Launch the game and check whether the problem is still there.",
-      "test": "{{enabled}} of {{total}} suspect mods are on. Launch the game, repeat what caused the problem, close the game and answer.",
+      "duplicates_one": "The extra copy is off — launch the game and check whether the problem is still there.",
+      "duplicates_other": "Extra copies off: {{count}} — launch the game and check whether the problem is still there.",
+      "test": "{{enabled}} of {{total}} on: reproduce the problem in game, close it and answer.",
       "crashed": "The game exited with an error",
-      "contradiction": "This answer disagrees with run {{number}} — the problem may not show up every time. Check again or go back.",
+      "contradiction": "This answer disagrees with run {{number}}: check again or go back.",
       "launch": "Launch the game",
       "running": "The game is running — check and close it",
       "yes": "Still there",
@@ -7559,31 +7559,31 @@
     "result": {
       "found": {
         "title": "Culprit found",
-        "text": "With this mod the problem is there, without it — gone. The other mods are innocent."
+        "text": "With this mod the problem is there, without it — gone, and the other mods are innocent."
       },
       "foundMany": {
         "title": "A combination of mods",
-        "text": "The problem shows up only when these mods are on together. Check their updates or keep just one of them."
+        "text": "The problem only shows with these mods together — check their updates or keep just one."
       },
       "duplicatesFound": {
         "title": "The cause is copies of one mod",
-        "text": "With one version the problem is gone. Switch the extra copies off now and delete them in the library."
+        "text": "With one version the problem is gone — switch the extra copies off now and delete them in the library."
       },
       "notInSuspects": {
         "title": "It is not these mods",
-        "text": "The problem stayed even with every suspect off. The cause is in the mods you kept on, in the settings or in the game itself."
+        "text": "The problem stayed with every suspect off — it is in the other mods, the settings or the game itself."
       },
       "notReproduced": {
         "title": "The problem did not show up",
-        "text": "With every mod on, the problem did not appear. If it does not happen every time, go back and check again."
+        "text": "With every mod on, the problem did not appear — if it comes and goes, go back and check again."
       },
       "inconsistent": {
         "title": "The answers disagree",
-        "text": "The problem seems to show up only sometimes. Go back a step and check more carefully."
+        "text": "The problem seems to show up only sometimes — go back a step and check more carefully."
       },
       "tooMany": {
         "title": "Too many mods at once",
-        "text": "The problem depends on more than three mods. Here are the ones found so far — check how they relate and their updates."
+        "text": "The problem depends on more than three mods — check how the ones found so far relate and their updates."
       },
       "disableCulprits_one": "Switch it off and leave",
       "disableCulprits_other": "Switch them off and leave",
@@ -7595,8 +7595,8 @@
   },
   "modpackScan": {
     "unlisted": "“{{name}}” was removed from the catalog",
-    "unlistedHint_one": "Known malicious code was found in {{files}}. The file was deleted from the server — replace the mod and publish the instance again.",
-    "unlistedHint_other": "Known malicious code was found in {{files}}. The files were deleted from the server — replace the mods and publish the instance again.",
+    "unlistedHint_one": "Malicious code was found in {{files}} — replace the mod and publish the instance again.",
+    "unlistedHint_other": "Malicious code was found in {{files}} — replace the mods and publish the instance again.",
     "open": "Open the instance"
   },
   "optifine": {
@@ -7612,7 +7612,7 @@
     },
     "sodium": {
       "better": "Sodium + Iris work better on this version",
-      "why": "On new versions OptiFine clashes with mods. Sodium is faster, and Iris runs the same shaders.",
+      "why": "On new versions OptiFine clashes with mods, while Sodium is faster and Iris runs the same shaders.",
       "action": "Switch to Sodium"
     },
     "list": {
@@ -7637,8 +7637,8 @@
     },
     "notes": {
       "terms": "The file is downloaded from the official optifine.net website and kept only on this computer — we do not share it. If the download fails, the OptiFine page opens: click Download on it.",
-      "forgeOlder": "This OptiFine version needs Forge {{version}} or newer. Update Forge in the loader card or pick an older OptiFine version.",
-      "shaders": "Shaders are turned on in the game: Options → Video Settings → Shaders. Put shader packs into the shaderpacks folder."
+      "forgeOlder": "Needs Forge {{version}} or newer — update Forge or pick an older OptiFine.",
+      "shaders": "Put shader packs into shaderpacks and turn them on: Options → Video Settings → Shaders."
     },
     "actions": {
       "download": "Download and install {{edition}}",
@@ -7668,14 +7668,14 @@
     },
     "errors": {
       "fileMissing": "The OptiFine file is gone from this computer — install OptiFine again in the instance settings.",
-      "patchFailed": "The official OptiFine installer could not patch the game. Check the instance files and try again.",
+      "patchFailed": "The OptiFine installer could not patch the game — check the instance integrity and try again.",
       "invalidFile": "The OptiFine file is damaged — download it again."
     },
     "create": {
       "none": "Don't install",
       "stored": "File already downloaded",
       "willDownload": "Downloaded from the official optifine.net website when the instance is created",
-      "skipped": "The instance was created without OptiFine: the file was not downloaded. You can add it in the instance settings.",
+      "skipped": "The instance was created without OptiFine — add it later in the instance settings.",
       "sodiumAdded": "Sodium and Iris will be installed",
       "sodiumFailed": "Could not find Sodium and Iris for this version"
     }

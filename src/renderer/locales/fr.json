@@ -2384,7 +2384,7 @@
     "copyName": "{{name}} (copie)",
     "duplicating": "Copie de « {{name}} »…",
     "duplicated": "Copie « {{name}} » créée",
-    "duplicatedHint": "La copie n’est pas liée à la publication : elle ne reçoit pas de mises à jour et peut être publiée séparément.",
+    "duplicatedHint": "La copie ne reçoit pas les mises à jour de la publication et peut être publiée séparément.",
     "duplicateError": "Impossible de copier l’instance",
     "duplicateErrorHint": "Vérifiez l’espace libre sur le disque et réessayez.",
     "shortcutHint": "Lance l’instance depuis le bureau sans le launcher",
@@ -2415,11 +2415,11 @@
     "updated": "Instance mise à jour",
     "share": "Partager",
     "publish": "Publier la mise à jour",
-    "savesInfo": "Le dossier de l’instance, avec ses mondes, ira à la corbeille du système. Vous pourrez l’y récupérer tant qu’elle n’est pas vidée.",
-    "worldsUnknownHint": "Impossible de lire le dossier saves. S’il contient encore des mondes, ils iront à la corbeille avec le dossier.",
-    "worldsLostHint_one": "{{count}} monde ira à la corbeille avec le dossier. Exportez d’abord l’instance si vous voulez en garder une copie.",
-    "worldsLostHint_many": "{{count}} mondes iront à la corbeille avec le dossier. Exportez d’abord l’instance si vous voulez en garder une copie.",
-    "worldsLostHint_other": "{{count}} mondes iront à la corbeille avec le dossier. Exportez d’abord l’instance si vous voulez en garder une copie.",
+    "savesInfo": "Le dossier de l’instance et ses mondes iront à la corbeille, où vous pourrez les récupérer tant qu’elle n’est pas vidée.",
+    "worldsUnknownHint": "Le dossier des mondes ne s’est pas ouvert — s’il contient des mondes, ils iront à la corbeille avec lui.",
+    "worldsLostHint_one": "{{count}} monde ira à la corbeille avec le dossier — exportez d’abord l’instance pour en garder une copie.",
+    "worldsLostHint_many": "{{count}} mondes iront à la corbeille avec le dossier — exportez d’abord l’instance pour en garder une copie.",
+    "worldsLostHint_other": "{{count}} mondes iront à la corbeille avec le dossier — exportez d’abord l’instance pour en garder une copie.",
     "hostInfo": "Vous êtes l’hôte de cette instance, elle ne sera plus disponible au téléchargement",
     "completeRemoval": "Suppression complète",
     "willReturn": "Revenir",
@@ -2429,7 +2429,7 @@
     "deletedHint": "La corbeille du système a refusé le dossier, il a donc été effacé définitivement.",
     "trashed": "Instance mise à la corbeille",
     "trashedHint": "Le dossier reste dans la corbeille du système jusqu’à ce que vous la vidiez.",
-    "updateAheadHint": "Probablement publiée depuis un autre appareil : publier d’ici remplacera la copie du serveur par cette instance.",
+    "updateAheadHint": "Publier depuis cet ordinateur remplacera la version plus récente sur le serveur.",
     "hostChanged": "L’hôte a modifié l’instance",
     "runWithoutUpdating": "Lancer sans mettre à jour",
     "updateCheckFailedHint": "Le launcher n’a pas reçu de réponse du serveur, on ne sait donc pas si l’hôte a mis à jour cette instance. Réessayez ou lancez la version que vous avez déjà.",
@@ -2446,7 +2446,7 @@
     "logoSaveError": "Impossible d’enregistrer le logo",
     "organizeSaveFailed": "Impossible d’enregistrer les tags, les groupes et l’ordre",
     "organizeLoadFailed": "Impossible de lire les tags, les groupes et l’ordre",
-    "organizeLoadFailedHint": "instances.json est endommagé ou occupé. Les groupes, les tags et l’ordre sont verrouillés pour ne pas écraser le fichier — redémarrez le launcher quand il pourra de nouveau être lu.",
+    "organizeLoadFailedHint": "instances.json est endommagé ou occupé, les groupes et tags sont donc verrouillés — redémarrez le launcher.",
     "publishError": "Impossible de publier l’instance",
     "deleteError": "Impossible de supprimer l’instance",
     "createingServer": "Création du serveur",
@@ -2464,7 +2464,7 @@
     "ownerUpdatesHint": "Instance de {{nickname}}, les mises à jour viennent de l’auteur",
     "syncReplacesFiles": "Vos modifications des configs et des mondes seront perdues",
     "syncInterrupted": "La synchronisation n’a pas abouti",
-    "syncInterruptedHint": "Certains fichiers de l’instance ont déjà été remplacés. Lancez « Réparer » pour remettre l’instance en accord avec sa version.",
+    "syncInterruptedHint": "Certains fichiers ont déjà été remplacés — vérifiez l’intégrité de l’instance.",
     "syncServers": {
       "hint": "La liste des serveurs de l’instance sera remplacée par celle de l’hôte. Ces entrées sont les vôtres — après la synchronisation, elles auront disparu :",
       "unknownHint": "Impossible de lire la liste des serveurs de l’instance. La synchronisation remplace servers.dat par la liste de l’hôte — vos propres entrées disparaîtront.",
@@ -2486,7 +2486,7 @@
     "updateLogo": "Mettre à jour le logo",
     "versionShareDel": "Dépublier",
     "shareGone": "Publication retirée : {{name}}",
-    "shareGoneHint": "L’instance a disparu du serveur, le lien a donc été retiré. L’instance elle-même reste sur cet ordinateur et peut être publiée à nouveau.",
+    "shareGoneHint": "L’instance reste sur cet ordinateur et peut être publiée à nouveau.",
     "searchPlaceholder": "Trouver une instance",
     "create": "Nouvelle instance",
     "never": "Jamais lancée",
@@ -2529,9 +2529,9 @@
     "loaderListLoadError": "Impossible de charger la liste des versions du chargeur",
     "serverCoreLoadError": "Impossible de charger la liste des cœurs de serveur",
     "modpackGoneHint": "Le serveur indique que ce pack n’existe plus : il a été supprimé ou dépublié.",
-    "modpackUnavailableHint": "Le serveur n’a pas répondu. Le pack publié n’est pas touché — réessayez plus tard.",
-    "deleteErrorHint": "Les fichiers de l’instance sont peut-être verrouillés par le jeu ou un antivirus. Fermez le jeu et réessayez.",
-    "deleteBusyHint": "Le launcher est occupé par une autre installation ou suppression. Attendez qu’elle se termine et réessayez.",
+    "modpackUnavailableHint": "Le serveur Grubie n’a pas répondu et l’instance publiée est intacte — réessayez plus tard.",
+    "deleteErrorHint": "Les fichiers sont peut-être verrouillés par le jeu ou un antivirus — fermez le jeu et réessayez.",
+    "deleteBusyHint": "Le launcher est occupé par une autre installation ou suppression — attendez la fin et réessayez.",
     "groups": {
       "create": "Nouveau groupe",
       "placeholder": "Nom du groupe",
@@ -2570,10 +2570,10 @@
     },
     "runCommand": "Commande de lancement",
     "runCommandError": "Impossible de construire la commande de lancement",
-    "runCommandErrorHint": "L’instance n’est peut-être pas encore installée, ou Java est introuvable. Lancez une vérification de l’intégrité et réessayez.",
+    "runCommandErrorHint": "L’instance n’est peut-être pas installée ou Java est introuvable — vérifiez l’intégrité et réessayez.",
     "resetConfirm": {
       "title": "Abandonner les modifications non enregistrées ?",
-      "body": "L’instance revient à son état enregistré. Seront abandonnés : {{kinds}}."
+      "body": "Sera perdu : {{kinds}}."
     },
     "repair": "Réparer",
     "repairHint": "Des fichiers du jeu manquent — le launcher va les retélécharger.",
@@ -2638,23 +2638,23 @@
     },
     "shareBlocked": {
       "unsaved": "Enregistrez d’abord l’instance — la publication envoie ce qui est enregistré.",
-      "otherAccount": "Cette publication est gérée par le compte {{nickname}}. Passez à ce compte pour la modifier.",
+      "otherAccount": "Seul le compte {{nickname}} peut modifier cette publication — passez sur ce compte.",
       "plainAccount": "Un compte hors ligne ne peut pas publier d’instances."
     },
     "deleteBlocked": {
       "noAccount": "Choisissez un compte pour supprimer cette instance.",
-      "remoteUnavailable": "La publication ne peut pas être retirée maintenant : il faut Internet et un compte connecté. L’instance sera seulement supprimée de cet ordinateur.",
-      "notOwner": "Seul le compte {{nickname}} peut retirer cette publication. L’instance sera supprimée de cet ordinateur uniquement.",
-      "notOwnerUnknown": "Seul le joueur qui a publié cette instance peut la retirer. L’instance sera supprimée de cet ordinateur uniquement."
+      "remoteUnavailable": "Sans internet ni compte connecté, l’instance sera supprimée de cet ordinateur seulement.",
+      "notOwner": "L’instance sera supprimée de cet ordinateur seulement, car seul le compte {{nickname}} peut retirer la publication.",
+      "notOwnerUnknown": "L’instance sera supprimée de cet ordinateur seulement, car seul son auteur peut retirer la publication."
     },
     "deleteCopy": {
-      "info": "Cette instance appartient à un autre joueur. Votre copie, avec ses mondes, ira à la corbeille du système — la publication reste en ligne.",
+      "info": "Votre copie et ses mondes iront à la corbeille, et la publication de l’autre joueur reste en ligne.",
       "confirm": "Supprimer la copie",
       "menu": "Supprimer ma copie",
       "trashed": "Votre copie a été mise à la corbeille",
-      "trashedHint": "Le dossier reste dans la corbeille du système jusqu’à ce que vous la vidiez. L’instance est toujours publiée.",
+      "trashedHint": "Le dossier reste dans la corbeille jusqu’à ce que vous la vidiez, et la publication est intacte.",
       "deleted": "Votre copie est supprimée",
-      "deletedHint": "La corbeille du système a refusé le dossier, il a donc été effacé définitivement. L’instance est toujours publiée.",
+      "deletedHint": "La corbeille a refusé le dossier, il a donc été effacé définitivement, et la publication reste en ligne.",
       "ask": "Supprimer votre copie de « {{name}} » ?"
     },
     "playBlocked": {
@@ -2676,9 +2676,9 @@
       "publishedAhead": "La version publiée est plus récente que cette instance",
       "publishSectionTitle": "Ce qui changera sur le serveur"
     },
-    "deleteRemoteErrorHint": "Le serveur a refusé de retirer la publication. Rien n’a été supprimé sur cet ordinateur — réessayez plus tard.",
+    "deleteRemoteErrorHint": "Le serveur Grubie n’a pas retiré la publication et l’instance sur cet ordinateur est intacte — réessayez plus tard.",
     "libraryUnreadable": "Impossible de lire la liste des instances",
-    "libraryUnreadableHint": "Le dossier versions ne s’est pas ouvert. Rien n’a été supprimé — les instances restent sur le disque. Vérifiez le dossier et le disque, puis réessayez.",
+    "libraryUnreadableHint": "Les instances sont toujours sur le disque — vérifiez le dossier versions et le lecteur, puis réessayez.",
     "rejected": {
       "tooLong": "Non ouverte : le nom du dossier dépasse {{max}} caractères",
       "unreadable": "Non ouverte : version.json est illisible",
@@ -2698,7 +2698,7 @@
     "updateCheckFailedQuestion": "La mise à jour de l’instance n’a pas été vérifiée. Réessayer \u0001",
     "playAsk": {
       "title": "Enregistrer les modifications et jouer ?",
-      "body": "Non enregistré : {{kinds}}. Le jeu démarrera avec elles.",
+      "body": "Non enregistré : {{kinds}} — le jeu démarrera avec ces modifications.",
       "saveAndPlay": "Enregistrer et jouer"
     },
     "renamed": "Instance renommée en « {{name}} »",
@@ -3029,23 +3029,23 @@
     "jumps": "Sauts",
     "km": "km",
     "loadFailed": "Impossible de lire les statistiques",
-    "loadFailedHint": "Le fichier statistics.json existe mais n’a pas pu être ouvert. Réessayez — si le jeu est lancé, attendez qu’il se ferme.",
+    "loadFailedHint": "statistics.json ne s’est pas ouvert — si le jeu tourne, attendez qu’il se ferme et réessayez.",
     "resources": {
       "viewLabel": "Afficher",
       "viewGame": "Jeu",
       "viewResources": "Ressources",
       "empty": "Pas encore de mesures",
-      "emptyHint": "Elles apparaîtront après le prochain lancement : le launcher notera la mémoire occupée par le jeu, la durée du chargement et les saccades dues au ramasse-miettes.",
+      "emptyHint": "La mémoire, le chargement et les saccades apparaîtront après le prochain lancement.",
       "heap": "Mémoire du jeu",
-      "heapHint": "Mémoire occupée après le passage du ramasse-miettes : ce dont le jeu a vraiment besoin avec tous ses mods. La valeur habituelle du dernier lancement.",
+      "heapHint": "La mémoire dont le jeu a vraiment besoin avec ses mods — la valeur habituelle du dernier lancement.",
       "heapPeak": "Pic de mémoire",
       "ofAllocated": "sur {{allocated}}",
       "process": "RAM du processus",
-      "processHint": "La mémoire de l’ordinateur occupée par le jeu entier, comme dans le Gestionnaire des tâches. Avec l’optimisation de la JVM, c’est presque toujours toute l’allocation.",
+      "processHint": "Toute la mémoire du jeu, comme dans le Gestionnaire des tâches — avec l’optimisation, presque toute l’allocation.",
       "load": "Chargement",
       "loadHint": "Du lancement au menu principal : le temps passé à charger les mods et les textures",
       "pauses": "Saccades",
-      "pausesHint": "Pauses du ramasse-miettes de plus de 100 ms après le chargement. À ces moments, le jeu se fige une fraction de seconde.",
+      "pausesHint": "Blocages de plus de 100 ms après le chargement, pendant que Java nettoie la mémoire.",
       "pausesNone": "aucune",
       "pausesLongest": "jusqu’à {{value}}",
       "mods": "Mods",
@@ -3056,19 +3056,19 @@
       "hintHeap": "Habituel {{typical}}, pic {{peak}}, alloué {{allocated}}",
       "adviceTitle": "Conseil mémoire",
       "adviceNone": "Le conseil apparaîtra quand il y aura des mesures de mémoire.",
-      "advicePauses_one": "Les derniers lancements ont connu jusqu’à {{count}} saccade notable du ramasse-miettes. Activez « Optimisation de la JVM » dans les paramètres du jeu : elle raccourcit les pauses.",
-      "advicePauses_many": "Les derniers lancements ont connu jusqu’à {{count}} saccades notables du ramasse-miettes. Activez « Optimisation de la JVM » dans les paramètres du jeu : elle raccourcit les pauses.",
-      "advicePauses_other": "Les derniers lancements ont connu jusqu’à {{count}} saccades notables du ramasse-miettes. Activez « Optimisation de la JVM » dans les paramètres du jeu : elle raccourcit les pauses.",
+      "advicePauses_one": "Jusqu’à {{count}} saccade notable lors des derniers lancements — activez l’optimisation dans les paramètres.",
+      "advicePauses_many": "Jusqu’à {{count}} saccades notables lors des derniers lancements — activez l’optimisation dans les paramètres.",
+      "advicePauses_other": "Jusqu’à {{count}} saccades notables lors des derniers lancements — activez l’optimisation dans les paramètres.",
       "advice": {
-        "tight": "Le jeu a occupé jusqu’à {{peak}} sur {{allocated}} alloués : la mémoire est juste, le ramasse-miettes tourne plus souvent et le jeu saccade. Allouez {{suggest}} à l’instance.",
-        "tightMax": "Le jeu a occupé jusqu’à {{peak}} sur {{allocated}} alloués : la mémoire est juste et cet ordinateur ne peut pas donner plus. Des mods plus légers ou une distance d’affichage réduite aideront.",
-        "excess": "Le jeu se contente d’environ {{peak}}, mais {{allocated}} sont alloués. Le reste ne sert pas : vous pouvez descendre à {{suggest}} et laisser la mémoire au système.",
-        "ok": "{{allocated}} alloués, le jeu a occupé jusqu’à {{peak}}. La marge est correcte : rien à changer."
+        "tight": "Le jeu a utilisé jusqu’à {{peak}} sur {{allocated}}, la mémoire est juste — donnez {{suggest}} à l’instance.",
+        "tightMax": "Pic à {{peak}} avec le maximum de {{allocated}} — réduisez la distance d’affichage ou retirez des mods lourds.",
+        "excess": "Le jeu se contente d’environ {{peak}} sur {{allocated}} — descendez à {{suggest}}.",
+        "ok": "{{allocated}} alloués, le jeu a utilisé jusqu’à {{peak}} — marge suffisante."
       },
       "basedOn_one": "D’après {{count}} lancement",
       "basedOn_many": "D’après {{count}} lancements",
       "basedOn_other": "D’après {{count}} lancements",
-      "about": "La mesure ne ralentit pas le jeu : le launcher lit le journal du ramasse-miettes de Java et regarde la mémoire du processus toutes les 15 secondes. Les FPS ne se mesurent pas ainsi : il faut un mod dans le jeu.",
+      "about": "Les mesures ne ralentissent pas le jeu, mais n’indiquent pas les FPS — il faut un mod pour cela.",
       "changesTitle": "Ce qui a changé",
       "changesEmpty": "Les mods et les réglages n’ont pas changé depuis la première mesure.",
       "loadChart": "Chargement par lancement",
@@ -3085,8 +3085,8 @@
         "java": "Java {{from}} → {{to}}",
         "loader": "Chargeur {{from}} → {{to}}",
         "minecraft": "Minecraft {{from}} → {{to}}",
-        "optimizedOn": "Optimisation de la JVM activée",
-        "optimizedOff": "Optimisation de la JVM désactivée"
+        "optimizedOn": "Optimisation de Java activée",
+        "optimizedOff": "Optimisation de Java désactivée"
       },
       "units": {
         "mb": "Mo",
@@ -3122,7 +3122,7 @@
     "fromSettings": "Depuis les Paramètres :",
     "fromInstance": "Depuis l’instance :",
     "optimizedOff": "ramasse-miettes standard",
-    "optimizedHint": "Le jeu G1GC optimisé des Paramètres est ajouté automatiquement. La liste complète figure dans la commande effective.",
+    "optimizedHint": "L’ensemble G1GC des Paramètres est ajouté automatiquement — cliquez pour voir tous les flags.",
     "diag": {
       "malformed": "{{flag}} semble contenir une erreur de syntaxe",
       "duplicate": "{{flag}} est déjà ajouté — le dernier l’emporte",
@@ -3134,8 +3134,8 @@
       "remove": "Retirer",
       "moveToGame": "Déplacer vers Jeu",
       "moveToJvm": "Déplacer vers JVM",
-      "dangerous": "Le launcher ne transmettra pas {{flag}} à Java : seuls les flags de mémoire, de GC, de modules et de propriétés système sont autorisés. Retirez-le si vous ne l’avez pas ajouté vous-même.",
-      "dangerousGame": "Le launcher ne transmettra pas {{flag}} au jeu : de tels arguments peuvent charger du code tiers. Retirez-le si vous ne l’avez pas ajouté vous-même."
+      "dangerous": "Le launcher ne transmettra pas {{flag}} à Java : seuls les flags de mémoire, GC, modules et propriétés -D sont permis.",
+      "dangerousGame": "Le launcher ne transmettra pas {{flag}} au jeu — ces arguments peuvent charger du code tiers."
     },
     "catalog": {
       "utf8": "Encodage UTF-8",
@@ -3170,12 +3170,12 @@
       "title_one": "{{count}} argument sera ignoré au lancement",
       "title_many": "{{count}} arguments seront ignorés au lancement",
       "title_other": "{{count}} arguments seront ignorés au lancement",
-      "hint": "Le launcher refuse les arguments qui peuvent charger du code étranger ou écraser des fichiers."
+      "hint": "Ces arguments peuvent charger du code tiers ou écraser des fichiers."
     }
   },
   "jvmFlags": {
-    "title": "Ce que fait l'optimisation de la JVM",
-    "intro": "Un ensemble réglé de flags du ramasse-miettes (Aikar's flags), très utilisé sur les serveurs et les gros modpacks Minecraft. Java libère la mémoire par petites étapes, le jeu saccade donc moins. Chaque flag ci-dessous est ajouté à la commande de lancement.",
+    "title": "Ce que fait l’optimisation de Java",
+    "intro": "Les flags d’Aikar pour Java : la mémoire est libérée par petites étapes, le jeu saccade moins.",
     "whatsInside": "Ce qu'il contient",
     "groups": {
       "memory": "Mémoire",
@@ -3186,27 +3186,27 @@
       "auto": "Ajoutés automatiquement"
     },
     "flags": {
-      "heap": "La mémoire de départ est égale au maximum : Java réserve tout de suite toute la mémoire allouée et ne s'interrompt pas pour l'agrandir.",
-      "AlwaysPreTouch": "Touche chaque page de cette mémoire au lancement. Le démarrage est un peu plus long, mais il n'y a pas d'à-coups quand le jeu utilise de la nouvelle mémoire.",
-      "UseG1GC": "Utilise le ramasse-miettes G1 : il nettoie la mémoire par petites régions au lieu de figer le jeu pour un long passage.",
+      "heap": "La mémoire de départ égale le maximum, Java ne fait donc jamais de pause pour l’agrandir.",
+      "AlwaysPreTouch": "Prépare toute cette mémoire au lancement : démarrage un peu plus long, mais aucun accroc en jeu.",
+      "UseG1GC": "Le collecteur G1 nettoie la mémoire par petites régions plutôt qu’en une longue pause.",
       "MaxGCPauseMillis": "Demande à G1 de garder chaque pause sous 200 ms.",
       "ParallelRefProcEnabled": "Traite les références entre objets sur plusieurs threads, ce qui raccourcit les pauses.",
-      "DisableExplicitGC": "Ignore les nettoyages complets que les mods demandent eux-mêmes (System.gc()), une cause fréquente de blocages.",
-      "G1NewSizePercent": "Réserve au moins 30 % de la mémoire aux nouveaux objets. Minecraft en crée des milliers à chaque tick, et une zone spacieuse se remplit moins souvent.",
+      "DisableExplicitGC": "Ignore les collectes que les mods demandent via System.gc(), cause fréquente de blocages.",
+      "G1NewSizePercent": "Donne au moins 30 % de la mémoire aux nouveaux objets, que Minecraft crée par milliers à chaque tick.",
       "G1MaxNewSizePercent": "Laisse cette zone grandir jusqu'à 40 % de la mémoire.",
-      "SurvivorRatio": "Réduit la zone intermédiaire (survivor) : les objets de Minecraft deviennent inutiles tout de suite ou vivent longtemps.",
-      "MaxTenuringThreshold": "Un objet qui survit à un nettoyage passe aussitôt dans les données à longue durée de vie au lieu d'être copié dans les deux sens.",
-      "InitiatingHeapOccupancyPercent": "Commence le marquage en arrière-plan des données à longue durée de vie dès que la mémoire est pleine à 15 % : en avance, pas au dernier moment.",
+      "SurvivorRatio": "Réduit la zone survivor : les objets de Minecraft sont soit jetés aussitôt, soit gardés longtemps.",
+      "MaxTenuringThreshold": "Un objet qui survit à une collecte passe aussitôt aux données à longue durée de vie, sans copies inutiles.",
+      "InitiatingHeapOccupancyPercent": "Commence à marquer les données à longue durée de vie dès 15 % de mémoire occupée, pas au dernier moment.",
       "G1MixedGCCountTarget": "Répartit le nettoyage des données à longue durée de vie sur 4 passages pour que chacun reste court.",
       "G1MixedGCLiveThresholdPercent": "Nettoie les régions contenant moins de 90 % de données vivantes, ce qui libère plus d'espace à chaque passage.",
       "G1HeapWastePercent": "Tolère jusqu'à 5 % de déchets restants pour ne pas lancer de nettoyages inutiles pour des miettes.",
-      "G1ReservePercent": "Garde 20 % de la mémoire en réserve pour les pics. Sans elle, Java peut manquer de place et lancer un long nettoyage complet.",
-      "G1HeapRegionSize": "Découpe la mémoire en régions de 8 Mo, pour que les gros objets comme les données de chunks soient moins souvent traités comme « énormes », par la voie lente.",
+      "G1ReservePercent": "Garde 20 % de la mémoire en réserve pour que les pics ne déclenchent pas une longue collecte complète.",
+      "G1HeapRegionSize": "Découpe la mémoire en régions de 8 Mo pour que les données de chunks prennent moins souvent le chemin lent.",
       "G1RSetUpdatingPauseTimePercent": "Consacre au plus 5 % d'une pause à la comptabilité des références ; le reste se fait en arrière-plan.",
-      "UnlockExperimentalVMOptions": "Autorise les flags expérimentaux : sans lui, les deux flags de taille de la zone des nouveaux objets ne fonctionneraient pas.",
-      "PerfDisableSharedMem": "Empêche Java d'écrire des statistiques de performance dans un fichier sur le disque, ce qui provoque de rares blocages sur un disque lent.",
-      "UseCompactObjectHeaders": "Java 25 et plus récent : en-têtes d’objets compacts, le même jeu occupe moins de mémoire. Ajouté automatiquement sauf si les arguments de l’instance le définissent.",
-      "lwjglUnsafeAgent": "Minecraft 26.1–26.2 sous Java 25 : un petit correctif pour LWJGL 3.4.0–3.4.1 qui rend les FPS perdus dans l’accès à la mémoire. Téléchargé et activé automatiquement."
+      "UnlockExperimentalVMOptions": "Autorise les flags expérimentaux, nécessaires aux deux flags de taille des nouveaux objets.",
+      "PerfDisableSharedMem": "Empêche Java d’écrire des statistiques sur le disque, ce qui cause de rares blocages sur un disque lent.",
+      "UseCompactObjectHeaders": "Java 25 et plus récent : en-têtes d’objets compacts, le même jeu prend moins de mémoire.",
+      "lwjglUnsafeAgent": "Minecraft 26.1–26.2 sous Java 25 : un correctif pour LWJGL 3.4.0–3.4.1 qui rend les FPS perdus."
     }
   },
   "selectPaths": {
@@ -4791,7 +4791,7 @@
   },
   "aiCrash": {
     "title": "Analyse du plantage par IA",
-    "consentDescription": "Le journal est débarrassé des chemins, des noms de joueurs et des jetons, puis envoyé à notre serveur, où un modèle d’IA établit le diagnostic.",
+    "consentDescription": "Le journal, sans chemins, pseudos ni données de connexion, part au serveur Grubie, où une IA trouve la cause.",
     "sentItems": "Ce qui sera envoyé",
     "fact": {
       "chars": "Caractères du journal",
@@ -4827,7 +4827,7 @@
     "errors": {
       "noLog": "Il n’y a aucun journal à analyser.",
       "unauthorized": "Connectez-vous à votre compte Grubie pour utiliser l’analyse par IA.",
-      "rateLimited": "Vous avez atteint la limite d’analyses par IA. Réessayez plus tard.",
+      "rateLimited": "Vous avez atteint la limite d’analyses par IA — réessayez plus tard.",
       "unavailable": "L’analyse par IA est indisponible pour le moment."
     },
     "askAgent": "Demander à l’assistant",
@@ -5636,9 +5636,9 @@
       },
       "hint": {
         "mods": "Les textes absents des mods eux-mêmes et des packs de la communauté sont traduits par l'IA sur le serveur Grubie.",
-        "packs": "Textes des packs de ressources que le modpack charge lui-même : Paxi, OpenLoader, Global Packs, KubeJS.",
-        "books": "Livres Lavender et Patchouli. La traduction va dans notre pack de ressources à côté de l'original ; les fichiers de l'auteur ne changent pas.",
-        "quests": "FTB Quests reçoit son propre fichier de traduction. Les chapitres QuestZ sont réécrits avec le texte anglais en secours, et l'original revient quand vous désactivez la traduction."
+        "packs": "Textes des packs chargés par Paxi, OpenLoader, Global Packs et KubeJS.",
+        "books": "Les livres Lavender et Patchouli sont traduits dans un pack de ressources à part, les fichiers de l’auteur restent intacts.",
+        "quests": "FTB Quests reçoit son propre fichier de traduction, et QuestZ revient à l’original quand la traduction est désactivée."
       },
       "empty": {
         "mods": "Plus rien pour l'IA : les mods sont traduits d'eux-mêmes ou par des packs de la communauté",
@@ -5852,15 +5852,15 @@
     "noChangelog": "L’auteur n’a pas décrit les changements de cette version.",
     "changelogFailed": "Impossible de charger le journal des modifications depuis {{site}}.",
     "loadFailed": "Impossible de charger le modpack depuis {{site}}",
-    "loadFailedHint": "L’instance fonctionne normalement. Vérifiez votre connexion et réessayez.",
-    "downloadFailedHint": "La nouvelle version n’a pas été téléchargée depuis {{site}}. Vérifiez votre connexion et réessayez.",
+    "loadFailedHint": "L’instance fonctionne normalement — vérifiez votre connexion et réessayez.",
+    "downloadFailedHint": "La nouvelle version ne s’est pas téléchargée depuis {{site}} — vérifiez votre connexion et réessayez.",
     "downloadsCount": "Téléchargements : {{value}}",
     "upToDate": "Vous avez la dernière version du modpack.",
     "updateTo": "Mettre à jour vers {{version}}",
     "switchTo": "Passer à {{version}}",
     "newInstance": "Nouvelle instance avec {{version}}",
     "otherGame": "Cette version est pour Minecraft {{version}}",
-    "otherGameHint": "La version du jeu d’une instance ne peut pas être changée. Une nouvelle instance sera créée et l’actuelle restera telle quelle.",
+    "otherGameHint": "La version du jeu ne peut pas changer — le modpack s’installera comme nouvelle instance et celle-ci restera telle quelle.",
     "otherProject": "Ce fichier appartient à un autre modpack : {{title}}",
     "loaderMissing": "La version du chargeur requise par cette version du modpack est introuvable.",
     "openSite": "Ouvrir sur {{site}}",
@@ -5882,7 +5882,7 @@
     },
     "blocked": {
       "downloaded": "L’auteur de cette instance la met à jour : les nouvelles versions arrivent via Grubie.",
-      "noBase": "Cette instance ne peut pas être mise à jour : le launcher ne sait pas ce qui provient du modpack. Cela arrive avec les copies exportées.",
+      "noBase": "Le launcher ne sait pas ce qui vient du modpack — cela arrive avec les copies exportées.",
       "unsaved": "Enregistrez ou annulez d’abord vos modifications.",
       "running": "Fermez le jeu pour mettre à jour l’instance.",
       "offline": "Pas de connexion à {{site}}."
@@ -5892,7 +5892,7 @@
       "olderTitle": "Voici ce que change le passage à l’ancienne version",
       "apply": "Mettre à jour",
       "switch": "Changer",
-      "olderWarning": "C’est une version plus ancienne. Un monde ouvert avec des mods plus récents risque de ne pas se charger — sauvegardez d’abord vos mondes.",
+      "olderWarning": "Les mondes ouverts avec des mods plus récents risquent de ne pas charger — sauvegardez-les d’abord.",
       "loader": "La version du chargeur passe à {{version}}",
       "own": "Les mods que vous avez ajoutés vous-même restent : {{count}}",
       "removedByUser": "Les mods du modpack que vous avez retirés ne reviendront pas : {{count}}",
@@ -5935,7 +5935,7 @@
       "source": "Installée depuis une archive",
       "noLabel": "Version non indiquée",
       "how": "Déroulement de la mise à jour",
-      "howMods": "Les mods de l’auteur sont mis à jour. Les mods que vous avez ajoutés ou désactivés vous-même restent tels quels.",
+      "howMods": "Les mods de l’auteur sont mis à jour, et ceux que vous avez ajoutés ou désactivés restent tels quels.",
       "howConfigs": "Les fichiers de réglages que vous avez modifiés sont remplacés par la version de l’auteur ; vos copies sont conservées pour pouvoir revenir en arrière.",
       "howKept": "Les mondes, les réglages du jeu et la liste des serveurs ne sont pas touchés.",
       "howPreview": "Avant d’appliquer, le launcher montre ce qui va changer, puis vous permet de revenir à la version précédente."
@@ -6076,7 +6076,7 @@
     "more": "Actions sur le journal",
     "copyLog": "Copier le journal",
     "readFailedTitle": "Impossible de lire {{name}}",
-    "readFailedHint": "Le fichier est sur le disque, mais le launcher n’a pas pu le lire : il est peut-être verrouillé par un autre programme ou endommagé.",
+    "readFailedHint": "Le fichier est sur le disque, mais peut-être verrouillé par un autre programme ou endommagé.",
     "emptyTitle": "Pas encore de journaux",
     "emptyHint": "Ils apparaissent après le premier lancement : le journal du jeu, le rapport de plantage et l’historique des lancements.",
     "noFileTitle": "Le journal de ce lancement n’a pas été conservé",
@@ -6109,7 +6109,7 @@
       "native": "Dump de la JVM"
     },
     "sourceHint": {
-      "console": "Tout ce que le processus du jeu a affiché pendant que le launcher le surveillait — y compris les lignes qui n’arrivent jamais dans le fichier journal.",
+      "console": "Tout ce que le jeu a écrit dans la console, y compris les lignes absentes du fichier journal.",
       "log": "Le fichier journal que le jeu écrit lui-même dans le dossier logs.",
       "report": "Le fichier crash-reports écrit par le jeu au moment du plantage.",
       "debug": "debug.log — le journal détaillé, uniquement si le jeu a été configuré pour le tenir.",
@@ -6398,7 +6398,7 @@
       "downgrade": "Certains mods risquent de ne pas démarrer avec une version plus ancienne du chargeur.",
       "published": "Après le changement, il vous sera proposé de la publier pour vos joueurs.",
       "server": "Le serveur de l’instance conserve sa propre version du chargeur.",
-      "generation": "C’est une autre génération de mappings Ornithe. Les mods ne fonctionnent qu’avec la génération pour laquelle ils ont été compilés."
+      "generation": "C’est une autre génération d’Ornithe — les mods ne fonctionnent qu’avec celle pour laquelle ils ont été compilés."
     },
     "actions": {
       "update": "Mettre à jour vers {{version}}",
@@ -6430,11 +6430,11 @@
     },
     "ornithe": {
       "title": "Les mods ont été compilés pour une autre génération d’Ornithe",
-      "switchHint": "{{mods}} : compilés pour gen{{generation}}, alors que l’instance tourne en gen{{current}}. Changez de chargeur et le jeu démarrera.",
+      "switchHint": "{{mods}} : faits pour gen{{generation}}, alors que l’instance utilise gen{{current}} — changez de chargeur.",
       "switchAction": "Passer à gen{{generation}}",
       "switching": "Passage du chargeur à {{version}}…",
       "mixedTitle": "Mods pour différentes générations d’Ornithe",
-      "mixedHint": "L’instance tourne en gen{{current}}, mais {{mods}} ont été compilés pour gen{{generation}}. Supprimez-les ou installez des versions pour gen{{current}}.",
+      "mixedHint": "{{mods}} : faits pour gen{{generation}} — retirez-les ou installez des versions pour gen{{current}}.",
       "more": "{{list}} et {{count}} de plus"
     }
   },
@@ -6636,7 +6636,7 @@
     "list": {
       "title": "Mods jar",
       "add": "Ajouter des fichiers",
-      "empty": "Ajoutez des mods .jar ou .zip conçus pour les anciennes versions — ModLoader, Better Than Wolves et autres. Leurs fichiers sont écrits dans minecraft.jar par-dessus le jeu.",
+      "empty": "Ajoutez des mods .jar ou .zip pour les anciennes versions, comme ModLoader ou Better Than Wolves.",
       "missing": "Fichier introuvable",
       "moveUp": "Monter",
       "moveDown": "Descendre",
@@ -6654,7 +6654,7 @@
     "notes": {
       "title": "Comment ça marche",
       "order": "Les mods s’appliquent de haut en bas : quand deux mods modifient le même fichier, celui du bas l’emporte.",
-      "untouched": "Les fichiers d’origine ne sont pas touchés : le jar modifié est construit au lancement, sans les signatures META-INF.",
+      "untouched": "Les fichiers d’origine restent intacts : le jar patché est construit au lancement.",
       "local": "Les mods jar restent sur cet ordinateur et ne sont pas publiés avec le modpack."
     }
   },
@@ -6850,12 +6850,12 @@
       "openSettings": "Paramètres de l’instance",
       "notInstalled": "Java {{major}} n’est pas installé — lancez la vérification de l’intégrité",
       "rosettaMissing": "Cette version a besoin de Rosetta 2 sur Apple Silicon",
-      "rosettaHint": "Les anciennes versions de Minecraft n’ont pas de bibliothèques pour les puces de la série M : le jeu passe donc par le traducteur d’Apple. L’installation prend une minute et demande le mot de passe de votre Mac.",
+      "rosettaHint": "L’installation prend environ une minute et demande le mot de passe du Mac.",
       "installRosetta": "Installer Rosetta",
       "rosettaInstalling": "Installation de Rosetta 2…",
       "rosettaPrompt": "Grubie Launcher souhaite installer Rosetta 2 pour lancer d’anciennes versions de Minecraft.",
       "rosettaInstalled": "Rosetta 2 est installé — relancez le jeu",
-      "rosettaFailed": "Rosetta 2 n’a pas été installé. Vous pouvez l’installer dans le Terminal : softwareupdate --install-rosetta"
+      "rosettaFailed": "Rosetta 2 ne s’est pas installé — installez-le dans Terminal : softwareupdate --install-rosetta"
     }
   },
   "seasonal": {
@@ -7117,13 +7117,13 @@
   "launchSettings": {
     "gpu": {
       "title": "Carte graphique",
-      "description": "Sur un portable à deux cartes graphiques, le jeu démarre sur celle que vous choisissez. « Auto » laisse le choix au système.",
+      "description": "Pour les portables à deux cartes graphiques — « Auto » laisse le choix au système.",
       "auto": "Auto",
       "discrete": "Dédiée",
       "integrated": "Intégrée"
     },
     "backend": {
-      "title": "API graphique",
+      "title": "Moteur de rendu",
       "game": "Comme dans le jeu",
       "opengl": "OpenGL",
       "vulkan": "Vulkan",
@@ -7135,10 +7135,10 @@
       "title": "Lancement sous Linux",
       "hint": "Pour toutes les instances ; une instance peut définir les siens dans ses paramètres.",
       "gameMode": "GameMode",
-      "gameModeDescription": "Feral GameMode passe le processeur et la carte graphique en mode performance pendant la partie.",
+      "gameModeDescription": "Passe le processeur et la carte graphique en mode performance pendant que vous jouez.",
       "mangoHud": "MangoHud",
       "mangoHudDescription": "Une surcouche avec les FPS, la charge et les températures par-dessus le jeu.",
-      "missing": "Introuvable sur le système : installez le paquet {{name}}. Sans lui, le jeu démarre normalement.",
+      "missing": "Introuvable sur le système — installez le paquet {{name}}, sans lui le jeu démarre normalement.",
       "wrapper": "Commande d’enveloppe",
       "wrapperDescription": "Le jeu démarre via ce programme, par exemple prime-run ou gamescope -f --.",
       "wrapperBroken": "Un guillemet n’est pas fermé : l’enveloppe est ignorée.",
@@ -7146,11 +7146,11 @@
       "envDescription": "Une par ligne : NOM=valeur.",
       "envInvalid": "La ligne « {{line}} » est ignorée : utilisez NOM=valeur.",
       "preLaunch": "Avant le lancement",
-      "preLaunchDescription": "Une commande shell. Si elle échoue, le jeu ne démarre pas. $INST_NAME, $INST_DIR, $INST_MC_DIR et $INST_JAVA sont disponibles.",
+      "preLaunchDescription": "Si la commande échoue, le jeu ne démarre pas — $INST_NAME, $INST_DIR, $INST_MC_DIR et $INST_JAVA sont disponibles.",
       "postExit": "Après la fermeture du jeu",
       "postExitDescription": "S’exécute une fois le jeu fermé ; le code de sortie est dans $INST_EXIT_CODE.",
       "configure": "Configurer",
-      "inheritedHint": "Les paramètres généraux du launcher s’appliquent. Cliquez sur « Hérité du launcher » pour définir ceux de cette instance.",
+      "inheritedHint": "Les paramètres du launcher s’appliquent — toute modification ici définit ceux de cette instance.",
       "summaryWrapper": "enveloppe",
       "summaryEnv": "variables",
       "summaryHooks": "commandes",
@@ -7159,7 +7159,7 @@
   },
   "launchHooks": {
     "preLaunchFailed": "La commande d’avant lancement a empêché le jeu de démarrer",
-    "preLaunchExitCode": "Elle s’est terminée avec le code {{code}}. Corrigez-la dans les paramètres de lancement sous Linux.",
+    "preLaunchExitCode": "Code de sortie {{code}} — corrigez la commande dans les paramètres « Lancement sous Linux ».",
     "preLaunchTimedOut": "Elle ne s’est pas terminée en 2 minutes."
   },
   "launchMemory": {
@@ -7172,7 +7172,7 @@
     "menu": "Lancer avec le compte…",
     "hint": "Un lancement avec un autre compte ; le compte sélectionné ne change pas",
     "title": "Lancer avec le compte",
-    "description": "Instance « {{name}} ». Le compte sélectionné dans le launcher ne change pas.",
+    "description": "Un lancement de « {{name}} » — le compte sélectionné du launcher ne change pas.",
     "current": "{{provider}} · sélectionné",
     "sessionBroken": "Reconnectez-vous"
   },
@@ -7185,10 +7185,10 @@
   "packContent": {
     "optional": "Facultatifs",
     "optionalShort": "facultatif",
-    "optionalHint": "L’auteur les a marqués facultatifs. Non cochés, ils sont téléchargés désactivés.",
+    "optionalHint": "Les fichiers non cochés sont téléchargés désactivés.",
     "optionalFooter": "Les fichiers non cochés sont téléchargés désactivés : activez-les plus tard dans Contenu",
     "unknown": "Introuvables",
-    "unknownHint": "Ces fichiers ne sont ni sur CurseForge ni sur Modrinth. Cochez seulement ceux de confiance.",
+    "unknownHint": "Ces fichiers ne sont ni sur CurseForge ni sur Modrinth — ne cochez que ceux dont l’auteur vous inspire confiance.",
     "unknownRow": "Introuvable sur CurseForge et Modrinth",
     "uncheckedRow": "Impossible de vérifier sur CurseForge et Modrinth",
     "unknownFooter": "Les fichiers non cochés absents de CurseForge et Modrinth ne seront pas installés",
@@ -7199,7 +7199,7 @@
     "notFound": "Aucun résultat",
     "enabledOf": "{{enabled}} sur {{total}}",
     "empty": "Ce modpack ne contient ni mods ni packs",
-    "failed": "Impossible de lire le contenu depuis {{site}}. Réessayez ou installez le modpack : le contenu s’affichera à l’étape suivante.",
+    "failed": "Le contenu de {{site}} ne s’est pas chargé — réessayez ou consultez-le à l’étape suivante.",
     "tabs": {
       "overview": "Aperçu",
       "contents": "Contenu"
@@ -7265,7 +7265,7 @@
     "title": "Paramètres de jeu partagés",
     "connect": "Connecter",
     "disconnect": "Déconnecter",
-    "offHint": "Cette instance garde ses propres commandes, graphismes, serveurs et le reste. À la connexion, ils sont mis de côté dans une sauvegarde.",
+    "offHint": "Cette instance a ses propres paramètres — à la connexion, ils sont mis dans une sauvegarde.",
     "pending": "Les paramètres partagés s’appliqueront au premier lancement",
     "connected": "L’instance utilise désormais les paramètres partagés",
     "disconnected": "Déconnectée : les paramètres propres à l’instance sont rétablis",
@@ -7282,10 +7282,10 @@
     },
     "groupHints": {
       "controls": "Touches, souris et sensibilité, y compris les touches des mods.",
-      "video": "Graphismes, luminosité, champ de vision, taille de l’interface et volume. La distance d’affichage, les mipmaps et le moteur de rendu restent propres à l’instance.",
-      "servers": "Un serveur ajouté dans une instance apparaît dans toutes. Les serveurs d’un modpack restent dans ce modpack.",
-      "packs": "Packs de ressources activés. Une instance ne reçoit que ceux faits pour sa version.",
-      "hotbars": "Barres d’action sauvegardées en mode Créatif. Elles passent aux instances de la même version ou d’une version plus récente.",
+      "video": "Graphismes, luminosité, champ de vision, interface et son, sauf distance d’affichage, mipmaps et moteur de rendu.",
+      "servers": "Un serveur ajouté dans une instance apparaît dans toutes, et ceux d’un modpack restent dans ce modpack.",
+      "packs": "Packs de ressources activés, chaque instance ne recevant que ceux adaptés à sa version.",
+      "hotbars": "Les barres d’action du mode créatif passent aux instances de même version ou plus récente.",
       "history": "Les 50 dernières commandes du chat."
     },
     "blocked": {
@@ -7499,12 +7499,12 @@
       "current": "actuelle",
       "fewSessions": "peu de sessions",
       "buildSince": "depuis le {{date}}",
-      "since": "Les sessions sont comptées depuis le {{date}}. Vous ne voyez que des totaux, jamais les pseudos des joueurs.",
-      "noSessionsYet": "Personne n’a joué au modpack depuis le début du comptage. Vous ne voyez que des totaux, jamais les pseudos des joueurs.",
+      "since": "Sessions comptées depuis le {{date}} — vous ne voyez que des totaux, sans pseudos.",
+      "noSessionsYet": "Personne n’a joué depuis le début du comptage — vous ne verrez que des totaux, sans pseudos.",
       "failed": "Impossible de charger les statistiques",
-      "failedHint": "Le serveur Grubie n’a pas répondu. Réessayez dans une minute.",
+      "failedHint": "Le serveur Grubie n’a pas répondu — réessayez dans une minute.",
       "unavailable": "Statistiques pas encore disponibles",
-      "unavailableHint": "Le serveur Grubie ne compte pas encore les sessions. Elles apparaîtront après sa mise à jour.",
+      "unavailableHint": "Les statistiques apparaîtront quand le serveur Grubie comptera les sessions.",
       "activePlayersCount_one": "{{count}} joueur sur 30 jours",
       "activePlayersCount_many": "{{count}} joueurs sur 30 jours",
       "activePlayersCount_other": "{{count}} joueurs sur 30 jours",
@@ -7578,7 +7578,7 @@
   },
   "bisect": {
     "title": "Trouver le coupable",
-    "intro": "L’assistant désactive une partie des mods, vous lancez le jeu et indiquez si le problème est toujours là. Après quelques lancements, il reste un mod ou une paire. Quand vous quittez l’assistant, tous les mods reviennent comme avant.",
+    "intro": "En quelques lancements, l’assistant trouve le mod coupable, puis remet tous les mods comme avant.",
     "search": "Chercher un mod",
     "notFound": "Aucun résultat",
     "closeGame": "Fermez le jeu pour continuer",
@@ -7589,7 +7589,7 @@
     "continue": "Continuer",
     "locked": "La recherche du coupable est en cours — vous pourrez modifier les mods après avoir quitté l’assistant",
     "reminder": "La recherche du coupable dans « {{name}} » n’est pas terminée",
-    "reminderHint": "Certains mods sont désactivés en ce moment. Poursuivez la recherche ou quittez l’assistant — les mods reviendront comme avant.",
+    "reminderHint": "Certains mods sont désactivés — poursuivez la recherche ou quittez l’assistant pour les récupérer.",
     "finished": "Les mods sont revenus comme avant",
     "finishedDisabled_one": "Les mods sont revenus comme avant, le coupable est désactivé",
     "finishedDisabled_many": "Les mods sont revenus comme avant, {{count}} mods sont désactivés",
@@ -7597,19 +7597,19 @@
     "renameFailed_one": "Impossible de basculer {{count}} fichier",
     "renameFailed_many": "Impossible de basculer {{count}} fichiers",
     "renameFailed_other": "Impossible de basculer {{count}} fichiers",
-    "renameFailedHint": "Un autre programme utilise le fichier. Fermez-le et répétez l’étape.",
+    "renameFailedHint": "Un autre programme utilise le fichier — fermez-le et refaites l’étape.",
     "reason": {
       "running": "Fermez d’abord le jeu — tant qu’il tourne, les fichiers des mods sont verrouillés.",
       "exists": "Une recherche est déjà en cours dans cette instance.",
       "missing": "La recherche dans cette instance est déjà terminée.",
-      "changed": "Le dossier des mods a changé. Rouvrez l’assistant."
+      "changed": "Le dossier des mods a changé — rouvrez l’assistant."
     },
     "how": {
       "title": "Comment ça marche",
       "split": "L’assistant désactive une partie des suspects ; les mods qui en dépendent sont désactivés avec eux",
       "play": "Vous lancez le jeu et refaites ce qui provoquait le problème",
       "answer": "Vous répondez « Toujours là » ou « Disparu » — la liste des suspects est divisée par deux",
-      "restore": "Quand vous quittez l’assistant, les mods reviennent comme avant — même si le launcher a été fermé en pleine recherche"
+      "restore": "En quittant l’assistant, les mods reviennent comme avant, même si le launcher a été fermé en pleine recherche"
     },
     "setup": {
       "keepTitle": "Laisser activé",
@@ -7623,7 +7623,7 @@
     },
     "duplicates": {
       "title": "D’abord, les copies d’un même mod",
-      "text": "Un mod se trouve plusieurs fois dans le dossier. Le premier lancement n’utilise qu’une version ; choisissez laquelle garder."
+      "text": "Un même mod est plusieurs fois dans le dossier — choisissez la version pour le premier lancement."
     },
     "list": {
       "extra": "copie en trop",
@@ -7637,12 +7637,12 @@
       "left_one": "environ {{count}} lancement restant",
       "left_many": "environ {{count}} lancements restants",
       "left_other": "environ {{count}} lancements restants",
-      "duplicates_one": "La copie en trop du mod est désactivée. Lancez le jeu et vérifiez si le problème est toujours là.",
-      "duplicates_many": "Les copies en trop sont désactivées ({{count}}). Lancez le jeu et vérifiez si le problème est toujours là.",
-      "duplicates_other": "Les copies en trop sont désactivées ({{count}}). Lancez le jeu et vérifiez si le problème est toujours là.",
-      "test": "{{enabled}} mods suspects sur {{total}} sont activés. Lancez le jeu, refaites ce qui provoquait le problème, fermez le jeu et répondez.",
+      "duplicates_one": "La copie en trop est désactivée — lancez le jeu et vérifiez si le problème persiste.",
+      "duplicates_many": "Copies en trop désactivées : {{count}} — lancez le jeu et vérifiez si le problème persiste.",
+      "duplicates_other": "Copies en trop désactivées : {{count}} — lancez le jeu et vérifiez si le problème persiste.",
+      "test": "{{enabled}} sur {{total}} activés : reproduisez le problème en jeu, fermez-le et répondez.",
       "crashed": "Le jeu s’est arrêté sur une erreur",
-      "contradiction": "Cette réponse contredit le lancement {{number}} — le problème n’apparaît peut-être pas à chaque fois. Vérifiez à nouveau ou revenez en arrière.",
+      "contradiction": "Cette réponse contredit le lancement {{number}} : vérifiez à nouveau ou revenez en arrière.",
       "launch": "Lancer le jeu",
       "running": "Le jeu est lancé — vérifiez puis fermez-le",
       "yes": "Toujours là",
@@ -7655,31 +7655,31 @@
     "result": {
       "found": {
         "title": "Coupable trouvé",
-        "text": "Avec ce mod, le problème est là ; sans lui, il disparaît. Les autres mods n’y sont pour rien."
+        "text": "Avec ce mod le problème est là, sans lui il disparaît — les autres mods n’y sont pour rien."
       },
       "foundMany": {
         "title": "Une combinaison de mods",
-        "text": "Le problème n’apparaît que lorsque ces mods sont activés ensemble. Vérifiez leurs mises à jour ou n’en gardez qu’un."
+        "text": "Le problème n’apparaît qu’avec ces mods ensemble — cherchez leurs mises à jour ou n’en gardez qu’un."
       },
       "duplicatesFound": {
         "title": "La cause : des copies d’un même mod",
-        "text": "Avec une seule version, le problème disparaît. Désactivez les copies en trop maintenant et supprimez-les dans la bibliothèque."
+        "text": "Avec une seule version, le problème a disparu — désactivez les copies maintenant et supprimez-les dans la bibliothèque."
       },
       "notInSuspects": {
         "title": "Ce ne sont pas ces mods",
-        "text": "Le problème est resté même avec tous les suspects désactivés. La cause se trouve dans les mods laissés activés, dans les réglages ou dans le jeu lui-même."
+        "text": "Le problème est resté sans aucun suspect — il vient d’autres mods, des paramètres ou du jeu lui-même."
       },
       "notReproduced": {
         "title": "Le problème n’est pas apparu",
-        "text": "Avec tous les mods, le problème n’est pas apparu. S’il ne survient pas à chaque fois, revenez en arrière et vérifiez à nouveau."
+        "text": "Avec tous les mods, le problème n’est pas apparu — s’il est intermittent, revenez en arrière et vérifiez à nouveau."
       },
       "inconsistent": {
         "title": "Les réponses se contredisent",
-        "text": "Le problème semble n’apparaître que parfois. Revenez d’une étape et vérifiez plus attentivement."
+        "text": "Le problème semble n’apparaître que parfois — revenez d’une étape et vérifiez plus attentivement."
       },
       "tooMany": {
         "title": "Trop de mods à la fois",
-        "text": "Le problème dépend de plus de trois mods. Voici ceux trouvés jusqu’ici — vérifiez leurs liens et leurs mises à jour."
+        "text": "Le problème dépend de plus de trois mods — vérifiez les liens et les mises à jour de ceux déjà trouvés."
       },
       "disableCulprits_one": "Le désactiver et quitter",
       "disableCulprits_many": "Les désactiver et quitter",
@@ -7692,9 +7692,9 @@
   },
   "modpackScan": {
     "unlisted": "« {{name}} » a été retirée du catalogue",
-    "unlistedHint_one": "Un code malveillant connu a été trouvé dans {{files}}. Le fichier a été supprimé du serveur — remplacez le mod et publiez à nouveau l’instance.",
-    "unlistedHint_many": "Un code malveillant connu a été trouvé dans {{files}}. Les fichiers ont été supprimés du serveur — remplacez les mods et publiez à nouveau l’instance.",
-    "unlistedHint_other": "Un code malveillant connu a été trouvé dans {{files}}. Les fichiers ont été supprimés du serveur — remplacez les mods et publiez à nouveau l’instance.",
+    "unlistedHint_one": "Un code malveillant a été trouvé dans {{files}} — remplacez le mod et publiez à nouveau l’instance.",
+    "unlistedHint_many": "Un code malveillant a été trouvé dans {{files}} — remplacez les mods et publiez à nouveau l’instance.",
+    "unlistedHint_other": "Un code malveillant a été trouvé dans {{files}} — remplacez les mods et publiez à nouveau l’instance.",
     "open": "Ouvrir l’instance"
   },
   "optifine": {
@@ -7710,7 +7710,7 @@
     },
     "sodium": {
       "better": "Sodium + Iris conviennent mieux à cette version",
-      "why": "Sur les versions récentes, OptiFine gêne les mods. Sodium est plus rapide, Iris lit ses shaders.",
+      "why": "Sur les versions récentes, OptiFine gêne les mods, alors que Sodium est plus rapide et qu’Iris lit les mêmes shaders.",
       "action": "Passer à Sodium"
     },
     "list": {
@@ -7735,8 +7735,8 @@
     },
     "notes": {
       "terms": "Le fichier est téléchargé depuis le site officiel optifine.net et reste uniquement sur cet ordinateur ; nous ne le diffusons pas. Si le téléchargement échoue, la page d’OptiFine s’ouvre : cliquez sur Download.",
-      "forgeOlder": "Cette version d’OptiFine nécessite Forge {{version}} ou plus récent. Mettez Forge à jour dans la carte du chargeur ou choisissez une version d’OptiFine plus ancienne.",
-      "shaders": "Les shaders s’activent en jeu : Options → Paramètres graphiques → Shaders. Placez les packs de shaders dans le dossier shaderpacks."
+      "forgeOlder": "Nécessite Forge {{version}} ou plus récent — mettez Forge à jour ou choisissez un OptiFine plus ancien.",
+      "shaders": "Placez les packs de shaders dans shaderpacks et activez-les : Options → Paramètres graphiques → Shaders."
     },
     "actions": {
       "download": "Télécharger et installer {{edition}}",
@@ -7766,14 +7766,14 @@
     },
     "errors": {
       "fileMissing": "Le fichier OptiFine n’est plus sur cet ordinateur : réinstallez OptiFine dans les paramètres de l’instance.",
-      "patchFailed": "L’installateur officiel d’OptiFine n’a pas pu patcher le jeu. Vérifiez les fichiers de l’instance et réessayez.",
+      "patchFailed": "L’installateur d’OptiFine n’a pas pu patcher le jeu — vérifiez l’intégrité de l’instance et réessayez.",
       "invalidFile": "Le fichier OptiFine est endommagé : téléchargez-le à nouveau."
     },
     "create": {
       "none": "Ne pas installer",
       "stored": "Fichier déjà téléchargé",
       "willDownload": "Sera téléchargé depuis le site officiel optifine.net à la création",
-      "skipped": "L’instance a été créée sans OptiFine : le fichier n’a pas été téléchargé. Vous pouvez l’ajouter dans les paramètres de l’instance.",
+      "skipped": "L’instance a été créée sans OptiFine — ajoutez-le plus tard dans les paramètres de l’instance.",
       "sodiumAdded": "Sodium et Iris seront installés",
       "sodiumFailed": "Sodium et Iris introuvables pour cette version"
     }
