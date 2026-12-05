@@ -24,7 +24,7 @@ export function WorldIcon({
   return (
     <span
       className={cn(
-        "flex shrink-0 items-center justify-center overflow-hidden border bg-surface-3 text-faint",
+        "flex shrink-0 items-center justify-center overflow-hidden bg-surface-3 text-faint",
         className,
       )}
     >

@@ -46,7 +46,8 @@
     "undo": "Deshacer",
     "sort": "Ordenar",
     "sortBy": "Ordenar: {{value}}",
-    "clearSearch": "Borrar búsqueda"
+    "clearSearch": "Borrar búsqueda",
+    "desktopShortcut": "Acceso directo en el escritorio"
   },
   "accounts": {
     "added": "Cuenta agregada",
@@ -2380,7 +2381,6 @@
     "added": "Instancia agregada",
     "published": "Instancia publicada",
     "noVersions": "Aún no hay instancias",
-    "createShortcut": "Crear acceso directo",
     "duplicate": "Duplicar instancia",
     "port": "Pasar a otra versión…",
     "copyName": "Copia de {{name}}",
@@ -2389,7 +2389,6 @@
     "duplicatedHint": "La copia no está ligada a la publicación: no recibe actualizaciones y se puede publicar por separado.",
     "duplicateError": "No se pudo copiar la instancia",
     "duplicateErrorHint": "Revise el espacio libre en el disco y vuelva a intentarlo.",
-    "shortcutHint": "Inicia la instancia desde el escritorio sin el launcher",
     "shortcutCreated": "Acceso directo creado en el escritorio",
     "shortcutFailed": "No se pudo crear el acceso directo",
     "launchNotFound": "No se encontró la instancia para iniciar",
@@ -2879,22 +2878,21 @@
     "download": "Descargar"
   },
   "worldStats": {
-    "noData": "Todavía no hay estadísticas de este mundo",
-    "noDataHint": "Minecraft las escribe cuando haya jugado este mundo con la cuenta seleccionada.",
+    "noData": "Aún no hay estadísticas",
+    "noDataHint": "Aparecerá tras jugar en este mundo con la cuenta elegida.",
     "playerKills": "Jugadores asesinados",
     "itemsCrafted": "Ítems fabricados",
     "timesSlept": "Noches dormidas",
     "damageDealt": "Daño causado",
     "damageTaken": "Daño recibido",
-    "topMined": "Bloques más picados",
-    "topKilled": "Criaturas más derrotadas",
-    "topEmpty": "Aún vacío: juegue primero en este mundo"
+    "topMined": "Lo más extraído",
+    "topKilled": "Lo más derrotado",
+    "topEmpty": "Aún vacío"
   },
   "worldAdvancements": {
     "title": "Progresos",
     "progress": "{{done}} de {{total}} · {{percent}} %",
-    "notStarted": "Aún sin empezar",
-    "notStartedHint": "El progreso aparecerá cuando juegue en este mundo con la cuenta elegida."
+    "notStarted": "Aún sin empezar"
   },
   "worldCatalog": {
     "worldsTitle": "Mundos del catálogo",
@@ -3935,11 +3933,9 @@
     "deleted": "Mundo eliminado",
     "deletedError": "Error al eliminar el mundo",
     "deletedErrorHint": "No se pudo mover la carpeta del mundo a la papelera de reciclaje. Cierre el juego y vuelva a intentarlo.",
-    "datapacksInWorld": "Vinculados al mundo",
     "noDatapacks": "No hay paquetes de datos instalados",
-    "noDatapacksHint": "Busque un paquete de datos en el catálogo o ponga su archivo en la carpeta datapacks de este mundo.",
+    "noDatapacksHint": "Busca en el catálogo o coloca un .zip en la carpeta de datapacks.",
     "datapackPick": "Elija un paquete de datos",
-    "datapackNoSource": "Esta instancia no tiene paquetes de datos",
     "datapackAdd": "Agregar",
     "datapackAdded": "Paquete de datos agregado",
     "datapackState": {
@@ -3967,20 +3963,16 @@
     "datapackPendingHint": "El archivo está en la carpeta del mundo. Minecraft lo vinculará la próxima vez que se cargue el mundo.",
     "nameEmpty": "Escriba un nombre para el mundo",
     "nameTaken": "Esta instancia ya tiene un mundo con ese nombre",
-    "createShortcut": "Acceso directo en el escritorio",
-    "filterLabel": "Filtro de mundos",
+    "filterLabel": "Modo de juego",
     "openSavesError": "No se pudo abrir la carpeta saves",
-    "statsLater": "El tiempo de juego, las muertes, las bajas y la distancia aparecerán después de jugar en este mundo.",
     "datapackRemoved": "Paquete de datos eliminado",
     "seedMap": "Mapa de la semilla",
-    "seedMapHint": "Abrir el mapa de la semilla en Chunkbase",
     "viewLabel": "Mundos o esquemas"
   },
   "worldChunks": {
     "title": "Editor de chunks",
-    "tabTitle": "Chunks y regiones",
-    "tabHint": "Un mapa de todos los chunks que generó el mundo. Encuentre los dañados o los que nunca se visitaron y elimínelos para que el juego los vuelva a generar.",
-    "open": "Abrir el editor de chunks",
+    "tabHint": "Busca chunks dañados o sobrantes y bórralos: el juego los generará de nuevo.",
+    "open": "Abrir editor",
     "openReadOnly": "El mapa se abre en solo lectura: ahora no se pueden cambiar los chunks",
     "readOnly": "Solo lectura: {{reason}}",
     "loadError": "No se pudieron leer los archivos de región",
@@ -3988,7 +3980,7 @@
     "noRegions": "Todavía no hay chunks generados",
     "noRegionsHint": "Los archivos de región aparecen después de abrir el mundo en el juego.",
     "summary": "{{regions}} regiones · {{chunks}} chunks · {{size}}",
-    "dimensionFacts": "{{regions}} regiones · {{chunks}} chunks · {{size}}",
+    "dimensionFacts": "Chunks: {{chunks}} · {{size}}",
     "dimension": "Dimensión",
     "dimensions": {
       "overworld": "Superficie",
@@ -4196,7 +4188,6 @@
     "missingHint": "Es posible que la carpeta se haya renombrado o eliminado. Vuelva atrás y abra de nuevo el editor de chunks."
   },
   "worldBackups": {
-    "title": "Copias de seguridad",
     "create": "Crear",
     "created": "Copia de seguridad creada",
     "createError": "No se pudo crear la copia de seguridad",
@@ -4210,10 +4201,9 @@
     "deleted": "Copia de seguridad eliminada",
     "deleteError": "No se pudo eliminar la copia de seguridad",
     "empty": "Todavía no hay copias de seguridad",
-    "emptyHint": "Cree una a mano o deje que el launcher guarde el mundo automáticamente cuando termine de jugar.",
-    "autoOn": "Las copias automáticas están activadas · se conservan hasta {{keep}} automáticas",
-    "autoOff": "Las copias automáticas están desactivadas",
-    "stored": "Copias de seguridad de este mundo",
+    "emptyHint": "Crea una a mano o activa las copias automáticas en los ajustes.",
+    "autoOn": "Copias automáticas activadas, se guardan las últimas {{keep}}",
+    "autoOff": "Copias automáticas desactivadas",
     "triggers": {
       "manual": "Manual",
       "auto": "Automática",
@@ -4239,7 +4229,7 @@
     "longOperation": "Los mundos grandes tardan unos minutos en comprimirse: mantenga esta ventana abierta.",
     "unknownDate": "Fecha desconocida",
     "preservedTitle": "Archivos de mundo conservados",
-    "preservedHint": "Se conservaron tras una restauración que no pudo hacer una copia de seguridad. Elimínelos cuando esté seguro de que ya no los necesita.",
+    "preservedHint": "Quedaron de una restauración sin copia de seguridad previa. Bórralos cuando ya no los necesites.",
     "preservedDeleteConfirm": "Se eliminarán estos archivos de mundo. Si tienen progreso que todavía necesita, abra la carpeta y cópielo antes.",
     "preservedDeleted": "Archivos conservados eliminados",
     "restoreConfirmDated": "El mundo se reemplazará por la copia de seguridad del {{date}}.",

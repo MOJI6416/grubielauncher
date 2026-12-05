@@ -46,7 +46,8 @@
     "undo": "Geri al",
     "sort": "Sıralama",
     "sortBy": "Sıralama: {{value}}",
-    "clearSearch": "Aramayı temizle"
+    "clearSearch": "Aramayı temizle",
+    "desktopShortcut": "Masaüstü kısayolu"
   },
   "accounts": {
     "added": "Hesap eklendi",
@@ -2356,7 +2357,6 @@
     "added": "Kurulum eklendi",
     "published": "Kurulum yayımlandı",
     "noVersions": "Henüz kurulum yok",
-    "createShortcut": "Kısayol oluştur",
     "duplicate": "Kurulumu çoğalt",
     "port": "Başka bir sürüme taşı…",
     "copyName": "{{name}} kopyası",
@@ -2365,7 +2365,6 @@
     "duplicatedHint": "Kopya yayına bağlı değildir: güncelleme almaz ve ayrıca yayımlanabilir.",
     "duplicateError": "Kurulum kopyalanamadı",
     "duplicateErrorHint": "Diskteki boş alanı kontrol edip tekrar deneyin.",
-    "shortcutHint": "Kurulumu başlatıcı olmadan masaüstünden başlatır",
     "shortcutCreated": "Masaüstünde kısayol oluşturuldu",
     "shortcutFailed": "Kısayol oluşturulamadı",
     "launchNotFound": "Başlatılacak kurulum bulunamadı",
@@ -2853,22 +2852,21 @@
     "download": "İndir"
   },
   "worldStats": {
-    "noData": "Bu dünya için henüz istatistik yok",
-    "noDataHint": "Minecraft bunları, bu dünyayı seçili hesapla oynadıktan sonra yazar.",
+    "noData": "Henüz istatistik yok",
+    "noDataHint": "Bu dünyada seçili hesapla oynadıktan sonra görünür.",
     "playerKills": "Öldürülen oyuncular",
     "itemsCrafted": "Üretilen eşyalar",
     "timesSlept": "Uyunan geceler",
     "damageDealt": "Verilen hasar",
     "damageTaken": "Alınan hasar",
-    "topMined": "En çok kazılan bloklar",
-    "topKilled": "En çok yenilen canlılar",
-    "topEmpty": "Henüz boş — önce bu dünyada oynayın"
+    "topMined": "En çok kazılan",
+    "topKilled": "En çok yenilen",
+    "topEmpty": "Henüz boş"
   },
   "worldAdvancements": {
     "title": "Gelişimler",
     "progress": "{{done}}/{{total}} · %{{percent}}",
-    "notStarted": "Henüz başlanmadı",
-    "notStartedHint": "Bu dünyada seçili hesapla oynadığınızda ilerleme görünür."
+    "notStarted": "Henüz başlanmadı"
   },
   "worldCatalog": {
     "worldsTitle": "Katalogdan dünyalar",
@@ -3899,11 +3897,9 @@
     "deleted": "Dünya silindi",
     "deletedError": "Dünya silme hatası",
     "deletedErrorHint": "Dünya klasörü geri dönüşüm kutusuna taşınamadı. Oyunu kapatıp tekrar deneyin.",
-    "datapacksInWorld": "Dünyaya bağlı",
     "noDatapacks": "Kurulu veri paketi yok",
-    "noDatapacksHint": "Katalogda bir veri paketi bulun ya da arşivini bu dünyanın datapacks klasörüne koyun.",
+    "noDatapacksHint": "Katalogda bulun veya bir .zip dosyasını datapack klasörüne koyun.",
     "datapackPick": "Veri paketi seçin",
-    "datapackNoSource": "Bu kurulumda veri paketi yok",
     "datapackAdd": "Ekle",
     "datapackAdded": "Veri paketi eklendi",
     "datapackState": {
@@ -3931,20 +3927,16 @@
     "datapackPendingHint": "Dosya dünya klasöründe. Minecraft onu dünya bir sonraki yüklenişinde bağlayacak.",
     "nameEmpty": "Bir dünya adı girin",
     "nameTaken": "Bu kurulumda o adda bir dünya zaten var",
-    "createShortcut": "Masaüstü kısayolu",
-    "filterLabel": "Dünya filtresi",
+    "filterLabel": "Oyun modu",
     "openSavesError": "saves klasörü açılamadı",
-    "statsLater": "Oyun süresi, ölümler, öldürmeler ve kat edilen mesafe bu dünyada oynadıktan sonra görünür.",
     "datapackRemoved": "Veri paketi kaldırıldı",
     "seedMap": "Chunkbase haritası",
-    "seedMapHint": "Dünyayı Chunkbase haritasında açın",
     "viewLabel": "Dünyalar veya şemalar"
   },
   "worldChunks": {
     "title": "Yığın düzenleyici",
-    "tabTitle": "Yığınlar ve bölgeler",
-    "tabHint": "Dünyanın oluşturduğu tüm yığınların haritası. Hasarlı veya hiç ziyaret edilmemiş olanları bulun ve oyunun yeniden oluşturması için silin.",
-    "open": "Yığın düzenleyiciyi aç",
+    "tabHint": "Bozuk veya gereksiz chunk'ları bulun ve silin: oyun onları yeniden oluşturur.",
+    "open": "Düzenleyiciyi aç",
     "openReadOnly": "Harita salt okunur açılır: yığınlar şu anda değiştirilemez",
     "readOnly": "Salt okunur: {{reason}}",
     "loadError": "Bölge dosyaları okunamadı",
@@ -3952,7 +3944,7 @@
     "noRegions": "Henüz oluşturulmuş yığın yok",
     "noRegionsHint": "Bölge dosyaları dünya oyunda açıldıktan sonra görünür.",
     "summary": "{{regions}} bölge · {{chunks}} yığın · {{size}}",
-    "dimensionFacts": "{{regions}} bölge · {{chunks}} yığın · {{size}}",
+    "dimensionFacts": "Chunk: {{chunks}} · {{size}}",
     "dimension": "Boyut",
     "dimensions": {
       "overworld": "Dünya",
@@ -4150,7 +4142,6 @@
     "missingHint": "Klasör yeniden adlandırılmış veya silinmiş olabilir. Geri dönüp yığın düzenleyiciyi yeniden açın."
   },
   "worldBackups": {
-    "title": "Yedekler",
     "create": "Oluştur",
     "created": "Yedek oluşturuldu",
     "createError": "Yedek oluşturulamadı",
@@ -4164,10 +4155,9 @@
     "deleted": "Yedek silindi",
     "deleteError": "Yedek silinemedi",
     "empty": "Henüz yedek yok",
-    "emptyHint": "Elle bir yedek oluşturun veya oynamayı bitirdikten sonra başlatıcının dünyayı otomatik kaydetmesine izin verin.",
-    "autoOn": "Otomatik yedekler açık · en fazla {{keep}} otomatik yedek saklanır",
+    "emptyHint": "Elle oluşturun veya ayarlardan otomatik yedeklemeyi açın.",
+    "autoOn": "Otomatik yedekler açık, son {{keep}} tanesi saklanır",
     "autoOff": "Otomatik yedekler kapalı",
-    "stored": "Bu dünyanın yedekleri",
     "triggers": {
       "manual": "Elle",
       "auto": "Otomatik",
@@ -4193,7 +4183,7 @@
     "longOperation": "Büyük dünyaların arşivlenmesi birkaç dakika sürer — lütfen bu pencereyi açık tutun.",
     "unknownDate": "Tarih bilinmiyor",
     "preservedTitle": "Saklanan dünya dosyaları",
-    "preservedHint": "Güvenlik kopyası alınamayan bir geri yüklemeden sonra saklandı. Artık gerekmediğinden emin olunca silin.",
+    "preservedHint": "Güvenlik yedeği olmadan yapılan geri yüklemeden kaldı. Gerekmediğinde silin.",
     "preservedDeleteConfirm": "Bu dünya dosyaları silinecek. Hâlâ ihtiyaç duyduğunuz bir ilerleme içeriyorsa önce klasörü açıp kopyalayın.",
     "preservedDeleted": "Saklanan dosyalar silindi",
     "restoreConfirmDated": "Dünya, {{date}} tarihli yedekle değiştirilecek.",

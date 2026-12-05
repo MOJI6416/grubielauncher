@@ -1,16 +1,17 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { BarChart3 } from "@/components/icons";
 import { IWorld } from "@/types/World";
 import { ILocalProject } from "@/types/ModManager";
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
+import { KeyValue } from "@renderer/components/layout/KeyValue";
+import { Panel } from "@renderer/components/layout/Panel";
+import { StatGroup } from "@renderer/components/layout/StatGroup";
 import { worldDisplayStats } from "@renderer/utilities/worldStats";
 import { formatDuration } from "@renderer/utilities/duration";
 import { formatNumber } from "@renderer/utilities/numbers";
@@ -42,17 +43,14 @@ export function WorldStatsTab({
 
   if (!stats.hasData) {
     return (
-      <div className="flex h-full min-h-0 flex-col gap-3">
-        {breakdown}
-        <Empty className="min-h-0 flex-1 border border-dashed border-border bg-surface-1">
+      <div className="flex flex-col gap-3">
+        <Empty className="p-6">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <BarChart3 />
-            </EmptyMedia>
             <EmptyTitle>{t("worldStats.noData")}</EmptyTitle>
             <EmptyDescription>{t("worldStats.noDataHint")}</EmptyDescription>
           </EmptyHeader>
         </Empty>
+        {breakdown}
       </div>
     );
   }
@@ -60,51 +58,53 @@ export function WorldStatsTab({
   const nf = (value: number) => formatNumber(value, locale);
   const km = Math.round(stats.distanceCm / 1000) / 100;
 
+  const more = [
+    { label: t("versionStatistics.blocksMined"), value: stats.blocksMined },
+    { label: t("versionStatistics.jumps"), value: stats.jumps },
+    { label: t("worldStats.itemsCrafted"), value: stats.itemsCrafted },
+    { label: t("worldStats.timesSlept"), value: stats.timesSlept },
+    { label: t("worldStats.playerKills"), value: stats.playerKills },
+    { label: t("worldStats.damageDealt"), value: stats.damageDealt },
+    { label: t("worldStats.damageTaken"), value: stats.damageTaken },
+  ]
+    .filter((entry) => entry.value > 0)
+    .map((entry) => ({ label: entry.label, value: nf(entry.value) }));
+
   return (
-    <div className="flex flex-col gap-3">
-      <div className="grid grid-cols-3 gap-2 lg:grid-cols-4">
-        <Tile
-          label={t("versionStatistics.inGameTime")}
-          value={formatDuration(Math.floor(stats.playTimeTicks / 20), {
-            withSeconds: true,
-          })}
-        />
-        <Tile label={t("versionStatistics.deaths")} value={nf(stats.deaths)} />
-        <Tile
-          label={t("versionStatistics.mobKills")}
-          value={nf(stats.mobKills)}
-        />
-        <Tile
-          label={t("worldStats.playerKills")}
-          value={nf(stats.playerKills)}
-        />
-        <Tile
-          label={t("versionStatistics.distance")}
-          value={`${nf(km)} ${t("versionStatistics.km")}`}
-        />
-        <Tile
-          label={t("versionStatistics.blocksMined")}
-          value={nf(stats.blocksMined)}
-        />
-        <Tile
-          label={t("worldStats.itemsCrafted")}
-          value={nf(stats.itemsCrafted)}
-        />
-        <Tile label={t("versionStatistics.jumps")} value={nf(stats.jumps)} />
-        <Tile label={t("worldStats.timesSlept")} value={nf(stats.timesSlept)} />
-        <Tile
-          label={t("worldStats.damageDealt")}
-          value={nf(stats.damageDealt)}
-        />
-        <Tile
-          label={t("worldStats.damageTaken")}
-          value={nf(stats.damageTaken)}
-        />
-      </div>
+    <div className="flex flex-col gap-4">
+      <StatGroup
+        items={[
+          {
+            id: "time",
+            label: t("worlds.playTime"),
+            value: formatDuration(Math.floor(stats.playTimeTicks / 20)),
+          },
+          {
+            id: "deaths",
+            label: t("versionStatistics.deaths"),
+            value: nf(stats.deaths),
+          },
+          {
+            id: "kills",
+            label: t("versionStatistics.mobKills"),
+            value: nf(stats.mobKills),
+          },
+          {
+            id: "distance",
+            label: t("versionStatistics.distance"),
+            value: `${nf(km)} ${t("versionStatistics.km")}`,
+          },
+        ]}
+      />
 
-      {breakdown}
+      {more.length > 0 && (
+        <KeyValue
+          items={more}
+          className="grid grid-cols-2 gap-x-8 [&>*]:min-w-0"
+        />
+      )}
 
-      <div className="grid gap-2 lg:grid-cols-2">
+      <div className="grid gap-x-8 gap-y-3 lg:grid-cols-2">
         <TopList
           title={t("worldStats.topMined")}
           entries={stats.topMined}
@@ -116,21 +116,8 @@ export function WorldStatsTab({
           format={nf}
         />
       </div>
-    </div>
-  );
-}
 
-function Tile({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="min-w-0 rounded-lg border bg-surface-1 px-2.5 py-2">
-      <Hint content={label} variant="text" truncatedOnly>
-        <div className="truncate text-3xs text-faint">{label}</div>
-      </Hint>
-      <Hint content={value} variant="text" truncatedOnly>
-        <div className="mt-0.5 truncate text-sm font-semibold tabular-nums">
-          {value}
-        </div>
-      </Hint>
+      {breakdown}
     </div>
   );
 }
@@ -148,39 +135,38 @@ function TopList({
   const max = entries[0]?.count ?? 0;
 
   return (
-    <div className="min-w-0 rounded-xl border bg-surface-1">
-      <div className="border-b px-3 py-2 text-2xs font-medium tracking-wide text-muted-foreground uppercase">
-        {title}
-      </div>
-
-      <div className="flex flex-col gap-1.5 p-3">
-        {entries.length === 0 ? (
-          <p className="text-xs text-muted-foreground">
-            {t("worldStats.topEmpty")}
-          </p>
-        ) : (
-          entries.map((entry) => (
-            <div key={entry.name} className="flex min-w-0 items-center gap-2">
-              <Hint content={entry.name} variant="text" truncatedOnly>
-                <span className="min-w-0 flex-1 truncate text-xs">
-                  {entry.name}
-                </span>
-              </Hint>
-              <span className="h-1.5 w-16 shrink-0 overflow-hidden rounded-full bg-surface-3">
-                <span
-                  className="block h-full rounded-full bg-muted-foreground/60"
-                  style={{
-                    width: `${max > 0 ? Math.max(6, (entry.count / max) * 100) : 0}%`,
-                  }}
-                />
+    <Panel
+      title={title}
+      className="bg-transparent"
+      headerClassName="px-0"
+      bodyClassName="flex flex-col gap-2"
+    >
+      {entries.length === 0 ? (
+        <p className="text-body text-muted-foreground">
+          {t("worldStats.topEmpty")}
+        </p>
+      ) : (
+        entries.map((entry) => (
+          <div key={entry.name} className="flex min-w-0 items-center gap-3">
+            <Hint content={entry.name} variant="text" truncatedOnly>
+              <span className="min-w-0 flex-1 truncate text-body">
+                {entry.name}
               </span>
-              <span className="min-w-10 shrink-0 text-right font-mono text-3xs whitespace-nowrap text-muted-foreground tabular-nums">
-                {format(entry.count)}
-              </span>
-            </div>
-          ))
-        )}
-      </div>
-    </div>
+            </Hint>
+            <span className="h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-surface-3">
+              <span
+                className="block h-full rounded-full bg-muted-foreground/60"
+                style={{
+                  width: `${max > 0 ? Math.max(6, (entry.count / max) * 100) : 0}%`,
+                }}
+              />
+            </span>
+            <span className="w-14 shrink-0 text-right text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+              {format(entry.count)}
+            </span>
+          </div>
+        ))
+      )}
+    </Panel>
   );
 }

@@ -46,7 +46,8 @@
     "undo": "Undo",
     "sort": "Sort",
     "sortBy": "Sort: {{value}}",
-    "clearSearch": "Clear search"
+    "clearSearch": "Clear search",
+    "desktopShortcut": "Desktop shortcut"
   },
   "accounts": {
     "added": "Account added",
@@ -2356,7 +2357,6 @@
     "added": "Instance added",
     "published": "Instance published",
     "noVersions": "No instances yet",
-    "createShortcut": "Create shortcut",
     "duplicate": "Duplicate instance",
     "port": "Move to another version…",
     "copyName": "{{name}} copy",
@@ -2365,7 +2365,6 @@
     "duplicatedHint": "The copy is not tied to the publication: it receives no updates and can be published on its own.",
     "duplicateError": "Couldn't copy the instance",
     "duplicateErrorHint": "Check the free space on the disk and try again.",
-    "shortcutHint": "Launch the instance from the desktop without the launcher",
     "shortcutCreated": "Shortcut created on the desktop",
     "shortcutFailed": "Couldn't create the shortcut",
     "launchNotFound": "Instance to launch not found",
@@ -2853,22 +2852,21 @@
     "download": "Download"
   },
   "worldStats": {
-    "noData": "No stats for this world yet",
-    "noDataHint": "Minecraft writes them once you have played this world with the selected account.",
+    "noData": "No statistics yet",
+    "noDataHint": "Appears after you play this world with the selected account.",
     "playerKills": "Player kills",
     "itemsCrafted": "Items crafted",
     "timesSlept": "Nights slept",
     "damageDealt": "Damage dealt",
     "damageTaken": "Damage taken",
-    "topMined": "Top mined blocks",
-    "topKilled": "Top defeated mobs",
-    "topEmpty": "Nothing yet — play this world first"
+    "topMined": "Most mined",
+    "topKilled": "Most defeated",
+    "topEmpty": "Nothing yet"
   },
   "worldAdvancements": {
     "title": "Advancements",
     "progress": "{{done}} of {{total}} · {{percent}}%",
-    "notStarted": "Not started yet",
-    "notStartedHint": "Progress shows up once you play this world with the selected account."
+    "notStarted": "Not started yet"
   },
   "worldCatalog": {
     "worldsTitle": "Worlds from the catalog",
@@ -3899,11 +3897,9 @@
     "deleted": "World deleted",
     "deletedError": "Error deleting world",
     "deletedErrorHint": "The world folder could not be moved to the recycle bin. Close the game and try again.",
-    "datapacksInWorld": "Attached to the world",
     "noDatapacks": "No datapacks installed",
-    "noDatapacksHint": "Find a datapack in the catalog, or put its archive into this world’s datapacks folder.",
+    "noDatapacksHint": "Find one in the catalog or drop a .zip into the datapacks folder.",
     "datapackPick": "Pick a datapack",
-    "datapackNoSource": "This instance has no datapacks",
     "datapackAdd": "Add",
     "datapackAdded": "Datapack added",
     "datapackState": {
@@ -3931,20 +3927,16 @@
     "datapackPendingHint": "The file is in the world folder. Minecraft will attach it the next time the world loads.",
     "nameEmpty": "Enter a world name",
     "nameTaken": "This instance already has a world with that name",
-    "createShortcut": "Desktop shortcut",
-    "filterLabel": "World filter",
+    "filterLabel": "Game mode",
     "openSavesError": "Couldn't open the saves folder",
-    "statsLater": "Play time, deaths, kills and distance appear after you play this world.",
     "datapackRemoved": "Datapack removed",
     "seedMap": "Seed map",
-    "seedMapHint": "Open the seed map on Chunkbase",
     "viewLabel": "Worlds or schematics"
   },
   "worldChunks": {
     "title": "Chunk editor",
-    "tabTitle": "Chunks and regions",
-    "tabHint": "A map of every chunk the world has generated. Find the damaged or never-visited ones and delete them so the game regenerates them.",
-    "open": "Open chunk editor",
+    "tabHint": "Find damaged or unneeded chunks and delete them: the game will generate them again.",
+    "open": "Open editor",
     "openReadOnly": "The map opens read-only: chunks cannot be changed right now",
     "readOnly": "Read-only: {{reason}}",
     "loadError": "Couldn't read the region files",
@@ -3952,7 +3944,7 @@
     "noRegions": "No generated chunks yet",
     "noRegionsHint": "Region files appear after the world has been opened in the game.",
     "summary": "{{regions}} regions · {{chunks}} chunks · {{size}}",
-    "dimensionFacts": "{{regions}} regions · {{chunks}} chunks · {{size}}",
+    "dimensionFacts": "Chunks: {{chunks}} · {{size}}",
     "dimension": "Dimension",
     "dimensions": {
       "overworld": "Overworld",
@@ -4150,7 +4142,6 @@
     "missingHint": "Its folder may have been renamed or deleted. Go back and open the chunk editor again."
   },
   "worldBackups": {
-    "title": "Backups",
     "create": "Create",
     "created": "Backup created",
     "createError": "Couldn't create the backup",
@@ -4164,10 +4155,9 @@
     "deleted": "Backup deleted",
     "deleteError": "Couldn't delete the backup",
     "empty": "No backups yet",
-    "emptyHint": "Create one manually, or let the launcher save the world automatically after you finish playing.",
-    "autoOn": "Automatic backups are on · up to {{keep}} automatic ones kept",
-    "autoOff": "Automatic backups are off",
-    "stored": "Backups of this world",
+    "emptyHint": "Create one manually or turn on auto backups in settings.",
+    "autoOn": "Auto backups on, last {{keep}} kept",
+    "autoOff": "Auto backups off",
     "triggers": {
       "manual": "Manual",
       "auto": "Automatic",
@@ -4193,7 +4183,7 @@
     "longOperation": "Large worlds take a few minutes to archive — please keep this window open.",
     "unknownDate": "Date unknown",
     "preservedTitle": "Saved world files",
-    "preservedHint": "Kept after a restore that could not make a safety copy. Delete them once you are sure they are no longer needed.",
+    "preservedHint": "Left over from a restore without a safety backup. Delete them once you no longer need them.",
     "preservedDeleteConfirm": "These world files will be deleted. If they hold progress you still need, open the folder and copy it out first.",
     "preservedDeleted": "Saved files deleted",
     "restoreConfirmDated": "The world will be replaced by the backup from {{date}}.",

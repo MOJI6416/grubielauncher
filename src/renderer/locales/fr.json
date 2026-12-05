@@ -46,7 +46,8 @@
     "undo": "Annuler",
     "sort": "Tri",
     "sortBy": "Tri : {{value}}",
-    "clearSearch": "Effacer la recherche"
+    "clearSearch": "Effacer la recherche",
+    "desktopShortcut": "Raccourci sur le bureau"
   },
   "accounts": {
     "added": "Compte ajouté",
@@ -2380,7 +2381,6 @@
     "added": "Instance ajoutée",
     "published": "Instance publiée",
     "noVersions": "Aucune instance pour l’instant",
-    "createShortcut": "Créer un raccourci",
     "duplicate": "Dupliquer l’instance",
     "port": "Passer à une autre version…",
     "copyName": "{{name}} (copie)",
@@ -2389,7 +2389,6 @@
     "duplicatedHint": "La copie n’est pas liée à la publication : elle ne reçoit pas de mises à jour et peut être publiée séparément.",
     "duplicateError": "Impossible de copier l’instance",
     "duplicateErrorHint": "Vérifiez l’espace libre sur le disque et réessayez.",
-    "shortcutHint": "Lance l’instance depuis le bureau sans le launcher",
     "shortcutCreated": "Raccourci créé sur le bureau",
     "shortcutFailed": "Impossible de créer le raccourci",
     "launchNotFound": "Instance à lancer introuvable",
@@ -2879,22 +2878,21 @@
     "download": "Télécharger"
   },
   "worldStats": {
-    "noData": "Pas encore de statistiques pour ce monde",
-    "noDataHint": "Minecraft les enregistre une fois que vous avez joué dans ce monde avec le compte choisi.",
+    "noData": "Pas encore de statistiques",
+    "noDataHint": "Apparaît après une partie dans ce monde avec le compte choisi.",
     "playerKills": "Joueurs tués",
     "itemsCrafted": "Objets fabriqués",
     "timesSlept": "Nuits passées dans un lit",
     "damageDealt": "Dégâts infligés",
     "damageTaken": "Dégâts reçus",
-    "topMined": "Blocs les plus minés",
-    "topKilled": "Créatures les plus vaincues",
-    "topEmpty": "Rien pour l’instant — jouez d’abord dans ce monde"
+    "topMined": "Le plus miné",
+    "topKilled": "Le plus vaincu",
+    "topEmpty": "Rien pour l’instant"
   },
   "worldAdvancements": {
     "title": "Progrès",
     "progress": "{{done}} sur {{total}} · {{percent}} %",
-    "notStarted": "Pas encore commencé",
-    "notStartedHint": "La progression apparaîtra une fois que vous aurez joué dans ce monde avec le compte choisi."
+    "notStarted": "Pas encore commencé"
   },
   "worldCatalog": {
     "worldsTitle": "Mondes du catalogue",
@@ -3935,11 +3933,9 @@
     "deleted": "Monde supprimé",
     "deletedError": "Erreur lors de la suppression du monde",
     "deletedErrorHint": "Impossible de mettre le dossier du monde à la corbeille. Fermez le jeu et réessayez.",
-    "datapacksInWorld": "Attachés au monde",
     "noDatapacks": "Aucun pack de données installé",
-    "noDatapacksHint": "Trouvez un pack de données dans le catalogue, ou placez son archive dans le dossier datapacks de ce monde.",
+    "noDatapacksHint": "Cherchez dans le catalogue ou déposez un .zip dans le dossier des datapacks.",
     "datapackPick": "Choisir un pack de données",
-    "datapackNoSource": "Cette instance n’a aucun pack de données",
     "datapackAdd": "Ajouter",
     "datapackAdded": "Pack de données ajouté",
     "datapackState": {
@@ -3967,20 +3963,16 @@
     "datapackPendingHint": "Le fichier est dans le dossier du monde. Minecraft l’attachera au prochain chargement du monde.",
     "nameEmpty": "Saisissez un nom de monde",
     "nameTaken": "Cette instance a déjà un monde portant ce nom",
-    "createShortcut": "Raccourci sur le bureau",
-    "filterLabel": "Filtre des mondes",
+    "filterLabel": "Mode de jeu",
     "openSavesError": "Impossible d’ouvrir le dossier saves",
-    "statsLater": "Le temps de jeu, les morts, les éliminations et la distance apparaîtront après une partie dans ce monde.",
     "datapackRemoved": "Pack de données supprimé",
     "seedMap": "Carte de la graine",
-    "seedMapHint": "Ouvrir la carte de la graine sur Chunkbase",
     "viewLabel": "Mondes ou schémas"
   },
   "worldChunks": {
     "title": "Éditeur de chunks",
-    "tabTitle": "Chunks et régions",
-    "tabHint": "Une carte de tous les chunks générés dans le monde. Trouvez ceux qui sont endommagés ou jamais visités et supprimez-les pour que le jeu les régénère.",
-    "open": "Ouvrir l’éditeur de chunks",
+    "tabHint": "Trouvez les chunks abîmés ou inutiles et supprimez-les : le jeu les recréera.",
+    "open": "Ouvrir l’éditeur",
     "openReadOnly": "La carte s’ouvre en lecture seule : les chunks ne peuvent pas être modifiés pour le moment",
     "readOnly": "Lecture seule : {{reason}}",
     "loadError": "Impossible de lire les fichiers de région",
@@ -3988,7 +3980,7 @@
     "noRegions": "Aucun chunk généré pour l’instant",
     "noRegionsHint": "Les fichiers de région apparaissent une fois le monde ouvert dans le jeu.",
     "summary": "{{regions}} régions · {{chunks}} chunks · {{size}}",
-    "dimensionFacts": "{{regions}} régions · {{chunks}} chunks · {{size}}",
+    "dimensionFacts": "Chunks : {{chunks}} · {{size}}",
     "dimension": "Dimension",
     "dimensions": {
       "overworld": "Surface",
@@ -4196,7 +4188,6 @@
     "missingHint": "Le dossier a peut-être été renommé ou supprimé. Revenez en arrière et rouvrez l’éditeur de chunks."
   },
   "worldBackups": {
-    "title": "Sauvegardes",
     "create": "Créer",
     "created": "Sauvegarde créée",
     "createError": "Impossible de créer la sauvegarde",
@@ -4210,10 +4201,9 @@
     "deleted": "Sauvegarde supprimée",
     "deleteError": "Impossible de supprimer la sauvegarde",
     "empty": "Aucune sauvegarde pour l’instant",
-    "emptyHint": "Créez-en une manuellement, ou laissez le launcher sauvegarder le monde automatiquement à la fin de chaque partie.",
-    "autoOn": "Sauvegardes automatiques activées · jusqu’à {{keep}} conservées",
-    "autoOff": "Sauvegardes automatiques désactivées",
-    "stored": "Sauvegardes de ce monde",
+    "emptyHint": "Créez-en une manuellement ou activez les sauvegardes auto dans les paramètres.",
+    "autoOn": "Sauvegardes auto activées, les {{keep}} dernières sont gardées",
+    "autoOff": "Sauvegardes auto désactivées",
     "triggers": {
       "manual": "Manuelle",
       "auto": "Automatique",
@@ -4239,7 +4229,7 @@
     "longOperation": "L’archivage des grands mondes prend quelques minutes — gardez cette fenêtre ouverte.",
     "unknownDate": "Date inconnue",
     "preservedTitle": "Fichiers de monde conservés",
-    "preservedHint": "Conservés après une restauration qui n’a pas pu faire de copie de sécurité. Supprimez-les une fois sûr qu’ils ne servent plus.",
+    "preservedHint": "Restés après une restauration sans copie de secours. Supprimez-les quand ils ne servent plus.",
     "preservedDeleteConfirm": "Ces fichiers de monde seront supprimés. S’ils contiennent une progression dont vous avez encore besoin, ouvrez d’abord le dossier et copiez-la ailleurs.",
     "preservedDeleted": "Fichiers conservés supprimés",
     "restoreConfirmDated": "Le monde sera remplacé par la sauvegarde du {{date}}.",

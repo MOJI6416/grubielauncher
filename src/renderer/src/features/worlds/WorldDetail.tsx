@@ -1,13 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Check,
-  EllipsisVertical,
-  Loader2,
-  Play,
-  Skull,
-  X,
-} from "@/components/icons";
+import { Check, Ellipsis, Loader2, Play, X } from "@/components/icons";
 import { IWorld } from "@/types/World";
 import { ILocalProject } from "@/types/ModManager";
 import { Version } from "@renderer/classes/Version";
@@ -20,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { showFailureToast } from "@renderer/utilities/failures";
+import { cn } from "@/lib/utils";
 import { isWorldNameValid } from "./worldFacts";
 import { DatapackOption } from "./useWorldsData";
 import { WorldIcon } from "./WorldIcon";
@@ -131,7 +125,6 @@ export function WorldDetail({
     !isVersionRunning && !version.isQuickPlaySingleplayer
       ? t("worlds.quickPlayUnsupported")
       : undefined;
-  const statusLine = [lockReason, playReason].filter(Boolean).join(" · ");
 
   const handleRename = async () => {
     if (editValue === null) return;
@@ -190,168 +183,167 @@ export function WorldDetail({
     tabIndicator.containerRef.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')?.item(target)?.focus();
   };
 
+  const meta = [
+    world.hardcore
+      ? t("worlds.hardcore")
+      : world.gameMode
+        ? t(`worlds.gameModes.${world.gameMode}`)
+        : null,
+    world.difficulty ? t(`worlds.difficulties.${world.difficulty}`) : null,
+    world.cheats ? t("worlds.cheats") : null,
+    world.versionName ?? null,
+    world.isDownloaded ? t("worlds.fromCatalog") : null,
+  ].filter((entry): entry is string => Boolean(entry));
+
   return (
-    <>
-      <div className="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card">
-        <div className="flex shrink-0 items-center gap-3 border-b px-3 py-2.5">
-          <WorldIcon
-            icon={world.icon}
-            size={48}
-            className="size-12 rounded-lg"
-            iconClassName="size-5"
-          />
+    <div className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+      <div className="flex shrink-0 items-center gap-3 px-4 pt-3 pb-2">
+        <WorldIcon
+          icon={world.icon}
+          size={44}
+          className="size-11 rounded-lg"
+          iconClassName="size-5"
+        />
 
-          <div className="flex min-w-0 flex-1 flex-col gap-1">
-            {isEditing ? (
-              <div className="flex items-center gap-1.5">
-                <Input
-                  ref={nameInputRef}
-                  value={editValue ?? ""}
-                  className="h-8 min-w-0 flex-1"
-                  maxLength={64}
-                  onChange={(event) => setEditValue(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Escape") setEditValue(null);
-                    if (event.key === "Enter" && canSaveName) {
-                      void handleRename();
-                    }
-                  }}
-                />
-                <Hint
-                  content={
-                    !canSaveName || isRenaming ? undefined : t("common.save")
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          {isEditing ? (
+            <div className="flex items-center gap-1.5">
+              <Input
+                ref={nameInputRef}
+                value={editValue ?? ""}
+                className="h-8 min-w-0 flex-1"
+                maxLength={64}
+                aria-invalid={Boolean(nameError)}
+                onChange={(event) => setEditValue(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") setEditValue(null);
+                  if (event.key === "Enter" && canSaveName) {
+                    void handleRename();
                   }
-                >
-                  <Button
-                    variant="outline"
-                    size="icon-sm"
-                    className="size-8"
-                    disabled={!canSaveName || isRenaming}
-                    aria-label={t("common.save")}
-                    onClick={() => void handleRename()}
-                  >
-                    {isRenaming ? <Loader2 className="animate-spin" /> : <Check />}
-                  </Button>
-                </Hint>
-                <Hint content={t("common.cancel")}>
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    className="size-8"
-                    aria-label={t("common.cancel")}
-                    onClick={() => setEditValue(null)}
-                  >
-                    <X />
-                  </Button>
-                </Hint>
-              </div>
-            ) : (
-              <div className="flex min-w-0 items-center gap-1.5">
-                {world.hardcore && (
-                  <Skull className="size-3.5 shrink-0 text-destructive" />
-                )}
-                <Hint content={world.name} variant="text" truncatedOnly>
-                  <p className="truncate text-sm font-semibold">{world.name}</p>
-                </Hint>
-                {world.name !== world.folderName && (
-                  <Hint content={world.folderName} variant="text" truncatedOnly>
-                    <span className="shrink-0 truncate font-mono text-3xs text-faint">
-                      {world.folderName}
-                    </span>
-                  </Hint>
-                )}
-              </div>
-            )}
-
-            {nameError ? (
-              <Hint content={nameError} variant="text" truncatedOnly>
-                <p className="truncate text-3xs text-warning">{nameError}</p>
-              </Hint>
-            ) : (
-              <div className="flex min-w-0 flex-wrap items-center gap-1">
-                {world.hardcore ? (
-                  <Chip tone="destructive">{t("worlds.hardcore")}</Chip>
-                ) : (
-                  world.gameMode && (
-                    <Chip>{t(`worlds.gameModes.${world.gameMode}`)}</Chip>
-                  )
-                )}
-                {world.difficulty && (
-                  <Chip>{t(`worlds.difficulties.${world.difficulty}`)}</Chip>
-                )}
-                {world.cheats && (
-                  <Chip tone="warning">{t("worlds.cheats")}</Chip>
-                )}
-                {world.versionName && <Chip mono>{world.versionName}</Chip>}
-                {world.isDownloaded && <Chip>{t("worlds.fromCatalog")}</Chip>}
-              </div>
-            )}
-          </div>
-
-          <div className="flex shrink-0 items-center gap-1.5">
-            <Button
-              size="sm"
-              variant="outline"
-              className="h-9"
-              disabled={!canPlay}
-              onClick={onPlay}
-            >
-              <Play />
-              {t("nav.play")}
-            </Button>
-
-            <DropdownMenu>
-              <Hint content={t("worlds.actions")}>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="icon-sm"
-                    className="size-9"
-                    aria-label={t("worlds.actions")}
-                  >
-                    {actions.busy !== null ? (
-                      <Loader2 className="animate-spin" />
-                    ) : (
-                      <EllipsisVertical />
-                    )}
-                  </Button>
-                </DropdownMenuTrigger>
-              </Hint>
-              <DropdownMenuContent
-                align="end"
-                className="w-56"
-                onCloseAutoFocus={(event) => {
-                  if (!keepFocusRef.current) return;
-                  keepFocusRef.current = false;
-                  event.preventDefault();
                 }}
+              />
+              <Hint
+                content={
+                  !canSaveName || isRenaming ? undefined : t("common.save")
+                }
               >
-                <WorldMenuItems
-                  menu="dropdown"
-                  world={world}
-                  version={version}
-                  isOwner={isOwner}
-                  isVersionRunning={isVersionRunning}
-                  actions={actions}
-                  onRename={() => {
-                    keepFocusRef.current = true;
-                    setEditValue(world.name);
-                  }}
-                />
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  disabled={!canSaveName || isRenaming}
+                  aria-label={t("common.save")}
+                  onClick={() => void handleRename()}
+                >
+                  {isRenaming ? <Loader2 className="animate-spin" /> : <Check />}
+                </Button>
+              </Hint>
+              <Hint content={t("common.cancel")}>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={t("common.cancel")}
+                  onClick={() => setEditValue(null)}
+                >
+                  <X />
+                </Button>
+              </Hint>
+            </div>
+          ) : (
+            <Hint content={world.name} variant="text" truncatedOnly>
+              <p className="truncate text-base font-semibold">{world.name}</p>
+            </Hint>
+          )}
+
+          {nameError ? (
+            <p className="truncate text-xs text-warning">{nameError}</p>
+          ) : (
+            <Hint content={meta.join(" · ")} variant="text" truncatedOnly>
+              <p className="truncate text-body text-muted-foreground">
+                {meta.map((entry, index) => (
+                  <span
+                    key={entry}
+                    className={cn(
+                      index === 0 && world.hardcore && "text-destructive",
+                    )}
+                  >
+                    {index > 0 && " · "}
+                    {entry}
+                  </span>
+                ))}
+              </p>
+            </Hint>
+          )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 border-b px-3">
-          <div
-            ref={tabIndicator.containerRef}
-            role="tablist"
-            aria-label={t("worlds.title")}
-            onKeyDown={handleTabKeyDown}
-            className="relative flex shrink-0 items-center gap-1"
-          >
-            {TABS.map((entry) => (
+        <div className="flex shrink-0 items-center gap-2">
+          <Hint content={canPlay ? undefined : playReason ?? lockReason}>
+            <span>
+              <Button variant="outline" disabled={!canPlay} onClick={onPlay}>
+                <Play />
+                {t("nav.play")}
+              </Button>
+            </span>
+          </Hint>
+
+          <DropdownMenu>
+            <Hint content={t("worlds.actions")}>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label={t("worlds.actions")}
+                >
+                  {actions.busy !== null ? (
+                    <Loader2 className="animate-spin" />
+                  ) : (
+                    <Ellipsis />
+                  )}
+                </Button>
+              </DropdownMenuTrigger>
+            </Hint>
+            <DropdownMenuContent
+              align="end"
+              className="min-w-56"
+              onCloseAutoFocus={(event) => {
+                if (!keepFocusRef.current) return;
+                keepFocusRef.current = false;
+                event.preventDefault();
+              }}
+            >
+              <WorldMenuItems
+                menu="dropdown"
+                world={world}
+                version={version}
+                isOwner={isOwner}
+                isVersionRunning={isVersionRunning}
+                actions={actions}
+                onRename={() => {
+                  keepFocusRef.current = true;
+                  setEditValue(world.name);
+                }}
+              />
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-3 border-b border-border px-4">
+        <div
+          ref={tabIndicator.containerRef}
+          role="tablist"
+          aria-label={t("worlds.title")}
+          onKeyDown={handleTabKeyDown}
+          className="relative flex shrink-0 items-center gap-4"
+        >
+          {TABS.map((entry) => {
+            const count =
+              entry === "datapacks"
+                ? world.datapacks.length
+                : entry === "backups"
+                  ? backupCount
+                  : 0;
+
+            return (
               <button
                 key={entry}
                 type="button"
@@ -360,109 +352,75 @@ export function WorldDetail({
                 tabIndex={tab === entry ? 0 : -1}
                 data-indicator-active={tab === entry}
                 onClick={() => setTab(entry)}
-                className="-mb-px border-b-2 border-transparent px-2 py-2 text-xs whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-selected:text-foreground"
+                className="-mb-px flex h-9 items-center gap-1.5 border-b-2 border-transparent text-body font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-selected:text-foreground"
               >
                 {t(`worlds.tabs.${entry}`)}
-                {entry === "datapacks" && world.datapacks.length > 0 && (
-                  <span className="ml-1 font-mono text-3xs text-faint">
-                    {world.datapacks.length}
-                  </span>
-                )}
-                {entry === "backups" && backupCount > 0 && (
-                  <span className="ml-1 font-mono text-3xs text-faint">
-                    {backupCount}
+                {count > 0 && (
+                  <span className="text-xs text-faint tabular-nums">
+                    {count}
                   </span>
                 )}
               </button>
-            ))}
-            <SlidingIndicator indicator={tabIndicator} variant="underline" />
-          </div>
-
-          {statusLine && (
-            <Hint content={statusLine} variant="text" truncatedOnly>
-              <span className="ml-auto min-w-0 truncate py-2 text-3xs text-faint">
-                {statusLine}
-              </span>
-            </Hint>
-          )}
+            );
+          })}
+          <SlidingIndicator indicator={tabIndicator} variant="underline" />
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto p-3">
-          {tab === "overview" && (
-            <WorldOverviewTab
-              world={world}
-              version={version}
-              sizeBytes={sizeBytes}
-              backupCount={backupCount}
-              locale={locale}
-              advancements={advancements}
-              onOpenStats={() => setTab("stats")}
-            />
-          )}
-          {tab === "stats" && (
-            <WorldStatsTab
-              world={world}
-              locale={locale}
-              advancements={advancements}
-              mods={mods}
-            />
-          )}
-          {tab === "datapacks" && (
-            <WorldDatapacksTab
-              world={world}
-              version={version}
-              options={datapackOptions}
-              disabled={isLocked}
-              lockReason={lockReason}
-              onChange={(datapacks) => onWorldPatched({ datapacks })}
-            />
-          )}
-          {tab === "chunks" && (
-            <WorldChunksTab
-              world={world}
-              locked={isLocked}
-              lockReason={lockReason}
-              locale={locale}
-              onChanged={onRefresh}
-            />
-          )}
-          {tab === "backups" && (
-            <WorldBackupsTab
-              world={world}
-              isVersionRunning={isVersionRunning}
-              onChanged={onRefresh}
-            />
-          )}
-        </div>
+        {lockReason && (
+          <Hint content={lockReason} variant="text" truncatedOnly>
+            <span className="ml-auto min-w-0 truncate text-xs text-faint">
+              {lockReason}
+            </span>
+          </Hint>
+        )}
       </div>
 
-    </>
-  );
-}
-
-function Chip({
-  children,
-  tone = "muted",
-  mono,
-}: {
-  children: React.ReactNode;
-  tone?: "muted" | "destructive" | "warning";
-  mono?: boolean;
-}) {
-  const toneClass =
-    tone === "destructive"
-      ? "bg-destructive/15 text-destructive"
-      : tone === "warning"
-        ? "bg-warning/15 text-warning"
-        : "bg-surface-3 text-muted-foreground";
-
-  return (
-    <span
-      className={`rounded px-1.5 py-0.5 text-3xs ${toneClass} ${
-        mono ? "font-mono" : ""
-      }`}
-    >
-      {children}
-    </span>
+      <div className="min-h-0 flex-1 overflow-y-auto p-4">
+        {tab === "overview" && (
+          <WorldOverviewTab
+            world={world}
+            version={version}
+            sizeBytes={sizeBytes}
+            locale={locale}
+            advancements={advancements}
+            onOpenStats={() => setTab("stats")}
+          />
+        )}
+        {tab === "stats" && (
+          <WorldStatsTab
+            world={world}
+            locale={locale}
+            advancements={advancements}
+            mods={mods}
+          />
+        )}
+        {tab === "datapacks" && (
+          <WorldDatapacksTab
+            world={world}
+            version={version}
+            options={datapackOptions}
+            disabled={isLocked}
+            lockReason={lockReason}
+            onChange={(datapacks) => onWorldPatched({ datapacks })}
+          />
+        )}
+        {tab === "chunks" && (
+          <WorldChunksTab
+            world={world}
+            locked={isLocked}
+            lockReason={lockReason}
+            locale={locale}
+            onChanged={onRefresh}
+          />
+        )}
+        {tab === "backups" && (
+          <WorldBackupsTab
+            world={world}
+            isVersionRunning={isVersionRunning}
+            onChanged={onRefresh}
+          />
+        )}
+      </div>
+    </div>
   );
 }

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
-  Archive,
   FolderOpen,
   HardDriveDownload,
   Loader2,
@@ -16,7 +15,6 @@ import {
   IWorldPreservedCopy,
   WorldBackupErrorCode,
   WorldBackupProgress,
-  WorldBackupTrigger,
   normalizeWorldBackupKeep,
 } from "@/types/WorldBackup";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -25,11 +23,12 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { cn } from "@/lib/utils";
+import { HelpHint } from "@renderer/components/layout/HelpHint";
+import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { Progress } from "@/components/ui/progress";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { Hint } from "@renderer/components/Hint";
 import { settingsAtom } from "@renderer/stores/atoms";
@@ -45,13 +44,6 @@ import { formatDuration } from "@renderer/utilities/duration";
 import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
-
-const TRIGGER_TONE: Record<WorldBackupTrigger, string> = {
-  manual: "bg-surface-3 text-foreground",
-  auto: "bg-surface-3 text-muted-foreground",
-  preRestore: "bg-warning/15 text-warning",
-  preEdit: "bg-warning/15 text-warning",
-};
 
 export function WorldBackupsTab({
   world,
@@ -266,63 +258,57 @@ export function WorldBackupsTab({
   const freshnessLabel = (backup: IWorldBackup) => {
     const freshness = backupFreshness(backup.createdAt, world.lastPlayed);
     if (!freshness) return null;
-
-    if (!freshness.losesProgress) {
-      return {
-        text: t("worldBackups.coversLastSession"),
-        tone: "text-success",
-      };
-    }
-
-    return {
-      text: t("worldBackups.behindWorld", {
-        time: formatDuration(Math.floor(freshness.deltaMs / 1000), {
-          withSeconds: true,
-        }),
+    if (!freshness.losesProgress) return t("worldBackups.coversLastSession");
+    return t("worldBackups.behindWorld", {
+      time: formatDuration(Math.floor(freshness.deltaMs / 1000), {
+        withSeconds: true,
       }),
-      tone: "text-warning",
-    };
+    });
   };
 
   const progressValue = progress
     ? progressPercent(progress.processedBytes, progress.totalBytes)
     : 0;
 
-  const createButton = (
-    <Button
-      variant="outline"
-      size="sm"
-      className="h-7 shrink-0 text-xs"
-      disabled={isBusy || isVersionRunning}
-      onClick={() => void handleCreate()}
-    >
-      {isCreating ? (
-        <Loader2 className="animate-spin" />
-      ) : (
-        <Plus className="size-3.5" />
-      )}
-      {t("worldBackups.create")}
-    </Button>
-  );
+  const totalSize = backups.reduce((sum, entry) => sum + entry.size, 0);
+  const status = [
+    settings.autoWorldBackup
+      ? t("worldBackups.autoOn", { keep })
+      : t("worldBackups.autoOff"),
+    backups.length > 0 ? formatBytes(totalSize, sizeLabels, 1) : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <>
       <div className="flex h-full min-h-0 flex-col gap-3">
-        <div className="flex shrink-0 items-center justify-between gap-3 rounded-xl border bg-surface-1 px-3 py-2">
-          <div className="flex min-w-0 flex-col gap-0.5">
-            <p className="min-w-0 text-xs text-muted-foreground">
-              {settings.autoWorldBackup
-                ? t("worldBackups.autoOn", { keep })
-                : t("worldBackups.autoOff")}
+        <div className="flex shrink-0 items-center gap-3">
+          <Hint content={status} variant="text" truncatedOnly>
+            <p className="min-w-0 flex-1 truncate text-body text-muted-foreground">
+              {status}
             </p>
-            {isVersionRunning && (
-              <p className="min-w-0 text-2xs text-warning">
-                {t("worldBackups.errors.versionRunning")}
-              </p>
-            )}
-          </div>
+          </Hint>
 
-          {createButton}
+          <Hint
+            content={
+              isVersionRunning
+                ? t("worldBackups.errors.versionRunning")
+                : undefined
+            }
+          >
+            <span className="shrink-0">
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={isBusy || isVersionRunning}
+                onClick={() => void handleCreate()}
+              >
+                {isCreating ? <Loader2 className="animate-spin" /> : <Plus />}
+                {t("worldBackups.create")}
+              </Button>
+            </span>
+          </Hint>
         </div>
 
         {skipReason && settings.autoWorldBackup && (
@@ -334,271 +320,184 @@ export function WorldBackupsTab({
           </Alert>
         )}
 
-        {isBusy && !progress && (
-          <p className="shrink-0 text-center text-xs text-muted-foreground">
-            {t("worldBackups.longOperation")}
-          </p>
-        )}
-
-        {isBusy && progress && (
-          <div className="flex shrink-0 flex-col gap-1.5 rounded-xl border bg-surface-1 px-3 py-2">
-            <div className="flex min-w-0 items-center gap-2 text-xs">
-              <Loader2 className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
-              <Hint
-                content={t(`worldBackups.progress.${progress.phase}`)}
-                variant="text"
-                truncatedOnly
-              >
-                <span className="min-w-0 flex-1 truncate text-muted-foreground">
-                  {t(`worldBackups.progress.${progress.phase}`)}
-                </span>
-              </Hint>
-              {progress.totalBytes > 0 && (
-                <span className="shrink-0 font-mono text-2xs tabular-nums text-faint">
+        {isBusy && (
+          <div className="flex shrink-0 flex-col gap-1.5">
+            <div className="flex min-w-0 items-center gap-2 text-body">
+              <span className="min-w-0 flex-1 truncate text-muted-foreground">
+                {progress
+                  ? t(`worldBackups.progress.${progress.phase}`)
+                  : t("worldBackups.longOperation")}
+              </span>
+              {progress && progress.totalBytes > 0 && (
+                <span className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
                   {formatBytes(progress.processedBytes, sizeLabels, 1)} /{" "}
                   {formatBytes(progress.totalBytes, sizeLabels, 1)} ·{" "}
                   {progressValue}%
                 </span>
               )}
             </div>
-            <Progress value={progressValue} max={100} className="h-1" />
+            {progress ? (
+              <Progress value={progressValue} max={100} className="h-1" />
+            ) : (
+              <div className="indeterminate h-1 rounded-full bg-info/15" />
+            )}
           </div>
         )}
 
         {isLoading ? (
-          <div
-            aria-busy
-            className="flex min-h-0 flex-1 flex-col rounded-xl border bg-surface-1"
-          >
-            <div className="flex h-9 shrink-0 items-center justify-between border-b px-3">
-              <Skeleton className="h-2.5 w-24 rounded" />
-              <Skeleton className="h-2.5 w-12 rounded" />
-            </div>
-
-            <div className="flex min-h-0 flex-1 flex-col gap-1.5 p-2">
-              {[0, 1, 2, 3].map((row) => (
-                <div
-                  key={row}
-                  className="flex shrink-0 items-center gap-3 px-1.5 py-1.5"
-                >
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <div className="flex items-center gap-2">
-                      <Skeleton className="h-3 w-28 rounded" />
-                      <Skeleton className="h-3.5 w-14 rounded" />
-                      <Skeleton className="h-3 w-10 rounded" />
-                    </div>
-                    <Skeleton className="h-2.5 w-36 rounded" />
-                  </div>
-                  <Skeleton className="h-7 w-24 shrink-0 rounded-lg" />
-                  <Skeleton className="size-7 shrink-0 rounded-lg" />
-                </div>
-              ))}
-            </div>
-          </div>
+          <ListSkeleton rows={3} />
         ) : backups.length === 0 && preserved.length === 0 ? (
-          <Empty className="min-h-0 flex-1 border border-dashed border-border bg-surface-1">
+          <Empty className="min-h-0 flex-1">
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <Archive />
-              </EmptyMedia>
               <EmptyTitle>{t("worldBackups.empty")}</EmptyTitle>
               <EmptyDescription>{t("worldBackups.emptyHint")}</EmptyDescription>
             </EmptyHeader>
-            {createButton}
           </Empty>
         ) : (
-          <div className="flex min-h-0 flex-1 flex-col rounded-xl border bg-surface-1">
-            <div className="flex shrink-0 items-center justify-between border-b px-3 py-2 text-2xs font-medium tracking-wide text-muted-foreground uppercase">
-              <span>{t("worldBackups.stored")}</span>
-              <span className="font-mono text-faint">
-                {formatBytes(
-                  backups.reduce((sum, entry) => sum + entry.size, 0),
-                  sizeLabels,
-                  1,
-                )}
-              </span>
-            </div>
+          <div className="-mx-2 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
+            <RemovalList sourceKeys={backupIds}>
+              {backups.map((backup) => (
+                <RemovalItem key={backup.id} itemKey={backup.id}>
+                  <div
+                    tabIndex={0}
+                    onKeyDown={(event) => {
+                      if (event.key !== "Delete" || isBusy) return;
+                      if (event.target !== event.currentTarget) return;
+                      event.preventDefault();
+                      setPendingDelete(backup);
+                    }}
+                    className="flex h-12 min-w-0 items-center gap-3 rounded-lg px-2 transition-colors outline-none hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring/50"
+                  >
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <Hint
+                        variant="text"
+                        content={
+                          backup.createdAt
+                            ? formatDate(new Date(backup.createdAt))
+                            : undefined
+                        }
+                      >
+                        <span className="truncate text-sm font-medium">
+                          {backup.createdAt
+                            ? formatRelative(new Date(backup.createdAt))
+                            : t("worldBackups.unknownDate")}
+                        </span>
+                      </Hint>
+                      <span className="truncate text-xs text-muted-foreground">
+                        <span
+                          className={cn(
+                            (backup.trigger === "preRestore" ||
+                              backup.trigger === "preEdit") &&
+                              "text-warning",
+                          )}
+                        >
+                          {t(`worldBackups.triggers.${backup.trigger}`)}
+                        </span>
+                        {" · "}
+                        <span className="tabular-nums">
+                          {formatBytes(backup.size, sizeLabels, 1)}
+                        </span>
+                      </span>
+                    </div>
 
-            <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto p-2">
-              <RemovalList sourceKeys={backupIds}>
-                {backups.map((backup) => {
-                  const freshness = freshnessLabel(backup);
+                    <Button
+                      variant="outline"
+                      size="xs"
+                      className="shrink-0"
+                      disabled={isBusy || isVersionRunning}
+                      onClick={() => setPendingRestore(backup)}
+                    >
+                      {busyId === backup.id ? (
+                        <Loader2 className="animate-spin" />
+                      ) : (
+                        <HardDriveDownload />
+                      )}
+                      {t("worldBackups.restore")}
+                    </Button>
 
-                  return (
-                    <RemovalItem key={backup.id} itemKey={backup.id}>
+                    <Hint content={isBusy ? undefined : t("common.delete")}>
+                      <Button
+                        variant="ghost"
+                        size="icon-xs"
+                        className="shrink-0 text-muted-foreground hover:text-destructive"
+                        disabled={isBusy}
+                        aria-label={t("common.delete")}
+                        onClick={() => setPendingDelete(backup)}
+                      >
+                        <Trash />
+                      </Button>
+                    </Hint>
+                  </div>
+                </RemovalItem>
+              ))}
+            </RemovalList>
+
+            {preserved.length > 0 && (
+              <div className="mt-2 flex flex-col gap-0.5">
+                <div className="flex h-8 items-center gap-1.5 px-2">
+                  <p className="text-sm font-semibold">
+                    {t("worldBackups.preservedTitle")}
+                  </p>
+                  <HelpHint content={t("worldBackups.preservedHint")} />
+                </div>
+
+                <RemovalList sourceKeys={preservedPaths}>
+                  {preserved.map((copy) => (
+                    <RemovalItem key={copy.path} itemKey={copy.path}>
                       <div
                         tabIndex={0}
                         onKeyDown={(event) => {
                           if (event.key !== "Delete" || isBusy) return;
                           if (event.target !== event.currentTarget) return;
                           event.preventDefault();
-                          setPendingDelete(backup);
+                          setPendingPreserved(copy);
                         }}
-                        className="flex min-w-0 items-center gap-3 rounded-lg px-1.5 py-1.5 transition-colors outline-none hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring/50"
+                        className="flex h-12 min-w-0 items-center gap-3 rounded-lg px-2 transition-colors outline-none hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring/50"
                       >
-                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                          <div className="flex min-w-0 items-center gap-2">
-                            <Hint
-                              variant="text"
-                              content={
-                                backup.createdAt
-                                  ? formatDate(new Date(backup.createdAt))
-                                  : undefined
-                              }
-                            >
-                              <span className="truncate text-xs font-medium">
-                                {backup.createdAt
-                                  ? formatRelative(new Date(backup.createdAt))
-                                  : t("worldBackups.unknownDate")}
-                              </span>
-                            </Hint>
-
-                            <span
-                              className={`shrink-0 rounded px-1.5 py-0.5 text-3xs ${TRIGGER_TONE[backup.trigger]}`}
-                            >
-                              {t(`worldBackups.triggers.${backup.trigger}`)}
-                            </span>
-
-                            <span className="shrink-0 font-mono text-3xs text-faint">
-                              {formatBytes(backup.size, sizeLabels, 1)}
-                            </span>
-                          </div>
-
-                          {freshness && (
-                            <Hint
-                              content={freshness.text}
-                              variant="text"
-                              truncatedOnly
-                            >
-                              <span
-                                className={`truncate text-3xs ${freshness.tone}`}
-                              >
-                                {freshness.text}
-                              </span>
-                            </Hint>
-                          )}
+                        <div className="flex min-w-0 flex-1 flex-col">
+                          <span className="truncate text-sm font-medium">
+                            {copy.createdAt
+                              ? formatDate(new Date(copy.createdAt))
+                              : t("worldBackups.unknownDate")}
+                          </span>
+                          <span className="truncate text-xs text-muted-foreground tabular-nums">
+                            {formatBytes(copy.size, sizeLabels, 1)}
+                          </span>
                         </div>
 
-                        <div className="flex shrink-0 items-center gap-1">
+                        <Button
+                          variant="outline"
+                          size="xs"
+                          className="shrink-0"
+                          disabled={isBusy}
+                          onClick={() => void api.shell.openPath(copy.path)}
+                        >
+                          <FolderOpen />
+                          {t("worlds.openFolder")}
+                        </Button>
+
+                        <Hint content={isBusy ? undefined : t("common.delete")}>
                           <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-7 text-xs"
-                            disabled={isBusy || isVersionRunning}
-                            onClick={() => setPendingRestore(backup)}
+                            variant="ghost"
+                            size="icon-xs"
+                            className="shrink-0 text-muted-foreground hover:text-destructive"
+                            disabled={isBusy}
+                            aria-label={t("common.delete")}
+                            onClick={() => setPendingPreserved(copy)}
                           >
-                            {busyId === backup.id ? (
+                            {busyId === copy.path ? (
                               <Loader2 className="animate-spin" />
                             ) : (
-                              <HardDriveDownload className="size-3.5" />
+                              <Trash />
                             )}
-                            {t("worldBackups.restore")}
                           </Button>
-
-                          <Hint
-                            content={isBusy ? undefined : t("common.delete")}
-                          >
-                            <Button
-                              variant="ghost"
-                              size="icon-sm"
-                              className="size-7 text-muted-foreground hover:text-destructive"
-                              disabled={isBusy}
-                              aria-label={t("common.delete")}
-                              onClick={() => setPendingDelete(backup)}
-                            >
-                              <Trash className="size-3.5" />
-                            </Button>
-                          </Hint>
-                        </div>
+                        </Hint>
                       </div>
                     </RemovalItem>
-                  );
-                })}
-              </RemovalList>
-
-              {preserved.length > 0 && (
-                <div className="mt-1 flex flex-col gap-1.5 border-t pt-2.5">
-                  <div className="flex flex-col gap-0.5">
-                    <p className="text-xs font-medium">
-                      {t("worldBackups.preservedTitle")}
-                    </p>
-                    <p className="text-3xs text-muted-foreground">
-                      {t("worldBackups.preservedHint")}
-                    </p>
-                  </div>
-
-                  <RemovalList sourceKeys={preservedPaths}>
-                    {preserved.map((copy) => (
-                      <RemovalItem key={copy.path} itemKey={copy.path}>
-                        <div
-                          tabIndex={0}
-                          onKeyDown={(event) => {
-                            if (event.key !== "Delete" || isBusy) return;
-                            if (event.target !== event.currentTarget) return;
-                            event.preventDefault();
-                            setPendingPreserved(copy);
-                          }}
-                          className="flex min-w-0 items-center gap-3 rounded-lg px-1.5 py-1.5 transition-colors outline-none hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring/50"
-                        >
-                          <div className="flex min-w-0 flex-1 items-center gap-2">
-                            <Hint
-                              content={
-                                copy.createdAt
-                                  ? formatDate(new Date(copy.createdAt))
-                                  : t("worldBackups.unknownDate")
-                              }
-                              variant="text"
-                              truncatedOnly
-                            >
-                              <span className="truncate text-xs">
-                                {copy.createdAt
-                                  ? formatDate(new Date(copy.createdAt))
-                                  : t("worldBackups.unknownDate")}
-                              </span>
-                            </Hint>
-                            <span className="shrink-0 font-mono text-3xs text-faint">
-                              {formatBytes(copy.size, sizeLabels, 1)}
-                            </span>
-                          </div>
-
-                          <div className="flex shrink-0 items-center gap-1">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="h-7 text-xs"
-                              disabled={isBusy}
-                              onClick={() => void api.shell.openPath(copy.path)}
-                            >
-                              <FolderOpen className="size-3.5" />
-                              {t("worlds.openFolder")}
-                            </Button>
-
-                            <Hint
-                              content={isBusy ? undefined : t("common.delete")}
-                            >
-                              <Button
-                                variant="ghost"
-                                size="icon-sm"
-                                className="size-7 text-muted-foreground hover:text-destructive"
-                                disabled={isBusy}
-                                aria-label={t("common.delete")}
-                                onClick={() => setPendingPreserved(copy)}
-                              >
-                                {busyId === copy.path ? (
-                                  <Loader2 className="animate-spin" />
-                                ) : (
-                                  <Trash className="size-3.5" />
-                                )}
-                              </Button>
-                            </Hint>
-                          </div>
-                        </div>
-                      </RemovalItem>
-                    ))}
-                  </RemovalList>
-                </div>
-              )}
-            </div>
+                  ))}
+                </RemovalList>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -618,7 +517,7 @@ export function WorldBackupsTab({
             ...(freshnessLabel(pendingRestore)
               ? [
                   {
-                    text: freshnessLabel(pendingRestore)!.text,
+                    text: freshnessLabel(pendingRestore)!,
                     color: "default" as const,
                   },
                 ]

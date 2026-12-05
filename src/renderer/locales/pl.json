@@ -46,7 +46,8 @@
     "undo": "Cofnij",
     "sort": "Sortowanie",
     "sortBy": "Sortowanie: {{value}}",
-    "clearSearch": "Wyczyść wyszukiwanie"
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "desktopShortcut": "Skrót na pulpicie"
   },
   "accounts": {
     "added": "Dodano konto",
@@ -2401,7 +2402,6 @@
     "added": "Dodano instancję",
     "published": "Opublikowano instancję",
     "noVersions": "Brak instancji",
-    "createShortcut": "Utwórz skrót",
     "duplicate": "Duplikuj instancję",
     "port": "Przenieś na inną wersję…",
     "copyName": "{{name}} — kopia",
@@ -2410,7 +2410,6 @@
     "duplicatedHint": "Kopia nie jest powiązana z publikacją: nie dostaje aktualizacji i można ją opublikować osobno.",
     "duplicateError": "Nie udało się skopiować instancji",
     "duplicateErrorHint": "Sprawdź wolne miejsce na dysku i spróbuj ponownie.",
-    "shortcutHint": "Uruchamia instancję z pulpitu bez launchera",
     "shortcutCreated": "Utworzono skrót na pulpicie",
     "shortcutFailed": "Nie udało się utworzyć skrótu",
     "launchNotFound": "Nie znaleziono instancji do uruchomienia",
@@ -2902,22 +2901,21 @@
     "download": "Pobierz"
   },
   "worldStats": {
-    "noData": "Brak statystyk dla tego świata",
-    "noDataHint": "Minecraft zapisze je, gdy zagrasz w ten świat na wybranym koncie.",
+    "noData": "Brak statystyk",
+    "noDataHint": "Pojawi się po grze w tym świecie wybranym kontem.",
     "playerKills": "Zabici gracze",
     "itemsCrafted": "Wytworzone przedmioty",
     "timesSlept": "Przespane noce",
     "damageDealt": "Zadane obrażenia",
     "damageTaken": "Otrzymane obrażenia",
-    "topMined": "Najczęściej wydobywane bloki",
-    "topKilled": "Najczęściej pokonane stworzenia",
-    "topEmpty": "Na razie pusto — zagraj najpierw w tym świecie"
+    "topMined": "Najczęściej wydobywane",
+    "topKilled": "Najczęściej pokonywane",
+    "topEmpty": "Na razie pusto"
   },
   "worldAdvancements": {
     "title": "Postępy",
     "progress": "{{done}} z {{total}} · {{percent}}%",
-    "notStarted": "Jeszcze nie rozpoczęto",
-    "notStartedHint": "Postęp pojawi się, gdy zagrasz w tym świecie wybranym kontem."
+    "notStarted": "Jeszcze nie rozpoczęto"
   },
   "worldCatalog": {
     "worldsTitle": "Światy z katalogu",
@@ -3968,11 +3966,9 @@
     "deleted": "Usunięto świat",
     "deletedError": "Błąd usuwania świata",
     "deletedErrorHint": "Nie udało się przenieść folderu świata do kosza. Zamknij grę i spróbuj ponownie.",
-    "datapacksInWorld": "Dołączone do świata",
     "noDatapacks": "Brak zainstalowanych paczek danych",
-    "noDatapacksHint": "Znajdź paczkę danych w katalogu albo umieść jej archiwum w folderze datapacks tego świata.",
+    "noDatapacksHint": "Znajdź w katalogu lub wrzuć .zip do folderu datapacków.",
     "datapackPick": "Wybierz paczkę danych",
-    "datapackNoSource": "Ta instancja nie ma paczek danych",
     "datapackAdd": "Dodaj",
     "datapackAdded": "Dodano paczkę danych",
     "datapackState": {
@@ -4000,20 +3996,16 @@
     "datapackPendingHint": "Plik jest w folderze świata. Minecraft dołączy go przy następnym wczytaniu świata.",
     "nameEmpty": "Wpisz nazwę świata",
     "nameTaken": "Ta instancja ma już świat o tej nazwie",
-    "createShortcut": "Skrót na pulpicie",
-    "filterLabel": "Filtr światów",
+    "filterLabel": "Tryb gry",
     "openSavesError": "Nie udało się otworzyć folderu saves",
-    "statsLater": "Czas gry, śmierci, zabójstwa i przebyta odległość pojawią się po grze w tym świecie.",
     "datapackRemoved": "Usunięto paczkę danych",
     "seedMap": "Mapa ziarna",
-    "seedMapHint": "Otwórz mapę ziarna w Chunkbase",
     "viewLabel": "Światy lub schematy"
   },
   "worldChunks": {
     "title": "Edytor chunków",
-    "tabTitle": "Chunki i regiony",
-    "tabHint": "Mapa wszystkich chunków wygenerowanych w świecie. Znajdź uszkodzone lub nigdy nieodwiedzone i usuń je, aby gra wygenerowała je ponownie.",
-    "open": "Otwórz edytor chunków",
+    "tabHint": "Znajdź uszkodzone lub zbędne chunki i usuń je: gra wygeneruje je ponownie.",
+    "open": "Otwórz edytor",
     "openReadOnly": "Mapa otworzy się tylko do odczytu: teraz nie można zmieniać chunków",
     "readOnly": "Tylko odczyt: {{reason}}",
     "loadError": "Nie udało się odczytać plików regionów",
@@ -4021,7 +4013,7 @@
     "noRegions": "Brak wygenerowanych chunków",
     "noRegionsHint": "Pliki regionów pojawiają się po otwarciu świata w grze.",
     "summary": "Regiony: {{regions}} · chunki: {{chunks}} · {{size}}",
-    "dimensionFacts": "Regiony: {{regions}} · chunki: {{chunks}} · {{size}}",
+    "dimensionFacts": "Chunki: {{chunks}} · {{size}}",
     "dimension": "Wymiar",
     "dimensions": {
       "overworld": "Nadziemie",
@@ -4239,7 +4231,6 @@
     "missingHint": "Folder mógł zostać przemianowany lub usunięty. Wróć i otwórz edytor chunków ponownie."
   },
   "worldBackups": {
-    "title": "Kopie zapasowe",
     "create": "Utwórz",
     "created": "Utworzono kopię zapasową",
     "createError": "Nie udało się utworzyć kopii zapasowej",
@@ -4253,10 +4244,9 @@
     "deleted": "Usunięto kopię zapasową",
     "deleteError": "Nie udało się usunąć kopii zapasowej",
     "empty": "Brak kopii zapasowych",
-    "emptyHint": "Utwórz kopię ręcznie lub pozwól launcherowi zapisywać świat automatycznie po zakończeniu gry.",
-    "autoOn": "Automatyczne kopie są włączone · przechowywanych jest do {{keep}} automatycznych",
-    "autoOff": "Automatyczne kopie są wyłączone",
-    "stored": "Kopie zapasowe tego świata",
+    "emptyHint": "Utwórz kopię ręcznie lub włącz automatyczne kopie w ustawieniach.",
+    "autoOn": "Automatyczne kopie włączone, ostatnie {{keep}} zostają",
+    "autoOff": "Automatyczne kopie wyłączone",
     "triggers": {
       "manual": "Ręczna",
       "auto": "Automatyczna",
@@ -4282,7 +4272,7 @@
     "longOperation": "Archiwizacja dużych światów trwa kilka minut — nie zamykaj tego okna.",
     "unknownDate": "Data nieznana",
     "preservedTitle": "Zachowane pliki świata",
-    "preservedHint": "Zachowane po przywróceniu, które nie mogło utworzyć kopii bezpieczeństwa. Usuń je, gdy upewnisz się, że nie są już potrzebne.",
+    "preservedHint": "Zostały po przywróceniu bez kopii zapasowej. Usuń je, gdy nie będą potrzebne.",
     "preservedDeleteConfirm": "Te pliki świata zostaną usunięte. Jeśli zawierają potrzebny postęp, najpierw otwórz folder i skopiuj go.",
     "preservedDeleted": "Usunięto zachowane pliki",
     "restoreConfirmDated": "Świat zostanie zastąpiony kopią zapasową z {{date}}.",
