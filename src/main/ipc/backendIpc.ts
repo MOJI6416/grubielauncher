@@ -15,6 +15,7 @@ import {
 import { IUpdateCheckRequest, UPDATE_CHECK_MAX_ITEMS } from "@/types/Updates";
 import { VersionsService } from "../services/Versions";
 import { check, handleSafe } from "../utilities/ipc";
+import type { ProgressTransferResult } from "@/types/ProgressTransfer";
 import { checkBackendHealth } from "../utilities/connectivityTest";
 import { assertReadablePath } from "../utilities/safePath";
 import {
@@ -131,6 +132,16 @@ export function registerBackendIpc() {
     async (_, at: string, id: string, user: IUpdateUser) => {
       const backend = new Backend(at);
       return await backend.updateUser(id, user);
+    },
+  );
+
+  handleSafe<ProgressTransferResult>(
+    "backend:transferProgress",
+    { ok: false, error: "failed", retryAt: null },
+    [isToken, isId, isToken],
+    async (_, at: string, id: string, sourceToken: string) => {
+      const backend = new Backend(at);
+      return await backend.transferProgress(id, sourceToken);
     },
   );
 

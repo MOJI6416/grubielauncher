@@ -47,7 +47,7 @@ export function getAccountUuids(account: ILocalAccount): string[] {
   ) {
     try {
       const decode = jwtDecode<IAuth>(account.accessToken);
-      const rawUuid: string | undefined = decode?.uuid;
+      const rawUuid: string | undefined = decode?.auth?.uuid || decode?.uuid;
 
       if (typeof rawUuid === "string" && rawUuid) {
         return [rawUuid.includes("-") ? rawUuid : toUUID(rawUuid)];

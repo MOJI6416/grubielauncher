@@ -138,6 +138,7 @@ import {
 } from "@renderer/features/layout/layout";
 import { useLayout } from "@renderer/features/layout/useLayout";
 import { useBisectSession } from "@renderer/features/bisect/bisectStore";
+import { parseVersionOwner } from "@renderer/utilities/versionPure";
 
 const api = window.api;
 
@@ -346,10 +347,19 @@ export function InstanceScreen({
       ? t("versions.saveBlocked.notOwner")
       : undefined;
 
+  const publicationOwner =
+    version?.version.shareCode &&
+    !version.version.downloadedVersion &&
+    !isOwnerVersion
+      ? parseVersionOwner(version.version.owner)
+      : null;
+
   const shareBlockedReason = changes.hasChanges
     ? t("versions.shareBlocked.unsaved")
-    : isForeignInstance
-      ? t("versions.shareBlocked.notOwner")
+    : publicationOwner
+      ? t("versions.shareBlocked.otherAccount", {
+          nickname: publicationOwner.nickname,
+        })
       : !isNetwork
         ? t("app.backendUnavailable")
         : account?.type === "plain"
@@ -380,11 +390,7 @@ export function InstanceScreen({
     .map((kind) => t(`versions.unsaved.kind.${kind}`))
     .join(" · ");
 
-  const readOnlyHint = t(
-    flags.canRenameVersion
-      ? "versions.readOnlyHint"
-      : "versions.readOnlyHintNoRename",
-  );
+  const readOnlyHint = t("versions.readOnlyHint");
 
   const statuses = version
     ? resolveInstanceStatuses({

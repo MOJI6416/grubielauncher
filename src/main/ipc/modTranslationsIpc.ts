@@ -3,6 +3,7 @@ import { check, handleSafe } from "../utilities/ipc";
 import { assertWritablePath } from "../utilities/safePath";
 import {
   refreshModTranslations,
+  retryModTranslations,
   setModTranslationEnabled,
 } from "../game/modTranslations/sync";
 
@@ -36,6 +37,16 @@ export function registerModTranslationsIpc() {
     async (_, versionPath, launcherLang, token) => {
       assertWritablePath(versionPath, "modTranslations:status");
       return refreshModTranslations(versionPath, { launcherLang, token });
+    },
+  );
+
+  handleSafe<ModTranslationStatus, [string, string, string?]>(
+    "modTranslations:retry",
+    (versionPath) => fallbackStatus(versionPath),
+    [isPath, isLang, isToken],
+    async (_, versionPath, launcherLang, token) => {
+      assertWritablePath(versionPath, "modTranslations:retry");
+      return retryModTranslations(versionPath, { launcherLang, token });
     },
   );
 

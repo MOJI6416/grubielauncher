@@ -22,6 +22,8 @@ import type {
   NicknameChangeResult,
 } from "@/types/Nickname";
 import { toNicknameFailure } from "../utilities/nicknameResult";
+import { toProgressTransferFailure } from "../utilities/progressTransferResult";
+import type { ProgressTransferResult } from "@/types/ProgressTransfer";
 import {
   IFriendSettingsUpdate,
   IMutualFriends,
@@ -282,6 +284,22 @@ export class Backend extends BaseService {
     const response = await this.api.get<IUser>(`${this.baseUrl}/users/` + id);
 
     return response.data;
+  }
+
+  async transferProgress(
+    id: string,
+    sourceToken: string,
+  ): Promise<ProgressTransferResult> {
+    try {
+      const response = await this.api.post<{
+        user: IUser;
+        playTime: number;
+        added: string[];
+      }>(`${this.baseUrl}/users/${id}/progress-transfer`, { sourceToken });
+      return { ok: true, ...response.data };
+    } catch (error) {
+      return toProgressTransferFailure(error);
+    }
   }
 
   async getMutualFriends(id: string) {

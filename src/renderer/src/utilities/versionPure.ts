@@ -22,6 +22,16 @@ export function isOwner(
   return accountKey(account) === owner;
 }
 
+export function isOwnInstance(
+  conf: { downloadedVersion?: boolean; owner?: string; ownerId?: string },
+  account?: ILocalAccount | null,
+) {
+  return (
+    !conf.downloadedVersion ||
+    isOwner(conf.owner, account ?? undefined, conf.ownerId)
+  );
+}
+
 export function ownerRecordFor(account: ILocalAccount): {
   owner: string;
   ownerId?: string;

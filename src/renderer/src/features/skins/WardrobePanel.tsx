@@ -98,6 +98,7 @@ import {
 import { readFavorites, writeFavorites } from "./favorites";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { LITTLESKIN_CLOSET_URL } from "@/shared/config";
+import { accountAuthServer } from "@renderer/features/accounts/identity";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { countFeature } from "@renderer/features/usage/usage";
 
@@ -289,6 +290,8 @@ export function WardrobePanel({
   const isMicrosoft = account.type === "microsoft";
   const isElyby = account.type === "elyby";
   const isLittleSkin = account.type === "littleskin";
+  const isYggdrasil = account.type === "yggdrasil";
+  const serverSite = accountAuthServer(account)?.origin;
 
   const selectedId = useMemo(
     () => pickSelectedSkinId(skins, data.selectedSkin),
@@ -860,7 +863,9 @@ export function WardrobePanel({
                       isFavorite={favorites.includes(skin.id)}
                       hasCape={Boolean(skin.capeId)}
                       disabled={isBusy}
-                      canApply={canUseSkinService && !isElyby && !isLittleSkin}
+                      canApply={
+                        canUseSkinService && !isElyby && !isLittleSkin && !isYggdrasil
+                      }
                       canDelete={canDeleteSkin(skin, {
                         activeSkin: data.activeSkin,
                       })}
@@ -1142,33 +1147,43 @@ export function WardrobePanel({
           ) : null}
 
           <div className="grid shrink-0 gap-2">
-            {isElyby || isLittleSkin ? (
+            {isElyby || isLittleSkin || isYggdrasil ? (
               <div className="grid gap-1.5 rounded-lg border border-border bg-surface-1 p-2.5">
                 <p className="text-xs text-muted-foreground">
                   {t(
-                    isLittleSkin
-                      ? "manageSkins.littleskinReadOnly"
-                      : "manageSkins.elybyReadOnly",
+                    isYggdrasil
+                      ? "manageSkins.yggdrasilReadOnly"
+                      : isLittleSkin
+                        ? "manageSkins.littleskinReadOnly"
+                        : "manageSkins.elybyReadOnly",
                   )}
                 </p>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    void api.shell
-                      .openExternal(
-                        isLittleSkin ? LITTLESKIN_CLOSET_URL : ELYBY_SKINS_URL,
-                      )
-                      .catch(ignoreFailure)
-                  }
-                >
-                  <ExternalLink />
-                  {t(
-                    isLittleSkin
-                      ? "manageSkins.littleskinOpenSite"
-                      : "manageSkins.elybyOpenSite",
-                  )}
-                </Button>
+                {(!isYggdrasil || serverSite) && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      void api.shell
+                        .openExternal(
+                          isYggdrasil && serverSite
+                            ? serverSite
+                            : isLittleSkin
+                              ? LITTLESKIN_CLOSET_URL
+                              : ELYBY_SKINS_URL,
+                        )
+                        .catch(ignoreFailure)
+                    }
+                  >
+                    <ExternalLink />
+                    {t(
+                      isYggdrasil
+                        ? "manageSkins.yggdrasilOpenSite"
+                        : isLittleSkin
+                          ? "manageSkins.littleskinOpenSite"
+                          : "manageSkins.elybyOpenSite",
+                    )}
+                  </Button>
+                )}
               </div>
             ) : isApplied ? (
               <div className="flex h-8 items-center justify-center gap-1.5 rounded-lg border border-success/40 bg-surface-1 text-xs font-medium text-foreground">

@@ -35,9 +35,9 @@ import { openNewInstance } from "@renderer/features/instances/newInstance";
 import { BrandMark } from "@renderer/shell/BrandMark";
 import { useDataLocationChooser } from "@renderer/features/dataLocation/useDataLocationChooser";
 import { PathRows, PathText } from "@renderer/features/dataLocation/PathRows";
+import { DriveChoices } from "@renderer/features/dataLocation/DriveChoices";
+import { LOW_SPACE_BYTES } from "@renderer/features/dataLocation/drives";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
-
-const LOW_SPACE_BYTES = 20 * 1024 ** 3;
 
 type AwayStep = "account" | "version";
 
@@ -147,6 +147,17 @@ export function Onboarding() {
                   { free: data.bytes(freeBytes) },
                 )}
           </span>
+          {info && (
+            <DriveChoices
+              drives={data.drives}
+              root={info.root}
+              freeBytes={freeBytes}
+              checking={data.checking}
+              bytes={data.bytes}
+              onChoose={(drive) => void data.choose({ drive })}
+              className="mt-1"
+            />
+          )}
         </span>
       ),
       locked: !info,

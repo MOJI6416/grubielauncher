@@ -33,7 +33,6 @@ import {
   accountAtom,
   internetAtom,
   isDownloadedVersionAtom,
-  isOwnerVersionAtom,
   pathsAtom,
   selectedVersionAtom,
   serverAtom,
@@ -304,7 +303,6 @@ export function ContentManager({
   const server = useAtomValue(serverAtom);
   const selectedVersion = useAtomValue(selectedVersionAtom);
   const isDownloadedVersion = useAtomValue(isDownloadedVersionAtom);
-  const isOwnerVersion = useAtomValue(isOwnerVersionAtom);
   const isOnline = useAtomValue(internetAtom);
   const bisectSession = useBisectSession(
     versionPath && versionPath === selectedVersion?.versionPath
@@ -330,7 +328,7 @@ export function ContentManager({
   const instancePath = isSelectedInstance ? versionPath : undefined;
   const canEdit =
     canEditProp ??
-    (isSelectedInstance ? !isDownloadedVersion && isOwnerVersion : true);
+    (isSelectedInstance ? !isDownloadedVersion : true);
   const canBrowse = isModpacks || (canEdit && isOnline);
 
   const [pendingRemoved, setPendingRemoved] = useState<ILocalProject[]>([]);

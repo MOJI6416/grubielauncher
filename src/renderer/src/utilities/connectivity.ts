@@ -69,7 +69,11 @@ export function canOpenSkinManagerForAccount(
   state: ConnectivityState,
 ): boolean {
   if (!accountType || accountType === "plain") return false;
-  if (accountType === "elyby" || accountType === "littleskin") {
+  if (
+    accountType === "elyby" ||
+    accountType === "littleskin" ||
+    accountType === "yggdrasil"
+  ) {
     return canUseInternetFeature(state);
   }
 

@@ -27,13 +27,14 @@ import type { UploadFileProgress } from "@/types/Backend";
 import {
   accountAtom,
   authDataAtom,
+  isOwnerVersionAtom,
   networkAtom,
   pathsAtom,
   selectedVersionAtom,
   versionsAtom,
   versionServersAtom,
 } from "@renderer/stores/atoms";
-import { useAtom } from "jotai";
+import { useAtom, useSetAtom } from "jotai";
 import {
   ArrowUpFromLine,
   ChevronLeft,
@@ -94,6 +95,7 @@ import { announceShareCode } from "./publishPresence";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 import { withoutOverrides } from "@/shared/instanceSettings";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
+import { ownerRecordFor } from "@renderer/utilities/versionPure";
 import { ILocalProject, ProjectType } from "@/types/ModManager";
 import type { PublishedWorld, WorldPublishPlan } from "@/shared/worldSource";
 import {
@@ -166,6 +168,7 @@ export function Share({
   const [servers, setServers] = useAtom(versionServersAtom);
   const [publishServers, setPublishServers] = useState(servers);
   const [account] = useAtom(accountAtom);
+  const setOwnerVersion = useSetAtom(isOwnerVersionAtom);
   const [globalPaths] = useAtom(pathsAtom);
   const [versions, setVersions] = useAtom(versionsAtom);
   const [authData] = useAtom(authDataAtom);
@@ -1318,28 +1321,38 @@ export function Share({
       );
       const previousShareCode = selectedVersion.version.shareCode;
       const previousShortCode = selectedVersion.version.shortCode;
+      const previousOwner = {
+        owner: selectedVersion.version.owner,
+        ownerId: selectedVersion.version.ownerId,
+      };
+      const publisher = ownerRecordFor(account);
       const shortCode =
         (await resolvePackShortCode(shareCode).catch(ignoreFailure)) ||
         undefined;
       selectedVersion.version.shareCode = shareCode;
       selectedVersion.version.shortCode = shortCode;
+      Object.assign(selectedVersion.version, publisher);
       if (index !== -1) {
         versions[index].version.shareCode = shareCode;
         versions[index].version.shortCode = shortCode;
+        Object.assign(versions[index].version, publisher);
         setVersions([...versions]);
       }
 
       if (!(await selectedVersion.save())) {
         selectedVersion.version.shareCode = previousShareCode;
         selectedVersion.version.shortCode = previousShortCode;
+        Object.assign(selectedVersion.version, previousOwner);
         if (index !== -1) {
           versions[index].version.shareCode = previousShareCode;
           versions[index].version.shortCode = previousShortCode;
+          Object.assign(versions[index].version, previousOwner);
           setVersions([...versions]);
         }
         throw new Error("conf_not_saved");
       }
 
+      setOwnerVersion(true);
       setSelectedVersion(selectedVersion);
       const released = await api.sharedSettings
         .release(sharedRefOf(selectedVersion))

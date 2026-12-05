@@ -7,6 +7,7 @@ export const PROVIDER_ORDER: AccountType[] = [
   "microsoft",
   "elyby",
   "littleskin",
+  "yggdrasil",
   "plain",
 ];
 
@@ -59,6 +60,15 @@ const CAPABILITIES: Record<AccountType, ProviderCapabilities> = {
     friends: true,
     onlineServers: false,
   },
+  yggdrasil: {
+    requiresInternet: true,
+    requiresBackend: false,
+    skins: "external",
+    capes: false,
+    resetSkin: false,
+    friends: true,
+    onlineServers: false,
+  },
   plain: {
     requiresInternet: false,
     requiresBackend: false,
@@ -91,7 +101,12 @@ export function providerFeatures(type: AccountType): ProviderFeature[] {
     { key: "onlineServers", available: caps.onlineServers },
     caps.skins === "external"
       ? {
-          key: type === "littleskin" ? "skinsLittleskin" : "skinsExternal",
+          key:
+            type === "littleskin"
+              ? "skinsLittleskin"
+              : type === "yggdrasil"
+                ? "skinsYggdrasil"
+                : "skinsExternal",
           available: true,
         }
       : { key: "skinsManaged", available: caps.skins === "managed" },

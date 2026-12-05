@@ -80,6 +80,7 @@ export function ManageSkins({
     () =>
       account?.type !== "elyby" &&
       account?.type !== "littleskin" &&
+      account?.type !== "yggdrasil" &&
       canOpenSkinManagerForAccount(account?.type, {
         isInternetOnline,
         isBackendOnline,

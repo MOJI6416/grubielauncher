@@ -93,11 +93,11 @@ export function useModTranslationStatus(versionPath: string, active: boolean) {
   const refresh = useCallback(() => {
     setRefreshing(true);
     void api.modTranslations
-      .status(versionPath, settings.lang, token)
+      .retry(versionPath, settings.lang, token)
       .then(setStatus)
       .catch((error) =>
         showFailureToast(t("modTranslations.errorInternal"), error, {
-          channels: ["modTranslations:status"],
+          channels: ["modTranslations:retry"],
         }),
       )
       .finally(() => setRefreshing(false));

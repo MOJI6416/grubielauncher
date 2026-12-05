@@ -130,6 +130,7 @@
       "friends": "Freunde und Sprachchat",
       "worksOffline": "Funktioniert ohne Internet",
       "skinsLittleskin": "Skins auf littleskin.cn",
+      "skinsYggdrasil": "Skins auf der Seite des Servers",
       "openServers": "LAN und Server ohne Prüfung"
     },
     "auth": {
@@ -177,7 +178,8 @@
       "microsoft": "Offizielle Server und der Mojang-Skin",
       "elyby": "Skins auf ely.by, ohne Xbox",
       "plain": "Ohne Passwort: Einzelspieler, LAN, Server ohne Lizenzprüfung",
-      "littleskin": "Skins auf littleskin.cn, ohne Xbox"
+      "littleskin": "Skins auf littleskin.cn, ohne Xbox",
+      "yggdrasil": "Blessing Skin und andere Skin-Server"
     },
     "longNicknameOffline": "Der Spielername ist länger als 16 Zeichen oder enthält nicht unterstützte Zeichen – das Spiel lehnt ihn ab. Entfernen Sie dieses Konto und erstellen Sie ein neues mit einem kürzeren Spielernamen.",
     "upgradeTitle": "Zu einem vollwertigen Konto wechseln",
@@ -257,6 +259,34 @@
       "oauthDenied": "Die Anmeldung wurde auf LittleSkin abgelehnt. Versuchen Sie es erneut.",
       "oauthExpired": "Die Zeit für die Anmeldung ist abgelaufen. Beginnen Sie erneut.",
       "oauthUnavailable": "Die Anmeldung über die LittleSkin-Website ist gerade nicht verfügbar. Melden Sie sich mit Passwort an."
+    },
+    "yggdrasil": "authlib-injector-Server",
+    "yggdrasilSkinSite": "Seite des Servers",
+    "yggdrasilForm": {
+      "title": "Mit einem authlib-injector-Server anmelden",
+      "hint": "Jeder Skin-Server mit authlib-injector funktioniert, zum Beispiel einer mit Blessing Skin. Geben Sie die Adresse der Seite ein oder ziehen Sie deren authlib-injector-Schaltfläche hierher.",
+      "address": "Serveradresse",
+      "next": "Weiter",
+      "credentialsHint": "Geben Sie die Daten Ihres Kontos auf diesem Server ein. Das Passwort geht nur an {{host}} – der Launcher speichert es nicht.",
+      "login": "E-Mail",
+      "loginOrName": "E-Mail oder Spielername",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "changeServer": "Anderer Server",
+      "register": "Auf dem Server registrieren",
+      "openSite": "Seite des Servers",
+      "chooseTitle": "Spieler auswählen",
+      "chooseHint": "Dieses Konto hat mehrere Spieler. Der Launcher spielt mit dem, den Sie auswählen.",
+      "back": "Zurück",
+      "invalidAddress": "Das sieht nicht nach einer Seitenadresse aus. Beispiel: skin.example.com",
+      "notAServer": "Unter dieser Adresse gibt es keinen authlib-injector-Server. Prüfen Sie die Adresse oder kopieren Sie den Link von der Seite des Servers.",
+      "unreachable": "Der Server hat nicht geantwortet. Prüfen Sie die Adresse und Ihre Internetverbindung.",
+      "insecure": "Der Server nutzt kein HTTPS, eine Anmeldung darüber ist nicht sicher.",
+      "useLittleskin": "Das ist LittleSkin – dafür gibt es eine eigene Anmeldung in der Liste links.",
+      "useElyby": "Das ist Ely.by – dafür gibt es eine eigene Anmeldung in der Liste links.",
+      "unsupported": "Über diesen Server ist diese Anmeldung nicht möglich – wählen Sie die passende Anmeldung in der Liste links.",
+      "invalidCredentials": "Falsche E-Mail, falscher Spielername oder falsches Passwort.",
+      "noProfiles": "Dieses Konto hat noch keine Spieler. Erstellen Sie einen auf der Seite des Servers und melden Sie sich erneut an."
     },
     "featureShort": {
       "onlineServers": "Offizielle Server",
@@ -2767,7 +2797,6 @@
     "tabsLabel": "Bereiche der Instanz",
     "offlineHint": "Ohne Verbindung sind Integritätsprüfung, Veröffentlichen und Synchronisieren nicht verfügbar.",
     "readOnlyHint": "Diese Instanz gehört einem anderen Spieler: Sie können sie spielen und umbenennen, aber ihren Inhalt nicht ändern.",
-    "readOnlyHintNoRename": "Diese Instanz gehört einem anderen Spieler: Sie können sie spielen, aber weder Inhalt noch Namen ändern.",
     "chip": {
       "offline": "Offline",
       "installing": "Installation",
@@ -2796,7 +2825,7 @@
     },
     "shareBlocked": {
       "unsaved": "Speichern Sie zuerst die Instanz – veröffentlicht wird, was gespeichert ist.",
-      "notOwner": "Nur der Autor dieser Instanz kann sie veröffentlichen.",
+      "otherAccount": "Diese Veröffentlichung verwaltet das Konto {{nickname}}. Wechseln Sie zu diesem Konto, um sie zu ändern.",
       "plainAccount": "Ein Offline-Konto kann keine Instanzen veröffentlichen."
     },
     "deleteBlocked": {
@@ -3908,7 +3937,10 @@
     "catalogLinkError": "Dieser Skin ist nicht mehr im Katalog",
     "littleskinReadOnly": "Skins und Umhänge eines LittleSkin-Kontos werden auf littleskin.cn geändert, daher sind Anwenden, Zurücksetzen und Erzeugen hier nicht verfügbar. Der Launcher zeigt den dort eingestellten Skin.",
     "littleskinOpenSite": "littleskin.cn öffnen",
+    "yggdrasilReadOnly": "Skins und Umhänge dieses Kontos werden auf der Seite seines Servers geändert, daher sind Anwenden, Zurücksetzen und Generieren hier nicht verfügbar. Der Launcher zeigt den dort eingestellten Skin.",
+    "yggdrasilOpenSite": "Seite des Servers öffnen",
     "deepLinkLittleskin": "LittleSkin verwaltet Skins auf der eigenen Website, daher lassen sich Katalog-Skins nicht auf ein LittleSkin-Konto anwenden",
+    "deepLinkYggdrasil": "Die Skins dieses Kontos werden auf der Seite seines Servers verwaltet, daher lassen sich Katalog-Skins nicht darauf anwenden",
     "sourceFilter": "Skin-Quelle",
     "typeFilter": "Typ",
     "addFrom": "Hinzufügen aus",
@@ -4724,7 +4756,27 @@
     "filtered": "{{shown}} von {{total}} angezeigt",
     "resetFilters": "Filter zurücksetzen",
     "statusFilter": "Erfolgsstatus",
-    "categoryFilter": "Erfolgskategorie"
+    "categoryFilter": "Erfolgskategorie",
+    "transfer": {
+      "open": "Fortschritt übertragen",
+      "hint": "Erfolge und Spielzeit von Ihrem anderen Konto in diesem Launcher übernehmen",
+      "title": "Fortschritt auf dieses Konto übertragen?",
+      "description": "Erfolge und Spielzeit des gewählten Kontos gehen auf {{nickname}} über.",
+      "consequence": "Der Fortschritt des gewählten Kontos wird zurückgesetzt, und es verschwindet aus der Bestenliste. Beide Konten können erst nach 30 Tagen wieder an einer Übertragung teilnehmen.",
+      "from": "Übertragen von",
+      "summary": "{{time}} · Erfolge: {{achievements}}",
+      "confirm": "Übertragen",
+      "done": "Fortschritt von {{nickname}} übertragen: {{achievements}} neue Erfolge, +{{time}} Spielzeit",
+      "errors": {
+        "same_account": "Das ist dasselbe Konto — wählen Sie ein anderes.",
+        "nothing_to_transfer": "{{nickname}} hat weder Erfolge noch Spielzeit — es gibt nichts zu übertragen.",
+        "invalid_source": "Anmeldung bei {{nickname}} fehlgeschlagen. Wechseln Sie zu diesem Konto, um sich neu anzumelden, und versuchen Sie es dann erneut.",
+        "cooldown": "Eines der Konten hat in den letzten 30 Tagen bereits an einer Übertragung teilgenommen.",
+        "cooldownUntil": "Eines der Konten hat kürzlich an einer Übertragung teilgenommen. Die nächste ist ab {{date}} möglich.",
+        "currentSession": "Die Anmeldung des aktuellen Kontos konnte nicht erneuert werden. Melden Sie sich neu an und versuchen Sie es erneut.",
+        "failed": "Der Grubie-Server hat den Fortschritt nicht übertragen. Versuchen Sie es später erneut."
+      }
+    }
   },
   "leaderboard": {
     "you": "(Sie)",
@@ -6658,7 +6710,9 @@
       "description": "Identische Mods, Ressourcenpakete und Shader Ihrer Instanzen sind jetzt einzelne Kopien. Führen Sie sie wieder zusammen, um den Platz zurückzugewinnen.",
       "action": "Zusammenführen",
       "running": "Identische Dateien werden zusammengeführt…"
-    }
+    },
+    "otherDrives": "Andere Laufwerke:",
+    "driveHint": "Instanzen, Java und Welten auf Laufwerk {{drive}} speichern — dort sind {{free}} frei"
   },
   "supportReport": {
     "title": "Bericht für den Support",

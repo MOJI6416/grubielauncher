@@ -1454,9 +1454,11 @@ export class LanShareService extends EventEmitter {
   private getHostUuidSet(token: string): Set<string> {
     const uuids = new Set<string>();
     try {
-      const decoded = jwtDecode<{ uuid?: string }>(token);
-      if (decoded?.uuid) {
-        uuids.add(decoded.uuid.replace(/-/g, "").toLowerCase());
+      const decoded = jwtDecode<{ uuid?: string; auth?: { uuid?: string } }>(
+        token,
+      );
+      for (const uuid of [decoded?.uuid, decoded?.auth?.uuid]) {
+        if (uuid) uuids.add(uuid.replace(/-/g, "").toLowerCase());
       }
     } catch {}
     return uuids;

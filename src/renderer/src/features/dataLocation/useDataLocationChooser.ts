@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import type { DataLocationInfo, DataLocationPlan } from "@/types/DataLocation";
+import type {
+  DataLocationInfo,
+  DataLocationPlan,
+  LocalDrive,
+} from "@/types/DataLocation";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { formatBytes } from "@renderer/utilities/file";
@@ -27,21 +31,26 @@ export function useDataLocationChooser() {
   const { t } = useTranslation();
   const bytes = useBytesFormatter();
   const [info, setInfo] = useState<DataLocationInfo | null>(null);
-  const [checking, setChecking] = useState<"pick" | "default" | null>(null);
+  const [drives, setDrives] = useState<LocalDrive[]>([]);
+  const [checking, setChecking] = useState<string | null>(null);
   const [plan, setPlan] = useState<ReadyDataPlan | null>(null);
   const [applying, setApplying] = useState(false);
 
   useEffect(() => {
     void api.dataLocation.get().then(setInfo).catch(ignoreFailure);
+    void api.dataLocation.drives().then(setDrives).catch(ignoreFailure);
   }, []);
 
-  const choose = async (source: "pick" | "default") => {
-    setChecking(source);
+  const choose = async (source: "pick" | "default" | { drive: string }) => {
+    setChecking(typeof source === "string" ? source : source.drive);
+    if (typeof source !== "string") countFeature("dataLocation.drive");
     try {
       const next =
         source === "pick"
           ? await api.dataLocation.pick()
-          : await api.dataLocation.planDefault();
+          : source === "default"
+            ? await api.dataLocation.planDefault()
+            : await api.dataLocation.planDrive(source.drive);
       if (!next) return;
 
       if (next.kind === "error") {
@@ -57,7 +66,11 @@ export function useDataLocationChooser() {
       setPlan(next);
     } catch (error) {
       showFailureToast(t("dataLocation.problems.failed"), error, {
-        channels: ["dataLocation:pick", "dataLocation:planDefault"],
+        channels: [
+          "dataLocation:pick",
+          "dataLocation:planDefault",
+          "dataLocation:planDrive",
+        ],
       });
     } finally {
       setChecking(null);
@@ -85,5 +98,15 @@ export function useDataLocationChooser() {
 
   const cancel = useCallback(() => setPlan(null), []);
 
-  return { info, checking, plan, applying, choose, apply, cancel, bytes };
+  return {
+    info,
+    drives,
+    checking,
+    plan,
+    applying,
+    choose,
+    apply,
+    cancel,
+    bytes,
+  };
 }

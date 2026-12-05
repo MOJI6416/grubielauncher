@@ -31,6 +31,12 @@ export type DataLocationPlan =
       freeBytes?: number | null;
     };
 
+export interface LocalDrive {
+  root: string;
+  freeBytes: number;
+  totalBytes: number;
+}
+
 export interface DataLocationInfo {
   root: string;
   defaultRoot: string;

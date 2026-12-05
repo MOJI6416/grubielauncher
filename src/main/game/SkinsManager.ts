@@ -66,7 +66,7 @@ type CapeRegistrationOptions = {
   updatedAt?: number
 }
 
-export type SkinsPlatform = 'microsoft' | 'discord' | 'elyby' | 'littleskin'
+export type SkinsPlatform = 'microsoft' | 'discord' | 'elyby' | 'littleskin' | 'yggdrasil'
 
 type StoredSkinEntry = Partial<ISkinEntry> & Pick<ISkinEntry, 'id' | 'model' | 'name' | 'url'>
 type StoredCapeEntry = Partial<ICape> & Pick<ICape, 'id' | 'alias' | 'url'>
@@ -130,7 +130,7 @@ export class SkinsManager extends BaseService {
 
     if (platform === 'discord') {
       this.skinServiceUrl = getApiBaseUrl()
-    } else if (platform === 'elyby' || platform === 'littleskin') {
+    } else if (platform === 'elyby' || platform === 'littleskin' || platform === 'yggdrasil') {
       this.skinServiceUrl = ''
     }
 
@@ -140,7 +140,9 @@ export class SkinsManager extends BaseService {
   }
 
   private hasRemoteSkinService(): boolean {
-    return this.platform !== 'elyby' && this.platform !== 'littleskin'
+    return (
+      this.platform !== 'elyby' && this.platform !== 'littleskin' && this.platform !== 'yggdrasil'
+    )
   }
 
   private assertRemoteSkinService() {

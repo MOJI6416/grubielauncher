@@ -19,7 +19,7 @@ import {
 } from "@renderer/stores/atoms";
 import { instanceKey } from "@renderer/features/instances/selectors";
 import { bumpInstanceDataRevision } from "@renderer/features/instances/instanceRevision";
-import { isOwner } from "@renderer/utilities/versionPure";
+import { isOwnInstance } from "@renderer/utilities/versionPure";
 import { goBack, navigate } from "@renderer/navigation/navigate";
 import { canGoBackAtom } from "@renderer/navigation/store";
 import { ChunkEditor } from "@renderer/features/worlds/chunks/ChunkEditor";
@@ -134,7 +134,7 @@ export function ChunkEditorScreen({
     ? t("worlds.disabledWhileRunning")
     : world.isDownloaded
       ? t("worlds.downloadedHint")
-      : !isOwner(instance.version.owner, account, instance.version.ownerId)
+      : !isOwnInstance(instance.version, account)
         ? t("worlds.notOwnerHint")
         : undefined;
 

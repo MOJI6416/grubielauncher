@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ILocalAccount } from "@/types/Account";
 import {
+  accountAuthServer,
   accountIdentity,
   accountKey,
   accountSubject,
@@ -602,6 +603,7 @@ describe("provider capabilities", () => {
       "openServers",
     ]);
     expect(keys("elyby")).toContain("skinsExternal");
+    expect(keys("yggdrasil")).toContain("skinsYggdrasil");
     expect(keys("littleskin")).toEqual([
       "onlineServers",
       "skinsLittleskin",
@@ -635,5 +637,38 @@ describe("provider capabilities", () => {
     expect(isProviderAvailable("microsoft", offline)).toBe(false);
     expect(isProviderAvailable("discord", noBackend)).toBe(false);
     expect(isProviderAvailable("elyby", noBackend)).toBe(true);
+  });
+});
+
+describe("accountAuthServer", () => {
+  const server = "https://skin.example.com/api/yggdrasil";
+
+  it("reads the server a custom account plays on from its session", () => {
+    const custom = account({
+      type: "yggdrasil",
+      accessToken: token({ auth: { server } }),
+    });
+
+    expect(accountAuthServer(custom)?.host).toBe("skin.example.com");
+    expect(accountAuthServer(custom)?.origin).toBe("https://skin.example.com");
+  });
+
+  it("has no server for other accounts or a session without one", () => {
+    expect(
+      accountAuthServer(
+        account({ type: "littleskin", accessToken: token({ auth: { server } }) }),
+      ),
+    ).toBeNull();
+    expect(
+      accountAuthServer(account({ type: "yggdrasil", accessToken: token({}) })),
+    ).toBeNull();
+    expect(
+      accountAuthServer(
+        account({
+          type: "yggdrasil",
+          accessToken: token({ auth: { server: "http://skin.example.com" } }),
+        }),
+      ),
+    ).toBeNull();
   });
 });

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { AccountType, ILocalAccount } from "@/types/Account";
 import { Button } from "@/components/ui/button";
+import { LITTLESKIN_CLOSET_URL } from "@/shared/config";
 import { Hint } from "@renderer/components/Hint";
 import { useAtomValue } from "jotai";
 import { internetAtom, networkAtom } from "@renderer/stores/atoms";
@@ -24,7 +25,7 @@ import { AccountHead } from "./AccountHead";
 import { GameNameSection } from "./GameNameSection";
 import { ProviderIcon, providerName } from "./ProviderMark";
 import { SessionIcon, sessionLabel } from "./SessionMark";
-import { accountIdentity } from "./identity";
+import { accountAuthServer, accountIdentity } from "./identity";
 import { isNicknameGameSafe } from "./nickname";
 import {
   PROVIDER_ORDER,
@@ -83,6 +84,7 @@ export function AccountDetail({
     [account, now],
   );
   const caps = providerCapabilities(account.type);
+  const authServer = accountAuthServer(account);
 
   const isInternetOnline = useAtomValue(internetAtom);
   const isBackendOnline = useAtomValue(networkAtom);
@@ -207,6 +209,11 @@ export function AccountDetail({
             >
               <span className="truncate">{providerName(account.type, t)}</span>
             </Hint>
+            {authServer && (
+              <Hint content={authServer.host} variant="text" truncatedOnly>
+                <span className="truncate text-faint">· {authServer.host}</span>
+              </Hint>
+            )}
           </span>
         </div>
 
@@ -286,7 +293,12 @@ export function AccountDetail({
                 <Button
                   variant="secondary"
                   onClick={() =>
-                    void window.api.shell.openExternal("https://ely.by/skins")
+                    void window.api.shell.openExternal(
+                      authServer?.origin ??
+                        (account.type === "littleskin"
+                          ? LITTLESKIN_CLOSET_URL
+                          : "https://ely.by/skins"),
+                    )
                   }
                 >
                   <ExternalLink className="size-4" />

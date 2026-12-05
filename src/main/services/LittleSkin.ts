@@ -1,8 +1,14 @@
 import axios from 'axios'
 import { randomUUID } from 'crypto'
 import { LITTLESKIN_OAUTH_URL, LITTLESKIN_YGGDRASIL_URL } from '@/shared/config'
-import type { ILittleSkinProfile, ILittleSkinSession } from '@/types/Auth'
-import { logAxiosError } from '../utilities/axiosLog'
+import type { ILittleSkinProfile } from '@/types/Auth'
+import {
+  isForbiddenOperation,
+  safeAuthError as safeError,
+  toYggdrasilAuthentication as toAuthentication,
+  toYggdrasilProfile as toProfile,
+  type YggdrasilAuthentication
+} from './Yggdrasil'
 
 export const LITTLESKIN_INVALID_CREDENTIALS = 'littleskin_invalid_credentials'
 export const LITTLESKIN_NO_PROFILES = 'littleskin_no_profiles'
@@ -21,18 +27,7 @@ const REQUEST_TIMEOUT_MS = 20000
 const DEFAULT_POLL_INTERVAL_S = 5
 const SLOW_DOWN_STEP_MS = 5000
 
-interface AuthenticateResponse {
-  accessToken?: unknown
-  clientToken?: unknown
-  selectedProfile?: unknown
-  availableProfiles?: unknown
-}
-
-export interface LittleSkinAuthentication {
-  session: ILittleSkinSession
-  selectedProfile: ILittleSkinProfile | null
-  profiles: ILittleSkinProfile[]
-}
+export type LittleSkinAuthentication = YggdrasilAuthentication
 
 export interface LittleSkinDeviceAuthorization {
   deviceCode: string
@@ -48,53 +43,6 @@ export interface LittleSkinOAuthTokens {
   idToken: string
 }
 
-function toProfile(value: unknown): ILittleSkinProfile | null {
-  if (!value || typeof value !== 'object') return null
-  const { id, name } = value as { id?: unknown; name?: unknown }
-  if (typeof id !== 'string' || !/^[0-9a-fA-F-]{32,36}$/.test(id)) return null
-  if (typeof name !== 'string' || !name) return null
-  return { id, name }
-}
-
-function toAuthentication(
-  data: AuthenticateResponse | undefined,
-  fallbackClientToken?: string
-): LittleSkinAuthentication {
-  if (typeof data?.accessToken !== 'string' || !data.accessToken) {
-    throw new Error('LittleSkin returned no access token')
-  }
-
-  const clientToken =
-    typeof data.clientToken === 'string' && data.clientToken
-      ? data.clientToken
-      : fallbackClientToken
-  if (!clientToken) throw new Error('LittleSkin returned no client token')
-
-  const profiles = Array.isArray(data.availableProfiles)
-    ? data.availableProfiles
-        .map(toProfile)
-        .filter((profile): profile is ILittleSkinProfile => profile !== null)
-    : []
-
-  return {
-    session: { accessToken: data.accessToken, clientToken },
-    selectedProfile: toProfile(data.selectedProfile),
-    profiles
-  }
-}
-
-function safeError(prefix: string, label: string, error: unknown): Error {
-  const status = axios.isAxiosError(error) ? error.response?.status : undefined
-  const code = axios.isAxiosError(error) ? error.code : undefined
-  const safe = new Error(
-    status
-      ? `${prefix}: Request failed with status code ${status}`
-      : `${prefix}: ${code || (error instanceof Error ? error.message : 'unknown error')}`
-  )
-  logAxiosError(label, safe, 'service:auth')
-  return safe
-}
-
 function oauthErrorCode(error: unknown): string | undefined {
   if (!axios.isAxiosError(error)) return undefined
   const value = (error.response?.data as { error?: unknown } | undefined)?.error
@@ -108,7 +56,7 @@ export async function authenticateLittleSkin(
   const clientToken = randomUUID().replace(/-/g, '')
 
   try {
-    const response = await axios.post<AuthenticateResponse>(
+    const response = await axios.post(
       `${LITTLESKIN_YGGDRASIL_URL}/authserver/authenticate`,
       {
         agent: { name: 'Minecraft', version: 1 },
@@ -122,14 +70,7 @@ export async function authenticateLittleSkin(
 
     return toAuthentication(response.data, clientToken)
   } catch (error) {
-    if (
-      axios.isAxiosError(error) &&
-      error.response?.status === 403 &&
-      (error.response.data as { error?: unknown } | undefined)?.error ===
-        'ForbiddenOperationException'
-    ) {
-      throw new Error(LITTLESKIN_INVALID_CREDENTIALS)
-    }
+    if (isForbiddenOperation(error)) throw new Error(LITTLESKIN_INVALID_CREDENTIALS)
 
     throw safeError('LittleSkin sign-in failed', 'LittleSkin sign-in error', error)
   }
@@ -277,7 +218,7 @@ export async function exchangeLittleSkinOAuthToken(
   profile: ILittleSkinProfile
 ): Promise<LittleSkinAuthentication> {
   try {
-    const response = await axios.post<AuthenticateResponse>(
+    const response = await axios.post(
       `${LITTLESKIN_YGGDRASIL_URL}/authserver/oauth`,
       { uuid: profile.id.replace(/-/g, '') },
       {

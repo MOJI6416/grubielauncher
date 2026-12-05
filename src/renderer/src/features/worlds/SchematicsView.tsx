@@ -57,8 +57,7 @@ import { Hint } from "@renderer/components/Hint";
 import { LocalErrorBoundary } from "@renderer/components/LocalErrorBoundary";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
-import { accountAtom, versionsAtom } from "@renderer/stores/atoms";
-import { isOwner } from "@renderer/utilities/versionPure";
+import { versionsAtom } from "@renderer/stores/atoms";
 import { formatBytes } from "@renderer/utilities/file";
 import { formatDate, formatRelative } from "@renderer/utilities/date";
 import { formatNumber } from "@renderer/utilities/numbers";
@@ -595,7 +594,6 @@ function TransferMenu({
 }) {
   const { t } = useTranslation();
   const versions = useAtomValue(versionsAtom);
-  const account = useAtomValue(accountAtom);
   const [busy, setBusy] = useState(false);
 
   const targets = useMemo(
@@ -604,21 +602,14 @@ function TransferMenu({
         .filter(
           (instance) =>
             instance.versionPath !== version.versionPath &&
-            !instance.version.downloadedVersion &&
-            (!instance.version.owner && !instance.version.ownerId
-              ? true
-              : isOwner(
-                  instance.version.owner,
-                  account ?? undefined,
-                  instance.version.ownerId,
-                )),
+            !instance.version.downloadedVersion,
         )
         .sort(
           (a, b) =>
             (new Date(b.version.lastLaunch ?? 0).getTime() || 0) -
             (new Date(a.version.lastLaunch ?? 0).getTime() || 0),
         ),
-    [account, version.versionPath, versions],
+    [version.versionPath, versions],
   );
 
   const transfer = async (target: Version, mode: "copy" | "move") => {

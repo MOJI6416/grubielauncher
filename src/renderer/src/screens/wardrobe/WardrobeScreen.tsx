@@ -16,6 +16,7 @@ import { canOpenSkinManagerForAccount } from "@renderer/utilities/connectivity";
 import { navigate } from "@renderer/navigation/navigate";
 import type { WardrobeView } from "@renderer/navigation/routes";
 import { countFeature } from "@renderer/features/usage/usage";
+import { accountAuthServer } from "@renderer/features/accounts/identity";
 
 const api = window.api;
 
@@ -32,7 +33,10 @@ export function WardrobeScreen({ view }: { view?: WardrobeView }) {
 
   if (!canManage) {
     const isExternal =
-      account?.type === "elyby" || account?.type === "littleskin";
+      account?.type === "elyby" ||
+      account?.type === "littleskin" ||
+      account?.type === "yggdrasil";
+    const serverSite = account ? accountAuthServer(account)?.origin : undefined;
 
     return (
       <Empty className="h-full rounded-xl border border-border px-8">
@@ -55,7 +59,9 @@ export function WardrobeScreen({ view }: { view?: WardrobeView }) {
                 void api.shell.openExternal(
                   account?.type === "littleskin"
                     ? LITTLESKIN_CLOSET_URL
-                    : "https://ely.by/skins",
+                    : account?.type === "yggdrasil" && serverSite
+                      ? serverSite
+                      : "https://ely.by/skins",
                 )
               }
             >

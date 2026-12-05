@@ -88,6 +88,26 @@ describe("resolveAuthlibServer", () => {
     expect(server && decode(server.prefetched)).toEqual(metadata);
   });
 
+  it("prefetches a custom server from the root the account was made on", async () => {
+    axiosGetMock.mockResolvedValue({ data: metadata });
+
+    const server = await resolveAuthlibServer(
+      "yggdrasil",
+      "https://skin.example.com/api/yggdrasil",
+    );
+
+    expect(axiosGetMock).toHaveBeenCalledWith(
+      "https://skin.example.com/api/yggdrasil",
+      expect.objectContaining({ timeout: expect.any(Number) }),
+    );
+    expect(server?.url).toBe("https://skin.example.com/api/yggdrasil");
+  });
+
+  it("has nothing to prefetch for a custom account without a server", async () => {
+    expect(await resolveAuthlibServer("yggdrasil")).toBeNull();
+    expect(axiosGetMock).not.toHaveBeenCalled();
+  });
+
   it("returns null when Ely.by is unreachable", async () => {
     axiosGetMock.mockRejectedValue(new Error("ETIMEDOUT"));
     expect(await resolveAuthlibServer("elyby")).toBeNull();

@@ -39,7 +39,8 @@ import {
 } from "@renderer/utilities/failures";
 import { uiJournal } from "@renderer/utilities/journal";
 import { isBisectActive } from "@renderer/features/bisect/bisectStore";
-import { checkDiffenceUpdateData, isOwner } from "@renderer/utilities/version";
+import { checkDiffenceUpdateData } from "@renderer/utilities/version";
+import { isOwnInstance } from "@renderer/utilities/versionPure";
 import {
   launchCheckFailedAtom,
   launchMemoryWarningAtom,
@@ -373,11 +374,7 @@ export async function runGame(params: RunGameParams): Promise<void> {
     }
 
     launchVersion.version.lastLaunch = new Date();
-    const trackStatistics = isOwner(
-      launchVersion.version.owner,
-      account,
-      launchVersion.version.ownerId,
-    );
+    const trackStatistics = isOwnInstance(launchVersion.version, account);
 
     store.set(consolesAtom, (prev) => {
       const idx = prev.consoles.findIndex(

@@ -6,6 +6,7 @@ import type {
   IAuthResponse,
   ILittleSkinProfile,
   ILittleSkinSession,
+  IYggdrasilServer,
 } from "@/types/Auth";
 import type { AccountType, ILocalAccount } from "@/types/Account";
 import {
@@ -137,7 +138,7 @@ export function useAccountsController() {
 
   const upsertAccount = useCallback(
     async (
-      provider: OnlineProvider | "littleskin",
+      provider: OnlineProvider | "littleskin" | "yggdrasil",
       authUser: IAuthResponse,
     ) => {
       const current = accountsRef.current;
@@ -309,6 +310,54 @@ export function useAccountsController() {
     void api.auth.littleskinOAuthCancel().catch(ignoreFailure);
   }, []);
 
+  const finishYggdrasil = useCallback(
+    async (authUser: IAuthResponse) => {
+      const { replaced, saved } = await upsertAccount("yggdrasil", authUser);
+      if (saved && !replaced) countFeature("accounts.yggdrasil");
+      if (saved) {
+        toast.success(
+          replaced ? t("accountInfo.updated") : t("accounts.added"),
+        );
+      }
+      return saved;
+    },
+    [t, upsertAccount],
+  );
+
+  const resolveYggdrasilServer = useCallback(
+    (address: string): Promise<IYggdrasilServer> =>
+      api.auth.yggdrasilResolve(address),
+    [],
+  );
+
+  const signInYggdrasil = useCallback(
+    async (
+      server: string,
+      login: string,
+      password: string,
+    ): Promise<LittleSkinSignInStep> => {
+      const result = await api.auth.yggdrasil(server, login, password);
+      if (result.status === "chooseProfile") return result;
+
+      return { status: "done", saved: await finishYggdrasil(result.auth) };
+    },
+    [finishYggdrasil],
+  );
+
+  const chooseYggdrasilProfile = useCallback(
+    async (
+      server: string,
+      session: ILittleSkinSession,
+      profile: ILittleSkinProfile,
+    ) => {
+      const authUser = await api.auth.yggdrasilProfile(server, session, profile);
+      if (!authUser) throw new Error("Empty auth response");
+
+      return await finishYggdrasil(authUser);
+    },
+    [finishYggdrasil],
+  );
+
   const addOfflineAccount = useCallback(
     async (nickname: string) => {
       const value = nickname.trim();
@@ -399,7 +448,9 @@ export function useAccountsController() {
               ? await api.auth.elybyRefresh(account.refreshToken, subject)
               : account.type === "littleskin"
                 ? await api.auth.littleskinRefresh(account.refreshToken, subject)
-                : await api.auth.discordRefresh(account.refreshToken, subject);
+                : account.type === "yggdrasil"
+                  ? await api.auth.yggdrasilRefresh(account.refreshToken, subject)
+                  : await api.auth.discordRefresh(account.refreshToken, subject);
 
         if (!refreshed?.accessToken) throw new Error("Empty refresh response");
 
@@ -474,6 +525,9 @@ export function useAccountsController() {
     startLittleSkinOAuth,
     finishLittleSkinOAuth,
     cancelLittleSkinOAuth,
+    resolveYggdrasilServer,
+    signInYggdrasil,
+    chooseYggdrasilProfile,
     addOfflineAccount,
     useAccount,
     removeAccount,

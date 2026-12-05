@@ -1,4 +1,9 @@
-export type LeaderPlatform = "microsoft" | "elyby" | "discord" | "littleskin";
+export type LeaderPlatform =
+  | "microsoft"
+  | "elyby"
+  | "discord"
+  | "littleskin"
+  | "yggdrasil";
 
 export interface LeaderRow {
   key: string;

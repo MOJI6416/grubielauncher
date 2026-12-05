@@ -32,7 +32,7 @@ export function useSkinsData() {
 
     return await api.skins.load(
       paths.launcher,
-      account.type as "microsoft" | "discord" | "elyby" | "littleskin",
+      account.type as "microsoft" | "discord" | "elyby" | "littleskin" | "yggdrasil",
       authData.uuid || "",
       account.nickname || "",
       accessToken,

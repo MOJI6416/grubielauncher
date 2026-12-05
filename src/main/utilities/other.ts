@@ -134,7 +134,7 @@ export function getFullLangCode(
 }
 
 export function getJavaAgent(
-  accountType: "elyby" | "discord" | "littleskin",
+  accountType: "elyby" | "discord" | "littleskin" | "yggdrasil",
   authinjPath: string,
   isQuotes = false,
   server?: string,

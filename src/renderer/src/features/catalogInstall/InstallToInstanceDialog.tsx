@@ -29,7 +29,6 @@ import {
   settingsAtom,
   versionsAtom,
 } from "@renderer/stores/atoms";
-import { isOwner } from "@renderer/utilities/versionPure";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { ProjectIcon } from "@renderer/features/mods/ProjectIcon";
@@ -134,18 +133,10 @@ export function InstallToInstanceDialog({
     () =>
       versions
         .filter(
-          (instance) =>
-            !instance.version.downloadedVersion &&
-            (!instance.version.owner && !instance.version.ownerId
-              ? true
-              : isOwner(
-                  instance.version.owner,
-                  account ?? undefined,
-                  instance.version.ownerId,
-                )),
+          (instance) => !instance.version.downloadedVersion,
         )
         .sort((a, b) => lastLaunch(b) - lastLaunch(a)),
-    [account, versions],
+    [versions],
   );
 
   useEffect(() => {

@@ -145,7 +145,7 @@ const PACK_DESCRIPTIONS: Record<string, string> = {
   uk_ua: "Grubie: ШІ-переклад модів, яких немає в готових паках",
 };
 
-export type SyncReason = "toggle" | "launch" | "refresh" | "poll";
+export type SyncReason = "toggle" | "launch" | "refresh" | "retry" | "poll";
 
 export interface TranslationContext {
   launcherLang: string;
@@ -1590,7 +1590,7 @@ async function syncOnce(versionPath: string, reason: SyncReason): Promise<void> 
         api,
         locale,
         units.filter((unit) => missingSet.has(unit.hash)),
-        state.quotaUntil,
+        reason === "retry" ? null : state.quotaUntil,
       );
 
       next = {
@@ -1614,7 +1614,7 @@ async function syncOnce(versionPath: string, reason: SyncReason): Promise<void> 
         needsAccount: submitted.needsAccount,
         error: next.error ?? (submitted.quota ? "quota" : null),
         quotaUntil: submitted.quota
-          ? state.quotaUntil && state.quotaUntil > Date.now()
+          ? reason !== "retry" && state.quotaUntil && state.quotaUntil > Date.now()
             ? state.quotaUntil
             : nextQuotaReset()
           : null,
@@ -1727,7 +1727,12 @@ function schedulePoll(versionPath: string, state: TranslationState): void {
 export function runSync(versionPath: string, reason: SyncReason): Promise<void> {
   const runtime = runtimeOf(versionPath);
   if (runtime.running) {
-    runtime.again = reason === "toggle" ? "toggle" : (runtime.again ?? reason);
+    runtime.again =
+      reason === "toggle" || runtime.again === "toggle"
+        ? "toggle"
+        : reason === "retry" || runtime.again === "retry"
+          ? "retry"
+          : (runtime.again ?? reason);
     return runtime.running;
   }
 
@@ -1806,6 +1811,19 @@ export async function refreshModTranslations(
   const state = await readState(versionPath);
   if (state.enabled && !runtimeOf(versionPath).running) {
     void runSync(versionPath, "refresh");
+  }
+  return getModTranslationStatus(versionPath, context);
+}
+
+export async function retryModTranslations(
+  versionPath: string,
+  context: TranslationContext,
+): Promise<ModTranslationStatus> {
+  remember(versionPath, context);
+  const state = await readState(versionPath);
+  if (state.enabled) {
+    runtimeOf(versionPath).polls = 0;
+    void runSync(versionPath, "retry");
   }
   return getModTranslationStatus(versionPath, context);
 }

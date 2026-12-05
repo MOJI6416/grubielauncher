@@ -26,9 +26,14 @@ import { AccountsWelcome } from "./AccountsWelcome";
 import { AuthProgressView } from "./AuthProgressView";
 import { OfflineAccountForm } from "./OfflineAccountForm";
 import { LittleSkinAccountForm } from "./LittleSkinAccountForm";
+import { YggdrasilAccountForm } from "./YggdrasilAccountForm";
 import { ProviderIcon, providerName } from "./ProviderMark";
 import { SessionIcon } from "./SessionMark";
-import { accountIdentity } from "./identity";
+import {
+  accountAuthServer,
+  accountIdentity,
+  decodeAccountToken,
+} from "./identity";
 import {
   filterAccounts,
   removalRisk,
@@ -50,7 +55,22 @@ import { MOD_KEY } from "@renderer/utilities/platform";
 
 const SEARCH_THRESHOLD = 6;
 
-type OpenForm = { kind: "plain" } | { kind: "littleskin"; login: string };
+type OpenForm =
+  | { kind: "plain" }
+  | { kind: "littleskin"; login: string }
+  | { kind: "yggdrasil"; server: string; login: string };
+
+const AUTHLIB_INJECTOR_LINK = "authlib-injector:yggdrasil-server:";
+
+function readDroppedServer(event: React.DragEvent): string | null {
+  const text = [
+    event.dataTransfer.getData("text/plain"),
+    event.dataTransfer.getData("text/uri-list"),
+  ]
+    .map((value) => value.trim())
+    .find((value) => value.toLowerCase().startsWith(AUTHLIB_INJECTOR_LINK));
+  return text ?? null;
+}
 
 export function AccountsPanel() {
   const { t } = useTranslation();
@@ -130,6 +150,10 @@ export function AccountsPanel() {
       openForm({ kind: "littleskin", login: "" });
       return;
     }
+    if (provider === "yggdrasil") {
+      openForm({ kind: "yggdrasil", server: "", login: "" });
+      return;
+    }
     startSignIn(provider);
   };
 
@@ -138,7 +162,30 @@ export function AccountsPanel() {
       openForm({ kind: "littleskin", login: account.nickname });
       return;
     }
+    if (account.type === "yggdrasil") {
+      openForm({
+        kind: "yggdrasil",
+        server: accountAuthServer(account)?.href ?? "",
+        login: decodeAccountToken(account.accessToken)?.auth?.name ?? "",
+      });
+      return;
+    }
     if (account.type !== "plain") startSignIn(account.type);
+  };
+
+  const dropProps = {
+    onDragOver: (event: React.DragEvent) => {
+      if (event.dataTransfer.types.includes("text/plain")) {
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "copy";
+      }
+    },
+    onDrop: (event: React.DragEvent) => {
+      const server = readDroppedServer(event);
+      if (!server) return;
+      event.preventDefault();
+      openForm({ kind: "yggdrasil", server, login: "" });
+    },
   };
 
   const risk = pendingRemoval
@@ -181,14 +228,20 @@ export function AccountsPanel() {
 
   if (accounts.length === 0 && !progress && !form) {
     return (
-      <div className="h-full min-h-0 rounded-xl border border-border bg-card">
+      <div
+        className="h-full min-h-0 rounded-xl border border-border bg-card"
+        {...dropProps}
+      >
         <AccountsWelcome connectivity={connectivity} onPick={pickProvider} />
       </div>
     );
   }
 
   return (
-    <div className="grid h-full min-h-0 grid-cols-[19rem_minmax(0,1fr)] gap-3">
+    <div
+      className="grid h-full min-h-0 grid-cols-[19rem_minmax(0,1fr)] gap-3"
+      {...dropProps}
+    >
       <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
         {accounts.length > 0 && (
           <div className="flex shrink-0 flex-col gap-2 rounded-xl border border-border bg-card p-2">
@@ -349,7 +402,10 @@ export function AccountsPanel() {
 
           {PROVIDER_ORDER.map((provider) => {
             const available = isProviderAvailable(provider, connectivity);
-            const opensForm = provider === "plain" || provider === "littleskin";
+            const opensForm =
+              provider === "plain" ||
+              provider === "littleskin" ||
+              provider === "yggdrasil";
 
             const pitch = available
               ? t(`accounts.providerPitch.${provider}`)
@@ -426,6 +482,20 @@ export function AccountsPanel() {
             onStartOAuth={controller.startLittleSkinOAuth}
             onFinishOAuth={controller.finishLittleSkinOAuth}
             onCancelOAuth={controller.cancelLittleSkinOAuth}
+            onDone={() => {
+              setForm(null);
+              setFocused(null);
+            }}
+          />
+        ) : form?.kind === "yggdrasil" ? (
+          <YggdrasilAccountForm
+            key={`${form.server}|${form.login}`}
+            initialServer={form.server}
+            initialLogin={form.login}
+            onCancel={() => setForm(null)}
+            onResolve={controller.resolveYggdrasilServer}
+            onSignIn={controller.signInYggdrasil}
+            onChooseProfile={controller.chooseYggdrasilProfile}
             onDone={() => {
               setForm(null);
               setFocused(null);

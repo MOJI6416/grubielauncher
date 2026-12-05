@@ -79,6 +79,13 @@ export function resolveDeepLink(
           messageKey: "manageSkins.deepLinkLittleskin",
         };
       }
+      if (context.accountType === "yggdrasil") {
+        return {
+          kind: "notice",
+          level: "info",
+          messageKey: "manageSkins.deepLinkYggdrasil",
+        };
+      }
       return { kind: "skin", skinId: payload.id };
 
     case "theme":

@@ -5,6 +5,8 @@ import { Backend } from '../services/Backend'
 import fs from 'fs'
 import { PNG } from 'pngjs'
 import { blit } from './skinRender'
+import { jwtDecode } from 'jwt-decode'
+import type { IAuth } from '@/types/Account'
 
 export const MAX_SKIN_FILE_BYTES = 512 * 1024
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
@@ -130,6 +132,58 @@ function toHttps(value: string): string {
   return url.toString()
 }
 
+function isTextureUrl(value: unknown): value is string {
+  if (typeof value !== 'string') return false
+  try {
+    const { protocol } = new URL(value)
+    return protocol === 'https:' || protocol === 'http:'
+  } catch {
+    return false
+  }
+}
+
+export async function getYggdrasilTextures(
+  uuid: string,
+  accessToken?: string
+): Promise<ISkinData | null> {
+  if (!accessToken) return null
+
+  let auth: IAuth
+  try {
+    auth = jwtDecode<IAuth>(accessToken)
+  } catch {
+    return null
+  }
+
+  const same = (value?: string) => value?.replace(/-/g, '').toLowerCase()
+  const profile = same(auth.auth?.uuid)
+  const server = auth.auth?.server
+  if (same(auth.uuid) !== same(uuid) || !profile || !/^[0-9a-f]{32}$/.test(profile)) return null
+  if (!server || !server.startsWith('https://')) return null
+
+  try {
+    const response = await axios.get<IPlayerSkin>(
+      `${server}/sessionserver/session/minecraft/profile/${profile}`,
+      { timeout: 15000 }
+    )
+    const texturesProperty = response.data?.properties?.find(
+      (property) => property.name === 'textures'
+    )
+    if (!texturesProperty) return null
+
+    const json: ITexture = JSON.parse(
+      Buffer.from(texturesProperty.value, 'base64').toString('utf-8')
+    )
+    const skin = json?.textures?.SKIN?.url
+    const cape = json?.textures?.CAPE?.url
+    if (!isTextureUrl(skin)) return null
+
+    return { skin, cape: isTextureUrl(cape) ? cape : undefined }
+  } catch {
+    return null
+  }
+}
+
 export async function getLittleSkinTextures(uuid: string): Promise<ISkinData | null> {
   const cleanUuid = uuid?.replace(/-/g, '')
   if (!cleanUuid || !/^[0-9a-fA-F]{32}$/.test(cleanUuid)) return null
@@ -227,6 +281,8 @@ export async function getSkin(
     }
   } else if (type == 'littleskin') {
     return await getLittleSkinTextures(uuid)
+  } else if (type == 'yggdrasil') {
+    return await getYggdrasilTextures(uuid, accessToken)
   } else if (type == 'discord') {
     if (!accessToken) return null
 

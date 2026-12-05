@@ -64,15 +64,24 @@ describe("getInstanceActionFlags", () => {
     ).toBe(true);
   });
 
-  it("blocks renaming foreign versions", () => {
-    expect(
-      getInstanceActionFlags(input({ isOwnerVersion: false })).canRenameVersion,
-    ).toBe(false);
-    expect(
-      getInstanceActionFlags(
-        input({ isOwnerVersion: false, downloadedVersion: true }),
-      ).canRenameVersion,
-    ).toBe(true);
+  it("lets any account of this computer rename and restyle its instances", () => {
+    const flags = getInstanceActionFlags(input({ isOwnerVersion: false }));
+    expect(flags.canRenameVersion).toBe(true);
+    expect(flags.canEditLogo).toBe(true);
+
+    const downloaded = getInstanceActionFlags(
+      input({ isOwnerVersion: false, downloadedVersion: true }),
+    );
+    expect(downloaded.canRenameVersion).toBe(true);
+    expect(downloaded.canEditLogo).toBe(false);
+  });
+
+  it("shows the publication to another account but keeps publishing with its owner", () => {
+    const flags = getInstanceActionFlags(
+      input({ shareCode: "abc", isOwnerVersion: false, hasPublishDiff: true }),
+    );
+    expect(flags.showShareManagementAction).toBe(true);
+    expect(flags.showPublishActions).toBe(false);
   });
 
   it("requires the backend for forge server cores when offline", () => {
@@ -86,31 +95,15 @@ describe("getInstanceActionFlags", () => {
     ).toBe(true);
   });
 
-  it("hides publication management from a non-owner", () => {
-    const foreign = getInstanceActionFlags(
-      input({ shareCode: "abc", isOwnerVersion: false }),
-    );
-
-    expect(foreign.showShareManagementAction).toBe(false);
-    expect(
-      getInstanceActionFlags(
-        input({ shareCode: "abc", isOwnerVersion: false, hasPublishDiff: true }),
-      ).showPublishActions,
-    ).toBe(false);
-  });
-
   it("recognises the owner from the identity alone", () => {
     const legacyless = input({
       shareCode: "abc",
       owner: undefined,
       ownerId: "user-b",
       isOwnerVersion: false,
+      hasPublishDiff: true,
     });
 
-    expect(getInstanceActionFlags(legacyless).showShareManagementAction).toBe(
-      false,
-    );
-    expect(getInstanceActionFlags(legacyless).canEditLogo).toBe(false);
-    expect(getInstanceActionFlags(legacyless).canRenameVersion).toBe(false);
+    expect(getInstanceActionFlags(legacyless).showPublishActions).toBe(false);
   });
 });

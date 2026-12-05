@@ -130,6 +130,7 @@
       "friends": "Friends and voice",
       "worksOffline": "Works without the internet",
       "skinsLittleskin": "Skins on littleskin.cn",
+      "skinsYggdrasil": "Skins on the server's site",
       "openServers": "LAN and no-check servers"
     },
     "auth": {
@@ -177,7 +178,8 @@
       "microsoft": "Official servers and the Mojang skin",
       "elyby": "Skins on ely.by, no Xbox needed",
       "plain": "No password: singleplayer, LAN, servers without a license check",
-      "littleskin": "Skins on littleskin.cn, no Xbox needed"
+      "littleskin": "Skins on littleskin.cn, no Xbox needed",
+      "yggdrasil": "Blessing Skin and other skin servers"
     },
     "longNicknameOffline": "The nickname is longer than 16 characters or uses unsupported characters — the game will refuse it. Remove this account and create a new one with a shorter nickname.",
     "upgradeTitle": "Switch to a full account",
@@ -257,6 +259,34 @@
       "oauthDenied": "The sign-in was declined on LittleSkin. Try again.",
       "oauthExpired": "The time to sign in ran out. Start again.",
       "oauthUnavailable": "Signing in on the LittleSkin website is unavailable right now. Sign in with a password."
+    },
+    "yggdrasil": "authlib-injector server",
+    "yggdrasilSkinSite": "server's site",
+    "yggdrasilForm": {
+      "title": "Sign in with an authlib-injector server",
+      "hint": "Any skin server with authlib-injector works, for example one running Blessing Skin. Enter the site address or drag its authlib-injector button here.",
+      "address": "Server address",
+      "next": "Continue",
+      "credentialsHint": "Enter your account details on this server. The password goes only to {{host}} — the launcher does not save it.",
+      "login": "Email",
+      "loginOrName": "Email or player name",
+      "password": "Password",
+      "submit": "Sign in",
+      "changeServer": "Other server",
+      "register": "Register on the server",
+      "openSite": "Server site",
+      "chooseTitle": "Choose a player",
+      "chooseHint": "This account has several players. The launcher will play as the one you choose.",
+      "back": "Back",
+      "invalidAddress": "This doesn't look like a site address. Example: skin.example.com",
+      "notAServer": "There is no authlib-injector server at this address. Check the address or copy the link from the server's page.",
+      "unreachable": "The server didn't respond. Check the address and your internet connection.",
+      "insecure": "The server doesn't use HTTPS, so signing in through it isn't safe.",
+      "useLittleskin": "This is LittleSkin — it has its own sign-in in the list on the left.",
+      "useElyby": "This is Ely.by — it has its own sign-in in the list on the left.",
+      "unsupported": "You can't sign in through this server this way — pick the matching sign-in in the list on the left.",
+      "invalidCredentials": "Wrong email, player name or password.",
+      "noProfiles": "This account has no players yet. Create one on the server's site and sign in again."
     },
     "featureShort": {
       "onlineServers": "Official servers",
@@ -2767,7 +2797,6 @@
     "tabsLabel": "Instance sections",
     "offlineHint": "Without a connection the integrity check, publishing and sync are unavailable.",
     "readOnlyHint": "This instance belongs to another player: you can play and rename it, but not change its contents.",
-    "readOnlyHintNoRename": "This instance belongs to another player: you can play it, but not change its contents or name.",
     "chip": {
       "offline": "Offline",
       "installing": "Installing",
@@ -2796,7 +2825,7 @@
     },
     "shareBlocked": {
       "unsaved": "Save the instance first — publishing uploads what is saved.",
-      "notOwner": "Only the author of this instance can publish it.",
+      "otherAccount": "This publication is managed by the {{nickname}} account. Switch to it to make changes.",
       "plainAccount": "An offline account cannot publish instances."
     },
     "deleteBlocked": {
@@ -3908,7 +3937,10 @@
     "catalogLinkError": "This skin is no longer in the catalog",
     "littleskinReadOnly": "Skins and capes of a LittleSkin account are changed on littleskin.cn, so applying, resetting and generating are unavailable here. The launcher shows the skin that is set there.",
     "littleskinOpenSite": "Open littleskin.cn",
+    "yggdrasilReadOnly": "Skins and capes of this account are changed on its server's site, so applying, resetting and generating are unavailable here. The launcher shows the skin that is set there.",
+    "yggdrasilOpenSite": "Open the server's site",
     "deepLinkLittleskin": "LittleSkin manages skins on its own site, so catalog skins can't be applied to a LittleSkin account",
+    "deepLinkYggdrasil": "This account's skins are managed on its server's site, so catalog skins can't be applied to it",
     "sourceFilter": "Skin source",
     "typeFilter": "Type",
     "addFrom": "Add from",
@@ -4724,7 +4756,27 @@
     "filtered": "Showing {{shown}} of {{total}}",
     "resetFilters": "Reset filters",
     "statusFilter": "Achievement status",
-    "categoryFilter": "Achievement category"
+    "categoryFilter": "Achievement category",
+    "transfer": {
+      "open": "Move progress",
+      "hint": "Bring achievements and play time over from your other account in this launcher",
+      "title": "Move progress to this account?",
+      "description": "Achievements and play time of the selected account will move to {{nickname}}.",
+      "consequence": "The selected account's progress will be reset and it will leave the leaderboard. Both accounts can take part in a transfer again only after 30 days.",
+      "from": "Move from",
+      "summary": "{{time}} · achievements: {{achievements}}",
+      "confirm": "Move",
+      "done": "Progress of {{nickname}} moved: {{achievements}} new achievements, +{{time}} of play time",
+      "errors": {
+        "same_account": "This is the same account — pick another one.",
+        "nothing_to_transfer": "{{nickname}} has no achievements or play time — there is nothing to move.",
+        "invalid_source": "Could not sign in to {{nickname}}. Switch to that account to sign in again, then try once more.",
+        "cooldown": "One of the accounts already took part in a transfer within the last 30 days.",
+        "cooldownUntil": "One of the accounts took part in a transfer recently. The next transfer is possible from {{date}}.",
+        "currentSession": "Could not renew the sign-in of the current account. Sign in to it again and retry.",
+        "failed": "The Grubie server did not move the progress. Try again later."
+      }
+    }
   },
   "leaderboard": {
     "you": "(you)",
@@ -6658,7 +6710,9 @@
       "description": "Identical mods, resource packs and shaders of your instances became separate copies. Merge them again to win the space back.",
       "action": "Merge",
       "running": "Merging identical files…"
-    }
+    },
+    "otherDrives": "Other drives:",
+    "driveHint": "Keep instances, Java and worlds on drive {{drive}} — {{free}} free there"
   },
   "supportReport": {
     "title": "Report for support",

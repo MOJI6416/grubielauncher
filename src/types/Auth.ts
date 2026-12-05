@@ -41,6 +41,14 @@ export type LittleSkinSignInResult =
   | { status: 'signedIn'; auth: IAuthResponse }
   | { status: 'chooseProfile'; session: ILittleSkinSession; profiles: ILittleSkinProfile[] }
 
+export interface IYggdrasilServer {
+  url: string
+  name: string
+  nonEmailLogin: boolean
+  homepage?: string
+  register?: string
+}
+
 export interface IOAuthCancelled {
   cancelled: true
   message: string

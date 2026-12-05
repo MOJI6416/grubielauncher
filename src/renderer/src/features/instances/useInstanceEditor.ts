@@ -17,6 +17,7 @@ import {
   internetAtom,
   isDownloadedVersionAtom,
   isOwnerVersionAtom,
+  isOwnInstanceAtom,
   networkAtom,
   pathsAtom,
   selectedVersionAtom,
@@ -116,6 +117,7 @@ export function useInstanceEditor({
   const isInstallActive = useAtomValue(installActiveAtom);
   const isDownloadedVersion = useAtomValue(isDownloadedVersionAtom);
   const isOwnerVersion = useAtomValue(isOwnerVersionAtom);
+  const isOwnInstance = useAtomValue(isOwnInstanceAtom);
   const pendingNavigation = useAtomValue(pendingNavigationAtom);
   const consoleMetas = useAtomValue(consolesMetaAtom);
   const publishOfferKey = useAtomValue(publishOfferKeyAtom);
@@ -279,22 +281,8 @@ export function useInstanceEditor({
     if (!version) return false;
     if (isLoading || isInstallActive) return false;
     if (!changes.hasChanges) return false;
-    if (
-      (version.version.owner || version.version.ownerId) &&
-      account &&
-      !isOwnerVersion
-    ) {
-      return false;
-    }
-    return true;
-  }, [
-    version,
-    isLoading,
-    isInstallActive,
-    changes.hasChanges,
-    account,
-    isOwnerVersion,
-  ]);
+    return isOwnInstance;
+  }, [version, isLoading, isInstallActive, changes.hasChanges, isOwnInstance]);
 
   async function checkIntegrity(
     resolvedBlockedMods: IBlockedMod[] = blockedMods,
@@ -871,10 +859,7 @@ export function useInstanceEditor({
     setVersion(undefined);
   }
 
-  const isForeignInstance =
-    (!!version?.version.owner || !!version?.version.ownerId) &&
-    !!account &&
-    !isOwnerVersion;
+  const isForeignInstance = !isOwnInstance;
 
   const isForeignPack = isForeignPublication({
     shareCode: version?.version.shareCode,

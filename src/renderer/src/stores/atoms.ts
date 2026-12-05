@@ -93,6 +93,9 @@ export const friendsAtom = atom<IFriend[]>([]);
 export const selectedFriendAtom = atom<string>();
 export const isDownloadedVersionAtom = atom<boolean>(false);
 export const isOwnerVersionAtom = atom<boolean>(false);
+export const isOwnInstanceAtom = atom(
+  (get) => !get(isDownloadedVersionAtom) || get(isOwnerVersionAtom),
+);
 export const consolesAtom = atom<IConsoles>({ consoles: [] });
 
 export interface IConsoleMeta {

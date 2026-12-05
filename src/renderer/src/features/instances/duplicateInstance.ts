@@ -2,7 +2,8 @@ import { getDefaultStore } from "jotai";
 import { toast } from "sonner";
 import i18n from "@renderer/i18n";
 import { Version } from "@renderer/classes/Version";
-import { versionsAtom } from "@renderer/stores/atoms";
+import { accountAtom, versionsAtom } from "@renderer/stores/atoms";
+import { claimUnownedInstances } from "@renderer/utilities/version";
 import { navigate } from "@renderer/navigation/navigate";
 import {
   reportIpcFailure,
@@ -68,6 +69,7 @@ export async function duplicateInstance(source: Version): Promise<void> {
 
     const instance = new Version(conf);
     await instance.init();
+    await claimUnownedInstances([instance], store.get(accountAtom) ?? null);
 
     store.set(versionsAtom, [...store.get(versionsAtom), instance]);
 

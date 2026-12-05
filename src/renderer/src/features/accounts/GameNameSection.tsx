@@ -16,6 +16,7 @@ import {
   providerProfileUrl,
 } from "./gameName";
 import { providerName } from "./ProviderMark";
+import { accountAuthServer } from "./identity";
 import type { AccountsController } from "./useAccountsController";
 
 type ChangeSuccess = Extract<NicknameChangeResult, { ok: true }>;
@@ -37,7 +38,8 @@ export function GameNameSection({
   const provider = providerName(account.type, t);
 
   if (!canChooseNickname(account.type)) {
-    const url = providerProfileUrl(account.type);
+    const url =
+      providerProfileUrl(account.type) ?? accountAuthServer(account)?.origin;
 
     return (
       <section className="grid gap-2 rounded-xl border border-border bg-surface-2 p-3">

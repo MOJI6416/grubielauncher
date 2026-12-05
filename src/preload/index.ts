@@ -198,6 +198,7 @@ import {
   IOAuthCancelled,
   IRefreshTokenResponse,
   LittleSkinSignInResult,
+  IYggdrasilServer,
 } from "@/types/Auth";
 import {
   ActiveFriendShare,
@@ -475,6 +476,8 @@ export interface IElectronAPI {
     get: () => Promise<DataLocationInfo>;
     pick: () => Promise<DataLocationPlan | null>;
     planDefault: () => Promise<DataLocationPlan | null>;
+    drives: () => Promise<import("@/types/DataLocation").LocalDrive[]>;
+    planDrive: (root: string) => Promise<DataLocationPlan | null>;
     apply: (kind: "move" | "adopt") => Promise<DataLocationApplyResult>;
   };
   dataLocationWindow: {
@@ -705,6 +708,21 @@ export interface IElectronAPI {
     littleskinOAuthStart: () => Promise<ILittleSkinDeviceCode>;
     littleskinOAuthFinish: () => Promise<IAuthResponse>;
     littleskinOAuthCancel: () => Promise<boolean>;
+    yggdrasilResolve: (address: string) => Promise<IYggdrasilServer>;
+    yggdrasil: (
+      server: string,
+      login: string,
+      password: string,
+    ) => Promise<LittleSkinSignInResult>;
+    yggdrasilProfile: (
+      server: string,
+      session: ILittleSkinSession,
+      profile: ILittleSkinProfile,
+    ) => Promise<IAuthResponse>;
+    yggdrasilRefresh: (
+      refreshToken: string,
+      id: string,
+    ) => Promise<IRefreshTokenResponse | null>;
     discord: (code: string) => Promise<IAuthResponse | null>;
     discordRefresh: (
       refreshToken: string,
@@ -749,6 +767,11 @@ export interface IElectronAPI {
       user: IUpdateUser,
     ) => Promise<IUser | null>;
     getUser: (at: string, id: string) => Promise<IUser | null>;
+    transferProgress: (
+      at: string,
+      id: string,
+      sourceToken: string,
+    ) => Promise<import("@/types/ProgressTransfer").ProgressTransferResult>;
     getMutualFriends: (
       at: string,
       id: string,
@@ -1224,7 +1247,7 @@ export interface IElectronAPI {
   skins: {
     load: (
       launcherPath: string,
-      platform: "microsoft" | "discord" | "elyby" | "littleskin",
+      platform: "microsoft" | "discord" | "elyby" | "littleskin" | "yggdrasil",
       userId: string,
       nickname: string,
       accessToken: string,
@@ -1570,6 +1593,11 @@ export interface IElectronAPI {
   };
   modTranslations: {
     status: (
+      versionPath: string,
+      launcherLang: string,
+      token?: string,
+    ) => Promise<ModTranslationStatus>;
+    retry: (
       versionPath: string,
       launcherLang: string,
       token?: string,
@@ -1942,6 +1970,8 @@ export const api: IElectronAPI = {
     get: () => invoke("dataLocation:get"),
     pick: () => invoke("dataLocation:pick"),
     planDefault: () => invoke("dataLocation:planDefault"),
+    drives: () => invoke("dataLocation:drives"),
+    planDrive: (root: string) => invoke("dataLocation:planDrive", root),
     apply: (kind: "move" | "adopt") => invoke("dataLocation:apply", kind),
   },
   dataLocationWindow: {
@@ -2182,6 +2212,16 @@ export const api: IElectronAPI = {
     littleskinOAuthCancel: () => invoke("auth:littleskin:oauth:cancel"),
     littleskinRefresh: (refreshToken: string, id: string) =>
       invoke("auth:littleskin:refresh", refreshToken, id),
+    yggdrasilResolve: (address: string) => invoke("auth:yggdrasil:resolve", address),
+    yggdrasil: (server: string, login: string, password: string) =>
+      invoke("auth:yggdrasil", server, login, password),
+    yggdrasilProfile: (
+      server: string,
+      session: ILittleSkinSession,
+      profile: ILittleSkinProfile,
+    ) => invoke("auth:yggdrasil:profile", server, session, profile),
+    yggdrasilRefresh: (refreshToken: string, id: string) =>
+      invoke("auth:yggdrasil:refresh", refreshToken, id),
     discord: (code: string) => invoke("auth:discord", code),
     discordRefresh: (refreshToken: string, id: string) =>
       invoke("auth:discord:refresh", refreshToken, id),
@@ -2208,6 +2248,8 @@ export const api: IElectronAPI = {
     updateUser: (at: string, id: string, user: IUpdateUser) =>
       invoke("backend:updateUser", at, id, user),
     getUser: (at: string, id: string) => invoke("backend:getUser", at, id),
+    transferProgress: (at: string, id: string, sourceToken: string) =>
+      invoke("backend:transferProgress", at, id, sourceToken),
     getMutualFriends: (at: string, id: string) =>
       invoke("backend:getMutualFriends", at, id),
     getRemoteStats: (at: string) => invoke("backend:getRemoteStats", at),
@@ -2716,7 +2758,7 @@ export const api: IElectronAPI = {
   skins: {
     load: (
       launcherPath: string,
-      platform: "microsoft" | "discord" | "elyby" | "littleskin",
+      platform: "microsoft" | "discord" | "elyby" | "littleskin" | "yggdrasil",
       userId: string,
       nickname: string,
       accessToken: string,
@@ -3052,6 +3094,8 @@ export const api: IElectronAPI = {
   modTranslations: {
     status: (versionPath: string, launcherLang: string, token?: string) =>
       invoke("modTranslations:status", versionPath, launcherLang, token),
+    retry: (versionPath: string, launcherLang: string, token?: string) =>
+      invoke("modTranslations:retry", versionPath, launcherLang, token),
     setEnabled: (
       versionPath: string,
       enabled: boolean,

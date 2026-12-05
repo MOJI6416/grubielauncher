@@ -130,6 +130,7 @@
       "friends": "Arkadaşlar ve ses",
       "worksOffline": "İnternet olmadan çalışır",
       "skinsLittleskin": "Skinler littleskin.cn sitesinde",
+      "skinsYggdrasil": "Skinler sunucunun sitesinde",
       "openServers": "LAN ve doğrulamasız sunucular"
     },
     "auth": {
@@ -177,7 +178,8 @@
       "microsoft": "Resmî sunucular ve Mojang skini",
       "elyby": "ely.by’da skinler, Xbox gerekmez",
       "plain": "Şifresiz: tek oyunculu, LAN, lisans denetimi olmayan sunucular",
-      "littleskin": "Skinler littleskin.cn sitesinde, Xbox gerekmez"
+      "littleskin": "Skinler littleskin.cn sitesinde, Xbox gerekmez",
+      "yggdrasil": "Blessing Skin ve diğer skin sunucuları"
     },
     "longNicknameOffline": "Kullanıcı adı 16 karakterden uzun ya da desteklenmeyen karakterler içeriyor — oyun bunu kabul etmeyecek. Bu hesabı kaldırıp daha kısa bir kullanıcı adıyla yenisini oluşturun.",
     "upgradeTitle": "Tam hesaba geçiş",
@@ -257,6 +259,34 @@
       "oauthDenied": "Giriş LittleSkin'de reddedildi. Yeniden deneyin.",
       "oauthExpired": "Giriş süresi doldu. Yeniden başlayın.",
       "oauthUnavailable": "LittleSkin sitesiyle giriş şu anda kullanılamıyor. Şifreyle giriş yapın."
+    },
+    "yggdrasil": "authlib-injector sunucusu",
+    "yggdrasilSkinSite": "sunucunun sitesi",
+    "yggdrasilForm": {
+      "title": "authlib-injector sunucusuyla giriş yap",
+      "hint": "authlib-injector destekleyen her skin sunucusu olur, örneğin Blessing Skin kullanan bir sunucu. Sitenin adresini girin veya sayfasındaki authlib-injector düğmesini buraya sürükleyin.",
+      "address": "Sunucu adresi",
+      "next": "Devam",
+      "credentialsHint": "Bu sunucudaki hesabınızın bilgilerini girin. Şifre yalnızca {{host}} adresine gider — başlatıcı onu kaydetmez.",
+      "login": "E-posta",
+      "loginOrName": "E-posta veya oyuncu adı",
+      "password": "Şifre",
+      "submit": "Giriş yap",
+      "changeServer": "Başka sunucu",
+      "register": "Sunucuya kaydol",
+      "openSite": "Sunucunun sitesi",
+      "chooseTitle": "Bir oyuncu seçin",
+      "chooseHint": "Bu hesapta birden fazla oyuncu var. Başlatıcı seçtiğiniz oyuncuyla oynar.",
+      "back": "Geri",
+      "invalidAddress": "Bu bir site adresine benzemiyor. Örnek: skin.example.com",
+      "notAServer": "Bu adreste authlib-injector sunucusu yok. Adresi kontrol edin veya bağlantıyı sunucunun sayfasından kopyalayın.",
+      "unreachable": "Sunucu yanıt vermedi. Adresi ve internet bağlantınızı kontrol edin.",
+      "insecure": "Sunucu HTTPS kullanmıyor, bu yüzden onunla giriş yapmak güvenli değil.",
+      "useLittleskin": "Bu LittleSkin — soldaki listede kendi girişi var.",
+      "useElyby": "Bu Ely.by — soldaki listede kendi girişi var.",
+      "unsupported": "Bu sunucuyla bu şekilde giriş yapılamaz — soldaki listeden uygun girişi seçin.",
+      "invalidCredentials": "E-posta, oyuncu adı veya şifre yanlış.",
+      "noProfiles": "Bu hesapta henüz oyuncu yok. Sunucunun sitesinde bir oyuncu oluşturup yeniden giriş yapın."
     },
     "featureShort": {
       "onlineServers": "Resmî sunucular",
@@ -2767,7 +2797,6 @@
     "tabsLabel": "Kurulum bölümleri",
     "offlineHint": "Bağlantı olmadan bütünlük denetimi, yayımlama ve eşitleme kullanılamaz.",
     "readOnlyHint": "Bu kurulum başka bir oyuncuya ait: oynayabilir ve yeniden adlandırabilirsiniz, ancak içeriğini değiştiremezsiniz.",
-    "readOnlyHintNoRename": "Bu kurulum başka bir oyuncuya ait: oynayabilirsiniz, ancak içeriğini veya adını değiştiremezsiniz.",
     "chip": {
       "offline": "Çevrim dışı",
       "installing": "Kuruluyor",
@@ -2796,7 +2825,7 @@
     },
     "shareBlocked": {
       "unsaved": "Önce kurulumu kaydedin — yayımlama kaydedileni yükler.",
-      "notOwner": "Bu kurulumu yalnızca yazarı yayımlayabilir.",
+      "otherAccount": "Bu yayını {{nickname}} hesabı yönetiyor. Değiştirmek için o hesaba geçin.",
       "plainAccount": "Çevrim dışı hesap kurulum yayımlayamaz."
     },
     "deleteBlocked": {
@@ -3908,7 +3937,10 @@
     "catalogLinkError": "Bu skin artık katalogda değil",
     "littleskinReadOnly": "LittleSkin hesabının skinleri ve pelerinleri littleskin.cn sitesinde değiştirilir, bu yüzden uygulama, sıfırlama ve oluşturma burada kullanılamaz. Başlatıcı orada ayarlanan skini gösterir.",
     "littleskinOpenSite": "littleskin.cn sitesini aç",
+    "yggdrasilReadOnly": "Bu hesabın skinleri ve pelerinleri sunucusunun sitesinde değiştirilir, bu yüzden uygulama, sıfırlama ve oluşturma burada kullanılamaz. Başlatıcı orada ayarlanan skini gösterir.",
+    "yggdrasilOpenSite": "Sunucunun sitesini aç",
     "deepLinkLittleskin": "LittleSkin skinleri kendi sitesinde yönetir, bu yüzden katalog skinleri LittleSkin hesabına uygulanamaz",
+    "deepLinkYggdrasil": "Bu hesabın skinleri sunucusunun sitesinde yönetilir, bu yüzden katalogdaki skinler ona uygulanamaz",
     "sourceFilter": "Skin kaynağı",
     "typeFilter": "Tür",
     "addFrom": "Şuradan ekle",
@@ -4724,7 +4756,27 @@
     "filtered": "{{total}} başarımdan {{shown}} tanesi gösteriliyor",
     "resetFilters": "Filtreleri sıfırla",
     "statusFilter": "Başarım durumu",
-    "categoryFilter": "Başarım kategorisi"
+    "categoryFilter": "Başarım kategorisi",
+    "transfer": {
+      "open": "İlerlemeyi aktar",
+      "hint": "Bu başlatıcıdaki diğer hesabınızdan başarımları ve oyun süresini alın",
+      "title": "İlerleme bu hesaba aktarılsın mı?",
+      "description": "Seçilen hesabın başarımları ve oyun süresi {{nickname}} hesabına geçecek.",
+      "consequence": "Seçilen hesabın ilerlemesi sıfırlanacak ve hesap liderlik tablosundan çıkacak. İki hesap da ancak 30 gün sonra yeniden aktarıma katılabilir.",
+      "from": "Şuradan aktar",
+      "summary": "{{time}} · başarım: {{achievements}}",
+      "confirm": "Aktar",
+      "done": "{{nickname}} ilerlemesi aktarıldı: {{achievements}} yeni başarım, +{{time}} oyun süresi",
+      "errors": {
+        "same_account": "Bu aynı hesap — başka bir hesap seçin.",
+        "nothing_to_transfer": "{{nickname}} hesabında ne başarım ne de oyun süresi var — aktarılacak bir şey yok.",
+        "invalid_source": "{{nickname}} hesabına giriş yapılamadı. Yeniden giriş yapmak için o hesaba geçin ve aktarımı tekrarlayın.",
+        "cooldown": "Hesaplardan biri son 30 gün içinde zaten bir aktarıma katıldı.",
+        "cooldownUntil": "Hesaplardan biri yakın zamanda bir aktarıma katıldı. Sonraki aktarım {{date}} tarihinden itibaren mümkün.",
+        "currentSession": "Geçerli hesabın oturumu yenilenemedi. Yeniden giriş yapıp tekrar deneyin.",
+        "failed": "Grubie sunucusu ilerlemeyi aktaramadı. Daha sonra tekrar deneyin."
+      }
+    }
   },
   "leaderboard": {
     "you": "(siz)",
@@ -6658,7 +6710,9 @@
       "description": "Kurulumlarınızdaki aynı modlar, kaynak paketleri ve gölgelendiriciler ayrı kopyalara dönüştü. Yeri geri kazanmak için onları yeniden birleştirin.",
       "action": "Birleştir",
       "running": "Aynı dosyalar birleştiriliyor…"
-    }
+    },
+    "otherDrives": "Diğer sürücüler:",
+    "driveHint": "Kurulumları, Java'yı ve dünyaları {{drive}} sürücüsünde tutun — orada {{free}} boş"
   },
   "supportReport": {
     "title": "Destek için rapor",

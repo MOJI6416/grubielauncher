@@ -49,7 +49,7 @@ import type { RunGameParams } from "@renderer/features/launch/types";
 import { bumpInstanceDataRevision } from "@renderer/features/instances/instanceRevision";
 import {
   consolesAtom,
-  isOwnerVersionAtom,
+  isOwnInstanceAtom,
   selectedVersionAtom,
   settingsAtom,
 } from "@renderer/stores/atoms";
@@ -95,7 +95,7 @@ export function Worlds({
   mods?: ILocalProject[];
 }) {
   const version = useAtomValue(selectedVersionAtom);
-  const isOwner = useAtomValue(isOwnerVersionAtom);
+  const isOwner = useAtomValue(isOwnInstanceAtom);
   const consoles = useAtomValue(consolesAtom);
   const settings = useAtomValue(settingsAtom);
   const { t, i18n } = useTranslation();

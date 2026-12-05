@@ -1,6 +1,6 @@
 import { ILocalFriend } from './ILocalFriend'
 
-export type AccountType = 'microsoft' | 'plain' | 'elyby' | 'discord' | 'littleskin'
+export type AccountType = 'microsoft' | 'plain' | 'elyby' | 'discord' | 'littleskin' | 'yggdrasil'
 
 export interface IAuth extends DefaultJwtPayload {
   nickname: string
@@ -11,6 +11,9 @@ export interface IAuth extends DefaultJwtPayload {
     accessToken: string
     expiresAt: number
     createdAt: number
+    uuid?: string
+    name?: string
+    server?: string
   }
 }
 

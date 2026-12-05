@@ -471,7 +471,8 @@ export class RPC {
     const id =
       account.type === 'microsoft' ||
       account.type === 'discord' ||
-      account.type === 'littleskin'
+      account.type === 'littleskin' ||
+      account.type === 'yggdrasil'
         ? account.uuid
         : account.type === 'elyby'
           ? account.uuid || account.nickname

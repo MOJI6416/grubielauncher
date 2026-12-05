@@ -8,11 +8,11 @@ import { limitList, wrapUntrusted } from "../untrusted";
 const api = window.api;
 
 const MAX_SKINS = 30;
-const SKIN_PLATFORMS = ["microsoft", "discord", "elyby", "littleskin"];
+const SKIN_PLATFORMS = ["microsoft", "discord", "elyby", "littleskin", "yggdrasil"];
 
 type SkinContext = {
   launcherPath: string;
-  platform: "microsoft" | "discord" | "elyby" | "littleskin";
+  platform: "microsoft" | "discord" | "elyby" | "littleskin" | "yggdrasil";
   uuid: string;
   nickname: string;
   accessToken: string;

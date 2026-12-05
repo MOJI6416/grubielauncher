@@ -36,6 +36,7 @@ const AUTH_SIDES: Record<AccountType, FailureSide> = {
   elyby: "elyby",
   discord: "discord",
   littleskin: "littleskin",
+  yggdrasil: "external",
   plain: "launcher",
 };
 

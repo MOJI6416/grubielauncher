@@ -130,6 +130,7 @@
       "friends": "Amigos y voz",
       "worksOffline": "Funciona sin internet",
       "skinsLittleskin": "Skins en littleskin.cn",
+      "skinsYggdrasil": "Skins en el sitio del servidor",
       "openServers": "LAN y servidores sin verificación"
     },
     "auth": {
@@ -177,7 +178,8 @@
       "microsoft": "Servidores oficiales y la skin de Mojang",
       "elyby": "Skins en ely.by, sin Xbox",
       "plain": "Sin contraseña: un jugador, LAN y servidores sin verificación de licencia",
-      "littleskin": "Skins en littleskin.cn, sin Xbox"
+      "littleskin": "Skins en littleskin.cn, sin Xbox",
+      "yggdrasil": "Blessing Skin y otros servidores de skins"
     },
     "longNicknameOffline": "El nombre de usuario tiene más de 16 caracteres o usa caracteres no admitidos, y el juego lo rechazará. Elimine esta cuenta y cree una nueva con un nombre más corto.",
     "upgradeTitle": "Pasar a una cuenta completa",
@@ -257,6 +259,34 @@
       "oauthDenied": "El inicio de sesión fue rechazado en LittleSkin. Inténtelo de nuevo.",
       "oauthExpired": "Se acabó el tiempo para iniciar sesión. Vuelva a empezar.",
       "oauthUnavailable": "El inicio de sesión en el sitio de LittleSkin no está disponible ahora. Inicie sesión con contraseña."
+    },
+    "yggdrasil": "Servidor authlib-injector",
+    "yggdrasilSkinSite": "sitio del servidor",
+    "yggdrasilForm": {
+      "title": "Iniciar sesión con un servidor authlib-injector",
+      "hint": "Sirve cualquier servidor de skins con authlib-injector, por ejemplo uno con Blessing Skin. Ingrese la dirección del sitio o arrastre aquí su botón de authlib-injector.",
+      "address": "Dirección del servidor",
+      "next": "Continuar",
+      "credentialsHint": "Ingrese los datos de su cuenta en este servidor. La contraseña solo se envía a {{host}}; el launcher no la guarda.",
+      "login": "Correo",
+      "loginOrName": "Correo o nombre de jugador",
+      "password": "Contraseña",
+      "submit": "Iniciar sesión",
+      "changeServer": "Otro servidor",
+      "register": "Registrarse en el servidor",
+      "openSite": "Sitio del servidor",
+      "chooseTitle": "Elija un jugador",
+      "chooseHint": "Esta cuenta tiene varios jugadores. El launcher jugará con el que elija.",
+      "back": "Atrás",
+      "invalidAddress": "Esto no parece la dirección de un sitio. Ejemplo: skin.example.com",
+      "notAServer": "No hay un servidor authlib-injector en esta dirección. Revise la dirección o copie el enlace desde la página del servidor.",
+      "unreachable": "El servidor no respondió. Revise la dirección y su conexión a internet.",
+      "insecure": "El servidor no usa HTTPS, así que iniciar sesión a través de él no es seguro.",
+      "useLittleskin": "Esto es LittleSkin: tiene su propio inicio de sesión en la lista de la izquierda.",
+      "useElyby": "Esto es Ely.by: tiene su propio inicio de sesión en la lista de la izquierda.",
+      "unsupported": "No se puede iniciar sesión así con este servidor: elija el inicio de sesión adecuado en la lista de la izquierda.",
+      "invalidCredentials": "Correo, nombre de jugador o contraseña incorrectos.",
+      "noProfiles": "Esta cuenta aún no tiene jugadores. Cree uno en el sitio del servidor e inicie sesión de nuevo."
     },
     "featureShort": {
       "onlineServers": "Servidores oficiales",
@@ -2792,7 +2822,6 @@
     "tabsLabel": "Secciones de la instancia",
     "offlineHint": "Sin conexión no están disponibles la comprobación de integridad, la publicación ni la sincronización.",
     "readOnlyHint": "Esta instancia es de otro jugador: puede jugarla y renombrarla, pero no cambiar su contenido.",
-    "readOnlyHintNoRename": "Esta instancia es de otro jugador: puede jugarla, pero no cambiar su contenido ni su nombre.",
     "chip": {
       "offline": "Sin conexión",
       "installing": "Instalando",
@@ -2821,7 +2850,7 @@
     },
     "shareBlocked": {
       "unsaved": "Primero guarde la instancia: al publicar se sube lo que está guardado.",
-      "notOwner": "Solo el autor de esta instancia puede publicarla.",
+      "otherAccount": "Esta publicación la gestiona la cuenta {{nickname}}. Cambie a esa cuenta para modificarla.",
       "plainAccount": "Una cuenta sin conexión no puede publicar instancias."
     },
     "deleteBlocked": {
@@ -3942,7 +3971,10 @@
     "catalogLinkError": "Esta skin ya no está en el catálogo",
     "littleskinReadOnly": "Las skins y capas de una cuenta de LittleSkin se cambian en littleskin.cn, así que aquí no se puede aplicar, restablecer ni generar. El launcher muestra la skin configurada allí.",
     "littleskinOpenSite": "Abrir littleskin.cn",
+    "yggdrasilReadOnly": "Las skins y capas de esta cuenta se cambian en el sitio de su servidor, por lo que aplicar, restablecer y generar no están disponibles aquí. El launcher muestra la skin configurada allí.",
+    "yggdrasilOpenSite": "Abrir el sitio del servidor",
     "deepLinkLittleskin": "LittleSkin administra las skins en su propio sitio, así que las skins del catálogo no se pueden aplicar a una cuenta de LittleSkin",
+    "deepLinkYggdrasil": "Las skins de esta cuenta se gestionan en el sitio de su servidor, así que no se le pueden aplicar skins del catálogo",
     "sourceFilter": "Origen de los skins",
     "typeFilter": "Tipo",
     "addFrom": "Añadir desde",
@@ -4769,7 +4801,27 @@
     "filtered": "Se muestran {{shown}} de {{total}}",
     "resetFilters": "Restablecer filtros",
     "statusFilter": "Estado de los logros",
-    "categoryFilter": "Categoría de logros"
+    "categoryFilter": "Categoría de logros",
+    "transfer": {
+      "open": "Transferir progreso",
+      "hint": "Traer los logros y el tiempo de juego de su otra cuenta en este launcher",
+      "title": "¿Transferir el progreso a esta cuenta?",
+      "description": "Los logros y el tiempo de juego de la cuenta elegida pasarán a {{nickname}}.",
+      "consequence": "El progreso de la cuenta elegida se pondrá a cero y saldrá de la clasificación. Ambas cuentas podrán volver a participar en una transferencia solo dentro de 30 días.",
+      "from": "Transferir desde",
+      "summary": "{{time}} · logros: {{achievements}}",
+      "confirm": "Transferir",
+      "done": "Progreso de {{nickname}} transferido: {{achievements}} logros nuevos, +{{time}} de juego",
+      "errors": {
+        "same_account": "Es la misma cuenta: elija otra.",
+        "nothing_to_transfer": "{{nickname}} no tiene logros ni tiempo de juego: no hay nada que transferir.",
+        "invalid_source": "No se pudo iniciar sesión en {{nickname}}. Cambie a esa cuenta para volver a iniciar sesión e inténtelo de nuevo.",
+        "cooldown": "Una de las cuentas ya participó en una transferencia en los últimos 30 días.",
+        "cooldownUntil": "Una de las cuentas participó hace poco en una transferencia. La próxima será posible desde el {{date}}.",
+        "currentSession": "No se pudo renovar la sesión de la cuenta actual. Vuelva a iniciar sesión e inténtelo de nuevo.",
+        "failed": "El servidor de Grubie no transfirió el progreso. Inténtelo más tarde."
+      }
+    }
   },
   "leaderboard": {
     "you": "(usted)",
@@ -6721,7 +6773,9 @@
       "description": "Los mods, paquetes de recursos y shaders idénticos de sus instancias se volvieron copias separadas. Vuelva a unirlos para recuperar el espacio.",
       "action": "Unir",
       "running": "Uniendo archivos idénticos…"
-    }
+    },
+    "otherDrives": "Otras unidades:",
+    "driveHint": "Guardar instancias, Java y mundos en la unidad {{drive}}: allí hay {{free}} libres"
   },
   "supportReport": {
     "title": "Informe para soporte",

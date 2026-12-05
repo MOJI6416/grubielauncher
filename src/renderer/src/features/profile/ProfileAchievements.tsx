@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useAtomValue } from "jotai";
 import {
+  ArrowRightLeft,
   LayoutGrid,
   Lock,
   RefreshCw,
@@ -56,6 +58,9 @@ import {
 import { reachPercentParts } from "./profileMetrics";
 import { ensureFreshAccount } from "./loadProfileUser";
 import { ServerProgressNote } from "@renderer/features/companion/ServerProgressNote";
+import { accountAtom, accountsAtom } from "@renderer/stores/atoms";
+import { transferCandidates } from "./progressTransfer";
+import { TransferProgressDialog } from "./TransferProgressDialog";
 
 const api = window.api;
 
@@ -86,6 +91,7 @@ export function ProfileAchievements({
   statsPartial,
   onRetryStats,
   totalPlayers,
+  onProgressTransferred,
 }: {
   rows: AchievementRow[];
   isOwner: boolean;
@@ -94,8 +100,18 @@ export function ProfileAchievements({
   statsPartial?: boolean;
   onRetryStats?: () => void;
   totalPlayers: number | null;
+  onProgressTransferred?: (user: IUser) => void;
 }) {
   const { t, i18n } = useTranslation();
+  const accounts = useAtomValue(accountsAtom);
+  const selectedAccount = useAtomValue(accountAtom);
+  const [isTransferOpen, setTransferOpen] = useState(false);
+  const transferFrom = useMemo(
+    () => transferCandidates(accounts, selectedAccount),
+    [accounts, selectedAccount],
+  );
+  const canTransfer =
+    isOwner && !!onProgressTransferred && transferFrom.length > 0;
 
   const [category, setCategory] = useState<
     "all" | (typeof CATEGORY_ORDER)[number]
@@ -258,6 +274,20 @@ export function ProfileAchievements({
             }))}
             onChange={setSort}
           />
+
+          {canTransfer && (
+            <Hint content={t("achievements.transfer.hint")}>
+              <Button
+                variant="outline"
+                size="sm"
+                className="shrink-0"
+                onClick={() => setTransferOpen(true)}
+              >
+                <ArrowRightLeft />
+                {t("achievements.transfer.open")}
+              </Button>
+            </Hint>
+          )}
         </div>
 
         <div className="flex min-w-0 items-center gap-2.5">
@@ -391,6 +421,14 @@ export function ProfileAchievements({
             {t("achievements.resetFilters")}
           </button>
         </div>
+      )}
+
+      {isTransferOpen && onProgressTransferred && (
+        <TransferProgressDialog
+          candidates={transferFrom}
+          onClose={() => setTransferOpen(false)}
+          onTransferred={onProgressTransferred}
+        />
       )}
     </div>
   );

@@ -94,6 +94,34 @@ export async function refreshLittleSkinToken(
   )
 }
 
+export async function authYggdrasil(
+  server: string,
+  session: ILittleSkinSession,
+  profile?: ILittleSkinProfile
+): Promise<IAuthResponse | null> {
+  return postAuth<IAuthResponse>(
+    '/auth/yggdrasil',
+    {
+      server,
+      accessToken: session.accessToken,
+      clientToken: session.clientToken,
+      ...(profile ? { profileId: profile.id, profileName: profile.name } : {})
+    },
+    'Yggdrasil auth error'
+  )
+}
+
+export async function refreshYggdrasilToken(
+  refreshToken: string,
+  id: string
+): Promise<IRefreshTokenResponse | null> {
+  return postAuth<IRefreshTokenResponse>(
+    '/auth/yggdrasil/refresh',
+    { refreshToken, id } as IRefreshTokenRequest,
+    'Yggdrasil refresh error'
+  )
+}
+
 export async function authDiscord(code: string): Promise<IAuthResponse | null> {
   return postAuth<IAuthResponse>(
     '/auth/discord',

@@ -7,6 +7,7 @@ import { app } from "electron";
 import { ChildProcess, spawn } from "child_process";
 import path from "path";
 import { getJavaAgent, HTTP_AGENT_JVM_ARGUMENT } from "../utilities/other";
+import { getTokenAuthServer } from "../utilities/jwt";
 import { Downloader } from "../utilities/downloader";
 import fs from "fs-extra";
 import { installServer } from "../utilities/game";
@@ -159,8 +160,16 @@ const ARGFILE_PATH_ENTRY = /^[A-Za-z0-9_.+-][A-Za-z0-9_.+/-]*$/;
 const ARGFILE_MAIN_CLASS =
   /^[A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)+$/;
 const ARGFILE_AUTHLIB_AGENT_PREFIX = "-javaagent:";
+const AUTHLIB_SERVER_URL =
+  /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d{1,5})?(?:\/[A-Za-z0-9._~-]+)*$/;
 const ARGFILE_AUTHLIB_AGENT_BODY =
-  /^libraries\/[A-Za-z0-9._+-]+(?:\/[A-Za-z0-9._+-]+)*\.jar=(?:ely\.by|grubielauncher\.com|littleskin\.cn)$/i;
+  /^libraries\/[A-Za-z0-9._+-]+(?:\/[A-Za-z0-9._+-]+)*\.jar=(?:ely\.by|grubielauncher\.com|littleskin\.cn|https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d{1,5})?(?:\/[A-Za-z0-9._~-]+)*)$/i;
+
+export function serverAuthlibUrl(account: ILocalAccount): string | undefined {
+  if (account.type !== "yggdrasil") return undefined;
+  const server = getTokenAuthServer(account.accessToken);
+  return server && AUTHLIB_SERVER_URL.test(server) ? server : undefined;
+}
 
 const SERVER_LOG_LINES = 300;
 const SERVER_OUTPUT_FLUSH_MS = 200;
@@ -1111,6 +1120,15 @@ export class ServerGame {
       this.account?.type != null &&
       this.account.type !== "microsoft" &&
       this.account.type !== "plain";
+    const customAuthServer = this.account
+      ? serverAuthlibUrl(this.account)
+      : undefined;
+
+    if (this.account?.type === "yggdrasil" && !customAuthServer) {
+      throw new Error(
+        "The account's authentication server address cannot be used for a server: sign in to the account again.",
+      );
+    }
 
     let authlib: any = null;
     try {
@@ -1207,6 +1225,7 @@ export class ServerGame {
         this.account.type,
         toArgfilePath(path.join("libraries", authlibPath)),
         true,
+        customAuthServer,
       )} `;
 
       await this.downloader.downloadFiles(

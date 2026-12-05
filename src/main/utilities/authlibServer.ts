@@ -44,19 +44,28 @@ async function fetchPublicServer(url: string): Promise<AuthlibServer | null> {
   }
 }
 
-export type AuthlibAccountType = "elyby" | "discord" | "littleskin";
+export type AuthlibAccountType =
+  | "elyby"
+  | "discord"
+  | "littleskin"
+  | "yggdrasil";
 
 export async function resolveAuthlibServer(
   accountType: AuthlibAccountType,
+  customServer?: string,
 ): Promise<AuthlibServer | null> {
   const server =
     accountType === "discord"
       ? await fetchGrubieServer()
-      : await fetchPublicServer(
-          accountType === "littleskin"
-            ? LITTLESKIN_YGGDRASIL_URL
-            : ELYBY_API_URL,
-        );
+      : accountType === "yggdrasil"
+        ? customServer
+          ? await fetchPublicServer(customServer)
+          : null
+        : await fetchPublicServer(
+            accountType === "littleskin"
+              ? LITTLESKIN_YGGDRASIL_URL
+              : ELYBY_API_URL,
+          );
 
   if (!server) {
     console.warn(

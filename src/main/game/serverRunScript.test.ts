@@ -234,8 +234,22 @@ describe("isLoaderManagedJvmArgument", () => {
       "-javaagent:LIBRARIES/authlib-injector-1.2.7.Jar=Ely.By",
       "-javaagent:libraries/authlib-injector-1.2.7.jar=GrubieLauncher.COM",
       "-javaagent:libraries/authlib-injector-1.2.8.jar=littleskin.cn",
+      "-javaagent:libraries/authlib-injector-1.2.8.jar=https://skin.example.com/api/yggdrasil",
+      "-javaagent:libraries/authlib-injector-1.2.8.jar=https://auth.example.org:8443",
     ]) {
       expect(isLoaderManagedJvmArgument(token)).toBe(true);
+    }
+  });
+
+  it("refuses an auth server address that could break out of the run script", () => {
+    for (const token of [
+      "-javaagent:libraries/authlib-injector-1.2.8.jar=http://skin.example.com/api",
+      "-javaagent:libraries/authlib-injector-1.2.8.jar=https://skin.example.com/a&calc",
+      "-javaagent:libraries/authlib-injector-1.2.8.jar=https://skin.example.com/%TEMP%",
+      "-javaagent:libraries/authlib-injector-1.2.8.jar=https://localhost/api",
+      "-javaagent:libraries/authlib-injector-1.2.8.jar=https://skin.example.com/../x",
+    ]) {
+      expect(isLoaderManagedJvmArgument(token)).toBe(false);
     }
   });
 

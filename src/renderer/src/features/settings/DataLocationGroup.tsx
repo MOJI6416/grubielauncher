@@ -5,6 +5,7 @@ import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { LockedNote, SettingRow, SettingsGroup } from "./SettingsPrimitives";
 import { PathRows, PathText } from "../dataLocation/PathRows";
 import { useDataLocationChooser } from "../dataLocation/useDataLocationChooser";
+import { DriveChoices } from "../dataLocation/DriveChoices";
 import { useRedact } from "../streamer/streamerMode";
 import { useGameLock } from "./gameLock";
 
@@ -12,8 +13,17 @@ export function DataLocationGroup({ query }: { query: string }) {
   const { t } = useTranslation();
   const gameLock = useGameLock();
   const redact = useRedact();
-  const { info, checking, plan, applying, choose, apply, cancel, bytes } =
-    useDataLocationChooser();
+  const {
+    info,
+    drives,
+    checking,
+    plan,
+    applying,
+    choose,
+    apply,
+    cancel,
+    bytes,
+  } = useDataLocationChooser();
 
   const busy = checking !== null || applying || gameLock !== null;
 
@@ -71,6 +81,18 @@ export function DataLocationGroup({ query }: { query: string }) {
               )
             )}
           </div>
+          {info && !info.portable && (
+            <DriveChoices
+              drives={drives}
+              root={info.root}
+              freeBytes={info.freeBytes ?? null}
+              checking={checking}
+              disabled={busy}
+              bytes={bytes}
+              onChoose={(drive) => void choose({ drive })}
+              className="mt-1.5"
+            />
+          )}
           {gameLock && (
             <LockedNote
               reason={t("dataLocation.problems.busy")}

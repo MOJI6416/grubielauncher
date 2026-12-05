@@ -1784,7 +1784,12 @@ export class Version {
       account.type != "plain" &&
       authlib
     ) {
-      const authServer = await resolveAuthlibServer(account.type);
+      const customServer =
+        account.type === "yggdrasil" ? authData?.auth?.server : undefined;
+      const authServer = await resolveAuthlibServer(
+        account.type,
+        customServer,
+      );
       jvm.push(httpAgent);
       if (authServer)
         jvm.push(`${AUTHLIB_PREFETCHED_PROPERTY}=${authServer.prefetched}`);
@@ -1793,7 +1798,7 @@ export class Version {
           account.type,
           path.join(launcherPath, "minecraft", "libraries", authlib.path),
           false,
-          authServer?.url,
+          authServer?.url ?? customServer,
         ),
       );
     }
@@ -1923,14 +1928,16 @@ export class Version {
       gameToken = await new Backend(account.accessToken).getGameToken();
     }
     const playerName =
+      (account.type === "yggdrasil" ? activeAuthData.auth.name : undefined) ||
       sessionNickname(gameToken ?? undefined) ||
       account.nickname ||
       activeAuthData.nickname;
+    const gameUuid =
+      (account.type === "yggdrasil" ? activeAuthData.auth.uuid : undefined) ||
+      activeAuthData.uuid;
 
     game = game.map((arg) => {
       if (!this.manifest) return "";
-
-      const authData = activeAuthData;
 
       let accessToken = activeAuthData.auth.accessToken;
       if (account.type == "discord")
@@ -1947,10 +1954,10 @@ export class Version {
         .replace(/\${game_directory}/g, launchVersionPath)
         .replace(/\${assets_root}/g, path.join(this.minecraftPath, "assets"))
         .replace(/\${assets_index_name}/g, this.manifest.assetIndex.id)
-        .replace(/\${auth_uuid}/g, authData.uuid)
+        .replace(/\${auth_uuid}/g, gameUuid)
         .replace(/\${auth_access_token}/g, accessToken)
         .replace(/\${clientid}/g, "grubie-launcher")
-        .replace(/\${auth_xuid}/g, authData.uuid)
+        .replace(/\${auth_xuid}/g, gameUuid)
         .replace(/\${user_type}/g, accountType)
         .replace(/\${version_type}/g, this.manifest.type)
         .replace(/\${user_properties}/g, "{}")
@@ -1963,7 +1970,7 @@ export class Version {
           legacySessionArgument(
             account.type !== "plain",
             accessToken,
-            authData.uuid,
+            gameUuid,
           ),
         );
     });

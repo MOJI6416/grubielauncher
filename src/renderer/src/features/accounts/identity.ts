@@ -65,6 +65,17 @@ export function accountUuid(account: AccountLike): string | null {
   return typeof uuid === "string" && uuid.trim() !== "" ? uuid : null;
 }
 
+export function accountAuthServer(account: AccountLike): URL | null {
+  if (account.type !== "yggdrasil") return null;
+  const server = decodeAccountToken(account.accessToken)?.auth?.server;
+  if (typeof server !== "string" || !server.startsWith("https://")) return null;
+  try {
+    return new URL(server);
+  } catch {
+    return null;
+  }
+}
+
 export function findAccountByIdentity<T extends AccountLike>(
   accounts: T[],
   identity: string | null | undefined,

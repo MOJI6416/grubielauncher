@@ -38,7 +38,7 @@ export function getInstanceActionFlags(input: InstanceActionFlagsInput) {
 
   const showShareAction = hasVersion && !shareCode;
   const showShareManagementAction =
-    hasVersion && !!shareCode && !downloadedVersion && mayActAsOwner;
+    hasVersion && !!shareCode && !downloadedVersion;
   const showPublishActions =
     hasPublishDiff && !downloadedVersion && !!shareCode && mayActAsOwner;
   const showSyncAction = versionDiffence === "old" && !!downloadedVersion;
@@ -51,8 +51,8 @@ export function getInstanceActionFlags(input: InstanceActionFlagsInput) {
     showServerManagerAction;
   const canFetchServerCore =
     isInternetOnline && (!loaderRequiresBackend(loaderName) || isNetwork);
-  const canRenameVersion = hasVersion && (mayActAsOwner || !!downloadedVersion);
-  const canEditLogo = hasVersion && !downloadedVersion && mayActAsOwner;
+  const canRenameVersion = hasVersion;
+  const canEditLogo = hasVersion && !downloadedVersion;
 
   return {
     showShareAction,

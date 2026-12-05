@@ -46,7 +46,6 @@ import { cn } from "@/lib/utils";
 import {
   internetAtom,
   isDownloadedVersionAtom,
-  isOwnerVersionAtom,
   selectedVersionAtom,
 } from "@renderer/stores/atoms";
 import type { ModrinthServer } from "@/types/ModrinthServers";
@@ -114,7 +113,6 @@ export function ServersPanel({
   const { t } = useTranslation();
   const redact = useRedact();
   const isDownloadedVersion = useAtomValue(isDownloadedVersionAtom);
-  const isOwnerVersion = useAtomValue(isOwnerVersionAtom);
   const selectedVersion = useAtomValue(selectedVersionAtom);
   const isInternetOnline = useAtomValue(internetAtom);
   const friendsByServer = useFriendsByServer();
@@ -136,7 +134,7 @@ export function ServersPanel({
   statusesRef.current = statuses;
   const listRef = useRef<HTMLDivElement | null>(null);
 
-  const readOnly = !isAdding && (isDownloadedVersion || !isOwnerVersion);
+  const readOnly = !isAdding && isDownloadedVersion;
   const canQuickConnect = selectedVersion?.isQuickPlayMultiplayer === true;
   const instanceVersion = selectedVersion?.version.version.id;
   const fitInstance = useMemo(

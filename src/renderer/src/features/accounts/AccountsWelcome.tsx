@@ -34,13 +34,15 @@ function FeatureCell({
   provider: AccountType;
   column: Column;
 }) {
+  const { t } = useTranslation();
   const caps = providerCapabilities(provider);
 
   if (column === "skins" && caps.skins === "external") {
+    const site = SKIN_SITES[provider] ?? t("accounts.yggdrasilSkinSite");
     return (
-      <Hint content={SKIN_SITES[provider]} variant="text" truncatedOnly>
+      <Hint content={site} variant="text" truncatedOnly>
         <span className="truncate text-center text-xs text-muted-foreground">
-          {SKIN_SITES[provider]}
+          {site}
         </span>
       </Hint>
     );

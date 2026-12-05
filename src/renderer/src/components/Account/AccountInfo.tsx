@@ -280,6 +280,7 @@ export default function AccountInfo({
                 statsPartial={isWorldStatsPartial}
                 onRetryStats={() => void worldStats.refetch()}
                 totalPlayers={reach.data?.totalUsers ?? null}
+                onProgressTransferred={isOwnerLocal ? onUserSynced : undefined}
               />
             ) : visibleSection === "leaderboard" ? (
               <ProfileLeaderboard

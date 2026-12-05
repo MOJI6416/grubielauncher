@@ -49,6 +49,7 @@ const accountTypes: AccountType[] = [
   "elyby",
   "discord",
   "littleskin",
+  "yggdrasil",
 ];
 const persistedAccountKeys = new Set([
   "nickname",

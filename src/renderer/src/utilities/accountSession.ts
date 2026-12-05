@@ -159,6 +159,10 @@ async function refreshAccountToken(
     return await api.auth.littleskinRefresh(refreshToken, authData.sub);
   }
 
+  if (account.type === "yggdrasil") {
+    return await api.auth.yggdrasilRefresh(refreshToken, authData.sub);
+  }
+
   return null;
 }
 
@@ -293,4 +297,47 @@ export async function ensureAccountSession(
     accounts: nextAccounts,
     refreshed: true,
   };
+}
+
+export async function ensureOtherAccountToken(params: {
+  account: ILocalAccount;
+  accounts: ILocalAccount[];
+  selectedAccount: ILocalAccount | null;
+  setAccounts: (accounts: ILocalAccount[]) => void;
+}): Promise<string | null> {
+  const { account } = params;
+  const authData = decodeAuthData(account.accessToken);
+  if (!account.accessToken || !authData) return null;
+  if (
+    account.type === "plain" ||
+    !authData.auth ||
+    !isJwtExpiringSoon(authData)
+  ) {
+    return account.accessToken;
+  }
+
+  let refreshed: Awaited<ReturnType<typeof refreshAccountToken>>;
+  try {
+    refreshed = await refreshAccountToken(account, authData);
+  } catch {
+    return null;
+  }
+  if (!refreshed?.accessToken) return null;
+
+  const nextAccount = withSessionNickname({
+    ...account,
+    accessToken: refreshed.accessToken,
+    refreshToken: refreshed.refreshToken || account.refreshToken,
+  });
+  const nextAccounts = params.accounts.map((entry) =>
+    isSameSessionAccount(entry, account, authData.sub) ? nextAccount : entry,
+  );
+
+  params.setAccounts(nextAccounts);
+  await api.accounts.save(
+    nextAccounts,
+    params.selectedAccount ? accountIdentity(params.selectedAccount) : null,
+  );
+
+  return nextAccount.accessToken ?? null;
 }

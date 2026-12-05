@@ -5,7 +5,8 @@ import {
   refreshDiscordToken,
   refreshElyByToken,
   refreshLittleSkinToken,
-  refreshMicrosoftToken
+  refreshMicrosoftToken,
+  refreshYggdrasilToken
 } from '../services/Auth'
 import { mutateAccountsConfig, readAccountsConfig } from './accounts'
 import { withSessionNickname } from '@/shared/sessionNickname'
@@ -35,6 +36,17 @@ export function getTokenSubject(token?: string) {
 
   try {
     return jwtDecode<IAuth>(token).sub || null
+  } catch {
+    return null
+  }
+}
+
+export function getTokenAuthServer(token?: string): string | null {
+  if (!token) return null
+
+  try {
+    const server = jwtDecode<IAuth>(token).auth?.server
+    return typeof server === 'string' && server ? server : null
   } catch {
     return null
   }
@@ -122,6 +134,8 @@ async function refreshForSubject(
       refreshResult = await refreshElyByToken(refreshToken, sub)
     } else if (account.type === 'littleskin') {
       refreshResult = await refreshLittleSkinToken(refreshToken, sub)
+    } else if (account.type === 'yggdrasil') {
+      refreshResult = await refreshYggdrasilToken(refreshToken, sub)
     } else if (account.type === 'discord') {
       refreshResult = await refreshDiscordToken(refreshToken, sub)
     } else {

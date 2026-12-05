@@ -4,6 +4,7 @@ import type {
   ILittleSkinProfile,
   ILittleSkinSession,
   IOAuthCancelled,
+  IYggdrasilServer,
   LittleSkinSignInResult
 } from '@/types/Auth'
 import {
@@ -13,8 +14,10 @@ import {
   authMicrosoft,
   refreshDiscordToken,
   refreshElyByToken,
+  authYggdrasil,
   refreshLittleSkinToken,
-  refreshMicrosoftToken
+  refreshMicrosoftToken,
+  refreshYggdrasilToken
 } from '../services/Auth'
 import {
   authenticateLittleSkin,
@@ -26,6 +29,12 @@ import {
   waitForLittleSkinAuthorization,
   type LittleSkinDeviceAuthorization
 } from '../services/LittleSkin'
+import {
+  authenticateYggdrasil,
+  normalizeServerRoot,
+  resolveYggdrasilServer,
+  YGGDRASIL_NO_PROFILES
+} from '../services/Yggdrasil'
 import { LITTLESKIN_OAUTH_CLIENT_ID } from '@/shared/config'
 import {
   OAuthCancelledError,
@@ -70,6 +79,12 @@ function readLittleSkinProfile(value: unknown): ILittleSkinProfile {
     throw new Error('Invalid LittleSkin profile')
   }
   return { id, name }
+}
+
+function readServerRoot(value: unknown): string {
+  const root = isBoundedString(value, 512) ? normalizeServerRoot(value) : null
+  if (!root) throw new Error('Invalid authentication server')
+  return root
 }
 
 export function registerAuthIpc() {
@@ -197,6 +212,61 @@ export function registerAuthIpc() {
     if (typeof id !== 'string' || !id) throw new Error('Invalid id')
     const auth = await refreshLittleSkinToken(refreshToken, id)
     return auth
+  })
+
+  register('auth:yggdrasil:resolve', async (_, address: unknown): Promise<IYggdrasilServer> => {
+    if (!isBoundedString(address, 2048)) throw new Error('Invalid address')
+    return resolveYggdrasilServer(address)
+  })
+
+  register(
+    'auth:yggdrasil',
+    async (
+      _,
+      server: unknown,
+      login: string,
+      password: string
+    ): Promise<LittleSkinSignInResult> => {
+      const root = readServerRoot(server)
+      if (!isBoundedString(login, 256)) throw new Error('Invalid login')
+      if (!isBoundedString(password, 1024)) throw new Error('Invalid password')
+
+      const result = await authenticateYggdrasil(root, login.trim(), password)
+      const profile =
+        result.selectedProfile ?? (result.profiles.length === 1 ? result.profiles[0] : null)
+
+      if (!profile) {
+        if (result.profiles.length === 0) throw new Error(YGGDRASIL_NO_PROFILES)
+        return { status: 'chooseProfile', session: result.session, profiles: result.profiles }
+      }
+
+      const auth = await authYggdrasil(
+        root,
+        result.session,
+        result.selectedProfile ? undefined : profile
+      )
+      if (!auth) throw new Error('Empty auth response')
+      return { status: 'signedIn', auth }
+    }
+  )
+
+  register(
+    'auth:yggdrasil:profile',
+    async (_, server: unknown, session: unknown, profile: unknown) => {
+      const auth = await authYggdrasil(
+        readServerRoot(server),
+        readLittleSkinSession(session),
+        readLittleSkinProfile(profile)
+      )
+      if (!auth) throw new Error('Empty auth response')
+      return auth
+    }
+  )
+
+  register('auth:yggdrasil:refresh', async (_, refreshToken: string, id: string) => {
+    if (typeof refreshToken !== 'string' || !refreshToken) throw new Error('Invalid refreshToken')
+    if (typeof id !== 'string' || !id) throw new Error('Invalid id')
+    return refreshYggdrasilToken(refreshToken, id)
   })
 
   register('auth:discord', async (_, code: string) => {

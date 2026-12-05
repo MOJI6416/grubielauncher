@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  isOwnInstance,
   isOwner,
   parseVersionOwner,
   sanitizeExtraFileSegments,
@@ -70,6 +71,27 @@ describe("version pure helpers", () => {
     });
 
     expect(parseVersionOwner()).toBeNull();
+  });
+
+  it("treats every instance made on this computer as the player's own, whichever account made it", () => {
+    const steve = { type: "microsoft", nickname: "Steve", id: "user-b" } as any;
+
+    expect(
+      isOwnInstance({ owner: "elyby_Alex", ownerId: "user-a" }, steve),
+    ).toBe(true);
+    expect(isOwnInstance({ owner: "elyby_Alex" }, null)).toBe(true);
+    expect(
+      isOwnInstance(
+        { downloadedVersion: true, owner: "discord_Author", ownerId: "user-c" },
+        steve,
+      ),
+    ).toBe(false);
+    expect(
+      isOwnInstance(
+        { downloadedVersion: true, owner: "microsoft_Steve", ownerId: "user-b" },
+        steve,
+      ),
+    ).toBe(true);
   });
 
 });

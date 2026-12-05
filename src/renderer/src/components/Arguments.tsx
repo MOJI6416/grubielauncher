@@ -16,7 +16,6 @@ import { IArguments } from "@/types/IArguments";
 import { useAtom } from "jotai";
 import {
   isDownloadedVersionAtom,
-  isOwnerVersionAtom,
   settingsAtom,
 } from "@renderer/stores/atoms";
 import {
@@ -544,7 +543,6 @@ export function Arguments({
   const [activeTab, setActiveTab] = useState<ArgKind>("jvm");
   const [rawMode, setRawMode] = useState(false);
   const [isDownloadedVersion] = useAtom(isDownloadedVersionAtom);
-  const [isOwnerVersion] = useAtom(isOwnerVersionAtom);
   const [globalSettings] = useAtom(settingsAtom);
 
   const settings = instanceSettings ?? globalSettings;
@@ -552,7 +550,7 @@ export function Arguments({
     settings.xmx !== globalSettings.xmx ||
     settings.optimizedJvm !== globalSettings.optimizedJvm;
 
-  const canEdit = !isDownloadedVersion && isOwnerVersion;
+  const canEdit = !isDownloadedVersion;
 
   const value = embedded ? readArguments(runArguments) : buffer;
   const commit = embedded ? setArguments : setBuffer;

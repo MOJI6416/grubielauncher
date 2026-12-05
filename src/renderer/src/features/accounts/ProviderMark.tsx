@@ -1,4 +1,4 @@
-import { WifiOff } from "lucide-react";
+import { Server, WifiOff } from "lucide-react";
 import type { AccountType } from "@/types/Account";
 import type { TFunction } from "i18next";
 import { cn } from "@/lib/utils";
@@ -43,6 +43,8 @@ export function ProviderIcon({
     );
   }
 
+  if (type === "yggdrasil") return <Server size={size} className={className} />;
+
   return <WifiOff size={size} className={className} />;
 }
 
@@ -51,6 +53,7 @@ export function providerName(type: AccountType, t: TFunction): string {
   if (type === "elyby") return t("accounts.elyby");
   if (type === "discord") return t("accounts.discord");
   if (type === "littleskin") return t("accounts.littleskin");
+  if (type === "yggdrasil") return t("accounts.yggdrasil");
 
   return t("accounts.offline");
 }

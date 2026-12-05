@@ -13,6 +13,7 @@ import {
   wasMovedAcrossDrives,
 } from "../windows/dataLocationWindow";
 import { getFreeBytes } from "../utilities/diskSpace";
+import { listLocalDrives } from "../utilities/localDrives";
 import { HIDDEN_START_FLAG } from "../utilities/launchAtLogin";
 import { gameRuntime } from "../utilities/runtime";
 import { hasRunningServers } from "../game/Server";
@@ -22,6 +23,7 @@ import type {
   DataLocationApplyResult,
   DataLocationInfo,
   DataLocationPlan,
+  LocalDrive,
 } from "@/types/DataLocation";
 
 interface DataLocationChoice {
@@ -93,6 +95,21 @@ export function registerDataLocationIpc() {
       if (!chosen) return null;
 
       pendingChoice = { chosen, exact: false };
+      return plan(pendingChoice);
+    },
+  );
+
+  handleSafe<LocalDrive[]>("dataLocation:drives", [], async () =>
+    isPortable() ? [] : listLocalDrives(),
+  );
+
+  handleSafe<DataLocationPlan | null, [string]>(
+    "dataLocation:planDrive",
+    null,
+    [check.pattern(/^[A-Za-z]:\\$/, 3)],
+    async (_event, root) => {
+      if (isPortable()) return null;
+      pendingChoice = { chosen: root, exact: false };
       return plan(pendingChoice);
     },
   );
