@@ -348,120 +348,124 @@ export function ConfigTextEditor({
 
   return (
     <div ref={frameRef} className="relative min-h-0 flex-1 overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 border-r border-border/60 bg-surface-1/60 font-mono text-xs"
-        style={{ width: gutterWidth }}
-      />
-
-      <pre
-        aria-hidden={!isReadOnly}
-        ref={highlightRef}
-        tabIndex={isReadOnly ? 0 : undefined}
-        className={cn(
-          "absolute inset-0 [scrollbar-gutter:stable] py-3 pr-3 font-mono text-xs leading-5 whitespace-pre-wrap break-words",
-          isReadOnly
-            ? "overflow-y-auto select-text"
-            : "pointer-events-none overflow-hidden select-none",
-        )}
-        style={{ paddingLeft: textInset }}
-      >
-        {lines.map((segments, index) => (
-          <div
-            key={index}
-            data-line={index}
-            className={cn(
-              "relative min-h-5",
-              index === issueLine
-                ? "bg-destructive/12"
-                : isFocused && !isReadOnly && index === caretLine
-                  ? "bg-surface-2/50"
-                  : undefined,
-            )}
-          >
-            <span
-              className={cn(
-                "absolute top-0 pr-2 text-right tabular-nums select-none",
-                index === issueLine
-                  ? "text-destructive"
-                  : isFocused && index === caretLine
-                    ? "text-muted-foreground"
-                    : "text-faint/70",
-              )}
-              style={{
-                right: `calc(100% + ${TEXT_GAP_PX}px)`,
-                width: gutterWidth,
-              }}
-            >
-              {index + 1}
-            </span>
-            {segments.map((segment, position) =>
-              segment.caret ? (
-                <span key={position} ref={caretMarkRef} />
-              ) : (
-                <span
-                  key={position}
-                  data-active={segment.tone === "active" ? true : undefined}
-                  className={cn(
-                    TOKEN_CLASS[segment.kind],
-                    segment.tone && TONE_CLASS[segment.tone],
-                  )}
-                >
-                  {segment.text}
-                </span>
-              ),
-            )}
-          </div>
-        ))}
-      </pre>
-
-      {!isReadOnly && (
-        <textarea
-          ref={editorRef}
-          spellCheck={false}
-          value={content}
-          disabled={disabled}
-          aria-label={t("configs.editorLabel")}
-          onFocus={() => setIsFocused(true)}
-          onScroll={(event) => {
-            const node = highlightRef.current;
-            if (!node) return;
-            node.scrollTop = event.currentTarget.scrollTop;
-            node.scrollLeft = event.currentTarget.scrollLeft;
-            setSuggestion(null);
-          }}
-          onKeyDown={onKeyDown}
-          onBlur={() => {
-            setIsFocused(false);
-            setSuggestion(null);
-          }}
-          onSelect={(event) => updateCaret(event.currentTarget.selectionStart)}
-          onChange={(event) => {
-            const value = event.target.value;
-            const position = event.target.selectionStart ?? value.length;
-
-            onChange(value);
-            if (isPatchingRef.current) return;
-
-            updateCaret(position);
-
-            const result = completionsFor(value, position, language);
-            setActiveItem(0);
-            setSuggestion(result.items.length ? result : null);
-          }}
-          className="absolute inset-0 size-full resize-none bg-transparent [scrollbar-gutter:stable] py-3 pr-3 font-mono text-xs leading-5 whitespace-pre-wrap break-words text-transparent caret-foreground outline-none disabled:opacity-60"
-          style={{ paddingLeft: textInset }}
+      <div className="absolute inset-0 font-mono text-xs">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 border-r border-border/60 bg-surface-1/60"
+          style={{ width: gutterWidth }}
         />
-      )}
+
+        <pre
+          aria-hidden={!isReadOnly}
+          ref={highlightRef}
+          tabIndex={isReadOnly ? 0 : undefined}
+          className={cn(
+            "absolute inset-0 [scrollbar-gutter:stable] py-3 pr-3 leading-5 whitespace-pre-wrap break-words",
+            isReadOnly
+              ? "overflow-y-auto select-text"
+              : "pointer-events-none overflow-hidden select-none",
+          )}
+          style={{ paddingLeft: textInset }}
+        >
+          {lines.map((segments, index) => (
+            <div
+              key={index}
+              data-line={index}
+              className={cn(
+                "relative min-h-5",
+                index === issueLine
+                  ? "bg-destructive/12"
+                  : isFocused && !isReadOnly && index === caretLine
+                    ? "bg-surface-2/50"
+                    : undefined,
+              )}
+            >
+              <span
+                className={cn(
+                  "absolute top-0 pr-2 text-right font-sans tabular-nums select-none",
+                  index === issueLine
+                    ? "text-destructive"
+                    : isFocused && index === caretLine
+                      ? "text-muted-foreground"
+                      : "text-faint/70",
+                )}
+                style={{
+                  right: `calc(100% + ${TEXT_GAP_PX}px)`,
+                  width: gutterWidth,
+                }}
+              >
+                {index + 1}
+              </span>
+              {segments.map((segment, position) =>
+                segment.caret ? (
+                  <span key={position} ref={caretMarkRef} />
+                ) : (
+                  <span
+                    key={position}
+                    data-active={segment.tone === "active" ? true : undefined}
+                    className={cn(
+                      TOKEN_CLASS[segment.kind],
+                      segment.tone && TONE_CLASS[segment.tone],
+                    )}
+                  >
+                    {segment.text}
+                  </span>
+                ),
+              )}
+            </div>
+          ))}
+        </pre>
+
+        {!isReadOnly && (
+          <textarea
+            ref={editorRef}
+            spellCheck={false}
+            value={content}
+            disabled={disabled}
+            aria-label={t("configs.editorLabel")}
+            onFocus={() => setIsFocused(true)}
+            onScroll={(event) => {
+              const node = highlightRef.current;
+              if (!node) return;
+              node.scrollTop = event.currentTarget.scrollTop;
+              node.scrollLeft = event.currentTarget.scrollLeft;
+              setSuggestion(null);
+            }}
+            onKeyDown={onKeyDown}
+            onBlur={() => {
+              setIsFocused(false);
+              setSuggestion(null);
+            }}
+            onSelect={(event) =>
+              updateCaret(event.currentTarget.selectionStart)
+            }
+            onChange={(event) => {
+              const value = event.target.value;
+              const position = event.target.selectionStart ?? value.length;
+
+              onChange(value);
+              if (isPatchingRef.current) return;
+
+              updateCaret(position);
+
+              const result = completionsFor(value, position, language);
+              setActiveItem(0);
+              setSuggestion(result.items.length ? result : null);
+            }}
+            className="absolute inset-0 size-full resize-none bg-transparent [scrollbar-gutter:stable] py-3 pr-3 leading-5 whitespace-pre-wrap break-words text-transparent caret-foreground outline-none disabled:opacity-60"
+            style={{ paddingLeft: textInset }}
+          />
+        )}
+      </div>
 
       {isFindOpen && (
-        <div className="absolute top-2 right-3 z-20 flex items-center gap-1 rounded-lg border border-border bg-popover p-1 shadow-lg">
+        <div className="absolute top-2 right-3 z-20 flex items-center gap-1 rounded-xl p-1 surface-glass">
           <Input
             ref={findInputRef}
             value={findQuery}
             placeholder={t("configs.findPlaceholder")}
             aria-label={t("configs.findPlaceholder")}
-            className="h-7 w-48 text-xs"
+            className="h-8 w-48 text-body"
             onChange={(event) => {
               setFindQuery(event.target.value);
               setFindIndex(0);
@@ -479,8 +483,10 @@ export function ConfigTextEditor({
           />
           <span
             className={cn(
-              "min-w-14 px-1 text-center font-mono text-3xs tabular-nums",
-              findQuery && !ranges.length ? "text-destructive" : "text-faint",
+              "min-w-14 px-1 text-center text-xs whitespace-nowrap tabular-nums",
+              findQuery && !ranges.length
+                ? "text-destructive"
+                : "text-muted-foreground",
             )}
           >
             {findQuery
@@ -493,35 +499,32 @@ export function ConfigTextEditor({
             <Button
               size="icon-sm"
               variant="ghost"
-              className="size-7"
               disabled={!ranges.length}
               aria-label={t("configs.findPrevious")}
               onClick={() => stepFind(-1)}
             >
-              <ChevronUp className="size-3.5" />
+              <ChevronUp />
             </Button>
           </Hint>
           <Hint content={ranges.length ? t("configs.findNext") : undefined}>
             <Button
               size="icon-sm"
               variant="ghost"
-              className="size-7"
               disabled={!ranges.length}
               aria-label={t("configs.findNext")}
               onClick={() => stepFind(1)}
             >
-              <ChevronDown className="size-3.5" />
+              <ChevronDown />
             </Button>
           </Hint>
           <Hint content={t("common.close")}>
             <Button
               size="icon-sm"
               variant="ghost"
-              className="size-7"
               aria-label={t("common.close")}
               onClick={closeFind}
             >
-              <X className="size-3.5" />
+              <X />
             </Button>
           </Hint>
         </div>
@@ -530,7 +533,7 @@ export function ConfigTextEditor({
       {suggestion && popupAt && (
         <div
           style={{ left: popupAt.x, top: popupAt.y, width: POPUP_WIDTH }}
-          className="absolute z-10 overflow-hidden rounded-lg border border-border bg-popover py-1 shadow-lg"
+          className="absolute z-10 overflow-hidden rounded-xl p-1 surface-glass"
         >
           {suggestion.items.map((item, index) => (
             <button
@@ -542,21 +545,21 @@ export function ConfigTextEditor({
               }}
               onMouseEnter={() => setActiveItem(index)}
               className={cn(
-                "flex h-6 w-full items-center gap-2 px-2 text-left font-mono text-2xs",
-                index === activeItem && "bg-surface-3",
+                "flex h-6 w-full items-center gap-2 rounded-md px-2 text-left text-xs",
+                index === activeItem && "bg-float-hover",
               )}
             >
               <Hint content={item.label} variant="text" truncatedOnly>
                 <span
                   className={cn(
-                    "min-w-0 flex-1 truncate",
+                    "min-w-0 flex-1 truncate font-mono",
                     KIND_MARK[item.kind],
                   )}
                 >
                   {item.label}
                 </span>
               </Hint>
-              <span className="shrink-0 text-3xs text-faint">
+              <span className="shrink-0 text-xs text-faint">
                 {t(`configs.completion.${item.kind}`)}
               </span>
             </button>

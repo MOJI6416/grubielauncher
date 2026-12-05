@@ -1258,11 +1258,8 @@
     "name": "Nazwa",
     "address": "Adres",
     "resources": "Paczki zasobów",
-    "add": "Dodaj",
     "noServers": "Brak serwerów",
-    "quickConnect": "Szybkie łączenie",
-    "quickConnectOn": "przy starcie",
-    "quickConnectOff": "wył.",
+    "quickConnect": "Dołączaj przy starcie",
     "added": "Dodano serwer",
     "deleted": "Usunięto serwer",
     "adding": "Nowy serwer",
@@ -1276,17 +1273,17 @@
     "statusOnline": "Online",
     "statusOffline": "Offline",
     "ms": "ms",
-    "noServersHint": "Dodane tutaj serwery pojawią się na liście serwerów w grze dla tej instancji.",
-    "join": "Graj tutaj",
+    "noServersHint": "Pojawią się na liście serwerów w grze",
+    "join": "Dołącz",
     "checking": "Sprawdzanie serwera",
     "recheck": "Sprawdź ponownie",
     "checkedAt": "Sprawdzono o {{time}}",
     "pingError": {
-      "timeout": "Serwer nie odpowiedział na czas — może być wyłączony albo port jest zamknięty.",
-      "refused": "Odmowa połączenia: na tym porcie nic nie nasłuchuje.",
-      "dns": "Nie udało się rozpoznać adresu. Sprawdź pisownię hosta.",
-      "badResponse": "Serwer odpowiedział czymś, czego ten launcher nie rozumie.",
-      "unknown": "Serwer nie odpowiedział przy ostatnim sprawdzeniu."
+      "timeout": "Serwer nie odpowiedział: jest wyłączony lub port jest zamknięty",
+      "refused": "Połączenie odrzucone: na tym porcie nie ma serwera",
+      "dns": "Nie znaleziono adresu — sprawdź, czy nie ma literówki",
+      "badResponse": "Nie rozpoznano odpowiedzi serwera",
+      "unknown": "Serwer nie odpowiedział na sprawdzenie"
     },
     "players": "Gracze",
     "playersOnline": "Gracze online",
@@ -1295,21 +1292,20 @@
     "modded": "Z modami",
     "unsignedChat": "Czat nie jest podpisany",
     "onlineOf": "{{online}} z {{total}} online",
-    "selectHint": "Wybierz serwer, aby zobaczyć szczegóły.",
+    "selectHint": "Wybierz serwer",
     "incompatible": "Serwer działa na {{server}}, instancja na {{instance}}.",
     "incompatibleShort": "Wersja inna niż w instancji",
     "nameRequired": "Nadaj serwerowi nazwę",
     "nameTooLong": "Nie dłużej niż {{max}} znaków",
-    "nameUnsupported": "Lista serwerów Minecrafta nie zachowa tych znaków: {{characters}}",
-    "duplicateName": "Serwer o tej nazwie jest już na liście",
+    "nameUnsupported": "Gra nie zachowa tych znaków: {{characters}}",
+    "duplicateName": "Ta nazwa już istnieje",
     "duplicateAddress": "Ten adres jest już na liście",
-    "addressHint": "host lub host:port, domyślnie port 25565",
     "addressProblem": {
       "spaces": "Adres nie może zawierać spacji",
       "port": "Port musi być liczbą od 1 do 65535",
       "host": "Host zawiera niedozwolone znaki"
     },
-    "test": "Sprawdź połączenie",
+    "test": "Sprawdź",
     "testFailed": "Serwer nie odpowiedział",
     "sort": {
       "manual": "Kolejność w grze",
@@ -1317,7 +1313,7 @@
       "players": "Według graczy",
       "ping": "Według opóźnienia"
     },
-    "import": "Importuj",
+    "import": "Z innych instancji",
     "importTitle": "Serwery z innych instancji",
     "importEmpty": "Inne instancje nie mają serwerów, których brakuje w tej.",
     "importAction": "Importuj",
@@ -1344,15 +1340,12 @@
       },
       "emptyTitle": "Nie znaleziono serwerów",
       "emptyHint": "Zmień wyszukiwanie lub wyczyść filtry.",
-      "compatibleEmptyHint": "Obecnie żaden serwer nie pasuje do {{version}}. Przejrzyj wszystkie serwery: dla każdego z nich można utworzyć instancję.",
-      "showAll": "Pokaż wszystkie serwery",
+      "compatibleEmptyHint": "Brak dla {{version}} — dla innego serwera można utworzyć instancję",
       "failedTitle": "Modrinth nie odpowiedział",
-      "pickHint": "Wybierz serwer, aby zobaczyć szczegóły.",
       "modpack": "Modpack",
       "vanilla": "Bez modów",
       "packOf": "Modpack serwera",
       "online": "Online",
-      "ping": "Ping",
       "pingOffline": "Brak odpowiedzi",
       "plays": "Gry w 2 tygodnie",
       "follows": "Obserwujący",
@@ -1360,8 +1353,8 @@
       "languages": "Języki",
       "openModrinth": "Otwórz na Modrinth",
       "fit": {
-        "packVersion": "Serwer używa innej wersji modpacka. Zaktualizuj go w zakładce „Modpack”.",
-        "otherVersion": "Serwer nie obsługuje {{version}}. Wymaga {{versions}}.",
+        "packVersion": "Inna wersja modpacka — zaktualizuj go w zakładce „Modpack”",
+        "otherVersion": "Serwer nie obsługuje {{version}}, wymaga {{versions}}",
         "needsPack": "Do dołączenia potrzebny jest modpack „{{title}}”."
       },
       "fitShort": {
@@ -1437,13 +1430,14 @@
         "technical": "Techniczne"
       },
       "sourceLabel": "Gdzie szukać serwerów",
-      "failedHintSource": "Katalog serwerów Modrinth teraz nie odpowiada — spróbuj ponownie za minutę."
+      "failedHintSource": "Spróbuj ponownie za minutę",
+      "typeLabel": "Typ serwerów"
     },
-    "createShortcut": "Skrót na pulpicie",
     "statusNotFound": "Nie znaleziono",
-    "readOnlyHint": "Tylko podgląd: listą serwerów tej instancji zarządza jej autor.",
+    "readOnlyHint": "Listą zarządza autor instancji",
     "importNothing": "Nie ma czego importować",
-    "importPick": "Zaznacz serwery, które chcesz dodać"
+    "importPick": "Zaznacz serwery, które chcesz dodać",
+    "addWays": "Inne sposoby"
   },
   "voice": {
     "title": "Czat głosowy",
@@ -5714,24 +5708,23 @@
     }
   },
   "configs": {
-    "emptyTitle": "Brak plików konfiguracji",
-    "emptyHint": "Ta instancja nie ma jeszcze folderu config — pojawi się po pierwszym uruchomieniu z modami.",
-    "runToCreate": "Uruchom grę, aby utworzyć konfiguracje",
-    "pickFile": "Wybierz plik po lewej, aby go edytować",
+    "emptyTitle": "Brak konfiguracji",
+    "emptyHint": "Pojawią się po pierwszym uruchomieniu gry",
+    "runToCreate": "Uruchom grę",
+    "pickFile": "Wybierz plik",
     "saved": "Zapisano plik",
-    "savedOverExternal": "Plik zmienił się na dysku od czasu otwarcia — tamta zawartość jest teraz najnowszym wpisem w „Kopie pliku”.",
+    "savedOverExternal": "Wersja z dysku jest w „Kopiach pliku”",
     "saveFailed": "Nie udało się zapisać pliku",
-    "saveFailedHint": "Plik nie został zapisany. Zmiany nadal są w edytorze — zamknij grę lub edytor, który trzyma plik, i ponownie naciśnij „Zapisz”.",
-    "backupFailedHint": "Nie udało się utworzyć kopii obecnego pliku, więc nic nie nadpisano. Zmiany nadal są w edytorze.",
+    "saveFailedHint": "Zmiany nadal są w edytorze. Zamknij grę lub program z tym plikiem i zapisz ponownie.",
+    "backupFailedHint": "Nie udało się zrobić kopii, plik się nie zmienił. Zmiany nadal są w edytorze.",
     "readFailed": "Nie udało się odczytać pliku",
-    "readFailedHint": "Nie udało się odczytać pliku z dysku. Zamknij grę lub edytor, który go trzyma, i spróbuj ponownie.",
-    "tooLarge": "Plik jest za duży, aby go tu edytować",
-    "saveFile": "Zapisz plik",
+    "readFailedHint": "Zamknij grę lub program z tym plikiem i spróbuj ponownie",
+    "tooLarge": "Plik jest za duży dla edytora",
     "unsaved": "Niezapisane zmiany",
-    "unsavedHint": "Zmiany w pliku konfiguracji nie są zapisane. Przepadną, jeśli wyjdziesz.",
+    "unsavedHint": "Zmiany w konfiguracji nie są zapisane i przepadną",
     "backupBaseline": "Oryginalny plik",
     "backupPrevious": "Poprzednia kopia",
-    "backupRestored": "Kopia wczytana do edytora — zapisz, aby ją zastosować",
+    "backupRestored": "Kopia wczytana — zapisz plik",
     "backupMissing": "Pliku zapisanej kopii już nie ma",
     "completion": {
       "literal": "wartość",
@@ -5739,7 +5732,6 @@
       "keyword": "słowo kluczowe"
     },
     "notFound": "Żaden plik nie pasuje do wyszukiwania",
-    "clearSearch": "Wyczyść wyszukiwanie",
     "otherGroup": "Inne pliki",
     "editorLabel": "Tekst pliku konfiguracji",
     "findPlaceholder": "Znajdź w pliku",
@@ -5747,7 +5739,6 @@
     "findPrevious": "Poprzednie (Shift+Enter)",
     "findNext": "Następne (Enter)",
     "findHint": "Znajdź w pliku ({{mod}}+F)",
-    "backupsHint": "Kliknij kopię, aby przed przywróceniem porównać ją z obecnym plikiem.",
     "showInFolder": "Pokaż w folderze",
     "discard": "Odrzuć",
     "modeLabel": "Widok edytora",
@@ -5772,7 +5763,7 @@
     "groupOff": "Pokaż jako płaską listę",
     "contentSearch": {
       "placeholder": "Szukaj we wszystkich plikach",
-      "hint": "Wpisz co najmniej 2 znaki, na przykład nazwę opcji",
+      "hint": "Wpisz co najmniej 2 znaki",
       "none": "Nic nie znaleziono",
       "more_one": "i jeszcze {{count}}",
       "more_few": "i jeszcze {{count}}",
@@ -5784,27 +5775,27 @@
       "on": "Przetłumacz komentarze",
       "off": "Wyłącz tłumaczenie komentarzy",
       "progress": "Tłumaczenie komentarzy… {{done}}/{{total}}",
-      "noComments": "Ten plik nie ma komentarzy do przetłumaczenia",
+      "noComments": "W pliku nie ma komentarzy",
       "banner": "Komentarze przetłumaczone · plik pozostaje bez zmian",
       "showOriginal": "Pokaż oryginał",
       "failed": "Nie udało się przetłumaczyć komentarzy",
       "partial": "Część komentarzy nie jest przetłumaczona"
     },
     "translateFailed": "Nie udało się przetłumaczyć komentarzy",
-    "translateFailedHint": "Usługa tłumaczenia nie odpowiedziała. Sprawdź połączenie i spróbuj ponownie.",
+    "translateFailedHint": "Usługa tłumaczenia nie odpowiedziała — sprawdź połączenie",
     "translatePartial": "Części komentarzy nie udało się przetłumaczyć",
     "reset": {
       "action": "Przywróć domyślny",
-      "undoHint": "Kopia pliku została zachowana. Mod utworzy go ponownie przy następnym uruchomieniu gry."
+      "undoHint": "Mod utworzy go ponownie przy uruchomieniu gry"
     },
-    "resetDone": "Usunięto plik — mod utworzy go ponownie przy uruchomieniu",
+    "resetDone": "Plik zresetowany",
     "resetFailed": "Nie udało się zresetować pliku",
-    "resetFailedHint": "Nie udało się usunąć pliku. Zamknij grę lub edytor, który go trzyma, i spróbuj ponownie.",
-    "restoredFile": "Przywrócono plik z historii",
+    "resetFailedHint": "Zamknij grę lub program z tym plikiem i spróbuj ponownie",
+    "restoredFile": "Plik przywrócony",
     "missing": {
       "title": "Pliku już nie ma",
-      "hint": "Mod utworzy go ponownie przy następnym uruchomieniu gry. Aby odzyskać stare ustawienia, przywróć zapisaną kopię.",
-      "restore": "Porównaj i przywróć"
+      "hint": "Mod utworzy go przy następnym uruchomieniu gry",
+      "restore": "Przywróć kopię"
     },
     "diff": {
       "show": "Pokaż zmiany",
@@ -5841,9 +5832,8 @@
     },
     "saveWithIssue": {
       "title": "Zapisać plik z błędem?",
-      "hint": "Mod może nie odczytać tego pliku i przywrócić ustawienia domyślne.",
-      "fix": "Popraw",
-      "confirm": "Zapisz mimo to"
+      "hint": "Mod może nie odczytać pliku i zresetować ustawienia",
+      "fix": "Popraw"
     },
     "form": {
       "search": "Znajdź opcję",
@@ -5857,16 +5847,16 @@
       "items_other": "{{count}} elementu",
       "emptyList": "pusta lista",
       "editInText": "Edytuj w tekście",
-      "empty": "Ten plik nie ma opcji, które pasują do formularza",
+      "empty": "Brak opcji dla formularza",
       "notFound": "Nie znaleziono opcji",
       "range": "zakres {{min}} – {{max}}",
       "default": "domyślnie: {{value}}",
       "resetField": "Przywróć wartość domyślną",
-      "partial": "Plik ma błąd składni, więc w formularzu może brakować części opcji. Kliknij, aby przejść do błędu."
+      "partial": "W pliku jest błąd — formularz nie pokazuje wszystkich opcji"
     },
     "searchModeLabel": "Szukaj w",
     "fileCopies": "Kopie pliku",
-    "noCopies": "Brak kopii — pierwsza pojawi się po zapisaniu tego pliku."
+    "noCopies": "Kopia pojawi się po pierwszym zapisie"
   },
   "modpackDiff": {
     "updated": "Zostanie zaktualizowane",

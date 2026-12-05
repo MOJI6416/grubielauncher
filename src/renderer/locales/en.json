@@ -1224,11 +1224,8 @@
     "name": "Name",
     "address": "Address",
     "resources": "Resource packs",
-    "add": "Add",
     "noServers": "No servers",
-    "quickConnect": "Quick connect",
-    "quickConnectOn": "on launch",
-    "quickConnectOff": "off",
+    "quickConnect": "Join on launch",
     "added": "Server added",
     "deleted": "Server deleted",
     "adding": "New server",
@@ -1242,17 +1239,17 @@
     "statusOnline": "Online",
     "statusOffline": "Offline",
     "ms": "ms",
-    "noServersHint": "Servers you add here appear in the in-game list of this instance.",
-    "join": "Play here",
+    "noServersHint": "They show up in the in-game server list",
+    "join": "Join",
     "checking": "Checking the server",
     "recheck": "Check again",
     "checkedAt": "Checked at {{time}}",
     "pingError": {
-      "timeout": "The server did not answer in time — it may be down or the port may be closed.",
-      "refused": "The connection was refused: nothing is listening on this port.",
-      "dns": "The address could not be resolved. Check the host spelling.",
-      "badResponse": "The server answered with something this launcher does not understand.",
-      "unknown": "The server did not answer the last check."
+      "timeout": "The server did not answer: it is down or the port is closed",
+      "refused": "Connection refused: no server on this port",
+      "dns": "Address not found: check it for typos",
+      "badResponse": "The server's answer was not recognized",
+      "unknown": "The server did not answer the check"
     },
     "players": "Players",
     "playersOnline": "Players online",
@@ -1261,21 +1258,20 @@
     "modded": "Modded",
     "unsignedChat": "Chat is not signed",
     "onlineOf": "{{online}} of {{total}} online",
-    "selectHint": "Pick a server to see its details.",
+    "selectHint": "Pick a server",
     "incompatible": "The server runs {{server}}, the instance runs {{instance}}.",
     "incompatibleShort": "Version differs from the instance",
     "nameRequired": "Give the server a name",
     "nameTooLong": "No longer than {{max}} characters",
-    "nameUnsupported": "Minecraft's server list will not keep these characters: {{characters}}",
-    "duplicateName": "A server with this name is already in the list",
+    "nameUnsupported": "The game will not keep these characters: {{characters}}",
+    "duplicateName": "This name is already taken",
     "duplicateAddress": "This address is already in the list",
-    "addressHint": "host or host:port, port 25565 by default",
     "addressProblem": {
       "spaces": "The address cannot contain spaces",
       "port": "The port must be a number from 1 to 65535",
       "host": "The host contains characters that are not allowed"
     },
-    "test": "Check the connection",
+    "test": "Check",
     "testFailed": "The server did not answer",
     "sort": {
       "manual": "Game order",
@@ -1283,7 +1279,7 @@
       "players": "By players",
       "ping": "By latency"
     },
-    "import": "Import",
+    "import": "From other instances",
     "importTitle": "Servers from other instances",
     "importEmpty": "Other instances have no servers this one is missing.",
     "importAction": "Import",
@@ -1310,15 +1306,12 @@
       },
       "emptyTitle": "No servers found",
       "emptyHint": "Change the search or clear the filters.",
-      "compatibleEmptyHint": "No servers fit {{version}} right now. Browse all servers: you can create an instance for any of them.",
-      "showAll": "Show all servers",
+      "compatibleEmptyHint": "None for {{version}}: you can create an instance for another server",
       "failedTitle": "Modrinth did not respond",
-      "pickHint": "Pick a server to see its details.",
       "modpack": "Modpack",
       "vanilla": "No mods",
       "packOf": "Server modpack",
       "online": "Online",
-      "ping": "Ping",
       "pingOffline": "No answer",
       "plays": "Plays in 2 weeks",
       "follows": "Followers",
@@ -1326,8 +1319,8 @@
       "languages": "Languages",
       "openModrinth": "Open on Modrinth",
       "fit": {
-        "packVersion": "The server runs another version of the modpack. Update it on the Modpack tab.",
-        "otherVersion": "The server does not support {{version}}. It needs {{versions}}.",
+        "packVersion": "Another modpack version: update it on the Modpack tab",
+        "otherVersion": "The server does not support {{version}}, it needs {{versions}}",
         "needsPack": "Joining requires the “{{title}}” modpack."
       },
       "fitShort": {
@@ -1403,13 +1396,14 @@
         "technical": "Technical"
       },
       "sourceLabel": "Where to look for servers",
-      "failedHintSource": "The Modrinth server catalog is not responding right now — try again in a minute."
+      "failedHintSource": "Try again in a minute",
+      "typeLabel": "Server type"
     },
-    "createShortcut": "Desktop shortcut",
     "statusNotFound": "Not found",
-    "readOnlyHint": "Read-only: this instance's author manages its server list.",
+    "readOnlyHint": "The instance author manages this list",
     "importNothing": "Nothing to import",
-    "importPick": "Tick the servers you want to add"
+    "importPick": "Tick the servers you want to add",
+    "addWays": "More ways"
   },
   "voice": {
     "title": "Voice chat",
@@ -5607,24 +5601,23 @@
     }
   },
   "configs": {
-    "emptyTitle": "No configuration files",
-    "emptyHint": "This instance has no config folder yet — it appears after the first launch with mods.",
-    "runToCreate": "Launch the game to create configs",
-    "pickFile": "Pick a file on the left to edit it",
+    "emptyTitle": "No configs yet",
+    "emptyHint": "They appear after the first game launch",
+    "runToCreate": "Launch the game",
+    "pickFile": "Pick a file",
     "saved": "File saved",
-    "savedOverExternal": "The file had changed on disk since you opened it — that content is now the newest entry under File copies.",
+    "savedOverExternal": "The version from disk is kept in File copies",
     "saveFailed": "Failed to save the file",
-    "saveFailedHint": "The file was not written. Your changes are still in the editor — close the game or any editor that holds the file and press Save again.",
-    "backupFailedHint": "A copy of the current file could not be made, so nothing was overwritten. Your changes are still in the editor.",
+    "saveFailedHint": "Your changes are still in the editor. Close the game or the program using this file and save again.",
+    "backupFailedHint": "Could not make a copy, so the file is unchanged. Your changes are still in the editor.",
     "readFailed": "Failed to read the file",
-    "readFailedHint": "The file could not be read from disk. Close the game or any editor that holds it and try again.",
-    "tooLarge": "The file is too large to edit here",
-    "saveFile": "Save file",
+    "readFailedHint": "Close the game or the program using this file and try again",
+    "tooLarge": "The file is too large for the editor",
     "unsaved": "Unsaved changes",
-    "unsavedHint": "Config file edits are not saved. They will be lost if you leave.",
+    "unsavedHint": "Config edits are not saved and will be lost",
     "backupBaseline": "Original file",
     "backupPrevious": "Previous copy",
-    "backupRestored": "Copy loaded into the editor — save to apply it",
+    "backupRestored": "Copy loaded: save the file to apply it",
     "backupMissing": "The saved copy is gone",
     "completion": {
       "literal": "value",
@@ -5632,7 +5625,6 @@
       "keyword": "keyword"
     },
     "notFound": "No files match the search",
-    "clearSearch": "Clear search",
     "otherGroup": "Other files",
     "editorLabel": "Config file text",
     "findPlaceholder": "Find in file",
@@ -5640,7 +5632,6 @@
     "findPrevious": "Previous (Shift+Enter)",
     "findNext": "Next (Enter)",
     "findHint": "Find in file ({{mod}}+F)",
-    "backupsHint": "Click a copy to compare it with the current file before restoring.",
     "showInFolder": "Show in folder",
     "discard": "Discard",
     "modeLabel": "Editor view",
@@ -5665,7 +5656,7 @@
     "groupOff": "Show as a flat list",
     "contentSearch": {
       "placeholder": "Search all files",
-      "hint": "Type at least 2 characters, for example an option name",
+      "hint": "Type at least 2 characters",
       "none": "Nothing found",
       "more_one": "and {{count}} more",
       "more_few": "and {{count}} more",
@@ -5677,27 +5668,27 @@
       "on": "Translate comments",
       "off": "Turn off comment translation",
       "progress": "Translating comments… {{done}}/{{total}}",
-      "noComments": "This file has no comments to translate",
+      "noComments": "The file has no comments",
       "banner": "Comments translated · the file stays unchanged",
       "showOriginal": "Show original",
       "failed": "Could not translate the comments",
       "partial": "Some comments are not translated"
     },
     "translateFailed": "Could not translate the comments",
-    "translateFailedHint": "The translation service did not answer. Check your connection and try again.",
+    "translateFailedHint": "The translation service did not answer: check your connection",
     "translatePartial": "Some comments could not be translated",
     "reset": {
       "action": "Reset to default",
-      "undoHint": "A copy of the file is kept. The mod creates it again the next time the game starts."
+      "undoHint": "The mod creates it again when the game starts"
     },
-    "resetDone": "File removed — the mod will create it again on launch",
+    "resetDone": "File reset",
     "resetFailed": "Could not reset the file",
-    "resetFailedHint": "The file could not be removed. Close the game or the editor that holds it and try again.",
-    "restoredFile": "File restored from history",
+    "resetFailedHint": "Close the game or the program using this file and try again",
+    "restoredFile": "File restored",
     "missing": {
       "title": "The file is gone",
-      "hint": "The mod will create it again the next time the game starts. To bring your old settings back, restore a saved copy.",
-      "restore": "Compare and restore"
+      "hint": "The mod creates it on the next game launch",
+      "restore": "Restore a copy"
     },
     "diff": {
       "show": "Show changes",
@@ -5734,9 +5725,8 @@
     },
     "saveWithIssue": {
       "title": "Save the file with an error?",
-      "hint": "The mod may fail to read this file and reset its settings to the defaults.",
-      "fix": "Fix it",
-      "confirm": "Save anyway"
+      "hint": "The mod may fail to read the file and reset its settings",
+      "fix": "Fix it"
     },
     "form": {
       "search": "Find an option",
@@ -5750,16 +5740,16 @@
       "items_other": "{{count}} items",
       "emptyList": "empty list",
       "editInText": "Edit in text",
-      "empty": "This file has no options that fit a form",
+      "empty": "No options for the form",
       "notFound": "No options found",
       "range": "range {{min}} – {{max}}",
       "default": "default: {{value}}",
       "resetField": "Restore the default value",
-      "partial": "The file has a syntax error, so the form may miss some options. Click to jump to the error."
+      "partial": "The file has an error, so the form misses some options"
     },
     "searchModeLabel": "Search in",
     "fileCopies": "File copies",
-    "noCopies": "No copies yet — the first one appears after you save this file."
+    "noCopies": "A copy appears after the first save"
   },
   "modpackDiff": {
     "updated": "Will be updated",

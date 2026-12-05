@@ -1224,11 +1224,8 @@
     "name": "Ad",
     "address": "Adres",
     "resources": "Kaynak paketleri",
-    "add": "Ekle",
     "noServers": "Sunucu yok",
-    "quickConnect": "Hızlı bağlan",
-    "quickConnectOn": "başlatınca",
-    "quickConnectOff": "kapalı",
+    "quickConnect": "Açılışta katıl",
     "added": "Sunucu eklendi",
     "deleted": "Sunucu silindi",
     "adding": "Yeni sunucu",
@@ -1242,17 +1239,17 @@
     "statusOnline": "Çevrim içi",
     "statusOffline": "Çevrim dışı",
     "ms": "ms",
-    "noServersHint": "Buraya eklediğiniz sunucular bu kurulumun oyun içi listesinde görünür.",
-    "join": "Burada oyna",
+    "noServersHint": "Oyundaki sunucu listesinde görünürler",
+    "join": "Katıl",
     "checking": "Sunucu kontrol ediliyor",
     "recheck": "Yeniden kontrol et",
     "checkedAt": "Kontrol: {{time}}",
     "pingError": {
-      "timeout": "Sunucu zamanında yanıt vermedi — kapalı olabilir veya port kapalı olabilir.",
-      "refused": "Bağlantı reddedildi: bu portu dinleyen bir şey yok.",
-      "dns": "Adres çözümlenemedi. Ana bilgisayar adının yazımını kontrol edin.",
-      "badResponse": "Sunucu, başlatıcının anlamadığı bir yanıt verdi.",
-      "unknown": "Sunucu son kontrole yanıt vermedi."
+      "timeout": "Sunucu yanıt vermedi: kapalı ya da bağlantı noktası kapalı",
+      "refused": "Bağlantı reddedildi: bu bağlantı noktasında sunucu yok",
+      "dns": "Adres bulunamadı: yazım hatası olup olmadığını denetleyin",
+      "badResponse": "Sunucunun yanıtı tanınmadı",
+      "unknown": "Sunucu denetime yanıt vermedi"
     },
     "players": "Oyuncular",
     "playersOnline": "Çevrim içi oyuncular",
@@ -1261,21 +1258,20 @@
     "modded": "Modlu",
     "unsignedChat": "Sohbet imzalı değil",
     "onlineOf": "{{online}} / {{total}} çevrim içi",
-    "selectHint": "Ayrıntılarını görmek için bir sunucu seçin.",
+    "selectHint": "Bir sunucu seçin",
     "incompatible": "Sunucu {{server}}, kurulum {{instance}} kullanıyor.",
     "incompatibleShort": "Sürüm kurulumdan farklı",
     "nameRequired": "Sunucuya bir ad verin",
     "nameTooLong": "En fazla {{max}} karakter",
-    "nameUnsupported": "Minecraft’ın sunucu listesi şu karakterleri saklamaz: {{characters}}",
-    "duplicateName": "Bu adda bir sunucu listede zaten var",
+    "nameUnsupported": "Oyun şu karakterleri saklamaz: {{characters}}",
+    "duplicateName": "Bu ad zaten var",
     "duplicateAddress": "Bu adres listede zaten var",
-    "addressHint": "host veya host:port, varsayılan port 25565",
     "addressProblem": {
       "spaces": "Adres boşluk içeremez",
       "port": "Port 1 ile 65535 arasında bir sayı olmalı",
       "host": "Ana bilgisayar adı izin verilmeyen karakterler içeriyor"
     },
-    "test": "Bağlantıyı kontrol et",
+    "test": "Denetle",
     "testFailed": "Sunucu yanıt vermedi",
     "sort": {
       "manual": "Oyundaki sıra",
@@ -1283,7 +1279,7 @@
       "players": "Oyunculara göre",
       "ping": "Gecikmeye göre"
     },
-    "import": "İçe aktar",
+    "import": "Diğer kurulumlardan",
     "importTitle": "Diğer kurulumlardaki sunucular",
     "importEmpty": "Diğer kurulumlarda bu kurulumda eksik olan sunucu yok.",
     "importAction": "İçe aktar",
@@ -1310,15 +1306,12 @@
       },
       "emptyTitle": "Sunucu bulunamadı",
       "emptyHint": "Aramayı değiştirin veya filtreleri temizleyin.",
-      "compatibleEmptyHint": "Şu anda {{version}} için uygun sunucu yok. Tüm sunuculara göz atın: herhangi biri için kurulum oluşturabilirsiniz.",
-      "showAll": "Tüm sunucuları göster",
+      "compatibleEmptyHint": "{{version}} için sunucu yok: başka bir sunucu için kurulum oluşturabilirsiniz",
       "failedTitle": "Modrinth yanıt vermedi",
-      "pickHint": "Ayrıntılarını görmek için bir sunucu seçin.",
       "modpack": "Mod paketi",
       "vanilla": "Modsuz",
       "packOf": "Sunucu mod paketi",
       "online": "Çevrim içi",
-      "ping": "Ping",
       "pingOffline": "Yanıt yok",
       "plays": "2 haftada oynanma",
       "follows": "Takipçiler",
@@ -1326,8 +1319,8 @@
       "languages": "Diller",
       "openModrinth": "Modrinth’te aç",
       "fit": {
-        "packVersion": "Sunucu mod paketinin başka bir sürümünü kullanıyor. Mod paketi sekmesinden güncelleyin.",
-        "otherVersion": "Sunucu {{version}} sürümünü desteklemiyor. Gereken: {{versions}}.",
+        "packVersion": "Farklı mod paketi sürümü: Mod paketi sekmesinden güncelleyin",
+        "otherVersion": "Sunucu {{version}} sürümünü desteklemiyor, gereken: {{versions}}",
         "needsPack": "Katılmak için “{{title}}” mod paketi gerekiyor."
       },
       "fitShort": {
@@ -1403,13 +1396,14 @@
         "technical": "Teknik"
       },
       "sourceLabel": "Sunucular nerede aransın",
-      "failedHintSource": "Modrinth sunucu kataloğu şu anda yanıt vermiyor — bir dakika sonra yeniden deneyin."
+      "failedHintSource": "Bir dakika sonra yeniden deneyin",
+      "typeLabel": "Sunucu türü"
     },
-    "createShortcut": "Masaüstü kısayolu",
     "statusNotFound": "Bulunamadı",
-    "readOnlyHint": "Yalnızca görüntüleme: bu kurulumun sunucu listesini yazarı yönetir.",
+    "readOnlyHint": "Listeyi kurulumun yazarı yönetir",
     "importNothing": "İçe aktarılacak bir şey yok",
-    "importPick": "Eklemek istediğiniz sunucuları işaretleyin"
+    "importPick": "Eklemek istediğiniz sunucuları işaretleyin",
+    "addWays": "Diğer yollar"
   },
   "voice": {
     "title": "Sesli sohbet",
@@ -5607,24 +5601,23 @@
     }
   },
   "configs": {
-    "emptyTitle": "Yapılandırma dosyası yok",
-    "emptyHint": "Bu kurulumda henüz config klasörü yok — modlarla ilk başlatmadan sonra belirir.",
-    "runToCreate": "Yapılandırmaları oluşturmak için oyunu başlat",
-    "pickFile": "Düzenlemek için soldan bir dosya seçin",
+    "emptyTitle": "Henüz yapılandırma yok",
+    "emptyHint": "Oyunun ilk açılışından sonra görünürler",
+    "runToCreate": "Oyunu başlat",
+    "pickFile": "Bir dosya seçin",
     "saved": "Dosya kaydedildi",
-    "savedOverExternal": "Dosya siz açtıktan sonra diskte değişmişti — o içerik artık Dosya kopyaları altındaki en yeni kayıt.",
+    "savedOverExternal": "Diskteki sürüm “Dosya kopyaları”nda saklandı",
     "saveFailed": "Dosya kaydedilemedi",
-    "saveFailedHint": "Dosya yazılmadı. Değişiklikleriniz hâlâ düzenleyicide — dosyayı tutan oyunu veya düzenleyiciyi kapatıp yeniden Kaydet’e basın.",
-    "backupFailedHint": "Mevcut dosyanın kopyası alınamadı, bu yüzden hiçbir şeyin üzerine yazılmadı. Değişiklikleriniz hâlâ düzenleyicide.",
+    "saveFailedHint": "Değişiklikler hâlâ düzenleyicide. Oyunu veya bu dosyayı kullanan programı kapatıp yeniden kaydedin.",
+    "backupFailedHint": "Kopya oluşturulamadı, dosya değişmedi. Değişiklikler hâlâ düzenleyicide.",
     "readFailed": "Dosya okunamadı",
-    "readFailedHint": "Dosya diskten okunamadı. Dosyayı tutan oyunu veya düzenleyiciyi kapatıp tekrar deneyin.",
-    "tooLarge": "Dosya burada düzenlemek için çok büyük",
-    "saveFile": "Dosyayı kaydet",
+    "readFailedHint": "Oyunu veya bu dosyayı kullanan programı kapatıp yeniden deneyin",
+    "tooLarge": "Dosya düzenleyici için çok büyük",
     "unsaved": "Kaydedilmemiş değişiklikler",
-    "unsavedHint": "Yapılandırma dosyasındaki düzenlemeler kaydedilmedi. Ayrılırsanız kaybolacaklar.",
+    "unsavedHint": "Yapılandırmadaki düzenlemeler kaydedilmedi ve kaybolacak",
     "backupBaseline": "Orijinal dosya",
     "backupPrevious": "Önceki kopya",
-    "backupRestored": "Kopya düzenleyiciye yüklendi — uygulamak için kaydedin",
+    "backupRestored": "Kopya yüklendi: dosyayı kaydedin",
     "backupMissing": "Kayıtlı kopya dosyası yok",
     "completion": {
       "literal": "değer",
@@ -5632,7 +5625,6 @@
       "keyword": "anahtar kelime"
     },
     "notFound": "Aramayla eşleşen dosya yok",
-    "clearSearch": "Aramayı temizle",
     "otherGroup": "Diğer dosyalar",
     "editorLabel": "Yapılandırma dosyası metni",
     "findPlaceholder": "Dosyada bul",
@@ -5640,7 +5632,6 @@
     "findPrevious": "Önceki (Shift+Enter)",
     "findNext": "Sonraki (Enter)",
     "findHint": "Dosyada bul ({{mod}}+F)",
-    "backupsHint": "Geri yüklemeden önce mevcut dosyayla karşılaştırmak için bir kopyaya tıklayın.",
     "showInFolder": "Klasörde göster",
     "discard": "At",
     "modeLabel": "Düzenleyici görünümü",
@@ -5665,7 +5656,7 @@
     "groupOff": "Düz liste olarak göster",
     "contentSearch": {
       "placeholder": "Tüm dosyalarda ara",
-      "hint": "En az 2 karakter yazın, örneğin bir seçenek adı",
+      "hint": "En az 2 karakter yazın",
       "none": "Hiçbir şey bulunamadı",
       "more_one": "ve {{count}} tane daha",
       "more_few": "ve {{count}} tane daha",
@@ -5677,27 +5668,27 @@
       "on": "Yorumları çevir",
       "off": "Yorum çevirisini kapat",
       "progress": "Yorumlar çevriliyor… {{done}}/{{total}}",
-      "noComments": "Bu dosyada çevrilecek yorum yok",
+      "noComments": "Dosyada yorum yok",
       "banner": "Yorumlar çevrildi · dosya değişmeden kalır",
       "showOriginal": "Orijinali göster",
       "failed": "Yorumlar çevrilemedi",
       "partial": "Bazı yorumlar çevrilmedi"
     },
     "translateFailed": "Yorumlar çevrilemedi",
-    "translateFailedHint": "Çeviri hizmeti yanıt vermedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "translateFailedHint": "Çeviri hizmeti yanıt vermedi: bağlantınızı denetleyin",
     "translatePartial": "Bazı yorumlar çevrilemedi",
     "reset": {
       "action": "Varsayılana sıfırla",
-      "undoHint": "Dosyanın bir kopyası saklandı. Mod onu oyunun bir sonraki başlatılışında yeniden oluşturur."
+      "undoHint": "Mod, oyun açılırken onu yeniden oluşturur"
     },
-    "resetDone": "Dosya kaldırıldı — mod onu başlatmada yeniden oluşturacak",
+    "resetDone": "Dosya sıfırlandı",
     "resetFailed": "Dosya sıfırlanamadı",
-    "resetFailedHint": "Dosya kaldırılamadı. Dosyayı tutan oyunu veya düzenleyiciyi kapatıp tekrar deneyin.",
-    "restoredFile": "Dosya geçmişten geri yüklendi",
+    "resetFailedHint": "Oyunu veya bu dosyayı kullanan programı kapatıp yeniden deneyin",
+    "restoredFile": "Dosya geri yüklendi",
     "missing": {
       "title": "Dosya yok",
-      "hint": "Mod, oyun bir sonraki açılışında onu yeniden oluşturacak. Eski ayarlarınızı geri getirmek için kayıtlı bir kopyayı geri yükleyin.",
-      "restore": "Karşılaştır ve geri yükle"
+      "hint": "Mod, oyunun bir sonraki açılışında onu oluşturur",
+      "restore": "Kopyayı geri yükle"
     },
     "diff": {
       "show": "Değişiklikleri göster",
@@ -5734,9 +5725,8 @@
     },
     "saveWithIssue": {
       "title": "Dosya hatayla kaydedilsin mi?",
-      "hint": "Mod bu dosyayı okuyamayabilir ve ayarlarını varsayılana sıfırlayabilir.",
-      "fix": "Düzelt",
-      "confirm": "Yine de kaydet"
+      "hint": "Mod dosyayı okuyamayıp ayarlarını sıfırlayabilir",
+      "fix": "Düzelt"
     },
     "form": {
       "search": "Seçenek bul",
@@ -5750,16 +5740,16 @@
       "items_other": "{{count}} öğe",
       "emptyList": "boş liste",
       "editInText": "Metinde düzenle",
-      "empty": "Bu dosyada forma uyan seçenek yok",
+      "empty": "Form için seçenek yok",
       "notFound": "Seçenek bulunamadı",
       "range": "aralık {{min}} – {{max}}",
       "default": "varsayılan: {{value}}",
       "resetField": "Varsayılan değeri geri yükle",
-      "partial": "Dosyada sözdizimi hatası var, bu yüzden form bazı seçenekleri kaçırabilir. Hataya gitmek için tıklayın."
+      "partial": "Dosyada hata var, form tüm seçenekleri göstermiyor"
     },
     "searchModeLabel": "Şurada ara",
     "fileCopies": "Dosya kopyaları",
-    "noCopies": "Henüz kopya yok — ilki bu dosyayı kaydettikten sonra belirir."
+    "noCopies": "Kopya ilk kayıttan sonra oluşur"
   },
   "modpackDiff": {
     "updated": "Güncellenecek",

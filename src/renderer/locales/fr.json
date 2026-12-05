@@ -1241,11 +1241,8 @@
     "name": "Nom",
     "address": "Adresse",
     "resources": "Packs de ressources",
-    "add": "Ajouter",
     "noServers": "Aucun serveur",
-    "quickConnect": "Connexion rapide",
-    "quickConnectOn": "au lancement",
-    "quickConnectOff": "désactivée",
+    "quickConnect": "Rejoindre au lancement",
     "added": "Serveur ajouté",
     "deleted": "Serveur supprimé",
     "adding": "Nouveau serveur",
@@ -1259,17 +1256,17 @@
     "statusOnline": "En ligne",
     "statusOffline": "Hors ligne",
     "ms": "ms",
-    "noServersHint": "Les serveurs ajoutés ici apparaissent dans la liste en jeu de cette instance.",
-    "join": "Jouer ici",
+    "noServersHint": "Ils apparaîtront dans la liste des serveurs du jeu",
+    "join": "Rejoindre",
     "checking": "Vérification du serveur",
     "recheck": "Vérifier à nouveau",
     "checkedAt": "Vérifié à {{time}}",
     "pingError": {
-      "timeout": "Le serveur n’a pas répondu à temps — il est peut-être hors service ou le port est fermé.",
-      "refused": "La connexion a été refusée : rien n’écoute sur ce port.",
-      "dns": "Impossible de résoudre l’adresse. Vérifiez l’orthographe de l’hôte.",
-      "badResponse": "Le serveur a répondu quelque chose que ce launcher ne comprend pas.",
-      "unknown": "Le serveur n’a pas répondu à la dernière vérification."
+      "timeout": "Le serveur n’a pas répondu : il est éteint ou le port est fermé",
+      "refused": "Connexion refusée : aucun serveur sur ce port",
+      "dns": "Adresse introuvable : vérifiez l’orthographe",
+      "badResponse": "Réponse du serveur non reconnue",
+      "unknown": "Le serveur n’a pas répondu à la vérification"
     },
     "players": "Joueurs",
     "playersOnline": "Joueurs en ligne",
@@ -1278,21 +1275,20 @@
     "modded": "Moddé",
     "unsignedChat": "Chat non signé",
     "onlineOf": "{{online}} sur {{total}} en ligne",
-    "selectHint": "Choisissez un serveur pour voir ses détails.",
+    "selectHint": "Choisissez un serveur",
     "incompatible": "Le serveur tourne sous {{server}}, l’instance sous {{instance}}.",
     "incompatibleShort": "Version différente de l’instance",
     "nameRequired": "Donnez un nom au serveur",
     "nameTooLong": "{{max}} caractères maximum",
-    "nameUnsupported": "La liste des serveurs de Minecraft ne conservera pas ces caractères : {{characters}}",
-    "duplicateName": "Un serveur portant ce nom est déjà dans la liste",
+    "nameUnsupported": "Le jeu ne gardera pas ces caractères : {{characters}}",
+    "duplicateName": "Ce nom existe déjà",
     "duplicateAddress": "Cette adresse est déjà dans la liste",
-    "addressHint": "hôte ou hôte:port, port 25565 par défaut",
     "addressProblem": {
       "spaces": "L’adresse ne peut pas contenir d’espaces",
       "port": "Le port doit être un nombre de 1 à 65535",
       "host": "L’hôte contient des caractères non autorisés"
     },
-    "test": "Tester la connexion",
+    "test": "Vérifier",
     "testFailed": "Le serveur n’a pas répondu",
     "sort": {
       "manual": "Ordre du jeu",
@@ -1300,7 +1296,7 @@
       "players": "Par joueurs",
       "ping": "Par latence"
     },
-    "import": "Importer",
+    "import": "D’autres instances",
     "importTitle": "Serveurs d’autres instances",
     "importEmpty": "Les autres instances n’ont aucun serveur qui manque à celle-ci.",
     "importAction": "Importer",
@@ -1327,15 +1323,12 @@
       },
       "emptyTitle": "Aucun serveur trouvé",
       "emptyHint": "Modifiez la recherche ou effacez les filtres.",
-      "compatibleEmptyHint": "Aucun serveur ne convient à {{version}} pour le moment. Parcourez tous les serveurs : vous pouvez créer une instance pour n’importe lequel.",
-      "showAll": "Afficher tous les serveurs",
+      "compatibleEmptyHint": "Aucun pour {{version}} : vous pouvez créer une instance pour un autre serveur",
       "failedTitle": "Modrinth n’a pas répondu",
-      "pickHint": "Choisissez un serveur pour voir ses détails.",
       "modpack": "Modpack",
       "vanilla": "Sans mods",
       "packOf": "Modpack du serveur",
       "online": "En ligne",
-      "ping": "Ping",
       "pingOffline": "Pas de réponse",
       "plays": "Parties en 2 semaines",
       "follows": "Abonnés",
@@ -1343,8 +1336,8 @@
       "languages": "Langues",
       "openModrinth": "Ouvrir sur Modrinth",
       "fit": {
-        "packVersion": "Le serveur utilise une autre version du modpack. Mettez-le à jour dans l’onglet Modpack.",
-        "otherVersion": "Le serveur ne prend pas en charge {{version}}. Il lui faut {{versions}}.",
+        "packVersion": "Autre version du modpack : mettez-le à jour dans l’onglet Modpack",
+        "otherVersion": "Le serveur ne prend pas en charge {{version}}, il lui faut {{versions}}",
         "needsPack": "Pour rejoindre, il faut le modpack « {{title}} »."
       },
       "fitShort": {
@@ -1420,13 +1413,14 @@
         "technical": "Technique"
       },
       "sourceLabel": "Où chercher des serveurs",
-      "failedHintSource": "Le catalogue de serveurs Modrinth ne répond pas pour le moment — réessayez dans une minute."
+      "failedHintSource": "Réessayez dans une minute",
+      "typeLabel": "Type de serveur"
     },
-    "createShortcut": "Raccourci sur le bureau",
     "statusNotFound": "Introuvable",
-    "readOnlyHint": "Lecture seule \u0001 la liste des serveurs de cette instance est gérée par son auteur.",
+    "readOnlyHint": "L’auteur de l’instance gère cette liste",
     "importNothing": "Rien à importer",
-    "importPick": "Cochez les serveurs à ajouter"
+    "importPick": "Cochez les serveurs à ajouter",
+    "addWays": "Autres façons"
   },
   "voice": {
     "title": "Chat vocal",
@@ -5662,24 +5656,23 @@
     }
   },
   "configs": {
-    "emptyTitle": "Aucun fichier de configuration",
-    "emptyHint": "Cette instance n’a pas encore de dossier config — il apparaît après le premier lancement avec des mods.",
-    "runToCreate": "Lancer le jeu pour créer les configs",
-    "pickFile": "Choisissez un fichier à gauche pour le modifier",
+    "emptyTitle": "Pas encore de configurations",
+    "emptyHint": "Elles apparaîtront après le premier lancement du jeu",
+    "runToCreate": "Lancer le jeu",
+    "pickFile": "Choisissez un fichier",
     "saved": "Fichier enregistré",
-    "savedOverExternal": "Le fichier avait changé sur le disque depuis son ouverture — ce contenu est désormais l’entrée la plus récente dans Copies du fichier.",
+    "savedOverExternal": "La version du disque est dans « Copies du fichier »",
     "saveFailed": "Impossible d’enregistrer le fichier",
-    "saveFailedHint": "Le fichier n’a pas été écrit. Vos modifications sont toujours dans l’éditeur — fermez le jeu ou l’éditeur qui utilise le fichier et appuyez à nouveau sur Enregistrer.",
-    "backupFailedHint": "Impossible de faire une copie du fichier actuel, rien n’a donc été écrasé. Vos modifications sont toujours dans l’éditeur.",
+    "saveFailedHint": "Les modifications sont toujours dans l’éditeur. Fermez le jeu ou le programme qui utilise ce fichier et enregistrez à nouveau.",
+    "backupFailedHint": "Impossible de faire une copie, le fichier n’a pas changé. Les modifications sont toujours dans l’éditeur.",
     "readFailed": "Impossible de lire le fichier",
-    "readFailedHint": "Le fichier n’a pas pu être lu depuis le disque. Fermez le jeu ou l’éditeur qui l’utilise et réessayez.",
-    "tooLarge": "Le fichier est trop volumineux pour être modifié ici",
-    "saveFile": "Enregistrer le fichier",
+    "readFailedHint": "Fermez le jeu ou le programme qui utilise ce fichier et réessayez",
+    "tooLarge": "Le fichier est trop volumineux pour l’éditeur",
     "unsaved": "Modifications non enregistrées",
-    "unsavedHint": "Les modifications du fichier de config ne sont pas enregistrées. Elles seront perdues si vous quittez.",
+    "unsavedHint": "Les modifications de la config ne sont pas enregistrées et seront perdues",
     "backupBaseline": "Fichier d’origine",
     "backupPrevious": "Copie précédente",
-    "backupRestored": "Copie chargée dans l’éditeur — enregistrez pour l’appliquer",
+    "backupRestored": "Copie chargée : enregistrez le fichier",
     "backupMissing": "Le fichier de la copie enregistrée a disparu",
     "completion": {
       "literal": "valeur",
@@ -5687,7 +5680,6 @@
       "keyword": "mot-clé"
     },
     "notFound": "Aucun fichier ne correspond à la recherche",
-    "clearSearch": "Effacer la recherche",
     "otherGroup": "Autres fichiers",
     "editorLabel": "Texte du fichier de config",
     "findPlaceholder": "Rechercher dans le fichier",
@@ -5695,7 +5687,6 @@
     "findPrevious": "Précédent (Maj+Entrée)",
     "findNext": "Suivant (Entrée)",
     "findHint": "Rechercher dans le fichier ({{mod}}+F)",
-    "backupsHint": "Cliquez sur une copie pour la comparer au fichier actuel avant de la restaurer.",
     "showInFolder": "Afficher dans le dossier",
     "discard": "Abandonner",
     "modeLabel": "Vue de l’éditeur",
@@ -5720,7 +5711,7 @@
     "groupOff": "Afficher en liste simple",
     "contentSearch": {
       "placeholder": "Rechercher dans tous les fichiers",
-      "hint": "Saisissez au moins 2 caractères, par exemple le nom d’une option",
+      "hint": "Saisissez au moins 2 caractères",
       "none": "Aucun résultat",
       "more_one": "et {{count}} de plus",
       "more_few": "et {{count}} de plus",
@@ -5732,27 +5723,27 @@
       "on": "Traduire les commentaires",
       "off": "Désactiver la traduction des commentaires",
       "progress": "Traduction des commentaires… {{done}}/{{total}}",
-      "noComments": "Ce fichier n’a pas de commentaires à traduire",
+      "noComments": "Le fichier ne contient aucun commentaire",
       "banner": "Commentaires traduits · le fichier reste inchangé",
       "showOriginal": "Afficher l’original",
       "failed": "Impossible de traduire les commentaires",
       "partial": "Certains commentaires ne sont pas traduits"
     },
     "translateFailed": "Impossible de traduire les commentaires",
-    "translateFailedHint": "Le service de traduction n’a pas répondu. Vérifiez votre connexion et réessayez.",
+    "translateFailedHint": "Le service de traduction n’a pas répondu : vérifiez votre connexion",
     "translatePartial": "Certains commentaires n’ont pas pu être traduits",
     "reset": {
       "action": "Rétablir par défaut",
-      "undoHint": "Une copie du fichier est conservée. Le mod le recréera au prochain lancement du jeu."
+      "undoHint": "Le mod le recréera au lancement du jeu"
     },
-    "resetDone": "Fichier supprimé — le mod le recréera au lancement",
+    "resetDone": "Fichier réinitialisé",
     "resetFailed": "Impossible de rétablir le fichier",
-    "resetFailedHint": "Le fichier n’a pas pu être supprimé. Fermez le jeu ou l’éditeur qui l’utilise et réessayez.",
-    "restoredFile": "Fichier restauré depuis l’historique",
+    "resetFailedHint": "Fermez le jeu ou le programme qui utilise ce fichier et réessayez",
+    "restoredFile": "Fichier restauré",
     "missing": {
       "title": "Le fichier a disparu",
-      "hint": "Le mod le recréera au prochain démarrage du jeu. Pour retrouver vos anciens réglages, restaurez une copie enregistrée.",
-      "restore": "Comparer et restaurer"
+      "hint": "Le mod le recréera au prochain lancement du jeu",
+      "restore": "Restaurer une copie"
     },
     "diff": {
       "show": "Afficher les modifications",
@@ -5789,9 +5780,8 @@
     },
     "saveWithIssue": {
       "title": "Enregistrer le fichier avec une erreur ?",
-      "hint": "Le mod risque de ne pas pouvoir lire ce fichier et de remettre ses réglages par défaut.",
-      "fix": "Corriger",
-      "confirm": "Enregistrer quand même"
+      "hint": "Le mod risque de ne pas lire le fichier et de réinitialiser ses réglages",
+      "fix": "Corriger"
     },
     "form": {
       "search": "Trouver une option",
@@ -5805,16 +5795,16 @@
       "items_other": "{{count}} éléments",
       "emptyList": "liste vide",
       "editInText": "Modifier en texte",
-      "empty": "Ce fichier n’a pas d’options adaptées à un formulaire",
+      "empty": "Aucune option pour le formulaire",
       "notFound": "Aucune option trouvée",
       "range": "plage {{min}} – {{max}}",
       "default": "par défaut : {{value}}",
       "resetField": "Rétablir la valeur par défaut",
-      "partial": "Le fichier contient une erreur de syntaxe, le formulaire peut donc manquer certaines options. Cliquez pour aller à l’erreur."
+      "partial": "Le fichier contient une erreur, le formulaire n’affiche pas toutes les options"
     },
     "searchModeLabel": "Rechercher dans",
     "fileCopies": "Copies du fichier",
-    "noCopies": "Aucune copie pour l’instant — la première apparaîtra après l’enregistrement de ce fichier."
+    "noCopies": "Une copie apparaîtra au premier enregistrement"
   },
   "modpackDiff": {
     "updated": "Sera mis à jour",

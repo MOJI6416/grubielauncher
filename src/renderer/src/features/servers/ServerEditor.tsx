@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Activity, Check, Loader2, Server as ServerIcon, X } from "@/components/icons";
+import { Activity, Loader2, X } from "@/components/icons";
 import { IServer } from "@/types/ServersList";
 import { toNbtSafeText } from "@/shared/nbtText";
 import { Button } from "@/components/ui/button";
@@ -14,21 +14,15 @@ import {
   normalizeAddress,
   validateAddress,
 } from "./serverList";
-import { PingBars } from "./ServerVisuals";
+import { PingBars, formatPlayers } from "./ServerVisuals";
+import { TexturesSelect } from "./ServerDetails";
 import { stripMotd } from "./motd";
 import { holdBusy } from "@renderer/utilities/busy";
 import { Hint } from "@renderer/components/Hint";
-import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 
 const api = window.api;
-
-const TEXTURE_OPTIONS: { value: number | null }[] = [
-  { value: null },
-  { value: 1 },
-  { value: 0 },
-];
 
 export function ServerEditor({
   servers,
@@ -94,6 +88,8 @@ export function ServerEditor({
       ? t(`servers.addressProblem.${addressProblem}`)
       : undefined;
 
+  const title = editIndex === null ? t("servers.adding") : t("servers.editing");
+
   const canSubmit =
     !nameProblem && addressProblem === null && !duplicateAddress;
 
@@ -138,9 +134,12 @@ export function ServerEditor({
   };
 
   const probeSummary = probe
-    ? `${stripMotd(probe.versionName) || "—"}${
-        probe.players ? ` · ${probe.players.online}/${probe.players.max}` : ""
-      }`
+    ? [
+        stripMotd(probe.versionName),
+        probe.players ? formatPlayers(probe.players) : "",
+      ]
+        .filter(Boolean)
+        .join(" · ")
     : "";
 
   return (
@@ -151,18 +150,11 @@ export function ServerEditor({
         submit();
       }}
     >
-      <div className="flex shrink-0 items-center gap-2 border-b px-3 py-2.5">
-        <ServerIcon className="size-3.5 text-faint" />
-        <Hint
-          content={
-            editIndex === null ? t("servers.adding") : t("servers.editing")
-          }
-          variant="text"
-          truncatedOnly
-        >
-          <p className="min-w-0 flex-1 truncate text-sm font-medium">
-            {editIndex === null ? t("servers.adding") : t("servers.editing")}
-          </p>
+      <header className="flex h-12 shrink-0 items-center gap-2 pr-2 pl-4">
+        <Hint content={title} variant="text" truncatedOnly>
+          <h2 className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
+            {title}
+          </h2>
         </Hint>
         <Hint content={t("common.cancel")}>
           <Button
@@ -172,12 +164,12 @@ export function ServerEditor({
             aria-label={t("common.cancel")}
             onClick={onCancel}
           >
-            <X className="size-4" />
+            <X />
           </Button>
         </Hint>
-      </div>
+      </header>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pb-3">
         <label className="grid gap-1.5">
           <span className="text-xs font-medium text-muted-foreground">
             {t("servers.name")}
@@ -186,13 +178,12 @@ export function ServerEditor({
             autoFocus
             value={name}
             maxLength={MAX_SERVER_NAME + 8}
-            className="h-9"
             onChange={(event) => setName(event.currentTarget.value)}
           />
           {nameProblem && trimmedName ? (
-            <span className="text-2xs text-destructive">{nameProblem}</span>
+            <span className="text-xs text-destructive">{nameProblem}</span>
           ) : droppedNameCharacters.length > 0 ? (
-            <span className="text-2xs text-warning">
+            <span className="text-xs text-warning">
               {t("servers.nameUnsupported", {
                 characters: droppedNameCharacters.join(" "),
               })}
@@ -204,112 +195,73 @@ export function ServerEditor({
           <span className="text-xs font-medium text-muted-foreground">
             {t("servers.address")}
           </span>
-          <Input
-            value={address}
-            className={cn(
-              "h-9 font-mono text-xs",
-              redact.active && "streamer-mask",
-            )}
-            placeholder="play.example.net:25565"
-            onChange={(event) => {
-              setAddress(event.currentTarget.value);
-              setProbe(null);
-            }}
-          />
+          <div className="flex min-w-0 items-center gap-2">
+            <Input
+              value={address}
+              className={cn("min-w-0 flex-1", redact.active && "streamer-mask")}
+              placeholder="play.example.net:25565"
+              onChange={(event) => {
+                setAddress(event.currentTarget.value);
+                setProbe(null);
+              }}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              className="shrink-0"
+              disabled={addressProblem !== null || isProbing}
+              onClick={() => void probeAddress()}
+            >
+              {isProbing ? <Loader2 className="animate-spin" /> : <Activity />}
+              {t("servers.test")}
+            </Button>
+          </div>
           {addressMessage ? (
-            <span className="text-2xs text-destructive">{addressMessage}</span>
-          ) : (
-            <span className="text-2xs text-faint">
-              {t("servers.addressHint")}
-            </span>
-          )}
-        </label>
-
-        <div className="grid gap-1.5">
-          <span className="text-xs font-medium text-muted-foreground">
-            {t("servers.resources")}
-          </span>
-          <SegmentedControl
-            value={String(acceptTextures)}
-            stretch
-            ariaLabel={t("servers.resources")}
-            options={TEXTURE_OPTIONS.map((option, index) => ({
-              value: String(option.value),
-              label: t(`servers.resourceSets.${index}`),
-            }))}
-            onChange={(value) =>
-              setAcceptTextures(
-                TEXTURE_OPTIONS.find((option) => String(option.value) === value)
-                  ?.value ?? null,
-              )
-            }
-          />
-        </div>
-
-        <div className="grid gap-1.5">
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            disabled={addressProblem !== null || isProbing}
-            onClick={() => void probeAddress()}
-          >
-            {isProbing ? (
-              <Loader2 className="size-3.5 animate-spin" />
-            ) : (
-              <Activity className="size-3.5" />
-            )}
-            {t("servers.test")}
-          </Button>
-
-          {probe ? (
+            <span className="text-xs text-destructive">{addressMessage}</span>
+          ) : probe ? (
             probe.online ? (
-              <div className="grid gap-1 rounded-lg border border-success/40 bg-surface-1 px-2.5 py-2 text-xs">
-                <span className="flex items-center gap-2 text-success">
-                  <PingBars latencyMs={probe.latencyMs} />
+              <span className="flex min-w-0 items-center gap-2 text-xs">
+                <PingBars latencyMs={probe.latencyMs} className="shrink-0" />
+                <span className="shrink-0 text-success">
                   {t("servers.statusOnline")}
-                  {probe.latencyMs !== undefined && (
-                    <span className="font-mono tabular-nums">
-                      {probe.latencyMs} {t("servers.ms")}
-                    </span>
-                  )}
                 </span>
-                <Hint content={probeSummary} variant="text" truncatedOnly>
-                  <span className="truncate text-muted-foreground">
-                    {probeSummary}
+                {probe.latencyMs !== undefined && (
+                  <span className="shrink-0 text-muted-foreground tabular-nums">
+                    {probe.latencyMs} {t("servers.ms")}
                   </span>
-                </Hint>
-              </div>
+                )}
+                {probeSummary && (
+                  <Hint content={probeSummary} variant="text" truncatedOnly>
+                    <span className="min-w-0 truncate text-muted-foreground tabular-nums">
+                      {probeSummary}
+                    </span>
+                  </Hint>
+                )}
+              </span>
             ) : (
-              <div className="rounded-lg border border-destructive/40 bg-surface-1 px-2.5 py-2 text-xs text-destructive">
+              <span className="text-xs text-destructive">
                 {t("servers.testFailed")}
-              </div>
+              </span>
             )
           ) : null}
+        </label>
+
+        <div className="flex h-8 min-w-0 items-center justify-between gap-4">
+          <span className="min-w-0 truncate text-sm text-muted-foreground">
+            {t("servers.resources")}
+          </span>
+          <TexturesSelect value={acceptTextures} onChange={setAcceptTextures} />
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 border-t bg-surface-1 px-3 py-2.5">
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="flex-1"
-          onClick={onCancel}
-        >
+      <footer className="flex shrink-0 items-center justify-end gap-2 px-4 pb-3">
+        <Button type="button" variant="ghost" onClick={onCancel}>
           {t("common.cancel")}
         </Button>
-        <Button
-          type="submit"
-          size="sm"
-          variant="secondary"
-          className="flex-1"
-          disabled={!canSubmit}
-        >
-          <Check className="size-3.5" />
+        <Button type="submit" variant="outline" disabled={!canSubmit}>
           {editIndex === null ? t("common.add") : t("common.save")}
         </Button>
-      </div>
+      </footer>
     </form>
   );
 }

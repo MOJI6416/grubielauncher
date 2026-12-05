@@ -1241,11 +1241,8 @@
     "name": "Nombre",
     "address": "Dirección",
     "resources": "Paquetes de recursos",
-    "add": "Agregar",
     "noServers": "Sin servidores",
-    "quickConnect": "Conexión rápida",
-    "quickConnectOn": "al iniciar",
-    "quickConnectOff": "desactivada",
+    "quickConnect": "Entrar al iniciar",
     "added": "Servidor agregado",
     "deleted": "Servidor eliminado",
     "adding": "Nuevo servidor",
@@ -1259,17 +1256,17 @@
     "statusOnline": "En línea",
     "statusOffline": "Sin conexión",
     "ms": "ms",
-    "noServersHint": "Los servidores que agregue aquí aparecen en la lista del juego de esta instancia.",
-    "join": "Jugar aquí",
+    "noServersHint": "Aparecerán en la lista de servidores del juego",
+    "join": "Entrar",
     "checking": "Comprobando el servidor",
     "recheck": "Volver a comprobar",
     "checkedAt": "Comprobado a las {{time}}",
     "pingError": {
-      "timeout": "El servidor no respondió a tiempo: puede estar caído o el puerto puede estar cerrado.",
-      "refused": "Se rechazó la conexión: nada está escuchando en este puerto.",
-      "dns": "No se pudo resolver la dirección. Revise cómo está escrito el host.",
-      "badResponse": "El servidor respondió con algo que este launcher no entiende.",
-      "unknown": "El servidor no respondió a la última comprobación."
+      "timeout": "El servidor no respondió: está apagado o el puerto está cerrado",
+      "refused": "Conexión rechazada: no hay ningún servidor en este puerto",
+      "dns": "No se encontró la dirección: revise si hay errores",
+      "badResponse": "No se reconoció la respuesta del servidor",
+      "unknown": "El servidor no respondió a la comprobación"
     },
     "players": "Jugadores",
     "playersOnline": "Jugadores en línea",
@@ -1278,21 +1275,20 @@
     "modded": "Con mods",
     "unsignedChat": "El chat no está firmado",
     "onlineOf": "{{online}} de {{total}} en línea",
-    "selectHint": "Elija un servidor para ver sus detalles.",
+    "selectHint": "Elija un servidor",
     "incompatible": "El servidor usa {{server}} y la instancia usa {{instance}}.",
     "incompatibleShort": "Versión distinta a la de la instancia",
     "nameRequired": "Póngale un nombre al servidor",
     "nameTooLong": "No más de {{max}} caracteres",
-    "nameUnsupported": "La lista de servidores de Minecraft no conserva estos caracteres: {{characters}}",
-    "duplicateName": "Ya hay un servidor con este nombre en la lista",
+    "nameUnsupported": "El juego no guardará estos caracteres: {{characters}}",
+    "duplicateName": "Ese nombre ya existe",
     "duplicateAddress": "Esta dirección ya está en la lista",
-    "addressHint": "host o host:puerto, puerto 25565 por defecto",
     "addressProblem": {
       "spaces": "La dirección no puede contener espacios",
       "port": "El puerto debe ser un número del 1 al 65535",
       "host": "El host contiene caracteres no permitidos"
     },
-    "test": "Comprobar la conexión",
+    "test": "Comprobar",
     "testFailed": "El servidor no respondió",
     "sort": {
       "manual": "Orden del juego",
@@ -1300,7 +1296,7 @@
       "players": "Por jugadores",
       "ping": "Por latencia"
     },
-    "import": "Importar",
+    "import": "De otras instancias",
     "importTitle": "Servidores de otras instancias",
     "importEmpty": "Las otras instancias no tienen servidores que le falten a esta.",
     "importAction": "Importar",
@@ -1327,15 +1323,12 @@
       },
       "emptyTitle": "No se encontraron servidores",
       "emptyHint": "Cambie la búsqueda o quite los filtros.",
-      "compatibleEmptyHint": "Ahora mismo ningún servidor encaja con {{version}}. Vea todos los servidores: puede crear una instancia para cualquiera de ellos.",
-      "showAll": "Mostrar todos los servidores",
+      "compatibleEmptyHint": "Ninguno para {{version}}: puede crear una instancia para otro servidor",
       "failedTitle": "Modrinth no respondió",
-      "pickHint": "Elija un servidor para ver sus detalles.",
       "modpack": "Modpack",
       "vanilla": "Sin mods",
       "packOf": "Modpack del servidor",
       "online": "En línea",
-      "ping": "Ping",
       "pingOffline": "Sin respuesta",
       "plays": "Partidas en 2 semanas",
       "follows": "Seguidores",
@@ -1343,8 +1336,8 @@
       "languages": "Idiomas",
       "openModrinth": "Abrir en Modrinth",
       "fit": {
-        "packVersion": "El servidor usa otra versión del modpack. Actualícela en la pestaña Modpack.",
-        "otherVersion": "El servidor no admite {{version}}. Necesita {{versions}}.",
+        "packVersion": "Otra versión del modpack: actualícela en la pestaña Modpack",
+        "otherVersion": "El servidor no admite {{version}}, necesita {{versions}}",
         "needsPack": "Para entrar se necesita el modpack «{{title}}»."
       },
       "fitShort": {
@@ -1420,13 +1413,14 @@
         "technical": "Técnico"
       },
       "sourceLabel": "Dónde buscar servidores",
-      "failedHintSource": "El catálogo de servidores de Modrinth no responde ahora mismo; vuelva a intentarlo en un minuto."
+      "failedHintSource": "Inténtelo de nuevo en un minuto",
+      "typeLabel": "Tipo de servidor"
     },
-    "createShortcut": "Acceso directo en el escritorio",
     "statusNotFound": "No encontrado",
-    "readOnlyHint": "Solo lectura: la lista de servidores de esta instancia la gestiona su autor.",
+    "readOnlyHint": "El autor de la instancia gestiona esta lista",
     "importNothing": "No hay nada que importar",
-    "importPick": "Marque los servidores que desea agregar"
+    "importPick": "Marque los servidores que desea agregar",
+    "addWays": "Otras formas"
   },
   "voice": {
     "title": "Chat de voz",
@@ -5662,24 +5656,23 @@
     }
   },
   "configs": {
-    "emptyTitle": "No hay archivos de configuración",
-    "emptyHint": "Esta instancia todavía no tiene carpeta config: aparece después del primer inicio con mods.",
-    "runToCreate": "Iniciar el juego para crear las configuraciones",
-    "pickFile": "Elija un archivo a la izquierda para editarlo",
+    "emptyTitle": "Aún no hay configuraciones",
+    "emptyHint": "Aparecerán tras el primer inicio del juego",
+    "runToCreate": "Iniciar el juego",
+    "pickFile": "Elija un archivo",
     "saved": "Archivo guardado",
-    "savedOverExternal": "El archivo cambió en el disco desde que lo abrió: ese contenido es ahora la entrada más reciente en Copias del archivo.",
+    "savedOverExternal": "La versión del disco está en «Copias del archivo»",
     "saveFailed": "No se pudo guardar el archivo",
-    "saveFailedHint": "El archivo no se escribió. Sus cambios siguen en el editor: cierre el juego o cualquier editor que tenga abierto el archivo y presione Guardar de nuevo.",
-    "backupFailedHint": "No se pudo hacer una copia del archivo actual, así que no se sobrescribió nada. Sus cambios siguen en el editor.",
+    "saveFailedHint": "Los cambios siguen en el editor. Cierre el juego o el programa que usa este archivo y guarde de nuevo.",
+    "backupFailedHint": "No se pudo hacer una copia, el archivo no cambió. Los cambios siguen en el editor.",
     "readFailed": "No se pudo leer el archivo",
-    "readFailedHint": "No se pudo leer el archivo del disco. Cierre el juego o cualquier editor que lo tenga abierto y vuelva a intentarlo.",
-    "tooLarge": "El archivo es demasiado grande para editarlo aquí",
-    "saveFile": "Guardar archivo",
+    "readFailedHint": "Cierre el juego o el programa que usa este archivo y vuelva a intentarlo",
+    "tooLarge": "El archivo es demasiado grande para el editor",
     "unsaved": "Cambios sin guardar",
-    "unsavedHint": "Los cambios en el archivo de configuración no están guardados. Se perderán si sale.",
+    "unsavedHint": "Los cambios en la configuración no están guardados y se perderán",
     "backupBaseline": "Archivo original",
     "backupPrevious": "Copia anterior",
-    "backupRestored": "Copia cargada en el editor: guarde para aplicarla",
+    "backupRestored": "Copia cargada: guarde el archivo",
     "backupMissing": "El archivo de la copia guardada ya no existe",
     "completion": {
       "literal": "valor",
@@ -5687,7 +5680,6 @@
       "keyword": "palabra clave"
     },
     "notFound": "Ningún archivo coincide con la búsqueda",
-    "clearSearch": "Borrar búsqueda",
     "otherGroup": "Otros archivos",
     "editorLabel": "Texto del archivo de configuración",
     "findPlaceholder": "Buscar en el archivo",
@@ -5695,7 +5687,6 @@
     "findPrevious": "Anterior (Shift+Enter)",
     "findNext": "Siguiente (Enter)",
     "findHint": "Buscar en el archivo ({{mod}}+F)",
-    "backupsHint": "Haga clic en una copia para compararla con el archivo actual antes de restaurarla.",
     "showInFolder": "Mostrar en la carpeta",
     "discard": "Descartar",
     "modeLabel": "Vista del editor",
@@ -5720,7 +5711,7 @@
     "groupOff": "Mostrar como lista simple",
     "contentSearch": {
       "placeholder": "Buscar en todos los archivos",
-      "hint": "Escriba al menos 2 caracteres, por ejemplo el nombre de una opción",
+      "hint": "Escriba al menos 2 caracteres",
       "none": "No se encontró nada",
       "more_one": "y {{count}} más",
       "more_many": "y {{count}} más",
@@ -5731,27 +5722,27 @@
       "on": "Traducir comentarios",
       "off": "Desactivar la traducción de comentarios",
       "progress": "Traduciendo comentarios… {{done}}/{{total}}",
-      "noComments": "Este archivo no tiene comentarios para traducir",
+      "noComments": "El archivo no tiene comentarios",
       "banner": "Comentarios traducidos · el archivo no cambia",
       "showOriginal": "Mostrar original",
       "failed": "No se pudieron traducir los comentarios",
       "partial": "Algunos comentarios no están traducidos"
     },
     "translateFailed": "No se pudieron traducir los comentarios",
-    "translateFailedHint": "El servicio de traducción no respondió. Revise su conexión y vuelva a intentarlo.",
+    "translateFailedHint": "El servicio de traducción no respondió: revise su conexión",
     "translatePartial": "No se pudieron traducir algunos comentarios",
     "reset": {
       "action": "Restablecer",
-      "undoHint": "Se guarda una copia del archivo. El mod lo volverá a crear la próxima vez que inicie el juego."
+      "undoHint": "El mod lo creará de nuevo al iniciar el juego"
     },
-    "resetDone": "Archivo quitado: el mod lo volverá a crear al iniciar",
+    "resetDone": "Archivo restablecido",
     "resetFailed": "No se pudo restablecer el archivo",
-    "resetFailedHint": "No se pudo quitar el archivo. Cierre el juego o el editor que lo tiene abierto y vuelva a intentarlo.",
-    "restoredFile": "Archivo restaurado desde el historial",
+    "resetFailedHint": "Cierre el juego o el programa que usa este archivo y vuelva a intentarlo",
+    "restoredFile": "Archivo restaurado",
     "missing": {
       "title": "El archivo ya no está",
-      "hint": "El mod lo volverá a crear la próxima vez que inicie el juego. Para recuperar su configuración anterior, restaure una copia guardada.",
-      "restore": "Comparar y restaurar"
+      "hint": "El mod lo creará en el próximo inicio del juego",
+      "restore": "Restaurar copia"
     },
     "diff": {
       "show": "Mostrar cambios",
@@ -5787,9 +5778,8 @@
     },
     "saveWithIssue": {
       "title": "¿Guardar el archivo con un error?",
-      "hint": "Puede que el mod no pueda leer este archivo y restablezca su configuración a los valores predeterminados.",
-      "fix": "Corregirlo",
-      "confirm": "Guardar de todas formas"
+      "hint": "Puede que el mod no lea el archivo y restablezca sus ajustes",
+      "fix": "Corregirlo"
     },
     "form": {
       "search": "Buscar una opción",
@@ -5801,16 +5791,16 @@
       "items_other": "{{count}} elementos",
       "emptyList": "lista vacía",
       "editInText": "Editar como texto",
-      "empty": "Este archivo no tiene opciones que quepan en un formulario",
+      "empty": "No hay opciones para el formulario",
       "notFound": "No se encontraron opciones",
       "range": "rango {{min}} – {{max}}",
       "default": "predeterminado: {{value}}",
       "resetField": "Restaurar el valor predeterminado",
-      "partial": "El archivo tiene un error de sintaxis, así que puede que al formulario le falten opciones. Haga clic para ir al error."
+      "partial": "El archivo tiene un error y el formulario no muestra todas las opciones"
     },
     "searchModeLabel": "Buscar en",
     "fileCopies": "Copias del archivo",
-    "noCopies": "Todavía no hay copias: la primera aparece después de guardar este archivo."
+    "noCopies": "La copia aparecerá tras el primer guardado"
   },
   "modpackDiff": {
     "updated": "Se actualizará",

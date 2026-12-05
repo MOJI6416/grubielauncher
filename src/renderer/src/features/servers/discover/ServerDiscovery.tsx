@@ -22,8 +22,8 @@ import {
   TriangleAlert,
   Users,
 } from "@/components/icons";
+import { KeyValue } from "@renderer/components/layout/KeyValue";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -47,17 +47,18 @@ import { LoaderLabel } from "@renderer/components/Loaders";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { useEntranceWave } from "@renderer/utilities/useEntranceWave";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
-import { formatCompactNumber, formatNumber } from "@renderer/utilities/numbers";
+import { formatCompactNumber } from "@renderer/utilities/numbers";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { SortMenu } from "@renderer/components/SortMenu";
 import {
   Empty,
+  EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { PingBars, StatusDot } from "../ServerVisuals";
+import { PingBars, StatusDot, formatPlayers } from "../ServerVisuals";
 import { useServerStatuses } from "../useServerStatuses";
 import {
   type ServerFit,
@@ -82,6 +83,7 @@ import { friendsOn } from "@renderer/features/friends/friendsOnServers";
 const api = window.api;
 
 const ROW_HEIGHT = 56;
+const CATEGORY_LIMIT = 8;
 
 export type DiscoveryType = "compatible" | "all" | "vanilla" | "modpack";
 
@@ -91,7 +93,6 @@ export function ServerDiscovery({
   initialServer,
   isBusy = false,
   offlineReason = null,
-  tone = "inset",
   renderActions,
 }: {
   leading?: ReactNode;
@@ -99,7 +100,6 @@ export function ServerDiscovery({
   initialServer?: ModrinthServer;
   isBusy?: boolean;
   offlineReason?: string | null;
-  tone?: "card" | "inset";
   renderActions: (server: ModrinthServer, fit: ServerFit | null) => ReactNode;
 }) {
   const { t } = useTranslation();
@@ -215,9 +215,7 @@ export function ServerDiscovery({
   >({});
   const [isGalleryOpen, setGalleryOpen] = useState(false);
   const activeServerId = active?.id ?? null;
-  const hasActiveGallery = activeServerId
-    ? activeServerId in galleries
-    : false;
+  const hasActiveGallery = activeServerId ? activeServerId in galleries : false;
 
   useEffect(() => {
     if (!activeServerId || offlineReason || hasActiveGallery) return;
@@ -243,40 +241,103 @@ export function ServerDiscovery({
       : active?.bannerUrl
         ? [{ url: active.bannerUrl }]
         : [];
-  const bannerUrl = active?.bannerUrl ?? activeGallery[0]?.thumbnail ?? null;
-
-  const surface = tone === "card" ? "bg-card" : "bg-surface-1";
-  const raised = tone === "card" ? "bg-surface-3" : "bg-surface-2";
 
   const types: DiscoveryType[] = instance
     ? ["compatible", "all", "vanilla", "modpack"]
     : ["all", "vanilla", "modpack"];
 
+  const facts = active
+    ? [
+        {
+          id: "online",
+          label: t("servers.discover.online"),
+          value: active.ping
+            ? formatPlayers({
+                online: active.ping.playersOnline,
+                max: active.ping.playersMax,
+              })
+            : null,
+        },
+        {
+          id: "plays",
+          label: t("servers.discover.plays"),
+          value: active.verifiedPlays
+            ? formatCompactNumber(active.verifiedPlays, language)
+            : null,
+        },
+        {
+          id: "follows",
+          label: t("servers.discover.follows"),
+          value: active.follows
+            ? formatCompactNumber(active.follows, language)
+            : null,
+        },
+        {
+          id: "region",
+          label: t("servers.discover.region"),
+          value: active.region
+            ? t(`servers.discover.regions.${active.region}`, {
+                defaultValue: active.region,
+              })
+            : null,
+        },
+        {
+          id: "languages",
+          label: t("servers.discover.languages"),
+          value: active.languages.length
+            ? active.languages
+                .slice(0, 3)
+                .map((code) => languageName(code, language))
+                .join(", ")
+            : null,
+        },
+      ].flatMap((fact) => (fact.value ? [{ ...fact, value: fact.value }] : []))
+    : [];
+
+  const activePing =
+    activeStatus?.state === "online" && activeStatus.latencyMs !== undefined
+      ? `${activeStatus.latencyMs} ${t("servers.ms")}`
+      : activeStatus?.state === "offline"
+        ? t("servers.discover.pingOffline")
+        : null;
+
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-2.5">
-      <div className="flex shrink-0 items-center gap-2">
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <div className="flex h-9 min-w-0 shrink-0 items-center gap-2">
         {leading}
 
-        <div className="relative min-w-28 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
-          <Input
+        <label className="flex h-9 w-full min-w-28 flex-1 items-center gap-2 rounded-lg bg-surface-2 px-3 focus-within:ring-2 focus-within:ring-ring">
+          {discovery.isLoading ? (
+            <Loader2 className="size-4 shrink-0 animate-spin text-faint" />
+          ) : (
+            <Search className="size-4 shrink-0 text-faint" />
+          )}
+          <input
             value={rawQuery}
             disabled={isBusy}
-            className="h-8 pr-8 pl-8"
             placeholder={t("servers.discover.search")}
+            aria-label={t("servers.discover.search")}
+            className="h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-faint disabled:opacity-50"
             onChange={(event) => setRawQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && rawQuery) {
+                event.preventDefault();
+                event.stopPropagation();
+                setRawQuery("");
+              }
+            }}
           />
-          {discovery.isLoading && (
-            <Loader2 className="absolute top-1/2 right-2.5 size-4 -translate-y-1/2 animate-spin text-faint" />
-          )}
-        </div>
+        </label>
 
         <Select
           value={type}
           disabled={isBusy}
           onValueChange={(value) => setType(value as DiscoveryType)}
         >
-          <SelectTrigger size="sm" className="w-36 shrink-0">
+          <SelectTrigger
+            className="w-fit min-w-32 shrink-0"
+            aria-label={t("servers.discover.typeLabel")}
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -290,7 +351,6 @@ export function ServerDiscovery({
 
         <div className="w-32 shrink-0">
           <VirtualizedSelect
-            size="sm"
             aria-label={t("versions.version")}
             value={
               isCompatible && instance ? instance.gameVersion : gameVersion
@@ -316,7 +376,6 @@ export function ServerDiscovery({
 
         <div className="w-36 shrink-0">
           <VirtualizedSelect
-            size="sm"
             aria-label={t("servers.discover.languages")}
             value={serverLanguage}
             placeholder={t("servers.discover.anyLanguage")}
@@ -334,6 +393,7 @@ export function ServerDiscovery({
         <SortMenu
           value={sort}
           disabled={isBusy}
+          className="size-9"
           options={MODRINTH_SERVER_SORTS.map((value) => ({
             value,
             label: t(`servers.discover.sort.${value}`),
@@ -342,25 +402,20 @@ export function ServerDiscovery({
         />
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_20rem] gap-3">
-        <section
-          className={cn(
-            "flex min-h-0 flex-col overflow-hidden rounded-xl border border-border",
-            surface,
-          )}
-        >
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_21rem] gap-4">
+        <section className="flex min-h-0 flex-col">
           <div
             ref={setScrollElement}
-            className="min-h-0 flex-1 overflow-y-auto p-1.5"
+            className="min-h-0 flex-1 overflow-y-auto rounded-xl"
           >
             {items.length === 0 && discovery.isLoading && !offlineReason ? (
               <ListSkeleton
-                rows={9}
+                rows={8}
                 rowClassName="h-14"
-                iconClassName="size-10 rounded-lg"
+                iconClassName="size-9 rounded-lg"
               />
             ) : items.length === 0 ? (
-              <Empty className="h-full border-0 bg-transparent">
+              <Empty className="h-full rounded-xl bg-surface-2">
                 <EmptyHeader>
                   <EmptyMedia variant="icon">
                     {discovery.error || offlineReason ? (
@@ -388,23 +443,19 @@ export function ServerDiscovery({
                   </EmptyDescription>
                 </EmptyHeader>
                 {discovery.error && !offlineReason ? (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={discovery.reload}
-                  >
-                    <RotateCw />
-                    {t("common.retry")}
-                  </Button>
+                  <EmptyContent>
+                    <Button variant="outline" onClick={discovery.reload}>
+                      <RotateCw />
+                      {t("common.retry")}
+                    </Button>
+                  </EmptyContent>
                 ) : (
                   isCompatible && (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => setType("all")}
-                    >
-                      {t("servers.discover.showAll")}
-                    </Button>
+                    <EmptyContent>
+                      <Button variant="outline" onClick={() => setType("all")}>
+                        {t("servers.discover.type.all")}
+                      </Button>
+                    </EmptyContent>
                   )
                 )}
               </Empty>
@@ -421,6 +472,10 @@ export function ServerDiscovery({
 
                   const status = statuses[server.address];
                   const fit = instance ? serverFit(server, instance) : null;
+                  const playersOnline = formatCompactNumber(
+                    server.ping?.playersOnline ?? 0,
+                    language,
+                  );
 
                   return (
                     <button
@@ -431,39 +486,40 @@ export function ServerDiscovery({
                       data-wave-row
                       style={
                         {
-                          height: `${row.size}px`,
                           transform: `translateY(${row.start}px)`,
                           "--wave-index": row.index,
                         } as CSSProperties
                       }
                       onClick={() => setActiveId(server.id)}
-                      className={cn(
-                        "absolute top-0 left-0 flex w-full items-center gap-2.5 rounded-lg px-2 text-left transition-colors hover:bg-row-hover aria-selected:bg-row-selected",
-                      )}
+                      className="absolute top-0 left-0 flex h-13 w-full items-center gap-3 rounded-xl bg-surface-2 pr-3 pl-2.5 text-left transition-colors hover:bg-surface-3 aria-selected:bg-row-selected"
                     >
-                      <ServerArt
-                        server={server}
-                        size="size-10"
-                        raised={raised}
-                      />
+                      <ServerArt server={server} size="size-9" />
 
                       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                         <span className="flex min-w-0 items-center gap-1.5">
-                          <Hint content={server.name} variant="text" truncatedOnly>
-                            <span className="min-w-0 truncate text-sm font-medium text-foreground">
+                          <Hint
+                            content={server.name}
+                            variant="text"
+                            truncatedOnly
+                          >
+                            <span className="min-w-0 truncate text-sm font-semibold text-foreground">
                               {server.name}
                             </span>
                           </Hint>
                           {server.content.kind === "modpack" && (
-                            <span className="shrink-0 rounded bg-surface-3 px-1.5 text-3xs leading-4 text-muted-foreground">
+                            <span className="shrink-0 rounded-md bg-surface-3 px-1.5 text-xs leading-5 text-muted-foreground">
                               {t("servers.discover.modpack")}
                             </span>
                           )}
                           {fit && fit !== "ready" && (
-                            <Hint content={t(`servers.discover.fitShort.${fit}`)}>
+                            <Hint
+                              content={t(`servers.discover.fitShort.${fit}`)}
+                            >
                               <TriangleAlert
-                                className="size-3 shrink-0 text-warning"
-                                aria-label={t(`servers.discover.fitShort.${fit}`)}
+                                className="size-3.5 shrink-0 text-warning"
+                                aria-label={t(
+                                  `servers.discover.fitShort.${fit}`,
+                                )}
                               />
                             </Hint>
                           )}
@@ -484,12 +540,9 @@ export function ServerDiscovery({
                       />
 
                       <span className="flex shrink-0 flex-col items-end gap-1">
-                        <span className="flex items-center gap-1 font-mono text-xs tabular-nums text-foreground">
-                          <Users className="size-3 text-faint" />
-                          {formatCompactNumber(
-                            server.ping?.playersOnline ?? 0,
-                            language,
-                          )}
+                        <span className="flex items-center gap-1 text-body whitespace-nowrap text-foreground tabular-nums">
+                          <Users className="size-3.5 text-faint" />
+                          {playersOnline}
                         </span>
                         {status?.state === "pending" || !status ? (
                           <Loader2 className="size-3 animate-spin text-faint" />
@@ -508,225 +561,132 @@ export function ServerDiscovery({
           </div>
 
           {discovery.isLoadingMore && (
-            <div className="flex h-7 shrink-0 items-center justify-center gap-2 border-t border-border text-2xs text-muted-foreground">
-              <Loader2 className="size-3 animate-spin" />
+            <div className="flex h-8 shrink-0 items-center justify-center gap-2 text-xs text-muted-foreground">
+              <Loader2 className="size-3.5 animate-spin" />
               {t("common.searching")}
             </div>
           )}
         </section>
 
-        <section
-          className={cn(
-            "flex min-h-0 flex-col overflow-hidden rounded-xl border border-border",
-            surface,
-          )}
-        >
+        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           {!active ? (
-            <Empty className="h-full border-0 bg-transparent">
+            <Empty className="h-full">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
                   <ServerIcon />
                 </EmptyMedia>
-                <EmptyDescription>
-                  {t("servers.discover.pickHint")}
-                </EmptyDescription>
+                <EmptyTitle>{t("servers.selectHint")}</EmptyTitle>
               </EmptyHeader>
             </Empty>
           ) : (
             <>
-              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-                {bannerUrl && (
-                  <button
-                    type="button"
-                    aria-label={t("common.gallery")}
-                    className="group relative h-24 w-full shrink-0 overflow-hidden border-b border-border focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                    onClick={() => setGalleryOpen(true)}
-                  >
-                    <img
-                      src={bannerUrl}
-                      alt=""
-                      draggable={false}
-                      className="size-full object-cover transition-opacity group-hover:opacity-85"
-                    />
-                    {activeGallery.length > 1 && (
-                      <span className="absolute right-2 bottom-2 flex items-center gap-1 rounded-md border border-border bg-surface-1/90 px-1.5 py-0.5 text-3xs text-muted-foreground">
-                        <Images className="size-3" />
-                        <span className="font-mono tabular-nums">
-                          {activeGallery.length}
-                        </span>
-                      </span>
-                    )}
-                  </button>
-                )}
-                {isGalleryOpen && galleryImages.length > 0 && (
-                  <RemoteGalleryViewer
-                    images={galleryImages}
-                    startIndex={0}
-                    title={active.name}
-                    onClose={() => setGalleryOpen(false)}
-                  />
-                )}
+              {isGalleryOpen && galleryImages.length > 0 && (
+                <RemoteGalleryViewer
+                  images={galleryImages}
+                  startIndex={0}
+                  title={active.name}
+                  onClose={() => setGalleryOpen(false)}
+                />
+              )}
 
-                <div className="flex shrink-0 items-start gap-2.5 p-2.5">
-                  <ServerArt server={active} size="size-12" raised={raised} />
+              <header className="flex shrink-0 items-start gap-3 px-4 pt-3 pb-3">
+                <ServerArt server={active} size="size-10" />
 
-                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <Hint content={active.name} variant="text" truncatedOnly>
-                      <span className="truncate text-sm font-semibold text-foreground">
-                        {active.name}
-                      </span>
-                    </Hint>
-                    <span className="flex min-w-0 items-center gap-1">
-                      <StatusDot
-                        state={activeStatus?.state ?? "pending"}
-                        className="shrink-0"
-                      />
-                      <Hint
-                        content={active.address}
-                        variant="text"
-                        truncatedOnly
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <Hint content={active.name} variant="text" truncatedOnly>
+                    <h2 className="truncate text-sm font-semibold text-foreground">
+                      {active.name}
+                    </h2>
+                  </Hint>
+                  <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+                    <StatusDot state={activeStatus?.state ?? "pending"} />
+                    <Hint content={t("servers.copyAddress")}>
+                      <button
+                        type="button"
+                        aria-label={t("servers.copyAddress")}
+                        onClick={() => void copyWithFeedback(active.address)}
+                        className="group flex min-w-0 items-center gap-1 text-left transition-colors hover:text-foreground"
                       >
-                        <span className="min-w-0 truncate font-mono text-2xs text-muted-foreground">
+                        <span className="min-w-0 truncate">
                           {active.address}
                         </span>
-                      </Hint>
-                      <Hint content={t("servers.copyAddress")}>
-                        <button
-                          type="button"
-                          aria-label={t("servers.copyAddress")}
-                          onClick={() => void copyWithFeedback(active.address)}
-                          className="flex size-5 shrink-0 items-center justify-center rounded text-faint transition-colors hover:bg-surface-3 hover:text-foreground"
-                        >
-                          <Copy className="size-3" />
-                        </button>
-                      </Hint>
-                    </span>
-                  </div>
+                        <Copy className="size-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+                      </button>
+                    </Hint>
+                    {activePing && (
+                      <span className="shrink-0 whitespace-nowrap text-faint tabular-nums">
+                        {activePing}
+                      </span>
+                    )}
+                  </span>
+                </div>
 
-                  <Hint content={t("servers.discover.openModrinth")}>
+                {galleryImages.length > 0 && (
+                  <Hint content={t("common.gallery")}>
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      className="size-7 shrink-0"
-                      aria-label={t("servers.discover.openModrinth")}
-                      onClick={() => void api.shell.openExternal(active.url)}
+                      className="shrink-0"
+                      aria-label={t("common.gallery")}
+                      onClick={() => setGalleryOpen(true)}
                     >
-                      <ExternalLink className="size-3.5" />
+                      <Images />
                     </Button>
                   </Hint>
-                </div>
+                )}
+                <Hint content={t("servers.discover.openModrinth")}>
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    className="-mr-2 shrink-0"
+                    aria-label={t("servers.discover.openModrinth")}
+                    onClick={() => void api.shell.openExternal(active.url)}
+                  >
+                    <ExternalLink />
+                  </Button>
+                </Hint>
+              </header>
 
+              <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-4 pb-3">
                 {active.summary && (
-                  <p className="shrink-0 px-2.5 pb-2 text-xs leading-snug break-words text-muted-foreground">
-                    {active.summary}
-                  </p>
+                  <Hint content={active.summary} variant="text" truncatedOnly>
+                    <p className="line-clamp-3 shrink-0 text-body leading-snug break-words text-muted-foreground">
+                      {active.summary}
+                    </p>
+                  </Hint>
                 )}
 
-                <ServerContentCard server={active} raised={raised} />
+                <ServerContentLine server={active} />
+
+                {active.categories.length > 0 && (
+                  <div className="flex shrink-0 flex-wrap gap-1">
+                    {active.categories
+                      .slice(0, CATEGORY_LIMIT)
+                      .map((category) => (
+                        <span
+                          key={category}
+                          className="rounded-md bg-surface-3 px-1.5 py-0.5 text-xs text-muted-foreground"
+                        >
+                          {t(`servers.discover.categories.${category}`, {
+                            defaultValue: category,
+                          })}
+                        </span>
+                      ))}
+                  </div>
+                )}
 
                 <ServerFriendsSection
                   groups={friendsByServer}
                   address={active.address}
-                  raised={raised}
-                  className="px-2.5 pb-2.5"
+                  raised="bg-surface-3"
                 />
 
-                {active.categories.length > 0 && (
-                  <div className="flex flex-wrap gap-1 px-2.5 pb-2.5">
-                    {active.categories.slice(0, 8).map((category) => (
-                      <span
-                        key={category}
-                        className={cn(
-                          "rounded-md px-1.5 py-0.5 text-2xs text-muted-foreground",
-                          raised,
-                        )}
-                      >
-                        {t(`servers.discover.categories.${category}`, {
-                          defaultValue: category,
-                        })}
-                      </span>
-                    ))}
-                  </div>
+                {facts.length > 0 && (
+                  <KeyValue items={facts} className="shrink-0 tabular-nums" />
                 )}
-
-                <dl className="mt-auto divide-y divide-border/60 border-t border-border/60">
-                  {[
-                    {
-                      key: "online",
-                      label: t("servers.discover.online"),
-                      value: active.ping
-                        ? `${formatCount(active.ping.playersOnline, language)}/${formatCount(active.ping.playersMax, language)}`
-                        : null,
-                    },
-                    {
-                      key: "ping",
-                      label: t("servers.discover.ping"),
-                      value:
-                        activeStatus?.state === "online" &&
-                        activeStatus.latencyMs !== undefined
-                          ? `${activeStatus.latencyMs} ${t("servers.ms")}`
-                          : activeStatus?.state === "offline"
-                            ? t("servers.discover.pingOffline")
-                            : null,
-                    },
-                    {
-                      key: "plays",
-                      label: t("servers.discover.plays"),
-                      value: active.verifiedPlays
-                        ? formatCompactNumber(active.verifiedPlays, language)
-                        : null,
-                    },
-                    {
-                      key: "follows",
-                      label: t("servers.discover.follows"),
-                      value: active.follows
-                        ? formatCompactNumber(active.follows, language)
-                        : null,
-                    },
-                    {
-                      key: "region",
-                      label: t("servers.discover.region"),
-                      value: active.region
-                        ? t(`servers.discover.regions.${active.region}`, {
-                            defaultValue: active.region,
-                          })
-                        : null,
-                    },
-                    {
-                      key: "languages",
-                      label: t("servers.discover.languages"),
-                      value: active.languages.length
-                        ? active.languages
-                            .slice(0, 3)
-                            .map((code) => languageName(code, language))
-                            .join(", ")
-                        : null,
-                    },
-                  ]
-                    .filter((row) => !!row.value)
-                    .map((row) => (
-                      <div
-                        key={row.key}
-                        className="flex items-center gap-2 px-2.5 py-1.5"
-                      >
-                        <dt className="shrink-0 text-xs text-muted-foreground">
-                          {row.label}
-                        </dt>
-                        <Hint
-                          content={row.value ?? undefined}
-                          variant="text"
-                          truncatedOnly
-                        >
-                          <dd className="ml-auto min-w-0 truncate font-mono text-xs tabular-nums text-foreground">
-                            {row.value}
-                          </dd>
-                        </Hint>
-                      </div>
-                    ))}
-                </dl>
               </div>
 
-              <div className="grid shrink-0 gap-2 border-t border-border p-2.5">
+              <div className="grid shrink-0 gap-2 px-4 pb-3">
                 {renderActions(active, activeFit)}
               </div>
             </>
@@ -737,24 +697,11 @@ export function ServerDiscovery({
   );
 }
 
-function formatCount(value: number, language: string): string {
-  return formatNumber(value, language);
-}
-
-function ServerArt({
-  server,
-  size,
-  raised,
-}: {
-  server: ModrinthServer;
-  size: string;
-  raised: string;
-}) {
+function ServerArt({ server, size }: { server: ModrinthServer; size: string }) {
   return (
     <span
       className={cn(
-        "flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border",
-        raised,
+        "flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-3",
         size,
       )}
     >
@@ -773,25 +720,18 @@ function ServerArt({
   );
 }
 
-function ServerContentCard({
-  server,
-  raised,
-}: {
-  server: ModrinthServer;
-  raised: string;
-}) {
+function ServerContentLine({ server }: { server: ModrinthServer }) {
   const { t } = useTranslation();
   const { content } = server;
   const versions = summarizeVersions(content.gameVersions);
+  const title =
+    content.kind === "modpack"
+      ? content.title || t("servers.discover.packOf")
+      : t("servers.discover.vanilla");
 
   return (
-    <div
-      className={cn(
-        "mx-2.5 mb-2.5 flex items-center gap-2 rounded-lg border border-border p-2",
-        raised,
-      )}
-    >
-      <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-background/40">
+    <div className="flex h-6 min-w-0 shrink-0 items-center gap-2">
+      <span className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface-3 text-faint">
         {content.kind === "modpack" && content.iconUrl ? (
           <img
             src={content.iconUrl}
@@ -800,41 +740,28 @@ function ServerContentCard({
             className="size-full object-cover"
           />
         ) : content.kind === "modpack" ? (
-          <Package className="size-4 text-faint" />
+          <Package className="size-3.5" />
         ) : (
-          <ServerIcon className="size-4 text-faint" />
+          <ServerIcon className="size-3.5" />
         )}
       </span>
-
-      <span className="flex min-w-0 flex-1 flex-col">
-        <Hint
-          content={
-            content.kind === "modpack"
-              ? content.title || t("servers.discover.packOf")
-              : t("servers.discover.vanilla")
-          }
-          variant="text"
-          truncatedOnly
-        >
-          <span className="truncate text-xs font-medium text-foreground">
-            {content.kind === "modpack"
-              ? content.title || t("servers.discover.packOf")
-              : t("servers.discover.vanilla")}
+      <Hint content={title} variant="text" truncatedOnly>
+        <span className="min-w-0 truncate text-body font-medium text-foreground">
+          {title}
+        </span>
+      </Hint>
+      {content.kind === "modpack" && content.loaders[0] && (
+        <span className="shrink-0 text-xs text-muted-foreground">
+          <LoaderLabel loader={content.loaders[0]} />
+        </span>
+      )}
+      {versions && (
+        <Hint content={versions} variant="text" truncatedOnly>
+          <span className="min-w-0 shrink truncate text-xs text-muted-foreground tabular-nums">
+            {versions}
           </span>
         </Hint>
-        <span className="flex min-w-0 items-center gap-1.5 text-2xs text-faint">
-          {content.kind === "modpack" && content.loaders[0] && (
-            <LoaderLabel loader={content.loaders[0]} />
-          )}
-          {versions && (
-            <Hint content={versions} variant="text" truncatedOnly>
-              <span className="min-w-0 truncate font-mono tabular-nums">
-                {versions}
-              </span>
-            </Hint>
-          )}
-        </span>
-      </span>
+      )}
     </div>
   );
 }
