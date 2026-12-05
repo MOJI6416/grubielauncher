@@ -480,7 +480,7 @@
     "multiSentence": 0
   },
   "schematics": {
-    "chars": 1854,
+    "chars": 1830,
     "explanatory": 7,
     "long": 2,
     "multiSentence": 3
@@ -708,7 +708,7 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 178299,
+    "chars": 178275,
     "explanatory": 687,
     "long": 211,
     "multiSentence": 367
