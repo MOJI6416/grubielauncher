@@ -173,12 +173,12 @@
     "launcherSession": "Launcher-Sitzung",
     "providerSession": "{{provider}}-Sitzung",
     "providerPitch": {
-      "discord": "Skins und Umhänge, Freunde und Sprachchat",
-      "microsoft": "Offizielle Server und der Mojang-Skin",
-      "elyby": "Skins auf ely.by, ohne Xbox",
-      "plain": "Ohne Passwort: Einzelspieler und LAN",
-      "littleskin": "Skins auf littleskin.cn, ohne Xbox",
-      "yggdrasil": "Blessing Skin und andere Skin-Server"
+      "discord": "Skins und Umhänge direkt im Launcher",
+      "microsoft": "Lizenz: offizielle Server und der Mojang-Skin",
+      "elyby": "Skin von ely.by",
+      "plain": "Ohne Passwort und Internet: Einzelspieler und LAN",
+      "littleskin": "Skin von littleskin.cn",
+      "yggdrasil": "Eigener Skin-Server: Blessing Skin und andere"
     },
     "longNicknameOffline": "Das Spiel akzeptiert keinen Spielernamen über 16 Zeichen oder mit Sonderzeichen. Ersetzen Sie dieses Konto durch eines mit kurzem Namen.",
     "upgradeTitle": "Zu einem vollwertigen Konto wechseln",
@@ -260,7 +260,6 @@
       "oauthUnavailable": "Die Anmeldung über die LittleSkin-Website ist gerade nicht verfügbar. Melden Sie sich mit Passwort an."
     },
     "yggdrasil": "authlib-injector-Server",
-    "yggdrasilSkinSite": "Seite des Servers",
     "yggdrasilForm": {
       "title": "Mit einem authlib-injector-Server anmelden",
       "hint": "Jeder Skin-Server mit authlib-injector funktioniert. Geben Sie die Adresse ein oder ziehen Sie die authlib-injector-Schaltfläche hierher.",
@@ -286,13 +285,6 @@
       "unsupported": "Über diesen Server ist diese Anmeldung nicht möglich – wählen Sie die passende Anmeldung in der Liste links.",
       "invalidCredentials": "Falsche E-Mail, falscher Spielername oder falsches Passwort.",
       "noProfiles": "Dieses Konto hat noch keine Spieler. Erstellen Sie einen auf der Seite des Servers und melden Sie sich erneut an."
-    },
-    "featureShort": {
-      "onlineServers": "Offizielle Server",
-      "skins": "Skins",
-      "capes": "Umhänge",
-      "friends": "Freunde und Sprachchat",
-      "worksOffline": "Ohne Internet"
     },
     "removeQuestion": "Konto {{nickname}} entfernen?",
     "removeLoss": "Der Launcher vergisst diese Anmeldung. Um das Konto zurückzuholen, melden Sie sich erneut an."
@@ -4729,7 +4721,8 @@
     "helpStep3": "Ein Paket ohne Updates seit 30 Tagen verlässt den Katalog",
     "notPublished": "Noch nicht veröffentlicht",
     "notPublishedEmpty": "Alle Ihre Instanzen sind bereits veröffentlicht",
-    "notPublishedNoInstances": "Noch keine Instanzen – erstellen Sie eine, dann können Sie sie veröffentlichen",
+    "notPublishedNoInstances": "Noch keine Instanzen",
+    "notPublishedNoOwn": "Keine eigenen Instanzen – veröffentlichen können Sie nur selbst erstellte",
     "notPublishedUnknown": "Die Liste erscheint, sobald Ihre veröffentlichten Modpacks geladen sind",
     "openInstance": "Instanz öffnen",
     "deleteLoss": "Link und Code funktionieren für niemanden mehr; Ihre lokale Kopie der Instanz bleibt auf diesem Computer.",

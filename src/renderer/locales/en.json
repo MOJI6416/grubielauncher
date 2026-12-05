@@ -173,12 +173,12 @@
     "launcherSession": "Launcher session",
     "providerSession": "{{provider}} session",
     "providerPitch": {
-      "discord": "Skins and capes, friends and voice",
-      "microsoft": "Official servers and the Mojang skin",
-      "elyby": "Skins on ely.by, no Xbox needed",
-      "plain": "No password: singleplayer and LAN",
-      "littleskin": "Skins on littleskin.cn, no Xbox needed",
-      "yggdrasil": "Blessing Skin and other skin servers"
+      "discord": "Skins and capes right in the launcher",
+      "microsoft": "Licensed: official servers and the Mojang skin",
+      "elyby": "Skin from ely.by",
+      "plain": "No password or internet: singleplayer and LAN",
+      "littleskin": "Skin from littleskin.cn",
+      "yggdrasil": "Your own skin server: Blessing Skin and others"
     },
     "longNicknameOffline": "The game won’t accept a nickname over 16 characters or with special characters. Replace this account with one that has a short nickname.",
     "upgradeTitle": "Switch to a full account",
@@ -260,7 +260,6 @@
       "oauthUnavailable": "Signing in on the LittleSkin website is unavailable right now. Sign in with a password."
     },
     "yggdrasil": "authlib-injector server",
-    "yggdrasilSkinSite": "server's site",
     "yggdrasilForm": {
       "title": "Sign in with an authlib-injector server",
       "hint": "Any skin server with authlib-injector works. Enter the site address or drag its authlib-injector button here.",
@@ -286,13 +285,6 @@
       "unsupported": "You can't sign in through this server this way — pick the matching sign-in in the list on the left.",
       "invalidCredentials": "Wrong email, player name or password.",
       "noProfiles": "This account has no players yet. Create one on the server's site and sign in again."
-    },
-    "featureShort": {
-      "onlineServers": "Official servers",
-      "skins": "Skins",
-      "capes": "Capes",
-      "friends": "Friends and voice",
-      "worksOffline": "Works offline"
     },
     "removeQuestion": "Remove the account {{nickname}}?",
     "removeLoss": "The launcher will forget this sign-in. To bring the account back, sign in to it again."
@@ -4729,7 +4721,8 @@
     "helpStep3": "A pack with no updates for 30 days leaves the catalog",
     "notPublished": "Not published yet",
     "notPublishedEmpty": "Every instance of yours is already published",
-    "notPublishedNoInstances": "No instances yet — create one and you can publish it",
+    "notPublishedNoInstances": "No instances yet",
+    "notPublishedNoOwn": "No instances of your own — you can only publish ones you created",
     "notPublishedUnknown": "The list appears once your published modpacks load",
     "openInstance": "Open instance",
     "deleteLoss": "Its link and code stop working for everyone; your local copy of the instance stays on this computer.",

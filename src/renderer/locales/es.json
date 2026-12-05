@@ -173,12 +173,12 @@
     "launcherSession": "Sesión del launcher",
     "providerSession": "Sesión de {{provider}}",
     "providerPitch": {
-      "discord": "Skins y capas, amigos y voz",
-      "microsoft": "Servidores oficiales y la skin de Mojang",
-      "elyby": "Skins en ely.by, sin Xbox",
-      "plain": "Sin contraseña: un jugador y LAN",
-      "littleskin": "Skins en littleskin.cn, sin Xbox",
-      "yggdrasil": "Blessing Skin y otros servidores de skins"
+      "discord": "Skins y capas desde el launcher",
+      "microsoft": "Licencia: servidores oficiales y la skin de Mojang",
+      "elyby": "Skin desde ely.by",
+      "plain": "Sin contraseña ni internet: un jugador y LAN",
+      "littleskin": "Skin desde littleskin.cn",
+      "yggdrasil": "Su propio servidor de skins: Blessing Skin y otros"
     },
     "longNicknameOffline": "El juego no acepta nombres de más de 16 caracteres o con caracteres especiales. Reemplace esta cuenta por una con un nombre corto.",
     "upgradeTitle": "Pasar a una cuenta completa",
@@ -260,7 +260,6 @@
       "oauthUnavailable": "El inicio de sesión en el sitio de LittleSkin no está disponible ahora. Inicie sesión con contraseña."
     },
     "yggdrasil": "Servidor authlib-injector",
-    "yggdrasilSkinSite": "sitio del servidor",
     "yggdrasilForm": {
       "title": "Iniciar sesión con un servidor authlib-injector",
       "hint": "Sirve cualquier servidor de skins con authlib-injector. Ingrese la dirección del sitio o arrastre aquí su botón de authlib-injector.",
@@ -286,13 +285,6 @@
       "unsupported": "No se puede iniciar sesión así con este servidor: elija el inicio de sesión adecuado en la lista de la izquierda.",
       "invalidCredentials": "Correo, nombre de jugador o contraseña incorrectos.",
       "noProfiles": "Esta cuenta aún no tiene jugadores. Cree uno en el sitio del servidor e inicie sesión de nuevo."
-    },
-    "featureShort": {
-      "onlineServers": "Servidores oficiales",
-      "skins": "Skins",
-      "capes": "Capas",
-      "friends": "Amigos y voz",
-      "worksOffline": "Sin internet"
     },
     "removeQuestion": "¿Eliminar la cuenta {{nickname}}?",
     "removeLoss": "El launcher olvidará este inicio de sesión. Para recuperar la cuenta, vuelva a iniciar sesión en ella."
@@ -4776,7 +4768,8 @@
     "helpStep3": "Un paquete sin actualizaciones durante 30 días sale del catálogo",
     "notPublished": "Aún sin publicar",
     "notPublishedEmpty": "Todas sus instancias ya están publicadas",
-    "notPublishedNoInstances": "Todavía no hay instancias: cree una y podrá publicarla",
+    "notPublishedNoInstances": "Todavía no hay instancias",
+    "notPublishedNoOwn": "No tiene instancias propias: solo puede publicar las que creó",
     "notPublishedUnknown": "La lista aparece cuando se cargan sus modpacks publicados",
     "openInstance": "Abrir instancia",
     "deleteLoss": "Su enlace y su código dejarán de funcionar para todos; su copia local de la instancia se queda en esta computadora.",

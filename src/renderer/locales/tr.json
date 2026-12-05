@@ -173,12 +173,12 @@
     "launcherSession": "Başlatıcı oturumu",
     "providerSession": "{{provider}} oturumu",
     "providerPitch": {
-      "discord": "Skinler ve pelerinler, arkadaşlar ve ses",
-      "microsoft": "Resmî sunucular ve Mojang skini",
-      "elyby": "ely.by’da skinler, Xbox gerekmez",
-      "plain": "Şifresiz: tek oyunculu ve LAN",
-      "littleskin": "Skinler littleskin.cn sitesinde, Xbox gerekmez",
-      "yggdrasil": "Blessing Skin ve diğer skin sunucuları"
+      "discord": "Skinler ve pelerinler doğrudan başlatıcıda",
+      "microsoft": "Lisans: resmî sunucular ve Mojang skini",
+      "elyby": "ely.by’dan skin",
+      "plain": "Şifresiz ve internetsiz: tek oyunculu ve LAN",
+      "littleskin": "littleskin.cn’den skin",
+      "yggdrasil": "Kendi skin sunucunuz: Blessing Skin ve diğerleri"
     },
     "longNicknameOffline": "Oyun 16 karakterden uzun veya özel karakter içeren kullanıcı adını kabul etmez. Bu hesabı kısa adlı yeni bir hesapla değiştirin.",
     "upgradeTitle": "Tam hesaba geçiş",
@@ -260,7 +260,6 @@
       "oauthUnavailable": "LittleSkin sitesiyle giriş şu anda kullanılamıyor. Şifreyle giriş yapın."
     },
     "yggdrasil": "authlib-injector sunucusu",
-    "yggdrasilSkinSite": "sunucunun sitesi",
     "yggdrasilForm": {
       "title": "authlib-injector sunucusuyla giriş yap",
       "hint": "authlib-injector destekleyen her skin sunucusu olur. Sitenin adresini girin veya authlib-injector düğmesini buraya sürükleyin.",
@@ -286,13 +285,6 @@
       "unsupported": "Bu sunucuyla bu şekilde giriş yapılamaz — soldaki listeden uygun girişi seçin.",
       "invalidCredentials": "E-posta, oyuncu adı veya şifre yanlış.",
       "noProfiles": "Bu hesapta henüz oyuncu yok. Sunucunun sitesinde bir oyuncu oluşturup yeniden giriş yapın."
-    },
-    "featureShort": {
-      "onlineServers": "Resmî sunucular",
-      "skins": "Skinler",
-      "capes": "Pelerinler",
-      "friends": "Arkadaşlar ve ses",
-      "worksOffline": "İnternetsiz"
     },
     "removeQuestion": "{{nickname}} hesabı kaldırılsın mı?",
     "removeLoss": "Başlatıcı bu girişi unutacak. Hesabı geri almak için ona yeniden giriş yapın."
@@ -4729,7 +4721,8 @@
     "helpStep3": "30 gün boyunca güncellenmeyen paket katalogdan çıkar",
     "notPublished": "Henüz yayımlanmadı",
     "notPublishedEmpty": "Tüm kurulumlarınız zaten yayımlanmış",
-    "notPublishedNoInstances": "Henüz kurulum yok — bir tane oluşturun, sonra yayımlayabilirsiniz",
+    "notPublishedNoInstances": "Henüz kurulum yok",
+    "notPublishedNoOwn": "Kendi kurulumunuz yok — yalnızca sizin oluşturduklarınız yayımlanabilir",
     "notPublishedUnknown": "Liste, yayımlanan mod paketleriniz yüklenince görünür",
     "openInstance": "Kurulumu aç",
     "deleteLoss": "Bağlantısı ve kodu herkes için çalışmayı bırakır; kurulumun yerel kopyası bu bilgisayarda kalır.",

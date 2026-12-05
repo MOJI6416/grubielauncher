@@ -173,12 +173,12 @@
     "launcherSession": "Sesja launchera",
     "providerSession": "Sesja {{provider}}",
     "providerPitch": {
-      "discord": "Skiny i peleryny, znajomi i głos",
-      "microsoft": "Oficjalne serwery i skin Mojang",
-      "elyby": "Skiny na ely.by, bez Xboxa",
-      "plain": "Bez hasła: tryb jednoosobowy i LAN",
-      "littleskin": "Skiny na littleskin.cn, bez Xboxa",
-      "yggdrasil": "Blessing Skin i inne serwery skinów"
+      "discord": "Skiny i peleryny prosto w launcherze",
+      "microsoft": "Licencja: oficjalne serwery i skin Mojang",
+      "elyby": "Skin z ely.by",
+      "plain": "Bez hasła i internetu: tryb jednoosobowy i LAN",
+      "littleskin": "Skin z littleskin.cn",
+      "yggdrasil": "Własny serwer skinów: Blessing Skin i inne"
     },
     "longNicknameOffline": "Gra nie przyjmie nicku dłuższego niż 16 znaków ani ze znakami specjalnymi. Zastąp to konto nowym z krótkim nickiem.",
     "upgradeTitle": "Jak przejść na pełne konto",
@@ -260,7 +260,6 @@
       "oauthUnavailable": "Logowanie na stronie LittleSkin jest teraz niedostępne. Zaloguj się hasłem."
     },
     "yggdrasil": "Serwer authlib-injector",
-    "yggdrasilSkinSite": "strona serwera",
     "yggdrasilForm": {
       "title": "Logowanie przez serwer authlib-injector",
       "hint": "Pasuje każdy serwer skinów z authlib-injector. Wpisz adres strony albo przeciągnij tutaj jej przycisk authlib-injector.",
@@ -286,13 +285,6 @@
       "unsupported": "Przez ten serwer nie da się tak zalogować — wybierz odpowiednie logowanie na liście po lewej.",
       "invalidCredentials": "Błędny e-mail, nazwa gracza lub hasło.",
       "noProfiles": "To konto nie ma jeszcze graczy. Utwórz gracza na stronie serwera i zaloguj się ponownie."
-    },
-    "featureShort": {
-      "onlineServers": "Oficjalne serwery",
-      "skins": "Skiny",
-      "capes": "Peleryny",
-      "friends": "Znajomi i głos",
-      "worksOffline": "Bez internetu"
     },
     "removeQuestion": "Usunąć konto {{nickname}}?",
     "removeLoss": "Launcher zapomni to logowanie. Aby odzyskać konto, zaloguj się na nie ponownie."
@@ -4820,7 +4812,8 @@
     "helpStep3": "Paczka bez aktualizacji przez 30 dni znika z katalogu",
     "notPublished": "Jeszcze nieopublikowane",
     "notPublishedEmpty": "Wszystkie Twoje instancje są już opublikowane",
-    "notPublishedNoInstances": "Brak instancji — utwórz jakąś, a będzie można ją opublikować",
+    "notPublishedNoInstances": "Brak instancji",
+    "notPublishedNoOwn": "Brak własnych instancji — opublikować można tylko utworzone przez siebie",
     "notPublishedUnknown": "Lista pojawi się po wczytaniu opublikowanych modpacków",
     "openInstance": "Otwórz instancję",
     "deleteLoss": "Jego link i kod przestaną działać dla wszystkich; lokalna kopia instancji zostanie na tym komputerze.",

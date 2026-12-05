@@ -173,12 +173,12 @@
     "launcherSession": "Sessão do launcher",
     "providerSession": "Sessão do {{provider}}",
     "providerPitch": {
-      "discord": "Skins e capas, amigos e voz",
-      "microsoft": "Servidores oficiais e a skin da Mojang",
-      "elyby": "Skins no ely.by, sem precisar de Xbox",
-      "plain": "Sem senha: um jogador e LAN",
-      "littleskin": "Skins no littleskin.cn, sem precisar de Xbox",
-      "yggdrasil": "Blessing Skin e outros servidores de skins"
+      "discord": "Skins e capas direto no launcher",
+      "microsoft": "Licença: servidores oficiais e a skin da Mojang",
+      "elyby": "Skin do ely.by",
+      "plain": "Sem senha nem internet: um jogador e LAN",
+      "littleskin": "Skin do littleskin.cn",
+      "yggdrasil": "Seu próprio servidor de skins: Blessing Skin e outros"
     },
     "longNicknameOffline": "O jogo não aceita apelido com mais de 16 caracteres ou com caracteres especiais. Troque esta conta por uma com apelido curto.",
     "upgradeTitle": "Como mudar para uma conta completa",
@@ -260,7 +260,6 @@
       "oauthUnavailable": "O login pelo site do LittleSkin não está disponível agora. Entre com senha."
     },
     "yggdrasil": "Servidor authlib-injector",
-    "yggdrasilSkinSite": "site do servidor",
     "yggdrasilForm": {
       "title": "Entrar com um servidor authlib-injector",
       "hint": "Serve qualquer servidor de skins com authlib-injector. Digite o endereço do site ou arraste para cá o botão authlib-injector dele.",
@@ -286,13 +285,6 @@
       "unsupported": "Não é possível entrar assim por este servidor — escolha o login adequado na lista à esquerda.",
       "invalidCredentials": "E-mail, nome do jogador ou senha incorretos.",
       "noProfiles": "Esta conta ainda não tem jogadores. Crie um no site do servidor e entre de novo."
-    },
-    "featureShort": {
-      "onlineServers": "Servidores oficiais",
-      "skins": "Skins",
-      "capes": "Capas",
-      "friends": "Amigos e voz",
-      "worksOffline": "Sem internet"
     },
     "removeQuestion": "Remover a conta {{nickname}}?",
     "removeLoss": "O launcher vai esquecer este login. Para recuperar a conta, entre nela de novo."
@@ -4776,7 +4768,8 @@
     "helpStep3": "Um pacote sem atualizações por 30 dias sai do catálogo",
     "notPublished": "Ainda não publicadas",
     "notPublishedEmpty": "Todas as suas instâncias já estão publicadas",
-    "notPublishedNoInstances": "Ainda não há instâncias — crie uma e você poderá publicá-la",
+    "notPublishedNoInstances": "Ainda não há instâncias",
+    "notPublishedNoOwn": "Nenhuma instância sua — só é possível publicar as que você criou",
     "notPublishedUnknown": "A lista aparece quando seus modpacks publicados carregarem",
     "openInstance": "Abrir instância",
     "deleteLoss": "O link e o código param de funcionar para todos; sua cópia local da instância fica neste computador.",

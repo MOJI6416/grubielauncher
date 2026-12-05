@@ -6,7 +6,7 @@
     "multiSentence": 0
   },
   "accounts": {
-    "chars": 8316,
+    "chars": 8264,
     "explanatory": 20,
     "long": 21,
     "multiSentence": 37
@@ -444,9 +444,9 @@
     "multiSentence": 0
   },
   "ownModpacks": {
-    "chars": 856,
+    "chars": 837,
     "explanatory": 5,
-    "long": 1,
+    "long": 0,
     "multiSentence": 0
   },
   "packAuthor": {
@@ -708,9 +708,9 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 182616,
+    "chars": 182545,
     "explanatory": 696,
-    "long": 246,
+    "long": 245,
     "multiSentence": 401
   }
 }
