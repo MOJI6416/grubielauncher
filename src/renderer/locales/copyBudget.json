@@ -6,10 +6,10 @@
     "multiSentence": 0
   },
   "accounts": {
-    "chars": 8947,
+    "chars": 8316,
     "explanatory": 20,
-    "long": 23,
-    "multiSentence": 38
+    "long": 21,
+    "multiSentence": 37
   },
   "achievements": {
     "chars": 5455,
@@ -24,10 +24,10 @@
     "multiSentence": 6
   },
   "agent": {
-    "chars": 10890,
-    "explanatory": 41,
-    "long": 22,
-    "multiSentence": 35
+    "chars": 10094,
+    "explanatory": 38,
+    "long": 13,
+    "multiSentence": 32
   },
   "aiCrash": {
     "chars": 879,
@@ -78,15 +78,15 @@
     "multiSentence": 0
   },
   "catalog": {
-    "chars": 129,
+    "chars": 116,
     "explanatory": 0,
     "long": 0,
     "multiSentence": 0
   },
   "catalogInstall": {
-    "chars": 513,
+    "chars": 449,
     "explanatory": 2,
-    "long": 1,
+    "long": 0,
     "multiSentence": 2
   },
   "closeChoice": {
@@ -348,10 +348,10 @@
     "multiSentence": 0
   },
   "manageSkins": {
-    "chars": 5434,
+    "chars": 5206,
     "explanatory": 14,
-    "long": 9,
-    "multiSentence": 8
+    "long": 6,
+    "multiSentence": 5
   },
   "mediaViewer": {
     "chars": 202,
@@ -708,9 +708,9 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 186061,
-    "explanatory": 704,
-    "long": 279,
-    "multiSentence": 428
+    "chars": 184329,
+    "explanatory": 701,
+    "long": 264,
+    "multiSentence": 421
   }
 }
