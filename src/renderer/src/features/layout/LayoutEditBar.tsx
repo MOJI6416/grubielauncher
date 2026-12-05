@@ -47,7 +47,7 @@ export function LayoutEditBar() {
           size="sm"
           onClick={() => {
             finishLayoutEditing();
-            navigate({ name: "settings", section: "layout" });
+            navigate({ name: "settings", section: "appearance" });
           }}
         >
           <SlidersHorizontal />

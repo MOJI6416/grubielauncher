@@ -11,22 +11,19 @@ const entries: SettingsSearchEntry[] = [
     id: "memory",
     section: "game",
     title: "Память для игры",
-    description: "Сколько оперативной памяти получит Java",
-    keywords: "ram xmx озу",
+    keywords: "ram xmx озу java оперативной",
   },
   {
     id: "downloadSource",
     section: "downloads",
     title: "Источник загрузки",
-    description: "Официальные серверы или зеркало Grubie",
-    keywords: "mirror зеркало",
+    keywords: "mirror зеркало официальные серверы",
   },
   {
     id: "voicePtt",
     section: "voice",
     title: "Режим рации",
-    description: "Микрофон включается, пока зажата клавиша",
-    keywords: "ptt push to talk",
+    keywords: "ptt push to talk микрофон клавиша",
   },
 ];
 
@@ -39,7 +36,7 @@ describe("searchSettings", () => {
     expect(result.matchedIds.has("voicePtt")).toBe(true);
   });
 
-  it("matches titles, descriptions and keywords", () => {
+  it("matches titles and keywords", () => {
     expect([...searchSettings(entries, "память").matchedIds]).toEqual(["memory"]);
     expect([...searchSettings(entries, "java").matchedIds]).toEqual(["memory"]);
     expect([...searchSettings(entries, "xmx").matchedIds]).toEqual(["memory"]);

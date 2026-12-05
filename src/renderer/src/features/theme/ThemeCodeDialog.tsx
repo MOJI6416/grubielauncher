@@ -50,7 +50,7 @@ export function ThemeCodeDialog({ onClose }: { onClose: () => void }) {
           className="min-h-24 font-mono text-xs break-all"
         />
         <DialogFooter>
-          <Button variant="secondary" disabled={isBusy} onClick={onClose}>
+          <Button variant="outline" disabled={isBusy} onClick={onClose}>
             {t("common.cancel")}
           </Button>
           <Button disabled={!hasCode || isBusy} onClick={() => void submit()}>

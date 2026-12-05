@@ -8,7 +8,6 @@ import {
   ExternalLink,
   Loader2,
   RefreshCw,
-  Wifi,
   X,
 } from "@/components/icons";
 
@@ -18,6 +17,7 @@ import { Hint } from "@renderer/components/Hint";
 import { STATUS_URL } from "@/shared/config";
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -132,18 +132,15 @@ export function ConnectivityModal({
         if (!open) onClose();
       }}
     >
-      <DialogContent className="flex max-h-[85vh] flex-col gap-0 overflow-hidden p-0 sm:max-w-xl">
-        <DialogHeader className="shrink-0 border-b border-border px-5 py-4 text-left">
-          <DialogTitle className="flex items-center gap-2 text-base">
-            <Wifi className="size-4" />
-            {t("settings.connectivity.heading")}
-          </DialogTitle>
+      <DialogContent framed className="max-h-[85vh] sm:max-w-xl">
+        <DialogHeader>
+          <DialogTitle>{t("settings.connectivity.heading")}</DialogTitle>
           <DialogDescription>
             {t("settings.connectivity.description")}
           </DialogDescription>
         </DialogHeader>
 
-        <div className="shrink-0 border-b border-border bg-surface-2 px-5 py-3">
+        <div className="mx-5 mb-3 shrink-0 rounded-xl bg-surface-2 px-4 py-3">
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
               <Hint
@@ -177,7 +174,7 @@ export function ConnectivityModal({
               </Hint>
             </div>
             {total > 0 && (
-              <span className="shrink-0 font-mono text-xs tabular-nums text-faint">
+              <span className="shrink-0 text-xs tabular-nums text-faint">
                 {okCount}/{total}
               </span>
             )}
@@ -219,10 +216,10 @@ export function ConnectivityModal({
           )}
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-3">
+        <DialogBody>
           <div className="flex flex-col gap-2.5">
             {groups.map((view) => (
-              <section key={view.group} className="rounded-lg bg-surface-2 p-2">
+              <section key={view.group} className="rounded-xl bg-surface-2 p-2">
                 <div className="flex items-center gap-2 px-1 pb-1">
                   <Hint
                     content={t(`settings.connectivity.groups.${view.group}`)}
@@ -234,7 +231,7 @@ export function ConnectivityModal({
                     </p>
                   </Hint>
                   <span
-                    className={`shrink-0 font-mono text-2xs tabular-nums ${
+                    className={`shrink-0 text-xs tabular-nums ${
                       isTesting
                         ? "text-faint"
                         : view.okCount === view.total
@@ -274,7 +271,7 @@ export function ConnectivityModal({
                         {name}
                       </span>
                       <span
-                        className={`shrink-0 font-mono text-2xs tabular-nums ${
+                        className={`shrink-0 text-xs tabular-nums ${
                           !result
                             ? "text-faint"
                             : result.ok
@@ -302,35 +299,23 @@ export function ConnectivityModal({
               </p>
             )}
           </div>
-        </div>
+        </DialogBody>
 
-        <DialogFooter className="m-0 shrink-0 flex-row items-center justify-end gap-1 border-t border-border px-2 py-2">
-          <span className="flex items-center gap-1">
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled={isTesting || results.length === 0}
-              onClick={() => void copyReport()}
-            >
-              <ClipboardCopy className="size-3.5" />
-              {t("common.copy")}
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={isTesting}
-              onClick={() => void runTest()}
-            >
-              {isTesting ? (
-                <Loader2 className="size-3.5 animate-spin" />
-              ) : (
-                <RefreshCw className="size-3.5" />
-              )}
-              {isTesting
-                ? t("settings.connectivity.running")
-                : t("settings.connectivity.run")}
-            </Button>
-          </span>
+        <DialogFooter>
+          <Button
+            variant="outline"
+            disabled={isTesting || results.length === 0}
+            onClick={() => void copyReport()}
+          >
+            <ClipboardCopy />
+            {t("common.copy")}
+          </Button>
+          <Button disabled={isTesting} onClick={() => void runTest()}>
+            {isTesting ? <Loader2 className="animate-spin" /> : <RefreshCw />}
+            {isTesting
+              ? t("settings.connectivity.running")
+              : t("settings.connectivity.run")}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

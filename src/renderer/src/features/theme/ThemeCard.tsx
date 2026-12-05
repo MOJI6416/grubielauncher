@@ -170,24 +170,19 @@ export function ThemeCard({
             }
           }}
           className={cn(
-            "group flex cursor-pointer flex-col gap-2 rounded-lg border p-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-            active
-              ? "border-primary/60 bg-primary-soft"
-              : "border-border bg-surface-2 hover:bg-surface-3",
+            "group flex cursor-pointer flex-col gap-2 rounded-xl p-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+            active ? "bg-row-selected" : "bg-surface-3/60 hover:bg-surface-3",
           )}
         >
           <ThemeMiniature
             theme={theme}
             accent={accent}
-            className={cn(
-              "rounded-md ring-1 transition-shadow",
-              active ? "ring-primary/60" : "ring-border",
-            )}
+            className="rounded-lg ring-1 ring-border/60"
           />
           <div className="flex min-w-0 items-center gap-1 pl-1">
             <div className="min-w-0 flex-1">
               <div className="flex min-w-0 items-center gap-1">
-                {active && <Check className="size-3.5 shrink-0 text-primary" />}
+                {active && <Check className="size-3.5 shrink-0 text-foreground" />}
                 <Hint content={name} variant="text" truncatedOnly>
                   <span className="truncate text-sm font-medium text-foreground">{name}</span>
                 </Hint>

@@ -1676,7 +1676,6 @@
     "memory": "Memoria asignada",
     "optimizedJvm": "Optimización de la JVM",
     "highPriority": "Prioridad alta del juego",
-    "highPriorityDescription": "Ejecuta el proceso del juego con prioridad superior a la normal: puede ayudar en equipos cargados",
     "saved": "Guardado",
     "saveFailed": "No se pudo guardar la configuración",
     "language": "Idioma de la interfaz",
@@ -1708,28 +1707,25 @@
         "ok": "Las descargas de Minecraft funcionarán",
         "okMirror": "Las descargas pasarán por el espejo",
         "viaMirror": "Mojang no está accesible: las descargas pasarán por el espejo",
-        "officialDown": "La fuente oficial no está accesible. Cambie a «Automática» o «Espejo».",
+        "officialDown": "La fuente oficial no está accesible: elija «Automática» o «Espejo».",
         "mirrorDown": "El espejo no está accesible. Cambie a «Automática» u «Oficial».",
-        "fail": "Las descargas no están disponibles: no responden ni los servidores oficiales ni el espejo. Cambie el DNS (1.1.1.1) o use una VPN."
+        "fail": "No responden ni los servidores oficiales ni el espejo: cambie el DNS (1.1.1.1) o use una VPN."
       },
       "heading": "Comprobación de la conexión",
       "switchTo": "Cambiar a «{{source}}»"
     },
     "crashTelemetry": "Diagnósticos de fallos",
-    "crashTelemetryDescription": "El código del diagnóstico y la línea del error, o el texto del error si falla el propio launcher. Sin nombre de usuario ni registros",
+    "crashTelemetryDescription": "Ante un fallo, envía el código y la línea del error, sin nombre de usuario ni registros",
     "usageStats": "Contadores de funciones",
-    "usageStatsDescription": "Cuántas veces al día se abrieron pantallas y se usaron funciones. Solo totales, sin nombre de usuario, nombres de mods ni rutas",
+    "usageStatsDescription": "Cuántas veces se usan pantallas y funciones, sin nombre de usuario, mods ni rutas",
     "packAnalytics": "Estadísticas para autores de modpacks",
-    "packAnalyticsDescription": "Ligada a su cuenta de Grubie. El autor de un modpack solo ve totales —cuántas personas juegan, cuánto tiempo y con qué frecuencia falla el juego—, nunca nombres de usuario.",
+    "packAnalyticsDescription": "El autor del modpack solo ve totales sin nombres: cuántos juegan, cuánto tiempo y los fallos",
     "aiLogAnalysis": "Enviar registros de fallos al análisis con IA sin preguntar",
-    "aiLogAnalysisDescription": "Cuando el juego falla, la ventana de análisis envía de inmediato el registro limpio (sin rutas, nombres de jugadores ni tokens) al servidor de Grubie. Si lo desactiva, preguntará antes.",
+    "aiLogAnalysisDescription": "Ante un fallo, envía al análisis el registro limpio, sin rutas, nombres ni tokens; si no, pregunta",
     "sounds": "Sonidos de notificación",
-    "soundsDescription": "Fin de la instalación, fallo del juego e invitaciones de amigos",
     "hideServerInRpc": "Ocultar el servidor en Discord",
-    "hideServerInRpcDescription": "No mostrar la dirección del servidor en Discord Rich Presence",
     "discordGroup": "Discord",
     "discordActivity": "Mostrar actividad en Discord",
-    "discordActivityDescription": "La tarjeta de su perfil de Discord: el launcher o la instancia, el tiempo de juego y los botones",
     "discordPreview": {
       "label": "Así se ve su tarjeta en Discord",
       "hidden": "Discord no muestra su actividad",
@@ -1739,14 +1735,16 @@
     "streamer": {
       "title": "Transmisiones",
       "enabled": "Modo streamer",
-      "enabledDescription": "Oculta las direcciones de servidores, las semillas de los mundos, los códigos de amigo y de invitación, los enlaces de modpacks, las vistas previas de mensajes y su nombre de usuario en las rutas de carpetas. Los botones de copiar siguen funcionando.",
+      "enabledDescription": "Oculta direcciones de servidores, semillas, códigos de invitación, mensajes y su usuario en rutas",
       "autoActive": "Activado ahora porque {{app}} está abierto.",
       "autoDismissed": "Desactivado hasta que se cierre {{app}}.",
       "auto": "Activar automáticamente",
-      "autoDescription": "Mientras esté abierto OBS Studio, Streamlabs, XSplit u otra aplicación de transmisión"
+      "autoDescription": "Mientras esté abierto OBS, Streamlabs, XSplit u otra aplicación de transmisión"
     },
     "sections": {
       "game": "Juego",
+      "appearance": "Apariencia",
+      "launcher": "Launcher",
       "interface": "Interfaz",
       "themes": "Temas",
       "layout": "Distribución",
@@ -1754,28 +1752,27 @@
       "storage": "Almacenamiento",
       "downloads": "Descargas",
       "privacy": "Privacidad",
-      "about": "Acerca de",
       "system": "Inicio y bandeja",
       "support": "Soporte",
       "assistant": "Asistente"
     },
     "support": "Apoyar el proyecto",
     "voicePtt": "Presionar para hablar",
-    "voicePttDescription": "El micrófono solo se activa mientras mantiene presionada la tecla elegida; funciona incluso sobre el juego",
+    "voicePttDescription": "El micrófono funciona mientras mantiene presionada la tecla, incluso sobre el juego",
     "voicePttKeyNone": "No hay tecla elegida",
     "voicePttCapture": "Cambiar",
     "voicePttCapturing": "Presione una tecla…",
     "voiceNoiseSuppression": "Supresión de ruido (RNNoise)",
-    "voiceNoiseSuppressionDescription": "Quita además el ruido de fondo (teclado, ventiladores) sobre la supresión integrada",
+    "voiceNoiseSuppressionDescription": "Quita el ruido de fondo, como el teclado y los ventiladores",
     "voiceAutoGain": "Control automático de ganancia",
-    "voiceAutoGainDescription": "Iguala el volumen de su voz. Desactívelo si los demás oyen chasquidos o un volumen que sube y baja",
+    "voiceAutoGainDescription": "Iguala el volumen de su voz; desactívelo si chasquea o sube y baja",
     "voiceEchoCancellation": "Cancelación de eco",
-    "voiceEchoCancellationDescription": "Evita que las voces de los demás que salen de sus altavoces entren al micrófono. Con audífonos puede desactivarla si su voz suena distorsionada",
+    "voiceEchoCancellationDescription": "Evita que las voces de sus altavoces entren al micrófono; con audífonos puede desactivarla",
     "voiceGate": "Sensibilidad de entrada",
-    "voiceGateDescription": "El micrófono solo envía sonido mientras usted habla más fuerte que el umbral. Para hablar sin «Presionar para hablar»: el teclado y el ruido de fondo quedan fuera",
+    "voiceGateDescription": "El micrófono solo envía sonido mientras usted habla más fuerte que el umbral",
     "voiceGateThreshold": "Umbral: {{value}} dB",
     "voiceOverlay": "Quién habla sobre el juego",
-    "voiceOverlayDescription": "Mientras juega, una esquina de la pantalla muestra quién habla. No aparece sobre la pantalla completa exclusiva",
+    "voiceOverlayDescription": "Una esquina de la pantalla muestra quién habla; no sobre la pantalla completa exclusiva",
     "voiceOverlayCorner": "Esquina de la pantalla",
     "voiceOverlayCorners": {
       "top-left": "Arriba a la izquierda",
@@ -1795,17 +1792,16 @@
       "openFolder": "Abrir carpeta",
       "empty": "Todavía no hay nada instalado",
       "byVersion": "Por versión",
-      "byVersionHint": "sin los archivos compartidos",
       "cleared": "Se liberaron ~{{size}}",
       "busy": "La limpieza no está disponible mientras hay una instalación o un juego en marcha",
       "actionFailed": "La limpieza falló",
       "loadError": "No se pudieron cargar los datos del almacenamiento",
       "cleanupJavaConfirmTitle": "¿Eliminar el Java sin usar?",
-      "cleanupJavaConfirmBody": "Se eliminan los entornos de Java que no necesita ninguna versión instalada, además de los duplicados antiguos. Si más adelante se necesita alguno, el launcher lo vuelve a descargar al iniciar.",
+      "cleanupJavaConfirmBody": "Se eliminan las versiones de Java que no se usan. Si alguna hace falta, el launcher la vuelve a descargar.",
       "cleanupLibrariesConfirmTitle": "¿Eliminar las bibliotecas huérfanas?",
-      "cleanupLibrariesConfirmBody": "Se eliminan los archivos de libraries/ que no usa ninguna versión instalada. Solo está disponible si se pueden leer todos los manifiestos de versiones; si se equivoca, puede que haya que reinstalar una versión.",
+      "cleanupLibrariesConfirmBody": "Se eliminan las bibliotecas que no usa ninguna versión. Si una versión deja de iniciar, reinstálela.",
       "clearCacheConfirmTitle": "¿Borrar la caché?",
-      "clearCacheConfirmBody": "Se eliminan la caché de la aplicación, los archivos temporales y los restos de instalaciones. Sus cuentas, la configuración y las versiones instaladas no se tocan: las imágenes y los archivos se vuelven a descargar cuando hacen falta.",
+      "clearCacheConfirmBody": "Se borran la caché, los archivos temporales y restos de instalaciones. Cuentas, ajustes y versiones se quedan.",
       "categories": {
         "versions": "Versiones e instancias",
         "libraries": "Bibliotecas",
@@ -1815,27 +1811,18 @@
         "appData": "Caché",
         "other": "Otros"
       },
-      "categoriesDesc": {
-        "versions": "Juegos, mods, mundos, capturas",
-        "libraries": "Compartidas por todas las versiones",
-        "assets": "Texturas, sonidos, idiomas · compartidos",
-        "java": "Entornos de Java",
-        "backups": "Copias de mundos que puede restaurar",
-        "appData": "Caché de imágenes y del motor (Chromium)",
-        "other": "Configuración, cuentas, registros, accesos directos"
-      },
-      "actionFailedHint": "No se pudieron eliminar algunos archivos: puede que el juego los esté usando o que estén protegidos por permisos.",
+      "actionFailedHint": "Algunos archivos están en uso por el juego o protegidos, así que no se eliminaron.",
       "cleanupInstancesConfirmTitle": "¿Mover las carpetas de instancias dañadas a la papelera de reciclaje?",
-      "cleanupInstancesConfirmBody": "Estas carpetas no tienen configuración de instancia, así que el launcher no puede abrirlas: {{names}}. Irán a la papelera de reciclaje.",
+      "cleanupInstancesConfirmBody": "El launcher no puede abrir estas carpetas, irán a la papelera de reciclaje: {{names}}.",
       "cleanupInstancesData": "Cuidado: {{names}} contienen mundos o un servidor.",
       "cleanupInstancesKept": "Se quedaron en su lugar, la papelera de reciclaje las rechazó: {{names}}",
       "cleanupBackupsConfirmTitle": "¿Eliminar las copias de seguridad huérfanas?",
-      "cleanupBackupsConfirmBody": "Se eliminan las copias de seguridad y los archivos de mundos guardados cuya versión o mundo ya no existe, incluidas las copias que quedaron tras renombrar o eliminar un mundo. Las copias de seguridad de los mundos existentes no se tocan.",
+      "cleanupBackupsConfirmBody": "Se eliminan copias de mundos que ya no existen, incluidos los renombrados. Las de mundos existentes se quedan.",
       "dedupeConfirmTitle": "¿Unir archivos idénticos?",
-      "dedupeConfirmBody": "Los mods, paquetes de recursos y shaders que se repiten en varias instancias se guardarán una sola vez en el disco. Las instancias siguen funcionando igual. En unidades FAT y exFAT, y entre unidades distintas, los archivos se quedan como copias.",
+      "dedupeConfirmBody": "Los mods, paquetes de recursos y shaders iguales se guardan una vez en el disco; las instancias siguen igual.",
       "dedupeConfirm": "Unir",
       "dedupeSaved": "Los archivos compartidos de las instancias ya ahorran {{size}}",
-      "dedupeUnsupported": "Esta unidad no admite archivos compartidos, así que algunos archivos se quedaron como copias.",
+      "dedupeUnsupported": "La unidad no admite archivos compartidos, así que algunos quedaron como copias.",
       "categoriesTitle": "Qué ocupa el espacio",
       "reclaimTitle": "Liberar espacio",
       "nothingToClean": "No hay nada que limpiar: la carpeta está en orden",
@@ -1847,8 +1834,6 @@
         "instances": "Mover las instancias dañadas a la papelera",
         "dedupe": "Unir archivos idénticos de las instancias"
       },
-      "scanning": "Midiendo la carpeta…",
-      "rootHint": "todo lo que descargó el launcher",
       "cleanupInstancesConfirm": "A la papelera",
       "restCount_other": "y {{count}} instancias más",
       "restCount_one": "y {{count}} instancia más",
@@ -1857,15 +1842,14 @@
       "offerCount_one": "{{count}} elemento",
       "offerCount_many": "{{count}} elementos"
     },
-    "devModeDescription": "Un aviso por cada error de la interfaz; el menú de la instancia también ofrece el comando de inicio con rutas relativas",
+    "devModeDescription": "Avisa de cada error de la interfaz y añade el comando de inicio al menú de la instancia",
     "voiceMicTestErrorHint": "Sin acceso al micrófono. Revise los permisos de {{os}} y el dispositivo elegido.",
     "autoWorldBackup": "Copias de seguridad automáticas de mundos",
-    "autoWorldBackupDescription": "Guarda una copia del mundo después de una sesión de juego si cambió",
     "worldBackupKeep": "Copias a conservar",
-    "worldBackupKeepDescription": "Cuántas copias automáticas se conservan por mundo. Las manuales nunca se eliminan.",
+    "worldBackupKeepDescription": "Cuántas copias automáticas se conservan por mundo; las manuales se quedan",
     "allowedPaths": {
       "title": "Carpetas y archivos que permitió",
-      "description": "El launcher puede leer y escribir aquí fuera de sus propias carpetas. El acceso caduca 30 días después del último uso.",
+      "description": "Carpetas fuera del launcher a las que tiene acceso; caduca tras 30 días sin usarse",
       "revoke": "Revocar",
       "empty": "No ha dado acceso a nada fuera de las carpetas del launcher.",
       "revokeFailed": "No se pudo revocar el acceso"
@@ -1875,17 +1859,14 @@
     "onlyChanged": "Cambiados",
     "resetOne": "Restablecer",
     "resetAll": "Restablecer todo",
-    "autosaveHint": "Los cambios se aplican de inmediato: no hay nada que guardar.",
     "search": {
       "placeholder": "Buscar en la configuración",
-      "results": "Encontrados: {{value}}",
       "empty": "Nada coincide con «{{query}}»",
-      "clear": "Borrar búsqueda"
+      "clear": "Borrar búsqueda",
+      "elsewhere": "En otros lugares"
     },
     "game": {
       "gb": "GB",
-      "defaultsNote": "valores predeterminados para nuevos inicios: una instancia puede cambiarlos",
-      "memoryDescription": "Cuánta RAM puede usar Java. Demasiada es tan mala como muy poca: el sistema también necesita espacio.",
       "presets": {
         "vanilla": "Vanilla",
         "light": "Pocos mods",
@@ -1894,35 +1875,26 @@
       },
       "advice": {
         "balanced": "Deja {{free}} GB para {{os}} y el launcher: un reparto sano.",
-        "tight": "Para el sistema quedan solo {{free}} GB. Con la reserva previa activada, el juego toma todo al iniciar: si no inicia o el equipo se traba, baje la asignación.",
-        "critical": "Para el sistema quedan solo {{free}} GB. Lo más probable es que el juego no pueda iniciar.",
-        "excessive": "Por encima de 12 GB las pausas del recolector de basura se alargan, no se acortan. A la mayoría de los modpacks les bastan 6–8 GB."
+        "tight": "Para el sistema quedan solo {{free}} GB: si el juego no inicia o se traba, reduzca la memoria.",
+        "critical": "Para el sistema quedan solo {{free}} GB: lo más probable es que el juego no inicie.",
+        "excessive": "Más de 12 GB solo alarga las pausas del juego; a los modpacks les bastan 6–8 GB."
       },
-      "optimizedJvmDescription": "Los flags del recolector de basura de Aikar. Menos tirones, pero toda la memoria se reserva al iniciar.",
       "launchTitle": "Inicio",
       "worldsTitle": "Mundos y copias de seguridad",
       "splitGame": "Juego",
       "splitSystem": "Sistema",
       "overridesTitle": "Instancias con configuración propia",
-      "overridesHint": "los valores de arriba no se les aplican",
       "overridesOther": "Java",
-      "freeNow": "Ahora solo hay {{free}} GB libres, menos que los {{allocated}} GB asignados al juego. Cierre otros programas o reduzca la memoria.",
+      "freeNow": "Solo hay {{free}} GB libres de los {{allocated}} GB del juego: cierre otros programas o reduzca la memoria.",
       "overridesMore_other": "{{count}} instancias más",
       "overridesMore_one": "{{count}} instancia más",
-      "overridesMore_many": "{{count}} instancias más"
+      "overridesMore_many": "{{count}} instancias más",
+      "duringGameTitle": "Durante el juego"
     },
     "downloads": {
       "mirrorUnknown": "Comprobando la fuente…",
-      "mirrorUnknownHint": "Preguntando al launcher qué fuente usará ahora.",
-      "sourceDescription": "De dónde vienen los archivos de Minecraft, Java y los cargadores. El espejo existe para las regiones donde los servidores oficiales están bloqueados.",
-      "sourceHints": {
-        "auto": "Servidores oficiales, espejo como respaldo",
-        "official": "Solo Mojang y los cargadores",
-        "mirror": "Siempre a través del espejo de Grubie"
-      },
-      "limitDescription": "Descargas en paralelo. Bájelo si el router se satura, súbalo con una conexión rápida.",
+      "sourceDescription": "De dónde descargar Minecraft y Java; el espejo, si los servidores oficiales están bloqueados",
       "routingTitle": "De dónde viene cada archivo",
-      "routingHint": "con la fuente actual",
       "routeDirect": "Siempre directo",
       "routes": {
         "minecraft": "Minecraft, recursos, bibliotecas",
@@ -1933,36 +1905,19 @@
       },
       "contentTitle": "Mods y enlaces",
       "updateChannel": "Actualizaciones de mods",
-      "updateChannelDescription": "Qué versiones ofrece «Actualizar todo». Las instancias con snapshots reciben todas; cada instancia puede elegir la suya en el menú de actualizaciones.",
       "catalogLinks": "Abrir enlaces de Modrinth y CurseForge en Grubie",
-      "catalogLinksDescription": "Los botones «Install» de modrinth.com y curseforge.com abrirán Grubie en lugar de Modrinth App o la app de CurseForge.",
+      "catalogLinksDescription": "Los botones «Install» de modrinth.com y curseforge.com abren Grubie",
       "catalogLinksFailed": "El sistema no permitió que Grubie abra estos enlaces"
     },
     "interface": {
-      "languageDescription": "Se aplica de inmediato, sin reiniciar",
       "groups": {
-        "effects": "Animaciones y efectos",
-        "soundAndLogs": "Sonido y registros",
         "gamepad": "Mando y televisor"
       },
       "uiScale": "Escala de la interfaz",
-      "uiScaleDescription": "Tamaño del texto, los botones y los espacios. También funciona con Ctrl + rueda del mouse.",
+      "uiScaleDescription": "Tamaño del texto y los botones; también Ctrl + rueda del mouse",
       "uiScaleLimited": "Más de {{value}} no cabe en esta pantalla",
       "uiScaleToast": "Escala de la interfaz: {{value}}",
       "logFontSize": "Tamaño del texto de los registros",
-      "logFontSizeDescription": "Registros del juego y consola del servidor",
-      "instancesView": "Lista de instancias",
-      "instancesViewDescription": "Cómo se ordena y se muestra la lista en la pantalla Jugar",
-      "viewList": "Lista",
-      "viewCompact": "Compacta",
-      "viewGrid": "Cuadrícula",
-      "sorts": {
-        "activity": "Por actividad",
-        "playtime": "Por tiempo de juego",
-        "name": "Por nombre",
-        "manual": "Mi orden"
-      },
-      "shortcutsHint": "funcionan en cualquier parte del launcher",
       "shortcutVoiceOff": "desactivado: actívelo en Chat de voz",
       "shortcutGroups": {
         "global": "Básicos",
@@ -2034,18 +1989,14 @@
         }
       },
       "accent": "Color de acento",
-      "accentDescription": "El color del botón Jugar, de las selecciones y de los controles activos. El violeta es el color de la marca.",
       "highContrast": "Alto contraste",
-      "highContrastDescription": "El texto secundario y los bordes se ven más claros. El color de acento no cambia.",
       "motion": "Animaciones",
-      "motionDescription": "Sin animaciones, la interfaz responde al instante y exige menos a la PC mientras juegas.",
       "motionModes": {
         "system": "Como el sistema",
         "on": "Activadas",
         "off": "Desactivadas"
       },
       "sidebarCollapsed": "Barra lateral contraída",
-      "sidebarCollapsedDescription": "Solo íconos, más espacio para el contenido",
       "soundVolume": "Volumen",
       "accents": {
         "violet": "Violeta (marca)",
@@ -2055,22 +2006,13 @@
         "graphite": "Grafito"
       },
       "seasonalDecor": "Decoración festiva",
-      "seasonalDecorDescription": "Detalles temáticos en días festivos: {{events}}.",
       "gamepad": "Control con mando",
-      "gamepadDescription": "La cruceta o el stick izquierdo mueven el foco, A pulsa, B vuelve atrás y ☰ juega la instancia elegida. Funciona mientras la ventana del launcher está activa.",
+      "gamepadDescription": "El stick o la cruceta mueven el foco, A pulsa, B vuelve atrás y ☰ juega la instancia",
       "bigMode": "Modo grande",
-      "bigModeDescription": "Mosaicos grandes de las instancias a pantalla completa, para mando, Steam Deck y televisor. Se sale con B, Esc o el botón de abajo.",
       "bigModeOnStart": "Abrir al iniciar el launcher"
-    },
-    "voice": {
-      "devicesDescription": "Los dispositivos son los mismos que en el panel de llamada. Pruebe el micrófono antes de entrar."
-    },
-    "worlds": {
-      "hint": "las copias de seguridad se guardan fuera de la carpeta de la instancia"
     },
     "folders": {
       "title": "Carpetas",
-      "description": "dónde guarda todo el launcher",
       "launcher": "Launcher",
       "minecraft": "Minecraft",
       "java": "Java",
@@ -2078,408 +2020,324 @@
     },
     "about": {
       "whatsNew": "Novedades",
-      "supportTitle": "Si algo falla",
-      "statusDescription": "Disponibilidad en vivo de los servicios del launcher",
       "communityTitle": "Comunidad",
-      "discordDescription": "Soporte, reportes de errores y anuncios de versiones",
-      "donateDescription": "Los servidores, el espejo y el dominio se pagan con donaciones",
       "openLink": "Abrir",
       "historyTitle": "Historial de versiones",
-      "historyHint": "Qué cambió en las versiones anteriores",
       "historyCurrent": "Instalada",
       "historyNoDetails": "No hay lista de cambios para esta versión.",
-      "historyUnavailable": "La lista de versiones no está disponible ahora: se cargará cuando vuelva la conexión.",
+      "historyUnavailable": "La lista de versiones se cargará cuando vuelva la conexión.",
       "openLinkFailed": "No se pudo abrir el enlace",
       "portable": "Versión portátil"
     },
     "index": {
       "memory": {
         "title": "Memoria asignada",
-        "description": "Cuánta RAM puede usar Java",
-        "keywords": "ram xmx heap java memoria asignación"
+        "keywords": "ram xmx heap java memoria asignación cuánta puede usar"
       },
       "optimizedJvm": {
         "title": "Optimización de la JVM",
-        "description": "Los flags del recolector de basura de Aikar",
-        "keywords": "jvm gc aikar flags lag tirones recolector"
+        "keywords": "jvm gc aikar flags lag tirones recolector basura"
       },
       "highPriority": {
         "title": "Prioridad alta del juego",
-        "description": "Ejecuta el juego con prioridad de proceso superior a la normal",
-        "keywords": "prioridad cpu proceso rendimiento"
+        "keywords": "prioridad cpu proceso rendimiento ejecuta superior normal"
       },
       "downloadSource": {
         "title": "Fuente de descargas",
-        "description": "Servidores oficiales o el espejo de Grubie",
-        "keywords": "espejo oficial mojang bloqueo región proxy mirror"
+        "keywords": "espejo oficial mojang bloqueo región proxy mirror servidores oficiales grubie"
       },
       "downloadLimit": {
         "title": "Límite de descargas",
-        "description": "Cuántos archivos se descargan a la vez",
-        "keywords": "paralelo hilos velocidad red límite"
+        "keywords": "paralelo hilos velocidad red límite cuántos archivos descargan"
       },
       "language": {
         "title": "Idioma de la interfaz",
-        "description": "Idioma de la interfaz. Las instancias nuevas inician el juego en el mismo idioma.",
-        "keywords": "idioma lenguaje español inglés ruso ucraniano language english русский українська deutsch français polski português türkçe"
+        "keywords": "idioma lenguaje español inglés ruso ucraniano language english русский українська deutsch français polski português türkçe instancias nuevas inician juego mismo"
       },
       "theme": {
         "title": "Tema de la interfaz",
-        "description": "Temas integrados o colores e imagen propios",
-        "keywords": "tema oscuro claro oled fondo imagen colores apariencia"
+        "keywords": "tema oscuro claro oled fondo imagen colores apariencia temas integrados propios"
       },
       "uiScale": {
         "title": "Escala de la interfaz",
-        "description": "Texto y botones más grandes o más pequeños",
-        "keywords": "zoom escala tamaño fuente texto más grande más pequeño"
+        "keywords": "zoom escala tamaño fuente texto más grande más pequeño botones grandes pequeños"
       },
       "sounds": {
         "title": "Sonidos de notificación",
-        "description": "Fin de la instalación, fallo, invitaciones de amigos",
-        "keywords": "sonido audio notificación silenciar volumen"
+        "keywords": "sonido audio notificación silenciar volumen instalación fallo invitaciones amigos"
       },
       "logFontSize": {
         "title": "Tamaño del texto de los registros",
-        "description": "Tamaño de fuente de los registros del juego y la consola del servidor",
-        "keywords": "fuente tamaño registros logs consola texto"
-      },
-      "instancesView": {
-        "title": "Lista de instancias",
-        "description": "Diseño y orden en la pantalla Jugar",
-        "keywords": "cuadrícula lista ordenar orden biblioteca"
+        "keywords": "fuente tamaño registros logs consola texto juego servidor"
       },
       "voiceDevices": {
         "title": "Dispositivos de audio",
-        "description": "Micrófono, altavoces y el medidor de nivel",
-        "keywords": "micrófono altavoces audífonos auriculares entrada salida dispositivo"
+        "keywords": "micrófono altavoces audífonos auriculares entrada salida dispositivo medidor nivel"
       },
       "voicePtt": {
         "title": "Presionar para hablar",
-        "description": "El micrófono solo se abre mientras se mantiene la tecla",
-        "keywords": "ptt presionar para hablar tecla atajo radio push to talk"
+        "keywords": "ptt presionar para hablar tecla atajo radio push to talk micrófono solo abre mientras mantiene"
       },
       "voiceNoiseSuppression": {
         "title": "Supresión de ruido (RNNoise)",
-        "description": "RNNoise sobre la supresión integrada",
-        "keywords": "rnnoise ruido supresión teclado ventilador"
+        "keywords": "rnnoise ruido supresión teclado ventilador sobre integrada"
       },
       "voiceAutoGain": {
         "title": "Control automático de ganancia",
-        "description": "Volumen automático de la voz",
         "keywords": "agc ganancia volumen chasquidos distorsión micrófono"
       },
       "voiceEchoCancellation": {
         "title": "Cancelación de eco",
-        "description": "El sonido de los altavoces no entra al micrófono",
-        "keywords": "eco aec altavoces audífonos distorsión"
+        "keywords": "eco aec altavoces audífonos distorsión sonido entra micrófono"
       },
       "voiceGate": {
         "title": "Sensibilidad de entrada",
-        "description": "Micrófono activado por voz",
-        "keywords": "umbral sensibilidad activación voz vad puerta de ruido"
+        "keywords": "umbral sensibilidad activación voz vad puerta de ruido micrófono activado"
       },
       "voiceOverlay": {
         "title": "Quién habla sobre el juego",
-        "description": "Nombres de quienes hablan en la esquina de la pantalla",
-        "keywords": "overlay hablando juego pantalla esquina esquina monitor pantalla posición"
+        "keywords": "overlay hablando juego pantalla esquina esquina monitor pantalla posición nombres quienes hablan"
       },
       "streamerMode": {
         "title": "Modo streamer",
-        "description": "Oculta direcciones, semillas, códigos y rutas en transmisión",
-        "keywords": "streamer transmisión stream obs twitch youtube privacidad ocultar dirección semilla código"
+        "keywords": "streamer transmisión stream obs twitch youtube privacidad ocultar dirección semilla código oculta direcciones semillas códigos rutas"
       },
       "streamerModeAuto": {
         "title": "Activar el modo streamer automáticamente",
-        "description": "Cuando está abierto OBS u otra aplicación de transmisión",
-        "keywords": "streamer transmisión stream obs streamlabs xsplit automático"
+        "keywords": "streamer transmisión stream obs streamlabs xsplit automático cuando está abierto otra aplicación"
       },
       "discordActivity": {
         "title": "Mostrar actividad en Discord",
-        "description": "La tarjeta de su perfil de Discord: el launcher o la instancia, el tiempo de juego y los botones",
-        "keywords": "discord rpc rich presence actividad estado tarjeta privacidad"
+        "keywords": "discord rpc rich presence actividad estado tarjeta privacidad perfil launcher instancia tiempo juego botones"
       },
       "autoWorldBackup": {
         "title": "Copias de seguridad automáticas de mundos",
-        "description": "Se guarda una copia después de una sesión si el mundo cambió",
-        "keywords": "copia de seguridad respaldo mundo guardar restaurar automático backup"
+        "keywords": "copia de seguridad respaldo mundo guardar restaurar automático backup guarda después sesión cambió"
       },
       "worldBackupKeep": {
         "title": "Copias a conservar",
-        "description": "Cuántas copias automáticas se conservan por mundo",
-        "keywords": "copia respaldo conservar historial cantidad backup"
+        "keywords": "copia respaldo conservar historial cantidad backup cuántas automáticas conservan mundo"
       },
       "hideServerInRpc": {
         "title": "Ocultar el servidor en Discord",
-        "description": "La dirección del servidor no aparece en Rich Presence",
-        "keywords": "discord rpc rich presence privacidad servidor ocultar"
+        "keywords": "discord rpc rich presence privacidad servidor ocultar dirección aparece"
       },
       "crashTelemetry": {
         "title": "Diagnósticos de fallos",
-        "description": "Código del diagnóstico y línea del error, sin nombre de usuario ni registros",
-        "keywords": "telemetría fallo crash diagnóstico analítica privacidad estadísticas"
+        "keywords": "telemetría fallo crash diagnóstico analítica privacidad estadísticas código línea error nombre usuario registros"
       },
       "usageStats": {
         "title": "Contadores de funciones",
-        "description": "Contadores anónimos del uso de funciones",
-        "keywords": "estadísticas telemetría analítica privacidad funciones contadores uso"
+        "keywords": "estadísticas telemetría analítica privacidad funciones contadores uso anónimos"
       },
       "packAnalytics": {
         "title": "Estadísticas para autores de modpacks",
-        "description": "Tiempo de juego y fallos en modpacks de la comunidad, para sus autores",
-        "keywords": "estadísticas analítica privacidad modpack autor tiempo fallos"
+        "keywords": "estadísticas analítica privacidad modpack autor tiempo fallos juego comunidad"
       },
       "aiLogAnalysis": {
         "title": "Enviar registros de fallos al análisis con IA sin preguntar",
-        "description": "Los registros de fallos van al análisis con IA sin confirmación",
         "keywords": "ia análisis fallo registro log automático enviar servidor confirmación"
       },
       "devMode": {
         "title": "Mostrar errores",
-        "description": "Un aviso por cada error de la interfaz",
-        "keywords": "errores depuración desarrollador modo desarrollador comando debug"
+        "keywords": "errores depuración desarrollador modo desarrollador comando debug aviso cada error interfaz"
       },
       "allowedPaths": {
         "title": "Carpetas y archivos que permitió",
-        "description": "Rutas externas que el launcher puede leer y escribir",
-        "keywords": "permisos acceso carpeta ruta revocar seguridad permitido"
+        "keywords": "permisos acceso carpeta ruta revocar seguridad permitido rutas externas launcher puede leer escribir"
       },
       "storageUsage": {
         "title": "Uso del disco",
-        "description": "De qué se compone la carpeta del launcher",
-        "keywords": "disco tamaño espacio uso almacenamiento"
+        "keywords": "disco tamaño espacio uso almacenamiento compone carpeta launcher"
       },
       "storageCleanup": {
         "title": "Liberar espacio",
-        "description": "Caché, Java sin usar, archivos huérfanos",
-        "keywords": "limpiar caché eliminar liberar espacio limpieza"
+        "keywords": "limpiar caché eliminar liberar espacio limpieza java usar archivos huérfanos"
       },
       "folders": {
         "title": "Carpetas",
-        "description": "Ubicación del launcher, de Minecraft y de Java",
-        "keywords": "carpeta ruta directorio abrir explorador finder"
+        "keywords": "carpeta ruta directorio abrir explorador finder ubicación launcher minecraft java"
       },
       "links": {
         "title": "Comunidad y soporte",
-        "description": "Discord y donaciones",
-        "keywords": "discord donar apoyar soporte enlace comunidad"
+        "keywords": "discord donar apoyar soporte enlace comunidad donaciones"
       },
       "releaseHistory": {
         "title": "Historial de versiones",
-        "description": "Listas de cambios de las versiones publicadas del launcher",
-        "keywords": "cambios changelog versión historial actualización novedades"
+        "keywords": "cambios changelog versión historial actualización novedades listas publicadas launcher"
       },
       "mirrorRouting": {
         "title": "De dónde viene cada archivo",
-        "description": "Qué hosts pasan por el espejo y cuáles nunca",
-        "keywords": "espejo ruta host cdn fuente tráfico mirror"
+        "keywords": "espejo ruta host cdn fuente tráfico mirror hosts pasan cuáles nunca"
       },
       "shortcuts": {
         "title": "Atajos de teclado",
-        "description": "Paleta de comandos, navegación, búsqueda",
-        "keywords": "teclado atajo tecla combinación ctrl alt"
+        "keywords": "teclado atajo tecla combinación ctrl alt paleta comandos navegación búsqueda"
       },
       "agentChatSync": {
         "title": "Sincronizar chats del asistente",
-        "description": "El historial del asistente sale de esta computadora",
-        "keywords": "asistente ia chat sincronizar historial nube cuenta privacidad"
+        "keywords": "asistente ia chat sincronizar historial nube cuenta privacidad sale esta computadora"
       },
       "accountSync": {
         "title": "Sincronizar con la cuenta de Grubie",
-        "description": "Temas, skins y ajustes también en otra computadora",
-        "keywords": "sincronizar cuenta nube temas skins guardarropa ajustes otra computadora"
+        "keywords": "sincronizar cuenta nube temas skins guardarropa ajustes otra computadora también"
       },
       "accent": {
         "title": "Color de acento",
-        "description": "El color de los botones y de las selecciones",
-        "keywords": "color tema acento personalizar apariencia paleta"
+        "keywords": "color tema acento personalizar apariencia paleta botones selecciones"
       },
       "highContrast": {
         "title": "Alto contraste",
-        "description": "Texto y bordes más claros",
-        "keywords": "contraste accesibilidad legibilidad brillo texto bordes"
+        "keywords": "contraste accesibilidad legibilidad brillo texto bordes claros"
       },
       "motion": {
         "title": "Animaciones",
-        "description": "Como el sistema, activadas o desactivadas",
-        "keywords": "animación movimiento transiciones efectos desactivar fluidez"
+        "keywords": "animación movimiento transiciones efectos desactivar fluidez como sistema activadas desactivadas"
       },
       "seasonalDecor": {
         "title": "Decoración festiva",
-        "description": "Decoración de la ventana del launcher en Halloween y Año Nuevo",
-        "keywords": "halloween festivo temporada evento tema decoración calabaza murciélagos año nuevo navidad"
+        "keywords": "halloween festivo temporada evento tema decoración calabaza murciélagos año nuevo navidad ventana launcher"
       },
       "sidebarCollapsed": {
         "title": "Barra lateral contraída",
-        "description": "Solo íconos en el panel lateral",
-        "keywords": "barra lateral panel contraer compacta íconos estrecha"
+        "keywords": "barra lateral panel contraer compacta íconos estrecha solo"
       },
       "layoutPresets": {
         "title": "Conjuntos listos",
-        "description": "Distribución estándar, compacta o mínima",
-        "keywords": "conjunto preajuste distribución compacto mínimo estándar rápido"
+        "keywords": "conjunto preajuste distribución compacto mínimo estándar rápido compacta mínima"
       },
       "layoutCustomize": {
         "title": "Personalizar la interfaz",
-        "description": "Arrastrar y ocultar en la misma pantalla",
-        "keywords": "distribución personalizar editar arrastrar ocultar orden interfaz"
+        "keywords": "distribución personalizar editar arrastrar ocultar orden interfaz misma pantalla"
       },
       "layoutSidebar": {
         "title": "Elementos de la barra lateral",
-        "description": "Ocultar y reordenar elementos",
-        "keywords": "barra lateral menú elementos orden ocultar personas noticias instancias"
+        "keywords": "barra lateral menú elementos orden ocultar personas noticias instancias reordenar"
       },
       "layoutHome": {
         "title": "Tarjeta de instancia",
-        "description": "Sobre la lista de instancias",
-        "keywords": "inicio jugar tarjeta hero ocultar"
+        "keywords": "inicio jugar tarjeta hero ocultar sobre lista instancias"
       },
       "layoutInstanceTab": {
         "title": "Pestaña al abrir",
-        "description": "Qué pestaña de la instancia se abre primero",
-        "keywords": "instancia pestaña predeterminada resumen contenido abrir"
+        "keywords": "instancia pestaña predeterminada resumen contenido abrir abre primero"
       },
       "layoutTabs": {
         "title": "Pestañas de instancia",
-        "description": "Ocultar pestañas poco usadas",
-        "keywords": "pestañas instancia ocultar registros estadísticas configuración mundos servidores"
+        "keywords": "pestañas instancia ocultar registros estadísticas configuración mundos servidores poco usadas"
       },
       "layoutOverview": {
         "title": "Tarjetas del resumen",
-        "description": "Ocultar capturas, notas o sesiones",
         "keywords": "resumen tarjetas capturas notas sesiones ocultar"
       },
       "closeToTray": {
         "title": "Al cerrar la ventana",
-        "description": "Preguntar, minimizar a la bandeja o salir",
         "keywords": "bandeja cerrar segundo plano minimizar llamada salir preguntar"
       },
       "startScreen": {
         "title": "Pantalla de inicio",
-        "description": "Qué se abre al iniciar el launcher",
-        "keywords": "inicio arranque pantalla abrir launcher"
+        "keywords": "inicio arranque pantalla abrir launcher abre iniciar"
       },
       "gameWindow": {
         "title": "Al iniciar el juego",
-        "description": "Minimizar, ocultar en la bandeja o dejar abierto el launcher",
-        "keywords": "juego inicio ventana minimizar bandeja ocultar restaurar"
+        "keywords": "juego inicio ventana minimizar bandeja ocultar restaurar dejar abierto launcher"
       },
       "launchAtLogin": {
         "title": "Iniciar con el sistema",
-        "description": "Inicia el launcher en la bandeja al iniciar sesión",
-        "keywords": "inicio automático arranque sesión windows sistema bandeja"
+        "keywords": "inicio automático arranque sesión windows sistema bandeja inicia launcher"
       },
       "dataLocation": {
         "title": "Carpeta de datos",
-        "description": "Mover los datos del launcher a otro disco",
-        "keywords": "carpeta ruta unidad disco mover trasladar datos ubicación espacio"
+        "keywords": "carpeta ruta unidad disco mover trasladar datos ubicación espacio launcher otro"
       },
       "supportReport": {
         "title": "Enviar un informe a soporte",
-        "description": "Reúne el diario del launcher y los registros del juego, y obtenga un código para soporte",
-        "keywords": "soporte informe reporte error problema registros diario código ayuda diagnóstico"
+        "keywords": "soporte informe reporte error problema registros diario código ayuda diagnóstico reúne launcher juego obtenga para"
       },
       "verboseJournal": {
         "title": "Diario detallado",
-        "description": "Registra más detalles durante 24 horas y abre la carpeta del diario",
-        "keywords": "diario registro detallado depuración carpeta diagnóstico log"
+        "keywords": "diario registro detallado depuración carpeta diagnóstico log registra detalles durante horas abre"
       },
       "java": {
         "title": "Java",
-        "description": "Qué Java ejecuta los juegos: el suyo o el del launcher",
-        "keywords": "java jdk jre ruta javaw zulu graalvm temurin corretto liberica versión entorno"
+        "keywords": "java jdk jre ruta javaw zulu graalvm temurin corretto liberica versión entorno ejecuta juegos suyo launcher"
       },
       "gpuPreference": {
         "title": "Tarjeta gráfica",
-        "description": "Iniciar el juego en la tarjeta gráfica dedicada o integrada",
-        "keywords": "tarjeta gráfica gpu portátil nvidia amd dedicada integrada prime fps"
+        "keywords": "tarjeta gráfica gpu portátil nvidia amd dedicada integrada prime fps iniciar juego"
       },
       "linuxTools": {
         "title": "GameMode y MangoHud",
-        "description": "Modo rendimiento y superposición de FPS en Linux",
-        "keywords": "linux gamemode mangohud superposición fps rendimiento"
+        "keywords": "linux gamemode mangohud superposición fps rendimiento modo"
       },
       "wrapperCommand": {
         "title": "Comando envoltorio",
-        "description": "Iniciar el juego a través de otro programa en Linux",
-        "keywords": "linux envoltorio wrapper prime-run gamescope comando"
+        "keywords": "linux envoltorio wrapper prime-run gamescope comando iniciar juego través otro programa"
       },
       "launchEnv": {
         "title": "Variables de entorno",
-        "description": "Variables adicionales para el proceso del juego en Linux",
-        "keywords": "linux variables de entorno env"
+        "keywords": "linux variables de entorno env adicionales para proceso juego"
       },
       "launchHooks": {
         "title": "Comandos antes y después del juego",
-        "description": "Comandos de shell antes de iniciar y después de salir en Linux",
-        "keywords": "linux hook antes de iniciar después de salir script comando"
+        "keywords": "linux hook antes de iniciar después de salir script comando shell"
       },
       "sharedGameSettings": {
         "title": "Ajustes de juego compartidos",
-        "description": "Las mismas teclas, gráficos, servidores y paquetes de recursos en todas las instancias",
-        "keywords": "options.txt controles teclas gráficos sonido servidores paquetes de recursos barras rápidas comandos perfil plantilla sincronización compartidos"
+        "keywords": "options.txt controles teclas gráficos sonido servidores paquetes de recursos barras rápidas comandos perfil plantilla sincronización compartidos mismas todas instancias"
       },
       "directConnect": {
         "title": "Conexión directa (P2P)",
-        "description": "Jugar con amigos directamente, sin pasar por el servidor de Grubie",
-        "keywords": "p2p conexión directa jugar en compañía ping ip webrtc relay"
+        "keywords": "p2p conexión directa jugar en compañía ping ip webrtc relay amigos directamente pasar servidor grubie"
       },
       "modUpdateChannel": {
         "title": "Actualizaciones de mods",
-        "description": "Solo estables, con beta o con alfa",
-        "keywords": "canal beta alfa estable actualizar todo mods"
+        "keywords": "canal beta alfa estable actualizar todo mods solo estables"
       },
       "catalogLinks": {
         "title": "Enlaces de Modrinth y CurseForge",
-        "description": "Los botones Install de las webs de mods abren Grubie",
-        "keywords": "protocolo modrinth:// curseforge:// botón instalar navegador"
+        "keywords": "protocolo modrinth:// curseforge:// botón instalar navegador botones install webs mods abren grubie"
       },
       "agentProviders": {
         "title": "Proveedores de IA y claves de API",
-        "description": "Qué modelo usa el asistente y sus propias claves",
-        "keywords": "asistente ia proveedor clave api token modelo openai anthropic openrouter dirección"
+        "keywords": "asistente ia proveedor clave api token modelo openai anthropic openrouter dirección propias"
       },
       "overlayToasts": {
         "title": "Notificaciones sobre el juego",
-        "description": "Mensajes e invitaciones en la esquina del overlay",
-        "keywords": "overlay notificación invitación mensaje llamada tecla aceptar juego"
+        "keywords": "overlay notificación invitación mensaje llamada tecla aceptar juego mensajes invitaciones esquina"
       },
       "errorLog": {
         "title": "Registro de errores",
-        "description": "En qué falló el propio launcher: descargas, archivos y servicios",
-        "keywords": "errores registro fallo problema diagnóstico"
+        "keywords": "errores registro fallo problema diagnóstico falló propio launcher descargas archivos servicios"
       },
       "connectivityCheck": {
         "title": "Comprobar la conexión",
-        "description": "Disponibilidad de los servidores del launcher, Mojang, el espejo y los mods, estado de los servicios",
-        "keywords": "conexión red internet espejo comprobar estado servicios"
+        "keywords": "conexión red internet espejo comprobar estado servicios disponibilidad servidores launcher mojang mods"
       },
       "gamepad": {
         "title": "Control con mando",
-        "description": "Navegar por el launcher y jugar una instancia con el mando",
-        "keywords": "mando gamepad joystick controlador xbox playstation dualsense steam deck"
+        "keywords": "mando gamepad joystick controlador xbox playstation dualsense steam deck navegar launcher jugar instancia"
       },
       "bigMode": {
         "title": "Modo grande",
-        "description": "Mosaicos grandes de instancias para televisor y Steam Deck",
-        "keywords": "modo grande televisor tv steam deck big picture pantalla completa sofá"
+        "keywords": "modo grande televisor tv steam deck big picture pantalla completa sofá mosaicos grandes instancias para"
       }
     },
     "voicePttCaptureTimeout": "No se presionó ninguna tecla: el atajo no cambió.",
-    "voicePttCaptureUnavailable": "El launcher no puede leer las teclas globales. Compruebe que su antivirus lo permita y reinícielo.",
+    "voicePttCaptureUnavailable": "El launcher no puede leer las teclas globales: revise su antivirus y reinicie el launcher.",
     "agentChatSync": "Sincronizar chats del asistente",
     "accountSync": "Sincronizar con la cuenta de Grubie",
-    "accountSyncDescription": "Guarda tus temas, «Mis skins» y los ajustes del launcher en la cuenta de Grubie para tenerlos también en otra computadora. La memoria, Java, la tarjeta gráfica, las carpetas y otros ajustes de esta computadora se quedan en ella.",
-    "agentChatSyncDescription": "Guarda el historial del asistente en la cuenta de Grubie para que lo acompañe en otra computadora. Incluye lo que leyó el asistente: nombres de instancias, fragmentos de registros y las direcciones de sus servidores guardados.",
+    "accountSyncDescription": "Temas, «Mis skins» y ajustes del launcher en la cuenta Grubie; memoria, Java y carpetas, solo aquí",
+    "agentChatSyncDescription": "Historial del asistente en la cuenta Grubie, con instancias, registros y direcciones de servidores",
     "system": {
       "closeToTray": "Al cerrar la ventana",
-      "closeToTrayDescription": "Qué hace el botón de cerrar. En la bandeja el launcher sigue funcionando: las llamadas siguen conectadas, sus amigos lo ven en línea, y los juegos y las descargas continúan.",
+      "closeToTrayDescription": "En la bandeja siguen funcionando las llamadas, su estado en línea, el juego y las descargas",
       "closeModes": {
         "ask": "Preguntar",
         "tray": "Minimizar a la bandeja",
         "quit": "Salir"
       },
       "startScreen": "Pantalla de inicio",
-      "startScreenDescription": "Qué se abre al iniciar el launcher",
       "startScreens": {
         "home": "«Jugar»",
         "lastInstance": "Última instancia jugada",
@@ -2487,7 +2345,6 @@
         "news": "Noticias"
       },
       "gameWindow": "Al iniciar el juego",
-      "gameWindowDescription": "Qué hacer con la ventana del launcher cuando aparece la del juego",
       "gameWindowModes": {
         "minimize": "Minimizar",
         "tray": "Ocultar en la bandeja",
@@ -2495,62 +2352,52 @@
       },
       "restoreAfterGame": "Volver a mostrar el launcher al cerrar el juego",
       "launchAtLogin": "Iniciar con el sistema",
-      "launchAtLoginDescription": "El launcher se inicia directamente en la bandeja, sin ventana: sus amigos lo ven en línea y pueden llamarlo.",
       "launchAtLoginUnsupported": "Disponible en la versión instalada del launcher.",
       "launchAtLoginFailed": "No se pudo cambiar la opción de inicio"
     },
     "dataLocation": {
       "title": "Carpeta de datos",
-      "description": "Versiones, Java, mods, mundos y configuración. Puede moverla a otro disco.",
       "default": "predeterminada",
       "move": "Mover…",
       "checking": "Comprobando…",
       "reset": "Volver a la carpeta predeterminada",
       "moveTitle": "¿Mover los datos del launcher?",
-      "moveDescription": "El launcher se reiniciará y moverá los archivos antes de abrirse. La carpeta anterior se elimina tras un traslado exitoso.",
+      "moveDescription": "El launcher se reiniciará y moverá los archivos; la carpeta anterior se elimina después.",
       "moveSize": "Se moverán {{size}}; en el disco quedan {{free}} libres.",
       "moveSizeUnknown": "Se moverán {{size}}.",
       "moveSameVolume": "Las dos carpetas están en el mismo disco, así que tardará un par de segundos.",
       "moveConfirm": "Mover y reiniciar",
       "adoptTitle": "Esta carpeta ya tiene datos del launcher",
-      "adoptDescription": "El launcher se reiniciará y seguirá trabajando con ella. La carpeta actual se queda donde está; puede eliminarla a mano.",
+      "adoptDescription": "El launcher se reiniciará con esta carpeta; la actual se queda donde está.",
       "adoptConfirm": "Cambiar y reiniciar",
       "restarting": "Reiniciando…",
       "adoptQuestion": "¿Cambiar a los datos de esta carpeta?"
     },
     "supportSection": {
-      "reportTitle": "Informe para soporte",
-      "reportHint": "El launcher registra en segundo plano lo que hace",
       "send": "Enviar un informe",
-      "sendDescription": "Reúne el diario del launcher, los registros del juego y los datos del sistema, los sube y le da un código corto para soporte",
+      "sendDescription": "Sube el diario, los registros del juego y los datos del sistema, y le da un código para soporte",
       "sendAction": "Enviar",
       "verbose": "Diario detallado",
-      "verboseDescription": "Registra más detalles durante 24 horas: actívelo si soporte se lo pidió y luego repita el problema",
+      "verboseDescription": "Registra más detalles durante 24 horas: actívelo si soporte se lo pidió",
       "verboseUntil": "Activado hasta las {{time}}: repita el problema y envíe un informe",
       "folder": "Archivos del diario",
       "folderDescription": "Archivos: {{files}} · {{size}} en esta computadora",
-      "folderDescriptionEmpty": "Se guardan en esta computadora",
       "historyTitle": "Informes enviados",
       "repliesTitle": "Respuestas del soporte",
-      "errorLogCount": "Entradas: {{n}} · la última {{time}}",
-      "errorLogEmpty": "Vacío: aquí aparecerá aquello en lo que falle el propio launcher"
+      "errorLogCount": "Entradas: {{n}} · la última {{time}}"
     },
     "resetAllDone": "Ajustes restablecidos a los valores predeterminados",
     "directConnect": "Conexión directa con amigos",
-    "directConnectDescription": "«Jugar en compañía» va directo entre usted y su amigo, sin pasar por el servidor de Grubie, y el ping es menor. Su amigo conoce su dirección IP. No se usa en modo streamer ni en mundos abiertos a todos.",
-    "assistant": {
-      "providersTitle": "Proveedores y claves",
-      "providersHint": "en el asistente responde el seleccionado",
-      "keysNote": "Las claves se guardan cifradas en este equipo y solo se envían a la dirección del proveedor.",
-      "dataTitle": "Chats y análisis de fallos"
-    },
+    "directConnectDescription": "«Jugar en compañía» va directo, sin el servidor de Grubie: menos ping, pero su amigo ve su IP",
     "overlayToasts": "Notificaciones sobre el juego",
-    "overlayToastsDescription": "Los mensajes, invitaciones y llamadas aparecen en la esquina del overlay mientras juega; acepte una invitación con una tecla. No funciona en pantalla completa exclusiva",
     "overlayAcceptKey": "Tecla «Aceptar»",
     "portable": {
-      "catalogLinks": "La versión portátil no escribe nada en el registro, así que los botones «Install» de esas webs no pueden abrirla.",
-      "dataLocation": "La versión portátil guarda sus datos en la carpeta data junto al programa. Para moverlos, mueva toda la carpeta del launcher.",
-      "gpu": "La versión portátil no escribe nada en el registro, así que Windows elige la tarjeta gráfica para el juego."
+      "catalogLinks": "La versión portátil no escribe en el registro, así que los botones «Install» no pueden abrirla",
+      "dataLocation": "La versión portátil guarda sus datos en la carpeta data junto al programa",
+      "gpu": "La versión portátil no escribe en el registro, así que Windows elige la tarjeta gráfica"
+    },
+    "links": {
+      "agent": "Abrir asistente"
     }
   },
   "skinView": {
@@ -4957,7 +4804,7 @@
     "title": "Registro de errores",
     "empty": "Sin errores",
     "clear": "Borrar",
-    "description": "En qué falló el propio launcher. Los fallos del juego están en la pestaña Registros de la instancia.",
+    "description": "Errores del propio launcher; los fallos del juego están en la pestaña Registros de la instancia.",
     "copyAll": "Copiar todo",
     "details": "Detalles",
     "cleared": "Registro de errores borrado",
@@ -6758,7 +6605,7 @@
   },
   "supportReport": {
     "title": "Informe para soporte",
-    "description": "El launcher reúne un diario detallado de su trabajo y lo sube. Recibirá un código corto: envíelo a soporte.",
+    "description": "El launcher sube su diario y le da un código corto para soporte.",
     "instance": "Instancia con el problema",
     "noInstance": "No es sobre una instancia",
     "comment": "Qué pasó",
@@ -6797,7 +6644,7 @@
     "saveHint": "Si la subida sigue fallando, guarde el informe en un archivo y adjúntelo a su mensaje para soporte.",
     "openAction": "Informe para soporte",
     "failed": {
-      "prepare": "No se pudo reunir el informe. Vuelva a intentarlo; si se repite, abra la carpeta del diario en Configuración → Soporte.",
+      "prepare": "No se pudo reunir el informe. Vuelva a intentarlo o abra la carpeta del diario en Configuración → Launcher.",
       "expired": "El informe reunido está desactualizado. Vuelva a reunirlo.",
       "network": "El servidor de Grubie no responde. Revise su conexión o guarde el informe en un archivo.",
       "rateLimited": "Demasiados informes en poco tiempo. Espere unos minutos y vuelva a intentarlo.",
@@ -7030,7 +6877,6 @@
       "calendar": "Minecraft 26.1 y posteriores"
     },
     "installedTitle": "Java instalado",
-    "installedDescription": "El del propio launcher, el que se encontró en el sistema (JAVA_HOME, PATH, carpetas estándar) y el que agregó usted",
     "rescan": "Volver a buscar",
     "add": "Agregar Java…",
     "remove": "Quitar de la lista",
@@ -7100,7 +6946,6 @@
     "hideFromSidebar": "Ocultar",
     "customize": "Personalizar la interfaz",
     "customizeAction": "Personalizar",
-    "customizeDescription": "Arrastra elementos de la barra lateral y oculta lo que no necesites, en la misma pantalla",
     "editHint": "Arrastre elementos, el ojo los oculta, Esc cancela",
     "moreSettings": "Más ajustes",
     "reset": "Restablecer la distribución",
@@ -7110,12 +6955,10 @@
     "nowHint": "Descargas, errores y su mundo abierto",
     "groups": {
       "sidebar": "Barra lateral",
-      "home": "Pantalla «Jugar»",
       "instance": "Pantalla de instancia"
     },
     "sidebar": {
       "title": "Elementos y orden",
-      "description": "«Jugar» y «Configuración» no se pueden ocultar",
       "now": "Ahora"
     },
     "home": {
@@ -7123,11 +6966,8 @@
     },
     "instance": {
       "defaultTab": "Pestaña al abrir",
-      "defaultTabDescription": "Si la instancia no tiene esa pestaña, se abre «Resumen»",
       "tabs": "Pestañas",
-      "tabsDescription": "Una pestaña oculta igual se abre desde un enlace o un menú",
-      "overview": "Tarjetas del resumen",
-      "overviewDescription": "Las demás tarjetas ocupan el espacio libre"
+      "overview": "Tarjetas del resumen"
     },
     "overview": {
       "screenshots": "Capturas",
@@ -7136,7 +6976,6 @@
     },
     "presets": {
       "title": "Conjuntos listos",
-      "description": "Un inicio rápido: después puedes cambiar lo que quieras",
       "custom": "Ahora tienes una distribución propia: un conjunto la reemplaza, pero se puede deshacer",
       "applied": "Conjunto «{{name}}» aplicado",
       "undo": "Deshacer",
@@ -7163,7 +7002,6 @@
   },
   "theme": {
     "title": "Tema de la interfaz",
-    "description": "Grubie es el tema oscuro de la marca. Puedes crear uno propio con tus colores y una imagen",
     "newTheme": "Tema nuevo",
     "newName": "Mi tema",
     "copyName": "{{name}} (copia)",
@@ -7172,7 +7010,7 @@
     "delete": "Eliminar tema",
     "saved": "Tema «{{name}}» guardado",
     "limit": "Puedes guardar hasta {{count}} temas",
-    "accentByTheme": "El tema «{{name}}» define el acento. Para elegir un color aquí, desmarque «Acento» en el editor del tema",
+    "accentByTheme": "El tema «{{name}}» define el acento: desmarque «Acento» en su editor",
     "command": "Tema: {{name}}",
     "builtIn": {
       "grubie": "Grubie",
@@ -7228,7 +7066,7 @@
       },
       "info": "Marcas",
       "ownColors": "Colores propios",
-      "ownColorsDescription": "Marque para elegir el color usted mismo; si no, se toma de la base. Las marcas señalan lo nuevo, lo no leído y lo cambiado",
+      "ownColorsDescription": "Marque para elegir el color usted mismo; si no, se toma de la base",
       "ownColor": "Color propio: {{name}}",
       "unsaved": "Hay cambios sin guardar"
     },
@@ -7272,7 +7110,6 @@
       "publishedHint": "Su estado aparece en la galería de temas, en «Mis publicaciones»",
       "search": "Buscar temas",
       "modeLabel": "Base",
-      "sortLabel": "Orden",
       "untitled": "Sin nombre",
       "unknownAuthor": "Autor desconocido",
       "withPicture": "Con imagen de fondo",
@@ -7508,7 +7345,7 @@
     },
     "settingsHint": "iguales en todas las instancias",
     "autoConnect": "Conectar las instancias nuevas",
-    "autoConnectDescription": "Una instancia nueva recibe los ajustes compartidos desde el principio. Desactiva grupos en la pestaña «Configuración» de la instancia",
+    "autoConnectDescription": "Una instancia nueva recibe los ajustes compartidos desde el principio",
     "connectedCount": "Instancias con ajustes compartidos: {{connected}} de {{total}}",
     "connectRest_one": "Conectar {{count}} más",
     "connectRest_many": "Conectar {{count}} más",

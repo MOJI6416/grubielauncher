@@ -103,9 +103,10 @@ export function OverlayToastsSetting({
 
   return (
     <SettingRow
+      entry="overlayToasts"
       htmlFor="settings-overlay-toasts"
       title={t("settings.overlayToasts")}
-      description={t("settings.overlayToastsDescription")}
+      hint={t("settings.voiceOverlayDescription")}
       query={query}
       changed={changed}
       onReset={onReset}
@@ -118,7 +119,7 @@ export function OverlayToastsSetting({
       }
     >
       {settings.overlayToasts && (
-        <div className="flex items-center justify-between gap-3 rounded-lg bg-surface-2 px-2.5 py-2">
+        <div className="flex items-center justify-between gap-3 rounded-lg bg-surface-3/60 px-3 py-2">
           <span className="flex min-w-0 items-center gap-2 text-xs">
             <Keyboard className="size-3.5 shrink-0 text-faint" />
             <span className="shrink-0 text-muted-foreground">
@@ -132,7 +133,7 @@ export function OverlayToastsSetting({
               <span
                 className={
                   bind
-                    ? "truncate font-mono text-foreground"
+                    ? "truncate text-foreground"
                     : "truncate text-muted-foreground"
                 }
               >

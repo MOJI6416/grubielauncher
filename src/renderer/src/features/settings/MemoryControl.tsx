@@ -16,7 +16,6 @@ import {
   formatGigabytesFixed,
   maxMemoryMb,
   memoryAdvice,
-  memoryArgsPreview,
   memoryPresets,
   memoryTicks,
   tickOffset,
@@ -134,7 +133,7 @@ export function MemoryControl({
   const Advice = advice ? ADVICE_STYLE[advice.tone].icon : Info;
 
   const valueLabel = (
-    <span className="shrink-0 font-mono text-lg whitespace-nowrap tabular-nums text-foreground">
+    <span className="shrink-0 text-lg whitespace-nowrap tabular-nums text-foreground">
       <Amount mb={draft} widestMb={max} />
       <span className="ml-1 text-xs text-faint">{t("settings.game.gb")}</span>
     </span>
@@ -164,14 +163,14 @@ export function MemoryControl({
               disabled={disabled}
               onClick={() => apply(preset.mb)}
               className={cn(
-                "flex h-7 shrink-0 items-center gap-1.5 rounded-lg border px-2 text-xs whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                "flex h-7 shrink-0 items-center gap-1.5 rounded-lg px-2 text-xs whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
                 active === preset.id
-                  ? "border-primary/50 bg-primary-soft text-foreground"
-                  : "border-border bg-surface-2 text-muted-foreground hover:text-foreground",
+                  ? "bg-row-selected text-foreground"
+                  : "bg-surface-3/60 text-muted-foreground hover:text-foreground",
               )}
             >
               {t(`settings.game.presets.${preset.id}`)}
-              <span className="font-mono tabular-nums text-faint">
+              <span className="tabular-nums text-faint">
                 {formatGigabytes(preset.mb)}
               </span>
             </button>
@@ -218,7 +217,7 @@ export function MemoryControl({
             <span className="flex shrink-0 items-center gap-1.5">
               <span className="size-1.5 shrink-0 rounded-[2px] bg-info" />
               {t("settings.game.splitGame")}
-              <span className="font-mono whitespace-nowrap tabular-nums text-faint">
+              <span className="whitespace-nowrap tabular-nums text-faint">
                 <Amount mb={draft} widestMb={max} /> {t("settings.game.gb")}
               </span>
             </span>
@@ -230,37 +229,29 @@ export function MemoryControl({
             </span>
             <span className="flex shrink-0 items-center gap-1.5">
               {t("settings.game.splitSystem")}
-              <span className="font-mono whitespace-nowrap tabular-nums text-faint">
+              <span className="whitespace-nowrap tabular-nums text-faint">
                 <Amount mb={systemMb} widestMb={widestSystemMb} />{" "}
                 {t("settings.game.gb")}
               </span>
             </span>
           </div>
         ) : (
-          <div className="rounded-lg bg-surface-2 px-2.5 py-2">
-            <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-surface-3">
-              <span
-                className="h-full bg-info"
-                style={{ width: `${gameShare}%` }}
-              />
-            </div>
-            <div className="mt-1.5 flex items-center justify-between gap-2 text-2xs">
-              <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
-                <span className="size-1.5 shrink-0 rounded-[2px] bg-info" />
-                {t("settings.game.splitGame")}
-                <span className="font-mono whitespace-nowrap tabular-nums text-faint">
-                  <Amount mb={draft} widestMb={max} /> {t("settings.game.gb")}
-                </span>
+          <div className="flex items-center gap-4 text-xs text-muted-foreground">
+            <span className="flex min-w-0 items-center gap-1.5">
+              <span className="size-1.5 shrink-0 rounded-full bg-info" />
+              {t("settings.game.splitGame")}
+              <span className="whitespace-nowrap tabular-nums text-faint">
+                <Amount mb={draft} widestMb={max} /> {t("settings.game.gb")}
               </span>
-              <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
-                <span className="size-1.5 shrink-0 rounded-[2px] bg-surface-3" />
-                {t("settings.game.splitSystem")}
-                <span className="font-mono whitespace-nowrap tabular-nums text-faint">
-                  <Amount mb={systemMb} widestMb={widestSystemMb} />{" "}
-                  {t("settings.game.gb")}
-                </span>
+            </span>
+            <span className="flex min-w-0 items-center gap-1.5">
+              <span className="size-1.5 shrink-0 rounded-full bg-surface-3" />
+              {t("settings.game.splitSystem")}
+              <span className="whitespace-nowrap tabular-nums text-faint">
+                <Amount mb={systemMb} widestMb={widestSystemMb} />{" "}
+                {t("settings.game.gb")}
               </span>
-            </div>
+            </span>
           </div>
         ))}
 
@@ -291,12 +282,6 @@ export function MemoryControl({
             </span>
           </p>
         )
-      )}
-
-      {!compact && (
-        <p className="font-mono text-3xs text-faint">
-          {memoryArgsPreview(draft, optimizedJvm)}
-        </p>
       )}
     </div>
   );

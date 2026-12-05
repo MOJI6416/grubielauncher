@@ -135,7 +135,6 @@ export function SettingsGroup({
 export function SettingRow({
   title,
   hint,
-  description,
   danger,
   htmlFor,
   control,
@@ -149,7 +148,6 @@ export function SettingRow({
 }: {
   title: string;
   hint?: string;
-  description?: string;
   danger?: string;
   htmlFor?: string;
   control?: ReactNode;
@@ -163,7 +161,6 @@ export function SettingRow({
 }) {
   const { t } = useTranslation();
   const locked = Boolean(lockedReason);
-  const help = hint ?? description;
 
   return (
     <div
@@ -192,7 +189,7 @@ export function SettingRow({
                 <Highlighted text={title} query={query} />
               </span>
             </Label>
-            {help && <HelpHint content={help} />}
+            {hint && <HelpHint content={hint} />}
             {changed && onReset && (
               <Hint content={t("settings.resetOne")}>
                 <button

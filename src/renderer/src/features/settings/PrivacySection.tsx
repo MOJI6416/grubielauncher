@@ -72,7 +72,7 @@ export function PrivacySection({
             entry="streamerMode"
             htmlFor="settings-streamer-mode"
             title={t("settings.streamer.enabled")}
-            description={t("settings.streamer.enabledDescription")}
+            hint={t("settings.streamer.enabledDescription")}
             query={query}
             changed={isChanged("streamerMode")}
             onReset={() => reset("streamerMode")}
@@ -102,7 +102,7 @@ export function PrivacySection({
             entry="streamerModeAuto"
             htmlFor="settings-streamer-auto"
             title={t("settings.streamer.auto")}
-            description={t("settings.streamer.autoDescription")}
+            hint={t("settings.streamer.autoDescription")}
             query={query}
             changed={isChanged("streamerModeAuto")}
             onReset={() => reset("streamerModeAuto")}
@@ -123,7 +123,6 @@ export function PrivacySection({
             entry="discordActivity"
             htmlFor="settings-discord-activity"
             title={t("settings.discordActivity")}
-            description={t("settings.discordActivityDescription")}
             query={query}
             changed={isChanged("discordActivity")}
             onReset={() => reset("discordActivity")}
@@ -149,7 +148,6 @@ export function PrivacySection({
             entry="hideServerInRpc"
             htmlFor="settings-hide-server"
             title={t("settings.hideServerInRpc")}
-            description={t("settings.hideServerInRpcDescription")}
             query={query}
             changed={isChanged("hideServerInRpc")}
             onReset={() => reset("hideServerInRpc")}
@@ -173,7 +171,7 @@ export function PrivacySection({
             entry="directConnect"
             htmlFor="settings-direct-connect"
             title={t("settings.directConnect")}
-            description={t("settings.directConnectDescription")}
+            hint={t("settings.directConnectDescription")}
             query={query}
             changed={isChanged("directConnect")}
             onReset={() => reset("directConnect")}
@@ -192,7 +190,7 @@ export function PrivacySection({
             entry="crashTelemetry"
             htmlFor="settings-crash-telemetry"
             title={t("settings.crashTelemetry")}
-            description={t("settings.crashTelemetryDescription")}
+            hint={t("settings.crashTelemetryDescription")}
             query={query}
             changed={isChanged("crashTelemetry")}
             onReset={() => reset("crashTelemetry")}
@@ -211,7 +209,7 @@ export function PrivacySection({
             entry="usageStats"
             htmlFor="settings-usage-stats"
             title={t("settings.usageStats")}
-            description={t("settings.usageStatsDescription")}
+            hint={t("settings.usageStatsDescription")}
             query={query}
             changed={isChanged("usageStats")}
             onReset={() => reset("usageStats")}
@@ -230,7 +228,7 @@ export function PrivacySection({
             entry="packAnalytics"
             htmlFor="settings-pack-analytics"
             title={t("settings.packAnalytics")}
-            description={t("settings.packAnalyticsDescription")}
+            hint={t("settings.packAnalyticsDescription")}
             query={query}
             changed={isChanged("packAnalytics")}
             onReset={() => reset("packAnalytics")}
@@ -249,7 +247,7 @@ export function PrivacySection({
             entry="accountSync"
             htmlFor="settings-account-sync"
             title={t("settings.accountSync")}
-            description={t("settings.accountSyncDescription")}
+            hint={t("settings.accountSyncDescription")}
             query={query}
             changed={isChanged("accountSync")}
             onReset={() => reset("accountSync")}
@@ -264,23 +262,63 @@ export function PrivacySection({
         )}
       </SettingsGroup>
 
-      {visible("allowedPaths") && (
-        <SettingsGroup entry="allowedPaths" title={t("settings.allowedPaths.title")}>
-          <div className="px-3.5 py-2.5">
-            <p className="text-xs leading-snug text-muted-foreground">
-              {t("settings.allowedPaths.description")}
-            </p>
-          </div>
+      {(visible("agentChatSync") || visible("aiLogAnalysis")) && (
+        <SettingsGroup title={t("settings.sections.assistant")}>
+          {visible("agentChatSync") && (
+            <SettingRow
+              entry="agentChatSync"
+              htmlFor="settings-agent-chat-sync"
+              title={t("settings.agentChatSync")}
+              hint={t("settings.agentChatSyncDescription")}
+              query={query}
+              changed={isChanged("agentChatSync")}
+              onReset={() => reset("agentChatSync")}
+              control={
+                <Switch
+                  id="settings-agent-chat-sync"
+                  checked={settings.agentChatSync}
+                  onCheckedChange={(value) => commit({ agentChatSync: value })}
+                />
+              }
+            />
+          )}
 
+          {visible("aiLogAnalysis") && (
+            <SettingRow
+              entry="aiLogAnalysis"
+              htmlFor="settings-ai-log"
+              title={t("settings.aiLogAnalysis")}
+              hint={t("settings.aiLogAnalysisDescription")}
+              query={query}
+              changed={isChanged("aiLogAnalysis")}
+              onReset={() => reset("aiLogAnalysis")}
+              control={
+                <Switch
+                  id="settings-ai-log"
+                  checked={settings.aiLogAnalysis}
+                  onCheckedChange={(value) => commit({ aiLogAnalysis: value })}
+                />
+              }
+            />
+          )}
+        </SettingsGroup>
+      )}
+
+      {visible("allowedPaths") && (
+        <SettingsGroup
+          entry="allowedPaths"
+          title={t("settings.allowedPaths.title")}
+          hint={t("settings.allowedPaths.description")}
+        >
           {allowed.length === 0 ? (
-            <p className="px-3.5 py-2.5 text-xs text-faint">
+            <p className="px-4 pb-3 text-xs text-faint">
               {t("settings.allowedPaths.empty")}
             </p>
           ) : (
             <RemovalList sourceKeys={allowedKeys}>
               {allowed.map((entry) => (
                 <RemovalItem key={entry.path} itemKey={entry.path}>
-                  <div className="flex items-center gap-3 px-3.5 py-2">
+                  <div className="flex h-10 items-center gap-3 px-4">
                     <FolderOpen className="size-3.5 shrink-0 text-faint" />
                     <Hint
                       content={redact.path(entry.path)}

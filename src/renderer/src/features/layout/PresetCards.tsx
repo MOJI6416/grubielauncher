@@ -2,53 +2,10 @@ import { useTranslation } from "react-i18next";
 import { Check } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import type { TSettings } from "@/types/Settings";
-import {
-  LAYOUT_PRESETS,
-  matchPreset,
-  presetValues,
-  type LayoutPresetId,
-} from "./presets";
+import { LAYOUT_PRESETS, matchPreset } from "./presets";
 import { applyPreset } from "./useLayout";
 import { Hint } from "@renderer/components/Hint";
 import { onRadioKeyDown, radioFocusIndex } from "@renderer/utilities/radioKeys";
-
-function PresetSketch({ id }: { id: LayoutPresetId }) {
-  const values = presetValues(id);
-  const rows = values.instancesView === "compact" ? 5 : 3;
-  const hiddenNav = values.interface.hidden.filter((item) =>
-    item.startsWith("sidebar."),
-  ).length;
-
-  return (
-    <span
-      aria-hidden
-      className="flex h-10 w-16 shrink-0 gap-0.5 overflow-hidden rounded-md border border-border bg-background p-0.5"
-    >
-      <span
-        className={cn(
-          "flex shrink-0 flex-col gap-0.5 rounded-sm bg-surface-2 p-0.5",
-          values.sidebarCollapsed ? "w-2" : "w-4",
-        )}
-      >
-        {Array.from({ length: 4 - hiddenNav }).map((_, index) => (
-          <span key={index} className="h-0.5 rounded-full bg-faint/60" />
-        ))}
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="h-2.5 rounded-sm bg-primary/30" />
-        {Array.from({ length: rows }).map((_, index) => (
-          <span
-            key={index}
-            className={cn(
-              "rounded-[2px] bg-surface-3",
-              rows > 3 ? "h-0.5" : "h-1",
-            )}
-          />
-        ))}
-      </span>
-    </span>
-  );
-}
 
 export function PresetCards({ settings }: { settings: TSettings }) {
   const { t } = useTranslation();
@@ -76,30 +33,33 @@ export function PresetCards({ settings }: { settings: TSettings }) {
               tabIndex={index === focusIndex ? 0 : -1}
               onClick={() => applyPreset(id)}
               className={cn(
-                "relative flex items-center gap-3 rounded-lg border p-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                isActive
-                  ? "border-primary/50 bg-primary-soft"
-                  : "border-border bg-surface-2 hover:bg-surface-3",
+                "relative grid min-w-0 gap-0.5 rounded-lg px-3 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                isActive ? "bg-row-selected" : "bg-surface-3/60 hover:bg-surface-3",
               )}
             >
-              <PresetSketch id={id} />
-              <span className="grid min-w-0 gap-0.5">
+              <span className="flex min-w-0 items-center gap-1.5">
                 <Hint
                   content={t(`layout.presets.${id}.title`)}
                   variant="text"
                   truncatedOnly
                 >
-                  <span className="truncate text-sm font-medium text-foreground">
+                  <span className="min-w-0 truncate text-sm font-medium text-foreground">
                     {t(`layout.presets.${id}.title`)}
                   </span>
                 </Hint>
-                <span className="text-xs leading-snug text-muted-foreground">
+                {isActive && (
+                  <Check className="size-3.5 shrink-0 text-foreground" />
+                )}
+              </span>
+              <Hint
+                content={t(`layout.presets.${id}.description`)}
+                variant="text"
+                truncatedOnly
+              >
+                <span className="truncate text-xs text-muted-foreground">
                   {t(`layout.presets.${id}.description`)}
                 </span>
-              </span>
-              {isActive && (
-                <Check className="absolute top-2 right-2 size-3.5 text-primary" />
-              )}
+              </Hint>
             </button>
           );
         })}

@@ -3,16 +3,11 @@ import { DEFAULT_SETTINGS, type TSettings } from "@/types/Settings";
 export type SettingsSectionId =
   | "game"
   | "downloads"
-  | "interface"
-  | "themes"
-  | "layout"
-  | "system"
+  | "appearance"
   | "voice"
-  | "assistant"
   | "privacy"
   | "storage"
-  | "support"
-  | "about";
+  | "launcher";
 
 export type SettingsEntryId =
   | "memory"
@@ -52,7 +47,6 @@ export type SettingsEntryId =
   | "closeToTray"
   | "launchAtLogin"
   | "sounds"
-  | "instancesView"
   | "shortcuts"
   | "voiceDevices"
   | "voicePtt"
@@ -92,28 +86,38 @@ export type SettingsEntryId =
 
 export type SettingsKey = keyof TSettings;
 
+export type SettingsEntryLink = "agent";
+
 export interface SettingsEntryDef {
   id: SettingsEntryId;
   section: SettingsSectionId;
   keys: SettingsKey[];
   neutral?: boolean;
   platforms?: string[];
+  link?: SettingsEntryLink;
 }
 
 export const SETTINGS_SECTIONS: SettingsSectionId[] = [
   "game",
   "downloads",
-  "interface",
-  "themes",
-  "layout",
-  "system",
+  "appearance",
   "voice",
-  "assistant",
   "privacy",
   "storage",
-  "support",
-  "about",
+  "launcher",
 ];
+
+const SECTION_ALIASES: Record<string, SettingsSectionId> = {
+  interface: "appearance",
+  themes: "appearance",
+  layout: "appearance",
+  system: "launcher",
+  support: "launcher",
+  about: "launcher",
+  assistant: "privacy",
+};
+
+export const SCREEN_STATE_KEYS: SettingsKey[] = ["instancesView", "instancesSort"];
 
 export const SETTINGS_ENTRIES: SettingsEntryDef[] = [
   { id: "memory", section: "game", keys: ["xmx"] },
@@ -154,49 +158,41 @@ export const SETTINGS_ENTRIES: SettingsEntryDef[] = [
     keys: ["preLaunchCommand", "postExitCommand"],
     platforms: ["linux"],
   },
+  {
+    id: "gameWindow",
+    section: "game",
+    keys: ["gameWindow", "restoreAfterGame"],
+  },
   { id: "java", section: "game", keys: [] },
   { id: "autoWorldBackup", section: "game", keys: ["autoWorldBackup"] },
   { id: "worldBackupKeep", section: "game", keys: ["worldBackupKeep"] },
   { id: "sharedGameSettings", section: "game", keys: [] },
   { id: "downloadSource", section: "downloads", keys: ["downloadSource"] },
   { id: "downloadLimit", section: "downloads", keys: ["downloadLimit"] },
-  { id: "mirrorRouting", section: "downloads", keys: [] },
+  { id: "connectivityCheck", section: "downloads", keys: [] },
   { id: "modUpdateChannel", section: "downloads", keys: ["modUpdateChannel"] },
   { id: "catalogLinks", section: "downloads", keys: ["catalogLinks"] },
-  { id: "language", section: "interface", keys: ["lang"], neutral: true },
-  { id: "uiScale", section: "interface", keys: ["uiScale"] },
-  { id: "theme", section: "themes", keys: ["themeId"] },
-  { id: "accent", section: "themes", keys: ["accent"] },
-  { id: "highContrast", section: "interface", keys: ["highContrast"] },
-  { id: "motion", section: "interface", keys: ["motion"] },
-  { id: "seasonalDecor", section: "interface", keys: ["seasonalDecor"] },
-  { id: "sounds", section: "interface", keys: ["sounds", "soundVolume"] },
-  { id: "logFontSize", section: "interface", keys: ["logFontSize"] },
-  { id: "gamepad", section: "interface", keys: ["gamepad"] },
-  { id: "bigMode", section: "interface", keys: ["bigModeOnStart"] },
-
-  { id: "shortcuts", section: "interface", keys: [] },
-  { id: "layoutPresets", section: "layout", keys: [] },
-  { id: "layoutCustomize", section: "layout", keys: ["interface"] },
-  { id: "sidebarCollapsed", section: "layout", keys: ["sidebarCollapsed"] },
-  { id: "layoutSidebar", section: "layout", keys: [] },
-  {
-    id: "instancesView",
-    section: "layout",
-    keys: ["instancesView", "instancesSort"],
-  },
-  { id: "layoutHome", section: "layout", keys: [] },
-  { id: "layoutInstanceTab", section: "layout", keys: [] },
-  { id: "layoutTabs", section: "layout", keys: [] },
-  { id: "layoutOverview", section: "layout", keys: [] },
-  { id: "closeToTray", section: "system", keys: ["closeToTray"] },
-  { id: "startScreen", section: "system", keys: ["startScreen"] },
-  {
-    id: "gameWindow",
-    section: "system",
-    keys: ["gameWindow", "restoreAfterGame"],
-  },
-  { id: "launchAtLogin", section: "system", keys: [] },
+  { id: "mirrorRouting", section: "downloads", keys: [] },
+  { id: "theme", section: "appearance", keys: ["themeId"] },
+  { id: "accent", section: "appearance", keys: ["accent"] },
+  { id: "language", section: "appearance", keys: ["lang"], neutral: true },
+  { id: "uiScale", section: "appearance", keys: ["uiScale"] },
+  { id: "highContrast", section: "appearance", keys: ["highContrast"] },
+  { id: "motion", section: "appearance", keys: ["motion"] },
+  { id: "seasonalDecor", section: "appearance", keys: ["seasonalDecor"] },
+  { id: "sounds", section: "appearance", keys: ["sounds", "soundVolume"] },
+  { id: "logFontSize", section: "appearance", keys: ["logFontSize"] },
+  { id: "gamepad", section: "appearance", keys: ["gamepad"] },
+  { id: "bigMode", section: "appearance", keys: ["bigModeOnStart"] },
+  { id: "layoutPresets", section: "appearance", keys: [] },
+  { id: "layoutCustomize", section: "appearance", keys: ["interface"] },
+  { id: "sidebarCollapsed", section: "appearance", keys: ["sidebarCollapsed"] },
+  { id: "layoutSidebar", section: "appearance", keys: [] },
+  { id: "layoutHome", section: "appearance", keys: [] },
+  { id: "layoutInstanceTab", section: "appearance", keys: [] },
+  { id: "layoutTabs", section: "appearance", keys: [] },
+  { id: "layoutOverview", section: "appearance", keys: [] },
+  { id: "shortcuts", section: "appearance", keys: [] },
   { id: "voiceDevices", section: "voice", keys: [] },
   { id: "voicePtt", section: "voice", keys: ["voicePtt", "voicePttBind"] },
   {
@@ -225,9 +221,6 @@ export const SETTINGS_ENTRIES: SettingsEntryDef[] = [
     section: "voice",
     keys: ["overlayToasts", "overlayAcceptBind"],
   },
-  { id: "agentProviders", section: "assistant", keys: [] },
-  { id: "agentChatSync", section: "assistant", keys: ["agentChatSync"] },
-  { id: "aiLogAnalysis", section: "assistant", keys: ["aiLogAnalysis"] },
   { id: "streamerMode", section: "privacy", keys: ["streamerMode"] },
   { id: "streamerModeAuto", section: "privacy", keys: ["streamerModeAuto"] },
   { id: "discordActivity", section: "privacy", keys: ["discordActivity"] },
@@ -237,24 +230,33 @@ export const SETTINGS_ENTRIES: SettingsEntryDef[] = [
   { id: "usageStats", section: "privacy", keys: ["usageStats"] },
   { id: "packAnalytics", section: "privacy", keys: ["packAnalytics"] },
   { id: "accountSync", section: "privacy", keys: ["accountSync"] },
+  { id: "agentChatSync", section: "privacy", keys: ["agentChatSync"] },
+  { id: "aiLogAnalysis", section: "privacy", keys: ["aiLogAnalysis"] },
+  { id: "agentProviders", section: "privacy", keys: [], link: "agent" },
   { id: "allowedPaths", section: "privacy", keys: [] },
   { id: "storageUsage", section: "storage", keys: [] },
   { id: "dataLocation", section: "storage", keys: [] },
   { id: "storageCleanup", section: "storage", keys: [] },
   { id: "folders", section: "storage", keys: [] },
-  { id: "supportReport", section: "support", keys: [] },
-  { id: "verboseJournal", section: "support", keys: [] },
-  { id: "devMode", section: "support", keys: ["devMode"] },
-  { id: "errorLog", section: "support", keys: [] },
-  { id: "connectivityCheck", section: "support", keys: [] },
-  { id: "links", section: "about", keys: [] },
-  { id: "releaseHistory", section: "about", keys: [] },
+  { id: "closeToTray", section: "launcher", keys: ["closeToTray"] },
+  { id: "launchAtLogin", section: "launcher", keys: [] },
+  { id: "startScreen", section: "launcher", keys: ["startScreen"] },
+  { id: "supportReport", section: "launcher", keys: [] },
+  { id: "errorLog", section: "launcher", keys: [] },
+  { id: "verboseJournal", section: "launcher", keys: [] },
+  { id: "devMode", section: "launcher", keys: ["devMode"] },
+  { id: "links", section: "launcher", keys: [] },
+  { id: "releaseHistory", section: "launcher", keys: [] },
 ];
 
 const ENTRY_BY_ID = new Map(SETTINGS_ENTRIES.map((entry) => [entry.id, entry]));
 
 export function entrySection(id: SettingsEntryId): SettingsSectionId {
   return ENTRY_BY_ID.get(id)?.section ?? "game";
+}
+
+export function entryDef(id: SettingsEntryId): SettingsEntryDef | undefined {
+  return ENTRY_BY_ID.get(id);
 }
 
 export function isSettingsSection(
@@ -264,6 +266,13 @@ export function isSettingsSection(
     typeof value === "string" &&
     (SETTINGS_SECTIONS as string[]).includes(value)
   );
+}
+
+export function resolveSettingsSection(
+  value: string | undefined,
+): SettingsSectionId | null {
+  if (isSettingsSection(value)) return value;
+  return value ? (SECTION_ALIASES[value] ?? null) : null;
 }
 
 function isEqual(a: unknown, b: unknown): boolean {
@@ -327,7 +336,7 @@ export function isEntryAvailable(
 export function sectionEntryIds(
   section: SettingsSectionId,
 ): SettingsEntryId[] {
-  return SETTINGS_ENTRIES.filter((entry) => entry.section === section).map(
-    (entry) => entry.id,
-  );
+  return SETTINGS_ENTRIES.filter(
+    (entry) => entry.section === section && !entry.link,
+  ).map((entry) => entry.id);
 }

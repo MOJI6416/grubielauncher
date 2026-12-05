@@ -186,10 +186,10 @@
     "multiSentence": 1
   },
   "errorLog": {
-    "chars": 167,
+    "chars": 150,
     "explanatory": 2,
     "long": 0,
-    "multiSentence": 1
+    "multiSentence": 0
   },
   "errors": {
     "chars": 3340,
@@ -270,8 +270,8 @@
     "multiSentence": 1
   },
   "java": {
-    "chars": 1636,
-    "explanatory": 5,
+    "chars": 1546,
+    "explanatory": 4,
     "long": 2,
     "multiSentence": 2
   },
@@ -318,8 +318,8 @@
     "multiSentence": 3
   },
   "layout": {
-    "chars": 1112,
-    "explanatory": 13,
+    "chars": 791,
+    "explanatory": 7,
     "long": 0,
     "multiSentence": 0
   },
@@ -528,10 +528,10 @@
     "multiSentence": 5
   },
   "settings": {
-    "chars": 19472,
-    "explanatory": 156,
-    "long": 43,
-    "multiSentence": 48
+    "chars": 11267,
+    "explanatory": 39,
+    "long": 7,
+    "multiSentence": 7
   },
   "share": {
     "chars": 8674,
@@ -540,10 +540,10 @@
     "multiSentence": 37
   },
   "sharedSettings": {
-    "chars": 1895,
+    "chars": 1840,
     "explanatory": 3,
-    "long": 4,
-    "multiSentence": 6
+    "long": 3,
+    "multiSentence": 5
   },
   "shell": {
     "chars": 604,
@@ -582,10 +582,10 @@
     "multiSentence": 0
   },
   "supportReport": {
-    "chars": 1897,
+    "chars": 1830,
     "explanatory": 5,
-    "long": 2,
-    "multiSentence": 9
+    "long": 0,
+    "multiSentence": 8
   },
   "tagsInput": {
     "chars": 166,
@@ -600,10 +600,10 @@
     "multiSentence": 1
   },
   "theme": {
-    "chars": 3856,
-    "explanatory": 15,
-    "long": 3,
-    "multiSentence": 14
+    "chars": 3689,
+    "explanatory": 14,
+    "long": 1,
+    "multiSentence": 11
   },
   "time": {
     "chars": 5,
@@ -708,9 +708,9 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 196355,
-    "explanatory": 835,
-    "long": 324,
-    "multiSentence": 477
+    "chars": 187433,
+    "explanatory": 710,
+    "long": 283,
+    "multiSentence": 430
   }
 }

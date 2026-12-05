@@ -520,7 +520,7 @@ export function CommandPalette({
 
     for (const section of SETTINGS_SECTIONS) {
       const entryWords = SETTINGS_ENTRIES.filter(
-        (entry) => entry.section === section,
+        (entry) => entry.section === section && !entry.link,
       )
         .map(
           (entry) =>
@@ -546,10 +546,11 @@ export function CommandPalette({
         id: `setting:${entry.id}`,
         section: "settings",
         title: t(`${key}.title`),
-        hint: t(`settings.sections.${entry.section}`),
+        hint: entry.link
+          ? t("agent.title")
+          : t(`settings.sections.${entry.section}`),
         keywords: [
           t(`${key}.keywords`),
-          t(`${key}.description`),
           english(`${key}.title`),
           english(`${key}.keywords`),
         ].join(" "),

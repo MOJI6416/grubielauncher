@@ -3,7 +3,7 @@ import { countFeature } from "@renderer/features/usage/usage";
 
 export const ERROR_LOG_ROUTE = {
   name: "settings",
-  section: "support",
+  section: "launcher",
   view: "errors",
 } as const;
 

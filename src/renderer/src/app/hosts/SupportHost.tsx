@@ -74,7 +74,7 @@ export function SupportHost() {
         duration: 30000,
         action: {
           label: tRef.current("supportReply.open"),
-          onClick: () => navigate({ name: "settings", section: "support" }),
+          onClick: () => navigate({ name: "settings", section: "launcher" }),
         },
       });
       if (live && !document.hasFocus()) {

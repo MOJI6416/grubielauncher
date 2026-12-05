@@ -122,7 +122,7 @@ export function BackdropFramer({
         onKeyDown={handleKeyDown}
         onDoubleClick={() => canPan && onChange({ focusX: 50, focusY: 50 })}
         className={cn(
-          "@container relative isolate w-full touch-none overflow-hidden rounded-md border border-border bg-background select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+          "@container relative isolate w-full touch-none overflow-hidden rounded-lg bg-background ring-1 ring-border/60 select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
           canPan && "cursor-grab active:cursor-grabbing",
         )}
         style={{ aspectRatio: `${window.innerWidth} / ${window.innerHeight}` }}
@@ -130,7 +130,7 @@ export function BackdropFramer({
         <BackdropPicture url={url} frame={backdrop} blur={backdrop.blur} unit="cqw" />
       </div>
       {canPan && (
-        <div className="flex min-w-0 items-center gap-2 text-3xs leading-tight text-faint">
+        <div className="flex min-w-0 items-center gap-2 text-xs text-faint">
           <span className="min-w-0 flex-1">{t("theme.editor.framingHint")}</span>
           {!isCentered && (
             <button

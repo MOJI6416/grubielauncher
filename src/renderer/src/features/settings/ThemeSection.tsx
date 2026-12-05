@@ -22,12 +22,11 @@ import { showUndoToast } from "@renderer/utilities/undoToast";
 import { onRadioKeyDown, radioFocusIndex } from "@renderer/utilities/radioKeys";
 import { isMotionReduced } from "@/lib/motionPreference";
 import { registerNavigationBlocker } from "@renderer/navigation/guards";
-import { historyAtom, pendingNavigationAtom } from "@renderer/navigation/store";
+import { pendingNavigationAtom } from "@renderer/navigation/store";
 import { isSameRoute, type Route } from "@renderer/navigation/routes";
 import {
   cancelPendingNavigation,
   confirmPendingNavigation,
-  goBack,
   navigate,
 } from "@renderer/navigation/navigate";
 import { ThemeCard, themeName } from "@renderer/features/theme/ThemeCard";
@@ -47,18 +46,17 @@ import {
   userThemesAtom,
 } from "@renderer/features/theme/themesStore";
 import { SettingRow, SettingsGroup, SubViewHeader } from "./SettingsPrimitives";
+import { leaveSubView } from "./subView";
+import { HelpHint } from "@renderer/components/layout/HelpHint";
 import type { SettingsEntryId } from "./catalog";
 import { countFeature } from "@renderer/features/usage/usage";
 
-const THEMES_ROUTE: Route = { name: "settings", section: "themes" };
-const GALLERY_ROUTE: Route = { name: "settings", section: "themes", view: "gallery" };
-
-function backToThemes(): void {
-  const history = getDefaultStore().get(historyAtom);
-  const previous = history.entries[history.index - 1]?.route;
-  if (previous && isSameRoute(previous, THEMES_ROUTE)) goBack();
-  else navigate(THEMES_ROUTE, { replace: true });
-}
+const THEMES_ROUTE: Route = { name: "settings", section: "appearance" };
+const GALLERY_ROUTE: Route = {
+  name: "settings",
+  section: "appearance",
+  view: "gallery",
+};
 
 export function ThemeSection({
   settings,
@@ -84,6 +82,7 @@ export function ThemeSection({
   const [isCodeOpen, setCodeOpen] = useState(false);
   const [isClosing, setClosing] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const isFirstMode = useRef(true);
   const accentId = isAccentId(settings.accent) ? settings.accent : DEFAULT_ACCENT;
   const accent = ACCENTS[accentId].primary;
   const active = findTheme(settings.themeId, userThemes);
@@ -116,6 +115,10 @@ export function ThemeSection({
   }, [view, setDraft]);
 
   useEffect(() => {
+    if (isFirstMode.current) {
+      isFirstMode.current = false;
+      return;
+    }
     rootRef.current?.scrollIntoView({
       block: "start",
       behavior: isMotionReduced() ? "auto" : "smooth",
@@ -223,7 +226,7 @@ export function ThemeSection({
       {mode === "editor" && draft && (
         <div>
           <SubViewHeader
-            parent={t("settings.sections.themes")}
+            parent={t("settings.sections.appearance")}
             title={isEditingExisting ? draft.name.trim() || themeName(draft, t) : t("theme.newTheme")}
             onBack={closeEditor}
             aside={
@@ -250,9 +253,9 @@ export function ThemeSection({
       {mode === "gallery" && (
         <div>
           <SubViewHeader
-            parent={t("settings.sections.themes")}
+            parent={t("settings.sections.appearance")}
             title={t("theme.gallery.tab")}
-            onBack={backToThemes}
+            onBack={() => leaveSubView("appearance")}
           />
           <ThemeGallery accent={accent} activeId={active.id} userThemes={userThemes} />
         </div>
@@ -264,7 +267,6 @@ export function ThemeSection({
             <SettingRow
               entry="theme accent"
               title={t("theme.title")}
-              description={t("theme.description")}
               query={query}
               changed={isChanged("theme")}
               onReset={() => reset("theme")}
@@ -324,7 +326,7 @@ export function ThemeSection({
                   <ClipboardPaste />
                   {t("theme.transfer.pasteCode")}
                 </Button>
-                <span className="text-xs text-faint">{t("theme.transfer.dropHint")}</span>
+                <HelpHint content={t("theme.transfer.dropHint")} />
               </div>
             </SettingRow>
           )}
@@ -333,10 +335,10 @@ export function ThemeSection({
             <SettingRow
               entry="accent"
               title={t("settings.interface.accent")}
-              description={
+              hint={
                 active.colors.accent
                   ? t("theme.accentByTheme", { name: themeName(active, t) })
-                  : t("settings.interface.accentDescription")
+                  : undefined
               }
               query={query}
               changed={isChanged("accent")}
@@ -360,7 +362,9 @@ export function ThemeSection({
                         className="size-3 shrink-0 rounded-sm ring-1 ring-border"
                         style={{ backgroundColor: active.colors.accent }}
                       />
-                      <span className="font-mono uppercase">{active.colors.accent}</span>
+                      <span className="font-mono">
+                        {active.colors.accent.toUpperCase()}
+                      </span>
                     </span>
                   </div>
                 ) : (

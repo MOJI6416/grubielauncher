@@ -19,12 +19,14 @@ import { normalizeWorldBackupKeep } from "@/types/WorldBackup";
 import type { TSettings } from "@/types/Settings";
 import { SettingRow, SettingsGroup } from "./SettingsPrimitives";
 import { MemoryControl } from "./MemoryControl";
+import { GameWindowRow } from "./SystemSection";
+import { JvmFlagsInfo } from "@renderer/components/JvmFlagsInfo";
 import { formatGigabytes } from "./memory";
+import { OPTIMIZED_GC_FLAGS } from "@/shared/jvmDefaults";
 import { useGameLockReason } from "./gameLock";
 import type { SettingsEntryId } from "./catalog";
 import { JavaSettingsGroup } from "@renderer/features/java/JavaSettingsGroup";
 import { SharedSettingsGroup } from "@renderer/features/sharedSettings/SharedSettingsGroup";
-import { JvmFlagsInfo } from "@renderer/components/JvmFlagsInfo";
 import { PLATFORM } from "@renderer/utilities/platform";
 import { supportsGpuPreference } from "@/shared/gpuPreference";
 import { useLauncherRuntime } from "@renderer/app/launcherRuntime";
@@ -74,14 +76,12 @@ export function GameSection({
     <div className="flex flex-col gap-4">
       <SettingsGroup
         title={t("settings.game.launchTitle")}
-        hint={t("settings.game.defaultsNote")}
         lockedReason={lockedReason}
       >
         {visible("memory") && (
           <SettingRow
             entry="memory"
             title={t("settings.memory")}
-            description={t("settings.game.memoryDescription")}
             query={query}
             changed={isChanged("memory")}
             onReset={() => reset("memory")}
@@ -100,20 +100,23 @@ export function GameSection({
             entry="optimizedJvm"
             htmlFor="settings-optimized-jvm"
             title={t("settings.optimizedJvm")}
-            description={t("settings.game.optimizedJvmDescription")}
+            hint={t("instanceSettings.optimizedHint", {
+              flags: OPTIMIZED_GC_FLAGS.length,
+            })}
             query={query}
             changed={isChanged("optimizedJvm")}
             onReset={() => reset("optimizedJvm")}
             control={
-              <Switch
-                id="settings-optimized-jvm"
-                checked={settings.optimizedJvm}
-                onCheckedChange={(value) => commit({ optimizedJvm: value })}
-              />
+              <span className="flex items-center gap-3">
+                <JvmFlagsInfo />
+                <Switch
+                  id="settings-optimized-jvm"
+                  checked={settings.optimizedJvm}
+                  onCheckedChange={(value) => commit({ optimizedJvm: value })}
+                />
+              </span>
             }
-          >
-            <JvmFlagsInfo />
-          </SettingRow>
+          />
         )}
 
         {visible("highPriority") && PLATFORM === "win32" && (
@@ -121,7 +124,7 @@ export function GameSection({
             entry="highPriority"
             htmlFor="settings-high-priority"
             title={t("settings.highPriority")}
-            description={t("settings.highPriorityDescription")}
+            hint={t("instanceSettings.priorityHint")}
             query={query}
             changed={isChanged("highPriority")}
             onReset={() => reset("highPriority")}
@@ -139,7 +142,6 @@ export function GameSection({
           <SettingRow
             entry="gpuPreference"
             title={t("launchSettings.gpu.title")}
-            description={t("launchSettings.gpu.description")}
             lockedReason={gpuLocked ? t("settings.portable.gpu") : undefined}
             query={query}
             changed={isChanged("gpuPreference")}
@@ -165,7 +167,7 @@ export function GameSection({
             hint={t("launchSettings.linux.hint")}
             lockedReason={lockedReason}
           >
-            <div className="px-3.5 py-3">
+            <div className="px-4 py-3">
               <LinuxLaunchFields
                 idPrefix="settings-linux"
                 values={settings}
@@ -176,19 +178,27 @@ export function GameSection({
           </SettingsGroup>
         )}
 
+      {visible("gameWindow") && (
+        <SettingsGroup title={t("settings.game.duringGameTitle")}>
+          <GameWindowRow
+            settings={settings}
+            commit={commit}
+            query={query}
+            changed={isChanged("gameWindow")}
+            onReset={() => reset("gameWindow")}
+          />
+        </SettingsGroup>
+      )}
+
       {visible("java") && <JavaSettingsGroup query={query} />}
 
       {(visible("autoWorldBackup") || visible("worldBackupKeep")) && (
-        <SettingsGroup
-          title={t("settings.game.worldsTitle")}
-          hint={t("settings.worlds.hint")}
-        >
+        <SettingsGroup title={t("settings.game.worldsTitle")}>
           {visible("autoWorldBackup") && (
             <SettingRow
               entry="autoWorldBackup"
               htmlFor="settings-auto-backup"
               title={t("settings.autoWorldBackup")}
-              description={t("settings.autoWorldBackupDescription")}
               query={query}
               changed={isChanged("autoWorldBackup")}
               onReset={() => reset("autoWorldBackup")}
@@ -206,7 +216,7 @@ export function GameSection({
             <SettingRow
               entry="worldBackupKeep"
               title={t("settings.worldBackupKeep")}
-              description={t("settings.worldBackupKeepDescription")}
+              hint={t("settings.worldBackupKeepDescription")}
               query={query}
               disabled={!settings.autoWorldBackup}
               changed={isChanged("worldBackupKeep")}
@@ -239,10 +249,7 @@ export function GameSection({
       {visible("sharedGameSettings") && <SharedSettingsGroup query={query} />}
 
       {overriding.length > 0 && visible("memory") && (
-        <SettingsGroup
-          title={t("settings.game.overridesTitle")}
-          hint={t("settings.game.overridesHint")}
-        >
+        <SettingsGroup title={t("settings.game.overridesTitle")}>
           {shownOverrides.map((version) => (
             <button
               key={instanceKey(version)}
@@ -254,7 +261,7 @@ export function GameSection({
                   tab: "settings",
                 })
               }
-              className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left transition-colors hover:bg-row-hover"
+              className="flex h-10 w-full items-center gap-2.5 px-4 text-left transition-colors hover:bg-row-hover"
             >
               <SlidersHorizontal className="size-3.5 shrink-0 text-faint" />
               <Hint content={version.version.name} variant="text" truncatedOnly>
@@ -262,7 +269,7 @@ export function GameSection({
                   {version.version.name}
                 </span>
               </Hint>
-              <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+              <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                 {version.version.overrides?.xmx
                   ? `${formatGigabytes(version.version.overrides.xmx)} ${t("settings.game.gb")}`
                   : t("settings.game.overridesOther")}
@@ -273,7 +280,7 @@ export function GameSection({
             <button
               type="button"
               onClick={() => setShowAllOverrides(true)}
-              className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs text-muted-foreground transition-colors hover:bg-row-hover hover:text-foreground"
+              className="flex h-10 w-full items-center gap-2.5 px-4 text-left text-xs text-muted-foreground transition-colors hover:bg-row-hover hover:text-foreground"
             >
               <ChevronDown className="size-3.5 shrink-0 text-faint" />
               {t("settings.game.overridesMore", { count: hiddenOverrides })}

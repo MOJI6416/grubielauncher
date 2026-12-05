@@ -1655,7 +1655,6 @@
     "memory": "Memory allocation",
     "optimizedJvm": "JVM optimization",
     "highPriority": "High game priority",
-    "highPriorityDescription": "Run the game process at above-normal priority — can help on busy PCs",
     "saved": "Saved",
     "saveFailed": "Failed to save settings",
     "language": "Interface language",
@@ -1687,28 +1686,25 @@
         "ok": "Minecraft downloads will work",
         "okMirror": "Downloads will go through the mirror",
         "viaMirror": "Mojang is unreachable — downloads will go through the mirror",
-        "officialDown": "The official source is unreachable. Switch to \"Auto\" or \"Mirror\".",
+        "officialDown": "The official source is unreachable — pick \"Auto\" or \"Mirror\".",
         "mirrorDown": "The mirror is unreachable. Switch to \"Auto\" or \"Official\".",
-        "fail": "Downloads are unavailable: neither the official servers nor the mirror respond. Change DNS (1.1.1.1) or use a VPN."
+        "fail": "Neither the official servers nor the mirror respond — change DNS (1.1.1.1) or use a VPN."
       },
       "heading": "Connection check",
       "switchTo": "Switch to “{{source}}”"
     },
     "crashTelemetry": "Crash diagnoses",
-    "crashTelemetryDescription": "The diagnosis code and the error line, or the error text if the launcher itself fails. No nickname, no logs",
+    "crashTelemetryDescription": "On a failure, sends the error code and line — no nickname, no logs",
     "usageStats": "Feature counters",
-    "usageStatsDescription": "How many times a day screens were opened and features used. Totals only, without nickname, mod names or paths",
+    "usageStatsDescription": "How often screens and features are used — no nickname, mods or paths",
     "packAnalytics": "Statistics for modpack authors",
-    "packAnalyticsDescription": "Tied to your Grubie account. A modpack’s author sees only totals — how many people play, for how long and how often the game crashes — never nicknames.",
+    "packAnalyticsDescription": "The modpack author sees only totals without nicknames: players, playtime and crashes",
     "aiLogAnalysis": "Send crash logs for AI analysis without asking",
-    "aiLogAnalysisDescription": "When the game crashes, the analysis window sends the cleaned log (no paths, player names or tokens) to the Grubie server right away. Turned off, it asks first.",
+    "aiLogAnalysisDescription": "On a crash, send the cleaned log for analysis right away, without paths, names or tokens",
     "sounds": "Notification sounds",
-    "soundsDescription": "Install finished, game crash and friend invites",
     "hideServerInRpc": "Hide server in Discord",
-    "hideServerInRpcDescription": "Don't show the server address in Discord Rich Presence",
     "discordGroup": "Discord",
     "discordActivity": "Show activity in Discord",
-    "discordActivityDescription": "The card on your Discord profile: the launcher or instance, play time and buttons",
     "discordPreview": {
       "label": "How your card looks in Discord",
       "hidden": "Discord does not show your activity",
@@ -1718,14 +1714,16 @@
     "streamer": {
       "title": "Streaming",
       "enabled": "Streamer mode",
-      "enabledDescription": "Hides server addresses, world seeds, friend and invite codes, modpack links, message previews and your user name in folder paths. Copy buttons keep working.",
+      "enabledDescription": "Hides server addresses, seeds, invite codes, messages and your user name in paths",
       "autoActive": "On right now because {{app}} is running.",
       "autoDismissed": "Off until {{app}} is closed.",
       "auto": "Turn on automatically",
-      "autoDescription": "While OBS Studio, Streamlabs, XSplit or another streaming app is running"
+      "autoDescription": "While OBS, Streamlabs, XSplit or another streaming app is running"
     },
     "sections": {
       "game": "Game",
+      "appearance": "Appearance",
+      "launcher": "Launcher",
       "interface": "Interface",
       "themes": "Themes",
       "layout": "Layout",
@@ -1733,28 +1731,27 @@
       "storage": "Storage",
       "downloads": "Downloads",
       "privacy": "Privacy",
-      "about": "About",
       "system": "Startup and tray",
       "support": "Support",
       "assistant": "Assistant"
     },
     "support": "Support the project",
     "voicePtt": "Push-to-talk",
-    "voicePttDescription": "The microphone is only active while the selected key is held — works even over the game",
+    "voicePttDescription": "The mic works while the key is held, even over the game",
     "voicePttKeyNone": "No key selected",
     "voicePttCapture": "Change",
     "voicePttCapturing": "Press a key…",
     "voiceNoiseSuppression": "Noise suppression (RNNoise)",
-    "voiceNoiseSuppressionDescription": "Additionally removes background noise (keyboard, fans) on top of the built-in suppression",
+    "voiceNoiseSuppressionDescription": "Removes background noise such as keyboard and fans",
     "voiceAutoGain": "Automatic gain control",
-    "voiceAutoGainDescription": "Evens out your voice volume. Turn it off if others hear crackling or a pumping volume",
+    "voiceAutoGainDescription": "Evens out your voice; turn it off if it crackles or pumps",
     "voiceEchoCancellation": "Echo cancellation",
-    "voiceEchoCancellationDescription": "Keeps other people's voices from your speakers out of the mic. With headphones you can turn it off if your voice sounds distorted",
+    "voiceEchoCancellationDescription": "Keeps voices from your speakers out of the mic; with headphones you can turn it off",
     "voiceGate": "Input sensitivity",
-    "voiceGateDescription": "The mic only sends sound while you are louder than the threshold. For talking without push-to-talk: keyboard and background noise stay out",
+    "voiceGateDescription": "The mic only sends sound while you are louder than the threshold",
     "voiceGateThreshold": "Threshold: {{value}} dB",
     "voiceOverlay": "Who's talking over the game",
-    "voiceOverlayDescription": "While you play, a corner of the screen shows who is talking. Does not show over exclusive fullscreen",
+    "voiceOverlayDescription": "A corner of the screen shows who is talking; not over exclusive fullscreen",
     "voiceOverlayCorner": "Screen corner",
     "voiceOverlayCorners": {
       "top-left": "Top left",
@@ -1774,17 +1771,16 @@
       "openFolder": "Open folder",
       "empty": "Nothing installed yet",
       "byVersion": "By version",
-      "byVersionHint": "shared files excluded",
       "cleared": "Freed ~{{size}}",
       "busy": "Cleanup is unavailable while an install or game is running",
       "actionFailed": "Cleanup failed",
       "loadError": "Couldn't load storage data",
       "cleanupJavaConfirmTitle": "Delete unused Java?",
-      "cleanupJavaConfirmBody": "This removes Java runtimes that no installed version needs, plus older duplicates. If one is needed later, the launcher re-downloads it on launch.",
+      "cleanupJavaConfirmBody": "Java runtimes no version needs are removed. If one is needed later, the launcher downloads it again.",
       "cleanupLibrariesConfirmTitle": "Delete orphaned libraries?",
-      "cleanupLibrariesConfirmBody": "This removes files under libraries/ not referenced by any installed version. Available only when all version manifests are readable; if it misjudges, a version may need reinstalling.",
+      "cleanupLibrariesConfirmBody": "Libraries no installed version needs are removed. If a version stops launching, reinstall it.",
       "clearCacheConfirmTitle": "Clear cache?",
-      "clearCacheConfirmBody": "This removes the app cache, temporary files and install leftovers. Your accounts, settings and installed versions are untouched — images and files re-download when needed.",
+      "clearCacheConfirmBody": "The cache, temporary files and install leftovers are removed. Accounts, settings and versions stay.",
       "categories": {
         "versions": "Versions and instances",
         "libraries": "Libraries",
@@ -1794,27 +1790,18 @@
         "appData": "App cache",
         "other": "Other"
       },
-      "categoriesDesc": {
-        "versions": "Games, mods, worlds, screenshots",
-        "libraries": "Shared across all versions",
-        "assets": "Textures, sounds, languages · shared",
-        "java": "Java runtimes",
-        "backups": "World copies you can restore",
-        "appData": "Image and engine cache (Chromium)",
-        "other": "Settings, accounts, logs, shortcuts"
-      },
-      "actionFailedHint": "Some files could not be deleted: they may be in use by the game or protected by permissions.",
+      "actionFailedHint": "Some files are in use by the game or protected, so they were not deleted.",
       "cleanupInstancesConfirmTitle": "Move broken instance folders to the recycle bin?",
-      "cleanupInstancesConfirmBody": "These folders have no instance config, so the launcher cannot open them: {{names}}. They go to the recycle bin.",
+      "cleanupInstancesConfirmBody": "The launcher cannot open these folders, so they go to the recycle bin: {{names}}.",
       "cleanupInstancesData": "Careful: {{names}} contain worlds or a server.",
       "cleanupInstancesKept": "Kept in place, the recycle bin refused them: {{names}}",
       "cleanupBackupsConfirmTitle": "Delete orphaned backups?",
-      "cleanupBackupsConfirmBody": "This removes backups and saved world files whose version or world no longer exists — including copies left behind after a world was renamed or deleted. Backups of existing worlds are untouched.",
+      "cleanupBackupsConfirmBody": "Backups of worlds that no longer exist are removed, renamed ones included. Backups of existing worlds stay.",
       "dedupeConfirmTitle": "Merge identical files?",
-      "dedupeConfirmBody": "Mods, resource packs and shaders that are the same in several instances will be kept on disk once. Instances keep working as before. On FAT and exFAT drives, and between different drives, files stay as copies.",
+      "dedupeConfirmBody": "Identical mods, resource packs and shaders are kept on disk once; instances work as before.",
       "dedupeConfirm": "Merge",
       "dedupeSaved": "Shared instance files already save {{size}}",
-      "dedupeUnsupported": "This drive can't share files between instances, so some files stayed as copies.",
+      "dedupeUnsupported": "This drive can't share files, so some stayed as copies.",
       "categoriesTitle": "What takes the space",
       "reclaimTitle": "Free up space",
       "nothingToClean": "Nothing to clean up — the folder is tidy",
@@ -1826,23 +1813,20 @@
         "instances": "Move broken instances to the recycle bin",
         "dedupe": "Merge identical instance files"
       },
-      "scanning": "Measuring the folder…",
-      "rootHint": "everything the launcher downloaded",
       "cleanupInstancesConfirm": "Move to recycle bin",
       "restCount_other": "and {{count}} more instances",
       "restCount_one": "and {{count}} more instance",
       "offerCount_other": "{{count}} items",
       "offerCount_one": "{{count}} item"
     },
-    "devModeDescription": "A message for every interface error; the instance menu also gets the run command with relative paths",
+    "devModeDescription": "Reports every interface error and adds the run command to the instance menu",
     "voiceMicTestErrorHint": "No access to the microphone. Check {{os}} permissions and the selected device.",
     "autoWorldBackup": "Automatic world backups",
-    "autoWorldBackupDescription": "Save a copy of the world after a play session if it changed",
     "worldBackupKeep": "Keep backups",
-    "worldBackupKeepDescription": "How many automatic backups to keep per world. Manual ones are never deleted.",
+    "worldBackupKeepDescription": "How many automatic backups to keep per world; manual ones stay",
     "allowedPaths": {
       "title": "Folders and files you allowed",
-      "description": "The launcher may read and write here outside its own folders. Access expires 30 days after the last use.",
+      "description": "Folders outside the launcher it may use; access expires after 30 days without use",
       "revoke": "Revoke",
       "empty": "You haven't granted access to anything outside the launcher folders.",
       "revokeFailed": "Couldn't revoke access"
@@ -1852,17 +1836,14 @@
     "onlyChanged": "Changed",
     "resetOne": "Reset to default",
     "resetAll": "Reset all",
-    "autosaveHint": "Changes apply immediately — there is nothing to save.",
     "search": {
       "placeholder": "Search settings",
-      "results": "Found: {{value}}",
       "empty": "Nothing matches “{{query}}”",
-      "clear": "Clear search"
+      "clear": "Clear search",
+      "elsewhere": "Elsewhere"
     },
     "game": {
       "gb": "GB",
-      "defaultsNote": "defaults for new launches — an instance can override them",
-      "memoryDescription": "How much RAM Java may use. Too much is as bad as too little: the system needs room too.",
       "presets": {
         "vanilla": "Vanilla",
         "light": "Light mods",
@@ -1871,34 +1852,25 @@
       },
       "advice": {
         "balanced": "Leaves {{free}} GB for {{os}} and the launcher — a healthy split.",
-        "tight": "Only {{free}} GB is left for the system. With preallocation on, the game grabs it all at startup: if it won't start or the PC stutters, lower the allocation.",
-        "critical": "Only {{free}} GB is left for the system. The game will most likely fail to start.",
-        "excessive": "Above 12 GB the garbage collector pauses get longer, not shorter. Most modpacks are happy with 6–8 GB."
+        "tight": "Only {{free}} GB is left for the system — if the game won't start or stutters, lower the memory.",
+        "critical": "Only {{free}} GB is left for the system — the game will likely not start.",
+        "excessive": "Above 12 GB the game only pauses longer; most modpacks need 6–8 GB."
       },
-      "optimizedJvmDescription": "Aikar's garbage-collector flags. Fewer stutters, but the whole heap is reserved at startup.",
       "launchTitle": "Launch",
       "worldsTitle": "Worlds and backups",
       "splitGame": "Game",
       "splitSystem": "System",
       "overridesTitle": "Instances with their own settings",
-      "overridesHint": "the values above do not apply to them",
       "overridesOther": "Java",
-      "freeNow": "Only {{free}} GB is free right now — less than the {{allocated}} GB given to the game. Close other programs or lower the memory.",
+      "freeNow": "Only {{free}} GB is free of the {{allocated}} GB given to the game — close other programs or lower the memory.",
       "overridesMore_other": "{{count}} more instances",
-      "overridesMore_one": "{{count}} more instance"
+      "overridesMore_one": "{{count}} more instance",
+      "duringGameTitle": "While playing"
     },
     "downloads": {
       "mirrorUnknown": "Checking the source…",
-      "mirrorUnknownHint": "Asking the launcher which source it will use right now.",
-      "sourceDescription": "Where Minecraft, Java and loader files come from. The mirror exists for regions where the official servers are blocked.",
-      "sourceHints": {
-        "auto": "Official servers, mirror as a fallback",
-        "official": "Mojang and the loaders only",
-        "mirror": "Always through the Grubie mirror"
-      },
-      "limitDescription": "Parallel downloads. Lower it if the router chokes, raise it on a fast link.",
+      "sourceDescription": "Where Minecraft and Java come from; the mirror helps where official servers are blocked",
       "routingTitle": "Where each file comes from",
-      "routingHint": "with the current source",
       "routeDirect": "Always direct",
       "routes": {
         "minecraft": "Minecraft, assets, libraries",
@@ -1909,36 +1881,19 @@
       },
       "contentTitle": "Mods and links",
       "updateChannel": "Mod updates",
-      "updateChannelDescription": "Which versions “Update all” offers. Instances on snapshots get every version; an instance can have its own choice in its update menu.",
       "catalogLinks": "Open Modrinth and CurseForge links in Grubie",
-      "catalogLinksDescription": "The “Install” buttons on modrinth.com and curseforge.com will open Grubie instead of the Modrinth App or the CurseForge app.",
+      "catalogLinksDescription": "The “Install” buttons on modrinth.com and curseforge.com open Grubie",
       "catalogLinksFailed": "The system didn’t let Grubie take these links"
     },
     "interface": {
-      "languageDescription": "Applies immediately, no restart needed",
       "groups": {
-        "effects": "Animations and effects",
-        "soundAndLogs": "Sound and logs",
         "gamepad": "Gamepad and TV"
       },
       "uiScale": "Interface scale",
-      "uiScaleDescription": "Size of text, buttons and spacing. Also works with Ctrl + mouse wheel.",
+      "uiScaleDescription": "Size of text and buttons; also Ctrl + mouse wheel",
       "uiScaleLimited": "Larger than {{value}} doesn't fit on this screen",
       "uiScaleToast": "Interface scale: {{value}}",
       "logFontSize": "Log text size",
-      "logFontSizeDescription": "Game logs and the server console",
-      "instancesView": "Instance list",
-      "instancesViewDescription": "How the list on the Play screen is sorted and laid out",
-      "viewList": "List",
-      "viewCompact": "Compact",
-      "viewGrid": "Grid",
-      "sorts": {
-        "activity": "By activity",
-        "playtime": "By playtime",
-        "name": "By name",
-        "manual": "My order"
-      },
-      "shortcutsHint": "work anywhere in the launcher",
       "shortcutVoiceOff": "off — turn it on in Voice chat",
       "shortcutGroups": {
         "global": "Essentials",
@@ -2010,18 +1965,14 @@
         }
       },
       "accent": "Accent color",
-      "accentDescription": "The color of the Play button, selections and active controls. Violet is the brand color.",
       "highContrast": "High contrast",
-      "highContrastDescription": "Brighter secondary text and borders. The accent color stays the same.",
       "motion": "Animations",
-      "motionDescription": "Without animations the interface responds instantly and puts less load on the PC next to the game.",
       "motionModes": {
         "system": "Follow system",
         "on": "On",
         "off": "Off"
       },
       "sidebarCollapsed": "Collapsed sidebar",
-      "sidebarCollapsedDescription": "Icons only, more room for content",
       "soundVolume": "Volume",
       "accents": {
         "violet": "Violet (brand)",
@@ -2031,22 +1982,13 @@
         "graphite": "Graphite"
       },
       "seasonalDecor": "Holiday decorations",
-      "seasonalDecorDescription": "Themed touches on holidays: {{events}}.",
       "gamepad": "Gamepad control",
-      "gamepadDescription": "The D-pad or the left stick moves the focus, A presses, B goes back, ☰ plays the selected instance. Works while the launcher window is active.",
+      "gamepadDescription": "Stick or D-pad moves the focus, A presses, B goes back, ☰ plays the instance",
       "bigMode": "Big mode",
-      "bigModeDescription": "Big full-screen instance tiles for a gamepad, a Steam Deck or a TV. Leave with B, Esc or the button at the bottom.",
       "bigModeOnStart": "Open when the launcher starts"
-    },
-    "voice": {
-      "devicesDescription": "Devices are shared with the in-call panel. Test the microphone before joining."
-    },
-    "worlds": {
-      "hint": "backups live outside the instance folder"
     },
     "folders": {
       "title": "Folders",
-      "description": "where the launcher keeps everything",
       "launcher": "Launcher",
       "minecraft": "Minecraft",
       "java": "Java",
@@ -2054,408 +1996,324 @@
     },
     "about": {
       "whatsNew": "What's new",
-      "supportTitle": "If something breaks",
-      "statusDescription": "Live availability of the launcher services",
       "communityTitle": "Community",
-      "discordDescription": "Support, bug reports and release announcements",
-      "donateDescription": "Servers, the mirror and the domain are paid for by donations",
       "openLink": "Open",
       "historyTitle": "Version history",
-      "historyHint": "What changed in the previous releases",
       "historyCurrent": "Installed",
       "historyNoDetails": "There is no change list for this release.",
-      "historyUnavailable": "The release list is unavailable right now — it will load once the connection is back.",
+      "historyUnavailable": "The release list loads once you are back online.",
       "openLinkFailed": "Couldn't open the link",
       "portable": "Portable version"
     },
     "index": {
       "memory": {
         "title": "Memory allocation",
-        "description": "How much RAM Java may use",
-        "keywords": "ram xmx heap java memory allocation"
+        "keywords": "ram xmx heap java memory allocation much"
       },
       "optimizedJvm": {
         "title": "JVM optimization",
-        "description": "Aikar's garbage-collector flags",
-        "keywords": "jvm gc aikar flags lag stutter"
+        "keywords": "jvm gc aikar flags lag stutter aikar's garbage-collector"
       },
       "highPriority": {
         "title": "High game priority",
-        "description": "Run the game above normal process priority",
-        "keywords": "priority cpu process performance"
+        "keywords": "priority cpu process performance above normal"
       },
       "downloadSource": {
         "title": "Download source",
-        "description": "Official servers or the Grubie mirror",
-        "keywords": "mirror official mojang blocked region proxy"
+        "keywords": "mirror official mojang blocked region proxy servers grubie"
       },
       "downloadLimit": {
         "title": "Download limit",
-        "description": "How many files download at once",
-        "keywords": "parallel threads speed network limit"
+        "keywords": "parallel threads speed network limit many files once"
       },
       "language": {
         "title": "Interface language",
-        "description": "Interface language. New instances start the game in the same language.",
-        "keywords": "language locale english russian ukrainian русский українська deutsch español français polski português türkçe"
+        "keywords": "language locale english russian ukrainian русский українська deutsch español français polski português türkçe instances start game same"
       },
       "theme": {
         "title": "Interface theme",
-        "description": "Built-in themes or your own colours and picture",
-        "keywords": "theme dark light oled background picture wallpaper colors appearance"
+        "keywords": "theme dark light oled background picture wallpaper colors appearance built-in themes your colours"
       },
       "uiScale": {
         "title": "Interface scale",
-        "description": "Bigger or smaller text and buttons",
-        "keywords": "zoom scale size font text bigger smaller dpi"
+        "keywords": "zoom scale size font text bigger smaller dpi buttons"
       },
       "sounds": {
         "title": "Notification sounds",
-        "description": "Install finished, crash, friend invites",
-        "keywords": "sound audio notification mute volume loudness"
+        "keywords": "sound audio notification mute volume loudness install finished crash friend invites"
       },
       "logFontSize": {
         "title": "Log text size",
-        "description": "Font size in game logs and the server console",
-        "keywords": "font size logs console text monospace"
-      },
-      "instancesView": {
-        "title": "Instance list",
-        "description": "Layout and sorting on the Play screen",
-        "keywords": "grid list sort order library"
+        "keywords": "font size logs console text monospace game server"
       },
       "voiceDevices": {
         "title": "Audio devices",
-        "description": "Microphone, speakers and the level meter",
-        "keywords": "microphone speakers headset input output device"
+        "keywords": "microphone speakers headset input output device level meter"
       },
       "voicePtt": {
         "title": "Push-to-talk",
-        "description": "The microphone opens only while the key is held",
-        "keywords": "ptt push to talk hotkey key bind radio"
+        "keywords": "ptt push to talk hotkey key bind radio microphone opens only while held"
       },
       "voiceNoiseSuppression": {
         "title": "Noise suppression (RNNoise)",
-        "description": "RNNoise on top of the built-in suppression",
-        "keywords": "rnnoise noise suppression keyboard fan"
+        "keywords": "rnnoise noise suppression keyboard fan built-in"
       },
       "voiceAutoGain": {
         "title": "Automatic gain control",
-        "description": "Automatic voice volume",
-        "keywords": "agc gain volume crackling distortion microphone"
+        "keywords": "agc gain volume crackling distortion microphone voice"
       },
       "voiceEchoCancellation": {
         "title": "Echo cancellation",
-        "description": "Speaker sound stays out of the mic",
-        "keywords": "echo aec speakers headphones distortion"
+        "keywords": "echo aec speakers headphones distortion speaker sound stays"
       },
       "voiceGate": {
         "title": "Input sensitivity",
-        "description": "Voice-activated microphone",
-        "keywords": "threshold sensitivity activation voice vad noise gate"
+        "keywords": "threshold sensitivity activation voice vad noise gate voice-activated microphone"
       },
       "voiceOverlay": {
         "title": "Who's talking over the game",
-        "description": "Speaker names in the screen corner",
-        "keywords": "overlay talking game screen corner corner monitor screen position"
+        "keywords": "overlay talking game screen corner corner monitor screen position speaker names"
       },
       "streamerMode": {
         "title": "Streamer mode",
-        "description": "Hide addresses, seeds, codes and paths on stream",
-        "keywords": "streamer stream obs twitch youtube privacy hide address seed code"
+        "keywords": "streamer stream obs twitch youtube privacy hide address seed code addresses seeds codes paths"
       },
       "streamerModeAuto": {
         "title": "Turn on streamer mode automatically",
-        "description": "When OBS or another streaming app is running",
-        "keywords": "streamer stream obs streamlabs xsplit automatic"
+        "keywords": "streamer stream obs streamlabs xsplit automatic when another streaming running"
       },
       "discordActivity": {
         "title": "Show activity in Discord",
-        "description": "The card on your Discord profile: the launcher or instance, play time and buttons",
-        "keywords": "discord rpc rich presence activity status card privacy"
+        "keywords": "discord rpc rich presence activity status card privacy your profile launcher instance play time buttons"
       },
       "autoWorldBackup": {
         "title": "Automatic world backups",
-        "description": "A copy is saved after a session if the world changed",
-        "keywords": "backup world save copy restore auto"
+        "keywords": "backup world save copy restore auto saved after session changed"
       },
       "worldBackupKeep": {
         "title": "Keep backups",
-        "description": "How many automatic copies survive per world",
-        "keywords": "backup retention keep history count"
+        "keywords": "backup retention keep history count many automatic copies survive world"
       },
       "hideServerInRpc": {
         "title": "Hide server in Discord",
-        "description": "Keep the server address out of Rich Presence",
-        "keywords": "discord rpc rich presence privacy server hide"
+        "keywords": "discord rpc rich presence privacy server hide keep address"
       },
       "crashTelemetry": {
         "title": "Crash diagnoses",
-        "description": "Diagnosis code and error line, no nickname or logs",
-        "keywords": "telemetry crash diagnosis analytics privacy statistics"
+        "keywords": "telemetry crash diagnosis analytics privacy statistics code error line nickname logs"
       },
       "usageStats": {
         "title": "Feature counters",
-        "description": "Anonymous feature usage counters",
-        "keywords": "statistics telemetry analytics privacy features counters usage"
+        "keywords": "statistics telemetry analytics privacy features counters usage anonymous"
       },
       "packAnalytics": {
         "title": "Statistics for modpack authors",
-        "description": "Playtime and crashes in community modpacks, for their authors",
-        "keywords": "statistics analytics privacy modpack author playtime crashes"
+        "keywords": "statistics analytics privacy modpack author playtime crashes community modpacks their"
       },
       "aiLogAnalysis": {
         "title": "Send crash logs for AI analysis without asking",
-        "description": "Crash logs go to the AI analysis without a confirmation",
         "keywords": "ai analysis crash log auto send server confirmation"
       },
       "devMode": {
         "title": "Show errors",
-        "description": "A message for every interface error",
-        "keywords": "errors debug developer mode run command"
+        "keywords": "errors debug developer mode run command message every interface error"
       },
       "allowedPaths": {
         "title": "Folders and files you allowed",
-        "description": "External paths the launcher may read and write",
-        "keywords": "permissions access folder path revoke security allowed"
+        "keywords": "permissions access folder path revoke security allowed external paths launcher read write"
       },
       "storageUsage": {
         "title": "Disk usage",
-        "description": "What the launcher folder is made of",
-        "keywords": "disk size space usage storage"
+        "keywords": "disk size space usage storage what launcher folder made"
       },
       "storageCleanup": {
         "title": "Free up space",
-        "description": "Cache, unused Java, orphaned files",
-        "keywords": "clean cache delete free space cleanup"
+        "keywords": "clean cache delete free space cleanup unused java orphaned files"
       },
       "folders": {
         "title": "Folders",
-        "description": "Launcher, Minecraft and Java locations",
-        "keywords": "folder path directory open explorer finder"
+        "keywords": "folder path directory open explorer finder launcher minecraft java locations"
       },
       "links": {
         "title": "Community and support",
-        "description": "Discord and donations",
-        "keywords": "discord donate support link community"
+        "keywords": "discord donate support link community donations"
       },
       "releaseHistory": {
         "title": "Version history",
-        "description": "Change lists of the released launcher versions",
-        "keywords": "changelog release history version update what's new"
+        "keywords": "changelog release history version update what's new change lists released launcher versions"
       },
       "mirrorRouting": {
         "title": "Where each file comes from",
-        "description": "Which hosts go through the mirror and which never do",
-        "keywords": "mirror route host cdn source traffic"
+        "keywords": "mirror route host cdn source traffic which hosts through never"
       },
       "shortcuts": {
         "title": "Keyboard shortcuts",
-        "description": "Command palette, navigation, search",
-        "keywords": "keyboard shortcut hotkey keybind ctrl alt"
+        "keywords": "keyboard shortcut hotkey keybind ctrl alt command palette navigation search"
       },
       "agentChatSync": {
         "title": "Sync assistant chats",
-        "description": "Assistant history leaves this computer",
-        "keywords": "assistant ai chat sync history cloud account privacy"
+        "keywords": "assistant ai chat sync history cloud account privacy leaves this computer"
       },
       "accountSync": {
         "title": "Sync through the Grubie account",
-        "description": "Themes, skins and settings follow you to another computer",
-        "keywords": "sync account cloud themes skins wardrobe settings another computer backup"
+        "keywords": "sync account cloud themes skins wardrobe settings another computer backup follow"
       },
       "accent": {
         "title": "Accent color",
-        "description": "The color of buttons and selections",
-        "keywords": "color colour theme accent customize appearance palette"
+        "keywords": "color colour theme accent customize appearance palette buttons selections"
       },
       "highContrast": {
         "title": "High contrast",
-        "description": "Brighter text and borders",
-        "keywords": "contrast accessibility readability bright text borders"
+        "keywords": "contrast accessibility readability bright text borders brighter"
       },
       "motion": {
         "title": "Animations",
-        "description": "Follow system, on or off",
-        "keywords": "animation motion transitions effects reduce smooth"
+        "keywords": "animation motion transitions effects reduce smooth follow system"
       },
       "seasonalDecor": {
         "title": "Holiday decorations",
-        "description": "Halloween and New Year decorations in the launcher window",
-        "keywords": "halloween holiday season event theme decorations pumpkin bats new year christmas"
+        "keywords": "halloween holiday season event theme decorations pumpkin bats new year christmas launcher window"
       },
       "sidebarCollapsed": {
         "title": "Collapsed sidebar",
-        "description": "Icons only in the side panel",
-        "keywords": "sidebar panel collapse compact icons narrow"
+        "keywords": "sidebar panel collapse compact icons narrow only side"
       },
       "layoutPresets": {
         "title": "Ready-made sets",
-        "description": "Standard, compact or minimal layout",
         "keywords": "preset set layout compact minimal standard quick"
       },
       "layoutCustomize": {
         "title": "Customize interface",
-        "description": "Drag and hide items right on screen",
-        "keywords": "layout customize edit drag hide reorder interface"
+        "keywords": "layout customize edit drag hide reorder interface items right screen"
       },
       "layoutSidebar": {
         "title": "Sidebar items",
-        "description": "Hide and reorder sidebar items",
-        "keywords": "sidebar menu items order hide people news dock"
+        "keywords": "sidebar menu items order hide people news dock reorder"
       },
       "layoutHome": {
         "title": "Instance card",
-        "description": "Above the instance list",
-        "keywords": "home play hero card hide"
+        "keywords": "home play hero card hide above list"
       },
       "layoutInstanceTab": {
         "title": "Tab to open",
-        "description": "Which instance tab opens first",
-        "keywords": "instance tab default overview content open"
+        "keywords": "instance tab default overview content open which opens first"
       },
       "layoutTabs": {
         "title": "Instance tabs",
-        "description": "Hide rarely used tabs",
-        "keywords": "instance tabs hide logs statistics configs worlds servers"
+        "keywords": "instance tabs hide logs statistics configs worlds servers rarely used"
       },
       "layoutOverview": {
         "title": "Overview cards",
-        "description": "Hide screenshots, notes or sessions",
         "keywords": "overview cards screenshots notes sessions hide"
       },
       "closeToTray": {
         "title": "When closing the window",
-        "description": "Ask, minimize to tray or quit",
         "keywords": "tray close background minimize call quit exit ask"
       },
       "startScreen": {
         "title": "Start screen",
-        "description": "What opens when the launcher starts",
-        "keywords": "start startup home screen open launch"
+        "keywords": "start startup home screen open launch what opens when launcher starts"
       },
       "gameWindow": {
         "title": "When the game starts",
-        "description": "Minimize, hide to tray or keep the launcher open",
-        "keywords": "game launch window minimize tray hide restore"
+        "keywords": "game launch window minimize tray hide restore keep launcher open"
       },
       "launchAtLogin": {
         "title": "Start with the system",
-        "description": "Start the launcher in the tray when you sign in",
-        "keywords": "autostart startup login windows system tray"
+        "keywords": "autostart startup login windows system tray launcher when sign"
       },
       "dataLocation": {
         "title": "Data folder",
-        "description": "Move launcher data to another drive",
-        "keywords": "folder path drive disk move relocate data location space"
+        "keywords": "folder path drive disk move relocate data location space launcher another"
       },
       "supportReport": {
         "title": "Send a report to support",
-        "description": "Collect the launcher journal and game logs and get a code for support",
-        "keywords": "support report bug problem logs journal code help diagnostics"
+        "keywords": "support report bug problem logs journal code help diagnostics collect launcher game"
       },
       "verboseJournal": {
         "title": "Detailed journal",
-        "description": "Record more details for 24 hours and open the journal folder",
-        "keywords": "journal log verbose debug detailed folder diagnostics"
+        "keywords": "journal log verbose debug detailed folder diagnostics record more details hours open"
       },
       "java": {
         "title": "Java",
-        "description": "Which Java runs the games: your own or the launcher's",
-        "keywords": "java jdk jre path javaw zulu graalvm temurin corretto liberica version runtime"
+        "keywords": "java jdk jre path javaw zulu graalvm temurin corretto liberica version runtime which runs games your launcher's"
       },
       "gpuPreference": {
         "title": "Graphics card",
-        "description": "Start the game on the dedicated or integrated GPU",
-        "keywords": "gpu video card laptop nvidia amd dedicated integrated prime fps"
+        "keywords": "gpu video card laptop nvidia amd dedicated integrated prime fps start game"
       },
       "linuxTools": {
         "title": "GameMode and MangoHud",
-        "description": "Performance mode and the FPS overlay on Linux",
-        "keywords": "linux gamemode mangohud overlay fps performance"
+        "keywords": "linux gamemode mangohud overlay fps performance mode"
       },
       "wrapperCommand": {
         "title": "Wrapper command",
-        "description": "Start the game through another program on Linux",
-        "keywords": "linux wrapper prime-run gamescope command"
+        "keywords": "linux wrapper prime-run gamescope command start game through another program"
       },
       "launchEnv": {
         "title": "Environment variables",
-        "description": "Extra variables for the game process on Linux",
-        "keywords": "linux environment variables env"
+        "keywords": "linux environment variables env extra game process"
       },
       "launchHooks": {
         "title": "Commands before and after the game",
-        "description": "Shell commands run before launch and after exit on Linux",
-        "keywords": "linux hook pre-launch post-exit script command"
+        "keywords": "linux hook pre-launch post-exit script command shell launch exit"
       },
       "sharedGameSettings": {
         "title": "Shared game settings",
-        "description": "The same keys, graphics, servers and resource packs in every instance",
-        "keywords": "options.txt controls keys keybinds graphics sound servers resource packs hotbars commands profile template sync shared"
+        "keywords": "options.txt controls keys keybinds graphics sound servers resource packs hotbars commands profile template sync shared same every instance"
       },
       "directConnect": {
         "title": "Direct connection (P2P)",
-        "description": "Play with friends directly, bypassing the Grubie server",
-        "keywords": "p2p direct connection play together ping ip webrtc relay"
+        "keywords": "p2p direct connection play together ping ip webrtc relay with friends directly bypassing grubie server"
       },
       "modUpdateChannel": {
         "title": "Mod updates",
-        "description": "Releases only, plus betas or plus alphas",
-        "keywords": "channel beta alpha release update all mods"
+        "keywords": "channel beta alpha release update all mods releases only plus betas alphas"
       },
       "catalogLinks": {
         "title": "Modrinth and CurseForge links",
-        "description": "The Install buttons on mod sites open Grubie",
-        "keywords": "protocol modrinth:// curseforge:// install button browser"
+        "keywords": "protocol modrinth:// curseforge:// install button browser buttons sites open grubie"
       },
       "agentProviders": {
         "title": "AI providers and API keys",
-        "description": "Which model the assistant uses and your own keys",
-        "keywords": "assistant ai provider api key token model openai anthropic openrouter base url"
+        "keywords": "assistant ai provider api key token model openai anthropic openrouter base url which uses your"
       },
       "overlayToasts": {
         "title": "Notifications over the game",
-        "description": "Messages and invites in the overlay corner",
-        "keywords": "overlay toast notification invite message call hotkey accept game"
+        "keywords": "overlay toast notification invite message call hotkey accept game messages invites corner"
       },
       "errorLog": {
         "title": "Error log",
-        "description": "What the launcher itself tripped over: failed downloads, files and services",
-        "keywords": "errors log failure problem diagnostics"
+        "keywords": "errors log failure problem diagnostics what launcher itself tripped over failed downloads files services"
       },
       "connectivityCheck": {
         "title": "Check connection",
-        "description": "Reachability of the launcher servers, Mojang, the mirror and mod sites, service status",
-        "keywords": "connection network internet mirror check status services"
+        "keywords": "connection network internet mirror check status services reachability launcher servers mojang sites service"
       },
       "gamepad": {
         "title": "Gamepad control",
-        "description": "Navigate the launcher and play an instance with a gamepad",
-        "keywords": "gamepad joystick controller xbox playstation dualsense steam deck navigation"
+        "keywords": "gamepad joystick controller xbox playstation dualsense steam deck navigation navigate launcher play instance with"
       },
       "bigMode": {
         "title": "Big mode",
-        "description": "Big instance tiles for a TV and a Steam Deck",
-        "keywords": "big mode tv television steam deck big picture full screen couch"
+        "keywords": "big mode tv television steam deck big picture full screen couch instance tiles"
       }
     },
     "voicePttCaptureTimeout": "No key was pressed — the shortcut is unchanged.",
-    "voicePttCaptureUnavailable": "The launcher cannot read global keys. Check that it is allowed by your antivirus and restart it.",
+    "voicePttCaptureUnavailable": "The launcher cannot read global keys — check your antivirus and restart the launcher.",
     "agentChatSync": "Sync assistant chats",
     "accountSync": "Sync through the Grubie account",
-    "accountSyncDescription": "Keep your own themes, My skins and the launcher settings on the Grubie account, so they follow you to another computer. Memory, Java, the graphics card, folders and other settings of this computer stay on it.",
-    "agentChatSyncDescription": "Keep the assistant history on the Grubie account so it follows you to another computer. It carries what the assistant read: instance names, log excerpts and the addresses of your saved servers.",
+    "accountSyncDescription": "Themes, My skins and launcher settings go to your Grubie account; memory, Java and folders stay here",
+    "agentChatSyncDescription": "Assistant history on your Grubie account, with instance names, log excerpts and server addresses",
     "system": {
       "closeToTray": "When closing the window",
-      "closeToTrayDescription": "What the close button does. In the tray the launcher keeps running: calls stay connected, friends see you online, games and downloads carry on.",
+      "closeToTrayDescription": "In the tray, calls, your online status, the game and downloads keep going",
       "closeModes": {
         "ask": "Ask",
         "tray": "Minimize to tray",
         "quit": "Quit"
       },
       "startScreen": "Start screen",
-      "startScreenDescription": "What opens when the launcher starts",
       "startScreens": {
         "home": "Play",
         "lastInstance": "Last played instance",
@@ -2463,7 +2321,6 @@
         "news": "News"
       },
       "gameWindow": "When the game starts",
-      "gameWindowDescription": "What happens to the launcher window once the game window appears",
       "gameWindowModes": {
         "minimize": "Minimize",
         "tray": "Hide to tray",
@@ -2471,62 +2328,52 @@
       },
       "restoreAfterGame": "Bring the launcher back after the game closes",
       "launchAtLogin": "Start with the system",
-      "launchAtLoginDescription": "The launcher starts straight in the tray, with no window — friends see you online and can call you.",
       "launchAtLoginUnsupported": "Available in the installed version of the launcher.",
       "launchAtLoginFailed": "Couldn't change the startup setting"
     },
     "dataLocation": {
       "title": "Data folder",
-      "description": "Versions, Java, mods, worlds and settings. You can move it to another drive.",
       "default": "default",
       "move": "Move…",
       "checking": "Checking…",
       "reset": "Back to the default folder",
       "moveTitle": "Move launcher data?",
-      "moveDescription": "The launcher will restart and move the files before it opens. The old folder is deleted after a successful move.",
+      "moveDescription": "The launcher restarts and moves the files; the old folder is deleted afterwards.",
       "moveSize": "{{size}} will be moved, {{free}} free on the drive.",
       "moveSizeUnknown": "{{size}} will be moved.",
       "moveSameVolume": "Both folders are on the same drive, so this takes a couple of seconds.",
       "moveConfirm": "Move and restart",
       "adoptTitle": "This folder already has launcher data",
-      "adoptDescription": "The launcher will restart and keep working with it. The current folder stays where it is; you can delete it manually.",
+      "adoptDescription": "The launcher restarts with this folder; the current one stays where it is.",
       "adoptConfirm": "Switch and restart",
       "restarting": "Restarting…",
       "adoptQuestion": "Switch to the data in this folder?"
     },
     "supportSection": {
-      "reportTitle": "Report for support",
-      "reportHint": "The launcher records what it does in the background",
       "send": "Send a report",
-      "sendDescription": "Collects the launcher journal, game logs and system details, uploads them and gives you a short code for support",
+      "sendDescription": "Uploads the journal, game logs and system details and gives you a code for support",
       "sendAction": "Send",
       "verbose": "Detailed journal",
-      "verboseDescription": "Records more details for 24 hours — turn it on if support asked you to, then repeat the problem",
+      "verboseDescription": "Records more details for 24 hours — turn it on if support asked you to",
       "verboseUntil": "On until {{time}} — repeat the problem and send a report",
       "folder": "Journal files",
       "folderDescription": "Files: {{files}} · {{size}} on this computer",
-      "folderDescriptionEmpty": "Stored on this computer",
       "historyTitle": "Sent reports",
       "repliesTitle": "Support replies",
-      "errorLogCount": "Entries: {{n}} · latest {{time}}",
-      "errorLogEmpty": "Empty — anything the launcher itself trips over will show up here"
+      "errorLogCount": "Entries: {{n}} · latest {{time}}"
     },
     "resetAllDone": "Settings reset to defaults",
     "directConnect": "Direct connection with friends",
-    "directConnectDescription": "Play together goes straight between you and your friend, bypassing the Grubie server, so the ping is lower. Your friend learns your IP address. Not used in streamer mode or in worlds open to everyone.",
-    "assistant": {
-      "providersTitle": "Providers and keys",
-      "providersHint": "the selected one answers in the assistant",
-      "keysNote": "Keys stay on this computer, encrypted by the system, and go only to the provider’s address.",
-      "dataTitle": "Chats and crash analysis"
-    },
+    "directConnectDescription": "Play together goes straight to your friend, bypassing Grubie: lower ping, but they see your IP",
     "overlayToasts": "Notifications over the game",
-    "overlayToastsDescription": "Messages, invites and calls appear in the overlay corner while you play; accept an invite with a key. Does not work in exclusive fullscreen",
     "overlayAcceptKey": "Accept key",
     "portable": {
-      "catalogLinks": "The portable version writes nothing to the registry, so the «Install» buttons on these sites cannot open it.",
-      "dataLocation": "The portable version keeps its data in the data folder next to the program. To move it, move the whole launcher folder.",
-      "gpu": "The portable version writes nothing to the registry, so Windows picks the graphics card for the game."
+      "catalogLinks": "The portable version writes nothing to the registry, so «Install» buttons cannot open it",
+      "dataLocation": "The portable version keeps its data in the data folder next to the program",
+      "gpu": "The portable version writes nothing to the registry, so Windows picks the graphics card"
+    },
+    "links": {
+      "agent": "Open assistant"
     }
   },
   "skinView": {
@@ -4910,7 +4757,7 @@
     "title": "Error log",
     "empty": "No errors",
     "clear": "Clear",
-    "description": "What the launcher itself failed at. Game crashes live in the instance Logs tab.",
+    "description": "The launcher's own errors; game crashes are in the instance Logs tab.",
     "copyAll": "Copy everything",
     "details": "Details",
     "cleared": "Error log cleared",
@@ -6694,7 +6541,7 @@
   },
   "supportReport": {
     "title": "Report for support",
-    "description": "The launcher collects a detailed journal of its work and uploads it. You get a short code — send it to support.",
+    "description": "The launcher uploads its journal and gives you a short code for support.",
     "instance": "Instance with the problem",
     "noInstance": "Not about an instance",
     "comment": "What happened",
@@ -6733,7 +6580,7 @@
     "saveHint": "If the upload keeps failing, save the report to a file and attach it to your message to support.",
     "openAction": "Report for support",
     "failed": {
-      "prepare": "Could not collect the report. Try again; if it repeats, open the journal folder in Settings → Support.",
+      "prepare": "Could not collect the report. Try again or open the journal folder in Settings → Launcher.",
       "expired": "The collected report is outdated. Collect it again.",
       "network": "The Grubie server is not answering. Check your connection or save the report to a file.",
       "rateLimited": "Too many reports in a short time. Wait a few minutes and try again.",
@@ -6966,7 +6813,6 @@
       "calendar": "Minecraft 26.1 and newer"
     },
     "installedTitle": "Installed Java",
-    "installedDescription": "The launcher's own, found on the system (JAVA_HOME, PATH, standard folders) and added by you",
     "rescan": "Search again",
     "add": "Add Java…",
     "remove": "Remove from the list",
@@ -7036,7 +6882,6 @@
     "hideFromSidebar": "Hide",
     "customize": "Customize interface",
     "customizeAction": "Customize",
-    "customizeDescription": "Drag sidebar items and hide what you don't need, right on screen",
     "editHint": "Drag items, the eye hides them, Esc cancels",
     "moreSettings": "More settings",
     "reset": "Reset layout",
@@ -7046,12 +6891,10 @@
     "nowHint": "Downloads, errors and your open world",
     "groups": {
       "sidebar": "Sidebar",
-      "home": "Play screen",
       "instance": "Instance screen"
     },
     "sidebar": {
       "title": "Items and order",
-      "description": "Play and Settings can't be hidden",
       "now": "Now"
     },
     "home": {
@@ -7059,11 +6902,8 @@
     },
     "instance": {
       "defaultTab": "Tab to open",
-      "defaultTabDescription": "If the instance has no such tab, Overview opens",
       "tabs": "Tabs",
-      "tabsDescription": "A hidden tab still opens from a link or a menu",
-      "overview": "Overview cards",
-      "overviewDescription": "The other cards take the freed space"
+      "overview": "Overview cards"
     },
     "overview": {
       "screenshots": "Screenshots",
@@ -7072,7 +6912,6 @@
     },
     "presets": {
       "title": "Ready-made sets",
-      "description": "A quick start — you can change anything afterwards",
       "custom": "Right now it's your own setup: picking a set replaces it, and you can undo that",
       "applied": "“{{name}}” set applied",
       "undo": "Undo",
@@ -7099,7 +6938,6 @@
   },
   "theme": {
     "title": "Interface theme",
-    "description": "Grubie is the signature dark theme. You can build your own from your colours and a picture",
     "newTheme": "New theme",
     "newName": "My theme",
     "copyName": "{{name}} copy",
@@ -7108,7 +6946,7 @@
     "delete": "Delete theme",
     "saved": "“{{name}}” theme saved",
     "limit": "You can keep up to {{count}} themes",
-    "accentByTheme": "The “{{name}}” theme sets the accent. To pick a colour here, untick “Accent” in the theme editor",
+    "accentByTheme": "The “{{name}}” theme sets the accent — untick “Accent” in its editor",
     "command": "Theme: {{name}}",
     "builtIn": {
       "grubie": "Grubie",
@@ -7164,7 +7002,7 @@
       },
       "info": "Markers",
       "ownColors": "Own colours",
-      "ownColorsDescription": "Tick to set the colour yourself, otherwise it comes from the base. Markers flag what is new, unread or changed",
+      "ownColorsDescription": "Tick to set the colour yourself, otherwise it comes from the base",
       "ownColor": "Own colour: {{name}}",
       "unsaved": "Unsaved changes"
     },
@@ -7208,7 +7046,6 @@
       "publishedHint": "Its status is in the theme gallery, under “My publications”",
       "search": "Search themes",
       "modeLabel": "Base",
-      "sortLabel": "Sort",
       "untitled": "Untitled",
       "unknownAuthor": "Unknown author",
       "withPicture": "With a background picture",
@@ -7444,7 +7281,7 @@
     },
     "settingsHint": "the same in every instance",
     "autoConnect": "Connect new instances",
-    "autoConnectDescription": "A new instance gets shared settings right away. Turn groups off for one instance on its Settings tab",
+    "autoConnectDescription": "A new instance gets shared settings right away",
     "connectedCount": "Instances with shared settings: {{connected}} of {{total}}",
     "connectRest_one": "Connect {{count}} more",
     "connectRest_other": "Connect {{count}} more",

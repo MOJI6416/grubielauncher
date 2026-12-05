@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import type { TFunction } from "i18next";
 import ReactCountryFlag from "react-country-flag";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
-import { Maximize2 } from "@/components/icons";
+import { ChevronRight, Maximize2 } from "@/components/icons";
 import { Slider } from "@/components/ui/slider";
 import {
   Select,
@@ -26,13 +25,10 @@ import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { Hint } from "@renderer/components/Hint";
 import type { SettingsEntryId } from "./catalog";
 import { SHORTCUT_GROUPS, shortcutKey } from "./shortcuts";
-import {
-  SEASONAL_EVENTS,
-  eventDate,
-  formatMonthDay,
-} from "@renderer/features/seasonal/calendar";
 import { previewSound } from "@renderer/utilities/sounds";
 import { openBigMode } from "@renderer/features/bigMode/bigModeStore";
+import { openSubView } from "./subView";
+import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
 
@@ -54,17 +50,6 @@ function useUiScaleOptions(): UiScaleOption[] {
   return options;
 }
 
-function seasonalCalendar(language: string, t: TFunction): string {
-  const year = new Date().getFullYear();
-  return SEASONAL_EVENTS.map(
-    (event) =>
-      `${t(`seasonal.${event.id}.name`)} — ${formatMonthDay(
-        eventDate(event.start, year),
-        language,
-      )} – ${formatMonthDay(eventDate(event.end, year), language)}`,
-  ).join("; ");
-}
-
 function Keys({ combos }: { combos: string[][] }) {
   return (
     <span className="flex shrink-0 items-center gap-1">
@@ -74,7 +59,7 @@ function Keys({ combos }: { combos: string[][] }) {
           {combo.map((key) => (
             <kbd
               key={key}
-              className="min-w-6 rounded-md border border-border bg-surface-3 px-1.5 py-0.5 text-center font-mono text-3xs leading-4 text-muted-foreground"
+              className="min-w-6 rounded-lg bg-surface-3 px-1.5 py-0.5 text-center text-xs text-muted-foreground"
             >
               {key}
             </kbd>
@@ -117,7 +102,7 @@ function VolumeSlider({
         aria-label={label}
         className="flex-1"
       />
-      <span className="w-9 shrink-0 text-right font-mono text-xs tabular-nums text-foreground">
+      <span className="w-9 shrink-0 text-right text-xs tabular-nums text-foreground">
         {draft}%
       </span>
     </div>
@@ -139,7 +124,7 @@ export function InterfaceSection({
   isChanged: (id: SettingsEntryId) => boolean;
   reset: (id: SettingsEntryId) => void;
 }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const selected = LANGUAGES.find((item) => item.code === settings.lang);
   const scaleOptions = useUiScaleOptions();
   const fittingScales = scaleOptions.filter((option) => option.fits);
@@ -157,7 +142,6 @@ export function InterfaceSection({
           <SettingRow
             entry="language"
             title={t("settings.language")}
-            description={t("settings.interface.languageDescription")}
             query={query}
             changed={isChanged("language")}
             onReset={() => reset("language")}
@@ -201,7 +185,7 @@ export function InterfaceSection({
           <SettingRow
             entry="uiScale"
             title={t("settings.interface.uiScale")}
-            description={t("settings.interface.uiScaleDescription")}
+            hint={t("settings.interface.uiScaleDescription")}
             query={query}
             changed={isChanged("uiScale")}
             onReset={() => reset("uiScale")}
@@ -233,7 +217,6 @@ export function InterfaceSection({
             entry="highContrast"
             htmlFor="settings-highContrast"
             title={t("settings.interface.highContrast")}
-            description={t("settings.interface.highContrastDescription")}
             query={query}
             changed={isChanged("highContrast")}
             onReset={() => reset("highContrast")}
@@ -246,14 +229,11 @@ export function InterfaceSection({
             }
           />
         )}
-      </SettingsGroup>
 
-      <SettingsGroup title={t("settings.interface.groups.effects")}>
         {visible("motion") && (
           <SettingRow
             entry="motion"
             title={t("settings.interface.motion")}
-            description={t("settings.interface.motionDescription")}
             query={query}
             changed={isChanged("motion")}
             onReset={() => reset("motion")}
@@ -276,9 +256,6 @@ export function InterfaceSection({
             entry="seasonalDecor"
             htmlFor="settings-seasonal-decor"
             title={t("settings.interface.seasonalDecor")}
-            description={t("settings.interface.seasonalDecorDescription", {
-              events: seasonalCalendar(i18n.language, t),
-            })}
             query={query}
             changed={isChanged("seasonalDecor")}
             onReset={() => reset("seasonalDecor")}
@@ -291,15 +268,12 @@ export function InterfaceSection({
             }
           />
         )}
-      </SettingsGroup>
 
-      <SettingsGroup title={t("settings.interface.groups.soundAndLogs")}>
         {visible("sounds") && (
           <SettingRow
             entry="sounds"
             htmlFor="settings-sounds"
             title={t("settings.sounds")}
-            description={t("settings.soundsDescription")}
             query={query}
             changed={isChanged("sounds")}
             onReset={() => reset("sounds")}
@@ -325,7 +299,6 @@ export function InterfaceSection({
           <SettingRow
             entry="logFontSize"
             title={t("settings.interface.logFontSize")}
-            description={t("settings.interface.logFontSizeDescription")}
             query={query}
             changed={isChanged("logFontSize")}
             onReset={() => reset("logFontSize")}
@@ -342,6 +315,27 @@ export function InterfaceSection({
             }
           />
         )}
+
+        {visible("shortcuts") && (
+          <SettingRow
+            entry="shortcuts"
+            title={t("settings.index.shortcuts.title")}
+            query={query}
+            control={
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  countFeature("settings.shortcuts");
+                  openSubView("appearance", "shortcuts");
+                }}
+              >
+                {t("settings.about.openLink")}
+                <ChevronRight className="text-faint" />
+              </Button>
+            }
+          />
+        )}
       </SettingsGroup>
 
       {(visible("gamepad") || visible("bigMode")) && (
@@ -351,7 +345,7 @@ export function InterfaceSection({
               entry="gamepad"
               htmlFor="settings-gamepad"
               title={t("settings.interface.gamepad")}
-              description={t("settings.interface.gamepadDescription")}
+              hint={t("settings.interface.gamepadDescription")}
               query={query}
               changed={isChanged("gamepad")}
               onReset={() => reset("gamepad")}
@@ -369,10 +363,7 @@ export function InterfaceSection({
             <SettingRow
               entry="bigMode"
               title={t("settings.interface.bigMode")}
-              description={t("settings.interface.bigModeDescription")}
               query={query}
-              changed={isChanged("bigMode")}
-              onReset={() => reset("bigMode")}
               control={
                 <Button
                   variant="outline"
@@ -383,73 +374,85 @@ export function InterfaceSection({
                   {t("bigMode.open")}
                 </Button>
               }
-            >
-              <label className="flex w-fit items-center gap-2.5 text-xs text-muted-foreground">
+            />
+          )}
+
+          {visible("bigMode") && (
+            <SettingRow
+              entry="bigMode"
+              htmlFor="settings-big-mode-start"
+              title={t("settings.interface.bigModeOnStart")}
+              query={query}
+              changed={isChanged("bigMode")}
+              onReset={() => reset("bigMode")}
+              control={
                 <Switch
-                  size="sm"
+                  id="settings-big-mode-start"
                   checked={settings.bigModeOnStart}
                   onCheckedChange={(value) => commit({ bigModeOnStart: value })}
                 />
-                {t("settings.interface.bigModeOnStart")}
-              </label>
-            </SettingRow>
+              }
+            />
           )}
         </SettingsGroup>
       )}
+    </div>
+  );
+}
 
-      {visible("shortcuts") && (
-        <>
-          {SHORTCUT_GROUPS.map((group) => (
-            <SettingsGroup
-              key={group.id}
-              entry={group.id === "global" ? "shortcuts" : undefined}
-              title={t(`settings.interface.shortcutGroups.${group.id}`)}
-              hint={
-                group.id === "global"
-                  ? t("settings.interface.shortcutsHint")
-                  : undefined
-              }
-            >
-              {group.items.map((shortcut) => (
-                <div
-                  key={shortcut.id}
-                  className="flex items-center gap-3 px-3.5 py-1.5"
-                >
-                  <Hint
-                    content={t(
-                      `settings.interface.shortcuts.${shortcutKey(group.id, shortcut.id)}`,
-                    )}
-                    variant="text"
-                    truncatedOnly
-                  >
-                    <span className="min-w-0 flex-1 truncate text-sm text-foreground">
-                      {t(
-                        `settings.interface.shortcuts.${shortcutKey(group.id, shortcut.id)}`,
-                      )}
-                    </span>
-                  </Hint>
-                  <Keys combos={shortcut.combos} />
-                </div>
-              ))}
-            </SettingsGroup>
-          ))}
+export function ShortcutsView({ settings }: { settings: TSettings }) {
+  const { t } = useTranslation();
 
-          <SettingsGroup title={t("settings.interface.shortcutGroups.voice")}>
-            <div className="flex items-center gap-3 px-3.5 py-1.5">
-              <span className="min-w-0 flex-1 text-sm text-foreground">
-                {t("settings.interface.shortcuts.voice.ptt")}
-              </span>
-              {settings.voicePtt && settings.voicePttBind ? (
-                <Keys combos={[[settings.voicePttBind.label]]} />
-              ) : (
-                <span className="shrink-0 text-xs text-faint">
-                  {t("settings.interface.shortcutVoiceOff")}
-                </span>
+  return (
+    <div className="flex flex-col gap-4">
+      {SHORTCUT_GROUPS.map((group) => (
+        <SettingsGroup
+          key={group.id}
+          title={t(`settings.interface.shortcutGroups.${group.id}`)}
+        >
+          {group.items.map((shortcut) => (
+            <ShortcutLine
+              key={shortcut.id}
+              label={t(
+                `settings.interface.shortcuts.${shortcutKey(group.id, shortcut.id)}`,
               )}
-            </div>
-          </SettingsGroup>
-        </>
-      )}
+            >
+              <Keys combos={shortcut.combos} />
+            </ShortcutLine>
+          ))}
+        </SettingsGroup>
+      ))}
+
+      <SettingsGroup title={t("settings.interface.shortcutGroups.voice")}>
+        <ShortcutLine label={t("settings.interface.shortcuts.voice.ptt")}>
+          {settings.voicePtt && settings.voicePttBind ? (
+            <Keys combos={[[settings.voicePttBind.label]]} />
+          ) : (
+            <span className="shrink-0 text-xs text-faint">
+              {t("settings.interface.shortcutVoiceOff")}
+            </span>
+          )}
+        </ShortcutLine>
+      </SettingsGroup>
+    </div>
+  );
+}
+
+function ShortcutLine({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex h-10 items-center gap-3 px-4">
+      <Hint content={label} variant="text" truncatedOnly>
+        <span className="min-w-0 flex-1 truncate text-sm text-foreground">
+          {label}
+        </span>
+      </Hint>
+      {children}
     </div>
   );
 }

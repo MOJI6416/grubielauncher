@@ -135,7 +135,7 @@ export function SharedSettingsGroup({ query }: { query: string }) {
       <SettingRow
         htmlFor="settings-shared-auto"
         title={t("sharedSettings.autoConnect")}
-        description={t("sharedSettings.autoConnectDescription")}
+        hint={t("sharedSettings.autoConnectDescription")}
         query={query}
         control={
           <Switch
@@ -151,11 +151,6 @@ export function SharedSettingsGroup({ query }: { query: string }) {
           connected: connected.size,
           total: versions.length,
         })}
-        description={
-          contents.length
-            ? t("sharedSettings.summary.title", { list: contents.join(", ") })
-            : t("sharedSettings.summary.empty")
-        }
         query={query}
         control={
           rest.length > 0 && overview ? (
@@ -170,7 +165,13 @@ export function SharedSettingsGroup({ query }: { query: string }) {
             </Button>
           ) : undefined
         }
-      />
+      >
+        <p className="text-xs text-muted-foreground">
+          {contents.length
+            ? t("sharedSettings.summary.title", { list: contents.join(", ") })
+            : t("sharedSettings.summary.empty")}
+        </p>
+      </SettingRow>
     </SettingsGroup>
   );
 }

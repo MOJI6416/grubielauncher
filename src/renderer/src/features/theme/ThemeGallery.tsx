@@ -94,15 +94,15 @@ function GalleryCard({
   return (
     <div
       className={cn(
-        "flex flex-col gap-2 rounded-lg border p-1.5",
-        state === "active" ? "border-primary/60 bg-primary-soft" : "border-border bg-surface-2",
+        "flex flex-col gap-2 rounded-xl p-1.5",
+        state === "active" ? "bg-row-selected" : "bg-surface-3/60",
       )}
     >
       <ThemeMiniature
         theme={asDefinition(item)}
         accent={accent}
         imageUrl={item.backdrop?.thumbUrl}
-        className={cn("rounded-md ring-1", state === "active" ? "ring-primary/60" : "ring-border")}
+        className="rounded-lg ring-1 ring-border/60"
       />
       <div className="min-w-0 px-1">
         <Hint content={item.name} variant="text" truncatedOnly>
@@ -125,7 +125,7 @@ function GalleryCard({
               <span className="truncate">{item.authorName ?? t("theme.gallery.unknownAuthor")}</span>
             </Hint>
           )}
-          <span className="inline-flex shrink-0 items-center gap-0.5 font-mono tabular-nums">
+          <span className="inline-flex shrink-0 items-center gap-0.5 tabular-nums">
             <Download className="size-3" />
             {formatCompactNumber(item.downloads) ?? "0"}
           </span>
@@ -221,11 +221,11 @@ function MyPublications({ token }: { token: string }) {
   return (
     <section className="flex flex-col gap-1.5" aria-label={t("theme.gallery.mine")}>
       <div className="flex items-baseline gap-2 px-0.5">
-        <h4 className="text-2xs font-medium tracking-wide text-muted-foreground uppercase">
+        <h4 className="text-sm font-medium text-foreground">
           {t("theme.gallery.mine")}
         </h4>
         {items && items.length > 0 && (
-          <span className="font-mono text-3xs tabular-nums text-faint">{items.length}</span>
+          <span className="text-xs tabular-nums text-faint">{items.length}</span>
         )}
       </div>
 
@@ -381,7 +381,7 @@ function FocusedTheme({
         theme={asDefinition(item)}
         accent={accent}
         imageUrl={item.backdrop?.thumbUrl}
-        className="rounded-md ring-1 ring-border"
+        className="rounded-lg ring-1 ring-border/60"
       />
     </Confirmation>
   );
