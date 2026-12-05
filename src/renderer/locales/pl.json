@@ -84,7 +84,7 @@
     "signInAgain": "Zaloguj się ponownie",
     "sessionRenewed": "Sesja odnowiona",
     "sessionRenewFailed": "Nie udało się odnowić sesji",
-    "saveFailedHint": "Nie udało się zapisać listy kont na dysku. Sprawdź wolne miejsce i uprawnienia, a potem spróbuj ponownie.",
+    "saveFailedHint": "Sprawdź wolne miejsce na dysku i spróbuj ponownie.",
     "addFailed": "Nie dodano konta",
     "removeFailed": "Nie usunięto konta",
     "switchFailed": "Nie udało się przełączyć konta",
@@ -2574,8 +2574,7 @@
   "versions": {
     "added": "Dodano instancję",
     "published": "Opublikowano instancję",
-    "noVersions": "Nie dodano jeszcze żadnych instancji",
-    "servers": "Serwery",
+    "noVersions": "Brak instancji",
     "createShortcut": "Utwórz skrót",
     "duplicate": "Duplikuj instancję",
     "port": "Przenieś na inną wersję…",
@@ -2585,7 +2584,7 @@
     "duplicatedHint": "Kopia nie jest powiązana z publikacją: nie dostaje aktualizacji i można ją opublikować osobno.",
     "duplicateError": "Nie udało się skopiować instancji",
     "duplicateErrorHint": "Sprawdź wolne miejsce na dysku i spróbuj ponownie.",
-    "shortcutHint": "Skrót na pulpicie uruchamia tę instancję bez otwierania launchera.",
+    "shortcutHint": "Uruchamia instancję z pulpitu bez launchera",
     "shortcutCreated": "Utworzono skrót na pulpicie",
     "shortcutFailed": "Nie udało się utworzyć skrótu",
     "launchNotFound": "Nie znaleziono instancji do uruchomienia",
@@ -2648,7 +2647,6 @@
     "organizeLoadFailedHint": "Plik instances.json jest uszkodzony lub zajęty. Grupy, tagi i kolejność są zablokowane, aby plik nie został nadpisany — uruchom launcher ponownie, gdy znów będzie można go odczytać.",
     "publishError": "Nie udało się opublikować instancji",
     "deleteError": "Nie udało się usunąć instancji",
-    "serverManager": "Serwer instancji",
     "createingServer": "Tworzenie serwera",
     "serverCore": "Rdzeń serwera",
     "aikarFlags": "Flagi Aikara",
@@ -2661,7 +2659,7 @@
     "copyRelativePath": "Kopiuj polecenie ze ścieżką względną",
     "copyShareLink": "Kliknij, aby skopiować link",
     "ownerTooltip": "Właściciel: {{nickname}}",
-    "ownerUpdatesHint": "Instancja gracza {{nickname}}: aktualizuje ją autor, nowe wersje przychodzą przez Grubie.",
+    "ownerUpdatesHint": "Instancja {{nickname}}, aktualizacje przychodzą od autora",
     "synchronizeDescription": "Pobierz najnowszą wersję instancji z serwera",
     "syncReplacesFiles": "Synchronizacja zastępuje pliki instancji opublikowanymi — lokalne zmiany w konfiguracjach i światach przepadną.",
     "syncInterrupted": "Synchronizacja nie została ukończona",
@@ -2688,17 +2686,17 @@
     "versionShareDel": "Wycofaj publikację",
     "shareGone": "Usunięto publikację: {{name}}",
     "shareGoneHint": "Instancji nie ma już na serwerze, więc link został usunięty. Sama instancja zostaje na tym komputerze i można ją opublikować ponownie.",
-    "searchPlaceholder": "Szukaj instancji…",
+    "searchPlaceholder": "Znajdź instancję",
     "create": "Nowa instancja",
     "never": "Nigdy nie uruchomiono",
     "filters": {
       "title": "Filtry",
-      "empty": "Na razie nie ma po czym filtrować",
-      "emptyHint": "Filtry pojawią się, gdy dodasz tagi do instancji lub zainstalujesz jakąś na innym loaderze."
+      "empty": "Brak filtrów",
+      "emptyHint": "Pojawią się, gdy instancje będą mieć tagi lub różne loadery."
     },
     "state": {
       "notInstalled": "Nie zainstalowano",
-      "needsUpdate": "Aktualizacja paczki"
+      "needsUpdate": "Jest aktualizacja"
     },
     "viewList": "Lista",
     "viewCompact": "Kompaktowo",
@@ -2739,7 +2737,7 @@
     "groups": {
       "create": "Nowa grupa",
       "placeholder": "Nazwa grupy",
-      "hint": "Przeciągnij instancję na nagłówek grupy, aby ją tam przenieść.",
+      "hint": "Przeciągnij instancję na nagłówek grupy.",
       "ungrouped": "Bez grupy",
       "addTo": "Przenieś do grupy",
       "none": "Bez grupy",
@@ -2783,7 +2781,7 @@
     "removeLogo": "Usuń logo",
     "repair": "Napraw",
     "repairHint": "Brakuje plików gry — launcher pobierze je ponownie.",
-    "integrityHint": "Porównuje pliki gry i modów z manifestem i pobiera to, czego brakuje.",
+    "integrityHint": "Pobiera ponownie brakujące i uszkodzone pliki gry i modów",
     "integrityBlocked": {
       "noAccount": "Wybierz konto, aby sprawdzić pliki.",
       "offline": "Do pobrania brakujących plików potrzebne jest połączenie z internetem.",
@@ -2891,7 +2889,7 @@
       "publishSectionTitle": "Co zmieni się na serwerze"
     },
     "deleteRemoteErrorHint": "Serwer odmówił usunięcia publikacji. Na tym komputerze nic nie usunięto — spróbuj ponownie później.",
-    "libraryUnreadable": "Nie udało się odczytać biblioteki instancji",
+    "libraryUnreadable": "Nie udało się odczytać listy instancji",
     "libraryUnreadableHint": "Folder versions się nie otworzył. Nic nie usunięto — instancje zostają na dysku. Sprawdź folder i dysk, a potem spróbuj ponownie.",
     "rejected": {
       "tooLong": "Nie otwarto: nazwa folderu ma więcej niż {{max}} znaków",
@@ -2903,7 +2901,7 @@
     "launchProfileDropped": "Nie zostanie przekazane przy uruchomieniu",
     "savedInline": "Zapisano zmiany",
     "viewLabel": "Widok",
-    "emptyNoAccount": "Aby utworzyć instancję, najpierw dodaj konto.",
+    "emptyNoAccount": "Najpierw dodaj konto.",
     "deleteAsk": "Usunąć instancję „{{name}}”?",
     "publicUpdateAsk": "Zaktualizować publikację dla wszystkich?",
     "notSavedAsk": "Wyjść bez zapisywania?",
@@ -5716,8 +5714,8 @@
     },
     "palette": {
       "label": "Wyszukiwanie i polecenia",
-      "placeholder": "Dokąd przejść lub co zrobić?",
-      "description": "Zacznij pisać, aby znaleźć ekran, instancję, ustawienie lub akcję, i naciśnij Enter.",
+      "placeholder": "Ekran, instancja lub akcja",
+      "description": "Znajdź ekran, instancję, ustawienie lub akcję",
       "open": "Otwórz",
       "askAgent": "Zapytaj asystenta: „{{query}}”",
       "modes": {
@@ -5796,7 +5794,7 @@
       "arguments": "Argumenty",
       "bisect": "Szukanie winowajcy"
     },
-    "emptyInstancesHint": "Utwórz instancję lub zaimportuj ją z pliku — launcher pobierze wszystko, czego potrzebuje.",
+    "emptyInstancesHint": "Utwórz własną lub zainstaluj modpack.",
     "offline": {
       "internet": "Brak sieci",
       "backend": "Usługi niedostępne"
@@ -6261,11 +6259,11 @@
   "home": {
     "noSelection": {
       "title": "Nie wybrano instancji",
-      "hint": "Wybierz instancję w bibliotece poniżej — pojawi się tutaj."
+      "hint": "Wybierz instancję z listy poniżej."
     },
     "offline": "Brak połączenia",
-    "offlineHint": "Usługi Grubie są niedostępne, sprawdzanie aktualizacji jest wstrzymane.",
-    "signInHint": "Zaloguj się na konto, aby grać.",
+    "offlineHint": "Usługi Grubie są niedostępne, aktualizacje nie są sprawdzane.",
+    "signInHint": "Zaloguj się, aby grać.",
     "popular": {
       "title": "Popularne modpacki",
       "failed": "Nie udało się otworzyć modpacka"
@@ -6275,8 +6273,8 @@
       "title_few": "Nie rozpoznano {{count}} folderów",
       "title_many": "Nie rozpoznano {{count}} folderów",
       "title_other": "Nie rozpoznano {{count}} folderu",
-      "hint": "Launcher nie może otworzyć tych folderów jako instancji: brakuje version.json lub plików gry. Zajrzyj do środka przed usunięciem — mogą nadal zawierać światy.",
-      "openRoot": "Otwórz folder versions"
+      "hint": "Przed usunięciem zajrzyj do środka: mogą tam być światy.",
+      "openRoot": "Otwórz folder"
     },
     "stats": {
       "launches": "Uruchomienia",
@@ -7164,18 +7162,18 @@
   "layout": {
     "show": "Pokaż „{{name}}”",
     "hide": "Ukryj „{{name}}”",
-    "alwaysVisible": "Zawsze widoczne — można tylko przenieść",
-    "hideFromSidebar": "Ukryj w panelu bocznym",
+    "alwaysVisible": "Nie można ukryć",
+    "hideFromSidebar": "Ukryj",
     "customize": "Dostosuj interfejs",
     "customizeAction": "Dostosuj",
     "customizeDescription": "Przeciągaj elementy panelu bocznego i ukrywaj zbędne bezpośrednio na ekranie",
-    "editHint": "Przesuwaj elementy panelu bocznego przeciąganiem lub strzałkami ↑ ↓, oko ukrywa zbędne. Esc anuluje.",
+    "editHint": "Przeciągaj pozycje, oko je ukrywa, Esc anuluje",
     "moreSettings": "Więcej ustawień",
     "reset": "Przywróć układ",
     "done": "Gotowe",
     "pin": "Przypnij",
     "unpin": "Odepnij",
-    "nowHint": "Tu pojawiają się pobierania, błędy i udostępnianie świata",
+    "nowHint": "Pobieranie, błędy i otwarty świat",
     "groups": {
       "sidebar": "Panel boczny",
       "home": "Ekran „Graj”",
@@ -7226,7 +7224,7 @@
     "hiddenDone": "Ukryto: „{{name}}”",
     "restore": "Przywróć",
     "reorder": "Przenieś „{{name}}”: przeciągnij lub naciśnij ↑ ↓",
-    "cancelHint": "Przywróć wszystko sprzed edycji · Esc",
+    "cancelHint": "Cofnij zmiany · Esc",
     "resetPart": "Zresetowano: „{{name}}”"
   },
   "theme": {

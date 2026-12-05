@@ -84,7 +84,7 @@
     "signInAgain": "Yeniden giriş yap",
     "sessionRenewed": "Oturum yenilendi",
     "sessionRenewFailed": "Oturum yenilenemedi",
-    "saveFailedHint": "Hesap listesi diske yazılamadı. Boş alanı ve erişim izinlerini kontrol edip tekrar deneyin.",
+    "saveFailedHint": "Diskteki boş alanı kontrol edip tekrar deneyin.",
     "addFailed": "Hesap eklenmedi",
     "removeFailed": "Hesap kaldırılmadı",
     "switchFailed": "Hesap değiştirilemedi",
@@ -2529,8 +2529,7 @@
   "versions": {
     "added": "Kurulum eklendi",
     "published": "Kurulum yayımlandı",
-    "noVersions": "Henüz hiç kurulum eklemediniz",
-    "servers": "Sunucular",
+    "noVersions": "Henüz kurulum yok",
     "createShortcut": "Kısayol oluştur",
     "duplicate": "Kurulumu çoğalt",
     "port": "Başka bir sürüme taşı…",
@@ -2540,7 +2539,7 @@
     "duplicatedHint": "Kopya yayına bağlı değildir: güncelleme almaz ve ayrıca yayımlanabilir.",
     "duplicateError": "Kurulum kopyalanamadı",
     "duplicateErrorHint": "Diskteki boş alanı kontrol edip tekrar deneyin.",
-    "shortcutHint": "Masaüstü kısayolu bu kurulumu başlatıcıyı açmadan başlatır.",
+    "shortcutHint": "Kurulumu başlatıcı olmadan masaüstünden başlatır",
     "shortcutCreated": "Masaüstünde kısayol oluşturuldu",
     "shortcutFailed": "Kısayol oluşturulamadı",
     "launchNotFound": "Başlatılacak kurulum bulunamadı",
@@ -2601,7 +2600,6 @@
     "organizeLoadFailedHint": "instances.json hasarlı veya meşgul. Dosyanın üzerine yazılmaması için gruplar, etiketler ve sıra kilitlendi — dosya yeniden okunabilir olunca başlatıcıyı yeniden başlatın.",
     "publishError": "Kurulum yayımlanamadı",
     "deleteError": "Kurulum silinemedi",
-    "serverManager": "Kurulum sunucusu",
     "createingServer": "Sunucu oluşturuluyor",
     "serverCore": "Sunucu çekirdeği",
     "aikarFlags": "Aikar bayrakları",
@@ -2614,7 +2612,7 @@
     "copyRelativePath": "Göreli yollu komutu kopyala",
     "copyShareLink": "Bağlantıyı kopyalamak için tıklayın",
     "ownerTooltip": "Sahibi: {{nickname}}",
-    "ownerUpdatesHint": "{{nickname}} kurulumu: yazarı günceller, yeni sürümler Grubie üzerinden gelir.",
+    "ownerUpdatesHint": "{{nickname}} kurulumu, güncellemeler yazardan gelir",
     "synchronizeDescription": "Kurulumun en son sürümünü sunucudan indir",
     "syncReplacesFiles": "Eşitleme, kurulum dosyalarını yayımlananlarla değiştirir — yapılandırmalarda ve dünyalarda yaptığınız yerel düzenlemeler kaybolur.",
     "syncInterrupted": "Eşitleme tamamlanmadı",
@@ -2641,17 +2639,17 @@
     "versionShareDel": "Yayından kaldır",
     "shareGone": "Yayın kaldırıldı: {{name}}",
     "shareGoneHint": "Kurulum sunucudan kaldırıldı, bu yüzden bağlantı silindi. Kurulumun kendisi bu bilgisayarda kalır ve yeniden yayımlanabilir.",
-    "searchPlaceholder": "Kurulum ara…",
+    "searchPlaceholder": "Kurulum bul",
     "create": "Yeni kurulum",
     "never": "Hiç başlatılmadı",
     "filters": {
       "title": "Filtreler",
-      "empty": "Henüz filtrelenecek bir şey yok",
-      "emptyHint": "Kurulumları etiketlediğinizde veya başka bir yükleyicide kurulum kurduğunuzda filtreler görünür."
+      "empty": "Henüz filtre yok",
+      "emptyHint": "Kurulumların etiketleri veya farklı yükleyicileri olunca görünür."
     },
     "state": {
       "notInstalled": "Kurulu değil",
-      "needsUpdate": "Paket güncellemesi"
+      "needsUpdate": "Güncelleme var"
     },
     "viewList": "Liste",
     "viewCompact": "Sıkı",
@@ -2692,7 +2690,7 @@
     "groups": {
       "create": "Yeni grup",
       "placeholder": "Grup adı",
-      "hint": "Bir kurulumu oraya taşımak için grup başlığının üzerine sürükleyin.",
+      "hint": "Bir kurulumu grup başlığına sürükleyin.",
       "ungrouped": "Grupsuz",
       "addTo": "Gruba taşı",
       "none": "Grup yok",
@@ -2736,7 +2734,7 @@
     "removeLogo": "Logoyu kaldır",
     "repair": "Onar",
     "repairHint": "Oyun dosyaları eksik — başlatıcı onları yeniden indirecek.",
-    "integrityHint": "Oyun ve mod dosyalarını manifestle karşılaştırır ve eksik olanları indirir.",
+    "integrityHint": "Eksik ve bozuk oyun ve mod dosyalarını yeniden indirir",
     "integrityBlocked": {
       "noAccount": "Dosyaları denetlemek için bir hesap seçin.",
       "offline": "Eksik dosyaları indirmek için internet bağlantısı gerekir.",
@@ -2844,7 +2842,7 @@
       "publishSectionTitle": "Sunucuda neler değişecek"
     },
     "deleteRemoteErrorHint": "Sunucu yayını kaldırmayı reddetti. Bu bilgisayarda hiçbir şey silinmedi — daha sonra tekrar deneyin.",
-    "libraryUnreadable": "Kurulum kütüphanesi okunamadı",
+    "libraryUnreadable": "Kurulum listesi okunamadı",
     "libraryUnreadableHint": "versions klasörü açılmadı. Hiçbir şey silinmedi — kurulumlar diskte duruyor. Klasörü ve sürücüyü kontrol edip tekrar deneyin.",
     "rejected": {
       "tooLong": "Açılmadı: klasör adı {{max}} karakterden uzun",
@@ -2856,7 +2854,7 @@
     "launchProfileDropped": "Başlatmada iletilmeyecek",
     "savedInline": "Değişiklikler kaydedildi",
     "viewLabel": "Görünüm",
-    "emptyNoAccount": "Kurulum oluşturmak için önce bir hesap ekleyin.",
+    "emptyNoAccount": "Önce bir hesap ekleyin.",
     "deleteAsk": "“{{name}}” kurulumu silinsin mi?",
     "publicUpdateAsk": "Yayın herkes için güncellensin mi?",
     "notSavedAsk": "Kaydetmeden çıkılsın mı?",
@@ -5617,8 +5615,8 @@
     },
     "palette": {
       "label": "Arama ve komutlar",
-      "placeholder": "Nereye gidelim, ne yapalım?",
-      "description": "Bir ekran, kurulum, ayar veya eylem bulmak için yazın ve Enter'a basın.",
+      "placeholder": "Ekran, kurulum veya eylem",
+      "description": "Ekran, kurulum, ayar veya eylem bulun",
       "open": "Aç",
       "askAgent": "Asistana sor: “{{query}}”",
       "modes": {
@@ -5697,7 +5695,7 @@
       "arguments": "Argümanlar",
       "bisect": "Suçlu araması"
     },
-    "emptyInstancesHint": "Bir kurulum oluşturun veya dosyadan içe aktarın — başlatıcı gereken her şeyi indirecek.",
+    "emptyInstancesHint": "Kendinizinkini oluşturun veya bir mod paketi kurun.",
     "offline": {
       "internet": "Ağ yok",
       "backend": "Hizmetler kapalı"
@@ -6146,11 +6144,11 @@
   "home": {
     "noSelection": {
       "title": "Kurulum seçilmedi",
-      "hint": "Aşağıdaki kütüphaneden bir kurulum seçin — burada görünecek."
+      "hint": "Aşağıdaki listeden bir kurulum seçin."
     },
     "offline": "Bağlantı yok",
-    "offlineHint": "Grubie hizmetleri kullanılamıyor, güncelleme denetimleri duraklatıldı.",
-    "signInHint": "Oynamak için bir hesaba giriş yapın.",
+    "offlineHint": "Grubie hizmetlerine ulaşılamıyor, güncellemeler denetlenmiyor.",
+    "signInHint": "Oynamak için giriş yapın.",
     "popular": {
       "title": "Popüler mod paketleri",
       "failed": "Mod paketi açılamadı"
@@ -6158,8 +6156,8 @@
     "orphans": {
       "title_one": "{{count}} klasör tanınmadı",
       "title_other": "{{count}} klasör tanınmadı",
-      "hint": "Başlatıcı bu klasörleri kurulum olarak açamıyor: version.json veya oyun dosyaları eksik. Silmeden önce içine bakın — hâlâ dünya içeriyor olabilirler.",
-      "openRoot": "versions klasörünü aç"
+      "hint": "Silmeden önce içine bakın: dünyalar olabilir.",
+      "openRoot": "Klasörü aç"
     },
     "stats": {
       "launches": "Başlatmalar",
@@ -7033,18 +7031,18 @@
   "layout": {
     "show": "“{{name}}” göster",
     "hide": "“{{name}}” gizle",
-    "alwaysVisible": "Her zaman görünür, yalnızca taşınabilir",
-    "hideFromSidebar": "Kenar çubuğundan gizle",
+    "alwaysVisible": "Gizlenemez",
+    "hideFromSidebar": "Gizle",
     "customize": "Arayüzü özelleştir",
     "customizeAction": "Özelleştir",
     "customizeDescription": "Kenar çubuğu öğelerini doğrudan ekranda sürükleyin ve gereksizleri gizleyin",
-    "editHint": "Kenar çubuğu öğelerini sürükleyerek ya da ↑ ↓ ile taşıyın, göz simgesi gereksizleri gizler. Esc iptal eder.",
+    "editHint": "Öğeleri sürükleyin, göz gizler, Esc iptal eder",
     "moreSettings": "Diğer ayarlar",
     "reset": "Yerleşimi sıfırla",
     "done": "Bitti",
     "pin": "Sabitle",
     "unpin": "Sabitlemeyi kaldır",
-    "nowHint": "İndirmeler, hatalar ve dünya paylaşımı burada görünür",
+    "nowHint": "İndirmeler, hatalar ve açık dünya",
     "groups": {
       "sidebar": "Kenar çubuğu",
       "home": "“Oyna” ekranı",
@@ -7095,7 +7093,7 @@
     "hiddenDone": "Gizlendi: “{{name}}”",
     "restore": "Geri getir",
     "reorder": "“{{name}}” öğesini taşı: sürükleyin ya da ↑ ↓ tuşlarına basın",
-    "cancelHint": "Her şeyi düzenlemeden önceki haline getir · Esc",
+    "cancelHint": "Değişiklikleri geri al · Esc",
     "resetPart": "Sıfırlandı: “{{name}}”"
   },
   "theme": {

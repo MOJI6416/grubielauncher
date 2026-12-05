@@ -1,0 +1,716 @@
+{
+  "accountInfo": {
+    "chars": 324,
+    "explanatory": 3,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "accounts": {
+    "chars": 8947,
+    "explanatory": 20,
+    "long": 23,
+    "multiSentence": 38
+  },
+  "achievements": {
+    "chars": 5455,
+    "explanatory": 123,
+    "long": 2,
+    "multiSentence": 5
+  },
+  "addVersion": {
+    "chars": 1442,
+    "explanatory": 4,
+    "long": 4,
+    "multiSentence": 6
+  },
+  "agent": {
+    "chars": 10890,
+    "explanatory": 41,
+    "long": 22,
+    "multiSentence": 35
+  },
+  "aiCrash": {
+    "chars": 879,
+    "explanatory": 2,
+    "long": 1,
+    "multiSentence": 2
+  },
+  "app": {
+    "chars": 1649,
+    "explanatory": 6,
+    "long": 4,
+    "multiSentence": 7
+  },
+  "appUpdate": {
+    "chars": 1051,
+    "explanatory": 4,
+    "long": 2,
+    "multiSentence": 3
+  },
+  "arguments": {
+    "chars": 2129,
+    "explanatory": 6,
+    "long": 4,
+    "multiSentence": 4
+  },
+  "bigMode": {
+    "chars": 132,
+    "explanatory": 1,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "bisect": {
+    "chars": 3839,
+    "explanatory": 5,
+    "long": 15,
+    "multiSentence": 18
+  },
+  "blockedMods": {
+    "chars": 1166,
+    "explanatory": 4,
+    "long": 1,
+    "multiSentence": 5
+  },
+  "browser": {
+    "chars": 5,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "catalog": {
+    "chars": 129,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "catalogInstall": {
+    "chars": 513,
+    "explanatory": 2,
+    "long": 1,
+    "multiSentence": 2
+  },
+  "closeChoice": {
+    "chars": 240,
+    "explanatory": 2,
+    "long": 1,
+    "multiSentence": 1
+  },
+  "common": {
+    "chars": 537,
+    "explanatory": 2,
+    "long": 1,
+    "multiSentence": 1
+  },
+  "community": {
+    "chars": 390,
+    "explanatory": 3,
+    "long": 0,
+    "multiSentence": 1
+  },
+  "companion": {
+    "chars": 678,
+    "explanatory": 2,
+    "long": 2,
+    "multiSentence": 2
+  },
+  "configs": {
+    "chars": 3798,
+    "explanatory": 13,
+    "long": 6,
+    "multiSentence": 9
+  },
+  "connections": {
+    "chars": 1058,
+    "explanatory": 5,
+    "long": 1,
+    "multiSentence": 5
+  },
+  "crash": {
+    "chars": 60,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "crashFix": {
+    "chars": 236,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "dataLocation": {
+    "chars": 1440,
+    "explanatory": 5,
+    "long": 2,
+    "multiSentence": 3
+  },
+  "deepLinkLaunch": {
+    "chars": 222,
+    "explanatory": 2,
+    "long": 1,
+    "multiSentence": 1
+  },
+  "diskRoom": {
+    "chars": 141,
+    "explanatory": 1,
+    "long": 1,
+    "multiSentence": 1
+  },
+  "donor": {
+    "chars": 7,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "downloadFailures": {
+    "chars": 261,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 1
+  },
+  "downloadProgress": {
+    "chars": 212,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "editMenu": {
+    "chars": 61,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "errorBoundary": {
+    "chars": 160,
+    "explanatory": 1,
+    "long": 0,
+    "multiSentence": 1
+  },
+  "errorLog": {
+    "chars": 167,
+    "explanatory": 2,
+    "long": 0,
+    "multiSentence": 1
+  },
+  "errors": {
+    "chars": 3340,
+    "explanatory": 0,
+    "long": 3,
+    "multiSentence": 6
+  },
+  "export": {
+    "chars": 895,
+    "explanatory": 1,
+    "long": 2,
+    "multiSentence": 2
+  },
+  "friends": {
+    "chars": 8914,
+    "explanatory": 20,
+    "long": 9,
+    "multiSentence": 9
+  },
+  "game": {
+    "chars": 8,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "gamepad": {
+    "chars": 135,
+    "explanatory": 1,
+    "long": 1,
+    "multiSentence": 1
+  },
+  "groupInvite": {
+    "chars": 201,
+    "explanatory": 1,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "groups": {
+    "chars": 3192,
+    "explanatory": 12,
+    "long": 1,
+    "multiSentence": 4
+  },
+  "home": {
+    "chars": 447,
+    "explanatory": 4,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "imageCropper": {
+    "chars": 120,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "installationProgress": {
+    "chars": 1032,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "instanceSettings": {
+    "chars": 479,
+    "explanatory": 4,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "ipcError": {
+    "chars": 92,
+    "explanatory": 0,
+    "long": 1,
+    "multiSentence": 1
+  },
+  "jarMods": {
+    "chars": 805,
+    "explanatory": 1,
+    "long": 2,
+    "multiSentence": 1
+  },
+  "java": {
+    "chars": 1636,
+    "explanatory": 5,
+    "long": 2,
+    "multiSentence": 2
+  },
+  "jvmFlags": {
+    "chars": 2441,
+    "explanatory": 1,
+    "long": 15,
+    "multiSentence": 6
+  },
+  "launchHooks": {
+    "chars": 152,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 1
+  },
+  "launchMemory": {
+    "chars": 239,
+    "explanatory": 1,
+    "long": 1,
+    "multiSentence": 2
+  },
+  "launchSettings": {
+    "chars": 1270,
+    "explanatory": 11,
+    "long": 4,
+    "multiSentence": 3
+  },
+  "launchStage": {
+    "chars": 148,
+    "explanatory": 1,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "launchStall": {
+    "chars": 498,
+    "explanatory": 0,
+    "long": 3,
+    "multiSentence": 3
+  },
+  "launcherImport": {
+    "chars": 2397,
+    "explanatory": 5,
+    "long": 3,
+    "multiSentence": 3
+  },
+  "layout": {
+    "chars": 1112,
+    "explanatory": 13,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "leaderboard": {
+    "chars": 465,
+    "explanatory": 2,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "loaderUpdate": {
+    "chars": 2614,
+    "explanatory": 4,
+    "long": 3,
+    "multiSentence": 3
+  },
+  "logoPicker": {
+    "chars": 1190,
+    "explanatory": 2,
+    "long": 0,
+    "multiSentence": 1
+  },
+  "logs": {
+    "chars": 1858,
+    "explanatory": 9,
+    "long": 2,
+    "multiSentence": 0
+  },
+  "manageSkins": {
+    "chars": 5434,
+    "explanatory": 14,
+    "long": 9,
+    "multiSentence": 8
+  },
+  "mediaViewer": {
+    "chars": 202,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "mirror": {
+    "chars": 287,
+    "explanatory": 4,
+    "long": 1,
+    "multiSentence": 0
+  },
+  "modGroups": {
+    "chars": 422,
+    "explanatory": 1,
+    "long": 0,
+    "multiSentence": 1
+  },
+  "modManager": {
+    "chars": 10243,
+    "explanatory": 33,
+    "long": 17,
+    "multiSentence": 27
+  },
+  "modSets": {
+    "chars": 1759,
+    "explanatory": 6,
+    "long": 4,
+    "multiSentence": 4
+  },
+  "modTranslations": {
+    "chars": 1937,
+    "explanatory": 3,
+    "long": 3,
+    "multiSentence": 2
+  },
+  "modpack": {
+    "chars": 3488,
+    "explanatory": 11,
+    "long": 3,
+    "multiSentence": 6
+  },
+  "modpackDiff": {
+    "chars": 267,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "modpackScan": {
+    "chars": 524,
+    "explanatory": 4,
+    "long": 4,
+    "multiSentence": 4
+  },
+  "nav": {
+    "chars": 6,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "newInstance": {
+    "chars": 3838,
+    "explanatory": 13,
+    "long": 4,
+    "multiSentence": 8
+  },
+  "news": {
+    "chars": 559,
+    "explanatory": 3,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "onboarding": {
+    "chars": 470,
+    "explanatory": 5,
+    "long": 1,
+    "multiSentence": 1
+  },
+  "optifine": {
+    "chars": 2178,
+    "explanatory": 0,
+    "long": 5,
+    "multiSentence": 6
+  },
+  "overlay": {
+    "chars": 299,
+    "explanatory": 2,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "ownModpacks": {
+    "chars": 856,
+    "explanatory": 5,
+    "long": 1,
+    "multiSentence": 0
+  },
+  "packAuthor": {
+    "chars": 1988,
+    "explanatory": 10,
+    "long": 1,
+    "multiSentence": 4
+  },
+  "packContent": {
+    "chars": 834,
+    "explanatory": 2,
+    "long": 3,
+    "multiSentence": 3
+  },
+  "playAs": {
+    "chars": 207,
+    "explanatory": 2,
+    "long": 0,
+    "multiSentence": 1
+  },
+  "port": {
+    "chars": 1178,
+    "explanatory": 2,
+    "long": 3,
+    "multiSentence": 4
+  },
+  "profile": {
+    "chars": 1060,
+    "explanatory": 3,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "schematics": {
+    "chars": 1914,
+    "explanatory": 7,
+    "long": 3,
+    "multiSentence": 3
+  },
+  "screenshots": {
+    "chars": 732,
+    "explanatory": 4,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "seasonal": {
+    "chars": 284,
+    "explanatory": 3,
+    "long": 0,
+    "multiSentence": 2
+  },
+  "selectPaths": {
+    "chars": 763,
+    "explanatory": 5,
+    "long": 1,
+    "multiSentence": 0
+  },
+  "serverAdmin": {
+    "chars": 1318,
+    "explanatory": 6,
+    "long": 3,
+    "multiSentence": 5
+  },
+  "serverManager": {
+    "chars": 2597,
+    "explanatory": 8,
+    "long": 5,
+    "multiSentence": 13
+  },
+  "serverSettings": {
+    "chars": 397,
+    "explanatory": 2,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "servers": {
+    "chars": 2942,
+    "explanatory": 9,
+    "long": 1,
+    "multiSentence": 5
+  },
+  "settings": {
+    "chars": 19472,
+    "explanatory": 156,
+    "long": 43,
+    "multiSentence": 48
+  },
+  "share": {
+    "chars": 8674,
+    "explanatory": 28,
+    "long": 20,
+    "multiSentence": 37
+  },
+  "sharedSettings": {
+    "chars": 1895,
+    "explanatory": 3,
+    "long": 4,
+    "multiSentence": 6
+  },
+  "shell": {
+    "chars": 619,
+    "explanatory": 4,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "sizes": {
+    "chars": 9,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "skinStage": {
+    "chars": 299,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "skinView": {
+    "chars": 35,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "streamer": {
+    "chars": 375,
+    "explanatory": 0,
+    "long": 1,
+    "multiSentence": 1
+  },
+  "supportReply": {
+    "chars": 37,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "supportReport": {
+    "chars": 1897,
+    "explanatory": 5,
+    "long": 2,
+    "multiSentence": 9
+  },
+  "tagsInput": {
+    "chars": 166,
+    "explanatory": 1,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "taskCenter": {
+    "chars": 836,
+    "explanatory": 6,
+    "long": 2,
+    "multiSentence": 1
+  },
+  "theme": {
+    "chars": 3856,
+    "explanatory": 15,
+    "long": 3,
+    "multiSentence": 14
+  },
+  "time": {
+    "chars": 5,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "timeUnits": {
+    "chars": 8,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "tray": {
+    "chars": 255,
+    "explanatory": 2,
+    "long": 0,
+    "multiSentence": 1
+  },
+  "trayPopup": {
+    "chars": 142,
+    "explanatory": 0,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "updater": {
+    "chars": 215,
+    "explanatory": 1,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "versionStatistics": {
+    "chars": 3222,
+    "explanatory": 9,
+    "long": 13,
+    "multiSentence": 12
+  },
+  "versions": {
+    "chars": 10055,
+    "explanatory": 56,
+    "long": 23,
+    "multiSentence": 31
+  },
+  "voice": {
+    "chars": 1913,
+    "explanatory": 10,
+    "long": 1,
+    "multiSentence": 2
+  },
+  "voiceCall": {
+    "chars": 435,
+    "explanatory": 1,
+    "long": 0,
+    "multiSentence": 1
+  },
+  "webLogin": {
+    "chars": 482,
+    "explanatory": 5,
+    "long": 1,
+    "multiSentence": 2
+  },
+  "whatsNew": {
+    "chars": 471,
+    "explanatory": 2,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "worldAdvancements": {
+    "chars": 130,
+    "explanatory": 1,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "worldBackups": {
+    "chars": 2252,
+    "explanatory": 3,
+    "long": 6,
+    "multiSentence": 7
+  },
+  "worldCatalog": {
+    "chars": 438,
+    "explanatory": 1,
+    "long": 0,
+    "multiSentence": 1
+  },
+  "worldChunks": {
+    "chars": 5158,
+    "explanatory": 8,
+    "long": 10,
+    "multiSentence": 13
+  },
+  "worldStats": {
+    "chars": 264,
+    "explanatory": 1,
+    "long": 0,
+    "multiSentence": 0
+  },
+  "worlds": {
+    "chars": 2311,
+    "explanatory": 9,
+    "long": 0,
+    "multiSentence": 5
+  },
+  "_total": {
+    "chars": 198807,
+    "explanatory": 851,
+    "long": 347,
+    "multiSentence": 498
+  }
+}

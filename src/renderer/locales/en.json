@@ -84,7 +84,7 @@
     "signInAgain": "Sign in again",
     "sessionRenewed": "Session renewed",
     "sessionRenewFailed": "Could not renew the session",
-    "saveFailedHint": "The account list could not be written to disk. Check free space and access rights, then try again.",
+    "saveFailedHint": "Check free disk space and try again.",
     "addFailed": "The account was not added",
     "removeFailed": "The account was not removed",
     "switchFailed": "Could not switch the account",
@@ -2529,8 +2529,7 @@
   "versions": {
     "added": "Instance added",
     "published": "Instance published",
-    "noVersions": "You haven't added any instances",
-    "servers": "Servers",
+    "noVersions": "No instances yet",
     "createShortcut": "Create shortcut",
     "duplicate": "Duplicate instance",
     "port": "Move to another version…",
@@ -2540,7 +2539,7 @@
     "duplicatedHint": "The copy is not tied to the publication: it receives no updates and can be published on its own.",
     "duplicateError": "Couldn't copy the instance",
     "duplicateErrorHint": "Check the free space on the disk and try again.",
-    "shortcutHint": "A desktop shortcut launches this instance without opening the launcher.",
+    "shortcutHint": "Launch the instance from the desktop without the launcher",
     "shortcutCreated": "Shortcut created on the desktop",
     "shortcutFailed": "Couldn't create the shortcut",
     "launchNotFound": "Instance to launch not found",
@@ -2601,7 +2600,6 @@
     "organizeLoadFailedHint": "instances.json is damaged or busy. Groups, tags and order are locked so the file is not overwritten — restart the launcher once it can be read again.",
     "publishError": "Failed to publish the instance",
     "deleteError": "Failed to delete the instance",
-    "serverManager": "Instance server",
     "createingServer": "Creating server",
     "serverCore": "Server core",
     "aikarFlags": "Aikar's flags",
@@ -2614,7 +2612,7 @@
     "copyRelativePath": "Copy command with relative path",
     "copyShareLink": "Click to copy the link",
     "ownerTooltip": "Owner: {{nickname}}",
-    "ownerUpdatesHint": "{{nickname}}'s instance: the author updates it, new versions arrive through Grubie.",
+    "ownerUpdatesHint": "{{nickname}}'s instance, updates come from the author",
     "synchronizeDescription": "Download the latest instance version from the server",
     "syncReplacesFiles": "Synchronising replaces the instance files with the published ones — local edits to configs and worlds are lost.",
     "syncInterrupted": "Synchronisation did not finish",
@@ -2641,17 +2639,17 @@
     "versionShareDel": "Unpublish",
     "shareGone": "Publication removed: {{name}}",
     "shareGoneHint": "The instance is gone from the server, so the link was removed. The instance itself stays on this computer and can be published again.",
-    "searchPlaceholder": "Search instances…",
+    "searchPlaceholder": "Find an instance",
     "create": "New instance",
     "never": "Never launched",
     "filters": {
       "title": "Filters",
-      "empty": "Nothing to filter by yet",
-      "emptyHint": "Filters appear once you tag instances or install one on another loader."
+      "empty": "No filters yet",
+      "emptyHint": "They appear once instances have tags or different loaders."
     },
     "state": {
       "notInstalled": "Not installed",
-      "needsUpdate": "Pack update"
+      "needsUpdate": "Update available"
     },
     "viewList": "List",
     "viewCompact": "Compact",
@@ -2692,7 +2690,7 @@
     "groups": {
       "create": "New group",
       "placeholder": "Group name",
-      "hint": "Drag an instance onto a group header to move it there.",
+      "hint": "Drag an instance onto a group header.",
       "ungrouped": "Ungrouped",
       "addTo": "Move to group",
       "none": "No group",
@@ -2736,7 +2734,7 @@
     "removeLogo": "Remove logo",
     "repair": "Repair",
     "repairHint": "Game files are missing — the launcher will download them again.",
-    "integrityHint": "Compare game and mod files against the manifest and download what is missing.",
+    "integrityHint": "Re-downloads missing and broken game and mod files",
     "integrityBlocked": {
       "noAccount": "Pick an account to check the files.",
       "offline": "An internet connection is required to download the missing files.",
@@ -2844,7 +2842,7 @@
       "publishSectionTitle": "What will change on the server"
     },
     "deleteRemoteErrorHint": "The server refused to remove the publication. Nothing was deleted on this computer — try again later.",
-    "libraryUnreadable": "The instance library could not be read",
+    "libraryUnreadable": "Couldn't read the instance list",
     "libraryUnreadableHint": "The versions folder did not open. Nothing was deleted — the instances stay on disk. Check the folder and the drive, then try again.",
     "rejected": {
       "tooLong": "Not opened: the folder name is longer than {{max}} characters",
@@ -2856,7 +2854,7 @@
     "launchProfileDropped": "Will not be passed at launch",
     "savedInline": "Changes saved",
     "viewLabel": "View",
-    "emptyNoAccount": "Add an account first to create an instance.",
+    "emptyNoAccount": "Add an account first.",
     "deleteAsk": "Delete the instance “{{name}}”?",
     "publicUpdateAsk": "Update the publication for everyone?",
     "notSavedAsk": "Leave without saving?",
@@ -5617,8 +5615,8 @@
     },
     "palette": {
       "label": "Search and commands",
-      "placeholder": "Where to, or what to do?",
-      "description": "Type to find a screen, instance, setting or action, then press Enter.",
+      "placeholder": "Screen, instance or action",
+      "description": "Find a screen, instance, setting or action",
       "open": "Open",
       "askAgent": "Ask the assistant: \"{{query}}\"",
       "modes": {
@@ -5697,7 +5695,7 @@
       "arguments": "Arguments",
       "bisect": "Culprit search"
     },
-    "emptyInstancesHint": "Create an instance or import one from a file — the launcher will download everything it needs.",
+    "emptyInstancesHint": "Create your own or install a modpack.",
     "offline": {
       "internet": "No network",
       "backend": "Services down"
@@ -6146,11 +6144,11 @@
   "home": {
     "noSelection": {
       "title": "No instance selected",
-      "hint": "Pick an instance in the library below — it will show up here."
+      "hint": "Pick an instance in the list below."
     },
     "offline": "No connection",
-    "offlineHint": "Grubie services are unavailable, update checks are paused.",
-    "signInHint": "Sign in to an account to play.",
+    "offlineHint": "Grubie services are down, updates are not checked.",
+    "signInHint": "Sign in to play.",
     "popular": {
       "title": "Popular modpacks",
       "failed": "Couldn't open the modpack"
@@ -6158,8 +6156,8 @@
     "orphans": {
       "title_one": "{{count}} folder not recognised",
       "title_other": "{{count}} folders not recognised",
-      "hint": "The launcher cannot open these folders as instances: version.json or the game files are missing. Look inside before deleting — they may still hold worlds.",
-      "openRoot": "Open the versions folder"
+      "hint": "Look inside before deleting: there may be worlds.",
+      "openRoot": "Open folder"
     },
     "stats": {
       "launches": "Launches",
@@ -7033,18 +7031,18 @@
   "layout": {
     "show": "Show “{{name}}”",
     "hide": "Hide “{{name}}”",
-    "alwaysVisible": "Always shown — can only be moved",
-    "hideFromSidebar": "Hide from the sidebar",
+    "alwaysVisible": "Can't be hidden",
+    "hideFromSidebar": "Hide",
     "customize": "Customize interface",
     "customizeAction": "Customize",
     "customizeDescription": "Drag sidebar items and hide what you don't need, right on screen",
-    "editHint": "Move sidebar items by dragging or with ↑ ↓, the eye hides what you don't need. Esc cancels.",
+    "editHint": "Drag items, the eye hides them, Esc cancels",
     "moreSettings": "More settings",
     "reset": "Reset layout",
     "done": "Done",
     "pin": "Pin",
     "unpin": "Unpin",
-    "nowHint": "Downloads, errors and world sharing show up here",
+    "nowHint": "Downloads, errors and your open world",
     "groups": {
       "sidebar": "Sidebar",
       "home": "Play screen",
@@ -7095,7 +7093,7 @@
     "hiddenDone": "Hidden: “{{name}}”",
     "restore": "Restore",
     "reorder": "Move “{{name}}”: drag it or press ↑ ↓",
-    "cancelHint": "Put everything back as it was · Esc",
+    "cancelHint": "Undo changes · Esc",
     "resetPart": "Reset: “{{name}}”"
   },
   "theme": {

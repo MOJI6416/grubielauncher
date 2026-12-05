@@ -84,7 +84,7 @@
     "signInAgain": "Volver a iniciar sesión",
     "sessionRenewed": "Sesión renovada",
     "sessionRenewFailed": "No se pudo renovar la sesión",
-    "saveFailedHint": "No se pudo escribir la lista de cuentas en el disco. Revise el espacio libre y los permisos de acceso, y vuelva a intentarlo.",
+    "saveFailedHint": "Compruebe el espacio libre en disco e inténtelo de nuevo.",
     "addFailed": "No se agregó la cuenta",
     "removeFailed": "No se eliminó la cuenta",
     "switchFailed": "No se pudo cambiar de cuenta",
@@ -2553,8 +2553,7 @@
   "versions": {
     "added": "Instancia agregada",
     "published": "Instancia publicada",
-    "noVersions": "No ha agregado ninguna instancia",
-    "servers": "Servidores",
+    "noVersions": "Aún no hay instancias",
     "createShortcut": "Crear acceso directo",
     "duplicate": "Duplicar instancia",
     "port": "Pasar a otra versión…",
@@ -2564,7 +2563,7 @@
     "duplicatedHint": "La copia no está ligada a la publicación: no recibe actualizaciones y se puede publicar por separado.",
     "duplicateError": "No se pudo copiar la instancia",
     "duplicateErrorHint": "Revise el espacio libre en el disco y vuelva a intentarlo.",
-    "shortcutHint": "Un acceso directo en el escritorio inicia esta instancia sin abrir el launcher.",
+    "shortcutHint": "Inicia la instancia desde el escritorio sin el launcher",
     "shortcutCreated": "Acceso directo creado en el escritorio",
     "shortcutFailed": "No se pudo crear el acceso directo",
     "launchNotFound": "No se encontró la instancia para iniciar",
@@ -2626,7 +2625,6 @@
     "organizeLoadFailedHint": "instances.json está dañado u ocupado. Los grupos, las etiquetas y el orden se bloquearon para no sobrescribir el archivo: reinicie el launcher cuando se pueda volver a leer.",
     "publishError": "No se pudo publicar la instancia",
     "deleteError": "No se pudo eliminar la instancia",
-    "serverManager": "Servidor de la instancia",
     "createingServer": "Creando el servidor",
     "serverCore": "Núcleo del servidor",
     "aikarFlags": "Flags de Aikar",
@@ -2639,7 +2637,7 @@
     "copyRelativePath": "Copiar el comando con ruta relativa",
     "copyShareLink": "Haga clic para copiar el enlace",
     "ownerTooltip": "Dueño: {{nickname}}",
-    "ownerUpdatesHint": "Instancia de {{nickname}}: la actualiza su autor y las nuevas versiones llegan a través de Grubie.",
+    "ownerUpdatesHint": "Instancia de {{nickname}}, las actualizaciones vienen del autor",
     "synchronizeDescription": "Descargar del servidor la última versión de la instancia",
     "syncReplacesFiles": "Sincronizar reemplaza los archivos de la instancia por los publicados: se pierden los cambios locales en configuraciones y mundos.",
     "syncInterrupted": "La sincronización no terminó",
@@ -2666,17 +2664,17 @@
     "versionShareDel": "Retirar",
     "shareGone": "Publicación eliminada: {{name}}",
     "shareGoneHint": "La instancia ya no está en el servidor, así que se quitó el enlace. La instancia sigue en esta computadora y se puede volver a publicar.",
-    "searchPlaceholder": "Buscar instancias…",
+    "searchPlaceholder": "Buscar instancia",
     "create": "Nueva instancia",
     "never": "Nunca iniciada",
     "filters": {
       "title": "Filtros",
-      "empty": "Todavía no hay nada para filtrar",
-      "emptyHint": "Los filtros aparecen cuando etiquete instancias o instale una con otro cargador."
+      "empty": "Aún no hay filtros",
+      "emptyHint": "Aparecen cuando las instancias tienen etiquetas o distintos loaders."
     },
     "state": {
       "notInstalled": "No instalada",
-      "needsUpdate": "Actualización"
+      "needsUpdate": "Hay una actualización"
     },
     "viewList": "Lista",
     "viewCompact": "Compacta",
@@ -2717,7 +2715,7 @@
     "groups": {
       "create": "Nuevo grupo",
       "placeholder": "Nombre del grupo",
-      "hint": "Arrastre una instancia al encabezado de un grupo para moverla ahí.",
+      "hint": "Arrastre una instancia al encabezado de un grupo.",
       "ungrouped": "Sin grupo",
       "addTo": "Mover al grupo",
       "none": "Sin grupo",
@@ -2761,7 +2759,7 @@
     "removeLogo": "Quitar logo",
     "repair": "Reparar",
     "repairHint": "Faltan archivos del juego: el launcher los volverá a descargar.",
-    "integrityHint": "Compara los archivos del juego y de los mods con el manifiesto y descarga lo que falta.",
+    "integrityHint": "Vuelve a descargar archivos del juego y mods que faltan o están dañados",
     "integrityBlocked": {
       "noAccount": "Elija una cuenta para comprobar los archivos.",
       "offline": "Se necesita conexión a internet para descargar los archivos que faltan.",
@@ -2869,7 +2867,7 @@
       "publishSectionTitle": "Qué cambiará en el servidor"
     },
     "deleteRemoteErrorHint": "El servidor se negó a quitar la publicación. No se eliminó nada en esta computadora: vuelva a intentarlo más tarde.",
-    "libraryUnreadable": "No se pudo leer la biblioteca de instancias",
+    "libraryUnreadable": "No se pudo leer la lista de instancias",
     "libraryUnreadableHint": "La carpeta versions no se abrió. No se eliminó nada: las instancias siguen en el disco. Revise la carpeta y la unidad, y vuelva a intentarlo.",
     "rejected": {
       "tooLong": "No se abrió: el nombre de la carpeta tiene más de {{max}} caracteres",
@@ -2881,7 +2879,7 @@
     "launchProfileDropped": "No se pasará al iniciar",
     "savedInline": "Cambios guardados",
     "viewLabel": "Vista",
-    "emptyNoAccount": "Agregue primero una cuenta para crear una instancia.",
+    "emptyNoAccount": "Primero agregue una cuenta.",
     "deleteAsk": "¿Eliminar la instancia «{{name}}»?",
     "publicUpdateAsk": "¿Actualizar la publicación para todos?",
     "notSavedAsk": "¿Salir sin guardar?",
@@ -5668,8 +5666,8 @@
     },
     "palette": {
       "label": "Búsqueda y comandos",
-      "placeholder": "¿A dónde ir o qué hacer?",
-      "description": "Escriba para encontrar una pantalla, instancia, ajuste o acción y pulse Intro.",
+      "placeholder": "Pantalla, instancia o acción",
+      "description": "Busque una pantalla, instancia, ajuste o acción",
       "open": "Abrir",
       "askAgent": "Preguntar al asistente: «{{query}}»",
       "modes": {
@@ -5748,7 +5746,7 @@
       "arguments": "Argumentos",
       "bisect": "Buscar culpable"
     },
-    "emptyInstancesHint": "Cree una instancia o impórtela desde un archivo: el launcher descargará todo lo necesario.",
+    "emptyInstancesHint": "Cree la suya o instale un modpack.",
     "offline": {
       "internet": "Sin red",
       "backend": "Servicios caídos"
@@ -6201,11 +6199,11 @@
   "home": {
     "noSelection": {
       "title": "No hay ninguna instancia seleccionada",
-      "hint": "Elija una instancia en la biblioteca de abajo: aparecerá aquí."
+      "hint": "Elija una instancia en la lista de abajo."
     },
     "offline": "Sin conexión",
-    "offlineHint": "Los servicios de Grubie no están disponibles; la búsqueda de actualizaciones está en pausa.",
-    "signInHint": "Inicie sesión en una cuenta para jugar.",
+    "offlineHint": "Los servicios de Grubie no responden, no se buscan actualizaciones.",
+    "signInHint": "Inicie sesión para jugar.",
     "popular": {
       "title": "Modpacks populares",
       "failed": "No se pudo abrir el modpack"
@@ -6214,8 +6212,8 @@
       "title_one": "{{count}} carpeta no reconocida",
       "title_many": "{{count}} carpetas no reconocidas",
       "title_other": "{{count}} carpetas no reconocidas",
-      "hint": "El launcher no puede abrir estas carpetas como instancias: faltan version.json o los archivos del juego. Revise su contenido antes de eliminarlas: puede que todavía tengan mundos.",
-      "openRoot": "Abrir la carpeta versions"
+      "hint": "Mire dentro antes de borrar: puede haber mundos.",
+      "openRoot": "Abrir carpeta"
     },
     "stats": {
       "launches": "Inicios",
@@ -7096,18 +7094,18 @@
   "layout": {
     "show": "Mostrar «{{name}}»",
     "hide": "Ocultar «{{name}}»",
-    "alwaysVisible": "Siempre visible: solo se puede mover",
-    "hideFromSidebar": "Ocultar de la barra lateral",
+    "alwaysVisible": "No se puede ocultar",
+    "hideFromSidebar": "Ocultar",
     "customize": "Personalizar la interfaz",
     "customizeAction": "Personalizar",
     "customizeDescription": "Arrastra elementos de la barra lateral y oculta lo que no necesites, en la misma pantalla",
-    "editHint": "Mueva los elementos de la barra lateral arrastrándolos o con ↑ ↓; el ojo oculta lo que sobra. Esc cancela.",
+    "editHint": "Arrastre elementos, el ojo los oculta, Esc cancela",
     "moreSettings": "Más ajustes",
     "reset": "Restablecer la distribución",
     "done": "Listo",
     "pin": "Fijar",
     "unpin": "Desfijar",
-    "nowHint": "Aquí aparecen descargas, errores y el mundo compartido",
+    "nowHint": "Descargas, errores y su mundo abierto",
     "groups": {
       "sidebar": "Barra lateral",
       "home": "Pantalla «Jugar»",
@@ -7158,7 +7156,7 @@
     "hiddenDone": "Oculto: «{{name}}»",
     "restore": "Restaurar",
     "reorder": "Mover «{{name}}»: arrástrelo o pulse ↑ ↓",
-    "cancelHint": "Dejar todo como estaba · Esc",
+    "cancelHint": "Deshacer cambios · Esc",
     "resetPart": "Restablecido: «{{name}}»"
   },
   "theme": {

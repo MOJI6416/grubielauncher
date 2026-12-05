@@ -84,7 +84,7 @@
     "signInAgain": "Se reconnecter",
     "sessionRenewed": "Session renouvelée",
     "sessionRenewFailed": "Impossible de renouveler la session",
-    "saveFailedHint": "Impossible d’écrire la liste des comptes sur le disque. Vérifiez l’espace libre et les droits d’accès, puis réessayez.",
+    "saveFailedHint": "Vérifiez l’espace disque libre et réessayez.",
     "addFailed": "Le compte n’a pas été ajouté",
     "removeFailed": "Le compte n’a pas été supprimé",
     "switchFailed": "Impossible de changer de compte",
@@ -2553,8 +2553,7 @@
   "versions": {
     "added": "Instance ajoutée",
     "published": "Instance publiée",
-    "noVersions": "Vous n’avez ajouté aucune instance",
-    "servers": "Serveurs",
+    "noVersions": "Aucune instance pour l’instant",
     "createShortcut": "Créer un raccourci",
     "duplicate": "Dupliquer l’instance",
     "port": "Passer à une autre version…",
@@ -2564,7 +2563,7 @@
     "duplicatedHint": "La copie n’est pas liée à la publication : elle ne reçoit pas de mises à jour et peut être publiée séparément.",
     "duplicateError": "Impossible de copier l’instance",
     "duplicateErrorHint": "Vérifiez l’espace libre sur le disque et réessayez.",
-    "shortcutHint": "Un raccourci sur le bureau lance cette instance sans ouvrir le launcher.",
+    "shortcutHint": "Lance l’instance depuis le bureau sans le launcher",
     "shortcutCreated": "Raccourci créé sur le bureau",
     "shortcutFailed": "Impossible de créer le raccourci",
     "launchNotFound": "Instance à lancer introuvable",
@@ -2626,7 +2625,6 @@
     "organizeLoadFailedHint": "instances.json est endommagé ou occupé. Les groupes, les tags et l’ordre sont verrouillés pour ne pas écraser le fichier — redémarrez le launcher quand il pourra de nouveau être lu.",
     "publishError": "Impossible de publier l’instance",
     "deleteError": "Impossible de supprimer l’instance",
-    "serverManager": "Serveur de l’instance",
     "createingServer": "Création du serveur",
     "serverCore": "Cœur du serveur",
     "aikarFlags": "Flags d’Aikar",
@@ -2639,7 +2637,7 @@
     "copyRelativePath": "Copier la commande avec un chemin relatif",
     "copyShareLink": "Cliquez pour copier le lien",
     "ownerTooltip": "Propriétaire : {{nickname}}",
-    "ownerUpdatesHint": "Instance de {{nickname}} : son auteur la met à jour, les nouvelles versions arrivent via Grubie.",
+    "ownerUpdatesHint": "Instance de {{nickname}}, les mises à jour viennent de l’auteur",
     "synchronizeDescription": "Télécharger la dernière version de l’instance depuis le serveur",
     "syncReplacesFiles": "La synchronisation remplace les fichiers de l’instance par ceux publiés — les modifications locales des configs et des mondes seront perdues.",
     "syncInterrupted": "La synchronisation n’a pas abouti",
@@ -2666,17 +2664,17 @@
     "versionShareDel": "Dépublier",
     "shareGone": "Publication retirée : {{name}}",
     "shareGoneHint": "L’instance a disparu du serveur, le lien a donc été retiré. L’instance elle-même reste sur cet ordinateur et peut être publiée à nouveau.",
-    "searchPlaceholder": "Rechercher des instances…",
+    "searchPlaceholder": "Trouver une instance",
     "create": "Nouvelle instance",
     "never": "Jamais lancée",
     "filters": {
       "title": "Filtres",
-      "empty": "Rien à filtrer pour l’instant",
-      "emptyHint": "Les filtres apparaissent dès que vous ajoutez des tags aux instances ou en installez une sur un autre chargeur."
+      "empty": "Aucun filtre pour l’instant",
+      "emptyHint": "Ils apparaissent quand les instances ont des tags ou des loaders différents."
     },
     "state": {
       "notInstalled": "Non installée",
-      "needsUpdate": "Mise à jour du pack"
+      "needsUpdate": "Mise à jour disponible"
     },
     "viewList": "Liste",
     "viewCompact": "Compacte",
@@ -2717,7 +2715,7 @@
     "groups": {
       "create": "Nouveau groupe",
       "placeholder": "Nom du groupe",
-      "hint": "Faites glisser une instance sur l’en-tête d’un groupe pour l’y déplacer.",
+      "hint": "Glissez une instance sur l’en-tête d’un groupe.",
       "ungrouped": "Sans groupe",
       "addTo": "Déplacer vers un groupe",
       "none": "Aucun groupe",
@@ -2761,7 +2759,7 @@
     "removeLogo": "Retirer le logo",
     "repair": "Réparer",
     "repairHint": "Des fichiers du jeu manquent — le launcher va les retélécharger.",
-    "integrityHint": "Comparer les fichiers du jeu et des mods au manifeste et télécharger ce qui manque.",
+    "integrityHint": "Retélécharge les fichiers du jeu et des mods manquants ou abîmés",
     "integrityBlocked": {
       "noAccount": "Choisissez un compte pour vérifier les fichiers.",
       "offline": "Une connexion Internet est nécessaire pour télécharger les fichiers manquants.",
@@ -2869,7 +2867,7 @@
       "publishSectionTitle": "Ce qui changera sur le serveur"
     },
     "deleteRemoteErrorHint": "Le serveur a refusé de retirer la publication. Rien n’a été supprimé sur cet ordinateur — réessayez plus tard.",
-    "libraryUnreadable": "Impossible de lire la bibliothèque d’instances",
+    "libraryUnreadable": "Impossible de lire la liste des instances",
     "libraryUnreadableHint": "Le dossier versions ne s’est pas ouvert. Rien n’a été supprimé — les instances restent sur le disque. Vérifiez le dossier et le disque, puis réessayez.",
     "rejected": {
       "tooLong": "Non ouverte : le nom du dossier dépasse {{max}} caractères",
@@ -2881,7 +2879,7 @@
     "launchProfileDropped": "Ne sera pas transmis au lancement",
     "savedInline": "Modifications enregistrées",
     "viewLabel": "Affichage",
-    "emptyNoAccount": "Ajoutez d’abord un compte pour créer une instance.",
+    "emptyNoAccount": "Ajoutez d’abord un compte.",
     "deleteAsk": "Supprimer l’instance « {{name}} » ?",
     "publicUpdateAsk": "Mettre à jour la publication pour tout le monde ?",
     "notSavedAsk": "Quitter sans enregistrer ?",
@@ -5668,8 +5666,8 @@
     },
     "palette": {
       "label": "Recherche et commandes",
-      "placeholder": "Où aller, ou que faire ?",
-      "description": "Tapez pour trouver un écran, une instance, un réglage ou une action, puis appuyez sur Entrée.",
+      "placeholder": "Écran, instance ou action",
+      "description": "Trouvez un écran, une instance, un réglage ou une action",
       "open": "Ouvrir",
       "askAgent": "Demander à l’assistant : « {{query}} »",
       "modes": {
@@ -5748,7 +5746,7 @@
       "arguments": "Arguments",
       "bisect": "Recherche du coupable"
     },
-    "emptyInstancesHint": "Créez une instance ou importez-en une depuis un fichier — le launcher téléchargera tout ce qu’il faut.",
+    "emptyInstancesHint": "Créez la vôtre ou installez un modpack.",
     "offline": {
       "internet": "Pas de réseau",
       "backend": "Services en panne"
@@ -6205,11 +6203,11 @@
   "home": {
     "noSelection": {
       "title": "Aucune instance choisie",
-      "hint": "Choisissez une instance dans la bibliothèque ci-dessous — elle s’affichera ici."
+      "hint": "Choisissez une instance dans la liste ci-dessous."
     },
     "offline": "Pas de connexion",
-    "offlineHint": "Les services Grubie sont indisponibles, la recherche de mises à jour est suspendue.",
-    "signInHint": "Connectez-vous à un compte pour jouer.",
+    "offlineHint": "Services Grubie indisponibles, les mises à jour ne sont pas vérifiées.",
+    "signInHint": "Connectez-vous pour jouer.",
     "popular": {
       "title": "Modpacks populaires",
       "failed": "Impossible d’ouvrir le modpack"
@@ -6218,8 +6216,8 @@
       "title_one": "{{count}} dossier non reconnu",
       "title_many": "{{count}} dossiers non reconnus",
       "title_other": "{{count}} dossiers non reconnus",
-      "hint": "Le launcher ne peut pas ouvrir ces dossiers comme des instances : version.json ou les fichiers du jeu manquent. Regardez à l’intérieur avant de supprimer — ils contiennent peut-être encore des mondes.",
-      "openRoot": "Ouvrir le dossier versions"
+      "hint": "Regardez à l’intérieur avant de supprimer : il peut y avoir des mondes.",
+      "openRoot": "Ouvrir le dossier"
     },
     "stats": {
       "launches": "Lancements",
@@ -7100,18 +7098,18 @@
   "layout": {
     "show": "Afficher « {{name}} »",
     "hide": "Masquer « {{name}} »",
-    "alwaysVisible": "Toujours affiché : on peut seulement le déplacer",
-    "hideFromSidebar": "Masquer de la barre latérale",
+    "alwaysVisible": "Ne peut pas être masqué",
+    "hideFromSidebar": "Masquer",
     "customize": "Personnaliser l’interface",
     "customizeAction": "Personnaliser",
     "customizeDescription": "Déplacez les éléments de la barre latérale et masquez le superflu directement à l’écran",
-    "editHint": "Déplacez les éléments de la barre latérale par glisser ou avec ↑ ↓, l’œil masque le superflu. Échap annule.",
+    "editHint": "Glissez les éléments, l’œil les masque, Échap annule",
     "moreSettings": "Plus de réglages",
     "reset": "Réinitialiser la disposition",
     "done": "Terminé",
     "pin": "Épingler",
     "unpin": "Désépingler",
-    "nowHint": "Les téléchargements, erreurs et partages de monde apparaissent ici",
+    "nowHint": "Téléchargements, erreurs et monde ouvert",
     "groups": {
       "sidebar": "Barre latérale",
       "home": "Écran « Jouer »",
@@ -7162,7 +7160,7 @@
     "hiddenDone": "Masqué : « {{name}} »",
     "restore": "Rétablir",
     "reorder": "Déplacer « {{name}} » : faites-le glisser ou appuyez sur ↑ ↓",
-    "cancelHint": "Tout remettre comme avant · Échap",
+    "cancelHint": "Annuler les changements · Échap",
     "resetPart": "Réinitialisé : « {{name}} »"
   },
   "theme": {

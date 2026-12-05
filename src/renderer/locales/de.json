@@ -84,7 +84,7 @@
     "signInAgain": "Erneut anmelden",
     "sessionRenewed": "Sitzung verlängert",
     "sessionRenewFailed": "Sitzung konnte nicht verlängert werden",
-    "saveFailedHint": "Die Kontoliste konnte nicht auf die Festplatte geschrieben werden. Prüfen Sie den freien Speicherplatz und die Zugriffsrechte und versuchen Sie es erneut.",
+    "saveFailedHint": "Prüfen Sie den freien Speicherplatz und versuchen Sie es erneut.",
     "addFailed": "Das Konto wurde nicht hinzugefügt",
     "removeFailed": "Das Konto wurde nicht entfernt",
     "switchFailed": "Konto konnte nicht gewechselt werden",
@@ -2529,8 +2529,7 @@
   "versions": {
     "added": "Instanz hinzugefügt",
     "published": "Instanz veröffentlicht",
-    "noVersions": "Sie haben noch keine Instanzen hinzugefügt",
-    "servers": "Server",
+    "noVersions": "Noch keine Instanzen",
     "createShortcut": "Verknüpfung erstellen",
     "duplicate": "Instanz duplizieren",
     "port": "Auf andere Version übertragen…",
@@ -2540,7 +2539,7 @@
     "duplicatedHint": "Die Kopie ist nicht an die Veröffentlichung gebunden: Sie erhält keine Updates und kann eigenständig veröffentlicht werden.",
     "duplicateError": "Instanz konnte nicht kopiert werden",
     "duplicateErrorHint": "Prüfen Sie den freien Speicherplatz und versuchen Sie es erneut.",
-    "shortcutHint": "Eine Desktop-Verknüpfung startet diese Instanz, ohne den Launcher zu öffnen.",
+    "shortcutHint": "Startet die Instanz vom Desktop ohne Launcher",
     "shortcutCreated": "Verknüpfung auf dem Desktop erstellt",
     "shortcutFailed": "Verknüpfung konnte nicht erstellt werden",
     "launchNotFound": "Zu startende Instanz nicht gefunden",
@@ -2601,7 +2600,6 @@
     "organizeLoadFailedHint": "instances.json ist beschädigt oder belegt. Gruppen, Tags und Reihenfolge sind gesperrt, damit die Datei nicht überschrieben wird – starten Sie den Launcher neu, sobald sie wieder lesbar ist.",
     "publishError": "Instanz konnte nicht veröffentlicht werden",
     "deleteError": "Instanz konnte nicht gelöscht werden",
-    "serverManager": "Instanzserver",
     "createingServer": "Server wird erstellt",
     "serverCore": "Serverkern",
     "aikarFlags": "Aikars Flags",
@@ -2614,7 +2612,7 @@
     "copyRelativePath": "Befehl mit relativem Pfad kopieren",
     "copyShareLink": "Klicken, um den Link zu kopieren",
     "ownerTooltip": "Besitzer: {{nickname}}",
-    "ownerUpdatesHint": "Instanz von {{nickname}}: Der Autor aktualisiert sie, neue Versionen kommen über Grubie.",
+    "ownerUpdatesHint": "Instanz von {{nickname}}, Updates kommen vom Autor",
     "synchronizeDescription": "Die neueste Version der Instanz vom Server herunterladen",
     "syncReplacesFiles": "Beim Synchronisieren werden die Dateien der Instanz durch die veröffentlichten ersetzt – lokale Änderungen an Konfigurationen und Welten gehen verloren.",
     "syncInterrupted": "Synchronisierung nicht abgeschlossen",
@@ -2641,17 +2639,17 @@
     "versionShareDel": "Zurückziehen",
     "shareGone": "Veröffentlichung entfernt: {{name}}",
     "shareGoneHint": "Die Instanz ist nicht mehr auf dem Server, daher wurde der Link entfernt. Die Instanz selbst bleibt auf diesem Computer und kann erneut veröffentlicht werden.",
-    "searchPlaceholder": "Instanzen suchen…",
+    "searchPlaceholder": "Instanz suchen",
     "create": "Neue Instanz",
     "never": "Nie gestartet",
     "filters": {
       "title": "Filter",
-      "empty": "Noch nichts zum Filtern",
-      "emptyHint": "Filter erscheinen, sobald Sie Instanzen mit Tags versehen oder eine mit einem anderen Loader installieren."
+      "empty": "Noch keine Filter",
+      "emptyHint": "Erscheinen, sobald Instanzen Tags oder verschiedene Loader haben."
     },
     "state": {
       "notInstalled": "Nicht installiert",
-      "needsUpdate": "Paket-Update"
+      "needsUpdate": "Update verfügbar"
     },
     "viewList": "Liste",
     "viewCompact": "Kompakt",
@@ -2692,7 +2690,7 @@
     "groups": {
       "create": "Neue Gruppe",
       "placeholder": "Gruppenname",
-      "hint": "Ziehen Sie eine Instanz auf eine Gruppenüberschrift, um sie dorthin zu verschieben.",
+      "hint": "Ziehen Sie eine Instanz auf eine Gruppenüberschrift.",
       "ungrouped": "Ohne Gruppe",
       "addTo": "In Gruppe verschieben",
       "none": "Keine Gruppe",
@@ -2736,7 +2734,7 @@
     "removeLogo": "Logo entfernen",
     "repair": "Reparieren",
     "repairHint": "Spieldateien fehlen – der Launcher lädt sie erneut herunter.",
-    "integrityHint": "Spiel- und Mod-Dateien mit dem Manifest abgleichen und Fehlendes herunterladen.",
+    "integrityHint": "Lädt fehlende und beschädigte Spiel- und Mod-Dateien neu",
     "integrityBlocked": {
       "noAccount": "Wählen Sie ein Konto, um die Dateien zu prüfen.",
       "offline": "Zum Herunterladen fehlender Dateien ist eine Internetverbindung nötig.",
@@ -2844,7 +2842,7 @@
       "publishSectionTitle": "Was sich auf dem Server ändert"
     },
     "deleteRemoteErrorHint": "Der Server hat das Entfernen der Veröffentlichung abgelehnt. Auf diesem Computer wurde nichts gelöscht – versuchen Sie es später erneut.",
-    "libraryUnreadable": "Die Instanzbibliothek konnte nicht gelesen werden",
+    "libraryUnreadable": "Instanzliste konnte nicht gelesen werden",
     "libraryUnreadableHint": "Der Ordner versions ließ sich nicht öffnen. Es wurde nichts gelöscht – die Instanzen bleiben auf der Festplatte. Prüfen Sie Ordner und Laufwerk und versuchen Sie es erneut.",
     "rejected": {
       "tooLong": "Nicht geöffnet: Der Ordnername ist länger als {{max}} Zeichen",
@@ -2856,7 +2854,7 @@
     "launchProfileDropped": "Wird beim Start nicht übergeben",
     "savedInline": "Änderungen gespeichert",
     "viewLabel": "Ansicht",
-    "emptyNoAccount": "Fügen Sie zuerst ein Konto hinzu, um eine Instanz zu erstellen.",
+    "emptyNoAccount": "Fügen Sie zuerst ein Konto hinzu.",
     "deleteAsk": "Instanz „{{name}}“ löschen?",
     "publicUpdateAsk": "Veröffentlichung für alle aktualisieren?",
     "notSavedAsk": "Ohne Speichern verlassen?",
@@ -5617,8 +5615,8 @@
     },
     "palette": {
       "label": "Suche und Befehle",
-      "placeholder": "Wohin oder was tun?",
-      "description": "Tippen Sie, um einen Bildschirm, eine Instanz, eine Einstellung oder eine Aktion zu finden, und drücken Sie Enter.",
+      "placeholder": "Bildschirm, Instanz oder Aktion",
+      "description": "Bildschirm, Instanz, Einstellung oder Aktion finden",
       "open": "Öffnen",
       "askAgent": "Den Assistenten fragen: „{{query}}“",
       "modes": {
@@ -5697,7 +5695,7 @@
       "arguments": "Argumente",
       "bisect": "Verursachersuche"
     },
-    "emptyInstancesHint": "Erstellen Sie eine Instanz oder importieren Sie eine aus einer Datei – der Launcher lädt alles Nötige herunter.",
+    "emptyInstancesHint": "Erstellen Sie eine eigene oder installieren Sie ein Modpack.",
     "offline": {
       "internet": "Kein Netzwerk",
       "backend": "Dienste ausgefallen"
@@ -6146,10 +6144,10 @@
   "home": {
     "noSelection": {
       "title": "Keine Instanz gewählt",
-      "hint": "Wählen Sie unten in der Bibliothek eine Instanz – sie erscheint dann hier."
+      "hint": "Wählen Sie unten eine Instanz."
     },
     "offline": "Keine Verbindung",
-    "offlineHint": "Die Grubie-Dienste sind nicht verfügbar, Update-Prüfungen sind pausiert.",
+    "offlineHint": "Grubie-Dienste nicht erreichbar, Updates werden nicht geprüft.",
     "signInHint": "Melden Sie sich an, um zu spielen.",
     "popular": {
       "title": "Beliebte Modpacks",
@@ -6158,8 +6156,8 @@
     "orphans": {
       "title_one": "{{count}} Ordner nicht erkannt",
       "title_other": "{{count}} Ordner nicht erkannt",
-      "hint": "Der Launcher kann diese Ordner nicht als Instanzen öffnen: version.json oder die Spieldateien fehlen. Schauen Sie vor dem Löschen hinein – sie enthalten womöglich noch Welten.",
-      "openRoot": "Ordner versions öffnen"
+      "hint": "Vor dem Löschen hineinschauen: Es können Welten darin sein.",
+      "openRoot": "Ordner öffnen"
     },
     "stats": {
       "launches": "Starts",
@@ -7033,18 +7031,18 @@
   "layout": {
     "show": "„{{name}}“ anzeigen",
     "hide": "„{{name}}“ ausblenden",
-    "alwaysVisible": "Immer sichtbar – lässt sich nur verschieben",
-    "hideFromSidebar": "Aus der Seitenleiste ausblenden",
+    "alwaysVisible": "Nicht ausblendbar",
+    "hideFromSidebar": "Ausblenden",
     "customize": "Oberfläche anpassen",
     "customizeAction": "Anpassen",
     "customizeDescription": "Einträge der Seitenleiste direkt am Bildschirm verschieben und ausblenden",
-    "editHint": "Einträge der Seitenleiste per Ziehen oder mit ↑ ↓ verschieben, das Auge blendet Unnötiges aus. Esc bricht ab.",
+    "editHint": "Einträge ziehen, das Auge blendet aus, Esc bricht ab",
     "moreSettings": "Weitere Einstellungen",
     "reset": "Anordnung zurücksetzen",
     "done": "Fertig",
     "pin": "Anheften",
     "unpin": "Lösen",
-    "nowHint": "Hier erscheinen Downloads, Fehler und Weltfreigabe",
+    "nowHint": "Downloads, Fehler und geöffnete Welt",
     "groups": {
       "sidebar": "Seitenleiste",
       "home": "„Spielen“",
@@ -7095,7 +7093,7 @@
     "hiddenDone": "Ausgeblendet: „{{name}}“",
     "restore": "Zurückholen",
     "reorder": "„{{name}}“ verschieben: ziehen oder ↑ ↓ drücken",
-    "cancelHint": "Alles wie vor der Bearbeitung · Esc",
+    "cancelHint": "Änderungen verwerfen · Esc",
     "resetPart": "Zurückgesetzt: „{{name}}“"
   },
   "theme": {
