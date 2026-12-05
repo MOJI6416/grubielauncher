@@ -5921,12 +5921,12 @@
         "hint": "Les téléchargements vont directement aux serveurs officiels"
       },
       "mirror": {
-        "label": "Miroir",
-        "hint": "Les téléchargements passent par le miroir Grubie"
+        "label": "Serveur de secours",
+        "hint": "Les téléchargements passent par le serveur de secours Grubie"
       },
       "mirror-cooldown": {
-        "label": "Miroir indisponible",
-        "hint": "Le miroir échouait sans cesse, les téléchargements repassent donc par les serveurs officiels pendant quelques minutes"
+        "label": "Serveur de secours indisponible",
+        "hint": "Le serveur de secours ne répond pas — les serveurs officiels prennent le relais quelques minutes"
       },
       "official-first": {
         "label": "Source officielle",

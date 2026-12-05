@@ -5917,12 +5917,12 @@
         "hint": "Os downloads vão direto para os servidores oficiais"
       },
       "mirror": {
-        "label": "Espelho",
-        "hint": "Os downloads passam pelo espelho do Grubie"
+        "label": "Servidor alternativo",
+        "hint": "Os downloads passam pelo servidor alternativo do Grubie"
       },
       "mirror-cooldown": {
-        "label": "Espelho indisponível",
-        "hint": "O espelho falhou várias vezes, então os downloads voltam para os servidores oficiais por alguns minutos"
+        "label": "Servidor alternativo indisponível",
+        "hint": "O servidor alternativo não responde — por alguns minutos os downloads usam os servidores oficiais"
       },
       "official-first": {
         "label": "Fonte oficial",

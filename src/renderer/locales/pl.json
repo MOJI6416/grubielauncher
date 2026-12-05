@@ -5977,12 +5977,12 @@
         "hint": "Pobieranie idzie prosto z oficjalnych serwerów"
       },
       "mirror": {
-        "label": "Mirror",
-        "hint": "Pobieranie idzie przez mirror Grubie"
+        "label": "Serwer zapasowy",
+        "hint": "Pobieranie idzie przez serwer zapasowy Grubie"
       },
       "mirror-cooldown": {
-        "label": "Mirror niedostępny",
-        "hint": "Mirror ciągle zawodził, więc przez kilka minut pobieranie idzie z oficjalnych serwerów"
+        "label": "Serwer zapasowy niedostępny",
+        "hint": "Serwer zapasowy nie odpowiada — przez kilka minut pobieranie idzie z oficjalnych serwerów"
       },
       "official-first": {
         "label": "Oficjalne źródło",

@@ -5862,12 +5862,12 @@
         "hint": "Downloads gehen direkt an die offiziellen Server"
       },
       "mirror": {
-        "label": "Mirror",
-        "hint": "Downloads laufen über den Grubie-Mirror"
+        "label": "Ersatzserver",
+        "hint": "Downloads laufen über den Grubie-Ersatzserver"
       },
       "mirror-cooldown": {
-        "label": "Mirror nicht verfügbar",
-        "hint": "Der Mirror ist wiederholt ausgefallen, daher laufen Downloads für einige Minuten über die offiziellen Server"
+        "label": "Ersatzserver nicht verfügbar",
+        "hint": "Der Ersatzserver antwortet nicht – einige Minuten laufen Downloads über die offiziellen Server"
       },
       "official-first": {
         "label": "Offizielle Quelle",

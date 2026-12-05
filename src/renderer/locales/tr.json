@@ -2900,8 +2900,8 @@
     "transfer": "Aktar",
     "moveTo": "Kuruluma taşı",
     "copyTo": "Kuruluma kopyala",
-    "moved": "Şema «{{instance}}» kurulumuna taşındı",
-    "copied": "Şema «{{instance}}» kurulumuna kopyalandı",
+    "moved": "Şema “{{instance}}” kurulumuna taşındı",
+    "copied": "Şema “{{instance}}” kurulumuna kopyalandı",
     "transferError": "Şema aktarılamadı",
     "transferErrors": {
       "missing": "Dosya artık diskte değil.",
@@ -5862,12 +5862,12 @@
         "hint": "İndirmeler doğrudan resmî sunuculara gider"
       },
       "mirror": {
-        "label": "Ayna",
-        "hint": "İndirmeler Grubie aynası üzerinden yapılır"
+        "label": "Yedek sunucu",
+        "hint": "İndirmeler Grubie yedek sunucusu üzerinden yapılır"
       },
       "mirror-cooldown": {
-        "label": "Ayna kullanılamıyor",
-        "hint": "Ayna sürekli hata verdi, bu yüzden indirmeler birkaç dakikalığına resmî sunuculara geçti"
+        "label": "Yedek sunucu kullanılamıyor",
+        "hint": "Yedek sunucu yanıt vermiyor — birkaç dakika indirmeler resmî sunuculardan yapılır"
       },
       "official-first": {
         "label": "Resmî kaynak",
@@ -5895,7 +5895,7 @@
     "notifyPartialTitle": "Hatalarla kuruldu",
     "notifyPartialBody": "{{name}}: {{count}} dosya indirilmedi",
     "closeHint": "Kurulum durur ve baştan yapılması gerekir.",
-    "closeHintNamed": "«{{name}}» kurulumu durur ve baştan yapılması gerekir.",
+    "closeHintNamed": "“{{name}}” kurulumu durur ve baştan yapılması gerekir.",
     "closeStopAndQuit": "Yarıda kes ve kapat",
     "closeQuestion": "Kurulum durdurulup başlatıcı kapatılsın mı?",
     "cancelInstallTitle": "“{{name}}” kurulumu iptal edilsin mi?",

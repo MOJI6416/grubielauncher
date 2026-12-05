@@ -5862,12 +5862,12 @@
         "hint": "Downloads go straight to the official servers"
       },
       "mirror": {
-        "label": "Mirror",
-        "hint": "Downloads go through the Grubie mirror"
+        "label": "Backup server",
+        "hint": "Downloads go through the Grubie backup server"
       },
       "mirror-cooldown": {
-        "label": "Mirror unavailable",
-        "hint": "The mirror kept failing, so downloads fall back to the official servers for a few minutes"
+        "label": "Backup server unavailable",
+        "hint": "The backup server is not responding — downloads use the official servers for a few minutes"
       },
       "official-first": {
         "label": "Official source",
@@ -5895,7 +5895,7 @@
     "notifyPartialTitle": "Installed with errors",
     "notifyPartialBody": "{{name}}: {{count}} files were not downloaded",
     "closeHint": "The install stops and the instance has to be installed again.",
-    "closeHintNamed": "Installing «{{name}}» stops and it has to be installed again.",
+    "closeHintNamed": "Installing “{{name}}” stops and it has to be installed again.",
     "closeStopAndQuit": "Interrupt and close",
     "closeQuestion": "Stop the installation and close the launcher?",
     "cancelInstallTitle": "Cancel installing “{{name}}”?",

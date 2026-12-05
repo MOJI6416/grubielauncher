@@ -360,9 +360,9 @@
     "multiSentence": 0
   },
   "mirror": {
-    "chars": 287,
+    "chars": 283,
     "explanatory": 4,
-    "long": 1,
+    "long": 0,
     "multiSentence": 0
   },
   "modGroups": {
@@ -708,9 +708,9 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 169816,
+    "chars": 169812,
     "explanatory": 686,
-    "long": 22,
+    "long": 21,
     "multiSentence": 55
   }
 }
