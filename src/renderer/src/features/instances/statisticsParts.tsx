@@ -60,11 +60,11 @@ export function StatTile({ item }: { item: StatTileItem }) {
   const Icon = item.icon;
 
   return (
-    <div className="surface-lit flex min-w-0 flex-col gap-1 rounded-xl bg-surface-2 px-3 py-2.5">
-      <dt className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+    <div className="surface-lit flex min-w-0 flex-col justify-between gap-1 rounded-xl bg-surface-2 px-3 py-2">
+      <dt className="flex min-w-0 items-start gap-1.5 text-xs leading-4 text-muted-foreground">
         <Icon className="size-4 shrink-0" />
         <Hint content={item.label} variant="text" truncatedOnly>
-          <span className="min-w-0 truncate">{item.label}</span>
+          <span className="line-clamp-2 min-w-0 break-words">{item.label}</span>
         </Hint>
         {item.hint && <HelpHint content={item.hint} />}
       </dt>

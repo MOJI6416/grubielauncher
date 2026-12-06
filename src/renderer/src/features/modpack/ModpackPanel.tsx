@@ -4,12 +4,12 @@ import {
   ArrowUp,
   Copy,
   ExternalLink,
+  GitCompareArrows,
   History,
   ListTree,
   Loader2,
   PackagePlus,
   RotateCcw,
-  ScrollText,
   WifiOff,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -366,7 +366,7 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
 
         <SectionCard
           title={t("modpack.changelog")}
-          icon={ScrollText}
+          icon={GitCompareArrows}
           action={
             changelog.status === "ready" && changelogText.canTranslate ? (
               <TranslateToggle

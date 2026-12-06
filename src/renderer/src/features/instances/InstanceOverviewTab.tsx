@@ -527,10 +527,11 @@ function FactsPanel({
   const { t } = useTranslation();
   const conf = instance.version;
   const java = instance.java
-    ? `Java ${javaLabel(instance.java)}`
+    ? javaLabel(instance.java)
     : instance.javaMajorVersion
-      ? `Java ${instance.javaMajorVersion}`
+      ? String(instance.javaMajorVersion)
       : "—";
+  const javaMajor = instance.java?.major ?? instance.javaMajorVersion ?? "—";
   const javaProblem = instance.java?.problem;
   const items: KeyValueItem[] = [];
 
@@ -565,7 +566,14 @@ function FactsPanel({
       label: t("versions.facts.java"),
       value: (
         <span className="flex min-w-0 items-center justify-end gap-1.5">
-          <span className="shrink-0">{java}</span>
+          <span
+            className={cn(
+              "tabular-nums",
+              javaProblem ? "shrink-0" : "truncate",
+            )}
+          >
+            {javaProblem ? javaMajor : java}
+          </span>
           {javaProblem && (
             <span
               className={cn(
@@ -587,7 +595,7 @@ function FactsPanel({
             })
           : javaProblem
             ? t(`java.launch.${javaProblem}`)
-            : java,
+            : `Java ${java}`,
       onSelect: () => onOpenTab("settings"),
     },
     {
@@ -661,7 +669,7 @@ export function InstanceOverviewTab({
         </div>
       )}
 
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_288px_320px] grid-rows-[auto_minmax(0,1fr)] gap-3">
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_304px_320px] grid-rows-[auto_minmax(0,1fr)] gap-3">
         <ContinuePanel
           instance={instance}
           runGame={runGame}

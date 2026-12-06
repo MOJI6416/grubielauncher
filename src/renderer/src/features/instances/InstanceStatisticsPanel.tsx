@@ -470,7 +470,7 @@ export function InstanceStatisticsPanel({
             </div>
           ) : (
             <>
-              <div className="grid min-h-[150px] flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
+              <div className="grid min-h-[110px] flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
                 <Panel
                   title={t("versionStatistics.dailyPlaytime")}
                   icon={CalendarDays}
@@ -530,7 +530,7 @@ export function InstanceStatisticsPanel({
                 <Panel
                   title={t("versionStatistics.journal")}
                   icon={CalendarClock}
-                  className="max-h-[240px]"
+                  className="max-h-[200px]"
                   bodyClassName="overflow-y-auto"
                 >
                   <KeyValue className="px-4 pb-3" items={journal} />
@@ -539,7 +539,7 @@ export function InstanceStatisticsPanel({
                 <Panel
                   title={t("versionStatistics.byServer")}
                   icon={Server}
-                  className="max-h-[240px]"
+                  className="max-h-[200px]"
                 >
                   <BucketList
                     buckets={servers}
@@ -552,7 +552,7 @@ export function InstanceStatisticsPanel({
                 <Panel
                   title={t("versionStatistics.byAccount")}
                   icon={Users}
-                  className="max-h-[240px]"
+                  className="max-h-[200px]"
                 >
                   <BucketList
                     buckets={accounts}
@@ -565,7 +565,7 @@ export function InstanceStatisticsPanel({
                 <Panel
                   title={t("versionStatistics.recentSessions")}
                   icon={Activity}
-                  className="max-h-[240px]"
+                  className="max-h-[200px]"
                   bodyClassName="overflow-y-auto py-1"
                 >
                   {latest.map((session) => (
