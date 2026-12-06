@@ -9,9 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
-import { countFeature } from "@renderer/features/usage/usage";
 import { SectionCard } from "@renderer/features/instances/SectionCard";
-import { openSodiumIrisInstance } from "./optifineActions";
 
 export function installedOptiFine(conf: IVersionConf) {
   const choice = conf.optifine;
@@ -32,16 +30,14 @@ export function OptiFineSettingsRow({
   variant?: "row" | "card";
 }) {
   const { t } = useTranslation();
-  const offer = optifineOffer(conf.version.id, conf.loader.name);
-  if (!offer) return null;
+  if (optifineOffer(conf.version.id, conf.loader.name) !== "optifine") {
+    return null;
+  }
 
   const choice = installedOptiFine(conf);
-  const isSodium = offer === "sodium";
-  const summary = isSodium
-    ? t("optifine.sodium.better")
-    : choice
-      ? optifineLabel(choice.edition)
-      : t("optifine.row.none");
+  const summary = choice
+    ? optifineLabel(choice.edition)
+    : t("optifine.row.none");
 
   const content = (
     <>
@@ -53,11 +49,7 @@ export function OptiFineSettingsRow({
           </span>
         </>
       )}
-      <Hint
-        content={isSodium ? t("optifine.sodium.why") : summary}
-        variant="text"
-        truncatedOnly={!isSodium}
-      >
+      <Hint content={summary} variant="text" truncatedOnly>
         <span
           className={cn(
             "min-w-0 flex-1 truncate text-xs",
@@ -72,20 +64,9 @@ export function OptiFineSettingsRow({
         size="xs"
         variant="ghost"
         className="shrink-0 text-muted-foreground"
-        onClick={() => {
-          if (isSodium) {
-            countFeature("optifine.sodium");
-            openSodiumIrisInstance(conf.version.id);
-            return;
-          }
-          onOpen();
-        }}
+        onClick={onOpen}
       >
-        {isSodium
-          ? t("optifine.sodium.action")
-          : choice
-            ? t("optifine.row.change")
-            : t("optifine.row.add")}
+        {choice ? t("optifine.row.change") : t("optifine.row.add")}
       </Button>
     </>
   );

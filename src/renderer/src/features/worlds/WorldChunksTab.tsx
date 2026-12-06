@@ -162,7 +162,6 @@ export function WorldChunksTab({
         </Empty>
       ) : (
         <KeyValue
-          className="max-w-xl"
           items={dimensions.map((entry) => ({
             id: entry.id,
             label: dimensionLabel(entry.id),

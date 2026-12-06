@@ -32,10 +32,8 @@ import {
   javaStatus,
 } from "@renderer/features/java/JavaPicker";
 import { useJavaRuntimes } from "@renderer/features/java/useJavaRuntimes";
-import {
-  MemoryControl,
-  useTotalMemoryMb,
-} from "@renderer/features/settings/MemoryControl";
+import { useTotalMemoryMb } from "@renderer/features/settings/MemoryControl";
+import { InstanceMemoryRow } from "./InstanceMemoryRow";
 import { OPTIMIZED_GC_FLAGS } from "@/shared/jvmDefaults";
 import { JvmFlagsInfo } from "@renderer/components/JvmFlagsInfo";
 import {
@@ -257,16 +255,15 @@ export function InstanceSettingsPanel({
             </>
           }
         >
-          <SettingRow title={t("settings.memory")} {...rowState("xmx")}>
-            <MemoryControl
-              compact
-              value={resolved.xmx}
-              totalMemoryMb={totalMemoryMb}
-              optimizedJvm={resolved.optimizedJvm}
-              disabled={disabled}
-              onChange={(xmx) => set("xmx", xmx)}
-            />
-          </SettingRow>
+          <InstanceMemoryRow
+            value={resolved.xmx}
+            totalMemoryMb={totalMemoryMb}
+            optimizedJvm={resolved.optimizedJvm}
+            changed={isOverridden(overrides, "xmx")}
+            disabled={disabled}
+            onChange={(xmx) => set("xmx", xmx)}
+            onReset={() => reset("xmx")}
+          />
 
           <SettingRow
             title={t("settings.optimizedJvm")}

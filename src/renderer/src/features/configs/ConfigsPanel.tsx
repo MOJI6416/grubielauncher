@@ -980,7 +980,7 @@ export function ConfigsPanel({
 
       <div className="surface-lit flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-surface-2">
         {selected && (
-          <div className="flex h-12 shrink-0 items-center gap-1 border-b border-border pr-2 pl-4">
+          <div className="flex h-12 shrink-0 items-center gap-1.5 border-b border-border pr-2 pl-4">
             <Hint content={selected.relative} variant="text" truncatedOnly>
               <span className="min-w-0 flex-1 truncate font-mono text-body text-foreground">
                 {selected.relative}
@@ -1012,7 +1012,7 @@ export function ConfigsPanel({
                 >
                   <Button
                     size="icon-sm"
-                    variant="ghost"
+                    variant="outline"
                     aria-pressed={isTranslationOn}
                     aria-label={t(
                       isTranslationOn
@@ -1021,7 +1021,7 @@ export function ConfigsPanel({
                     )}
                     className={cn(
                       isTranslationOn
-                        ? "text-foreground"
+                        ? "bg-row-selected text-foreground"
                         : "text-muted-foreground",
                     )}
                     onClick={() => {
@@ -1042,7 +1042,7 @@ export function ConfigsPanel({
               <Hint content={t("configs.findHint", { mod: MOD_KEY })}>
                 <Button
                   size="icon-sm"
-                  variant="ghost"
+                  variant="outline"
                   className="text-muted-foreground"
                   aria-label={t("configs.findHint", { mod: MOD_KEY })}
                   disabled={!!view}
@@ -1058,8 +1058,8 @@ export function ConfigsPanel({
                 <PopoverTrigger asChild>
                   <Button
                     size="sm"
-                    variant="ghost"
-                    className="gap-1 bg-transparent px-2 text-muted-foreground"
+                    variant="outline"
+                    className="gap-1 px-2 text-muted-foreground"
                     disabled={isSaving}
                     aria-label={t("configs.fileCopies")}
                   >
@@ -1134,7 +1134,7 @@ export function ConfigsPanel({
                 <DropdownMenuTrigger asChild>
                   <Button
                     size="icon-sm"
-                    variant="ghost"
+                    variant="outline"
                     className="text-muted-foreground"
                     aria-label={t("common.more")}
                   >
@@ -1174,7 +1174,7 @@ export function ConfigsPanel({
             {!isMissing && (
               <>
                 <Button
-                  variant="ghost"
+                  variant="outline"
                   size="sm"
                   className="ml-1"
                   disabled={!isDirty || isSaving}

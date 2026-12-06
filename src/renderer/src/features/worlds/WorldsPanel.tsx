@@ -12,7 +12,7 @@ import { forwardRoute } from "@renderer/navigation/history";
 import { instanceKey } from "@renderer/features/instances/selectors";
 import { useTranslation } from "react-i18next";
 import {
-  Download,
+  Blocks,
   FolderOpen,
   Import,
   Loader2,
@@ -482,7 +482,7 @@ export function Worlds({
             disabled={Boolean(importBlockedReason)}
             onClick={() => setCatalogOpen(true)}
           >
-            <Download />
+            <Blocks />
             {t("worldCatalog.openWorlds")}
           </Button>
 
@@ -733,7 +733,7 @@ export function Worlds({
             disabled={Boolean(importBlockedReason)}
             onClick={() => setCatalogOpen((open) => !open)}
           >
-            <Download />
+            <Blocks />
             <Hint
               content={t("worldCatalog.openWorlds")}
               variant="text"

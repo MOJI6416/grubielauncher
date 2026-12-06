@@ -5614,6 +5614,7 @@
   },
   "instanceSettings": {
     "resetAll": "Użyj wartości launchera",
+    "asLauncher": "Jak w launcherze",
     "optimizedHint": "Dodaje flagi odśmiecacza pamięci ({{flags}})",
     "priorityHint": "Gra dostaje więcej czasu procesora",
     "runningHint": "Instancja działa: ustawienia zadziałają przy następnym uruchomieniu.",
@@ -7797,11 +7798,6 @@
       "add": "Zainstaluj",
       "change": "Zmień"
     },
-    "sodium": {
-      "better": "Na tej wersji lepiej sprawdzą się Sodium + Iris",
-      "why": "Na nowych wersjach OptiFine gryzie się z modami, a Sodium jest szybszy i Iris wczyta te same shadery.",
-      "action": "Przejdź na Sodium"
-    },
     "list": {
       "title": "Wersje OptiFine",
       "siteFailed": "Strona OptiFine jest niedostępna",
@@ -7862,9 +7858,7 @@
       "none": "Nie instaluj",
       "stored": "Plik już pobrany",
       "willDownload": "Zostanie pobrany z oficjalnej strony optifine.net przy tworzeniu",
-      "skipped": "Instancję utworzono bez OptiFine — dodaj go później w ustawieniach instancji.",
-      "sodiumAdded": "Zostaną zainstalowane Sodium i Iris",
-      "sodiumFailed": "Nie znaleziono Sodium i Iris dla tej wersji"
+      "skipped": "Instancję utworzono bez OptiFine — dodaj go później w ustawieniach instancji."
     }
   },
   "companion": {

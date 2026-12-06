@@ -5513,6 +5513,7 @@
   },
   "instanceSettings": {
     "resetAll": "Başlatıcı değerlerini kullan",
+    "asLauncher": "Başlatıcıdaki gibi",
     "optimizedHint": "{{flags}} çöp toplayıcı bayrağı ekler",
     "priorityHint": "Oyun daha fazla işlemci zamanı alır",
     "runningHint": "Kurulum çalışıyor: ayarlar bir sonraki başlatmada uygulanır.",
@@ -7604,11 +7605,6 @@
       "add": "Kur",
       "change": "Değiştir"
     },
-    "sodium": {
-      "better": "Bu sürümde Sodium + Iris daha iyi",
-      "why": "Yeni sürümlerde OptiFine modlarla anlaşamaz, Sodium daha hızlıdır ve Iris aynı shader'ları kullanır.",
-      "action": "Sodium'a geç"
-    },
     "list": {
       "title": "OptiFine sürümleri",
       "siteFailed": "OptiFine sitesine ulaşılamıyor",
@@ -7669,9 +7665,7 @@
       "none": "Kurma",
       "stored": "Dosya zaten indirildi",
       "willDownload": "Kurulum oluşturulurken resmi optifine.net sitesinden indirilecek",
-      "skipped": "Kurulum OptiFine olmadan oluşturuldu — onu daha sonra kurulum ayarlarından ekleyin.",
-      "sodiumAdded": "Sodium ve Iris kurulacak",
-      "sodiumFailed": "Bu sürüm için Sodium ve Iris bulunamadı"
+      "skipped": "Kurulum OptiFine olmadan oluşturuldu — onu daha sonra kurulum ayarlarından ekleyin."
     }
   },
   "companion": {

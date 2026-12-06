@@ -10,7 +10,6 @@ import type { Loader } from "@/types/Loader";
 export type NewInstancePreset = {
   loader: Loader;
   minecraft: string;
-  sodiumIris?: boolean;
 };
 
 export type NewInstanceRequest = {

@@ -614,7 +614,7 @@ export function LogsPanel({
                   <DropdownMenuTrigger asChild>
                     <Button
                       size="icon-sm"
-                      variant="ghost"
+                      variant="outline"
                       className="size-8 shrink-0"
                       aria-label={t("logs.more")}
                     >

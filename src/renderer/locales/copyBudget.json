@@ -252,7 +252,7 @@
     "multiSentence": 0
   },
   "instanceSettings": {
-    "chars": 439,
+    "chars": 453,
     "explanatory": 4,
     "long": 0,
     "multiSentence": 0
@@ -372,7 +372,7 @@
     "multiSentence": 0
   },
   "modManager": {
-    "chars": 8578,
+    "chars": 8708,
     "explanatory": 28,
     "long": 0,
     "multiSentence": 0
@@ -432,7 +432,7 @@
     "multiSentence": 0
   },
   "optifine": {
-    "chars": 1980,
+    "chars": 1764,
     "explanatory": 0,
     "long": 1,
     "multiSentence": 1
@@ -708,7 +708,7 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 169794,
+    "chars": 169722,
     "explanatory": 686,
     "long": 21,
     "multiSentence": 55

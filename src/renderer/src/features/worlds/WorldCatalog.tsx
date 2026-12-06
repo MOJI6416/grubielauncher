@@ -154,7 +154,7 @@ export function WorldCatalog({
 
         <Hint content={t("common.close")}>
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon-sm"
             className="shrink-0 text-muted-foreground"
             aria-label={t("common.close")}
