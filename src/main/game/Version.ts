@@ -97,6 +97,7 @@ import { runLaunchHook, type LaunchHookContext } from "../utilities/launchHooks"
 import { childProcessEnv } from "../utilities/childEnv";
 import { sessionNickname } from "@/shared/sessionNickname";
 import { instanceJavaMajor, mcVersionToJavaMajor } from "@/shared/javaVersions";
+import { archiveWorldStatsSafely } from "../utilities/worlds";
 import { filterRunArguments } from "@/shared/runArguments";
 import {
   assertTrustedDownloadUrl,
@@ -2676,6 +2677,8 @@ export class Version {
     if (!(await fs.pathExists(this.versionPath))) {
       return { deleted: true, trashed: false };
     }
+
+    await archiveWorldStatsSafely(this.versionPath);
 
     const trashed = await shell
       .trashItem(this.versionPath)

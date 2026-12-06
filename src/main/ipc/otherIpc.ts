@@ -23,6 +23,7 @@ import { UI_SCALES, type UiScaleState } from '@/shared/uiScale'
 import { BIG_MODE_FLAG, type LauncherRuntime } from '@/types/LauncherRuntime'
 import { getPortableRoot } from '../utilities/portable'
 import { getLauncherPaths } from '../utilities/other'
+import { archiveWorldStatsSafely } from '../utilities/worlds'
 import { GAME_TEXTURE_ENTRY, GameTextures, readGameTextures } from '../utilities/gameTextures'
 import { getConnectivityPlan, runConnectivityTests } from '../utilities/connectivityTest'
 import { ConnectivityCheckPlanEntry, ConnectivityCheckResult } from '@/types/Connectivity'
@@ -415,6 +416,7 @@ export function registerOtherIpc() {
 
   handleSafe<boolean, [string]>('shell:trashItem', false, async (_, p: string) => {
     assertWritablePath(p, 'shell:trashItem')
+    await archiveWorldStatsSafely(p)
     try {
       await shell.trashItem(p)
     } catch {

@@ -11,6 +11,7 @@ import type {
 
 } from "@/types/Storage";
 import { getLauncherPaths } from "./other";
+import { archiveWorldStatsSafely } from "./worlds";
 import {
   CONTENT_STORE_DIR,
   collectStoreGarbage,
@@ -565,6 +566,7 @@ export async function cleanupStorage(
 
     for (const entry of entries) {
       try {
+        await archiveWorldStatsSafely(entry.path);
         await shell.trashItem(entry.path);
       } catch {
         kept.push(entry.name);

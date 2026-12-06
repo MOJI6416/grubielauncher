@@ -25,6 +25,12 @@ import { patchNbtString, readNbtString } from "./nbtPatch";
 import { WORLD_SOURCE_FILE, parseWorldSource } from "@/shared/worldSource";
 import { randomUUID } from "crypto";
 import { loadServerSnapshots } from "./serverStats";
+import {
+  ArchivedWorldStats,
+  normalizePlayerUuid,
+  readAchievementArchive,
+  recordArchivedWorlds,
+} from "./achievementArchive";
 import { COMPANION_STATS_DIR } from "@/shared/companion";
 import path from "path";
 import fs from "fs-extra";
@@ -609,6 +615,15 @@ export async function loadGlobalAchievementStats(
     }
   }
 
+  const archive = await readAchievementArchive();
+  if (archive.unreadable) partial = true;
+  const ownUuids = new Set(accountUUIDs.map(normalizePlayerUuid));
+  for (const entry of archive.worlds) {
+    if (!ownUuids.has(entry.uuid) || worldKeys.has(entry.key)) continue;
+    stats = addAchievementStats(stats, entry.stats);
+    if (WORLD_KEY_PATTERN.test(entry.key)) worldKeys.add(entry.key);
+  }
+
   const servers = await loadServerSnapshots(
     path.join(getLauncherPaths().launcher, COMPANION_STATS_DIR),
     accountUUIDs,
@@ -623,6 +638,133 @@ export async function loadGlobalAchievementStats(
     partial: partial || servers.partial,
     servers: servers.snapshots.length,
   };
+}
+
+const PARKED_WORLD_PATTERN = /\.\d{13}\.deleting$/;
+const PLAYER_STATS_FILE_PATTERN = /^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}\.json$/i;
+
+async function listChildDirs(dir: string): Promise<string[]> {
+  const entries = await fs
+    .readdir(dir, { withFileTypes: true })
+    .catch(() => [] as fs.Dirent[]);
+  return entries
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => path.join(dir, entry.name));
+}
+
+async function instanceWorldPaths(versionPath: string): Promise<string[]> {
+  const saved = await listChildDirs(path.join(versionPath, "saves"));
+  const parked = (await listChildDirs(versionPath)).filter((dir) =>
+    PARKED_WORLD_PATTERN.test(path.basename(dir)),
+  );
+  return [...saved, ...parked];
+}
+
+async function countedWorldsUnder(
+  target: string,
+): Promise<{ instance: string; worlds: string[] }> {
+  const versionsPath = path.resolve(getLauncherPaths().minecraft, "versions");
+  const resolved = path.resolve(target);
+  const relative = path.relative(versionsPath, resolved);
+  const none = { instance: "", worlds: [] };
+  if (!relative || relative.startsWith("..") || path.isAbsolute(relative)) {
+    return none;
+  }
+
+  const parts = relative.split(path.sep);
+  const instance = parts[0];
+  const versionPath = path.join(versionsPath, instance);
+
+  if (parts.length === 1) {
+    return { instance, worlds: await instanceWorldPaths(versionPath) };
+  }
+  if (parts.length === 2 && parts[1] === "saves") {
+    return { instance, worlds: await listChildDirs(resolved) };
+  }
+  if (parts.length === 2 && PARKED_WORLD_PATTERN.test(parts[1])) {
+    return { instance, worlds: [resolved] };
+  }
+  if (parts.length === 3 && parts[1] === "saves") {
+    return { instance, worlds: [resolved] };
+  }
+  return none;
+}
+
+async function playerStatsFiles(
+  worldPath: string,
+): Promise<Map<string, StatsFileRef>> {
+  const freshest = new Map<string, StatsFileRef>();
+
+  for (const dir of [
+    path.join(worldPath, "players", "stats"),
+    path.join(worldPath, "stats"),
+  ]) {
+    const names = await fs.readdir(dir).catch(() => [] as string[]);
+    for (const name of names) {
+      if (!PLAYER_STATS_FILE_PATTERN.test(name)) continue;
+      const file = path.join(dir, name);
+      const info = await fs.stat(file).catch(() => null);
+      if (!info?.isFile()) continue;
+
+      const uuid = normalizePlayerUuid(name.slice(0, -".json".length));
+      const known = freshest.get(uuid);
+      if (!known || info.mtimeMs > known.mtimeMs) {
+        freshest.set(uuid, {
+          path: file,
+          mtimeMs: info.mtimeMs,
+          size: info.size,
+        });
+      }
+    }
+  }
+
+  return freshest;
+}
+
+function worldDisplayFolder(worldPath: string): string {
+  return path.basename(worldPath).replace(PARKED_WORLD_PATTERN, "");
+}
+
+export async function archiveWorldStatsBeforeRemoval(
+  target: string,
+): Promise<number> {
+  const { instance, worlds } = await countedWorldsUnder(target);
+  const records: ArchivedWorldStats[] = [];
+  const archivedAt = Date.now();
+
+  for (const worldPath of worlds) {
+    const files = await playerStatsFiles(worldPath);
+    if (files.size === 0) continue;
+
+    const key =
+      (await ensureWorldKey(worldPath)) ?? `path:${path.resolve(worldPath)}`;
+
+    for (const [uuid, file] of files) {
+      try {
+        const data: IWorldStatistics = await fs.readJSON(file.path);
+        if (!data?.stats) continue;
+        records.push({
+          key,
+          uuid,
+          instance,
+          world: worldDisplayFolder(worldPath),
+          archivedAt,
+          stats: reduceStatsToAchievementStats(data),
+        });
+      } catch {}
+    }
+  }
+
+  if (records.length > 0) await recordArchivedWorlds(records);
+  return records.length;
+}
+
+export async function archiveWorldStatsSafely(target: string): Promise<void> {
+  try {
+    await archiveWorldStatsBeforeRemoval(target);
+  } catch (error) {
+    console.error(`[achievements] could not keep the stats of ${target}`, error);
+  }
 }
 
 function sanitizeWorldFolderName(name: string) {
