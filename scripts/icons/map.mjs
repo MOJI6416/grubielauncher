@@ -171,6 +171,7 @@ export const ICON_MAP = {
   Link2: "link-02",
   List: "list",
   ListChecks: "list-checks",
+  ListTodo: "list-todo",
   ListFilter: "filter-horizontal",
   ListPlus: "list-plus",
   ListRestart: "list-restart",
