@@ -1,6 +1,8 @@
 import {
+  useEffect,
   useRef,
   useState,
+  type PointerEvent,
   type ReactElement,
   type ReactNode,
   type SyntheticEvent,
@@ -78,20 +80,47 @@ function HintTooltip({
 }: HintProps) {
   const [open, setOpen] = useState(false);
   const readable = useRef(false);
+  const timer = useRef<number | undefined>(undefined);
+  const canDisable = "disabled" in children.props;
+  const disabled = Boolean(children.props.disabled);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const measureTarget = (target: Element | null) => {
+    readable.current = target instanceof HTMLElement && !hasClippedText(target);
+    if (readable.current) setOpen(false);
+  };
 
   const measure = (event: SyntheticEvent<HTMLElement>) => {
-    readable.current = !hasClippedText(event.currentTarget);
-    if (readable.current) setOpen(false);
+    measureTarget(event.currentTarget);
   };
 
   const changeOpen = (next: boolean) => {
     setOpen(next && !(truncatedOnly && readable.current));
   };
 
-  const trigger = children.props.disabled ? (
-    <span className={cn("inline-grid", wrapperClassName)}>{children}</span>
-  ) : (
-    children
+  const openDisabled = (event: PointerEvent<HTMLSpanElement>) => {
+    if (truncatedOnly) measureTarget(event.currentTarget.firstElementChild);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(
+      () => changeOpen(true),
+      HINT_DELAY[variant],
+    );
+  };
+
+  const closeDisabled = () => {
+    window.clearTimeout(timer.current);
+    setOpen(false);
+  };
+
+  const trigger = (
+    <TooltipTrigger
+      asChild
+      onPointerEnter={truncatedOnly ? measure : undefined}
+      onFocus={truncatedOnly ? measure : undefined}
+    >
+      {children}
+    </TooltipTrigger>
   );
 
   return (
@@ -100,13 +129,19 @@ function HintTooltip({
       open={open}
       onOpenChange={changeOpen}
     >
-      <TooltipTrigger
-        asChild
-        onPointerEnter={truncatedOnly ? measure : undefined}
-        onFocus={truncatedOnly ? measure : undefined}
-      >
-        {trigger}
-      </TooltipTrigger>
+      {canDisable ? (
+        <span
+          className={
+            disabled ? cn("inline-grid", wrapperClassName) : "contents"
+          }
+          onPointerEnter={disabled ? openDisabled : undefined}
+          onPointerLeave={disabled ? closeDisabled : undefined}
+        >
+          {trigger}
+        </span>
+      ) : (
+        trigger
+      )}
       <TooltipContent
         side={side}
         align={align}
