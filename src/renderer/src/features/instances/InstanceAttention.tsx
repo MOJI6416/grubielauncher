@@ -33,7 +33,7 @@ function Row({
   detailTone,
   children,
 }: {
-  tone: "warning" | "destructive";
+  tone: "warning" | "destructive" | "success";
   title: string;
   detail?: string;
   detailTone?: "warning" | "muted";
@@ -45,7 +45,11 @@ function Row({
         aria-hidden
         className={cn(
           "size-2 shrink-0 rounded-full",
-          tone === "warning" ? "bg-warning" : "bg-destructive",
+          tone === "warning"
+            ? "bg-warning"
+            : tone === "success"
+              ? "bg-success"
+              : "bg-destructive",
         )}
       />
       <span className="flex min-w-0 flex-1 flex-col">
@@ -238,7 +242,7 @@ export function InstanceAttention({
             return (
               <Row
                 key={kind}
-                tone="warning"
+                tone="success"
                 title={t("versions.overview.modUpdates", {
                   count: handlers.modUpdates,
                 })}

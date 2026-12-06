@@ -255,7 +255,7 @@ export function ContentStatusBar({
             </StatusLine>
           ) : bar === "updates" ? (
             <StatusLine
-              icon={<CircleArrowUp className="text-warning" />}
+              icon={<CircleArrowUp className="text-success" />}
               text={t("modManager.availableUpdates", { count: updatableCount })}
             >
               {!libraryFacets.includes("update") && (

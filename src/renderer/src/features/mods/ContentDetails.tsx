@@ -299,7 +299,7 @@ export function ContentDetails({
                 value: latestLabel ? (
                   <span className="flex min-w-0 items-center justify-end gap-1">
                     <span className="truncate">{versionLabel}</span>
-                    <span className="shrink-0 text-warning">→ {latestLabel}</span>
+                    <span className="shrink-0 text-success">→ {latestLabel}</span>
                   </span>
                 ) : (
                   versionLabel
