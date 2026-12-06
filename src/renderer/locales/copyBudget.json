@@ -492,8 +492,8 @@
     "multiSentence": 0
   },
   "seasonal": {
-    "chars": 268,
-    "explanatory": 3,
+    "chars": 138,
+    "explanatory": 0,
     "long": 0,
     "multiSentence": 0
   },
@@ -600,8 +600,8 @@
     "multiSentence": 0
   },
   "theme": {
-    "chars": 3546,
-    "explanatory": 15,
+    "chars": 3504,
+    "explanatory": 14,
     "long": 0,
     "multiSentence": 0
   },
@@ -708,8 +708,8 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 168995,
-    "explanatory": 686,
+    "chars": 168823,
+    "explanatory": 682,
     "long": 4,
     "multiSentence": 52
   }

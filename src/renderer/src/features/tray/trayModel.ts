@@ -34,6 +34,7 @@ export function buildTrayModel({
   lang,
   accent,
   themeId,
+  accentOverride = "",
   installing = false,
   instances,
   running,
@@ -48,6 +49,7 @@ export function buildTrayModel({
   lang: string;
   accent: string;
   themeId: string;
+  accentOverride?: string;
   installing?: boolean;
   instances: TrayInstanceSource[];
   running: string[];
@@ -95,6 +97,7 @@ export function buildTrayModel({
     lang,
     accent,
     themeId,
+    accentOverride,
     installing,
     closeToTray,
     askOnClose,

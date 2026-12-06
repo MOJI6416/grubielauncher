@@ -196,6 +196,7 @@ export function TrayHost() {
         lang: i18n.language,
         accent: settings.accent,
         themeId: settings.themeId,
+        accentOverride: settings.accentOverride,
         installing: isInstallActive,
         instances: sources.map((source) => ({
           ...source,
@@ -220,6 +221,7 @@ export function TrayHost() {
       labels,
       session,
       settings.accent,
+      settings.accentOverride,
       settings.themeId,
       isInstallActive,
       settings.closeToTray,

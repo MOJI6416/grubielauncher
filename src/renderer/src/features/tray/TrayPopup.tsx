@@ -144,7 +144,7 @@ export function TrayPopup() {
 
   useEffect(() => {
     void applyWindowAppearance();
-  }, [model?.accent, model?.themeId, shownCount]);
+  }, [model?.accent, model?.accentOverride, model?.themeId, shownCount]);
 
   useEffect(() => {
     if (model?.lang) void changeAppLanguage(model.lang);

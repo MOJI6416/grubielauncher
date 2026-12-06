@@ -36,6 +36,7 @@ export interface TrayModel {
   lang: string;
   accent: string;
   themeId: string;
+  accentOverride: string;
   installing: boolean;
   closeToTray: boolean;
   askOnClose: boolean;

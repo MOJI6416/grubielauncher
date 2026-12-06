@@ -30,6 +30,7 @@ function model(overrides: Partial<TrayModel> = {}): TrayModel {
     lang: "ru",
     accent: "violet",
     themeId: "grubie",
+    accentOverride: "",
     installing: false,
     closeToTray: true,
     askOnClose: false,

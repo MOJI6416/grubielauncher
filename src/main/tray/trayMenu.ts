@@ -185,6 +185,7 @@ export function sanitizeTrayModel(value: unknown): TrayModel | null {
     lang: text(raw.lang, 10),
     accent: text(raw.accent, 20),
     themeId: text(raw.themeId, 64),
+    accentOverride: text(raw.accentOverride, 64),
     installing: raw.installing === true,
     closeToTray: raw.closeToTray === true,
     askOnClose: raw.askOnClose === true,
