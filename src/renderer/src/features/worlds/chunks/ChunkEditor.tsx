@@ -785,6 +785,27 @@ export function ChunkEditor({
                 onResize={handleResize}
               />
 
+              {((hovered && hoveredBlock) ||
+                (satellite && surfaces.pending > 0)) && (
+                <div className="pointer-events-none absolute bottom-2 left-2 flex h-7 items-center gap-3 rounded-lg bg-surface-2 px-2.5 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+                  {satellite && surfaces.pending > 0 && (
+                    <span className="flex items-center gap-1">
+                      <Loader2 className="size-3.5 animate-spin" />
+                      {t("worldChunks.rendering", { count: surfaces.pending })}
+                    </span>
+                  )}
+                  {hovered && hoveredBlock && (
+                    <span>
+                      {t("worldChunks.hover", {
+                        x: hovered.x,
+                        z: hovered.z,
+                        block: hoveredBlock,
+                      })}
+                    </span>
+                  )}
+                </div>
+              )}
+
               <div className="absolute right-2 bottom-2 flex flex-col gap-0.5 rounded-lg bg-surface-2 p-0.5">
                 <Hint content={t("worldChunks.tools.zoomIn")} side="left">
                   <Button
@@ -855,28 +876,11 @@ export function ChunkEditor({
                 ))}
               </div>
 
-              <span className="ml-auto flex items-center gap-3 tabular-nums">
-                {satellite && surfaces.pending > 0 && (
-                  <span className="flex items-center gap-1">
-                    <Loader2 className="size-3.5 animate-spin" />
-                    {t("worldChunks.rendering", { count: surfaces.pending })}
-                  </span>
-                )}
-                {totals.problems > 0 && (
-                  <span className="text-destructive">
-                    {t("worldChunks.problemsCount", { count: totals.problems })}
-                  </span>
-                )}
-                {hovered && hoveredBlock && (
-                  <span>
-                    {t("worldChunks.hover", {
-                      x: hovered.x,
-                      z: hovered.z,
-                      block: hoveredBlock,
-                    })}
-                  </span>
-                )}
-              </span>
+              {totals.problems > 0 && (
+                <span className="ml-auto text-destructive tabular-nums">
+                  {t("worldChunks.problemsCount", { count: totals.problems })}
+                </span>
+              )}
             </div>
           </div>
           <aside className="surface-lit min-h-0 overflow-y-auto rounded-xl bg-surface-2">

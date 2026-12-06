@@ -114,7 +114,7 @@ export function WorldOverviewTab({
         </Alert>
       )}
 
-      <KeyValue items={items} className="max-w-xl" />
+      <KeyValue items={items} />
     </div>
   );
 }

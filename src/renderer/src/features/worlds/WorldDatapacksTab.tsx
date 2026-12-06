@@ -332,9 +332,9 @@ export function WorldDatapacksTab({
 
         <Hint content={t("worlds.openDatapacksFolder")}>
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon-sm"
-            className="ml-auto shrink-0 text-muted-foreground"
+            className="ml-auto shrink-0"
             aria-label={t("worlds.openDatapacksFolder")}
             onClick={() => void openFolder()}
           >
