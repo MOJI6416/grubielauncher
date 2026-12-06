@@ -2563,6 +2563,7 @@
       "title": "Details",
       "modpack": "Modpack",
       "java": "Java",
+      "memory": "Speicher",
       "diskUsage": "Speicherplatz",
       "javaNotInstalled": "Java {{major}} ist noch nicht heruntergeladen – der Launcher lädt es beim Start herunter.",
       "javaProblem": {

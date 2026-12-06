@@ -2563,6 +2563,7 @@
       "title": "Details",
       "modpack": "Modpack",
       "java": "Java",
+      "memory": "Memory",
       "diskUsage": "On disk",
       "javaNotInstalled": "Java {{major}} is not downloaded yet — the launcher downloads it on launch.",
       "javaProblem": {

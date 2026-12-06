@@ -2582,6 +2582,7 @@
       "title": "Відомості",
       "modpack": "Модпак",
       "java": "Java",
+      "memory": "Памʼять",
       "diskUsage": "На диску",
       "javaNotInstalled": "Java {{major}} ще не завантажено — лаунчер завантажить її під час запуску.",
       "javaProblem": {

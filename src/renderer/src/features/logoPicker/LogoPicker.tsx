@@ -19,6 +19,8 @@ export function LogoPicker({
   onApply,
   onPickFile,
   onRemove,
+  open: openProp,
+  onOpenChange,
 }: {
   children: ReactNode;
   outputSize?: number;
@@ -26,8 +28,15 @@ export function LogoPicker({
   onApply: (blob: Blob) => void;
   onPickFile: () => void;
   onRemove?: () => void;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [ownOpen, setOwnOpen] = useState(false);
+  const open = openProp ?? ownOpen;
+  const setOpen = (next: boolean) => {
+    setOwnOpen(next);
+    onOpenChange?.(next);
+  };
   const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(

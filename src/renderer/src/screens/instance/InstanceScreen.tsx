@@ -1,10 +1,18 @@
-import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { translationPanelRequestAtom } from "@renderer/features/instances/translationActivity";
 import { useTranslation } from "react-i18next";
 import {
   CircleCheck,
   Ellipsis,
+  ImagePlus,
   Link,
   Loader2,
   Pencil,
@@ -49,6 +57,8 @@ import { openPortDialog } from "@renderer/features/port/portStore";
 import { InstanceOverviewTab } from "@renderer/features/instances/InstanceOverviewTab";
 import {
   buildInstanceActions,
+  OVERVIEW_TILE_IDS,
+  pickActions,
   type InstanceAction,
 } from "@renderer/features/instances/instanceActions";
 import { TagsDialog } from "@renderer/features/instances/TagsDialog";
@@ -65,7 +75,10 @@ import {
 import { CompanionModRow } from "@renderer/features/companion/CompanionModRow";
 import { instanceRequiredJava } from "@renderer/features/java/javaChoices";
 import { InstanceStatisticsPanel } from "@renderer/features/instances/InstanceStatisticsPanel";
-import { InstanceHeader } from "@renderer/features/instances/InstanceHeader";
+import {
+  InstanceHeader,
+  RENAME_INPUT_ID,
+} from "@renderer/features/instances/InstanceHeader";
 import { InstanceAttention } from "@renderer/features/instances/InstanceAttention";
 import { attentionKinds } from "@renderer/features/instances/attentionKinds";
 import { useModUpdateCount } from "@renderer/features/instances/useModUpdateCount";
@@ -165,6 +178,8 @@ export function InstanceScreen({
   const [isOptiFinePanelOpen, setIsOptiFinePanelOpen] = useState(false);
   const [isTranslationPanelOpen, setIsTranslationPanelOpen] = useState(false);
   const [isTagsOpen, setIsTagsOpen] = useState(false);
+  const [isLogoPickerOpen, setIsLogoPickerOpen] = useState(false);
+  const menuFollowUp = useRef<"rename" | "logo" | null>(null);
   const [translationPanelRequest, setTranslationPanelRequest] = useAtom(
     translationPanelRequestAtom,
   );
@@ -344,6 +359,7 @@ export function InstanceScreen({
   );
   const activeTab = resolveActiveTab(tabs, routeTab ?? defaultTab);
   const shownTabs = visibleTabs(tabs, layout, activeTab);
+  const compactHeader = share.isShareModal || activeTab !== "overview";
 
   const saveBlockedReason = !changes.hasChanges
     ? t("versions.saveBlocked.noChanges")
@@ -441,16 +457,32 @@ export function InstanceScreen({
     draft.setEditName(true);
   };
 
-  const menuGroups: InstanceAction[][] = [
-    [
-      {
-        id: "rename",
-        label: t("common.rename"),
-        icon: Pencil,
-        disabled: !canRename || isLoading,
-        onSelect: startRename,
+  const identityActions: InstanceAction[] = [
+    {
+      id: "rename",
+      label: t("common.rename"),
+      icon: Pencil,
+      disabled: !canRename || isLoading,
+      onSelect: () => {
+        menuFollowUp.current = "rename";
+        startRename();
       },
-    ],
+    },
+  ];
+  if (flags.canEditLogo) {
+    identityActions.push({
+      id: "logo",
+      label: t("versions.changeLogo"),
+      icon: ImagePlus,
+      disabled: isLoading,
+      onSelect: () => {
+        menuFollowUp.current = "logo";
+      },
+    });
+  }
+
+  const menuGroups: InstanceAction[][] = [
+    identityActions,
     ...actionGroups
       .map((group) =>
         group.filter(
@@ -479,7 +511,7 @@ export function InstanceScreen({
     <Hint content={hint}>
       <Button
         type="button"
-        size="lg"
+        size={compactHeader ? "default" : "lg"}
         variant="outline"
         disabled={disabled}
         onClick={() => {
@@ -545,7 +577,7 @@ export function InstanceScreen({
           <DropdownMenuTrigger asChild>
             <Button
               type="button"
-              size="icon-lg"
+              size={compactHeader ? "icon" : "icon-lg"}
               variant="outline"
               aria-label={t("common.more")}
             >
@@ -556,7 +588,17 @@ export function InstanceScreen({
         <DropdownMenuContent
           align="end"
           className="min-w-60"
-          onCloseAutoFocus={(event) => event.preventDefault()}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            const followUp = menuFollowUp.current;
+            menuFollowUp.current = null;
+            if (followUp === "rename") {
+              document.getElementById(RENAME_INPUT_ID)?.focus();
+            } else if (followUp === "logo") {
+              countFeature("manage.logoPicker");
+              setIsLogoPickerOpen(true);
+            }
+          }}
         >
           {menuGroups.map((group, index) => (
             <div key={group[0]?.id ?? index}>
@@ -588,8 +630,8 @@ export function InstanceScreen({
         >
           <Button
             type="button"
-            size="lg"
-            className="min-w-32"
+            size={compactHeader ? "default" : "lg"}
+            className={compactHeader ? "min-w-28" : "min-w-32"}
             disabled={
               !account || isInstallActive || isLaunching || content.isApplying
             }
@@ -685,6 +727,9 @@ export function InstanceScreen({
     onOpenModpack: () => setActiveTab("modpack"),
   });
   const isArgumentsView = routeTab === "arguments" && activeTab === "settings";
+  const argumentCount =
+    parseArgs(draft.runArguments.jvm).length +
+    parseArgs(draft.runArguments.game).length;
 
   return (
     <>
@@ -692,6 +737,7 @@ export function InstanceScreen({
         {version && (
           <InstanceHeader
             instance={version}
+            compact={compactHeader}
             rename={{
               value: draft.name,
               editing: draft.editName,
@@ -722,6 +768,8 @@ export function InstanceScreen({
                 draft.setImage("");
                 draft.setIsLogoChanged(true);
               },
+              pickerOpen: isLogoPickerOpen,
+              onPickerOpenChange: setIsLogoPickerOpen,
             }}
             modsCount={countContent(content.mods)}
             memoryMb={resolved.xmx}
@@ -1010,10 +1058,7 @@ export function InstanceScreen({
                 />
               }
               facts={facts}
-              argumentCount={
-                parseArgs(draft.runArguments.jvm).length +
-                parseArgs(draft.runArguments.game).length
-              }
+              argumentCount={argumentCount}
               onOpenArguments={() => setActiveTab("arguments")}
             />
           ) : activeTab === "servers" && version ? (
@@ -1064,6 +1109,13 @@ export function InstanceScreen({
               instance={version}
               runGame={runGame}
               hasStatistics={tabs.some((tab) => tab.id === "statistics")}
+              actions={pickActions(actionGroups, OVERVIEW_TILE_IDS)}
+              facts={{
+                memoryMb: resolved.xmx,
+                argumentCount,
+                loaderUpdate: isModded ? loaderUpdate : undefined,
+                onOpenLoader: openLoaderPanel,
+              }}
               attention={attentionPanel}
               channel={channelCard}
               updateDetails={
