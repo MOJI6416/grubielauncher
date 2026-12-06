@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ProjectType, Provider, type ILocalProject } from "@/types/ModManager";
 import {
+  changedFileNames,
   diffContent,
   invertContent,
   isEmptyDiff,
@@ -41,6 +42,30 @@ function mod(
     },
   } as ILocalProject;
 }
+
+describe("changedFileNames", () => {
+  it("names only the files a commit adds or changes", () => {
+    const a = mod("a");
+    const b = mod("b");
+    const c = mod("c");
+    const b2 = mod("b", { version: "2" });
+
+    const names = changedFileNames(diffContent([a, b, c], [a, b2, mod("d")]));
+
+    expect(names.sort()).toEqual(["b-2.jar", "d-1.jar"]);
+  });
+
+  it("names a file whose only change is being turned off", () => {
+    const a = mod("a");
+    const off = mod("a", { disabled: true });
+
+    expect(changedFileNames(diffContent([a], [off]))).toEqual(["a-1.jar"]);
+  });
+
+  it("names nothing for a commit that only removes content", () => {
+    expect(changedFileNames(diffContent([mod("a"), mod("b")], [mod("a")]))).toEqual([]);
+  });
+});
 
 describe("diffContent", () => {
   it("tells added, removed and changed items apart", () => {

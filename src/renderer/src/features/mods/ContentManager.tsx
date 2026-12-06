@@ -28,7 +28,6 @@ import {
 } from "@/types/ModManager";
 import { IVersion } from "@/types/IVersion";
 import { Loader } from "@/types/Loader";
-import { DownloaderInfo } from "@/types/Downloader";
 import {
   accountAtom,
   internetAtom,
@@ -493,7 +492,7 @@ export function ContentManager({
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [isDropActive, setIsDropActive] = useState(false);
   const [blockedMods, setBlockedMods] = useState<IBlockedMod[]>([]);
-  const [downloadInfo, setDownloadInfo] = useState<DownloaderInfo | null>(null);
+  const [downloadPercent, setDownloadPercent] = useState(0);
   const [modpackStage, setModpackStage] = useState<
     "download" | "extract" | null
   >(null);
@@ -548,9 +547,12 @@ export function ContentManager({
   }, [rawQuery]);
 
   useEffect(() => {
-    const unsubscribe = api.events.onDownloaderInfo(setDownloadInfo);
-    return () => unsubscribe();
-  }, []);
+    if (modpackStage !== "download") return;
+    setDownloadPercent(0);
+    return api.events.onDownloaderInfo((info) =>
+      setDownloadPercent(info?.progressPercent ?? 0),
+    );
+  }, [modpackStage]);
 
   useEffect(() => {
     if (!instancePath) return;
@@ -3471,9 +3473,9 @@ export function ContentManager({
       return { label: t("modManager.extracting"), percent: extractPercent };
     return {
       label: t("downloadProgress.title"),
-      percent: downloadInfo?.progressPercent ?? 0,
+      percent: downloadPercent,
     };
-  }, [downloadInfo, extractPercent, modpackStage, t]);
+  }, [downloadPercent, extractPercent, modpackStage, t]);
 
   const isEmptyLibrary =
     scope === "library" &&

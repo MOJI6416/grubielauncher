@@ -40,7 +40,7 @@ import axios from "axios";
 import pLimit from "p-limit";
 import { ModManager } from "../services/ModManager";
 import { app } from "electron";
-import { createHash, randomUUID } from "crypto";
+import { createHash } from "crypto";
 import { pathToFileURL } from "url";
 import { parseCurseForgeLoaderId } from "@/shared/loaderVersions";
 import type { LoaderRequirementSyntax } from "@/shared/loaderCompat";
@@ -865,15 +865,6 @@ function parseModsTomlText(content: string): any {
   }
 }
 
-async function parseModsToml(filePath: string): Promise<any> {
-  try {
-    const fileContent = await fs.readFile(filePath, "utf-8");
-    return parseModsTomlText(fileContent);
-  } catch {
-    return null;
-  }
-}
-
 export type ModEnvironment = "client" | "server" | "both";
 
 function forgeTomlEnvironment(parsed: any): ModEnvironment | null {
@@ -1108,7 +1099,6 @@ export async function getModDescriptor(
 }
 
 async function readModDescriptor(jarPath: string): Promise<ModDescriptor> {
-  let tempPath = "";
   const descriptor: ModDescriptor = {
     environment: null,
     modId: null,
@@ -1118,97 +1108,91 @@ async function readModDescriptor(jarPath: string): Promise<ModDescriptor> {
   };
 
   try {
-    tempPath = path.join(
-      getLauncherPaths().cache,
-      "mod-env",
-      `${Date.now()}-${randomUUID()}`,
-    );
-    await fs.mkdir(tempPath, { recursive: true });
+    const { readEntryData, withArchive } = await import("./archiver");
 
-    for (const manifest of ["fabric.mod.json", "quilt.mod.json"]) {
-            const { extractFileFromArchive } = await import("./archiver");
-            const extractedPath = await extractFileFromArchive(
-        jarPath,
-        manifest,
-        tempPath,
-      );
-      if (!extractedPath) continue;
+    return await withArchive(jarPath, async (archive) => {
+      const read = async (name: string) => {
+        const entry = archive.getEntry(name);
+        return entry ? (await readEntryData(entry)).toString("utf-8") : null;
+      };
 
-      const data = await fs
-        .readJSON(path.join(extractedPath, manifest))
-        .catch(() => null);
-      if (!data) continue;
+      for (const manifest of ["fabric.mod.json", "quilt.mod.json"]) {
+        const text = await read(manifest);
+        if (text === null) continue;
 
-      if (manifest === "fabric.mod.json") {
-        const env = data.environment;
-        descriptor.environment =
-          env === "client" ? "client" : env === "server" ? "server" : "both";
-        if (typeof data.id === "string") descriptor.modId = data.id;
-        descriptor.hardDeps = fabricDepIds(data.depends);
-        if (typeof data.name === "string") descriptor.name = data.name;
-        descriptor.loaderRequirements = fabricLoaderRequirements(data.depends);
-      } else {
-        const quilt = data.quilt_loader;
-        const env =
-          quilt?.minecraft?.environment ?? data.minecraft?.environment;
-        descriptor.environment =
-          env === "client"
-            ? "client"
-            : env === "server" || env === "dedicated_server"
-              ? "server"
-              : "both";
-        if (typeof quilt?.id === "string") descriptor.modId = quilt.id;
-        descriptor.hardDeps = quiltDepIds(quilt?.depends);
-        if (typeof quilt?.metadata?.name === "string") {
-          descriptor.name = quilt.metadata.name;
+        const data = parseJsonText(text);
+        if (!data) continue;
+
+        if (manifest === "fabric.mod.json") {
+          const env = data.environment;
+          descriptor.environment =
+            env === "client" ? "client" : env === "server" ? "server" : "both";
+          if (typeof data.id === "string") descriptor.modId = data.id;
+          descriptor.hardDeps = fabricDepIds(data.depends);
+          if (typeof data.name === "string") descriptor.name = data.name;
+          descriptor.loaderRequirements = fabricLoaderRequirements(data.depends);
+        } else {
+          const quilt = data.quilt_loader;
+          const env =
+            quilt?.minecraft?.environment ?? data.minecraft?.environment;
+          descriptor.environment =
+            env === "client"
+              ? "client"
+              : env === "server" || env === "dedicated_server"
+                ? "server"
+                : "both";
+          if (typeof quilt?.id === "string") descriptor.modId = quilt.id;
+          descriptor.hardDeps = quiltDepIds(quilt?.depends);
+          if (typeof quilt?.metadata?.name === "string") {
+            descriptor.name = quilt.metadata.name;
+          }
+          descriptor.loaderRequirements = quiltLoaderRequirements(
+            quilt?.depends,
+          );
         }
-        descriptor.loaderRequirements = quiltLoaderRequirements(quilt?.depends);
+
+        return descriptor;
+      }
+
+      for (const manifest of [
+        "META-INF/neoforge.mods.toml",
+        "META-INF/mods.toml",
+      ]) {
+        const text = await read(manifest);
+        if (text === null) continue;
+
+        const parsed = parseModsTomlText(text);
+        if (!parsed) continue;
+
+        descriptor.environment = forgeTomlEnvironment(parsed);
+        if (Array.isArray(parsed.mods) && parsed.mods[0]?.modId) {
+          descriptor.modId = String(parsed.mods[0].modId);
+        }
+        descriptor.hardDeps = forgeDepIds(parsed.dependencies);
+        if (
+          Array.isArray(parsed.mods) &&
+          typeof parsed.mods[0]?.displayName === "string"
+        ) {
+          descriptor.name = parsed.mods[0].displayName;
+        }
+        descriptor.loaderRequirements = forgeLoaderRequirements(
+          parsed.dependencies,
+        );
+        return descriptor;
       }
 
       return descriptor;
-    }
-
-    for (const manifest of [
-      "META-INF/neoforge.mods.toml",
-      "META-INF/mods.toml",
-    ]) {
-            const { extractFileFromArchive } = await import("./archiver");
-            const extractedPath = await extractFileFromArchive(
-        jarPath,
-        manifest,
-        tempPath,
-      );
-      if (!extractedPath) continue;
-
-      const parsed = await parseModsToml(
-        path.join(extractedPath, path.basename(manifest)),
-      );
-      if (!parsed) continue;
-
-      descriptor.environment = forgeTomlEnvironment(parsed);
-      if (Array.isArray(parsed.mods) && parsed.mods[0]?.modId) {
-        descriptor.modId = String(parsed.mods[0].modId);
-      }
-      descriptor.hardDeps = forgeDepIds(parsed.dependencies);
-      if (
-        Array.isArray(parsed.mods) &&
-        typeof parsed.mods[0]?.displayName === "string"
-      ) {
-        descriptor.name = parsed.mods[0].displayName;
-      }
-      descriptor.loaderRequirements = forgeLoaderRequirements(
-        parsed.dependencies,
-      );
-      return descriptor;
-    }
-
-    return descriptor;
+    });
   } catch {
     return descriptor;
-  } finally {
-    if (tempPath && (await fs.pathExists(tempPath))) {
-      await fs.remove(tempPath).catch(() => {});
-    }
+  }
+}
+
+function parseJsonText(text: string): any {
+  try {
+    return JSON.parse(text.replace(/^\uFEFF/, ""));
+  } catch {
+    return null;
   }
 }
 
