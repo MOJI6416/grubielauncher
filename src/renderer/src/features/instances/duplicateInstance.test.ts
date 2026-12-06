@@ -34,7 +34,7 @@ vi.mock("@renderer/classes/Version", () => ({
       this.version = conf;
       this.versionPath = `C:\\versions\\${String(conf.name)}`;
     }
-    async init() {}
+    init = () => Promise.resolve();
     async save() {
       saved.push({ ...this.version });
     }

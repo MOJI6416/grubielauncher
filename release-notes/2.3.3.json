@@ -1,0 +1,204 @@
+{
+  "version": "2.3.3",
+  "isMilestone": true,
+  "links": [
+    null,
+    "catalog",
+    "instance/overview",
+    "accounts",
+    "profile/achievements",
+    "setting:dataLocation",
+    "settings/appearance",
+    "instance/content",
+    "setting:seasonalDecor"
+  ],
+  "en": {
+    "subtitle": "A new look for the whole launcher, plus sign-in through authlib-injector servers, moving progress between accounts and better themes.",
+    "highlights": [
+      "Improved the whole interface: new icons, glass menus and dialogs, shorter texts, and Settings in 7 sections with icons instead of 13.",
+      "Added Catalog to the sidebar. The sidebar changes width when you drag its edge and folds to icons when you drag it far left, and search now sits in the middle of the top bar.",
+      "Improved the instance screen and New instance: a compact header and all tabs in one row, and New instance has a tab for each source, a version grid and a summary.",
+      "Added sign-in through authlib-injector servers such as Blessing Skin sites: enter the address or drag its button in, and pick a player if the account has several.",
+      "Added Move progress in Profile → Achievements: achievements and play time come over from your other account in this launcher.",
+      "Added a quick drive choice for the data folder: the launcher lists other drives with their free space and suggests one with room for instances, Java and worlds.",
+      "Improved themes: a Tooltips colour in the editor, an “As in theme” accent, and a readability check that also covers the picture and marks cards that are hard to read.",
+      "Improved the Content tab: updates are green with the old and new version, mods have a right-click menu, All in the catalog adds Fabric mods, and only what changed is downloaded.",
+      "Improved the New Year decorations: from December 20, pixel snow falls behind the interface, and a snow drift with a fir tree appears in the sidebar."
+    ],
+    "fixes": [
+      "Deleting a world or an instance no longer erases its progress in Achievements.",
+      "A publication update now shows how many mods changed since last time instead of the whole list, and includes an edited description.",
+      "Culprit search shows the right number of runs left and how many suspects remain.",
+      "An installed mod opened from the catalog now shows which mods need it.",
+      "Search in Settings now finds the Graphics card setting."
+    ]
+  },
+  "ru": {
+    "subtitle": "Новый облик всего лаунчера, вход через серверы authlib-injector, перенос прогресса между аккаунтами и доработанные темы.",
+    "highlights": [
+      "Улучшен весь интерфейс: новые иконки, стеклянные меню и окна, короче тексты, а в настройках 7 разделов с иконками вместо 13.",
+      "Добавлен «Каталог» в боковую панель. Панель меняет ширину, если тянуть её край, и сворачивается до иконок, если утянуть его влево, а поиск теперь по центру верхней полосы.",
+      "Улучшены экран сборки и «Новая сборка»: компактная шапка и все вкладки в один ряд, а в «Новой сборке» — вкладка для каждого источника, сетка версий и сводка.",
+      "Добавлен вход через серверы authlib-injector, например сайты на Blessing Skin: введите адрес или перетащите его кнопку, а если игроков несколько, выберите нужного.",
+      "Добавлена кнопка «Перенести прогресс» в «Профиль → Достижения»: достижения и время игры переходят с другого вашего аккаунта в этом лаунчере.",
+      "Добавлен быстрый выбор диска для папки данных: лаунчер показывает другие диски со свободным местом и подсказывает, где хватит места для сборок, Java и миров.",
+      "Улучшены темы: цвет «Подсказки» в редакторе, акцент «Как в теме», а проверка читаемости учитывает картинку и отмечает карточки, которые плохо читаются.",
+      "Улучшена вкладка «Контент»: обновления зелёные, со старой и новой версией, у модов есть меню по правому клику, «Все» в каталоге добавляет моды Fabric, а скачивается только изменённое.",
+      "Улучшено новогоднее оформление: с 20 декабря за интерфейсом идёт пиксельный снег, а в боковой панели появляются сугроб и ёлка."
+    ],
+    "fixes": [
+      "Удаление мира или сборки больше не стирает их прогресс в «Достижениях».",
+      "Обновление публикации показывает, сколько модов изменилось с прошлого раза, а не весь список, и включает изменённое описание.",
+      "«Поиск виновника» показывает верное число оставшихся запусков и сколько подозреваемых ещё осталось.",
+      "Установленный мод, открытый из каталога, теперь показывает, каким модам он нужен.",
+      "Поиск в настройках находит настройку «Видеокарта»."
+    ]
+  },
+  "uk": {
+    "subtitle": "Новий вигляд усього лаунчера, вхід через сервери authlib-injector, перенесення прогресу між акаунтами й доопрацьовані теми.",
+    "highlights": [
+      "Покращено весь інтерфейс: нові іконки, скляні меню й вікна, коротші тексти, а в налаштуваннях 7 розділів з іконками замість 13.",
+      "Додано «Каталог» у бічну панель. Панель змінює ширину, якщо тягнути її край, і згортається до іконок, якщо відтягнути його вліво, а пошук тепер посередині верхньої смуги.",
+      "Покращено екран збірки й «Нову збірку»: компактна шапка й усі вкладки в один ряд, а в «Новій збірці» — вкладка для кожного джерела, сітка версій і зведення.",
+      "Додано вхід через сервери authlib-injector, наприклад сайти на Blessing Skin: введіть адресу або перетягніть його кнопку, а якщо гравців кілька, виберіть потрібного.",
+      "Додано кнопку «Перенести прогрес» у «Профіль → Досягнення»: досягнення й час гри переходять з іншого вашого акаунта в цьому лаунчері.",
+      "Додано швидкий вибір диска для папки даних: лаунчер показує інші диски з вільним місцем і підказує, де вистачить місця для збірок, Java і світів.",
+      "Покращено теми: колір «Підказки» в редакторі, акцент «Як у темі», а перевірка читабельності враховує картинку й позначає картки, які погано читаються.",
+      "Покращено вкладку «Контент»: оновлення зелені, зі старою й новою версією, у модів є меню за правим кліком, «Усі» в каталозі додає моди Fabric, а завантажується лише змінене.",
+      "Покращено новорічне оформлення: з 20 грудня за інтерфейсом падає піксельний сніг, а в бічній панелі з’являються замет і ялинка."
+    ],
+    "fixes": [
+      "Видалення світу чи збірки більше не стирає їхній прогрес у «Досягненнях».",
+      "Оновлення публікації показує, скільки модів змінилося з минулого разу, а не весь список, і містить змінений опис.",
+      "«Пошук винуватця» показує правильну кількість запусків, що лишилися, і скільки підозрюваних ще залишилося.",
+      "Установлений мод, відкритий з каталогу, тепер показує, яким модам він потрібен.",
+      "Пошук у налаштуваннях знаходить налаштування «Відеокарта»."
+    ]
+  },
+  "de": {
+    "subtitle": "Ein neuer Look für den ganzen Launcher, dazu Anmeldung über authlib-injector-Server, Fortschritt zwischen Konten übertragen und bessere Designs.",
+    "highlights": [
+      "Die ganze Oberfläche ist überarbeitet: neue Symbole, Menüs und Dialoge aus Glas, kürzere Texte und Einstellungen in 7 statt 13 Bereichen mit Symbolen.",
+      "Neu: „Katalog“ in der Seitenleiste. Ihre Breite ändern Sie durch Ziehen am Rand, ganz nach links gezogen klappt sie zu Symbolen ein, und die Suche sitzt jetzt mittig oben.",
+      "Der Instanzbildschirm hat eine kompakte Kopfzeile und alle Tabs in einer Reihe, und „Neue Instanz“ bietet einen Tab pro Quelle, ein Versionsraster und eine Übersicht.",
+      "Neu: Anmeldung über authlib-injector-Server wie Blessing-Skin-Seiten – Adresse eingeben oder ihre Schaltfläche hineinziehen und bei mehreren Spielern einen wählen.",
+      "Neu: „Fortschritt übertragen“ unter Profil → Erfolge – Erfolge und Spielzeit kommen von Ihrem anderen Konto in diesem Launcher herüber.",
+      "Neu: schnelle Laufwerkswahl für den Datenordner – der Launcher zeigt andere Laufwerke mit freiem Speicher und schlägt eines mit Platz für Instanzen, Java und Welten vor.",
+      "Designs bekommen eine Farbe für „Tooltips“ im Editor und den Akzent „Wie im Design“, und die Lesbarkeitsprüfung bezieht das Bild ein und markiert schwer lesbare Karten.",
+      "Der Tab „Inhalt“ zeigt Updates grün mit alter und neuer Version, Mods haben ein Rechtsklickmenü, „Alle“ im Katalog findet auch Fabric-Mods, und nur Geändertes wird geladen.",
+      "Die Neujahrsdekoration ist neu: Ab dem 20. Dezember fällt Pixelschnee hinter der Oberfläche, und in der Seitenleiste stehen eine Schneewehe und eine Tanne."
+    ],
+    "fixes": [
+      "Das Löschen einer Welt oder Instanz entfernt ihren Fortschritt unter „Erfolge“ nicht mehr.",
+      "Ein Update einer Veröffentlichung zeigt jetzt, wie viele Mods sich seit dem letzten Mal geändert haben, statt der ganzen Liste, und übernimmt eine geänderte Beschreibung.",
+      "Die „Verursachersuche“ zeigt die richtige Zahl verbleibender Durchläufe und wie viele Verdächtige noch übrig sind.",
+      "Ein installierter Mod, der aus dem Katalog geöffnet wird, zeigt jetzt, welche Mods ihn brauchen.",
+      "Die Suche in den Einstellungen findet jetzt die Einstellung „Grafikkarte“."
+    ]
+  },
+  "es": {
+    "subtitle": "Un nuevo aspecto para todo el launcher, además de inicio de sesión con servidores authlib-injector, transferencia de progreso entre cuentas y temas mejorados.",
+    "highlights": [
+      "Se mejoró toda la interfaz: íconos nuevos, menús y diálogos de vidrio, textos más cortos y Configuración en 7 secciones con íconos en lugar de 13.",
+      "Se agregó «Catálogo» a la barra lateral. Su ancho cambia al arrastrar el borde, se pliega a íconos si lo arrastra a la izquierda, y la búsqueda ahora está en el centro de la barra superior.",
+      "Se mejoraron la pantalla de la instancia y «Nueva instancia»: encabezado compacto y todas las pestañas en una fila, y en «Nueva instancia», una pestaña por fuente, versiones en cuadrícula y un resumen.",
+      "Se agregó el inicio de sesión con servidores authlib-injector, como sitios con Blessing Skin: escriba la dirección o arrastre su botón y, si hay varios jugadores, elija uno.",
+      "Se agregó «Transferir progreso» en Perfil → Logros: los logros y el tiempo de juego pasan desde su otra cuenta en este launcher.",
+      "Se agregó una elección rápida de unidad para la carpeta de datos: el launcher muestra otras unidades con su espacio libre y sugiere una con lugar para instancias, Java y mundos.",
+      "Se mejoraron los temas: un color para «Sugerencias» en el editor, el acento «Como en el tema» y una revisión de legibilidad que incluye la imagen y marca las tarjetas difíciles de leer.",
+      "Se mejoró la pestaña «Contenido»: actualizaciones en verde con la versión anterior y la nueva, menú de clic derecho en los mods, «Todos» en el catálogo con mods de Fabric y descargas solo de lo que cambió.",
+      "Se mejoró la decoración de Año Nuevo: desde el 20 de diciembre cae nieve pixelada detrás de la interfaz, y en la barra lateral aparecen un montón de nieve y un abeto."
+    ],
+    "fixes": [
+      "Eliminar un mundo o una instancia ya no borra su progreso en «Logros».",
+      "Una actualización de la publicación ahora muestra cuántos mods cambiaron desde la última vez en lugar de toda la lista, e incluye la descripción modificada.",
+      "«Buscar culpable» muestra el número correcto de ejecuciones restantes y cuántos sospechosos quedan.",
+      "Un mod instalado que se abre desde el catálogo ahora muestra qué mods lo necesitan.",
+      "La búsqueda en Configuración ahora encuentra el ajuste «Tarjeta gráfica»."
+    ]
+  },
+  "fr": {
+    "subtitle": "Un nouveau look pour tout le launcher, avec la connexion via des serveurs authlib-injector, le transfert de progression entre comptes et des thèmes améliorés.",
+    "highlights": [
+      "Interface améliorée de bout en bout : nouvelles icônes, menus et boîtes de dialogue en verre, textes plus courts et Paramètres en 7 sections avec icônes au lieu de 13.",
+      "Ajout du « Catalogue » dans la barre latérale. Sa largeur change en faisant glisser son bord, elle se replie en icônes si vous le tirez à gauche, et la recherche est au centre de la barre du haut.",
+      "Écran de l’instance et « Nouvelle instance » améliorés : en-tête compact et tous les onglets sur une ligne, et dans « Nouvelle instance », un onglet par source, une grille de versions et un résumé.",
+      "Ajout de la connexion via des serveurs authlib-injector, comme les sites Blessing Skin : saisissez l’adresse ou glissez son bouton, puis choisissez un joueur s’il y en a plusieurs.",
+      "Ajout de « Transférer la progression » dans Profil → Succès : les succès et le temps de jeu viennent de votre autre compte dans ce launcher.",
+      "Ajout d’un choix rapide du disque pour le dossier de données : le launcher affiche les autres disques avec leur espace libre et en suggère un avec de la place pour instances, Java et mondes.",
+      "Thèmes améliorés : une couleur « Info-bulles » dans l’éditeur, l’accent « Comme dans le thème », et une vérification de lisibilité qui tient compte de l’image et signale les cartes difficiles à lire.",
+      "Onglet « Contenu » amélioré : mises à jour en vert avec l’ancienne et la nouvelle version, menu du clic droit sur les mods, « Tous » ajoute les mods Fabric au catalogue, et seul ce qui change est téléchargé.",
+      "Décorations du Nouvel An améliorées : dès le 20 décembre, une neige en pixels tombe derrière l’interface, et un tas de neige avec un sapin apparaît dans la barre latérale."
+    ],
+    "fixes": [
+      "Supprimer un monde ou une instance n’efface plus sa progression dans « Succès ».",
+      "Une mise à jour de publication indique maintenant combien de mods ont changé depuis la dernière fois au lieu de toute la liste, et inclut la description modifiée.",
+      "La « Recherche du coupable » affiche le bon nombre d’essais restants et combien de suspects restent.",
+      "Un mod installé ouvert depuis le catalogue indique maintenant quels mods en ont besoin.",
+      "La recherche dans les Paramètres trouve maintenant le réglage « Carte graphique »."
+    ]
+  },
+  "pl": {
+    "subtitle": "Nowy wygląd całego launchera, logowanie przez serwery authlib-injector, przenoszenie postępu między kontami i ulepszone motywy.",
+    "highlights": [
+      "Ulepszono cały interfejs: nowe ikony, szklane menu i okna dialogowe, krótsze teksty oraz Ustawienia w 7 sekcjach z ikonami zamiast 13.",
+      "Dodano „Katalog” w panelu bocznym. Jego szerokość zmienia się przeciąganiem krawędzi, przeciągnięty w lewo zwija się do ikon, a wyszukiwarka jest teraz na środku górnego paska.",
+      "Ulepszono ekran instancji i „Nową instancję”: kompaktny nagłówek i wszystkie karty w jednym rzędzie, a w „Nowej instancji” karta dla każdego źródła, siatka wersji i podsumowanie.",
+      "Dodano logowanie przez serwery authlib-injector, np. strony z Blessing Skin: wystarczy wpisać adres lub przeciągnąć jego przycisk, a przy kilku graczach wybrać jednego.",
+      "Dodano „Przenieś postęp” w Profil → Osiągnięcia: osiągnięcia i czas gry przechodzą z innego konta w tym launcherze.",
+      "Dodano szybki wybór dysku dla folderu danych: launcher pokazuje inne dyski z wolnym miejscem i podpowiada, gdzie zmieszczą się instancje, Java i światy.",
+      "Ulepszono motywy: kolor „Podpowiedzi” w edytorze, akcent „Jak w motywie”, a sprawdzanie czytelności obejmuje obraz i oznacza słabo czytelne karty.",
+      "Ulepszono kartę „Zawartość”: aktualizacje są zielone, ze starą i nową wersją, mody mają menu pod prawym przyciskiem, „Wszystkie” w katalogu dodaje mody Fabric, a pobierane jest tylko to, co się zmieniło.",
+      "Ulepszono noworoczne dekoracje: od 20 grudnia za interfejsem pada pikselowy śnieg, a w panelu bocznym pojawiają się zaspa i choinka."
+    ],
+    "fixes": [
+      "Usunięcie świata lub instancji nie kasuje już postępu w „Osiągnięciach”.",
+      "Aktualizacja publikacji pokazuje, ile modów zmieniło się od ostatniego razu, zamiast całej listy, i zawiera zmieniony opis.",
+      "„Szukanie winowajcy” pokazuje właściwą liczbę pozostałych uruchomień i liczbę pozostałych podejrzanych.",
+      "Zainstalowany mod otwarty z katalogu pokazuje teraz, które mody go potrzebują.",
+      "Wyszukiwanie w Ustawieniach znajduje teraz ustawienie „Karta graficzna”."
+    ]
+  },
+  "pt": {
+    "subtitle": "Um novo visual para todo o launcher, além de login por servidores authlib-injector, transferência de progresso entre contas e temas melhorados.",
+    "highlights": [
+      "Melhorada toda a interface: ícones novos, menus e diálogos de vidro, textos mais curtos e Configurações em 7 seções com ícones em vez de 13.",
+      "Adicionado o “Catálogo” na barra lateral. A largura dela muda ao arrastar a borda, ela recolhe para ícones se arrastada para a esquerda, e a busca agora fica no centro da barra superior.",
+      "Melhoradas a tela da instância e a “Nova instância”: cabeçalho compacto e todas as abas em uma linha, e na “Nova instância”, uma aba por fonte, uma grade de versões e um resumo.",
+      "Adicionado login por servidores authlib-injector, como sites com Blessing Skin: digite o endereço ou arraste o botão dele e, se houver vários jogadores, escolha um.",
+      "Adicionado “Transferir progresso” em Perfil → Conquistas: as conquistas e o tempo de jogo vêm da sua outra conta neste launcher.",
+      "Adicionada a escolha rápida de unidade para a pasta de dados: o launcher mostra outras unidades com o espaço livre e sugere uma com lugar para instâncias, Java e mundos.",
+      "Melhorados os temas: uma cor para “Dicas” no editor, o destaque “Como no tema” e uma verificação de legibilidade que considera a imagem e marca cartões difíceis de ler.",
+      "Melhorada a aba “Conteúdo”: atualizações em verde com a versão antiga e a nova, menu de clique direito nos mods, “Todos” no catálogo inclui mods Fabric, e só o que mudou é baixado.",
+      "Melhorada a decoração de Ano-Novo: a partir de 20 de dezembro, neve pixelada cai atrás da interface, e um monte de neve com um pinheiro aparece na barra lateral."
+    ],
+    "fixes": [
+      "Excluir um mundo ou uma instância não apaga mais o progresso dele em “Conquistas”.",
+      "Uma atualização da publicação agora mostra quantos mods mudaram desde a última vez, em vez da lista inteira, e inclui a descrição alterada.",
+      "A “Busca do culpado” mostra o número certo de execuções restantes e quantos suspeitos ainda sobram.",
+      "Um mod instalado aberto pelo catálogo agora mostra quais mods precisam dele.",
+      "A busca em Configurações agora encontra o ajuste “Placa de vídeo”."
+    ]
+  },
+  "tr": {
+    "subtitle": "Başlatıcının tamamına yeni bir görünüm, authlib-injector sunucularıyla giriş, hesaplar arasında ilerleme aktarımı ve geliştirilmiş temalar.",
+    "highlights": [
+      "Yeni simgeler, cam menü ve pencereler, daha kısa metinler ve 13 yerine simgeli 7 bölümlük Ayarlar ile tüm arayüz geliştirildi.",
+      "Kenar çubuğuna “Katalog” eklendi. Kenar çubuğu kenarından sürüklenerek genişliğini değiştiriyor, sola çekilince simgelere katlanıyor ve arama artık üst çubuğun ortasında.",
+      "Kurulum ekranına kompakt başlık ve tek sıra sekmeler, “Yeni kurulum”a ise her kaynak için bir sekme, sürüm ızgarası ve özet geldi; ikisi de geliştirildi.",
+      "Blessing Skin siteleri gibi authlib-injector sunucularıyla giriş eklendi: adresi girin ya da düğmesini sürükleyin, birden çok oyuncu varsa birini seçin.",
+      "Profil → Başarımlar bölümüne “İlerlemeyi aktar” eklendi: başarımlar ve oyun süresi bu başlatıcıdaki diğer hesabınızdan aktarılıyor.",
+      "Veri klasörü için hızlı sürücü seçimi eklendi: başlatıcı diğer sürücüleri boş alanlarıyla gösteriyor ve kurulumlar, Java ve dünyalar için yeri olan birini öneriyor.",
+      "Düzenleyicideki “İpuçları” rengi, “Temadaki gibi” vurgusu ve resmi de hesaba katıp zor okunan kartları işaretleyen okunabilirlik kontrolüyle temalar geliştirildi.",
+      "“İçerik” sekmesi geliştirildi: güncellemeler eski ve yeni sürümle yeşil, modların sağ tık menüsü var, katalogdaki “Tümü” Fabric modlarını da getiriyor ve yalnızca değişenler indiriliyor.",
+      "Yılbaşı süslemeleri geliştirildi: 20 Aralık’tan itibaren arayüzün arkasında piksel kar yağıyor, kenar çubuğunda bir kar yığını ve bir köknar beliriyor."
+    ],
+    "fixes": [
+      "Bir dünyayı ya da kurulumu silmek artık “Başarımlar”daki ilerlemesini silmiyor.",
+      "Yayın güncellemesi artık tüm liste yerine son seferden bu yana kaç modun değiştiğini gösteriyor ve değişen açıklamayı da içeriyor.",
+      "“Suçlu araması” kalan çalıştırma sayısını ve kaç şüphelinin kaldığını doğru gösteriyor.",
+      "Katalogdan açılan kurulu bir mod artık hangi modların ona ihtiyaç duyduğunu gösteriyor.",
+      "Ayarlar’daki arama artık “Ekran kartı” ayarını buluyor."
+    ]
+  }
+}
