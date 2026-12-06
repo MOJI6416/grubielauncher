@@ -486,7 +486,11 @@ export function ContentToolbar({
               </Button>
             </PopoverTrigger>
           </Hint>
-          <PopoverContent align="end" className="w-72 p-0">
+          <PopoverContent
+            align="end"
+            collisionPadding={8}
+            className="flex max-h-[min(30rem,var(--radix-popover-content-available-height))] w-72 flex-col overflow-hidden p-0"
+          >
             <FilterOptionList
               sections={filterSectionsForScope}
               query={filterQuery}
@@ -561,7 +565,6 @@ export function ContentToolbar({
 
       {!isModpacks && (
         <AskAgentButton
-          variant="ghost"
           className="size-9 shrink-0"
           prompt={t("agent.prompts.mods", {
             loader: loader ?? "",
@@ -576,7 +579,7 @@ export function ContentToolbar({
             <DropdownMenuTrigger asChild>
               <Button
                 size="icon"
-                variant="ghost"
+                variant="outline"
                 className="shrink-0"
                 aria-label={t("common.more")}
               >

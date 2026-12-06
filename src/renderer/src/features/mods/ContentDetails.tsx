@@ -4,14 +4,13 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import {
   AlignLeft,
   ArrowRightLeft,
+  ChevronDown,
   ChevronLeft,
-  ChevronRight,
   CircleAlert,
   CircleArrowUp,
   Ellipsis,
   GitCompareArrows,
   Languages,
-  Link2,
   Loader2,
   Package,
   PackageCheck,
@@ -20,7 +19,6 @@ import {
   X,
 } from "@/components/icons";
 import {
-  DependencyType,
   ILocalProject,
   IProject,
   IProjectAuthor,
@@ -46,6 +44,7 @@ import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import {
   KeyValue,
@@ -53,7 +52,8 @@ import {
 } from "@renderer/components/layout/KeyValue";
 import { formatBytes } from "@renderer/utilities/file";
 import { formatCompactNumber } from "@renderer/utilities/numbers";
-import { ModRelationsView } from "./ModRelationsView";
+import { ModDependencies } from "./ModDependencies";
+import { dependencyRows } from "./dependencyRows";
 import type { ModRelations } from "./modRelations";
 import { ContentEntry } from "./entries";
 import type { ContentOrigin } from "./filters";
@@ -63,7 +63,11 @@ import { ProjectGallery } from "./ProjectGallery";
 import { ProjectIcon } from "./ProjectIcon";
 import { TranslateToggle } from "./TranslateToggle";
 import { useTranslatableText, useVersionChangelog } from "./changelog";
-import { displayTitle, installedVersionLabel } from "./titles";
+import {
+  displayTitle,
+  installedVersionLabel,
+  versionChange,
+} from "./titles";
 import {
   ContentMenuItems,
   type ContentAction,
@@ -71,27 +75,13 @@ import {
 } from "./contentActions";
 
 const VERSION_ROW_HEIGHT = 52;
+const TAB_CLASS =
+  "min-w-0 gap-1 group-data-[variant=line]/tabs-list:flex-initial group-data-[variant=line]/tabs-list:px-2";
 
 function releaseTypeClass(type: VersionReleaseType | undefined): string {
   if (type === "beta") return "text-warning";
   if (type === "alpha") return "text-destructive";
   return "text-muted-foreground";
-}
-
-function dependencyClass(type: DependencyType): string {
-  if (type === DependencyType.REQUIRED) return "text-warning";
-  if (type === DependencyType.EMBEDDED) return "text-success";
-  if (type === DependencyType.INCOMPATIBLE) return "text-destructive";
-  return "text-muted-foreground";
-}
-
-function dependencyLabelKey(type: DependencyType): string {
-  if (type === DependencyType.REQUIRED) return "modManager.dependencyTypes.1";
-  if (type === DependencyType.OPTIONAL) return "modManager.dependencyTypes.2";
-  if (type === DependencyType.EMBEDDED) return "modManager.dependencyTypes.3";
-  if (type === DependencyType.INCOMPATIBLE)
-    return "modManager.dependencyTypes.4";
-  return "modManager.dependencyTypes.0";
 }
 
 export interface DetailProgress {
@@ -207,6 +197,7 @@ export function ContentDetails({
 }) {
   const { t } = useTranslation();
   const [tab, setTab] = useState("about");
+  const [changelogOpen, setChangelogOpen] = useState(false);
 
   const detail = project ?? entry.project;
   const title = displayTitle(detail?.title ?? entry.title);
@@ -224,14 +215,20 @@ export function ContentDetails({
     version: selectedVersion,
   });
   const changelogText = useTranslatableText(changelog.key, changelog.text);
-  const dependencies = selectedVersion?.dependencies ?? [];
-  const resolvedDependencies = useMemo(
-    () => dependencies.filter((dependency) => dependency.project),
-    [dependencies],
+  const dependencyList = useMemo(
+    () =>
+      dependencyRows({
+        declared: selectedVersion?.dependencies ?? [],
+        relations,
+        findInstalled,
+        isInstalled: Boolean(entry.installed),
+      }),
+    [entry.installed, findInstalled, relations, selectedVersion],
   );
 
   useEffect(() => {
     setTab("about");
+    setChangelogOpen(false);
   }, [entry.key]);
 
   useEffect(() => {
@@ -287,9 +284,14 @@ export function ContentDetails({
       installed.version?.id ??
       null)
     : null;
-  const latestLabel = latestVersion
+  const latestRaw = latestVersion
     ? latestVersion.versionNumber || latestVersion.name
     : null;
+  const change =
+    latestRaw && installed
+      ? versionChange(installed, latestRaw, gameVersion)
+      : null;
+  const latestLabel = change?.to ?? latestRaw;
 
   const facts: KeyValueItem[] = isInstalled
     ? [
@@ -298,10 +300,10 @@ export function ContentDetails({
               {
                 id: "version",
                 label: t("modManager.facts.version"),
-                hint: latestLabel ? `${versionLabel} → ${latestLabel}` : versionLabel,
+                hint: latestRaw ? `${versionLabel} → ${latestRaw}` : versionLabel,
                 value: latestLabel ? (
                   <span className="flex min-w-0 items-center justify-end gap-1">
-                    <span className="truncate">{versionLabel}</span>
+                    <span className="truncate">{change?.from ?? versionLabel}</span>
                     <span className="shrink-0 text-success">→ {latestLabel}</span>
                   </span>
                 ) : (
@@ -657,25 +659,25 @@ export function ContentDetails({
               variant="line"
               className="h-9 w-full shrink-0 justify-start gap-0 p-0 px-2"
             >
-              <TabsTrigger value="about">
-                {t("modManager.overviewTab")}
+              <TabsTrigger value="about" className={TAB_CLASS}>
+                <span className="truncate">{t("modManager.overviewTab")}</span>
               </TabsTrigger>
-              <TabsTrigger value="versions">
-                {t("modManager.versionsTab")}
+              <TabsTrigger value="versions" className={TAB_CLASS}>
+                <span className="truncate">{t("modManager.versionsTab")}</span>
                 {versions.length > 0 && (
-                  <span className="ml-1 text-xs text-faint tabular-nums">
+                  <span className="text-xs text-faint tabular-nums">
                     {versions.length}
                   </span>
                 )}
               </TabsTrigger>
               {!isModpacks && (
-                <TabsTrigger value="deps">
-                  {relations
-                    ? t("modManager.relations.tab")
-                    : t("modManager.dependencies")}
-                  {dependencies.length > 0 && (
-                    <span className="ml-1 text-xs text-faint tabular-nums">
-                      {dependencies.length}
+                <TabsTrigger value="deps" className={TAB_CLASS}>
+                  <span className="truncate">
+                    {t("modManager.relations.tab")}
+                  </span>
+                  {dependencyList.length > 0 && (
+                    <span className="text-xs text-faint tabular-nums">
+                      {dependencyList.length}
                     </span>
                   )}
                 </TabsTrigger>
@@ -694,25 +696,38 @@ export function ContentDetails({
 
               {(changelog.status === "ready" ||
                 changelog.status === "loading") && (
-                <section className="flex flex-col gap-1.5">
+                <section className="flex flex-col">
                   <div className="flex min-h-6 items-center gap-1">
-                    <GitCompareArrows className="size-4 shrink-0 text-muted-foreground" />
-                    <Hint
-                      content={`${t("modManager.changelog")}${selectedVersion?.name ? ` · ${selectedVersion.name}` : ""}`}
-                      variant="text"
-                      truncatedOnly
+                    <button
+                      type="button"
+                      aria-expanded={changelogOpen}
+                      onClick={() => setChangelogOpen((open) => !open)}
+                      className="-mx-1 flex min-w-0 flex-1 items-center gap-1 rounded-md px-1 text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
-                      <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
-                        {t("modManager.changelog")}
-                        {selectedVersion?.name ? (
-                          <span className="font-normal text-faint">
-                            {" "}
-                            · {selectedVersion.name}
-                          </span>
-                        ) : null}
-                      </h3>
-                    </Hint>
-                    {changelogText.canTranslate && (
+                      <GitCompareArrows className="size-4 shrink-0 text-muted-foreground" />
+                      <Hint
+                        content={`${t("modManager.changelog")}${selectedVersion?.name ? ` · ${selectedVersion.name}` : ""}`}
+                        variant="text"
+                        truncatedOnly
+                      >
+                        <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
+                          {t("modManager.changelog")}
+                          {selectedVersion?.name ? (
+                            <span className="font-normal text-faint">
+                              {" "}
+                              · {selectedVersion.name}
+                            </span>
+                          ) : null}
+                        </h3>
+                      </Hint>
+                      <ChevronDown
+                        className={cn(
+                          "size-4 shrink-0 text-faint transition-transform duration-(--dur) ease-swift",
+                          changelogOpen && "rotate-180",
+                        )}
+                      />
+                    </button>
+                    {changelogOpen && changelogText.canTranslate && (
                       <TranslateToggle
                         isTranslated={changelogText.isTranslated}
                         isTranslating={changelogText.isTranslating}
@@ -720,22 +735,24 @@ export function ContentDetails({
                       />
                     )}
                   </div>
-                  <div className="max-h-40 overflow-y-auto">
-                    {changelog.status === "loading" ? (
-                      <div aria-hidden className="flex flex-col gap-1.5 py-1">
-                        <Skeleton className="h-2.5 w-11/12 rounded" />
-                        <Skeleton className="h-2.5 w-3/4 rounded" />
-                        <Skeleton className="h-2.5 w-5/6 rounded" />
-                      </div>
-                    ) : (
-                      <ProjectBody
-                        key={`changelog-${changelog.key}-${changelogText.isTranslated}`}
-                        body={changelogText.text}
-                        baseUrl={detail?.url}
-                        onLink={onOpenLink}
-                      />
-                    )}
-                  </div>
+                  <Collapse show={changelogOpen}>
+                    <div className="max-h-40 overflow-y-auto pt-1.5">
+                      {changelog.status === "loading" ? (
+                        <div aria-hidden className="flex flex-col gap-1.5 py-1">
+                          <Skeleton className="h-2.5 w-11/12 rounded" />
+                          <Skeleton className="h-2.5 w-3/4 rounded" />
+                          <Skeleton className="h-2.5 w-5/6 rounded" />
+                        </div>
+                      ) : (
+                        <ProjectBody
+                          key={`changelog-${changelog.key}-${changelogText.isTranslated}`}
+                          body={changelogText.text}
+                          baseUrl={detail?.url}
+                          onLink={onOpenLink}
+                        />
+                      )}
+                    </div>
+                  </Collapse>
                 </section>
               )}
 
@@ -796,109 +813,19 @@ export function ContentDetails({
 
             <TabsContent
               value="deps"
-              className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-3 pb-4"
+              className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pt-3 pb-4"
             >
-              {relations && (
-                <ModRelationsView
-                  relations={relations}
-                  isScanning={relationsScanning}
-                  onOpen={onOpenInstalled}
-                />
-              )}
-
-              {relations && resolvedDependencies.length > 0 && (
-                <div className="flex items-center gap-1">
-                  <Link2 className="size-4 shrink-0 text-muted-foreground" />
-                  <h3 className="text-sm font-semibold text-foreground">
-                    {t("modManager.relations.declared", {
-                      version: selectedVersion?.name ?? "",
-                    })}
-                  </h3>
-                </div>
-              )}
-
-              {depsError && (
-                <div className="flex items-center gap-2 text-body text-muted-foreground">
-                  <CircleAlert className="size-4 shrink-0 text-destructive" />
-                  <span className="min-w-0 flex-1">
-                    {t("modManager.dependenciesFailed")}
-                  </span>
-                  <Button size="xs" variant="outline" onClick={onRetry}>
-                    {t("common.retry")}
-                  </Button>
-                </div>
-              )}
-
-              {resolvedDependencies.length === 0 ? (
-                depsError || relations ? null : (
-                  <p className="py-4 text-center text-body text-muted-foreground">
-                    {t("modManager.noDependencies")}
-                  </p>
-                )
-              ) : (
-                <div className="flex flex-col gap-0.5">
-                  {resolvedDependencies.map((dependency, index) => {
-                    const depProject = dependency.project;
-                    if (!depProject) return null;
-
-                    const depInstalled = findInstalled(depProject);
-                    const canOpen =
-                      dependency.relationType !== DependencyType.EMBEDDED;
-                    const row = (
-                      <>
-                        <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-3 text-faint">
-                          <ProjectIcon src={depProject.iconUrl} size={32} />
-                        </div>
-                        <div className="flex min-w-0 flex-1 flex-col">
-                          <Hint
-                            content={depProject.title}
-                            variant="text"
-                            truncatedOnly
-                          >
-                            <span className="truncate text-body text-foreground">
-                              {displayTitle(depProject.title)}
-                            </span>
-                          </Hint>
-                          <span className="flex items-center gap-1.5 text-xs">
-                            <span
-                              className={dependencyClass(dependency.relationType)}
-                            >
-                              {t(dependencyLabelKey(dependency.relationType))}
-                            </span>
-                            {depInstalled && (
-                              <span className="text-success">
-                                · {t("modManager.installed")}
-                              </span>
-                            )}
-                          </span>
-                        </div>
-                        {canOpen && (
-                          <ChevronRight className="size-4 shrink-0 text-faint" />
-                        )}
-                      </>
-                    );
-
-                    return canOpen ? (
-                      <button
-                        key={`${depProject.id}-${index}`}
-                        type="button"
-                        disabled={isBusy}
-                        className="flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-left transition-colors hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-60"
-                        onClick={() => onOpenDependency(depProject)}
-                      >
-                        {row}
-                      </button>
-                    ) : (
-                      <div
-                        key={`${depProject.id}-${index}`}
-                        className="flex min-w-0 items-center gap-2.5 px-1.5 py-1.5"
-                      >
-                        {row}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
+              <ModDependencies
+                rows={dependencyList}
+                isScanning={relationsScanning}
+                error={depsError}
+                disabled={isBusy}
+                onRetry={onRetry}
+                onOpen={(row) => {
+                  if (row.installed && onOpenInstalled) onOpenInstalled(row.installed);
+                  else if (row.project) onOpenDependency(row.project);
+                }}
+              />
             </TabsContent>
           </Tabs>
         </>

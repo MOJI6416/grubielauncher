@@ -155,6 +155,7 @@ import {
 import { TrashEntry, listTrash, trashFolder, trashPaths } from "./trash";
 import { useDetailPanelWidth } from "./detailWidth";
 import { installQueue } from "@renderer/features/install/installQueue";
+import { installingVersionAtom } from "@renderer/features/install/installUi";
 import { ROW_HEIGHT, type ContentRowActions } from "./ContentRow";
 import {
   type ContentActionContext,
@@ -716,6 +717,9 @@ export function ContentManager({
   );
 
   const instanceConf = isSelectedInstance ? selectedVersion : undefined;
+  const installingVersion = useAtomValue(installingVersionAtom);
+  const isInstalling =
+    Boolean(instanceConf) && installingVersion === instanceConf?.version.name;
   const [instanceChannel, setInstanceChannel] = useState<UpdateChannel | null>(
     () => instanceConf?.version.updateChannel ?? null,
   );
@@ -3729,6 +3733,7 @@ export function ContentManager({
           installProject={installProject}
           instancePath={instancePath}
           isBusy={isBusy}
+          isInstalling={isInstalling}
           lockedHint={lockedHint}
           detailLockedHint={
             detailEntry ? lockedHintFor(detailEntry.projectType) : undefined
