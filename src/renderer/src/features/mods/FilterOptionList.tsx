@@ -119,7 +119,7 @@ export function FilterOptionList({
 
   return (
     <>
-      <div className="border-b border-border p-1.5">
+      <div className="shrink-0 border-b border-border p-1.5">
         <Input
           value={query}
           className="h-8"
@@ -134,7 +134,7 @@ export function FilterOptionList({
       </div>
       <div
         ref={listRef}
-        className="max-h-[min(30rem,calc(100vh-14rem))] overflow-y-auto p-1.5"
+        className="min-h-0 flex-1 overflow-y-auto p-1.5"
       >
         {isLoading ? (
           <ListSkeleton
