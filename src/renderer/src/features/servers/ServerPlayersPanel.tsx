@@ -4,7 +4,6 @@ import {
   Ban,
   Plus,
   RefreshCw,
-  Search,
   ShieldCheck,
   ShieldOff,
   Undo2,
@@ -45,6 +44,7 @@ import {
   ruleLabel,
 } from "./serverAdminModel";
 import { countFeature } from "@renderer/features/usage/usage";
+import { SearchField } from "@renderer/components/SearchField";
 
 type PlayersTab = "online" | "operators" | "bans";
 
@@ -474,16 +474,14 @@ export function ServerPlayersPanel({
               {t("serverAdmin.rules.title")}
             </span>
             {snapshot.gamerulesLoaded && snapshot.gamerules.length > 8 && (
-              <span className="relative flex items-center">
-                <Search className="pointer-events-none absolute left-2 size-3 text-faint" />
-                <Input
-                  value={ruleQuery}
-                  onChange={(event) => setRuleQuery(event.target.value)}
-                  placeholder={t("serverAdmin.rules.search")}
-                  aria-label={t("serverAdmin.rules.search")}
-                  className="h-7 w-36 pl-6 text-xs"
-                />
-              </span>
+              <SearchField
+                size="sm"
+                className="w-36"
+                value={ruleQuery}
+                onValueChange={setRuleQuery}
+                placeholder={t("serverAdmin.rules.search")}
+                aria-label={t("serverAdmin.rules.search")}
+              />
             )}
             {snapshot.mode === "stdin" && (
               <Hint content={t("serverAdmin.rules.reload")}>

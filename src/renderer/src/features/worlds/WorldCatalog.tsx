@@ -5,13 +5,11 @@ import {
   Download,
   ExternalLink,
   Loader2,
-  Search,
   X,
 } from "@/components/icons";
 import { IProject, ProjectType, Provider } from "@/types/ModManager";
 import { Version } from "@renderer/classes/Version";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Empty,
   EmptyDescription,
@@ -36,6 +34,7 @@ import { formatCompactNumber } from "@renderer/utilities/numbers";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { cn } from "@/lib/utils";
 import { WORLD_CATALOG_PROVIDERS } from "./worldCatalogInstall";
+import { SearchField } from "@renderer/components/SearchField";
 
 const api = window.api;
 
@@ -130,19 +129,18 @@ export function WorldCatalog({
           </span>
         )}
 
-        <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
-          <Input
-            autoFocus
-            value={rawQuery}
-            className="h-8 pl-8 text-body"
-            placeholder={t("worldCatalog.search")}
-            onChange={(event) => setRawQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") onClose();
-            }}
-          />
-        </div>
+        <SearchField
+          autoFocus
+          className="flex-1"
+          inputClassName="text-body"
+          value={rawQuery}
+          placeholder={t("worldCatalog.search")}
+          aria-label={t("worldCatalog.search")}
+          onValueChange={setRawQuery}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && !rawQuery) onClose();
+          }}
+        />
 
         <SortMenu
           value={activeSort}

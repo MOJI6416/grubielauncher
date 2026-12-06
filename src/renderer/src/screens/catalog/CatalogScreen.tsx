@@ -6,7 +6,6 @@ import {
   Download,
   Package,
   RefreshCcw,
-  Search,
   SearchX,
 } from "@/components/icons";
 import { PROJECT_TYPE_ICONS } from "@renderer/features/mods/contentManagerParts";
@@ -14,7 +13,6 @@ import { IProject, ProjectType, Provider } from "@/types/ModManager";
 import type { IVersion } from "@/types/IVersion";
 import type { Loader } from "@/types/Loader";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { VirtualizedSelect } from "@/components/ui/virtualized-select";
 import {
   Select,
@@ -53,6 +51,7 @@ import { openCatalogInstall } from "@renderer/features/catalogInstall/catalogIns
 import { useAtomValue } from "jotai";
 import { internetAtom, settingsAtom } from "@renderer/stores/atoms";
 import { countFeature } from "@renderer/features/usage/usage";
+import { SearchField } from "@renderer/components/SearchField";
 
 const api = window.api;
 
@@ -199,16 +198,13 @@ export function CatalogScreen() {
       </Tabs>
 
       <div className="flex shrink-0 items-center gap-2">
-        <div className="relative min-w-40 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
-          <Input
-            value={rawQuery}
-            className="h-8 pl-8"
-            placeholder={t("catalog.searchPlaceholder")}
-            aria-label={t("catalog.searchPlaceholder")}
-            onChange={(event) => setRawQuery(event.target.value)}
-          />
-        </div>
+        <SearchField
+          className="min-w-40 flex-1"
+          value={rawQuery}
+          placeholder={t("catalog.searchPlaceholder")}
+          aria-label={t("catalog.searchPlaceholder")}
+          onValueChange={setRawQuery}
+        />
         <div className="w-40 shrink-0">
           <VirtualizedSelect
             size="sm"

@@ -9,12 +9,10 @@ import {
   Loader2,
   MessageSquare,
   Plus,
-  Search,
   SearchX,
   Settings2,
   TriangleAlert,
   Users,
-  X,
 } from "@/components/icons";
 import { Hint } from "@renderer/components/Hint";
 import { Button } from "@/components/ui/button";
@@ -88,6 +86,7 @@ import {
 import { joinGroupVoice, VoiceJoinButton } from "./VoiceRooms";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { countFeature } from "@renderer/features/usage/usage";
+import { SearchField } from "@renderer/components/SearchField";
 
 const api = window.api;
 const SEARCH_THRESHOLD = 5;
@@ -568,34 +567,14 @@ export function GroupsTab({
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
       {entries.length >= SEARCH_THRESHOLD && (
-        <div className="relative shrink-0">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
-          <Input
-            value={query}
-            placeholder={t("groups.searchPlaceholder")}
-            aria-label={t("groups.searchPlaceholder")}
-            className="h-8 pr-7 pl-8 text-xs"
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape" && query) {
-                event.preventDefault();
-                setQuery("");
-              }
-            }}
-          />
-          {query && (
-            <Hint content={t("common.clearSearch")}>
-              <button
-                type="button"
-                aria-label={t("common.clearSearch")}
-                className="absolute top-1/2 right-1.5 flex size-5 -translate-y-1/2 items-center justify-center rounded text-faint hover:text-foreground"
-                onClick={() => setQuery("")}
-              >
-                <X className="size-3" />
-              </button>
-            </Hint>
-          )}
-        </div>
+        <SearchField
+          className="shrink-0"
+          inputClassName="text-xs"
+          value={query}
+          placeholder={t("groups.searchPlaceholder")}
+          aria-label={t("groups.searchPlaceholder")}
+          onValueChange={setQuery}
+        />
       )}
 
       {isInitialLoading && !hasLoadFailed ? (

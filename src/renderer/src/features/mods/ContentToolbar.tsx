@@ -77,6 +77,10 @@ import type { IFilterGroup } from "@/types/ModManager";
 import type { UpdateCheckResult } from "./useUpdateCheck";
 import { ContentProviderIcon } from "@renderer/components/ContentProviderIcon";
 import { formatNumber } from "@renderer/utilities/numbers";
+import {
+  ClearSearchButton,
+  clearsOnEscape,
+} from "@renderer/components/SearchField";
 
 export interface ContentToolbarProps {
   browseLoader: Loader | undefined;
@@ -441,14 +445,18 @@ export function ContentToolbar({
           aria-label={searchLabel}
           className="h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-faint"
           onChange={(event) => setRawQuery(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && rawQuery) {
-              event.preventDefault();
-              event.stopPropagation();
-              setRawQuery("");
-            }
-          }}
+          onKeyDown={(event) =>
+            clearsOnEscape(event, rawQuery, () => setRawQuery(""))
+          }
         />
+        {rawQuery && (
+          <ClearSearchButton
+            onClear={() => {
+              setRawQuery("");
+              searchRef.current?.focus();
+            }}
+          />
+        )}
         <Popover onOpenChange={(open) => !open && setFilterQuery("")}>
           <Hint
             content={

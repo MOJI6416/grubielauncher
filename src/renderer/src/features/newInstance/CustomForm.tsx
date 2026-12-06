@@ -1,8 +1,7 @@
 import { Dispatch, type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { RotateCw, Search } from "@/components/icons";
+import { RotateCw } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { VirtualizedSelect } from "@/components/ui/virtualized-select";
 import type { Loader } from "@/types/Loader";
@@ -22,6 +21,7 @@ import {
 } from "./versionCatalog";
 import type { NewInstanceAction, NewInstanceState } from "./state";
 import type { VersionCatalogState } from "./useVersionCatalog";
+import { SearchField } from "@renderer/components/SearchField";
 
 const ALL_KINDS: VersionKind[] = ["release", "snapshot", "old"];
 const RELEASES: VersionKind[] = ["release"];
@@ -112,23 +112,14 @@ export function CustomForm({
               {t("newInstance.allVersions")}
             </label>
           )}
-          <div className="relative w-56 shrink-0">
-            <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
-            <Input
-              value={query}
-              aria-label={t("newInstance.findVersion")}
-              placeholder={t("newInstance.findVersion")}
-              className="h-8 pl-8"
-              spellCheck={false}
-              onChange={(event) => setQuery(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Escape" && query) {
-                  event.stopPropagation();
-                  setQuery("");
-                }
-              }}
-            />
-          </div>
+          <SearchField
+            className="w-56 shrink-0"
+            value={query}
+            aria-label={t("newInstance.findVersion")}
+            placeholder={t("newInstance.findVersion")}
+            spellCheck={false}
+            onValueChange={setQuery}
+          />
         </div>
 
         <VersionGrid

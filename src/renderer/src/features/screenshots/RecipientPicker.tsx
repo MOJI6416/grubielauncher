@@ -1,8 +1,7 @@
 import { type ReactNode, useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Search, Users } from "@/components/icons";
-import { Input } from "@/components/ui/input";
+import { Users } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import {
@@ -27,6 +26,7 @@ import {
   type ChatTarget,
   chatTargetKey,
 } from "@renderer/features/friends/chatHandoff";
+import { SearchField } from "@renderer/components/SearchField";
 
 interface Option {
   target: ChatTarget;
@@ -119,15 +119,13 @@ export function RecipientPicker({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2">
-      <div className="relative shrink-0">
-        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
-        <Input
-          value={query}
-          className="h-8 pl-8"
-          placeholder={t("screenshots.send.search")}
-          onChange={(event) => setQuery(event.target.value)}
-        />
-      </div>
+      <SearchField
+        className="shrink-0"
+        value={query}
+        placeholder={t("screenshots.send.search")}
+        aria-label={t("screenshots.send.search")}
+        onValueChange={setQuery}
+      />
 
       <div
         role="radiogroup"

@@ -16,7 +16,6 @@ import {
   FolderOpen,
   Import,
   Loader2,
-  Search,
   Skull,
 } from "@/components/icons";
 import { IWorld } from "@/types/World";
@@ -25,7 +24,6 @@ import { ISchematicFile } from "@/types/Schematic";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { PanelFallback } from "@renderer/components/PanelFallback";
-import { Input } from "@/components/ui/input";
 import {
   ContextMenu,
   ContextMenuContent,
@@ -82,6 +80,7 @@ import { WorldCatalog } from "./WorldCatalog";
 import { installCatalogWorld } from "./worldCatalogInstall";
 import { SchematicsView, useSchematics } from "./SchematicsView";
 import { adoptCatalogWorlds } from "./catalogWorlds";
+import { SearchField } from "@renderer/components/SearchField";
 
 type PanelView = "worlds" | "schematics";
 
@@ -511,15 +510,14 @@ export function Worlds({
         {viewSwitch}
 
         <div className="flex items-center gap-1.5">
-          <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
-            <Input
-              value={query}
-              className="h-8 pl-8 text-body"
-              placeholder={t("worlds.search")}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-          </div>
+          <SearchField
+            className="flex-1"
+            inputClassName="text-body"
+            value={query}
+            placeholder={t("worlds.search")}
+            aria-label={t("worlds.search")}
+            onValueChange={setQuery}
+          />
 
           <SortMenu
             value={sort}

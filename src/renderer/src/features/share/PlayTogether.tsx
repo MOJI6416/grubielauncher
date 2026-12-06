@@ -8,7 +8,6 @@ import {
   EyeOff,
   Loader2,
   Radio,
-  Search,
   Server as ServerIcon,
   Square,
   UserX,
@@ -16,7 +15,6 @@ import {
 } from "@/components/icons";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Hint } from "@renderer/components/Hint";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
@@ -97,6 +95,7 @@ import { ShareStatus } from "./ShareStatus";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 import { countFeature } from "@renderer/features/usage/usage";
+import { SearchField } from "@renderer/components/SearchField";
 
 const api = window.api;
 
@@ -1019,16 +1018,14 @@ export function PlayTogether() {
           title={t("share.panel.invite.title")}
           action={
             friends.length > 6 ? (
-              <span className="relative flex items-center">
-                <Search className="pointer-events-none absolute left-2.5 size-3.5 text-faint" />
-                <Input
-                  value={inviteQuery}
-                  onChange={(event) => setInviteQuery(event.target.value)}
-                  placeholder={t("share.panel.invite.search")}
-                  aria-label={t("share.panel.invite.search")}
-                  className="h-8 w-44 pl-8 text-sm"
-                />
-              </span>
+              <SearchField
+                className="w-44"
+                inputClassName="text-sm"
+                value={inviteQuery}
+                onValueChange={setInviteQuery}
+                placeholder={t("share.panel.invite.search")}
+                aria-label={t("share.panel.invite.search")}
+              />
             ) : (
               <span className="text-xs text-faint tabular-nums">
                 {invitableCount}

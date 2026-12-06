@@ -86,6 +86,10 @@ import {
   useFriendsByServer,
 } from "@renderer/features/friends/ServerFriends";
 import { friendsOn } from "@renderer/features/friends/friendsOnServers";
+import {
+  ClearSearchButton,
+  clearsOnEscape,
+} from "@renderer/components/SearchField";
 
 const api = window.api;
 
@@ -117,6 +121,7 @@ export function ServersPanel({
 
   const [statuses, setStatuses] = useState<Record<string, ServerPingState>>({});
   const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
   const [sort, setSort] = useState<ServerSort>("manual");
   const [selected, setSelected] = useState(0);
   const [mode, setMode] = useState<"details" | "create" | "edit">("details");
@@ -427,22 +432,32 @@ export function ServersPanel({
     <div className="flex h-9 min-w-0 shrink-0 items-center gap-2">
       {viewSwitch}
 
-      <label className="flex h-9 w-full max-w-90 min-w-36 flex-1 items-center gap-2 rounded-lg bg-surface-2 px-3 focus-within:ring-2 focus-within:ring-ring">
+      <label
+        className={cn(
+          "flex h-9 w-full max-w-90 min-w-36 flex-1 items-center gap-2 rounded-lg bg-surface-2 pl-3 focus-within:ring-2 focus-within:ring-ring",
+          query ? "pr-1" : "pr-3",
+        )}
+      >
         <Search className="size-4 shrink-0 text-faint" />
         <input
+          ref={searchRef}
           value={query}
           placeholder={t("common.search")}
           aria-label={t("common.search")}
           className="h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-faint"
           onChange={(event) => setQuery(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && query) {
-              event.preventDefault();
-              event.stopPropagation();
-              setQuery("");
-            }
-          }}
+          onKeyDown={(event) =>
+            clearsOnEscape(event, query, () => setQuery(""))
+          }
         />
+        {query && (
+          <ClearSearchButton
+            onClear={() => {
+              setQuery("");
+              searchRef.current?.focus();
+            }}
+          />
+        )}
       </label>
 
       <SortMenu

@@ -13,7 +13,6 @@ import {
   TextSearch,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
@@ -29,6 +28,7 @@ import { ProjectIcon } from "@renderer/features/mods/ProjectIcon";
 import type { ConfigEntry } from "./configFiles";
 import type { ConfigGroup } from "./modGroups";
 import { FileMatches, LineMatch, MIN_CONTENT_QUERY } from "./contentSearch";
+import { SearchField } from "@renderer/components/SearchField";
 
 export type ConfigSearchMode = "files" | "content";
 
@@ -408,27 +408,18 @@ export function ConfigFileList({
 
   return (
     <div className="flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
-      <div className="relative shrink-0">
-        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
-        <Input
-          value={query}
-          className="h-8 pl-8 text-body"
-          aria-label={t("common.search")}
-          placeholder={
-            searchMode === "content"
-              ? t("configs.contentSearch.placeholder")
-              : t("common.search")
-          }
-          onChange={(event) => onQueryChange(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && query) {
-              event.preventDefault();
-              event.stopPropagation();
-              onQueryChange("");
-            }
-          }}
-        />
-      </div>
+      <SearchField
+        className="shrink-0"
+        inputClassName="text-body"
+        value={query}
+        aria-label={t("common.search")}
+        placeholder={
+          searchMode === "content"
+            ? t("configs.contentSearch.placeholder")
+            : t("common.search")
+        }
+        onValueChange={onQueryChange}
+      />
 
       <div className="flex shrink-0 items-center gap-1">
         <SegmentedControl

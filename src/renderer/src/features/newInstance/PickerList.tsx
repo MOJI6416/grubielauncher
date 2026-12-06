@@ -1,11 +1,12 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { Loader2, Search } from "@/components/icons";
+import { Loader2 } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { Empty, EmptyDescription } from "@/components/ui/empty";
+import { SearchField } from "@renderer/components/SearchField";
 
 export interface PickerItem {
   id: string;
@@ -87,17 +88,16 @@ export function PickerList({
         {isLoading && (
           <Loader2 className="size-3.5 shrink-0 animate-spin text-faint" />
         )}
-        <div className="relative ml-auto min-w-0 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
-          <input
-            value={query}
-            disabled={isDisabled}
-            aria-label={`${label}: ${t("common.search")}`}
-            placeholder={t("common.search")}
-            onChange={(event) => onQueryChange(event.target.value)}
-            className="h-7 w-full min-w-0 rounded-md bg-surface-3 pr-2 pl-8 text-xs text-foreground placeholder:text-faint focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed"
-          />
-        </div>
+        <SearchField
+          size="sm"
+          className="ml-auto flex-1"
+          value={query}
+          disabled={isDisabled}
+          aria-label={`${label}: ${t("common.search")}`}
+          placeholder={t("common.search")}
+          onValueChange={onQueryChange}
+          inputClassName="rounded-md border-transparent bg-surface-3 placeholder:text-faint dark:bg-surface-3"
+        />
       </header>
 
       {filters && (

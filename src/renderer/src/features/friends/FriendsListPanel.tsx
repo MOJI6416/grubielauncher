@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { TFunction } from "i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { SearchX, Search, X } from "@/components/icons";
+import { SearchX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
@@ -11,7 +10,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Hint } from "@renderer/components/Hint";
 import { Panel } from "@renderer/components/layout/Panel";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { SortMenu } from "@renderer/components/SortMenu";
@@ -27,6 +25,7 @@ import {
   type FriendListResult,
   type FriendSort,
 } from "./friendsList";
+import { SearchField } from "@renderer/components/SearchField";
 
 const SECTION_HEIGHT = 28;
 const ROW_HEIGHT = 52;
@@ -187,29 +186,15 @@ export function FriendsListPanel({
       bodyClassName="flex flex-col gap-2 p-2"
     >
       <div className="flex shrink-0 items-center gap-1.5">
-        <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
-          <Input
-            value={query}
-            placeholder={t("friends.searchPlaceholder")}
-            aria-label={t("friends.searchPlaceholder")}
-            className="h-8 pr-7 pl-8 text-sm"
-            onChange={(event) => onQueryChange(event.target.value)}
-            onKeyDown={handleSearchKeyDown}
-          />
-          {query && (
-            <Hint content={t("common.clearSearch")}>
-              <button
-                type="button"
-                aria-label={t("common.clearSearch")}
-                className="absolute top-1/2 right-1.5 flex size-5 -translate-y-1/2 items-center justify-center rounded text-faint hover:text-foreground"
-                onClick={() => onQueryChange("")}
-              >
-                <X className="size-3" />
-              </button>
-            </Hint>
-          )}
-        </div>
+        <SearchField
+          className="flex-1"
+          inputClassName="text-sm"
+          value={query}
+          placeholder={t("friends.searchPlaceholder")}
+          aria-label={t("friends.searchPlaceholder")}
+          onValueChange={onQueryChange}
+          onKeyDown={handleSearchKeyDown}
+        />
       </div>
 
       <div className="flex shrink-0 items-center justify-between gap-1">
