@@ -2006,7 +2006,7 @@ function ChatSurfaceComponent({
                 placeholder={t("friends.chatPlaceholder")}
                 aria-label={t("friends.chatPlaceholder")}
                 className={cn(
-                  "max-h-28 min-h-9 min-w-0 flex-1 resize-none rounded-lg border border-input bg-background px-3 py-2 text-xs leading-5 outline-none [scrollbar-width:none] placeholder:text-faint focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40 [&::-webkit-scrollbar]:hidden",
+                  "max-h-28 min-h-9 min-w-0 flex-1 resize-none rounded-lg border border-input bg-background px-3 py-2 text-xs leading-5 outline-none [scrollbar-width:none] placeholder:text-faint focus-visible:border-ring [&::-webkit-scrollbar]:hidden",
                   messageText.length >= COUNTER_FROM && "pb-5",
                 )}
                 onChange={(event) => onMessageChange(event.target.value)}

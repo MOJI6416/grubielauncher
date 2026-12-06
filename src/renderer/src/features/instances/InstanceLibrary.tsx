@@ -28,7 +28,6 @@ import {
   Rows4,
   PackagePlus,
   Plus,
-  Search,
   SearchX,
   Tag,
   Trash2,
@@ -165,10 +164,7 @@ import { showUndoToast } from "@renderer/utilities/undoToast";
 import { openAddAccount } from "@renderer/features/accounts/addAccountRequest";
 import { PopularModpacks } from "./PopularModpacks";
 import { countFeature } from "@renderer/features/usage/usage";
-import {
-  ClearSearchButton,
-  clearsOnEscape,
-} from "@renderer/components/SearchField";
+import { SearchField } from "@renderer/components/SearchField";
 
 const api = window.api;
 
@@ -625,141 +621,133 @@ export function InstanceLibrary({
         hasInstances && (
           <div className="mb-3 flex shrink-0 flex-col gap-2">
             <div className="flex h-9 min-w-0 items-center gap-2">
-              <label className="flex h-9 w-full max-w-90 min-w-0 items-center gap-2 rounded-lg bg-surface-2 pr-1 pl-3 focus-within:ring-2 focus-within:ring-ring">
-                <Search className="size-4 shrink-0 text-faint" />
-                <input
-                  ref={searchRef}
-                  value={query}
-                  placeholder={t("versions.searchPlaceholder")}
-                  aria-label={t("versions.searchPlaceholder")}
-                  className="h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-faint"
-                  onChange={(event) => setQuery(event.target.value)}
-                  onKeyDown={(event) => {
-                    clearsOnEscape(event, query, () => setQuery(""));
-                    if (event.key !== "ArrowDown") return;
-                    if (focusOption(1)) event.preventDefault();
-                  }}
-                />
-                {query && (
-                  <ClearSearchButton
-                    onClear={() => {
-                      setQuery("");
-                      searchRef.current?.focus();
-                    }}
-                  />
-                )}
-                <DropdownMenu>
-                  <Hint content={t("versions.filters.title")}>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        size="icon-xs"
-                        aria-label={t("versions.filters.title")}
-                        className={cn(
-                          "relative shrink-0",
-                          filterCount > 0 && "text-foreground",
-                        )}
-                      >
-                        <ListFilter />
-                        {filterCount > 0 && (
-                          <span className="absolute -top-0.5 -right-0.5 flex size-3.5 items-center justify-center rounded-full bg-info text-2xs leading-none text-background tabular-nums">
-                            {filterCount}
-                          </span>
-                        )}
-                      </Button>
-                    </DropdownMenuTrigger>
-                  </Hint>
-                  <DropdownMenuContent align="end" className="min-w-56">
-                    {facetCount === 0 && (
-                      <div className="px-2 py-2.5 text-center">
-                        {organizeUnreadable ? (
-                          <p className="flex items-start gap-1.5 text-left text-xs text-warning">
-                            <TriangleAlert className="mt-px size-3.5 shrink-0" />
-                            {t("versions.organizeLoadFailed")}
-                          </p>
-                        ) : (
-                          <>
-                            <p className="text-xs text-muted-foreground">
-                              {t("versions.filters.empty")}
-                            </p>
-                            <p className="mt-1 text-xs text-faint">
-                              {t("versions.filters.emptyHint")}
-                            </p>
-                          </>
-                        )}
-                      </div>
-                    )}
-
-                    {facets.loader.length > 0 && (
-                      <>
-                        <DropdownMenuLabel>
-                          {t("versions.loader")}
-                        </DropdownMenuLabel>
-                        {facets.loader.map((loader) => (
-                          <DropdownMenuCheckboxItem
-                            key={`loader-${loader}`}
-                            checked={filters.loader.includes(loader)}
-                            onSelect={(event) => event.preventDefault()}
-                            onCheckedChange={() => flip("loader", loader)}
-                          >
-                            <LoaderLabel loader={loader} />
-                          </DropdownMenuCheckboxItem>
-                        ))}
-                      </>
-                    )}
-
-                    {facets.state.length > 0 && (
-                      <>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuCheckboxItem
-                          checked={filters.state.includes("behind")}
-                          onSelect={(event) => event.preventDefault()}
-                          onCheckedChange={() => flip("state", "behind")}
+              <SearchField
+                ref={searchRef}
+                size="lg"
+                className="w-full max-w-90"
+                inputClassName="text-body placeholder:text-faint"
+                value={query}
+                onValueChange={setQuery}
+                placeholder={t("versions.searchPlaceholder")}
+                aria-label={t("versions.searchPlaceholder")}
+                onKeyDown={(event) => {
+                  if (event.key !== "ArrowDown") return;
+                  if (focusOption(1)) event.preventDefault();
+                }}
+                trailing={
+                  <DropdownMenu>
+                    <Hint content={t("versions.filters.title")}>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="icon-xs"
+                          aria-label={t("versions.filters.title")}
+                          className={cn(
+                            "relative shrink-0",
+                            filterCount > 0 && "text-foreground",
+                          )}
                         >
-                          <span className="flex items-center gap-2">
-                            <CloudDownload className="size-3.5 text-warning" />
-                            {t("versions.state.needsUpdate")}
-                          </span>
-                        </DropdownMenuCheckboxItem>
-                      </>
-                    )}
+                          <ListFilter />
+                          {filterCount > 0 && (
+                            <span className="absolute -top-0.5 -right-0.5 flex size-3.5 items-center justify-center rounded-full bg-info text-2xs leading-none text-background tabular-nums">
+                              {filterCount}
+                            </span>
+                          )}
+                        </Button>
+                      </DropdownMenuTrigger>
+                    </Hint>
+                    <DropdownMenuContent align="end" className="min-w-56">
+                      {facetCount === 0 && (
+                        <div className="px-2 py-2.5 text-center">
+                          {organizeUnreadable ? (
+                            <p className="flex items-start gap-1.5 text-left text-xs text-warning">
+                              <TriangleAlert className="mt-px size-3.5 shrink-0" />
+                              {t("versions.organizeLoadFailed")}
+                            </p>
+                          ) : (
+                            <>
+                              <p className="text-xs text-muted-foreground">
+                                {t("versions.filters.empty")}
+                              </p>
+                              <p className="mt-1 text-xs text-faint">
+                                {t("versions.filters.emptyHint")}
+                              </p>
+                            </>
+                          )}
+                        </div>
+                      )}
 
-                    {facets.tag.length > 0 && (
-                      <>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuLabel>
-                          {t("versions.tags.manage")}
-                        </DropdownMenuLabel>
-                        {facets.tag.map((tag) => (
+                      {facets.loader.length > 0 && (
+                        <>
+                          <DropdownMenuLabel>
+                            {t("versions.loader")}
+                          </DropdownMenuLabel>
+                          {facets.loader.map((loader) => (
+                            <DropdownMenuCheckboxItem
+                              key={`loader-${loader}`}
+                              checked={filters.loader.includes(loader)}
+                              onSelect={(event) => event.preventDefault()}
+                              onCheckedChange={() => flip("loader", loader)}
+                            >
+                              <LoaderLabel loader={loader} />
+                            </DropdownMenuCheckboxItem>
+                          ))}
+                        </>
+                      )}
+
+                      {facets.state.length > 0 && (
+                        <>
+                          <DropdownMenuSeparator />
                           <DropdownMenuCheckboxItem
-                            key={`tag-${tag}`}
-                            checked={filters.tag.includes(tag)}
+                            checked={filters.state.includes("behind")}
                             onSelect={(event) => event.preventDefault()}
-                            onCheckedChange={() => flip("tag", tag)}
+                            onCheckedChange={() => flip("state", "behind")}
                           >
                             <span className="flex items-center gap-2">
-                              <Tag className="size-3.5 text-faint" />
-                              {tag}
+                              <CloudDownload className="size-3.5 text-warning" />
+                              {t("versions.state.needsUpdate")}
                             </span>
                           </DropdownMenuCheckboxItem>
-                        ))}
-                      </>
-                    )}
+                        </>
+                      )}
 
-                    {filterCount > 0 && (
-                      <>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem
-                          onSelect={() => setFilters(EMPTY_LIBRARY_FILTERS)}
-                        >
-                          <X />
-                          <span>{t("versions.clearFilters")}</span>
-                        </DropdownMenuItem>
-                      </>
-                    )}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </label>
+                      {facets.tag.length > 0 && (
+                        <>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuLabel>
+                            {t("versions.tags.manage")}
+                          </DropdownMenuLabel>
+                          {facets.tag.map((tag) => (
+                            <DropdownMenuCheckboxItem
+                              key={`tag-${tag}`}
+                              checked={filters.tag.includes(tag)}
+                              onSelect={(event) => event.preventDefault()}
+                              onCheckedChange={() => flip("tag", tag)}
+                            >
+                              <span className="flex items-center gap-2">
+                                <Tag className="size-3.5 text-faint" />
+                                {tag}
+                              </span>
+                            </DropdownMenuCheckboxItem>
+                          ))}
+                        </>
+                      )}
+
+                      {filterCount > 0 && (
+                        <>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem
+                            onSelect={() => setFilters(EMPTY_LIBRARY_FILTERS)}
+                          >
+                            <X />
+                            <span>{t("versions.clearFilters")}</span>
+                          </DropdownMenuItem>
+                        </>
+                      )}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                }
+              />
 
               <SortMenu
                 labelled

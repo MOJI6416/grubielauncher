@@ -508,7 +508,7 @@ function ModpackRow({
           <div className="flex shrink-0 items-center gap-1">
             <Hint content={t("ownModpacks.copyLink")}>
               <Button
-                variant="ghost"
+                variant="outline"
                 size="icon-xs"
                 aria-label={t("ownModpacks.copyLink")}
                 onClick={copyLink}

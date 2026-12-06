@@ -47,7 +47,7 @@ export function SortMenu<T extends string>({
         <DropdownMenuTrigger asChild disabled={disabled}>
           {labelled ? (
             <Button
-              variant="ghost"
+              variant="outline"
               aria-label={label}
               className={cn("shrink-0 gap-1.5 text-body", className)}
             >

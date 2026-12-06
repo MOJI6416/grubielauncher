@@ -218,7 +218,7 @@ export function FailuresView({ info }: { info: DownloaderFailuresInfo }) {
       <footer className="flex h-11 shrink-0 items-center gap-1 border-t border-border px-2">
         <Button
           type="button"
-          variant="ghost"
+          variant="outline"
           size="sm"
           onClick={openConnectivityCheck}
         >
@@ -227,7 +227,7 @@ export function FailuresView({ info }: { info: DownloaderFailuresInfo }) {
         </Button>
         <Button
           type="button"
-          variant="ghost"
+          variant="outline"
           size="sm"
           className="ml-auto"
           onClick={() => void copyReport()}

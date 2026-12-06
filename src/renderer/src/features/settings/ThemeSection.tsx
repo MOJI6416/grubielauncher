@@ -327,11 +327,11 @@ export function ThemeSection({
                   <Plus />
                   {t("theme.newTheme")}
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => void importThemeFromFile()}>
+                <Button variant="outline" size="sm" onClick={() => void importThemeFromFile()}>
                   <FolderOpen />
                   {t("theme.transfer.openFile")}
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => setCodeOpen(true)}>
+                <Button variant="outline" size="sm" onClick={() => setCodeOpen(true)}>
                   <ClipboardPaste />
                   {t("theme.transfer.pasteCode")}
                 </Button>

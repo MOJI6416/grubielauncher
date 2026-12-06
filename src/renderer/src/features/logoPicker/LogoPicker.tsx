@@ -65,7 +65,6 @@ export function LogoPicker({
           contentRef.current?.focus();
         }}
         align="start"
-        collisionPadding={12}
         className="w-[372px] p-0"
       >
         <Suspense fallback={<div className="h-[450px]" />}>

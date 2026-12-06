@@ -6587,7 +6587,6 @@
     "source": "Minecraft {{version}} textures",
     "noGame": "No game textures",
     "noGameHint": "Install any Minecraft version and the logos will appear here.",
-    "placeholder": "Hover a picture or roll the dice",
     "random": "Random",
     "randomHint": "Roll the dice: a random picture and background",
     "fromFile": "Your file…",

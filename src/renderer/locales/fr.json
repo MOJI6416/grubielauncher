@@ -6655,7 +6655,6 @@
     "source": "Textures de Minecraft {{version}}",
     "noGame": "Aucune texture du jeu",
     "noGameHint": "Installez n’importe quelle version de Minecraft et les logos apparaîtront ici.",
-    "placeholder": "Survolez une image ou lancez le dé",
     "random": "Au hasard",
     "randomHint": "Lancez le dé : une image et un fond au hasard",
     "fromFile": "Votre fichier…",

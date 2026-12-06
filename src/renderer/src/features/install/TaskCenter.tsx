@@ -1,11 +1,13 @@
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { AlertTriangle, HardDriveDownload, Pause } from "@/components/icons";
+import { ListTodo } from "@/components/icons";
+import { Button } from "@/components/ui/button";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import { clampPercent } from "./progressModel";
 import { TaskCenterPanel } from "./TaskCenterPanel";
@@ -19,7 +21,13 @@ import {
   taskCenterViewAtom,
 } from "./installUi";
 
-function ProgressRing({ percent }: { percent: number | null }) {
+function ProgressRing({
+  percent,
+  isPaused,
+}: {
+  percent: number | null;
+  isPaused: boolean;
+}) {
   const radius = 6;
   const circumference = 2 * Math.PI * radius;
   const dash = percent === null ? circumference * 0.28 : 0;
@@ -27,9 +35,10 @@ function ProgressRing({ percent }: { percent: number | null }) {
   return (
     <svg
       viewBox="0 0 16 16"
-      className={`size-3.5 shrink-0 -rotate-90 ${
-        percent === null ? "animate-spin" : ""
-      }`}
+      className={cn(
+        "size-3 shrink-0 -rotate-90",
+        percent === null && !isPaused && "animate-spin",
+      )}
       aria-hidden
     >
       <circle
@@ -37,17 +46,20 @@ function ProgressRing({ percent }: { percent: number | null }) {
         cy="8"
         r={radius}
         fill="none"
-        strokeWidth="2"
-        className="stroke-muted-foreground/25"
+        strokeWidth="2.5"
+        className="stroke-muted-foreground/30"
       />
       <circle
         cx="8"
         cy="8"
         r={radius}
         fill="none"
-        strokeWidth="2"
+        strokeWidth="2.5"
         strokeLinecap="round"
-        className="stroke-info transition-[stroke-dashoffset] duration-300 ease-swift"
+        className={cn(
+          "transition-[stroke-dashoffset] duration-300 ease-swift",
+          isPaused ? "stroke-warning" : "stroke-info",
+        )}
         strokeDasharray={
           percent === null ? `${dash} ${circumference}` : circumference
         }
@@ -86,51 +98,9 @@ export function TaskCenter() {
       ? `${t("taskCenter.open")}: ${failuresLabel}`
       : t("taskCenter.open");
 
-  const trigger = progress ? (
-    <button
-      type="button"
-      aria-label={triggerLabel}
-      className="flex h-7 min-w-0 max-w-52 items-center gap-2 rounded-lg bg-surface-2 px-2.5 transition-colors hover:bg-surface-3"
-    >
-      {isPaused ? (
-        <Pause className="size-3.5 shrink-0 text-warning" />
-      ) : (
-        <ProgressRing percent={percent} />
-      )}
-      <Hint content={progress.versionName} variant="text" truncatedOnly>
-        <span className="min-w-0 flex-1 truncate text-left text-xs text-muted-foreground">
-          {progress.versionName}
-        </span>
-      </Hint>
-      <span className="shrink-0 text-xs tabular-nums text-faint">
-        {percent === null ? "…" : `${percent}%`}
-      </span>
-      {queued.length > 0 && (
-        <span className="shrink-0 rounded bg-surface-3 px-1 text-2xs tabular-nums text-faint">
-          +{queued.length}
-        </span>
-      )}
-    </button>
-  ) : hasUnseenFailures ? (
-    <button
-      type="button"
-      aria-label={triggerLabel}
-      className="flex h-7 items-center gap-1.5 rounded-lg bg-destructive/15 px-2.5 text-destructive transition-colors hover:bg-destructive/25"
-    >
-      <AlertTriangle className="size-3.5 shrink-0" />
-      <span aria-hidden className="text-xs tabular-nums">
-        {failures?.failedItems ?? 0}
-      </span>
-    </button>
-  ) : (
-    <button
-      type="button"
-      className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-      aria-label={triggerLabel}
-    >
-      <HardDriveDownload className="size-4" />
-    </button>
-  );
+  const taskCount = progress ? queued.length + 1 : 0;
+  const badge =
+    hasUnseenFailures && !progress ? (failures?.failedItems ?? 0) : 0;
 
   return (
     <Popover
@@ -140,15 +110,44 @@ export function TaskCenter() {
         if (next) setView(hasUnseenFailures ? "failures" : "tasks");
       }}
     >
-      <Hint
-        content={hasUnseenFailures && !progress ? failuresLabel : t("taskCenter.open")}
-        side="bottom"
-      >
-        <PopoverTrigger asChild>{trigger}</PopoverTrigger>
+      <Hint content={triggerLabel} side="bottom">
+        <PopoverTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={triggerLabel}
+            className={cn(
+              "relative text-muted-foreground",
+              (progress || badge > 0) && "text-foreground",
+            )}
+          >
+            <ListTodo />
+            {progress && (
+              <span className="absolute right-1 bottom-1 flex rounded-full bg-background p-px">
+                <ProgressRing percent={percent} isPaused={isPaused} />
+              </span>
+            )}
+            {taskCount > 1 && (
+              <span
+                aria-hidden
+                className="absolute -top-0.5 -right-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-info px-0.5 text-2xs leading-none text-background tabular-nums"
+              >
+                {taskCount}
+              </span>
+            )}
+            {badge > 0 && (
+              <span
+                aria-hidden
+                className="absolute -top-0.5 -right-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-destructive px-0.5 text-2xs leading-none text-background tabular-nums"
+              >
+                {badge}
+              </span>
+            )}
+          </Button>
+        </PopoverTrigger>
       </Hint>
       <PopoverContent
         className="w-[27.5rem] p-0"
-        collisionPadding={12}
         onOpenAutoFocus={(event) => event.preventDefault()}
       >
         <TaskCenterPanel />

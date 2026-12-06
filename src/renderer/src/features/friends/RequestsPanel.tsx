@@ -166,7 +166,7 @@ export function GroupInviteRow({
         <Hint content={t("groups.decline")}>
           <Button
             size="icon-sm"
-            variant="ghost"
+            variant="outline"
             className="text-muted-foreground hover:text-destructive"
             disabled={isAnswered}
             aria-label={t("groups.decline")}
@@ -261,7 +261,7 @@ export function RequestRow({
         <Hint content={t("friends.declineRequest")}>
           <Button
             size="icon-sm"
-            variant="ghost"
+            variant="outline"
             className="text-muted-foreground hover:text-destructive"
             disabled={isPending}
             aria-label={t("friends.declineRequest")}

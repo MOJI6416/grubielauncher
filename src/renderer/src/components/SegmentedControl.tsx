@@ -138,6 +138,7 @@ export function SegmentedControl<T extends string>({
             content={option.hint ?? option.label}
             variant={option.hint || !showLabel ? "control" : "text"}
             truncatedOnly={!option.hint && showLabel}
+            wrapperClassName={stretch ? "min-w-0 flex-1" : undefined}
           >
             {button}
           </Hint>

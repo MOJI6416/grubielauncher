@@ -253,7 +253,7 @@ export function NewsScreen() {
               <Hint content={t("app.restoreHiddenAds")}>
                 <Button
                   size="icon"
-                  variant="ghost"
+                  variant="outline"
                   disabled={isLoading}
                   onClick={restoreHiddenSponsoredAds}
                   aria-label={t("app.restoreHiddenAds")}

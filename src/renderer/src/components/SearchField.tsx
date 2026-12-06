@@ -2,6 +2,7 @@ import {
   useRef,
   type ComponentProps,
   type KeyboardEvent,
+  type ReactNode,
   type Ref,
 } from "react";
 import { useTranslation } from "react-i18next";
@@ -10,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 
-type SearchFieldSize = "sm" | "md";
+type SearchFieldSize = "sm" | "md" | "lg";
 
 const SIZES: Record<
   SearchFieldSize,
@@ -28,6 +29,18 @@ const SIZES: Record<
     side: "pr-8",
     clear: "right-1.5 size-6",
   },
+  lg: {
+    input: "h-9 pl-9",
+    icon: "left-3 size-4",
+    side: "pr-9",
+    clear: "right-1.5 size-6",
+  },
+};
+
+const TRAILING = {
+  one: "pr-9",
+  both: "pr-16",
+  clear: "right-8.5 size-6",
 };
 
 export function ClearSearchButton({
@@ -84,6 +97,7 @@ type SearchFieldProps = Omit<
   loading?: boolean;
   clearLabel?: string;
   inputClassName?: string;
+  trailing?: ReactNode;
 };
 
 export function SearchField({
@@ -94,6 +108,7 @@ export function SearchField({
   clearLabel,
   className,
   inputClassName,
+  trailing,
   onKeyDown,
   disabled,
   ref,
@@ -106,6 +121,12 @@ export function SearchField({
   };
   const sizes = SIZES[size];
   const canClear = Boolean(value) && !disabled;
+  const hasSide = canClear || loading;
+  const sidePadding = trailing
+    ? hasSide
+      ? TRAILING.both
+      : TRAILING.one
+    : hasSide && sizes.side;
 
   const clear = () => {
     onValueChange("");
@@ -125,11 +146,7 @@ export function SearchField({
         ref={attachRef}
         value={value}
         disabled={disabled}
-        className={cn(
-          sizes.input,
-          (canClear || loading) && sizes.side,
-          inputClassName,
-        )}
+        className={cn(sizes.input, sidePadding, inputClassName)}
         onChange={(event) => onValueChange(event.target.value)}
         onKeyDown={(event) => {
           onKeyDown?.(event);
@@ -140,7 +157,11 @@ export function SearchField({
         <Loader2
           className={cn(
             "pointer-events-none absolute top-1/2 -translate-y-1/2 animate-spin text-faint",
-            size === "sm" ? "right-2 size-3.5" : "right-2.5 size-4",
+            trailing
+              ? "right-9.5 size-4"
+              : size === "sm"
+                ? "right-2 size-3.5"
+                : "right-2.5 size-4",
           )}
         />
       ) : (
@@ -148,9 +169,17 @@ export function SearchField({
           <ClearSearchButton
             onClear={clear}
             label={clearLabel}
-            className={cn("absolute top-1/2 -translate-y-1/2", sizes.clear)}
+            className={cn(
+              "absolute top-1/2 -translate-y-1/2",
+              trailing ? TRAILING.clear : sizes.clear,
+            )}
           />
         )
+      )}
+      {trailing && (
+        <div className="absolute top-1/2 right-1 flex -translate-y-1/2 items-center">
+          {trailing}
+        </div>
       )}
     </div>
   );

@@ -336,7 +336,7 @@
     "multiSentence": 0
   },
   "logoPicker": {
-    "chars": 1162,
+    "chars": 1124,
     "explanatory": 2,
     "long": 0,
     "multiSentence": 0
@@ -708,7 +708,7 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 169924,
+    "chars": 169886,
     "explanatory": 686,
     "long": 21,
     "multiSentence": 55
