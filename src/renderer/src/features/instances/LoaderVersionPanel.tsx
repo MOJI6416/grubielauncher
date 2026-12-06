@@ -34,17 +34,8 @@ import {
   pickSuggestedLoaderVersion,
   resolveLoaderChangeBlock,
 } from "./loaderUpdate";
-import { Skeleton } from "@/components/ui/skeleton";
+import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { SubViewHeader } from "@renderer/features/settings/SettingsPrimitives";
-
-const REQUIREMENT_SKELETON = [
-  "w-2/5",
-  "w-1/3",
-  "w-1/2",
-  "w-1/4",
-  "w-2/5",
-  "w-1/3",
-];
 
 type LoaderBlockInput = Omit<
   Parameters<typeof resolveLoaderChangeBlock>[0],
@@ -488,15 +479,14 @@ export function LoaderVersionPanel({
 
             <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
               {isScanning && !scan ? (
-                <div aria-hidden className="grid gap-px">
-                  {REQUIREMENT_SKELETON.map((width, index) => (
-                    <div key={index} className="flex h-7 items-center gap-2 px-2">
-                      <Skeleton className="size-3 shrink-0 rounded-full" />
-                      <Skeleton className={cn("h-2.5 rounded", width)} />
-                      <Skeleton className="ml-auto h-2.5 w-14 shrink-0 rounded" />
-                    </div>
-                  ))}
-                </div>
+                <ListSkeleton
+                  rows={6}
+                  lines={1}
+                  meta
+                  rowClassName="h-7 gap-2"
+                  iconClassName="size-3 rounded-full"
+                  className="gap-px"
+                />
               ) : requirementRows.length === 0 ? (
                 <Empty className="h-full gap-2 px-4">
                   <EmptyDescription className="text-xs text-faint">

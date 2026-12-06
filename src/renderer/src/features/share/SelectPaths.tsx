@@ -750,6 +750,7 @@ export function SelectPathsPanel({
                 {!listing ? (
                   <ListSkeleton
                     rows={6}
+                    lines={1}
                     rowClassName="h-8"
                     iconClassName="size-4 rounded"
                   />

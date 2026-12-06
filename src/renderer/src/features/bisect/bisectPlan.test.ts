@@ -236,3 +236,28 @@ describe("contradictions", () => {
     ).toBeNull();
   });
 });
+
+describe("progress", () => {
+  it("narrows the suspects and ends on one confirming run", () => {
+    const candidates = mods(47);
+    const plan = buildBisectPlan({ candidates, kept: [], dependencies: {} });
+    const answers: BisectAnswer[] = [];
+    const steps: Extract<BisectStep, { kind: "test" }>[] = [];
+    for (let run = 0; run < 20; run++) {
+      const step = nextBisectStep(plan, answers);
+      if (step.kind !== "test") break;
+      steps.push(step);
+      answers.push({
+        enabled: step.enabled,
+        problem: step.enabled.includes(candidates[12]),
+      });
+    }
+    const suspects = steps.map((step) => step.suspects);
+    expect(suspects[0]).toBe(47);
+    expect(suspects).toEqual([...suspects].sort((a, b) => b - a));
+    expect(steps[steps.length - 1]).toMatchObject({ runsLeft: 1, suspects: 1 });
+    steps.forEach((step, index) =>
+      expect(step.runsLeft).toBeGreaterThanOrEqual(steps.length - index),
+    );
+  });
+});

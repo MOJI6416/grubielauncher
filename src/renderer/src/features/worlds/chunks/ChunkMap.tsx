@@ -761,6 +761,7 @@ export function ChunkMap({
   return (
     <div
       ref={containerRef}
+      data-solid-glass
       className={cn("relative min-h-0 min-w-0 overflow-hidden", className)}
     >
       <canvas

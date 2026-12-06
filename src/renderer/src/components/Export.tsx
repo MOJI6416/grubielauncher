@@ -583,7 +583,7 @@ export function Export({
       <DialogContent
         framed
         showCloseButton={!isLoading}
-        className="max-h-[min(40rem,calc(100%-2rem))] sm:max-w-md"
+        className="max-h-[min(40rem,calc(100%-2rem))] sm:w-min sm:max-w-lg sm:min-w-md"
         onPointerDownOutside={(event) => {
           if (isLoading) event.preventDefault();
         }}
@@ -630,6 +630,7 @@ export function Export({
               {items === null ? (
                 <ListSkeleton
                   rows={5}
+                  lines={1}
                   rowClassName="h-8"
                   iconClassName="size-4 rounded-[4px]"
                 />

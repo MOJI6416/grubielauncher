@@ -303,7 +303,7 @@
     "stateRunning": "Online",
     "stateStopping": "Stoppt",
     "runError": "Server konnte nicht gesteuert werden",
-    "runErrorJavaUnavailable": "Der Launcher hat keine Java-Laufzeit für diesen Server gefunden. Prüfen Sie Ihre Verbindung und installieren Sie die Serverdateien neu.",
+    "runErrorJavaUnavailable": "Keine Java für diesen Server gefunden. Verbindung prüfen und Serverdateien neu installieren.",
     "runErrorNotManaged": "Dieser Server wurde außerhalb des Launchers gestartet. Beenden Sie seinen Java-Prozess im Task-Manager.",
     "syncFailed": "Dateien konnten nicht auf den Server kopiert werden",
     "syncAfterRestart": "Gilt nach dem Serverneustart",
@@ -316,7 +316,7 @@
     "commandErrorFailed": "Der Launcher konnte den Befehl nicht an den Server senden.",
     "commandErrorEmpty": "Der Befehl ist leer.",
     "repairTitle": "Der Server kann nicht gestartet werden",
-    "repairHint": "Der Launcher lädt Java und den Serverkern erneut herunter und schreibt die Startskripte neu. Welt, Einstellungen und Mods bleiben unberührt.",
+    "repairHint": "Java, Serverkern und Startskripte werden neu geladen. Welt, Einstellungen und Mods bleiben.",
     "repair": "Serverdateien neu installieren",
     "repaired": "Serverdateien neu installiert",
     "repairError": "Serverdateien konnten nicht neu installiert werden",
@@ -343,13 +343,13 @@
     "forceStop": "Erzwingen",
     "forceStopHint": "Serverprozess beenden. Die Welt bleibt dabei womöglich ungespeichert.",
     "foreignTitle": "Dieser Server wurde nicht vom Launcher gestartet",
-    "foreignHint": "Die Serverwelt wird von einem anderen Prozess gehalten: Wahrscheinlich wurde der Launcher neu gestartet, während der Server weiterlief. Beenden Sie diesen Java-Prozess im Task-Manager und prüfen Sie erneut.",
+    "foreignHint": "Ein anderer Java-Prozess hält die Serverwelt. Im Task-Manager beenden und erneut prüfen.",
     "savePartial": "Nicht gespeichert: {{parts}}",
-    "savePartialHint": "Der Rest wurde geschrieben. Stellen Sie sicher, dass der Serverordner verfügbar ist und nicht von einem anderen Programm gesperrt wird, und übernehmen Sie erneut.",
+    "savePartialHint": "Rest gespeichert. Programme schließen, die den Serverordner sperren, und erneut übernehmen.",
     "partProperties": "Servereigenschaften",
     "partRecord": "Servereintrag",
     "settingsUnreadable": "server.properties konnte nicht gelesen werden",
-    "settingsUnreadableHint": "Der Launcher kann die Einstellungsdatei des Servers nicht lesen. Sie ist womöglich von einem anderen Programm gesperrt, oder der Serverordner ist nicht verfügbar.",
+    "settingsUnreadableHint": "Die Einstellungsdatei ist nicht lesbar: ein Programm sperrt sie oder der Ordner fehlt.",
     "closeHint": "Die Welt wird gespeichert, Spieler werden getrennt.",
     "closeStopAndQuit": "Stoppen und schließen",
     "applyAfterRestart": "wirkt nach einem Neustart des Servers",
@@ -1461,7 +1461,7 @@
     "speakingCount_other": "{{count}} sprechen",
     "deviceSwitchFailed": "Gerät konnte nicht gewechselt werden",
     "pttPermission": "Erlauben Sie Grubie Launcher die Bedienungshilfen",
-    "pttPermissionHint": "Aktivieren Sie Grubie Launcher unter Datenschutz & Sicherheit → Bedienungshilfen und legen Sie die Taste neu fest.",
+    "pttPermissionHint": "Aktivieren Sie Grubie Launcher unter „Bedienungshilfen“ in macOS und legen Sie die Taste neu fest.",
     "allSettings": "Alle Spracheinstellungen"
   },
   "groups": {
@@ -2444,8 +2444,8 @@
     "syncInterrupted": "Synchronisierung nicht abgeschlossen",
     "syncInterruptedHint": "Einige Dateien wurden bereits ersetzt, prüfen Sie die Integrität der Instanz.",
     "syncServers": {
-      "hint": "Die Serverliste der Instanz wird durch die des Gastgebers ersetzt. Diese Einträge gehören Ihnen und sind nach der Synchronisierung weg:",
-      "unknownHint": "Die Serverliste der Instanz konnte nicht gelesen werden. Synchronisieren ersetzt servers.dat durch die Liste des Gastgebers, eigene Einträge gehen verloren.",
+      "hint": "Die Serverliste wird durch die des Gastgebers ersetzt. Diese eigenen Einträge gehen verloren:",
+      "unknownHint": "Die Serverliste ist nicht lesbar. Nach dem Synchronisieren bleiben nur die Adressen des Gastgebers.",
       "ask": "Synchronisieren und die Serverliste ersetzen?"
     },
     "synchronize": "Synchronisieren",
@@ -2521,14 +2521,14 @@
     "serverInstall": "Server installieren",
     "serverEmpty": {
       "title": "Diese Instanz hat noch keinen Server",
-      "hint": "Der Launcher installiert einen Server mit derselben Version und denselben Mods, auf dem Sie mit Freunden spielen können. Sie können ihn jederzeit löschen, er kommt in den Papierkorb."
+      "hint": "Ein Server mit gleicher Version und Mods für Freunde. Gelöscht landet er im Papierkorb."
     },
     "serverSetup": {
       "description": "Der Launcher lädt einen Serverkern in den Instanzordner herunter und kopiert den Inhalt der Instanz dorthin.",
       "coreHint": "Der Kern ist das Serverprogramm: Er bestimmt, welche Mods und Plugins der Server ausführen kann.",
       "memoryHint": "Wir empfehlen {{recommended}} MB für diese Instanz. Dieser Rechner hat insgesamt {{total}} MB.",
       "memoryHintShort": "Wir empfehlen {{recommended}} MB für diese Instanz.",
-      "afterInstall": "Nach der Installation erhält die Instanz den Tab „Instanzserver“ – dort starten und konfigurieren Sie den Server.",
+      "afterInstall": "Nach der Installation erscheint der Tab „Instanzserver“: Dort starten und konfigurieren Sie ihn.",
       "eulaRequired": "Akzeptieren Sie die Minecraft-Vereinbarung, um fortzufahren.",
       "confirmLead": "Prüfen Sie, was der Launcher mit dem Instanzordner vorhat.",
       "continue": "Weiter",
@@ -2940,7 +2940,7 @@
       "loading": "Schematic wird gelesen …",
       "building": "3D wird aufgebaut · {{percent}} %",
       "limited": "Großes Schematic: Ebenen {{from}}–{{to}} von {{total}}",
-      "limitedHint": "Als Ganzes passt es nicht in den Grafikspeicher. Verschieben Sie den Ebenenregler, um den Rest zu sehen.",
+      "limitedHint": "Passt nicht ganz in den Grafikspeicher. Den Rest zeigt der Ebenenregler.",
       "noTextures": "Ohne Spieltexturen",
       "noTexturesHint": "Installieren Sie eine beliebige Minecraft-Version ab 1.13, dann nimmt der Launcher die Texturen daraus.",
       "otherTextures": "Texturen aus einer anderen Version",
@@ -7187,11 +7187,11 @@
       "connectingHint": "Der Launcher verbindet sich mit dem Server-Verwaltungsprotokoll.",
       "msmp": "Verwaltungsprotokoll",
       "msmpSecure": "Verwaltungsprotokoll · TLS",
-      "msmpHint": "Offizielles Mojang-Protokoll mit Geheimnis, nur auf diesem Computer. Verschlüsselung ist aus: der Server-Java fehlt keytool.",
+      "msmpHint": "Mojang-Protokoll mit Geheimnis, nur lokal. Unverschlüsselt: der Server-Java fehlt keytool.",
       "msmpSecureHint": "Offizielles Mojang-Protokoll: verschlüsselte Verbindung mit Geheimnis, nur auf diesem Computer.",
       "console": "Über die Konsole",
-      "consoleOldHint": "Das Verwaltungsprotokoll gibt es ab 1.21.9. Hier gehen Befehle an die Serverkonsole, Listen werden aus seinen Dateien gelesen.",
-      "consoleFailedHint": "Das Verwaltungsprotokoll hat nicht geantwortet, daher gehen Befehle an die Konsole. Ein Neustart hilft meist."
+      "consoleOldHint": "Vor 1.21.9 gibt es kein Verwaltungsprotokoll: Befehle gehen an die Konsole, Listen aus Dateien.",
+      "consoleFailedHint": "Das Verwaltungsprotokoll antwortet nicht, Befehle gehen an die Konsole. Ein Neustart hilft meist."
     }
   },
   "sharedSettings": {
@@ -7631,7 +7631,7 @@
       "forgeOlder": "benötigt {{required}}, Sie haben {{current}}"
     },
     "notes": {
-      "terms": "Die Datei wird von der offiziellen Website optifine.net heruntergeladen und nur auf diesem Computer gespeichert – wir verbreiten sie nicht. Klappt der Download nicht, öffnet sich die OptiFine-Seite: Klicken Sie dort auf Download.",
+      "terms": "Die Datei bleibt bei Ihnen, wir verbreiten sie nicht. Sonst auf der Seite Download klicken.",
       "forgeOlder": "Benötigt Forge {{version}} oder neuer, aktualisieren Sie Forge oder wählen Sie ein älteres OptiFine.",
       "shaders": "Legen Sie Shaderpacks in shaderpacks ab und schalten Sie sie ein: Optionen → Grafikeinstellungen → Shader."
     },

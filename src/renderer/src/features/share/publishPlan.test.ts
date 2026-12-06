@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { ProjectType, type ILocalProject } from "@/types/ModManager";
 import {
+  countChangedMods,
   emptyPublishSelection,
   findModpackOtherPaths,
   formatFileList,
   getPublishFields,
+  initialPublishDescription,
   isOtherOverLimit,
   localModsFailureFiles,
   LocalModsUploadError,
@@ -602,5 +605,93 @@ describe("publish refused by the jar check", () => {
       refusedFileList(new PublishRefusedError({ code: "infected", files: [] })),
     ).toBeUndefined();
     expect(refusedFileList(new Error("x"))).toBeUndefined();
+  });
+});
+
+const mod = (
+  id: string,
+  version: string,
+  extra: Partial<ILocalProject> = {},
+): ILocalProject =>
+  ({
+    id,
+    title: id,
+    description: "",
+    projectType: ProjectType.MOD,
+    iconUrl: null,
+    url: "",
+    provider: "modrinth",
+    version: {
+      id: version,
+      files: [
+        {
+          filename: `${id}-${version}.jar`,
+          size: 1,
+          sha1: version,
+          url: "",
+          isServer: false,
+        },
+      ],
+      dependencies: [],
+    },
+    ...extra,
+  }) as ILocalProject;
+
+describe("countChangedMods", () => {
+  it("counts added, removed and updated mods, not the whole list", () => {
+    const published = [
+      mod("a", "1"),
+      mod("b", "1"),
+      mod("c", "1"),
+      mod("d", "1"),
+    ];
+    const local = [mod("a", "1"), mod("b", "2"), mod("d", "1"), mod("e", "1")];
+    expect(countChangedMods(published, local)).toBe(3);
+  });
+
+  it("ignores worlds and plugins and treats a switched-off file as a change", () => {
+    const world = mod("map", "1", { projectType: ProjectType.WORLD });
+    const plugin = mod("essentials", "1", { projectType: ProjectType.PLUGIN });
+    const off = mod("a", "1");
+    off.version!.files[0].disabled = true;
+    expect(
+      countChangedMods([mod("a", "1")], [mod("a", "1"), world, plugin]),
+    ).toBe(0);
+    expect(countChangedMods([mod("a", "1")], [off])).toBe(1);
+  });
+});
+
+describe("initialPublishDescription", () => {
+  it("starts an update from the local description when it changed", () => {
+    expect(
+      initialPublishDescription({
+        mode: "update",
+        diff: "mods, description, ",
+        published: "old",
+        local: "new",
+      }),
+    ).toBe("new");
+  });
+
+  it("keeps the published text when nothing changed or the local one is empty", () => {
+    expect(
+      initialPublishDescription({
+        mode: "update",
+        diff: "mods, ",
+        published: "old",
+        local: "new",
+      }),
+    ).toBe("old");
+    expect(
+      initialPublishDescription({
+        mode: "update",
+        diff: "description, ",
+        published: "old",
+        local: " ",
+      }),
+    ).toBe("old");
+    expect(
+      initialPublishDescription({ mode: "new", diff: "", local: "mine" }),
+    ).toBe("mine");
   });
 });

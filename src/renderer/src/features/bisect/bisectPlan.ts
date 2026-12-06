@@ -12,7 +12,13 @@ export interface BisectAnswer {
 }
 
 export type BisectStep =
-  | { kind: "test"; enabled: string[]; found: string[]; runsLeft: number }
+  | {
+      kind: "test";
+      enabled: string[];
+      found: string[];
+      runsLeft: number;
+      suspects: number;
+    }
   | { kind: "found"; culprits: string[] }
   | { kind: "notInSuspects" }
   | { kind: "notReproduced" }
@@ -95,7 +101,8 @@ export function nextBisectStep(
   answers: readonly BisectAnswer[],
 ): BisectStep {
   const known = new Map<string, boolean>();
-  for (const answer of answers) known.set(configKey(answer.enabled), answer.problem);
+  for (const answer of answers)
+    known.set(configKey(answer.enabled), answer.problem);
   const suspects = new Set(plan.order);
   const position = new Map(plan.order.map((key, index) => [key, index]));
   const config = (keys: Iterable<string>) =>
@@ -106,11 +113,13 @@ export function nextBisectStep(
     enabled: string[],
     found: string[],
     runsLeft: number,
+    suspects: number,
   ): BisectStep => ({
     kind: "test",
     enabled,
     found,
     runsLeft: Math.max(1, runsLeft),
+    suspects,
   });
 
   let found: string[] = [];
@@ -119,7 +128,7 @@ export function nextBisectStep(
     if (found.length > 0) {
       const alone = config(found);
       const result = known.get(configKey(alone));
-      if (result === undefined) return test(alone, found, 1 + runsFor(upper));
+      if (result === undefined) return test(alone, found, 1, found.length);
       if (result) return { kind: "found", culprits: found };
       if (upper === 0) return { kind: "inconsistent", found };
       if (found.length >= MAX_CULPRITS) return { kind: "tooMany", found };
@@ -134,7 +143,7 @@ export function nextBisectStep(
       const enabled = config([...plan.order.slice(0, middle), ...found]);
       const result = known.get(configKey(enabled));
       if (result === undefined)
-        return test(enabled, found, runsFor(high - low) + 1);
+        return test(enabled, found, runsFor(high - low) + 1, high - low);
       if (result) high = middle;
       else low = middle;
     }
@@ -142,7 +151,7 @@ export function nextBisectStep(
     if (high === upper) {
       const enabled = config([...plan.order.slice(0, high), ...found]);
       const result = known.get(configKey(enabled));
-      if (result === undefined) return test(enabled, found, 1);
+      if (result === undefined) return test(enabled, found, 1, high - low);
       if (!result)
         return found.length === 0
           ? { kind: "notReproduced" }
@@ -151,7 +160,7 @@ export function nextBisectStep(
 
     if (found.length === 0 && high === 1) {
       const result = known.get(configKey([]));
-      if (result === undefined) return test([], found, 2);
+      if (result === undefined) return test([], found, 2, 1);
       if (result) return { kind: "notInSuspects" };
     }
 

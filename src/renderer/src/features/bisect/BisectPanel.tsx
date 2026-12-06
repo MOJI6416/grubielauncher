@@ -558,7 +558,11 @@ function SessionView({
   const contradiction = lastContradiction(session);
   const done = runsDone(session);
   const runsLeft =
-    step.kind === "test" ? step.runsLeft : step.kind === "duplicates" ? 1 : 0;
+    step.kind === "test"
+      ? step.runsLeft
+      : step.kind === "duplicates"
+        ? 1 + estimateTotalRuns(session.plan.order.length)
+        : 0;
   const finished = step.kind !== "test" && step.kind !== "duplicates";
 
   const icons = useMemo(() => {
@@ -747,7 +751,10 @@ function SessionView({
             value={formatDate(session.startedAt, i18n.language) ?? "—"}
           />
           <StatLine label={t("bisect.session.answers")} value={done} />
-          <StatLine label={t("bisect.setup.suspects")} value={total} />
+          <StatLine
+            label={t("bisect.setup.suspects")}
+            value={step.kind === "test" ? step.suspects : total}
+          />
           <div className="mt-1.5 flex items-center gap-2">
             <Button
               type="button"

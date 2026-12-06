@@ -303,7 +303,7 @@
     "stateRunning": "Çevrim içi",
     "stateStopping": "Durduruluyor",
     "runError": "Sunucu yönetilemedi",
-    "runErrorJavaUnavailable": "Başlatıcı bu sunucu için bir Java ortamı bulamadı. Bağlantınızı kontrol edin ve sunucu dosyalarını yeniden kurun.",
+    "runErrorJavaUnavailable": "Bu sunucu için Java bulunamadı. Bağlantıyı kontrol edip sunucu dosyalarını yeniden kurun.",
     "runErrorNotManaged": "Bu sunucu başlatıcının dışında başlatıldı. Java işlemini görev yöneticisinden kapatın.",
     "syncFailed": "Dosyalar sunucuya kopyalanamadı",
     "syncAfterRestart": "Sunucu yeniden başlayınca uygulanır",
@@ -316,7 +316,7 @@
     "commandErrorFailed": "Başlatıcı komutu sunucuya gönderemedi.",
     "commandErrorEmpty": "Komut boş.",
     "repairTitle": "Sunucu başlatılamıyor",
-    "repairHint": "Başlatıcı Java’yı ve sunucu çekirdeğini yeniden indirip başlatma betiklerini yeniden yazacak. Dünya, ayarlar ve modlar olduğu gibi kalır.",
+    "repairHint": "Java, çekirdek ve başlatma betikleri yeniden indirilir. Dünya, ayarlar ve modlar kalır.",
     "repair": "Sunucu dosyalarını yeniden kur",
     "repaired": "Sunucu dosyaları yeniden kuruldu",
     "repairError": "Sunucu dosyaları yeniden kurulamadı",
@@ -343,13 +343,13 @@
     "forceStop": "Zorla",
     "forceStopHint": "Sunucu işlemini sonlandırır. Dünya kaydedilmemiş kalabilir.",
     "foreignTitle": "Bu sunucuyu başlatıcı başlatmadı",
-    "foreignHint": "Sunucu dünyası başka bir işlem tarafından tutuluyor: muhtemelen sunucu çalışmaya devam ederken başlatıcı yeniden başlatıldı. O Java işlemini görev yöneticisinden kapatıp tekrar kontrol edin.",
+    "foreignHint": "Sunucu dünyasını başka bir Java işlemi tutuyor. Görev yöneticisinden kapatıp tekrar kontrol edin.",
     "savePartial": "Kaydedilmedi: {{parts}}",
-    "savePartialHint": "Geri kalanı yazıldı. Sunucu klasörünün erişilebilir olduğundan ve başka bir program tarafından kilitlenmediğinden emin olup yeniden uygulayın.",
+    "savePartialHint": "Geri kalanı yazıldı. Sunucu klasörünü tutan programları kapatıp yeniden uygulayın.",
     "partProperties": "sunucu özellikleri",
     "partRecord": "sunucu kaydı",
     "settingsUnreadable": "server.properties okunamadı",
-    "settingsUnreadableHint": "Başlatıcı sunucu ayarları dosyasını okuyamıyor. Dosya başka bir program tarafından kilitlenmiş ya da sunucu klasörü erişilemez olabilir.",
+    "settingsUnreadableHint": "Sunucu ayar dosyası okunamıyor: başka bir program kilitliyor ya da klasöre erişilemiyor.",
     "closeHint": "Dünya kaydedilir, oyuncuların bağlantısı kesilir.",
     "closeStopAndQuit": "Durdur ve kapat",
     "applyAfterRestart": "sunucu yeniden başlayınca geçerli olur",
@@ -1461,7 +1461,7 @@
     "speakingCount_other": "{{count}} kişi konuşuyor",
     "deviceSwitchFailed": "Cihaz değiştirilemedi",
     "pttPermission": "Grubie Launcher'a Erişilebilirlik izni verin",
-    "pttPermissionHint": "Grubie Launcher’ı Gizlilik ve Güvenlik → Erişilebilirlik’te açın ve tuşu yeniden atayın.",
+    "pttPermissionHint": "Grubie Launcher’ı macOS “Erişilebilirlik” ayarında açın ve tuşu yeniden atayın.",
     "allSettings": "Tüm ses ayarları"
   },
   "groups": {
@@ -2444,8 +2444,8 @@
     "syncInterrupted": "Eşitleme tamamlanmadı",
     "syncInterruptedHint": "Bazı dosyalar zaten değiştirildi: kurulumun bütünlüğünü denetleyin.",
     "syncServers": {
-      "hint": "Kurulumun sunucu listesi, sahibinin listesiyle değiştirilecek. Bu kayıtlar sizin, eşitlemeden sonra kaybolacaklar:",
-      "unknownHint": "Kurulumun sunucu listesi okunamadı. Eşitleme servers.dat dosyasını sahibinin listesiyle değiştirir: kendi kayıtlarınız kaybolur.",
+      "hint": "Sunucu listesi sahibinin listesiyle değişecek. Eklediğiniz şu kayıtlar kaybolacak:",
+      "unknownHint": "Sunucu listesi okunamadı. Eşitlemeden sonra yalnızca sahibinin adresleri kalır.",
       "ask": "Eşitlenip sunucu listesi değiştirilsin mi?"
     },
     "synchronize": "Eşitle",
@@ -2521,14 +2521,14 @@
     "serverInstall": "Sunucu kur",
     "serverEmpty": {
       "title": "Bu kurulumun henüz sunucusu yok",
-      "hint": "Launcher, arkadaşlarınızla oynamak için aynı sürüm ve modlarla bir sunucu kurar. İstediğiniz zaman silebilirsiniz; çöp kutusuna gider."
+      "hint": "Arkadaşlarla oynamak için aynı sürüm ve modlarla bir sunucu. Silerseniz çöp kutusuna gider."
     },
     "serverSetup": {
       "description": "Başlatıcı, kurulum klasörüne bir sunucu çekirdeği indirir ve kurulum içeriğini oraya kopyalar.",
       "coreHint": "Çekirdek sunucu programıdır: sunucunun hangi modları ve eklentileri çalıştırabileceğini belirler.",
       "memoryHint": "Bu kurulum için {{recommended}} MB öneriyoruz. Bu bilgisayarda toplam {{total}} MB var.",
       "memoryHintShort": "Bu kurulum için {{recommended}} MB öneriyoruz.",
-      "afterInstall": "Kurulumdan sonra kurulumda “Kurulum sunucusu” sekmesi belirir — sunucuyu orada başlatıp yapılandırın.",
+      "afterInstall": "Kurulumdan sonra “Kurulum sunucusu” sekmesi belirir: sunucuyu orada başlatıp ayarlayın.",
       "eulaRequired": "Devam etmek için Minecraft sözleşmesini kabul edin.",
       "confirmLead": "Başlatıcının kurulum klasörüyle ne yapacağını kontrol edin.",
       "continue": "Devam",
@@ -4161,7 +4161,7 @@
     },
     "errors": {
       "worldMissing": "Dünya klasörü eksik veya level.dat içermiyor.",
-      "worldUnreadable": "Bazı dünya dosyaları okunamıyor. Onları tutan programları kapatın ve klasör izinlerini kontrol edin.",
+      "worldUnreadable": "Bazı dünya dosyaları okunamıyor. Onları tutan programları kapatıp izinleri kontrol edin.",
       "worldTooLarge": "Dünya çok büyük, bu yüzden onun için yedek oluşturulmuyor. Dünya klasörünü elle kopyalayın.",
       "backupTooLarge": "Yedek geri yüklemek için çok büyük. Arşivi saves klasörüne elle çıkarın.",
       "versionRunning": "Bir dünyayı geri yüklemeden önce oyunu kapatın.",
@@ -7187,11 +7187,11 @@
       "connectingHint": "Başlatıcı sunucu yönetim protokolüne bağlanıyor.",
       "msmp": "Yönetim protokolü",
       "msmpSecure": "Yönetim protokolü · TLS",
-      "msmpHint": "Gizli anahtarlı resmî Mojang protokolü, yalnızca bu bilgisayarda. Şifreleme kapalı: sunucunun Java’sında keytool yok.",
+      "msmpHint": "Gizli anahtarlı Mojang protokolü, yalnızca bu bilgisayarda. Şifresiz: Java’da keytool yok.",
       "msmpSecureHint": "Resmî Mojang protokolü: gizli anahtarlı şifreli bağlantı, yalnızca bu bilgisayarda.",
       "console": "Konsol üzerinden",
-      "consoleOldHint": "Yönetim protokolü 1.21.9’dan beri var. Burada komutlar sunucu konsoluna gider, listeler dosyalarından okunur.",
-      "consoleFailedHint": "Yönetim protokolü yanıt vermedi, bu yüzden komutlar konsola gidiyor. Sunucuyu yeniden başlatmak genelde işe yarar."
+      "consoleOldHint": "1.21.9’dan önce yönetim protokolü yok: komutlar konsola gider, listeler dosyalardan okunur.",
+      "consoleFailedHint": "Yönetim protokolü yanıt vermedi, komutlar konsola gidiyor. Genelde yeniden başlatmak işe yarar."
     }
   },
   "sharedSettings": {
@@ -7631,7 +7631,7 @@
       "forgeOlder": "{{required}} gerekir, sizdeki {{current}}"
     },
     "notes": {
-      "terms": "Dosya resmi optifine.net sitesinden indirilir ve yalnızca bu bilgisayarda saklanır; biz onu dağıtmıyoruz. İndirme başarısız olursa OptiFine sayfası açılır: oradaki Download düğmesine tıklayın.",
+      "terms": "Dosya yalnızca sizde kalır, onu dağıtmıyoruz. İndirme olmazsa sitede Download’a tıklayın.",
       "forgeOlder": "Forge {{version}} veya daha yenisi gerekli: Forge'u güncelleyin ya da daha eski bir OptiFine seçin.",
       "shaders": "Gölgelendirici paketlerini shaderpacks klasörüne koyup açın: Seçenekler → Görüntü Ayarları → Shaders."
     },

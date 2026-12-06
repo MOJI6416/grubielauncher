@@ -593,6 +593,8 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
             {state.isLoading && state.versions.length === 0 ? (
               <ListSkeleton
                 rows={8}
+                lines={1}
+                meta
                 rowClassName="h-10 px-3"
                 iconClassName="hidden"
               />

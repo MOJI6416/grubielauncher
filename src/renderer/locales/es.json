@@ -303,7 +303,7 @@
     "stateRunning": "En línea",
     "stateStopping": "Deteniendo",
     "runError": "No se pudo controlar el servidor",
-    "runErrorJavaUnavailable": "El launcher no encontró un entorno de Java para este servidor. Revise su conexión y reinstale los archivos del servidor.",
+    "runErrorJavaUnavailable": "No se encontró Java para el servidor. Revise la conexión y reinstale sus archivos.",
     "runErrorNotManaged": "Este servidor se inició fuera del launcher. Cierre su proceso de Java en el Administrador de tareas.",
     "syncFailed": "No se pudieron copiar los archivos al servidor",
     "syncAfterRestart": "Se aplicará al reiniciar el servidor",
@@ -316,7 +316,7 @@
     "commandErrorFailed": "El launcher no pudo enviar el comando al servidor.",
     "commandErrorEmpty": "El comando está vacío.",
     "repairTitle": "No se puede iniciar el servidor",
-    "repairHint": "El launcher volverá a descargar Java y el núcleo del servidor, y reescribirá los scripts de inicio. El mundo, la configuración y los mods no se tocan.",
+    "repairHint": "Java, el núcleo y los scripts de inicio se descargan de nuevo. Mundo, ajustes y mods se quedan.",
     "repair": "Reinstalar archivos del servidor",
     "repaired": "Archivos del servidor reinstalados",
     "repairError": "No se pudieron reinstalar los archivos del servidor",
@@ -343,13 +343,13 @@
     "forceStop": "Forzar",
     "forceStopHint": "Termina el proceso del servidor. Puede que el mundo quede sin guardar.",
     "foreignTitle": "Este servidor no lo inició el launcher",
-    "foreignHint": "Otro proceso tiene ocupado el mundo del servidor: probablemente el launcher se reinició mientras el servidor seguía en marcha. Cierre ese proceso de Java en el Administrador de tareas y vuelva a comprobar.",
+    "foreignHint": "Otro proceso de Java ocupa el mundo. Ciérrelo en el Administrador de tareas y vuelva a comprobar.",
     "savePartial": "Sin guardar: {{parts}}",
-    "savePartialHint": "El resto se escribió. Asegúrese de que la carpeta del servidor esté disponible y no la bloquee otro programa, y vuelva a aplicar.",
+    "savePartialHint": "El resto se guardó. Cierre los programas que bloquean la carpeta y vuelva a aplicar.",
     "partProperties": "propiedades del servidor",
     "partRecord": "registro del servidor",
     "settingsUnreadable": "No se pudo leer server.properties",
-    "settingsUnreadableHint": "El launcher no puede leer el archivo de configuración del servidor. Puede que lo bloquee otro programa o que la carpeta del servidor no esté disponible.",
+    "settingsUnreadableHint": "No se puede leer la configuración: otro programa la bloquea o la carpeta no está disponible.",
     "closeHint": "El mundo se guardará y los jugadores se desconectarán.",
     "closeStopAndQuit": "Detener y cerrar",
     "applyAfterRestart": "se aplica después de reiniciar el servidor",
@@ -1481,7 +1481,7 @@
     "speakingCount_other": "{{count}} hablando",
     "deviceSwitchFailed": "No se pudo cambiar el dispositivo",
     "pttPermission": "Permita a Grubie Launcher usar Accesibilidad",
-    "pttPermissionHint": "Active Grubie Launcher en Privacidad y seguridad → Accesibilidad y vuelva a asignar la tecla.",
+    "pttPermissionHint": "Active Grubie Launcher en «Accesibilidad» de macOS y vuelva a asignar la tecla.",
     "allSettings": "Todos los ajustes de voz"
   },
   "groups": {
@@ -2469,8 +2469,8 @@
     "syncInterrupted": "La sincronización no terminó",
     "syncInterruptedHint": "Algunos archivos ya se reemplazaron: compruebe la integridad de la instancia.",
     "syncServers": {
-      "hint": "La lista de servidores de la instancia se reemplazará por la del anfitrión. Estas entradas son suyas y desaparecerán tras la sincronización:",
-      "unknownHint": "No se pudo leer la lista de servidores de la instancia. Sincronizar reemplaza servers.dat por la lista del anfitrión: cualquier entrada propia desaparecerá.",
+      "hint": "La lista de servidores se sustituirá por la del anfitrión. Estas entradas suyas desaparecerán:",
+      "unknownHint": "No se pudo leer la lista de servidores. Tras sincronizar solo quedarán las del anfitrión.",
       "ask": "¿Sincronizar y reemplazar la lista de servidores?"
     },
     "synchronize": "Sincronizar",
@@ -2546,14 +2546,14 @@
     "serverInstall": "Instalar un servidor",
     "serverEmpty": {
       "title": "Esta instancia aún no tiene servidor",
-      "hint": "El launcher instala un servidor con la misma versión y los mismos mods para jugar con amigos. Puede eliminarlo cuando quiera: irá a la papelera."
+      "hint": "Un servidor con la misma versión y mods para jugar con amigos. Si lo elimina, irá a la papelera."
     },
     "serverSetup": {
       "description": "El launcher descarga un núcleo de servidor en la carpeta de la instancia y le copia el contenido de la instancia.",
       "coreHint": "El núcleo es el programa del servidor: decide qué mods y plugins puede ejecutar el servidor.",
       "memoryHint": "Recomendamos {{recommended}} MB para esta instancia. Este equipo tiene {{total}} MB en total.",
       "memoryHintShort": "Recomendamos {{recommended}} MB para esta instancia.",
-      "afterInstall": "Después de instalarlo, la instancia tendrá una pestaña «Servidor de la instancia»: ahí se inicia y se configura el servidor.",
+      "afterInstall": "Tras instalarlo aparece la pestaña «Servidor de la instancia»: ahí se inicia y se configura.",
       "eulaRequired": "Acepte el acuerdo de Minecraft para continuar.",
       "confirmLead": "Revise lo que el launcher va a hacer con la carpeta de la instancia.",
       "continue": "Continuar",
@@ -2967,7 +2967,7 @@
       "loading": "Leyendo el esquema…",
       "building": "Construyendo 3D · {{percent}} %",
       "limited": "Esquema grande: capas {{from}}–{{to}} de {{total}}",
-      "limitedHint": "Entero no cabe en la memoria de la tarjeta gráfica. Mueve el control de capas para ver el resto.",
+      "limitedHint": "No cabe entera en la memoria de vídeo. El resto lo muestra el control de capas.",
       "noTextures": "Sin texturas del juego",
       "noTexturesHint": "Instala cualquier versión de Minecraft desde la 1.13 y el launcher tomará las texturas de ella.",
       "otherTextures": "Texturas de otra versión",
@@ -4207,7 +4207,7 @@
     },
     "errors": {
       "worldMissing": "Falta la carpeta del mundo o no tiene level.dat.",
-      "worldUnreadable": "Algunos archivos del mundo no se pueden leer. Cierra los programas que los usan y revisa los permisos.",
+      "worldUnreadable": "Algunos archivos del mundo no se leen. Cierre los programas que los usan y revise permisos.",
       "worldTooLarge": "El mundo es demasiado grande, así que no se crean copias de seguridad de él. Copie la carpeta del mundo a mano.",
       "backupTooLarge": "La copia es demasiado grande para restaurarla. Extrae el archivo en la carpeta saves a mano.",
       "versionRunning": "Cierre el juego antes de restaurar un mundo.",
@@ -7251,11 +7251,11 @@
       "connectingHint": "El launcher se está conectando al protocolo de gestión del servidor.",
       "msmp": "Protocolo de gestión",
       "msmpSecure": "Protocolo de gestión · TLS",
-      "msmpHint": "Protocolo oficial de Mojang con secreto, solo en este ordenador. Cifrado desactivado: el Java del servidor no tiene keytool.",
+      "msmpHint": "Protocolo de Mojang con secreto, solo en este equipo. Sin cifrado: el Java no tiene keytool.",
       "msmpSecureHint": "Protocolo oficial de Mojang: conexión cifrada con secreto, solo en este ordenador.",
       "console": "Por consola",
-      "consoleOldHint": "El protocolo de gestión existe desde la 1.21.9. Aquí los comandos van a la consola y las listas se leen de sus archivos.",
-      "consoleFailedHint": "El protocolo de gestión no respondió, así que los comandos van a la consola. Reiniciar el servidor suele ayudar."
+      "consoleOldHint": "Antes de la 1.21.9 no hay protocolo de gestión: comandos a la consola, listas desde archivos.",
+      "consoleFailedHint": "El protocolo de gestión no respondió: los comandos van a la consola. Reiniciar suele ayudar."
     }
   },
   "sharedSettings": {
@@ -7725,7 +7725,7 @@
       "forgeOlder": "requiere {{required}}, tiene {{current}}"
     },
     "notes": {
-      "terms": "El archivo se descarga del sitio oficial optifine.net y se guarda solo en este equipo; no lo distribuimos. Si la descarga falla, se abrirá la página de OptiFine: pulse Download en ella.",
+      "terms": "El archivo se queda solo en su equipo; no lo distribuimos. Si falla, pulse Download en la página.",
       "forgeOlder": "Requiere Forge {{version}} o posterior: actualice Forge o elija un OptiFine más antiguo.",
       "shaders": "Ponga los paquetes de shaders en shaderpacks y actívelos: Opciones → Gráficos → Shaders."
     },

@@ -1855,8 +1855,9 @@ export function ContentManager({
       .finally(() => setRelationsScanning(false));
   }, [instancePath, localDependencies, relationsScanning]);
 
-  const detailInstalled =
-    scope === "library" && !isModpacks ? (detail?.entry.installed ?? null) : null;
+  const detailInstalled = isModpacks
+    ? null
+    : (detail?.entry.installed ?? null);
   const detailRelations = useMemo(
     () =>
       detailInstalled

@@ -478,7 +478,7 @@ export function AddFriendPopover({
           </Button>
         </PopoverTrigger>
       )}
-      <PopoverContent align={align} className="w-[22rem] p-3">
+      <PopoverContent align={align} className="w-min max-w-md min-w-88 p-3">
         <AddFriendForm {...form} />
       </PopoverContent>
     </Popover>

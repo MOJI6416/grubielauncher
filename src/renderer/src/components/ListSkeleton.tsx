@@ -6,11 +6,15 @@ const LINE_WIDTHS = ["w-3/5", "w-1/2", "w-2/3", "w-2/5", "w-1/2", "w-3/5"];
 
 export function ListSkeleton({
   rows = 8,
+  lines = 2,
+  meta = false,
   rowClassName = "h-14",
   iconClassName = "size-9 rounded-lg",
   className,
 }: {
   rows?: number;
+  lines?: 1 | 2;
+  meta?: boolean;
   rowClassName?: string;
   iconClassName?: string;
   className?: string;
@@ -29,20 +33,32 @@ export function ListSkeleton({
           )}
         >
           <Skeleton className={cn("shrink-0", iconClassName)} />
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <Skeleton
-              className={cn(
-                "h-3 rounded",
-                TITLE_WIDTHS[index % TITLE_WIDTHS.length],
-              )}
-            />
+          {lines === 1 ? (
             <Skeleton
               className={cn(
                 "h-2.5 rounded",
-                LINE_WIDTHS[index % LINE_WIDTHS.length],
+                TITLE_WIDTHS[index % TITLE_WIDTHS.length],
               )}
             />
-          </div>
+          ) : (
+            <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+              <Skeleton
+                className={cn(
+                  "h-3 rounded",
+                  TITLE_WIDTHS[index % TITLE_WIDTHS.length],
+                )}
+              />
+              <Skeleton
+                className={cn(
+                  "h-2.5 rounded",
+                  LINE_WIDTHS[index % LINE_WIDTHS.length],
+                )}
+              />
+            </div>
+          )}
+          {meta && (
+            <Skeleton className="ml-auto h-2.5 w-14 shrink-0 rounded" />
+          )}
         </div>
       ))}
     </div>

@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue, useSetAtom } from "jotai";
+import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import {
   hasProviderLogo,
   ProviderIcon as ProviderLogo,
@@ -16,7 +17,6 @@ import {
   UserRoundCheck,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Hint } from "@renderer/components/Hint";
 import { StatGroup } from "@renderer/components/layout/StatGroup";
 import { formatNumber } from "@renderer/utilities/numbers";
@@ -472,20 +472,13 @@ function PeopleBlock({
       </header>
 
       {isLoading ? (
-        <div
-          aria-busy
-          className="flex min-h-0 flex-1 flex-col gap-1 overflow-hidden"
-        >
-          {Array.from({ length: 3 }, (_, index) => (
-            <div
-              key={index}
-              className="flex h-8 shrink-0 items-center gap-2 px-1.5"
-            >
-              <Skeleton className="size-5 shrink-0 rounded" />
-              <Skeleton className="h-3 w-24 rounded" />
-            </div>
-          ))}
-        </div>
+        <ListSkeleton
+          rows={3}
+          lines={1}
+          rowClassName="h-8 gap-2 px-1.5"
+          iconClassName="size-5 rounded"
+          className="flex-1 gap-1"
+        />
       ) : entries.length === 0 ? (
         <div className="flex min-w-0 flex-col items-start gap-2">
           <p className="text-xs text-muted-foreground">{empty}</p>

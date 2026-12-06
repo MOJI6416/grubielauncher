@@ -98,7 +98,7 @@ export function ChunkFilterPopover({
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent align="start" className="w-80 p-3">
+      <PopoverContent align="start" className="w-max max-w-md min-w-80 p-3">
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-1.5">
             <Label className="text-body">{t("worldChunks.filter.kind")}</Label>
@@ -120,7 +120,7 @@ export function ChunkFilterPopover({
                 ))}
               </SelectContent>
             </Select>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground contain-inline-size">
               {t(`worldChunks.filter.hints.${kind}`)}
             </p>
           </div>
@@ -188,7 +188,7 @@ export function ChunkFilterPopover({
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs text-faint">
+            <span className="flex-1 text-xs text-faint contain-inline-size">
               {matched === null
                 ? t("worldChunks.filter.scannedOnly")
                 : t("worldChunks.filter.matched", { count: matched })}

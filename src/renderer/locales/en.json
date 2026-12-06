@@ -303,7 +303,7 @@
     "stateRunning": "Online",
     "stateStopping": "Stopping",
     "runError": "Could not control the server",
-    "runErrorJavaUnavailable": "The launcher could not find a Java runtime for this server. Check your connection and reinstall the server files.",
+    "runErrorJavaUnavailable": "No Java found for this server. Check your connection and reinstall the server files.",
     "runErrorNotManaged": "This server was started outside the launcher. Close its Java process in the task manager.",
     "syncFailed": "Could not copy files to the server",
     "syncAfterRestart": "Applies after the server restarts",
@@ -316,7 +316,7 @@
     "commandErrorFailed": "The launcher could not send the command to the server.",
     "commandErrorEmpty": "The command is empty.",
     "repairTitle": "The server cannot be started",
-    "repairHint": "The launcher will download Java and the server core again and rewrite the start scripts. The world, settings and mods stay untouched.",
+    "repairHint": "Java, the server core and start scripts download again. World, settings and mods stay.",
     "repair": "Reinstall server files",
     "repaired": "Server files reinstalled",
     "repairError": "Could not reinstall the server files",
@@ -343,13 +343,13 @@
     "forceStop": "Force",
     "forceStopHint": "Kill the server process. The world may be left unsaved.",
     "foreignTitle": "This server was not started by the launcher",
-    "foreignHint": "The server world is held by another process: the launcher was probably restarted while the server kept running. Close that Java process in the task manager and check again.",
+    "foreignHint": "Another Java process holds the server world. Close it in Task Manager and check again.",
     "savePartial": "Not saved: {{parts}}",
-    "savePartialHint": "The rest was written. Make sure the server folder is available and not locked by another program, then apply again.",
+    "savePartialHint": "The rest was saved. Close programs holding the server folder and apply again.",
     "partProperties": "server properties",
     "partRecord": "server record",
     "settingsUnreadable": "Could not read server.properties",
-    "settingsUnreadableHint": "The launcher cannot read the server settings file. It may be locked by another program or the server folder may be unavailable.",
+    "settingsUnreadableHint": "The server settings file can't be read: another program holds it or the folder is unavailable.",
     "closeHint": "The world is saved and players are disconnected.",
     "closeStopAndQuit": "Stop and close",
     "applyAfterRestart": "takes effect after the server restarts",
@@ -1461,7 +1461,7 @@
     "speakingCount_other": "{{count}} speaking",
     "deviceSwitchFailed": "Could not switch the device",
     "pttPermission": "Allow Grubie Launcher to use Accessibility",
-    "pttPermissionHint": "Turn on Grubie Launcher in Privacy & Security → Accessibility, then set the key again.",
+    "pttPermissionHint": "Turn on Grubie Launcher in macOS Accessibility settings, then set the key again.",
     "allSettings": "All voice settings"
   },
   "groups": {
@@ -2444,8 +2444,8 @@
     "syncInterrupted": "Synchronisation did not finish",
     "syncInterruptedHint": "Some files are already replaced, so check the instance integrity.",
     "syncServers": {
-      "hint": "The instance server list will be replaced with the host's. These entries are yours and will be gone after the sync:",
-      "unknownHint": "The instance server list could not be read. Syncing replaces servers.dat with the host list, so any entries of your own will be gone.",
+      "hint": "The server list will be replaced with the host's. These addresses are yours and will be gone:",
+      "unknownHint": "The server list could not be read. After syncing, only the host's addresses will remain.",
       "ask": "Sync and replace the server list?"
     },
     "synchronize": "Synchronize",
@@ -2521,14 +2521,14 @@
     "serverInstall": "Install a server",
     "serverEmpty": {
       "title": "This instance has no server yet",
-      "hint": "The launcher installs a server with the same version and mods to play on with friends. You can delete it any time; it goes to the trash."
+      "hint": "A server with the same version and mods for playing with friends. Deleting moves it to the trash."
     },
     "serverSetup": {
       "description": "The launcher downloads a server core into the instance folder and copies the instance content over to it.",
       "coreHint": "The core is the server program: it decides which mods and plugins the server can run.",
       "memoryHint": "We recommend {{recommended}} MB for this instance. This machine has {{total}} MB in total.",
       "memoryHintShort": "We recommend {{recommended}} MB for this instance.",
-      "afterInstall": "After installing, the instance gets an “Instance server” tab — start and configure the server there.",
+      "afterInstall": "After installing, an “Instance server” tab appears: start and configure the server there.",
       "eulaRequired": "Accept the Minecraft agreement to continue.",
       "confirmLead": "Check what the launcher is about to do with the instance folder.",
       "continue": "Continue",
@@ -4161,7 +4161,7 @@
     },
     "errors": {
       "worldMissing": "The world folder is missing or has no level.dat.",
-      "worldUnreadable": "Some world files can’t be read. Close programs that hold them and check folder permissions.",
+      "worldUnreadable": "Some world files can't be read. Close programs holding them and check permissions.",
       "worldTooLarge": "The world is too large, so backups are not created for it. Copy the world folder manually.",
       "backupTooLarge": "This backup is too large to restore. Extract the archive into the saves folder manually.",
       "versionRunning": "Close the game before restoring a world.",
@@ -7187,11 +7187,11 @@
       "connectingHint": "The launcher is connecting to the server management protocol.",
       "msmp": "Management protocol",
       "msmpSecure": "Management protocol · TLS",
-      "msmpHint": "Mojang’s official protocol with a secret, on this computer only. Encryption is off: the server’s Java has no keytool.",
+      "msmpHint": "Mojang's protocol with a secret, this computer only. Unencrypted: the server's Java has no keytool.",
       "msmpSecureHint": "Mojang’s official protocol: an encrypted connection with a secret, on this computer only.",
       "console": "Via console",
-      "consoleOldHint": "The management protocol exists since 1.21.9. Here commands go to the server console and lists are read from its files.",
-      "consoleFailedHint": "The management protocol did not answer, so commands go to the server console. Restarting the server usually helps."
+      "consoleOldHint": "No management protocol before 1.21.9: commands go to the console, lists come from files.",
+      "consoleFailedHint": "The management protocol didn't answer, so commands go to the console. A restart usually helps."
     }
   },
   "sharedSettings": {
@@ -7631,7 +7631,7 @@
       "forgeOlder": "needs {{required}}, you have {{current}}"
     },
     "notes": {
-      "terms": "The file is downloaded from the official optifine.net website and kept only on this computer — we do not share it. If the download fails, the OptiFine page opens: click Download on it.",
+      "terms": "The file stays only on your computer; we don't share it. If it fails, click Download on the site.",
       "forgeOlder": "Needs Forge {{version}} or newer, so update Forge or pick an older OptiFine.",
       "shaders": "Put shader packs into shaderpacks and turn them on: Options → Video Settings → Shaders."
     },
