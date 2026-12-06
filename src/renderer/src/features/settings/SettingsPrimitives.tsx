@@ -2,6 +2,7 @@ import { Children, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight, Lock, RotateCcw } from "@/components/icons";
 import { cn } from "@/lib/utils";
+import type { IconComponent } from "@/components/icons";
 import { Label } from "@/components/ui/label";
 import { Hint } from "@renderer/components/Hint";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
@@ -88,6 +89,7 @@ export function SubViewHeader({
 
 export function SettingsGroup({
   title,
+  icon,
   hint,
   entry,
   lockedReason,
@@ -95,6 +97,7 @@ export function SettingsGroup({
   className,
 }: {
   title?: ReactNode;
+  icon?: IconComponent;
   hint?: string;
   entry?: string;
   lockedReason?: string;
@@ -106,6 +109,7 @@ export function SettingsGroup({
   return (
     <Panel
       data-settings-entry={entry}
+      icon={icon}
       title={
         title ? (
           <span className="flex min-w-0 items-center gap-1.5">
