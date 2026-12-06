@@ -102,6 +102,7 @@ const ELYBY_SKINS_URL = "https://ely.by/skins";
 
 type Busy =
   | "apply"
+  | "cape"
   | "import"
   | "reset"
   | "regenerate"
@@ -126,7 +127,6 @@ function SkinTile({
   isActive,
   isFavorite,
   hasCape,
-  disabled,
   canApply,
   canDelete,
   onSelect,
@@ -139,7 +139,6 @@ function SkinTile({
   isActive: boolean;
   isFavorite: boolean;
   hasCape: boolean;
-  disabled: boolean;
   canApply: boolean;
   canDelete: boolean;
   onSelect: (id: string) => void;
@@ -153,16 +152,15 @@ function SkinTile({
   return (
     <ContextMenu>
       <Hint content={skin.name} variant="text" truncatedOnly={!generated}>
-        <ContextMenuTrigger asChild disabled={disabled}>
+        <ContextMenuTrigger asChild>
           <button
             type="button"
             role="option"
-            disabled={disabled}
             aria-selected={isSelected}
             onClick={() => onSelect(skin.id)}
             onDoubleClick={() => onApply(skin.id)}
             className={cn(
-              "relative flex flex-col items-center gap-1 rounded-lg p-2 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60",
+              "relative flex flex-col items-center gap-1 rounded-lg p-2 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
               isSelected ? "bg-row-selected" : "hover:bg-surface-3",
             )}
           >
@@ -261,6 +259,7 @@ export function WardrobePanel({
   const [filter, setFilter] = useState<SkinFilter>("all");
   const [sort, setSort] = useState<SkinSort>("recent");
   const [busy, setBusy] = useState<Busy>(null);
+  const busyRef = useRef<Busy>(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [publishId, setPublishId] = useState<string | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
@@ -359,13 +358,27 @@ export function WardrobePanel({
     [t],
   );
 
+  const startBusy = useCallback((kind: Exclude<Busy, null>) => {
+    if (busyRef.current) return false;
+    busyRef.current = kind;
+    setBusy(kind);
+    return true;
+  }, []);
+
+  const endBusy = useCallback(() => {
+    busyRef.current = null;
+    setBusy(null);
+  }, []);
+
   const runSkinAction = useCallback(
     async (
       kind: Exclude<Busy, null>,
       action: () => Promise<SkinsData | null>,
       errorTitle: string,
+      optimistic?: SkinsData,
     ): Promise<boolean> => {
-      setBusy(kind);
+      if (!startBusy(kind)) return false;
+      if (optimistic) setData(optimistic);
       try {
         const next = await action();
         if (!next) throw new Error("skins_action_failed");
@@ -380,14 +393,31 @@ export function WardrobePanel({
 
         return false;
       } finally {
-        setBusy(null);
+        endBusy();
       }
     },
-    [bumpRpcSkinVersion, failureOptions, reload, setData],
+    [bumpRpcSkinVersion, endBusy, failureOptions, reload, setData, startBusy],
+  );
+
+  const withSelected = useCallback(
+    (patch: Partial<ISkinEntry>): SkinsData | undefined => {
+      if (!selected) return undefined;
+      return {
+        ...data,
+        skins: {
+          ...data.skins,
+          skins: data.skins.skins.map((skin) =>
+            skin.id === selected.id ? { ...skin, ...patch } : skin,
+          ),
+        },
+      };
+    },
+    [data, selected],
   );
 
   const handleSelect = useCallback(
     async (skinId: string): Promise<boolean> => {
+      if (busyRef.current) return false;
       const previous = data;
       setData({ ...data, selectedSkin: skinId });
 
@@ -430,9 +460,10 @@ export function WardrobePanel({
         "model",
         () => api.skins.changeModel(authData.uuid, account.type, model),
         t("manageSkins.applyError"),
+        withSelected({ model }),
       );
     },
-    [account.type, authData.uuid, runSkinAction, selected, t],
+    [account.type, authData.uuid, runSkinAction, selected, t, withSelected],
   );
 
   const handleDetectModel = useCallback(async () => {
@@ -463,20 +494,29 @@ export function WardrobePanel({
 
   const handleCape = useCallback(
     async (capeId: string | undefined) => {
+      if (busyRef.current || selected?.capeId === capeId) return;
       countFeature("skins.cape");
       await runSkinAction(
-        "apply",
+        "cape",
         () => api.skins.setCape(authData.uuid, account.type, capeId),
         t("manageSkins.applyError"),
+        withSelected({ capeId }),
       );
     },
-    [account.type, authData.uuid, runSkinAction, t],
+    [
+      account.type,
+      authData.uuid,
+      runSkinAction,
+      selected?.capeId,
+      t,
+      withSelected,
+    ],
   );
 
   const handleApply = useCallback(
     async (skinId?: string) => {
       const target = skinId ?? selected?.id;
-      if (!target || !canUseSkinService) return;
+      if (!target || !canUseSkinService || busyRef.current) return;
       countFeature("skins.apply");
 
       if (skinId && skinId !== selected?.id) {
@@ -587,7 +627,7 @@ export function WardrobePanel({
             ? "skins.importLink"
             : "skins.importNick",
       );
-      setBusy("import");
+      if (!startBusy("import")) return false;
       try {
         let next: SkinsData | null = null;
 
@@ -625,10 +665,18 @@ export function WardrobePanel({
         showFailureToast(t("manageSkins.importError"), error, failureOptions);
         return false;
       } finally {
-        setBusy(null);
+        endBusy();
       }
     },
-    [account.type, authData.uuid, failureOptions, setData, t],
+    [
+      account.type,
+      authData.uuid,
+      endBusy,
+      failureOptions,
+      setData,
+      startBusy,
+      t,
+    ],
   );
 
   const handlePublish = useCallback(
@@ -643,8 +691,8 @@ export function WardrobePanel({
     }) => {
       if (!publishId || !account.accessToken) return;
 
+      if (!startBusy("publish")) return;
       countFeature("skins.publish");
-      setBusy("publish");
       try {
         const result = await api.skins.publishCommunity(
           authData.uuid,
@@ -686,16 +734,23 @@ export function WardrobePanel({
             : undefined,
         });
       } finally {
-        setBusy(null);
+        endBusy();
       }
     },
-    [account.accessToken, account.type, authData.uuid, publishId, t],
+    [
+      account.accessToken,
+      account.type,
+      authData.uuid,
+      endBusy,
+      publishId,
+      startBusy,
+      t,
+    ],
   );
 
   const handleExport = useCallback(async () => {
-    if (!selected) return;
+    if (!selected || !startBusy("export")) return;
 
-    setBusy("export");
     try {
       const bytes = await fetchTextureBytes(selected.url);
       if (!bytes) throw new Error("texture_unavailable");
@@ -719,9 +774,9 @@ export function WardrobePanel({
     } catch (error) {
       showFailureToast(t("manageSkins.exportError"), error, failureOptions);
     } finally {
-      setBusy(null);
+      endBusy();
     }
-  }, [failureOptions, paths.launcher, selected, t]);
+  }, [endBusy, failureOptions, paths.launcher, selected, startBusy, t]);
 
   const deleteTarget = useMemo(
     () => skins.find((skin) => skin.id === deleteId) ?? null,
@@ -780,12 +835,7 @@ export function WardrobePanel({
           onChange={setSort}
         />
 
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={isBusy}
-          onClick={() => setIsAddOpen(true)}
-        >
+        <Button variant="outline" size="sm" onClick={() => setIsAddOpen(true)}>
           <Plus />
           {t("common.add")}
         </Button>
@@ -845,7 +895,6 @@ export function WardrobePanel({
                       isActive={skin.id === data.activeSkin}
                       isFavorite={favorites.includes(skin.id)}
                       hasCape={Boolean(skin.capeId)}
-                      disabled={isBusy}
                       canApply={
                         canUseSkinService &&
                         !isElyby &&
@@ -951,7 +1000,7 @@ export function WardrobePanel({
                   <Button
                     size="icon-sm"
                     variant="ghost"
-                    disabled={!selected || isBusy}
+                    disabled={!selected}
                     aria-label={t("manageSkins.rename")}
                     onClick={() => setRenameValue(selected?.name ?? "")}
                   >
@@ -983,7 +1032,7 @@ export function WardrobePanel({
               <SegmentedControl
                 value={selected?.model === "slim" ? "slim" : "classic"}
                 ariaLabel={t("manageSkins.model")}
-                disabled={!selected || isBusy}
+                disabled={!selected}
                 stretch
                 className="min-w-0 flex-1"
                 options={[
@@ -996,7 +1045,7 @@ export function WardrobePanel({
                 <Button
                   size="icon-sm"
                   variant="ghost"
-                  disabled={!selected || isBusy}
+                  disabled={!selected}
                   aria-label={t("manageSkins.detectModel")}
                   onClick={() => void handleDetectModel()}
                 >
@@ -1073,7 +1122,7 @@ export function WardrobePanel({
               <Hint content={t("manageSkins.noCape")}>
                 <button
                   type="button"
-                  disabled={!selected || isBusy}
+                  disabled={!selected}
                   aria-label={t("manageSkins.noCape")}
                   onClick={() => void handleCape(undefined)}
                   className={cn(
@@ -1094,7 +1143,7 @@ export function WardrobePanel({
                 >
                   <button
                     type="button"
-                    disabled={!selected || isBusy}
+                    disabled={!selected}
                     aria-label={capeLabel(cape, t("manageSkins.cape"))}
                     onClick={() => void handleCape(cape.id)}
                     className={cn(
@@ -1184,7 +1233,8 @@ export function WardrobePanel({
             ) : (
               <>
                 <Button
-                  disabled={!selected || isBusy || !canUseSkinService}
+                  disabled={!selected || !canUseSkinService}
+                  aria-busy={busy === "apply"}
                   onClick={() => void handleApply()}
                 >
                   {busy === "apply" ? (
@@ -1206,10 +1256,7 @@ export function WardrobePanel({
                 size="sm"
                 className="flex-1"
                 disabled={
-                  !selected ||
-                  isBusy ||
-                  !isInternetOnline ||
-                  !account.accessToken
+                  !selected || !isInternetOnline || !account.accessToken
                 }
                 onClick={() => selected && setPublishId(selected.id)}
               >
@@ -1219,9 +1266,9 @@ export function WardrobePanel({
 
               <Hint content={t("manageSkins.export")}>
                 <Button
-                  variant="ghost"
+                  variant="outline"
                   size="icon-sm"
-                  disabled={!selected || isBusy}
+                  disabled={!selected}
                   aria-label={t("manageSkins.export")}
                   onClick={() => void handleExport()}
                 >
@@ -1237,9 +1284,8 @@ export function WardrobePanel({
                 <Hint content={t("common.more")}>
                   <DropdownMenuTrigger asChild>
                     <Button
-                      variant="ghost"
+                      variant="outline"
                       size="icon-sm"
-                      disabled={isBusy}
                       aria-label={t("common.more")}
                     >
                       <Ellipsis />
