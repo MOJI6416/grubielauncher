@@ -649,8 +649,10 @@ export function AgentProvidersView({
                     />
                   ))}
                 </div>
+                <div className="px-2 pt-2 pb-1">
+                  <FieldHint>{t("agent.providers.selectHint")}</FieldHint>
+                </div>
               </Panel>
-              <FieldHint>{t("agent.providers.selectHint")}</FieldHint>
             </>
           )}
         </div>
