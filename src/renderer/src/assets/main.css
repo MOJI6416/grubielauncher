@@ -338,6 +338,11 @@
     font-family: var(--font-rubik);
   }
 
+  kbd {
+    @apply text-xs text-faint;
+    font-family: inherit;
+  }
+
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
