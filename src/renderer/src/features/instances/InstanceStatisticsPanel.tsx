@@ -3,11 +3,22 @@ import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
   Activity,
+  CalendarClock,
   CalendarDays,
+  ChevronsUp,
   Clock,
-  History,
+  Earth,
+  Flame,
+  Footprints,
+  Info,
+  Pickaxe,
+  Rocket,
   Server,
   ShieldCheck,
+  Skull,
+  Swords,
+  Timer,
+  TrendingUp,
   TriangleAlert,
   Users,
 } from "@/components/icons";
@@ -31,16 +42,11 @@ import {
   KeyValue,
   type KeyValueItem,
 } from "@renderer/components/layout/KeyValue";
-import { Panel as LayoutPanel } from "@renderer/components/layout/Panel";
-import {
-  StatGroup,
-  type StatItem,
-} from "@renderer/components/layout/StatGroup";
 import { formatDay } from "@renderer/utilities/date";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { formatNumber } from "@renderer/utilities/numbers";
 import { readInstanceStatistics } from "./stats";
-import { Panel } from "./statisticsParts";
+import { Panel, StatTiles, type StatTileItem } from "./statisticsParts";
 import { InstanceResourcesView } from "./InstanceResourcesView";
 import { dailyPlaytime, recentSessions } from "./instanceOverview";
 import { useInstanceDataRevision } from "./instanceRevision";
@@ -178,9 +184,9 @@ export function InstanceStatisticsPanel({
   if (!isLoaded) {
     return (
       <div className="flex h-full min-h-0 flex-col gap-3">
-        <div className="grid shrink-0 grid-cols-6 gap-2">
+        <div className="grid shrink-0 grid-cols-6 gap-3">
           {Array.from({ length: 6 }).map((_, index) => (
-            <Skeleton key={index} className="h-12 w-full rounded-xl" />
+            <Skeleton key={index} className="h-16 w-full rounded-xl" />
           ))}
         </div>
         <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
@@ -313,28 +319,40 @@ export function InstanceStatisticsPanel({
     },
   ];
 
-  const facts: StatItem[] = [
+  const facts: StatTileItem[] = [
     {
+      id: "playtime",
+      icon: Clock,
       label: t("versionStatistics.playTime"),
       value: format(playTime),
     },
     {
+      id: "launches",
+      icon: Rocket,
       label: t("home.stats.launches"),
       value: formatNumber(launches),
     },
     {
+      id: "average",
+      icon: Timer,
       label: t("versionStatistics.averageSession"),
       value: format(average),
     },
     {
+      id: "longest",
+      icon: TrendingUp,
       label: t("home.stats.longestSession"),
       value: format(statistics.longestSessionSec || 0),
     },
     {
+      id: "clean",
+      icon: ShieldCheck,
       label: t("versionStatistics.cleanRate"),
       value: cleanRate === null ? "—" : `${cleanRate}%`,
     },
     {
+      id: "streak",
+      icon: Flame,
       label: t("versionStatistics.streak"),
       value: t("versionStatistics.days", { count: streak }),
     },
@@ -343,6 +361,8 @@ export function InstanceStatisticsPanel({
   if (worldStats && worldStats.worlds > 0) {
     facts.push(
       {
+        id: "worlds",
+        icon: Earth,
         label: t("versionStatistics.worlds"),
         value: !contents.ready
           ? "…"
@@ -351,22 +371,32 @@ export function InstanceStatisticsPanel({
             : formatNumber(contents.worlds),
       },
       {
+        id: "deaths",
+        icon: Skull,
         label: t("versionStatistics.deaths"),
         value: formatNumber(worldStats.deaths),
       },
       {
+        id: "mobs",
+        icon: Swords,
         label: t("versionStatistics.mobKills"),
         value: formatNumber(worldStats.mobKills),
       },
       {
+        id: "blocks",
+        icon: Pickaxe,
         label: t("versionStatistics.blocksMined"),
         value: formatNumber(worldStats.blocksMined),
       },
       {
+        id: "distance",
+        icon: Footprints,
         label: t("versionStatistics.distance"),
         value: `${formatNumber(Math.round(worldStats.distanceCm / 100000))} ${t("versionStatistics.km")}`,
       },
       {
+        id: "jumps",
+        icon: ChevronsUp,
         label: t("versionStatistics.jumps"),
         value: formatNumber(worldStats.jumps),
       },
@@ -381,18 +411,13 @@ export function InstanceStatisticsPanel({
         <InstanceResourcesView sessions={sessions} />
       ) : (
         <>
-          <LayoutPanel className="shrink-0" bodyClassName="p-4">
-            <StatGroup
-              className="grid grid-cols-6 gap-x-6 gap-y-3"
-              items={facts}
-            />
-          </LayoutPanel>
+          <StatTiles items={facts} />
 
           {sessionsTotal === 0 ? (
             <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
               <Panel
                 title={t("versionStatistics.journal")}
-                icon={History}
+                icon={CalendarClock}
                 bodyClassName="flex flex-col"
               >
                 <KeyValue className="px-4 pb-3" items={journal} />
@@ -418,7 +443,7 @@ export function InstanceStatisticsPanel({
 
               <Panel
                 title={t("versionStatistics.about.title")}
-                icon={ShieldCheck}
+                icon={Info}
                 bodyClassName="flex flex-col gap-2 p-3"
               >
                 {[
@@ -504,7 +529,7 @@ export function InstanceStatisticsPanel({
               <div className="grid shrink-0 grid-cols-4 items-start gap-3">
                 <Panel
                   title={t("versionStatistics.journal")}
-                  icon={History}
+                  icon={CalendarClock}
                   className="max-h-[240px]"
                   bodyClassName="overflow-y-auto"
                 >
