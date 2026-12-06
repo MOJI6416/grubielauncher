@@ -99,6 +99,14 @@ describe("normalizeSettings", () => {
   });
 });
 
+describe("accent choice over a theme accent", () => {
+  it("keeps the theme it was made for and is empty by default", () => {
+    expect(normalizeSettings({}).accentOverride).toBe("");
+    expect(normalizeSettings({ accentOverride: " mine " }).accentOverride).toBe("mine");
+    expect(normalizeSettings({ accentOverride: 5 } as never).accentOverride).toBe("");
+  });
+});
+
 describe("normalizeSoundVolume", () => {
   it("snaps to 5% steps inside 0–100", () => {
     expect(normalizeSoundVolume(42)).toBe(40);

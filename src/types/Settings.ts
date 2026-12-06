@@ -202,6 +202,7 @@ export type TSettings = {
   instancesSort: InstancesSort;
   accent: AccentId;
   themeId: string;
+  accentOverride: string;
   seasonalDecor: boolean;
   closeToTray: boolean | null;
   uiScale: number;
@@ -285,6 +286,7 @@ export const DEFAULT_SETTINGS: TSettings = {
   instancesSort: "activity",
   accent: DEFAULT_ACCENT,
   themeId: DEFAULT_THEME_ID,
+  accentOverride: "",
   seasonalDecor: true,
   closeToTray: null,
   uiScale: DEFAULT_UI_SCALE,
@@ -355,6 +357,10 @@ export function normalizeSettings(
       typeof value?.themeId === "string" && value.themeId.trim()
         ? value.themeId.trim()
         : DEFAULT_SETTINGS.themeId,
+    accentOverride:
+      typeof value?.accentOverride === "string"
+        ? value.accentOverride.trim().slice(0, 64)
+        : DEFAULT_SETTINGS.accentOverride,
     seasonalDecor:
       typeof value?.seasonalDecor === "boolean"
         ? value.seasonalDecor

@@ -13,12 +13,15 @@ import {
   mixOklab,
   normalizeTheme,
   normalizeThemesFile,
+  pictureCheck,
   textOn,
+  themeModeOf,
   themePalette,
   themeVariables,
   titleBarColors,
   toOklab,
   visibleAccent,
+  withAccentChoice,
   zonePalette,
   zoneVariables,
   type ThemeDefinition,
@@ -431,5 +434,85 @@ describe("helpers", () => {
 
   it("falls back to Grubie for an unknown theme", () => {
     expect(findTheme("gone", []).id).toBe(DEFAULT_THEME_ID);
+  });
+});
+
+describe("player theme base", () => {
+  it("derives the base from the panel and text colours", () => {
+    expect(themeModeOf({ surface: "#1a2128", foreground: "#eef2f6" })).toBe("dark");
+    expect(themeModeOf({ surface: "#fbf9f4", foreground: "#1e1c18" })).toBe("light");
+  });
+
+  it("ignores a stored base that contradicts the colours", () => {
+    const steve = normalizeTheme({
+      id: "steve",
+      name: "Steve.",
+      mode: "light",
+      colors: { background: "#050400", surface: "#0a0800", foreground: "#f5efe0" },
+    });
+    expect(steve?.mode).toBe("dark");
+    const paper = normalizeTheme({
+      id: "paper",
+      name: "Paper",
+      mode: "dark",
+      colors: { background: "#efebe2", surface: "#fdfcf8", foreground: "#17150f" },
+    });
+    expect(paper?.mode).toBe("light");
+  });
+});
+
+describe("accent choice over a theme accent", () => {
+  const own = custom({ colors: { ...custom().colors, accent: "#5cc98a" } });
+
+  it("keeps the theme accent until the player picks another one for this theme", () => {
+    expect(withAccentChoice(own, "").colors.accent).toBe("#5cc98a");
+    expect(withAccentChoice(own, "other").colors.accent).toBe("#5cc98a");
+    expect(withAccentChoice(own, "mine").colors.accent).toBeNull();
+  });
+
+  it("leaves themes without their own accent alone", () => {
+    const plain = custom();
+    expect(withAccentChoice(plain, "mine")).toBe(plain);
+  });
+
+  it("never changes the stored theme", () => {
+    withAccentChoice(own, "mine");
+    expect(own.colors.accent).toBe("#5cc98a");
+  });
+});
+
+describe("readability over the theme picture", () => {
+  const BRIGHT = { darkest: "#181c0d", brightest: "#a4c0e7" };
+  const NIGHT = { darkest: "#0d0a0b", brightest: "#333847" };
+  const WHITE = { darkest: "#181c0d", brightest: "#f4f6fa" };
+  const withPicture = (theme: ThemeDefinition, dim: number, panelOpacity: number): ThemeDefinition => ({
+    ...theme,
+    backdrop: { path: "x.webp", fit: "cover", focusX: 50, focusY: 50, dim, blur: 8, panelOpacity },
+  });
+
+  it("skips themes without a picture", () => {
+    expect(pictureCheck(custom(), VIOLET, BRIGHT)).toBeNull();
+  });
+
+  it("measures the brightest part, not the average", () => {
+    const check = pictureCheck(withPicture(custom(), 40, 95), VIOLET, WHITE)!;
+    expect(check.level).toBe("fail");
+    expect(check.raise).toBe("dim");
+    expect(pictureCheck(withPicture(custom(), 80, 95), VIOLET, WHITE)!.level).not.toBe("fail");
+  });
+
+  it("passes every built-in base on a bright and a dark picture with the starting values", () => {
+    for (const theme of BUILT_IN_THEMES) {
+      for (const sample of [BRIGHT, NIGHT]) {
+        const check = pictureCheck(withPicture(theme, 65, 88), VIOLET, sample)!;
+        expect(check.level, `${theme.id} ${sample.brightest}`).not.toBe("fail");
+        expect(check.raise).toBeNull();
+      }
+    }
+  });
+
+  it("asks for more dim when a light dim lets a bright picture through", () => {
+    const grubie = BUILT_IN_THEMES[0];
+    expect(pictureCheck(withPicture(grubie, 20, 88), VIOLET, BRIGHT)!.raise).toBe("dim");
   });
 });

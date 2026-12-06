@@ -4,6 +4,7 @@ export const SYNCED_SETTING_KEYS = [
   "lang",
   "accent",
   "themeId",
+  "accentOverride",
   "highContrast",
   "motion",
   "ambientTint",

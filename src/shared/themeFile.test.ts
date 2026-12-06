@@ -69,10 +69,10 @@ describe("theme code", () => {
     });
   });
 
-  it("finds the code inside a pasted message and keeps a missing accent empty", () => {
+  it("finds the code inside a pasted message, keeps a missing accent empty and takes the base from the colours", () => {
     const code = encodeThemeCode({ ...theme, mode: "light", colors: { ...theme.colors, accent: null } });
     const decoded = decodeThemeCode(`Лови тему: ${code} 🙂`, "y");
-    expect(decoded?.mode).toBe("light");
+    expect(decoded?.mode).toBe("dark");
     expect(decoded?.colors.accent).toBeNull();
   });
 

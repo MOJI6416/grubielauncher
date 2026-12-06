@@ -172,6 +172,15 @@ function normalizeBackdrop(value: unknown): ThemeBackdrop | null {
   };
 }
 
+export function themeModeOf(colors: Pick<ThemeColors, "surface" | "foreground">): ThemeMode {
+  return relativeLuminance(colors.foreground) > relativeLuminance(colors.surface) ? "dark" : "light";
+}
+
+export function withAccentChoice(theme: ThemeDefinition, overrideThemeId: string): ThemeDefinition {
+  if (!theme.colors.accent || !overrideThemeId || overrideThemeId !== theme.id) return theme;
+  return { ...theme, colors: { ...theme.colors, accent: null } };
+}
+
 export function normalizeTheme(value: unknown): ThemeDefinition | null {
   if (!value || typeof value !== "object") return null;
   const raw = value as Record<string, unknown>;
@@ -196,7 +205,7 @@ export function normalizeTheme(value: unknown): ThemeDefinition | null {
   return {
     id,
     name: (name || id).slice(0, MAX_THEME_NAME),
-    mode: raw.mode === "light" ? "light" : "dark",
+    mode: themeModeOf({ surface: colors.surface, foreground: colors.foreground }),
     colors: {
       background: colors.background.toLowerCase(),
       surface: colors.surface.toLowerCase(),
@@ -547,7 +556,7 @@ type SurfaceCheckId =
   | "infoRaised";
 
 export interface ContrastCheck {
-  id: BaseCheckId | ThemeZone | "info" | SurfaceCheckId;
+  id: BaseCheckId | ThemeZone | "info" | SurfaceCheckId | "picture";
   ratio: number;
   level: ContrastLevel;
 }
@@ -649,4 +658,52 @@ export function contrastReport(
 
 export function isThemeReadable(theme: ThemeDefinition, accent: string): boolean {
   return contrastReport(theme, accent).every((check) => check.level !== "fail");
+}
+
+export interface PictureSample {
+  darkest: string;
+  brightest: string;
+}
+
+export type PictureControl = "dim" | "panelOpacity";
+
+export interface PictureCheck extends ContrastCheck {
+  id: "picture";
+  raise: PictureControl | null;
+}
+
+export function pictureCheck(
+  theme: ThemeDefinition,
+  accent: string,
+  sample: PictureSample,
+  highContrast = false,
+): PictureCheck | null {
+  if (!theme.backdrop) return null;
+  const palette = themePalette(theme, accent, highContrast);
+  const { background, surface, foreground } = theme.colors;
+  const grounds = [sample.darkest, sample.brightest].map((color) =>
+    mixHex(color, background, theme.backdrop!.dim / 100),
+  );
+  const panels = grounds.map((ground) => mixHex(ground, surface, theme.backdrop!.panelOpacity / 100));
+  const worst = (text: string, layers: string[]) =>
+    Math.min(...layers.map((layer) => contrastRatio(text, layer)));
+  const levelOf = (ratio: number, rule: { fail: number; warn: number }) =>
+    ratio < rule.fail ? 0 : ratio < rule.warn ? 1 : 2;
+
+  const parts = [
+    { ratio: worst(foreground, grounds), rule: CONTRAST_RULES.text, raise: "dim" as const },
+    { ratio: worst(palette.muted, grounds), rule: CONTRAST_RULES.faint, raise: "dim" as const },
+    { ratio: worst(palette.muted, panels), rule: CONTRAST_RULES.muted, raise: "panelOpacity" as const },
+  ];
+  const ranked = [...parts].sort(
+    (a, b) => levelOf(a.ratio, a.rule) - levelOf(b.ratio, b.rule) || a.ratio / a.rule.warn - b.ratio / b.rule.warn,
+  );
+  const weakest = ranked[0];
+  const level = (["fail", "warn", "ok"] as const)[levelOf(weakest.ratio, weakest.rule)];
+  return {
+    id: "picture",
+    ratio: Math.round(weakest.ratio * 10) / 10,
+    level,
+    raise: level === "fail" ? weakest.raise : null,
+  };
 }
