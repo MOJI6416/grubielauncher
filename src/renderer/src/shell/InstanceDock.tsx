@@ -219,7 +219,7 @@ export function InstanceDock({
                 <div
                   key={key}
                   className={cn(
-                    "flex h-10 w-full items-center gap-2.5 rounded-lg pr-1 pl-2",
+                    "flex h-10 w-full items-center gap-2 rounded-lg pr-1 pl-2",
                     isHiddenHere && "opacity-45",
                   )}
                 >
@@ -227,7 +227,7 @@ export function InstanceDock({
                     image={instance.version.image}
                     folder={instance.versionPath}
                     loader={instance.version.loader.name}
-                    className="size-7 rounded-lg"
+                    className="size-6 rounded-md"
                   />
                   <Hint
                     content={name}
@@ -239,27 +239,29 @@ export function InstanceDock({
                       {name}
                     </span>
                   </Hint>
-                  <Hint content={pinLabel} side="right">
-                    <button
-                      type="button"
-                      aria-pressed={isPinned}
-                      aria-label={pinLabel}
-                      onClick={() => setPinned(key, !isPinned)}
-                      className={cn(
-                        "flex size-6 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                        isPinned
-                          ? "text-foreground"
-                          : "text-faint hover:text-foreground",
-                      )}
-                    >
-                      <Pin className="size-3.5" />
-                    </button>
-                  </Hint>
-                  <SlotToggle
-                    hidden={isHiddenHere}
-                    label={name}
-                    onToggle={() => setDockVisible(key, name, isHiddenHere)}
-                  />
+                  <span className="flex shrink-0 items-center gap-0.5">
+                    <Hint content={pinLabel} side="right">
+                      <button
+                        type="button"
+                        aria-pressed={isPinned}
+                        aria-label={pinLabel}
+                        onClick={() => setPinned(key, !isPinned)}
+                        className={cn(
+                          "flex size-6 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                          isPinned
+                            ? "text-foreground"
+                            : "text-faint hover:text-foreground",
+                        )}
+                      >
+                        <Pin className="size-3.5" />
+                      </button>
+                    </Hint>
+                    <SlotToggle
+                      hidden={isHiddenHere}
+                      label={name}
+                      onToggle={() => setDockVisible(key, name, isHiddenHere)}
+                    />
+                  </span>
                 </div>
               );
             })}
@@ -393,7 +395,7 @@ export function InstanceDock({
                             </span>
                           </span>
                         </span>
-                        <span className="flex shrink-0 items-center gap-1.5 group-focus-within:hidden group-hover:hidden">
+                        <span className="flex shrink-0 items-center gap-1.5 group-focus-within:hidden group-hover:hidden group-has-aria-expanded:hidden">
                           {isPinned && (
                             <Pin
                               aria-label={t("layout.pin")}
@@ -412,7 +414,7 @@ export function InstanceDock({
                               variant="ghost"
                               size="icon-xs"
                               aria-label={`${t("common.more")} — ${name}`}
-                              className="mr-1 hidden shrink-0 group-focus-within:flex group-hover:flex data-[state=open]:flex"
+                              className="mr-1 hidden shrink-0 group-focus-within:flex group-hover:flex aria-expanded:flex"
                             >
                               <Ellipsis />
                             </Button>

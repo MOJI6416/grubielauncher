@@ -45,10 +45,7 @@ import { canUseBackendFeature } from "@renderer/utilities/connectivity";
 import { currentRouteAtom } from "@renderer/navigation/store";
 import { navigate } from "@renderer/navigation/navigate";
 import { openPlayTogether } from "@renderer/features/share/togetherRoute";
-import {
-  routeBlockReason,
-  routeBlockedKey,
-} from "@renderer/navigation/access";
+import { routeBlockReason, routeBlockedKey } from "@renderer/navigation/access";
 import { Route } from "@renderer/navigation/routes";
 import type { RunGameParams } from "@renderer/features/launch/types";
 import {
@@ -82,7 +79,10 @@ import {
   useLayoutEditing,
 } from "@renderer/features/layout/useLayout";
 import { SlotToggle } from "@renderer/features/layout/SlotToggle";
-import { ReorderHandle, useNavDrag } from "@renderer/features/layout/ReorderHandle";
+import {
+  ReorderHandle,
+  useNavDrag,
+} from "@renderer/features/layout/ReorderHandle";
 
 const NAV_CLASS =
   "relative flex h-9 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground not-aria-[current=page]:hover:bg-row-hover aria-[current=page]:text-foreground aria-disabled:cursor-not-allowed aria-disabled:opacity-50 disabled:cursor-not-allowed disabled:opacity-50";
@@ -146,7 +146,7 @@ function NavRow({
       <div
         className={cn(
           NAV_CLASS,
-          "pr-1 pl-0.5 data-[drop-target]:bg-row-selected",
+          "gap-2 pr-1 pl-0.5 data-[drop-target]:bg-row-selected",
           hidden && "opacity-45",
         )}
         {...dragProps(slot)}
@@ -311,7 +311,9 @@ export function Sidebar({
   );
 
   const peopleNotes = [
-    peopleNews > 0 ? t("shell.nav.peopleNews", { value: formatBadge(peopleNews) }) : "",
+    peopleNews > 0
+      ? t("shell.nav.peopleNews", { value: formatBadge(peopleNews) })
+      : "",
     playingFriends > 0
       ? t("shell.nav.peoplePlaying", { value: playingFriends })
       : "",
@@ -335,7 +337,9 @@ export function Sidebar({
           <span className="flex shrink-0 items-center gap-1">
             {playingFriends > 0 && (
               <Hint
-                content={t("shell.nav.peoplePlaying", { value: playingFriends })}
+                content={t("shell.nav.peoplePlaying", {
+                  value: playingFriends,
+                })}
                 side="right"
               >
                 <span className="flex items-center gap-1 text-xs tabular-nums text-success">
