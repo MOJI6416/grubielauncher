@@ -76,7 +76,7 @@ import {
 
 const VERSION_ROW_HEIGHT = 52;
 const TAB_CLASS =
-  "min-w-0 group-data-[variant=line]/tabs-list:flex-initial group-data-[variant=line]/tabs-list:px-2.5";
+  "min-w-0 gap-1 group-data-[variant=line]/tabs-list:flex-initial group-data-[variant=line]/tabs-list:px-2";
 
 function releaseTypeClass(type: VersionReleaseType | undefined): string {
   if (type === "beta") return "text-warning";
