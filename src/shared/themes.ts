@@ -1,4 +1,10 @@
-import { contrastRatio, relativeLuminance } from "./accents";
+import {
+  ACCENT_SOFT,
+  NEUTRAL_ACCENT_SOFT,
+  contrastRatio,
+  relativeLuminance,
+  softVariables,
+} from "./accents";
 import { TITLEBAR_OVERLAY } from "./titlebar";
 
 export type ThemeMode = "dark" | "light";
@@ -24,7 +30,7 @@ export interface ThemeColors {
 
 export const DEFAULT_INFO: Record<ThemeMode, string> = {
   dark: "#65b2f1",
-  light: "#1b71bc",
+  light: "#116bb5",
 };
 
 export type BackdropFit = "cover" | "contain" | "stretch";
@@ -64,8 +70,8 @@ export const MAX_USER_THEMES = 30;
 export const MAX_THEME_NAME = 40;
 
 export const BACKDROP_LIMITS = {
-  dim: { min: 0, max: 90, initial: 55 },
-  blur: { min: 0, max: 24, initial: 6 },
+  dim: { min: 0, max: 90, initial: 65 },
+  blur: { min: 0, max: 24, initial: 8 },
   panelOpacity: { min: 70, max: 100, initial: 88 },
 } as const;
 
@@ -166,6 +172,15 @@ function normalizeBackdrop(value: unknown): ThemeBackdrop | null {
   };
 }
 
+export function themeModeOf(colors: Pick<ThemeColors, "surface" | "foreground">): ThemeMode {
+  return relativeLuminance(colors.foreground) > relativeLuminance(colors.surface) ? "dark" : "light";
+}
+
+export function withAccentChoice(theme: ThemeDefinition, overrideThemeId: string): ThemeDefinition {
+  if (!theme.colors.accent || !overrideThemeId || overrideThemeId !== theme.id) return theme;
+  return { ...theme, colors: { ...theme.colors, accent: null } };
+}
+
 export function normalizeTheme(value: unknown): ThemeDefinition | null {
   if (!value || typeof value !== "object") return null;
   const raw = value as Record<string, unknown>;
@@ -190,7 +205,7 @@ export function normalizeTheme(value: unknown): ThemeDefinition | null {
   return {
     id,
     name: (name || id).slice(0, MAX_THEME_NAME),
-    mode: raw.mode === "light" ? "light" : "dark",
+    mode: themeModeOf({ surface: colors.surface, foreground: colors.foreground }),
     colors: {
       background: colors.background.toLowerCase(),
       surface: colors.surface.toLowerCase(),
@@ -253,6 +268,47 @@ export function mixHex(from: string, to: string, amount: number): string {
   return toHex([0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * amount) as [number, number, number]);
 }
 
+type Lab = [number, number, number];
+
+function toLinear(value: number): number {
+  const channel = value / 255;
+  return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+}
+
+function fromLinear(value: number): number {
+  const channel = Math.min(1, Math.max(0, value));
+  return 255 * (channel <= 0.0031308 ? 12.92 * channel : 1.055 * channel ** (1 / 2.4) - 0.055);
+}
+
+export function toOklab(hex: string): Lab {
+  const [r, g, b] = rgb(hex).map(toLinear);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325763 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [
+    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808595867 * s,
+  ];
+}
+
+export function fromOklab([lightness, a, b]: Lab): string {
+  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return toHex([
+    fromLinear(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+    fromLinear(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+    fromLinear(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s),
+  ]);
+}
+
+export function mixOklab(from: string, to: string, amount: number): string {
+  const a = toOklab(from);
+  const b = toOklab(to);
+  return fromOklab([0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * amount) as Lab);
+}
+
 function alpha(hex: string, percent: number): string {
   const [r, g, b] = rgb(hex);
   return `rgb(${r} ${g} ${b} / ${percent}%)`;
@@ -267,13 +323,31 @@ export function textOn(hex: string): string {
     : DARK_TEXT;
 }
 
+const ACCENT_MIN_CONTRAST = 3;
+const NEUTRAL_SPREAD = 24;
+
+function isNeutral(hex: string): boolean {
+  const channels = rgb(hex);
+  return Math.max(...channels) - Math.min(...channels) < NEUTRAL_SPREAD;
+}
+
+export function softAmount(primary: string): number {
+  return isNeutral(primary) ? NEUTRAL_ACCENT_SOFT : ACCENT_SOFT;
+}
+
 export function visibleAccent(
   accent: string,
   colors: ThemeColors,
   mode: ThemeMode,
 ): string {
-  if (contrastRatio(accent, colors.surface) >= 2) return accent;
-  return mixHex(accent, mode === "light" ? "#000000" : "#ffffff", 0.45);
+  if (contrastRatio(accent, colors.surface) >= ACCENT_MIN_CONTRAST) return accent;
+  if (isNeutral(accent)) return mixHex(colors.foreground, colors.surface, 0.12);
+  const target = mode === "light" ? "#000000" : "#ffffff";
+  for (let step = 1; step < 10; step++) {
+    const shade = mixHex(accent, target, step * 0.06);
+    if (contrastRatio(shade, colors.surface) >= ACCENT_MIN_CONTRAST) return shade;
+  }
+  return mixHex(accent, target, 0.6);
 }
 
 export interface ThemePalette {
@@ -305,26 +379,30 @@ export function themePalette(
   };
 }
 
-const LIGHT_SEMANTIC: Record<string, string> = {
+export const LIGHT_SEMANTIC: Record<string, string> = {
   "--destructive": "oklch(0.55 0.2 25)",
   "--destructive-foreground": "oklch(0.99 0 0)",
   "--success": "oklch(0.52 0.13 158)",
   "--success-foreground": "oklch(0.99 0 0)",
-  "--info": "oklch(0.54 0.14 250)",
+  "--info": "oklch(0.52 0.14 250)",
   "--info-foreground": "oklch(0.99 0 0)",
-  "--warning": "oklch(0.6 0.14 70)",
+  "--warning": "oklch(0.56 0.13 65)",
   "--warning-foreground": "oklch(0.99 0 0)",
-  "--loader-forge": "oklch(0.55 0.075 72)",
-  "--loader-fabric": "oklch(0.58 0.09 88)",
+  "--chart-2": "oklch(0.53 0.15 250)",
+  "--chart-3": "oklch(0.54 0.13 158)",
+  "--chart-4": "oklch(0.58 0.14 68)",
+  "--chart-5": "oklch(0.54 0.2 345)",
+  "--loader-forge": "oklch(0.52 0.075 62)",
+  "--loader-fabric": "oklch(0.6 0.11 98)",
   "--loader-quilt": "oklch(0.55 0.17 310)",
-  "--loader-neoforge": "oklch(0.56 0.16 45)",
+  "--loader-neoforge": "oklch(0.56 0.16 42)",
   "--loader-vanilla": "oklch(0.55 0.14 148)",
-  "--loader-legacy-fabric": "oklch(0.55 0.07 60)",
-  "--loader-babric": "oklch(0.55 0.11 255)",
-  "--loader-ornithe": "oklch(0.56 0.11 205)",
-  "--loader-bta": "oklch(0.55 0.13 28)",
-  "--loader-foxloader": "oklch(0.56 0.16 55)",
-  "--loader-cleanroom": "oklch(0.55 0.1 230)",
+  "--loader-legacy-fabric": "oklch(0.57 0.05 115)",
+  "--loader-babric": "oklch(0.52 0.12 262)",
+  "--loader-ornithe": "oklch(0.56 0.1 200)",
+  "--loader-bta": "oklch(0.54 0.16 22)",
+  "--loader-foxloader": "oklch(0.62 0.14 68)",
+  "--loader-cleanroom": "oklch(0.58 0.09 232)",
 };
 
 export function themeVariables(
@@ -358,7 +436,7 @@ export function themeVariables(
     "--border": alpha(foreground, highContrast ? 18 : light ? 12 : 9),
     "--input": alpha(foreground, highContrast ? 26 : light ? 18 : 14),
     "--sidebar-border": alpha(foreground, highContrast ? 16 : light ? 11 : 8),
-    "--lit-edge": alpha(foreground, 6),
+    "--lit-edge": light ? "rgb(255 255 255 / 70%)" : alpha(foreground, 6),
     "--lit-shadow-near": light ? "rgb(0 0 0 / 10%)" : "rgb(0 0 0 / 35%)",
     "--lit-shadow-far": light ? "rgb(0 0 0 / 16%)" : "rgb(0 0 0 / 55%)",
     "--grain-opacity": light ? "0.025" : "0.035",
@@ -367,6 +445,7 @@ export function themeVariables(
     "--ring": palette.primary,
     "--chart-1": palette.primary,
     "--primary-foreground": palette.primaryText,
+    ...softVariables(softAmount(palette.primary)),
     ...(light ? LIGHT_SEMANTIC : {}),
     ...(theme.colors.info
       ? { "--info": theme.colors.info, "--info-foreground": textOn(theme.colors.info) }
@@ -434,8 +513,6 @@ const ZONE_DERIVED: Record<string, string> = {
   "--sidebar-primary": "var(--primary)",
   "--sidebar-primary-foreground": "var(--primary-foreground)",
   "--sidebar-ring": "var(--primary)",
-  "--primary-soft": "color-mix(in oklab, var(--primary) 22%, var(--surface-2))",
-  "--primary-soft-raised": "color-mix(in oklab, var(--primary) 22%, var(--surface-3))",
   "--primary-veil": "color-mix(in oklab, var(--primary) 16%, transparent)",
 };
 
@@ -470,10 +547,23 @@ export type ContrastLevel = "ok" | "warn" | "fail";
 
 type BaseCheckId = "text" | "background" | "muted" | "faint" | "accent" | "accentText";
 
+type SurfaceCheckId =
+  | "selected"
+  | "selectedFaint"
+  | "raised"
+  | "raisedFaint"
+  | "tooltip"
+  | "infoRaised";
+
 export interface ContrastCheck {
-  id: BaseCheckId | ThemeZone | "info";
+  id: BaseCheckId | ThemeZone | "info" | SurfaceCheckId | "picture";
   ratio: number;
   level: ContrastLevel;
+}
+
+export interface ContrastOptions {
+  highContrast?: boolean;
+  surfaces?: boolean;
 }
 
 const CONTRAST_RULES: Record<BaseCheckId, { fail: number; warn: number }> = {
@@ -485,11 +575,40 @@ const CONTRAST_RULES: Record<BaseCheckId, { fail: number; warn: number }> = {
   accentText: { fail: 3, warn: 4.5 },
 };
 
+const GLASS_OPACITY: Record<ThemeMode, number> = { dark: 0.8, light: 0.86 };
+
+export interface SurfacePalette {
+  rowSelected: string;
+  tooltip: string;
+  tooltipText: string;
+  info: string;
+}
+
+export function surfacePalette(
+  theme: ThemeDefinition,
+  accent: string,
+  highContrast = false,
+): SurfacePalette {
+  const palette = themePalette(theme, accent, highContrast);
+  const { surface, foreground, tooltip } = theme.colors;
+  const glass = highContrast
+    ? palette.surface3
+    : mixHex(surface, palette.surface3, GLASS_OPACITY[theme.mode]);
+  const bubble = tooltip ?? glass;
+  return {
+    rowSelected: mixOklab(surface, palette.primary, softAmount(palette.primary) / 100),
+    tooltip: bubble,
+    tooltipText: tooltip ? zoneForeground(tooltip, foreground) : foreground,
+    info: theme.colors.info ?? DEFAULT_INFO[theme.mode],
+  };
+}
+
 export function contrastReport(
   theme: ThemeDefinition,
   accent: string,
+  { highContrast = false, surfaces = false }: ContrastOptions = {},
 ): ContrastCheck[] {
-  const palette = themePalette(theme, accent);
+  const palette = themePalette(theme, accent, highContrast);
   const { background, surface, foreground } = theme.colors;
   const ratios: Record<BaseCheckId, number> = {
     text: contrastRatio(foreground, surface),
@@ -510,15 +629,81 @@ export function contrastReport(
     check(id, ratios[id], CONTRAST_RULES[id]),
   );
   const zones = THEME_ZONES.flatMap((zone) => {
-    const zoned = zonePalette(theme, zone, accent);
+    const zoned = zonePalette(theme, zone, accent, highContrast);
     return zoned ? [check(zone, contrastRatio(zoned.muted, zoned.color), CONTRAST_RULES.muted)] : [];
   });
-  const info = theme.colors.info
-    ? [check("info", contrastRatio(theme.colors.info, surface), CONTRAST_RULES.muted)]
-    : [];
-  return [...base, ...zones, ...info];
+  const info =
+    theme.colors.info || surfaces
+      ? [
+          check(
+            "info",
+            contrastRatio(theme.colors.info ?? DEFAULT_INFO[theme.mode], surface),
+            CONTRAST_RULES.muted,
+          ),
+        ]
+      : [];
+  if (!surfaces) return [...base, ...zones, ...info];
+
+  const layers = surfacePalette(theme, accent, highContrast);
+  const extra = [
+    check("selected", contrastRatio(palette.muted, layers.rowSelected), CONTRAST_RULES.muted),
+    check("selectedFaint", contrastRatio(palette.faint, layers.rowSelected), CONTRAST_RULES.faint),
+    check("raised", contrastRatio(palette.muted, palette.surface3), CONTRAST_RULES.muted),
+    check("raisedFaint", contrastRatio(palette.faint, palette.surface3), CONTRAST_RULES.faint),
+    check("tooltip", contrastRatio(layers.tooltipText, layers.tooltip), CONTRAST_RULES.text),
+    check("infoRaised", contrastRatio(layers.info, palette.surface3), CONTRAST_RULES.muted),
+  ];
+  return [...base, ...zones, ...info, ...extra];
 }
 
 export function isThemeReadable(theme: ThemeDefinition, accent: string): boolean {
   return contrastReport(theme, accent).every((check) => check.level !== "fail");
+}
+
+export interface PictureSample {
+  darkest: string;
+  brightest: string;
+}
+
+export type PictureControl = "dim" | "panelOpacity";
+
+export interface PictureCheck extends ContrastCheck {
+  id: "picture";
+  raise: PictureControl | null;
+}
+
+export function pictureCheck(
+  theme: ThemeDefinition,
+  accent: string,
+  sample: PictureSample,
+  highContrast = false,
+): PictureCheck | null {
+  if (!theme.backdrop) return null;
+  const palette = themePalette(theme, accent, highContrast);
+  const { background, surface, foreground } = theme.colors;
+  const grounds = [sample.darkest, sample.brightest].map((color) =>
+    mixHex(color, background, theme.backdrop!.dim / 100),
+  );
+  const panels = grounds.map((ground) => mixHex(ground, surface, theme.backdrop!.panelOpacity / 100));
+  const worst = (text: string, layers: string[]) =>
+    Math.min(...layers.map((layer) => contrastRatio(text, layer)));
+  const levelOf = (ratio: number, rule: { fail: number; warn: number }) =>
+    ratio < rule.fail ? 0 : ratio < rule.warn ? 1 : 2;
+
+  const parts = [
+    { ratio: worst(foreground, grounds), rule: CONTRAST_RULES.text, raise: "dim" as const },
+    { ratio: worst(palette.muted, grounds), rule: CONTRAST_RULES.faint, raise: "dim" as const },
+    { ratio: worst(palette.muted, panels), rule: CONTRAST_RULES.muted, raise: "panelOpacity" as const },
+  ];
+  const ranked = [...parts].sort(
+    (a, b) => levelOf(a.ratio, a.rule) - levelOf(b.ratio, b.rule) || a.ratio / a.rule.warn - b.ratio / b.rule.warn,
+  );
+  const weakest = ranked[0];
+  const level = (["fail", "warn", "ok"] as const)[levelOf(weakest.ratio, weakest.rule)];
+  return {
+    id: "picture",
+    ratio: Math.round(weakest.ratio * 10) / 10,
+    level,
+    raise: level === "fail" ? weakest.raise : null,
+  };
 }

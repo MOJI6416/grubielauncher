@@ -6879,13 +6879,19 @@
     "title": "Interface theme",
     "newTheme": "New theme",
     "newName": "My theme",
+    "accentFromTheme": "As in theme",
+    "addMenu": {
+      "new": "New",
+      "file": "From file",
+      "code": "From code",
+      "gallery": "From gallery"
+    },
     "copyName": "{{name}} copy",
     "edit": "Edit",
     "duplicate": "Make a copy",
     "delete": "Delete theme",
     "saved": "“{{name}}” theme saved",
     "limit": "You can keep up to {{count}} themes",
-    "accentByTheme": "The “{{name}}” theme sets the accent — untick “Accent” in its editor",
     "command": "Theme: {{name}}",
     "builtIn": {
       "grubie": "Grubie",
@@ -6893,13 +6899,13 @@
       "light": "Light"
     },
     "card": {
-      "ownAccent": "The theme's own accent colour"
+      "ownAccent": "The theme's own accent colour",
+      "unreadable": "Hard to read",
+      "fix": "Fix"
     },
     "editor": {
       "livePreview": "changes show across the launcher right away, until you save or cancel",
       "name": "Name",
-      "mode": "Base",
-      "modeDescription": "Dark or light semantic colours: success, warnings, errors",
       "modes": {
         "dark": "Dark",
         "light": "Light"
@@ -6918,7 +6924,8 @@
       "blur": "Blur",
       "panelOpacity": "Panel opacity",
       "readability": "Readability",
-      "readabilityDescription": "Checked without the picture: dimming keeps text readable over it",
+      "readabilityDescription": "Also checked over the picture: on its lightest and darkest parts",
+      "raise": "Raise “{{control}}”",
       "blocked": "Fix the red items: text can't be read with these colours",
       "save": "Save theme",
       "fit": "Placement",
@@ -6941,8 +6948,8 @@
       },
       "info": "Markers",
       "tooltip": "Tooltips",
-      "ownColors": "Own colours",
-      "ownColorsDescription": "Tick to set the colour yourself, otherwise it comes from the base",
+      "fineTuning": "Fine-tuning",
+      "ownColorsDescription": "Tick to set the colour yourself, otherwise it is picked from the main colours",
       "ownColor": "Own colour: {{name}}",
       "unsaved": "Unsaved changes"
     },
@@ -6955,13 +6962,12 @@
       "accentText": "Button label",
       "sidebar": "Text on the sidebar",
       "topbar": "Text on the top bar",
-      "info": "Markers on panels"
+      "info": "Markers on panels",
+      "picture": "Text over the picture"
     },
     "transfer": {
       "export": "Save to file",
       "copyCode": "Copy code",
-      "openFile": "Open theme file",
-      "pasteCode": "Paste code",
       "dropHint": "or drop a .grubietheme file onto the window",
       "pasteTitle": "Paste a theme code",
       "pasteDescription": "A code carries only the colours; the background picture travels in a theme file",

@@ -6879,13 +6879,19 @@
     "title": "Arayüz teması",
     "newTheme": "Yeni tema",
     "newName": "Temam",
+    "accentFromTheme": "Temadaki gibi",
+    "addMenu": {
+      "new": "Yeni",
+      "file": "Dosyadan",
+      "code": "Koddan",
+      "gallery": "Galeriden"
+    },
     "copyName": "{{name}} kopyası",
     "edit": "Düzenle",
     "duplicate": "Kopyasını oluştur",
     "delete": "Temayı sil",
     "saved": "“{{name}}” teması kaydedildi",
     "limit": "En fazla {{count}} tema saklayabilirsiniz",
-    "accentByTheme": "Vurgu rengini “{{name}}” teması belirliyor — düzenleyicisinde “Vurgu” işaretini kaldırın",
     "command": "Tema: {{name}}",
     "builtIn": {
       "grubie": "Grubie",
@@ -6893,13 +6899,13 @@
       "light": "Açık"
     },
     "card": {
-      "ownAccent": "Temanın kendi vurgu rengi"
+      "ownAccent": "Temanın kendi vurgu rengi",
+      "unreadable": "Zor okunuyor",
+      "fix": "Düzelt"
     },
     "editor": {
       "livePreview": "kaydedene veya iptal edene kadar değişiklikler tüm başlatıcıda hemen görünür",
       "name": "Ad",
-      "mode": "Temel",
-      "modeDescription": "Koyu veya açık durum renkleri: başarı, uyarılar, hatalar",
       "modes": {
         "dark": "Koyu",
         "light": "Açık"
@@ -6918,7 +6924,8 @@
       "blur": "Bulanıklık",
       "panelOpacity": "Panel opaklığı",
       "readability": "Okunabilirlik",
-      "readabilityDescription": "Resimsiz kontrol edilir: karartma üzerindeki metni okunur tutar",
+      "readabilityDescription": "Resmin üzerinde de kontrol edilir: en açık ve en koyu yerlerinde",
+      "raise": "“{{control}}” değerini artırın",
       "blocked": "Kırmızı maddeleri düzeltin: bu renklerle metin okunamaz",
       "save": "Temayı kaydet",
       "fit": "Yerleşim",
@@ -6941,8 +6948,8 @@
       },
       "info": "İşaretler",
       "tooltip": "İpuçları",
-      "ownColors": "Kendi renkleri",
-      "ownColorsDescription": "Rengi kendiniz belirlemek için işaretleyin, yoksa temelden gelir",
+      "fineTuning": "İnce ayar",
+      "ownColorsDescription": "Rengi kendiniz belirlemek için işaretleyin, aksi halde ana renklerden seçilir",
       "ownColor": "Kendi rengi: {{name}}",
       "unsaved": "Kaydedilmemiş değişiklikler var"
     },
@@ -6955,13 +6962,12 @@
       "accentText": "Düğme yazısı",
       "sidebar": "Kenar çubuğundaki yazı",
       "topbar": "Üst çubuktaki yazı",
-      "info": "Paneldeki işaretler"
+      "info": "Paneldeki işaretler",
+      "picture": "Resim üzerindeki metin"
     },
     "transfer": {
       "export": "Dosyaya kaydet",
       "copyCode": "Kodu kopyala",
-      "openFile": "Tema dosyası aç",
-      "pasteCode": "Kod yapıştır",
       "dropHint": "veya bir .grubietheme dosyasını pencereye sürükleyin",
       "pasteTitle": "Tema kodu yapıştır",
       "pasteDescription": "Kod yalnızca renkleri taşır; arka plan resmi tema dosyasıyla aktarılır",

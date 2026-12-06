@@ -4,6 +4,7 @@ import {
   isHexColor,
   normalizeBackdropFrame,
   normalizeTheme,
+  themeModeOf,
   type BackdropFrame,
   type ThemeColors,
   type ThemeDefinition,
@@ -198,7 +199,7 @@ export function galleryThemeToDefinition(
 export function publishPayload(theme: ThemeDefinition): PublishPayload {
   return {
     name: theme.name.trim(),
-    mode: theme.mode,
+    mode: themeModeOf(theme.colors),
     colors: { ...theme.colors },
     backdrop: theme.backdrop
       ? {

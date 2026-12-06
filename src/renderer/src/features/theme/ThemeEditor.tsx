@@ -1,9 +1,13 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Check,
+  ChevronDown,
+  Eye,
+  Image,
   ImageOff,
   ImagePlus,
+  Palette,
   Save,
   Trash2,
   TriangleAlert,
@@ -22,26 +26,29 @@ import {
   DEFAULT_INFO,
   MAX_THEME_NAME,
   contrastReport,
+  themeModeOf,
   themePalette,
   type BackdropFit,
   type ThemeBackdrop,
   type ThemeColors,
   type ThemeDefinition,
-  type ThemeMode,
   type ThemeOptionalColor,
 } from "@/shared/themes";
+import { Collapse } from "@/components/ui/collapse";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { Hint } from "@renderer/components/Hint";
 import { HelpHint } from "@renderer/components/layout/HelpHint";
+import { Panel } from "@renderer/components/layout/Panel";
 import { pickBackdrop } from "./themesStore";
 import { BackdropFramer } from "./BackdropFramer";
 import { countFeature } from "@renderer/features/usage/usage";
+import { usePictureCheck } from "./pictureSample";
 
 type BaseColor = "background" | "surface" | "foreground";
 type OwnColor = "accent" | ThemeOptionalColor;
 
 const BASE_COLORS: BaseColor[] = ["background", "surface", "foreground"];
-const OWN_COLORS: OwnColor[] = ["accent", "info", "sidebar", "topbar", "tooltip"];
+const FINE_COLORS: ThemeOptionalColor[] = ["info", "sidebar", "topbar", "tooltip"];
 
 const OWN_LABEL: Record<OwnColor, string> = {
   accent: "theme.editor.accent",
@@ -184,9 +191,17 @@ export function ThemeEditor({
   onDelete: () => void;
 }) {
   const { t } = useTranslation();
-  const report = contrastReport(draft, accent);
-  const hasFailure = report.some((check) => check.level === "fail");
+  const colorReport = contrastReport(draft, accent);
+  const picture = usePictureCheck(draft, accent);
+  const report = picture ? [...colorReport, picture] : colorReport;
+  const hasFailure = colorReport.some((check) => check.level === "fail");
   const canSave = !hasFailure && !!draft.name.trim();
+  const raise = picture?.raise
+    ? t("theme.editor.raise", { control: t(`theme.editor.${picture.raise}`) })
+    : null;
+  const [isFineOpen, setFineOpen] = useState(() =>
+    FINE_COLORS.some((key) => !!draft.colors[key]),
+  );
 
   const ownDefaults: Record<OwnColor, string> = {
     accent,
@@ -199,8 +214,10 @@ export function ThemeEditor({
   const ownValue = (key: OwnColor): string | undefined =>
     key === "accent" ? (draft.colors.accent ?? undefined) : draft.colors[key];
 
-  const setBase = (key: BaseColor, value: string) =>
-    onChange({ ...draft, colors: { ...draft.colors, [key]: value } });
+  const setBase = (key: BaseColor, value: string) => {
+    const colors = { ...draft.colors, [key]: value };
+    onChange({ ...draft, mode: themeModeOf(colors), colors });
+  };
 
   const setOwn = (key: OwnColor, value: string | null) => {
     if (key === "accent") {
@@ -242,8 +259,8 @@ export function ThemeEditor({
 
   return (
     <div className="flex min-w-0 flex-col">
-      <div className="grid grid-cols-2 gap-4">
-        <div className="surface-lit flex min-w-0 flex-col rounded-xl bg-surface-2 py-1">
+      <div className="grid grid-cols-2 items-start gap-4">
+        <Panel icon={Palette} title={t("theme.editor.colors")} bodyClassName="pb-1">
           <Block
             title={t("theme.editor.name")}
             htmlFor="theme-editor-name"
@@ -258,63 +275,65 @@ export function ThemeEditor({
             }
           />
 
-          <Block
-            title={t("theme.editor.mode")}
-            hint={t("theme.editor.modeDescription")}
-            control={
-              <SegmentedControl<ThemeMode>
-                ariaLabel={t("theme.editor.mode")}
-                value={draft.mode}
-                onChange={(mode) => onChange({ ...draft, mode })}
-                options={(["dark", "light"] as ThemeMode[]).map((mode) => ({
-                  value: mode,
-                  label: t(`theme.editor.modes.${mode}`),
-                }))}
+          <div className="grid grid-cols-2 gap-1.5 px-4 pt-1 pb-2">
+            {BASE_COLORS.map((key) => (
+              <ColorField
+                key={key}
+                label={t(`theme.editor.${key}`)}
+                value={draft.colors[key]}
+                onChange={(value) => setBase(key, value)}
               />
-            }
-          />
+            ))}
+            <ColorField
+              label={t(OWN_LABEL.accent)}
+              value={ownValue("accent") ?? ownDefaults.accent}
+              own={!!ownValue("accent")}
+              onOwnChange={(own) => setOwn("accent", own ? ownDefaults.accent : null)}
+              onChange={(next) => setOwn("accent", next)}
+            />
+          </div>
 
-          <Block title={t("theme.editor.colors")}>
-            <div className="grid grid-cols-3 gap-1.5">
-              {BASE_COLORS.map((key) => (
-                <ColorField
-                  key={key}
-                  label={t(`theme.editor.${key}`)}
-                  value={draft.colors[key]}
-                  onChange={(value) => setBase(key, value)}
-                />
-              ))}
+          <div className="px-4 pt-1 pb-2">
+            <div className="flex min-h-8 items-center gap-1.5">
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-expanded={isFineOpen}
+                onClick={() => setFineOpen((open) => !open)}
+                className="-ml-2 text-foreground"
+              >
+                <ChevronDown className={cn("transition-transform", !isFineOpen && "-rotate-90")} />
+                {t("theme.editor.fineTuning")}
+              </Button>
+              <HelpHint content={t("theme.editor.ownColorsDescription")} />
             </div>
-          </Block>
+            <Collapse show={isFineOpen}>
+              <div className="grid grid-cols-2 gap-1.5 pt-1.5">
+                {FINE_COLORS.map((key) => {
+                  const value = ownValue(key);
+                  return (
+                    <ColorField
+                      key={key}
+                      label={t(OWN_LABEL[key])}
+                      value={value ?? ownDefaults[key]}
+                      own={!!value}
+                      onOwnChange={(own) => setOwn(key, own ? ownDefaults[key] : null)}
+                      onChange={(next) => setOwn(key, next)}
+                    />
+                  );
+                })}
+              </div>
+            </Collapse>
+          </div>
+        </Panel>
 
-          <Block
-            title={t("theme.editor.ownColors")}
-            hint={t("theme.editor.ownColorsDescription")}
-          >
-            <div className="grid grid-cols-2 gap-1.5">
-              {OWN_COLORS.map((key) => {
-                const value = ownValue(key);
-                return (
-                  <ColorField
-                    key={key}
-                    label={t(OWN_LABEL[key])}
-                    value={value ?? ownDefaults[key]}
-                    own={!!value}
-                    onOwnChange={(own) => setOwn(key, own ? ownDefaults[key] : null)}
-                    onChange={(next) => setOwn(key, next)}
-                  />
-                );
-              })}
-            </div>
-          </Block>
-        </div>
-
-        <div className="surface-lit flex min-w-0 flex-col rounded-xl bg-surface-2 py-1">
-          <Block
+        <div className="flex min-w-0 flex-col gap-4">
+          <Panel
+            icon={Image}
             title={t("theme.editor.picture")}
-            hint={t("theme.editor.pictureDescription")}
-            control={
-              <div className="flex items-center gap-1">
+            action={
+              <>
+                <HelpHint content={t("theme.editor.pictureDescription")} />
                 <Button variant="secondary" size="sm" onClick={() => void choosePicture()}>
                   <ImagePlus />
                   {draft.backdrop ? t("theme.editor.change") : t("theme.editor.pick")}
@@ -331,11 +350,11 @@ export function ThemeEditor({
                     </Button>
                   </Hint>
                 )}
-              </div>
+              </>
             }
           >
             {draft.backdrop && (
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2 px-4 pt-1 pb-3">
                 <div className="flex items-start gap-3">
                   <BackdropFramer
                     backdrop={draft.backdrop}
@@ -384,13 +403,14 @@ export function ThemeEditor({
                 </p>
               </div>
             )}
-          </Block>
+          </Panel>
 
-          <Block
+          <Panel
+            icon={Eye}
             title={t("theme.editor.readability")}
-            hint={t("theme.editor.readabilityDescription")}
+            action={<HelpHint content={t("theme.editor.readabilityDescription")} />}
           >
-            <ul className="grid gap-y-1">
+            <ul className="grid gap-y-1 px-4 pt-1 pb-3">
               {report.map((check) => (
                 <li key={check.id} className="flex min-w-0 items-center gap-1.5 text-xs">
                   {check.level === "ok" ? (
@@ -416,7 +436,13 @@ export function ThemeEditor({
                 </li>
               ))}
             </ul>
-          </Block>
+            {raise && (
+              <p className="flex items-center gap-1.5 px-4 pb-3 text-xs text-warning">
+                <TriangleAlert className="size-3.5 shrink-0" />
+                {raise}
+              </p>
+            )}
+          </Panel>
         </div>
       </div>
 

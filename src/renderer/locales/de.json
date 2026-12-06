@@ -6879,13 +6879,19 @@
     "title": "Design der Oberfläche",
     "newTheme": "Neues Design",
     "newName": "Mein Design",
+    "accentFromTheme": "Wie im Design",
+    "addMenu": {
+      "new": "Neu",
+      "file": "Aus Datei",
+      "code": "Aus Code",
+      "gallery": "Aus der Galerie"
+    },
     "copyName": "{{name}} – Kopie",
     "edit": "Bearbeiten",
     "duplicate": "Kopie erstellen",
     "delete": "Design löschen",
     "saved": "Design „{{name}}“ gespeichert",
     "limit": "Sie können bis zu {{count}} Designs speichern",
-    "accentByTheme": "Das Design „{{name}}“ bestimmt den Akzent – entfernen Sie im Editor den Haken bei „Akzent“",
     "command": "Design: {{name}}",
     "builtIn": {
       "grubie": "Grubie",
@@ -6893,13 +6899,13 @@
       "light": "Hell"
     },
     "card": {
-      "ownAccent": "Eigene Akzentfarbe des Designs"
+      "ownAccent": "Eigene Akzentfarbe des Designs",
+      "unreadable": "Schwer lesbar",
+      "fix": "Beheben"
     },
     "editor": {
       "livePreview": "Änderungen sind sofort im ganzen Launcher sichtbar, bis Sie speichern oder abbrechen",
       "name": "Name",
-      "mode": "Grundlage",
-      "modeDescription": "Dunkle oder helle Bedeutungsfarben: Erfolg, Warnungen, Fehler",
       "modes": {
         "dark": "Dunkel",
         "light": "Hell"
@@ -6918,7 +6924,8 @@
       "blur": "Unschärfe",
       "panelOpacity": "Deckkraft der Flächen",
       "readability": "Lesbarkeit",
-      "readabilityDescription": "Ohne Bild geprüft: Das Abdunkeln hält Text darüber lesbar",
+      "readabilityDescription": "Auch über dem Bild geprüft: an seinen hellsten und dunkelsten Stellen",
+      "raise": "„{{control}}“ erhöhen",
       "blocked": "Beheben Sie die roten Punkte: Mit diesen Farben ist Text nicht lesbar",
       "save": "Design speichern",
       "fit": "Platzierung",
@@ -6941,8 +6948,8 @@
       },
       "info": "Markierungen",
       "tooltip": "Tooltips",
-      "ownColors": "Eigene Farben",
-      "ownColorsDescription": "Haken setzen, um die Farbe selbst festzulegen, sonst kommt sie aus der Basis",
+      "fineTuning": "Feinabstimmung",
+      "ownColorsDescription": "Ankreuzen, um die Farbe selbst festzulegen, sonst wird sie aus den Grundfarben abgeleitet",
       "ownColor": "Eigene Farbe: {{name}}",
       "unsaved": "Ungespeicherte Änderungen"
     },
@@ -6955,13 +6962,12 @@
       "accentText": "Schrift auf Schaltflächen",
       "sidebar": "Text in der Seitenleiste",
       "topbar": "Text in der oberen Leiste",
-      "info": "Markierungen auf Flächen"
+      "info": "Markierungen auf Flächen",
+      "picture": "Text über dem Bild"
     },
     "transfer": {
       "export": "Als Datei speichern",
       "copyCode": "Code kopieren",
-      "openFile": "Design-Datei öffnen",
-      "pasteCode": "Code einfügen",
       "dropHint": "oder eine .grubietheme-Datei ins Fenster ziehen",
       "pasteTitle": "Design-Code einfügen",
       "pasteDescription": "Ein Code überträgt nur die Farben, das Hintergrundbild kommt per Design-Datei",

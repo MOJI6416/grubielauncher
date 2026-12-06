@@ -64,7 +64,7 @@
     "fontMono": 4
   },
   "features/settings": {
-    "fontMono": 7
+    "fontMono": 6
   },
   "features/share": {
     "fontMono": 2
@@ -87,7 +87,7 @@
   "_total": {
     "uppercase": 0,
     "tracking": 0,
-    "fontMono": 115,
+    "fontMono": 114,
     "bigRadius": 0,
     "gradient": 23,
     "backdropBlur": 0,

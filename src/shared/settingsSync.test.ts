@@ -47,6 +47,12 @@ describe("synced settings", () => {
     }
   });
 
+  it("carries the accent choice over a theme accent together with the theme", () => {
+    expect(SYNCED_SETTING_KEYS).toContain("accentOverride");
+    const after = settings({ themeId: "mine", accentOverride: "mine" });
+    expect(stampChanges(settings(), after, {}, 7)).toEqual({ themeId: 7, accentOverride: 7 });
+  });
+
   it("stamps only the synced fields that really changed", () => {
     const before = settings();
     const after = settings({ accent: "cyan", xmx: 8192, interface: { ...before.interface } });
