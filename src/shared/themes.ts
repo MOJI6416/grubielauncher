@@ -70,8 +70,8 @@ export const MAX_USER_THEMES = 30;
 export const MAX_THEME_NAME = 40;
 
 export const BACKDROP_LIMITS = {
-  dim: { min: 0, max: 90, initial: 55 },
-  blur: { min: 0, max: 24, initial: 6 },
+  dim: { min: 0, max: 90, initial: 65 },
+  blur: { min: 0, max: 24, initial: 8 },
   panelOpacity: { min: 70, max: 100, initial: 88 },
 } as const;
 

@@ -406,7 +406,12 @@ export function ThemeSection({
                             {isActive && (
                               <Check
                                 className="size-3.5"
-                                style={{ color: swatch.primaryText }}
+                                style={{
+                                  color:
+                                    swatch.primary === ACCENTS[id].primary
+                                      ? ACCENTS[id].foreground
+                                      : swatch.primaryText,
+                                }}
                               />
                             )}
                           </button>
