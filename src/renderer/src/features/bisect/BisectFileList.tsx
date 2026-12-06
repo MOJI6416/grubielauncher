@@ -85,6 +85,7 @@ export function BisectFileList({
         {isLoading ? (
           <ListSkeleton
             rows={8}
+            lines={1}
             rowClassName="h-[34px]"
             iconClassName="size-6 rounded-md"
           />

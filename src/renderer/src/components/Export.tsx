@@ -630,6 +630,7 @@ export function Export({
               {items === null ? (
                 <ListSkeleton
                   rows={5}
+                  lines={1}
                   rowClassName="h-8"
                   iconClassName="size-4 rounded-[4px]"
                 />

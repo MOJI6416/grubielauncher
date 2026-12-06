@@ -111,7 +111,7 @@ export function PickerList({
         className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden p-1"
       >
         {items.length === 0 && isLoading ? (
-          <ListSkeleton rows={10} rowClassName="h-7.5" iconClassName="hidden" />
+          <ListSkeleton rows={10} lines={1} rowClassName="h-7.5" iconClassName="hidden" />
         ) : items.length === 0 ? (
           <Empty className="h-full gap-2 p-4">
             <EmptyDescription>{emptyText}</EmptyDescription>
