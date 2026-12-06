@@ -7269,7 +7269,6 @@
     },
     "settingsHint": "iguales en todas las instancias",
     "autoConnect": "Conectar las instancias nuevas",
-    "autoConnectDescription": "Una instancia nueva recibe los ajustes compartidos desde el principio",
     "connectedCount": "Instancias con ajustes compartidos: {{connected}} de {{total}}",
     "connectRest_one": "Conectar {{count}} más",
     "connectRest_many": "Conectar {{count}} más",

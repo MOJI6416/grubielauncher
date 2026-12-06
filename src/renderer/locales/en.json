@@ -7205,7 +7205,6 @@
     },
     "settingsHint": "the same in every instance",
     "autoConnect": "Connect new instances",
-    "autoConnectDescription": "A new instance gets shared settings right away",
     "connectedCount": "Instances with shared settings: {{connected}} of {{total}}",
     "connectRest_one": "Connect {{count}} more",
     "connectRest_other": "Connect {{count}} more",

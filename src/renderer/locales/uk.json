@@ -7316,7 +7316,6 @@
     },
     "settingsHint": "одні для всіх збірок",
     "autoConnect": "Під'єднувати нові збірки",
-    "autoConnectDescription": "Нова збірка одразу отримує спільні налаштування",
     "connectedCount": "Збірок зі спільними налаштуваннями: {{connected}} з {{total}}",
     "connectRest_one": "Під'єднати ще {{count}}",
     "connectRest_few": "Під'єднати ще {{count}}",

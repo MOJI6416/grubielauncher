@@ -1,3 +1,4 @@
+import { Layers } from "@/components/icons";
 import { useEffect, useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
@@ -127,6 +128,7 @@ export function SharedSettingsGroup({ query }: { query: string }) {
 
   return (
     <SettingsGroup
+      icon={Layers}
       entry="sharedGameSettings"
       title={t("settings.index.sharedGameSettings.title")}
       hint={t("sharedSettings.settingsHint")}
@@ -135,7 +137,6 @@ export function SharedSettingsGroup({ query }: { query: string }) {
       <SettingRow
         htmlFor="settings-shared-auto"
         title={t("sharedSettings.autoConnect")}
-        hint={t("sharedSettings.autoConnectDescription")}
         query={query}
         control={
           <Switch

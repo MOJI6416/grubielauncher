@@ -7205,7 +7205,6 @@
     },
     "settingsHint": "tüm kurulumlarda aynı",
     "autoConnect": "Yeni kurulumları bağla",
-    "autoConnectDescription": "Yeni bir kurulum ortak ayarları hemen alır",
     "connectedCount": "Ortak ayarlı kurulumlar: {{connected}} / {{total}}",
     "connectRest_one": "{{count}} tane daha bağla",
     "connectRest_other": "{{count}} tane daha bağla",
