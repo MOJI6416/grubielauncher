@@ -5522,6 +5522,7 @@
   },
   "instanceSettings": {
     "resetAll": "Launcher-Werte verwenden",
+    "asLauncher": "Wie im Launcher",
     "optimizedHint": "Fügt {{flags}} Flags für den Garbage Collector hinzu",
     "priorityHint": "Das Spiel bekommt mehr Prozessorzeit",
     "runningHint": "Die Instanz läuft: Einstellungen gelten beim nächsten Start.",

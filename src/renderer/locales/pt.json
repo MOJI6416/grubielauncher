@@ -5574,6 +5574,7 @@
   },
   "instanceSettings": {
     "resetAll": "Usar os valores do launcher",
+    "asLauncher": "Como no launcher",
     "optimizedHint": "Adiciona {{flags}} flags do coletor de lixo",
     "priorityHint": "O jogo recebe mais tempo do processador",
     "runningHint": "A instância está rodando: as configurações valem na próxima inicialização.",

@@ -5522,6 +5522,7 @@
   },
   "instanceSettings": {
     "resetAll": "Use launcher values",
+    "asLauncher": "Same as launcher",
     "optimizedHint": "Adds {{flags}} garbage collector flags",
     "priorityHint": "The game gets more processor time",
     "runningHint": "The instance is running: settings apply on the next launch.",

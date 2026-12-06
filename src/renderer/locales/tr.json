@@ -5522,6 +5522,7 @@
   },
   "instanceSettings": {
     "resetAll": "Başlatıcı değerlerini kullan",
+    "asLauncher": "Başlatıcıdaki gibi",
     "optimizedHint": "{{flags}} çöp toplayıcı bayrağı ekler",
     "priorityHint": "Oyun daha fazla işlemci zamanı alır",
     "runningHint": "Kurulum çalışıyor: ayarlar bir sonraki başlatmada uygulanır.",

@@ -5574,6 +5574,7 @@
   },
   "instanceSettings": {
     "resetAll": "Utiliser les valeurs du launcher",
+    "asLauncher": "Comme le launcher",
     "optimizedHint": "Ajoute {{flags}} flags du ramasse-miettes",
     "priorityHint": "Le jeu obtient plus de temps processeur",
     "runningHint": "L’instance est lancée : les paramètres s’appliqueront au prochain lancement.",

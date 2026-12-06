@@ -5574,6 +5574,7 @@
   },
   "instanceSettings": {
     "resetAll": "Usar los valores del launcher",
+    "asLauncher": "Como en el launcher",
     "optimizedHint": "Agrega {{flags}} flags del recolector de basura",
     "priorityHint": "El juego recibe más tiempo de procesador",
     "runningHint": "La instancia está en marcha: la configuración se aplicará en el próximo inicio.",

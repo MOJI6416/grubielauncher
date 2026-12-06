@@ -5623,6 +5623,7 @@
   },
   "instanceSettings": {
     "resetAll": "Użyj wartości launchera",
+    "asLauncher": "Jak w launcherze",
     "optimizedHint": "Dodaje flagi odśmiecacza pamięci ({{flags}})",
     "priorityHint": "Gra dostaje więcej czasu procesora",
     "runningHint": "Instancja działa: ustawienia zadziałają przy następnym uruchomieniu.",
