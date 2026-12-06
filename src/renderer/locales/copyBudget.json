@@ -600,8 +600,8 @@
     "multiSentence": 0
   },
   "theme": {
-    "chars": 3539,
-    "explanatory": 14,
+    "chars": 3548,
+    "explanatory": 15,
     "long": 0,
     "multiSentence": 0
   },
@@ -708,8 +708,8 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 169836,
-    "explanatory": 686,
+    "chars": 169845,
+    "explanatory": 687,
     "long": 21,
     "multiSentence": 55
   }

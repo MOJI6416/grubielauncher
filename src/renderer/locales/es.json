@@ -6981,6 +6981,7 @@
         "topbar": "Barra superior"
       },
       "info": "Marcas",
+      "tooltip": "Sugerencias",
       "ownColors": "Colores propios",
       "ownColorsDescription": "Marque para elegir el color usted mismo; si no, se toma de la base",
       "ownColor": "Color propio: {{name}}",

@@ -6917,6 +6917,7 @@
         "topbar": "Top bar"
       },
       "info": "Markers",
+      "tooltip": "Tooltips",
       "ownColors": "Own colours",
       "ownColorsDescription": "Tick to set the colour yourself, otherwise it comes from the base",
       "ownColor": "Own colour: {{name}}",

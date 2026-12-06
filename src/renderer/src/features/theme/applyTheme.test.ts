@@ -7,6 +7,7 @@ function fakeRoot() {
   const style = new Map<string, string>();
   return {
     classes,
+    style,
     root: {
       classList: {
         toggle: (name: string, force: boolean) => {
@@ -44,5 +45,24 @@ describe("applyThemeVariables", () => {
 
     applyThemeVariables(theme("dark"), "violet", false);
     expect(classes.has("dark")).toBe(true);
+  });
+
+  it("clears a theme's tooltip and info colours when the next theme has none", () => {
+    const { style, root } = fakeRoot();
+    globalThis.document = { documentElement: root } as unknown as Document;
+    const dark = theme("dark");
+
+    applyThemeVariables(
+      { ...dark, id: "mine", colors: { ...dark.colors, tooltip: "#f4f1e8", info: "#f2b84b" } },
+      "violet",
+      false,
+    );
+    expect(style.get("--tooltip")).toBe("#f4f1e8");
+    expect(style.get("--info")).toBe("#f2b84b");
+
+    applyThemeVariables({ ...dark, id: "other" }, "violet", false);
+    expect(style.has("--tooltip")).toBe(false);
+    expect(style.has("--tooltip-foreground")).toBe(false);
+    expect(style.has("--info")).toBe(false);
   });
 });

@@ -6985,6 +6985,7 @@
         "topbar": "Barre du haut"
       },
       "info": "Repères",
+      "tooltip": "Info-bulles",
       "ownColors": "Couleurs propres",
       "ownColorsDescription": "Cochez pour choisir la couleur vous-même, sinon elle vient de la base",
       "ownColor": "Couleur propre : {{name}}",

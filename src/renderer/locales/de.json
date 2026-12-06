@@ -6917,6 +6917,7 @@
         "topbar": "Obere Leiste"
       },
       "info": "Markierungen",
+      "tooltip": "Tooltips",
       "ownColors": "Eigene Farben",
       "ownColorsDescription": "Haken setzen, um die Farbe selbst festzulegen, sonst kommt sie aus der Basis",
       "ownColor": "Eigene Farbe: {{name}}",

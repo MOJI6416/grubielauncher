@@ -11,12 +11,15 @@ import {
   type ThemeDefinition,
 } from "@/shared/themes";
 
+const LIGHT_THEME = BUILT_IN_THEMES.find((theme) => theme.mode === "light")!;
+
 const THEMED_VARIABLES = new Set([
   ...Object.keys(accentVariables(DEFAULT_ACCENT)),
   ...Object.keys(
     themeVariables(
       {
-        ...BUILT_IN_THEMES.find((theme) => theme.mode === "light")!,
+        ...LIGHT_THEME,
+        colors: { ...LIGHT_THEME.colors, info: "#1b71bc", tooltip: "#202024" },
         backdrop: { path: "x", dim: 0, blur: 0, panelOpacity: 90, fit: "cover", focusX: 50, focusY: 50 },
       },
       ACCENTS[DEFAULT_ACCENT].primary,

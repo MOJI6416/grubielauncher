@@ -7050,6 +7050,7 @@
         "topbar": "Górny pasek"
       },
       "info": "Oznaczenia",
+      "tooltip": "Podpowiedzi",
       "ownColors": "Własne kolory",
       "ownColorsDescription": "Zaznacz, aby samodzielnie ustawić kolor, inaczej pochodzi z bazy",
       "ownColor": "Własny kolor: {{name}}",

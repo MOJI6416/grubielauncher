@@ -6981,6 +6981,7 @@
         "topbar": "Barra superior"
       },
       "info": "Marcadores",
+      "tooltip": "Dicas",
       "ownColors": "Cores próprias",
       "ownColorsDescription": "Marque para definir a cor você mesmo; caso contrário, ela vem da base",
       "ownColor": "Cor própria: {{name}}",

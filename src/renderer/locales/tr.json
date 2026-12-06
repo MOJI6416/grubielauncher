@@ -6917,6 +6917,7 @@
         "topbar": "Üst çubuk"
       },
       "info": "İşaretler",
+      "tooltip": "İpuçları",
       "ownColors": "Kendi renkleri",
       "ownColorsDescription": "Rengi kendiniz belirlemek için işaretleyin, yoksa temelden gelir",
       "ownColor": "Kendi rengi: {{name}}",
