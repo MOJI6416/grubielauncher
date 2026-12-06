@@ -61,7 +61,7 @@ jobs:
         run: npm test
 
       - name: Dependency audit
-        run: npm audit --audit-level=high
+        run: node --test .github/scripts/audit-gate.test.mjs && node .github/scripts/audit-gate.mjs
 
       - name: Build Electron + Vite app
         run: ${{ matrix.build_command }}
