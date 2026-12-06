@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   buildInstanceTabs,
+  fitInstanceTabs,
   resolveActiveTab,
-  splitInstanceTabs,
 } from "./instanceTabs";
 
 const base = {
@@ -104,27 +104,63 @@ describe("buildInstanceTabs", () => {
   });
 });
 
-describe("splitInstanceTabs", () => {
-  it("keeps five tabs on the bar and the rest under More", () => {
-    const { primary, more } = splitInstanceTabs(
-      buildInstanceTabs({
-        ...base,
-        hasServerManager: true,
-        hasStatistics: true,
-        hasModpack: true,
-        hasModpackUpdate: true,
-      }),
-    );
+describe("fitInstanceTabs", () => {
+  const widths = [60, 80, 50, 70, 90, 70, 60];
+  const row = 60 + 80 + 50 + 70 + 90 + 70 + 60 + 6 * 20;
 
-    expect(primary.map((tab) => tab.id)).toEqual([
-      "overview",
-      "content",
-      "worlds",
-      "servers",
-      "settings",
-    ]);
-    expect(more.map((tab) => tab.id)).toEqual(["modpack", "statistics", "logs"]);
-    expect(more.some((tab) => tab.alert)).toBe(true);
+  it("keeps every tab on the bar when the row fits", () => {
+    expect(
+      fitInstanceTabs({ widths, available: row, gap: 20, moreWidth: 60 }),
+    ).toBe(widths.length);
+  });
+
+  it("moves the tail under More only when the row does not fit", () => {
+    const count = fitInstanceTabs({
+      widths,
+      available: row - 1,
+      gap: 20,
+      moreWidth: 60,
+    });
+
+    expect(count).toBe(5);
+    expect(
+      widths.slice(0, count).reduce((sum, width) => sum + width, 0) +
+        count * 20 +
+        60,
+    ).toBeLessThanOrEqual(row - 1);
+  });
+
+  it("makes room for a wider More when it carries the open tab", () => {
+    const plain = fitInstanceTabs({
+      widths,
+      available: 520,
+      gap: 20,
+      moreWidth: 60,
+      activeIndex: 6,
+    });
+    const wide = fitInstanceTabs({
+      widths,
+      available: 520,
+      gap: 20,
+      moreWidth: 60,
+      activeIndex: 6,
+      activeMoreWidth: 140,
+    });
+
+    expect(wide).toBeLessThan(plain);
+  });
+
+  it("keeps an open tab on the bar when it fits before More", () => {
+    expect(
+      fitInstanceTabs({
+        widths,
+        available: 520,
+        gap: 20,
+        moreWidth: 60,
+        activeIndex: 1,
+        activeMoreWidth: 400,
+      }),
+    ).toBe(5);
   });
 });
 
