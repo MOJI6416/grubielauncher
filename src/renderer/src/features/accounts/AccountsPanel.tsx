@@ -7,6 +7,8 @@ import {
   Search,
   TriangleAlert,
   UserRound,
+  UserPlus,
+  Users,
 } from "@/components/icons";
 import type { ILocalAccount } from "@/types/Account";
 import { Button } from "@/components/ui/button";
@@ -210,7 +212,7 @@ export function AccountsPanel() {
     return (
       <div className="flex h-full min-h-0 flex-col gap-3">
         {header}
-        <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
+        <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <TriangleAlert className="text-warning" />
@@ -245,7 +247,10 @@ export function AccountsPanel() {
     return (
       <div className="flex h-full min-h-0 flex-col gap-3">
         {header}
-        <div className="min-h-0 flex-1 rounded-xl bg-surface-2" {...dropProps}>
+        <div
+          className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2"
+          {...dropProps}
+        >
           <AccountsWelcome connectivity={connectivity} onPick={pickProvider} />
         </div>
       </div>
@@ -261,9 +266,10 @@ export function AccountsPanel() {
       >
         <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
           {accounts.length > 0 && (
-            <div className="flex shrink-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
+            <div className="surface-lit flex shrink-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
               <div className="flex h-7 items-center justify-between gap-2 px-1.5">
-                <p className="text-sm font-semibold">
+                <p className="flex min-w-0 items-center gap-2 text-sm font-semibold">
+                  <Users className="size-4 shrink-0 text-muted-foreground" />
                   {t("accounts.accounts")}
                 </p>
                 <span className="text-xs text-faint tabular-nums">
@@ -425,10 +431,11 @@ export function AccountsPanel() {
           <div
             className={cn(
               "flex shrink-0 flex-col gap-1 rounded-xl bg-surface-2 p-2 transition-shadow duration-[var(--dur)]",
-              highlightAdd && "ring-2 ring-ring",
+              highlightAdd ? "ring-2 ring-ring" : "surface-lit",
             )}
           >
-            <p className="flex h-7 items-center px-1.5 text-sm font-semibold">
+            <p className="flex h-7 items-center gap-2 px-1.5 text-sm font-semibold">
+              <UserPlus className="size-4 shrink-0 text-muted-foreground" />
               {t("accounts.addSection")}
             </p>
 
@@ -486,7 +493,7 @@ export function AccountsPanel() {
           </div>
         </div>
 
-        <div className="min-h-0 overflow-y-auto rounded-xl bg-surface-2 p-4">
+        <div className="surface-lit min-h-0 overflow-y-auto rounded-xl bg-surface-2 p-4">
           {progress ? (
             <AuthProgressView
               progress={progress}

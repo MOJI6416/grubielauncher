@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FolderOpen, MonitorPlay } from "@/components/icons";
+import {
+  FolderOpen,
+  MonitorPlay,
+  Gamepad2,
+  Shield,
+  Sparkles,
+  FolderSearch,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { Switch } from "@/components/ui/switch";
@@ -66,7 +73,7 @@ export function PrivacySection({
 
   return (
     <div className="flex flex-col gap-4">
-      <SettingsGroup title={t("settings.streamer.title")}>
+      <SettingsGroup icon={MonitorPlay} title={t("settings.streamer.title")}>
         {visible("streamerMode") && (
           <SettingRow
             entry="streamerMode"
@@ -117,7 +124,7 @@ export function PrivacySection({
         )}
       </SettingsGroup>
 
-      <SettingsGroup title={t("settings.discordGroup")}>
+      <SettingsGroup icon={Gamepad2} title={t("settings.discordGroup")}>
         {visible("discordActivity") && (
           <SettingRow
             entry="discordActivity"
@@ -165,7 +172,7 @@ export function PrivacySection({
         )}
       </SettingsGroup>
 
-      <SettingsGroup title={t("settings.sections.privacy")}>
+      <SettingsGroup icon={Shield} title={t("settings.sections.privacy")}>
         {visible("directConnect") && (
           <SettingRow
             entry="directConnect"
@@ -263,7 +270,7 @@ export function PrivacySection({
       </SettingsGroup>
 
       {(visible("agentChatSync") || visible("aiLogAnalysis")) && (
-        <SettingsGroup title={t("settings.sections.assistant")}>
+        <SettingsGroup icon={Sparkles} title={t("settings.sections.assistant")}>
           {visible("agentChatSync") && (
             <SettingRow
               entry="agentChatSync"
@@ -306,6 +313,7 @@ export function PrivacySection({
 
       {visible("allowedPaths") && (
         <SettingsGroup
+          icon={FolderSearch}
           entry="allowedPaths"
           title={t("settings.allowedPaths.title")}
           hint={t("settings.allowedPaths.description")}

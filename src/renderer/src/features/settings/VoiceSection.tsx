@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Keyboard, Loader2 } from "@/components/icons";
+import { Keyboard, Loader2, Headphones } from "@/components/icons";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -72,7 +72,7 @@ export function VoiceSection({
   };
 
   return (
-    <SettingsGroup title={t("settings.sections.voice")}>
+    <SettingsGroup icon={Headphones} title={t("settings.sections.voice")}>
       {visible("voiceDevices") && (
         <SettingRow
           entry="voiceDevices"

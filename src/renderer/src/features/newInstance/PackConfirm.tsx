@@ -1,6 +1,12 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Download, Repeat, RotateCw, TriangleAlert } from "@/components/icons";
+import {
+  Download,
+  Repeat,
+  RotateCw,
+  TriangleAlert,
+  PackagePlus,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { VirtualizedSelect } from "@/components/ui/virtualized-select";
 import { Hint } from "@renderer/components/Hint";
@@ -282,6 +288,7 @@ export function PackConfirm({
         )}
 
         <PackContentList
+          className="surface-lit"
           title={t("addVersion.preview.content")}
           items={contentItems}
           emptyText={t("newInstance.emptyContent")}
@@ -300,6 +307,7 @@ export function PackConfirm({
       </div>
 
       <Panel
+        icon={PackagePlus}
         title={t("addVersion.preview.title")}
         bodyClassName="flex flex-col gap-3 overflow-y-auto px-4 pb-3"
       >

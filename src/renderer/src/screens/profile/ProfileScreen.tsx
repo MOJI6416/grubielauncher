@@ -47,7 +47,7 @@ function ProfilePlaceholder({ isOwn }: { isOwn: boolean }) {
     <div aria-busy className="flex h-full min-h-0 flex-col gap-3">
       <ProfileHeader isOwn={isOwn} />
       <div className="flex min-h-0 flex-1 gap-4">
-        <div className="flex w-72 shrink-0 flex-col items-center gap-3 rounded-xl bg-surface-2 p-4">
+        <div className="surface-lit flex w-72 shrink-0 flex-col items-center gap-3 rounded-xl bg-surface-2 p-4">
           <Skeleton className="size-[88px] shrink-0 rounded-xl" />
           <Skeleton className="h-5 w-32 shrink-0 rounded" />
           <Skeleton className="h-3 w-20 shrink-0 rounded" />
@@ -98,7 +98,7 @@ export function ProfileScreen({
     return (
       <div className="flex h-full min-h-0 flex-col gap-3">
         <ProfileHeader isOwn={isOwn} />
-        <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
+        <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <UserRound />

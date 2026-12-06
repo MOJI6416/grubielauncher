@@ -94,7 +94,7 @@ export function VersionGrid({
 
   if (entries.length === 0) {
     return (
-      <Empty className="min-h-0 flex-1 gap-3 rounded-xl bg-surface-2 p-4">
+      <Empty className="surface-lit min-h-0 flex-1 gap-3 rounded-xl bg-surface-2 p-4">
         <EmptyDescription>{emptyText}</EmptyDescription>
         {emptyAction}
       </Empty>

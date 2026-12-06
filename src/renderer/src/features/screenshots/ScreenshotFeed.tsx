@@ -61,9 +61,9 @@ const Tile = memo(function Tile({
       type="button"
       aria-label={`${shot.instanceName} · ${label}`}
       onClick={() => onOpen(shot)}
-      className="group flex size-full min-w-0 flex-col gap-1.5 rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex size-full min-w-0 flex-col gap-1.5 rounded-lg text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <span className="block min-h-0 w-full flex-1 overflow-hidden rounded-xl bg-surface-2 transition-opacity group-hover:opacity-90">
+      <span className="block min-h-0 w-full flex-1 overflow-hidden rounded-lg bg-surface-3 transition-opacity group-hover:opacity-90">
         {url ? (
           <img
             src={url}
@@ -233,7 +233,10 @@ export function ScreenshotFeed({ instance }: { instance?: string }) {
         />
       </div>
 
-      <div ref={setScroller} className="min-h-0 flex-1 overflow-y-auto">
+      <div
+        ref={setScroller}
+        className="surface-lit min-h-0 flex-1 overflow-y-auto rounded-xl bg-surface-2 p-2"
+      >
         {isLoading ? (
           <div
             className="grid gap-3"
@@ -242,11 +245,11 @@ export function ScreenshotFeed({ instance }: { instance?: string }) {
             }}
           >
             {Array.from({ length: columns * 3 }).map((_, index) => (
-              <Skeleton key={index} className="aspect-video rounded-xl" />
+              <Skeleton key={index} className="aspect-video rounded-lg" />
             ))}
           </div>
         ) : total === 0 ? (
-          <Empty className="h-full rounded-xl bg-surface-2">
+          <Empty className="h-full">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <Camera />
@@ -266,7 +269,7 @@ export function ScreenshotFeed({ instance }: { instance?: string }) {
             </Button>
           </Empty>
         ) : visible.length === 0 ? (
-          <Empty className="h-full rounded-xl bg-surface-2">
+          <Empty className="h-full">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <Search />

@@ -40,6 +40,8 @@ import {
   Loader2,
   Trash,
   TriangleAlert,
+  PenLine,
+  ListChecks,
 } from "@/components/icons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -1421,6 +1423,7 @@ export function Share({
       <div className="flex min-h-0 flex-1 gap-4">
         <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
           <Panel
+            icon={ListChecks}
             title={
               shareType === "update"
                 ? t("share.publish.whatUpdateTitle")
@@ -1541,6 +1544,7 @@ export function Share({
 
         <div className="flex min-h-0 w-[320px] shrink-0 flex-col gap-4">
           <Panel
+            icon={PenLine}
             title={t("share.description.label")}
             action={
               <span className="text-xs text-faint tabular-nums">

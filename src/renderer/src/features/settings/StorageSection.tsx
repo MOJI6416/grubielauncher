@@ -19,6 +19,9 @@ import {
   Trash2,
   TriangleAlert,
   type IconComponent,
+  Folder,
+  HardDrive,
+  Package,
 } from "@/components/icons";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -239,7 +242,7 @@ export function StorageSection({
       {showUsage && (
         <div
           data-settings-entry="storageUsage"
-          className="shrink-0 scroll-my-3 rounded-xl bg-surface-2 px-4 py-3.5 transition-shadow data-[flash]:ring-2 data-[flash]:ring-primary/50"
+          className="surface-lit shrink-0 scroll-my-3 rounded-xl bg-surface-2 px-4 py-3.5 transition-shadow data-[flash]:ring-2 data-[flash]:ring-primary/50"
         >
           <div className="flex items-end justify-between gap-3">
             <div className="min-w-0">
@@ -319,7 +322,11 @@ export function StorageSection({
       {visible("dataLocation") && <DataLocationGroup query={query} />}
 
       {visible("folders") && (
-        <SettingsGroup entry="folders" title={t("settings.folders.title")}>
+        <SettingsGroup
+          icon={Folder}
+          entry="folders"
+          title={t("settings.folders.title")}
+        >
           <PathRow
             label={t("settings.folders.launcher")}
             path={paths.launcher}
@@ -346,6 +353,7 @@ export function StorageSection({
       >
         {showUsage && (
           <SettingsGroup
+            icon={HardDrive}
             title={
               <Highlighted
                 text={t("settings.storage.categoriesTitle")}
@@ -400,6 +408,7 @@ export function StorageSection({
         <div className="flex flex-col gap-4">
           {showCleanup && (
             <SettingsGroup
+              icon={Trash2}
               entry="storageCleanup"
               title={
                 <Highlighted
@@ -486,7 +495,10 @@ export function StorageSection({
           )}
 
           {showUsage && !isLoading && versions.entries.length > 0 && (
-            <SettingsGroup title={t("settings.storage.byVersion")}>
+            <SettingsGroup
+              icon={Package}
+              title={t("settings.storage.byVersion")}
+            >
               {versions.entries.map((version) => {
                 const key = instanceByFolder.get(version.name);
                 const body = (

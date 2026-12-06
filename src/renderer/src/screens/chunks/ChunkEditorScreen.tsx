@@ -101,7 +101,7 @@ export function ChunkEditorScreen({
 
   if (!instance || !world) {
     return (
-      <Empty className="h-full rounded-xl bg-surface-2">
+      <Empty className="surface-lit h-full rounded-xl bg-surface-2">
         <EmptyHeader>
           <EmptyTitle>
             {instance ? t("worldChunks.worldMissing") : t("versions.notFound")}

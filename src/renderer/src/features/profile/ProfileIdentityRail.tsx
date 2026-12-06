@@ -190,7 +190,7 @@ export function ProfileIdentityRail({
   ];
 
   return (
-    <aside className="flex w-72 shrink-0 flex-col gap-5 overflow-hidden rounded-xl bg-surface-2 p-4">
+    <aside className="surface-lit flex w-72 shrink-0 flex-col gap-5 overflow-hidden rounded-xl bg-surface-2 p-4">
       <div className="flex shrink-0 flex-col items-center gap-3">
         <AccountHead
           account={{

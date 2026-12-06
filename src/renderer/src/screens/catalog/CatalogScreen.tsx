@@ -253,9 +253,12 @@ export function CatalogScreen() {
         />
       </div>
 
-      <div ref={setScroller} className="-mr-1 min-h-0 flex-1 overflow-y-auto pr-1">
+      <div
+        ref={setScroller}
+        className="surface-lit min-h-0 flex-1 overflow-y-auto rounded-xl bg-surface-2 p-1.5"
+      >
         {!isOnline ? (
-          <Empty className="h-full rounded-xl bg-surface-2">
+          <Empty className="h-full">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <CloudOff />
@@ -266,7 +269,7 @@ export function CatalogScreen() {
         ) : catalog.isLoading || !meta.isReady ? (
           <ListSkeleton rows={9} />
         ) : catalog.error && catalog.items.length === 0 ? (
-          <Empty className="h-full rounded-xl bg-surface-2">
+          <Empty className="h-full">
             <EmptyHeader>
               <EmptyTitle>{t("catalog.failed", { source: sourceName })}</EmptyTitle>
             </EmptyHeader>
@@ -276,7 +279,7 @@ export function CatalogScreen() {
             </Button>
           </Empty>
         ) : catalog.items.length === 0 ? (
-          <Empty className="h-full rounded-xl bg-surface-2">
+          <Empty className="h-full">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <SearchX />

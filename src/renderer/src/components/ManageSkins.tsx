@@ -211,7 +211,7 @@ export function ManageSkins({
             aria-busy
             className="grid h-full min-h-0 gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_300px]"
           >
-            <div className="grid min-h-0 grid-cols-[repeat(auto-fill,minmax(104px,1fr))] content-start gap-2 overflow-hidden rounded-xl bg-surface-2 p-2.5">
+            <div className="surface-lit grid min-h-0 grid-cols-[repeat(auto-fill,minmax(104px,1fr))] content-start gap-2 overflow-hidden rounded-xl bg-surface-2 p-2.5">
               {Array.from({ length: 8 }).map((_, index) => (
                 <Skeleton key={index} className="h-26 w-full rounded-lg" />
               ))}
@@ -219,7 +219,7 @@ export function ManageSkins({
 
             <Skeleton className="min-h-0 rounded-xl" />
 
-            <div className="flex min-h-0 flex-col gap-2.5 overflow-hidden rounded-xl bg-surface-2 p-3">
+            <div className="surface-lit flex min-h-0 flex-col gap-2.5 overflow-hidden rounded-xl bg-surface-2 p-3">
               <Skeleton className="h-4 w-32 shrink-0 rounded" />
               <Skeleton className="h-3 w-24 shrink-0 rounded" />
               <Skeleton className="h-9 w-full shrink-0 rounded-lg" />
@@ -227,7 +227,7 @@ export function ManageSkins({
             </div>
           </div>
         ) : !data || !account || !authData ? (
-          <Empty className="h-full rounded-xl bg-surface-2">
+          <Empty className="surface-lit h-full rounded-xl bg-surface-2">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <ShieldAlert />

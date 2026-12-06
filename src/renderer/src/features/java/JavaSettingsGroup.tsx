@@ -128,6 +128,7 @@ export function JavaSettingsGroup({ query }: { query: string }) {
 
   return (
     <SettingsGroup
+      icon={Coffee}
       entry="java"
       title={t("java.title")}
       hint={t("java.hint")}

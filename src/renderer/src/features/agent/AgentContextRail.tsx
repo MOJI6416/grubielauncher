@@ -74,7 +74,7 @@ export function AgentContextRail({
   };
 
   return (
-    <aside className="flex h-full min-h-0 w-60 shrink-0 flex-col gap-2.5 overflow-y-auto rounded-xl bg-surface-2 p-2.5">
+    <aside className="surface-lit flex h-full min-h-0 w-60 shrink-0 flex-col gap-2.5 overflow-y-auto rounded-xl bg-surface-2 p-2.5">
       <div>
         <div className="flex items-baseline gap-2 px-1 pb-1.5">
           <span className="text-xs font-medium text-muted-foreground">

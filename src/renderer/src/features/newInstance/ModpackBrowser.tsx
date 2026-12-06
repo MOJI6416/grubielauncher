@@ -419,7 +419,7 @@ export function ModpackBrowser({
       )}
 
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_20rem] gap-4">
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+        <section className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           <div
             ref={setScrollElement}
             className="min-h-0 flex-1 overflow-y-auto p-1.5"
@@ -573,7 +573,7 @@ export function ModpackBrowser({
           )}
         </section>
 
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+        <section className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           {!detail.project && pending && isBusy && stage ? (
             <div className="flex h-full flex-col items-center justify-center gap-4 px-6">
               <InstanceCover

@@ -3,7 +3,19 @@ import { useTranslation } from "react-i18next";
 import ReactCountryFlag from "react-country-flag";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, Maximize2 } from "@/components/icons";
+import {
+  ChevronRight,
+  Headphones,
+  Joystick,
+  Keyboard,
+  List,
+  Maximize2,
+  MessageSquare,
+  Monitor,
+  ScrollText,
+  Search,
+  type IconComponent,
+} from "@/components/icons";
 import { Slider } from "@/components/ui/slider";
 import {
   Select,
@@ -24,7 +36,11 @@ import { SettingRow, SettingsGroup } from "./SettingsPrimitives";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { Hint } from "@renderer/components/Hint";
 import type { SettingsEntryId } from "./catalog";
-import { SHORTCUT_GROUPS, shortcutKey } from "./shortcuts";
+import {
+  SHORTCUT_GROUPS,
+  shortcutKey,
+  type ShortcutGroupId,
+} from "./shortcuts";
 import { previewSound } from "@renderer/utilities/sounds";
 import { openBigMode } from "@renderer/features/bigMode/bigModeStore";
 import { openSubView } from "./subView";
@@ -137,7 +153,7 @@ export function InterfaceSection({
 
   return (
     <div className="flex flex-col gap-4">
-      <SettingsGroup title={t("settings.sections.interface")}>
+      <SettingsGroup icon={Monitor} title={t("settings.sections.interface")}>
         {visible("language") && (
           <SettingRow
             entry="language"
@@ -375,7 +391,10 @@ export function InterfaceSection({
       </SettingsGroup>
 
       {(visible("gamepad") || visible("bigMode")) && (
-        <SettingsGroup title={t("settings.interface.groups.gamepad")}>
+        <SettingsGroup
+          icon={Joystick}
+          title={t("settings.interface.groups.gamepad")}
+        >
           {visible("gamepad") && (
             <SettingRow
               entry="gamepad"
@@ -436,6 +455,15 @@ export function InterfaceSection({
   );
 }
 
+const SHORTCUT_GROUP_ICON: Record<ShortcutGroupId, IconComponent> = {
+  global: Keyboard,
+  palette: Search,
+  lists: List,
+  logs: ScrollText,
+  chat: MessageSquare,
+  gamepad: Joystick,
+};
+
 export function ShortcutsView({ settings }: { settings: TSettings }) {
   const { t } = useTranslation();
 
@@ -444,6 +472,7 @@ export function ShortcutsView({ settings }: { settings: TSettings }) {
       {SHORTCUT_GROUPS.map((group) => (
         <SettingsGroup
           key={group.id}
+          icon={SHORTCUT_GROUP_ICON[group.id]}
           title={t(`settings.interface.shortcutGroups.${group.id}`)}
         >
           {group.items.map((shortcut) => (
@@ -459,7 +488,10 @@ export function ShortcutsView({ settings }: { settings: TSettings }) {
         </SettingsGroup>
       ))}
 
-      <SettingsGroup title={t("settings.interface.shortcutGroups.voice")}>
+      <SettingsGroup
+        icon={Headphones}
+        title={t("settings.interface.shortcutGroups.voice")}
+      >
         <ShortcutLine label={t("settings.interface.shortcuts.voice.ptt")}>
           {settings.voicePtt && settings.voicePttBind ? (
             <Keys combos={[[settings.voicePttBind.label]]} />

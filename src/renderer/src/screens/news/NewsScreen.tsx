@@ -92,7 +92,7 @@ export function NewsScreen() {
   });
 
   const body = !isNetwork ? (
-    <Empty className="h-full rounded-xl bg-surface-2">
+    <Empty className="surface-lit h-full rounded-xl bg-surface-2">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <CloudOff />
@@ -104,7 +104,7 @@ export function NewsScreen() {
   ) : isLoading && !cards.length ? (
     <NewsBodySkeleton />
   ) : !cards.length ? (
-    <Empty className="h-full rounded-xl bg-surface-2">
+    <Empty className="surface-lit h-full rounded-xl bg-surface-2">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <Newspaper />

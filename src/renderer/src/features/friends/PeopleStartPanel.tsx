@@ -9,6 +9,8 @@ import {
   RotateCw,
   UserPlus,
   Users,
+  Headphones,
+  Gamepad2,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -50,7 +52,7 @@ interface PeopleStartPanelProps {
   t: TFunction;
 }
 
-const EMPTY = "min-h-0 flex-1 rounded-xl bg-surface-2";
+const EMPTY = "surface-lit min-h-0 flex-1 rounded-xl bg-surface-2";
 
 function PlaceRow({
   place,
@@ -240,6 +242,7 @@ export function PeopleStartPanel({
         <>
           {places.length > 0 && (
             <Panel
+              icon={Gamepad2}
               title={t("friends.hub.places")}
               className="min-h-0 shrink"
               bodyClassName="overflow-y-auto px-2 pb-2"
@@ -258,6 +261,7 @@ export function PeopleStartPanel({
 
           {voiceRooms.length > 0 && (
             <Panel
+              icon={Headphones}
               title={t("friends.hub.voice")}
               className="min-h-0 shrink"
               bodyClassName="overflow-y-auto px-2 pb-2"

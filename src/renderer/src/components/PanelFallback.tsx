@@ -77,7 +77,7 @@ function BoardPanel() {
 function MasterDetailPanel() {
   return (
     <div className="grid h-full min-h-0 grid-cols-[minmax(0,1fr)_21rem] gap-3">
-      <section className="flex min-h-0 flex-col gap-2 overflow-hidden rounded-xl border border-border bg-card p-2.5">
+      <section className="surface-lit flex min-h-0 flex-col gap-2 overflow-hidden rounded-xl bg-surface-2 p-2.5">
         <div className="flex h-8 shrink-0 items-center gap-2">
           <Skeleton className="h-8 min-w-0 flex-1 rounded-lg" />
           <Skeleton className="h-8 w-24 rounded-lg" />
@@ -85,7 +85,7 @@ function MasterDetailPanel() {
         <Rows count={5} height="h-13 rounded-lg" />
       </section>
 
-      <aside className="flex min-h-0 flex-col gap-2 overflow-hidden rounded-xl border border-border bg-card p-2.5">
+      <aside className="surface-lit flex min-h-0 flex-col gap-2 overflow-hidden rounded-xl bg-surface-2 p-2.5">
         <Skeleton className="h-24 w-full shrink-0 rounded-lg" />
         <Skeleton className="h-4 w-2/3 shrink-0 rounded" />
         <Skeleton className="h-3 w-1/2 shrink-0 rounded" />
@@ -98,7 +98,7 @@ function MasterDetailPanel() {
 function StackedPanel() {
   return (
     <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
-      <div className="flex h-16 shrink-0 items-center gap-3 rounded-xl border border-border bg-card px-3">
+      <div className="surface-lit flex h-16 shrink-0 items-center gap-3 rounded-xl bg-surface-2 px-3">
         <Skeleton className="size-9 shrink-0 rounded-lg" />
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <Skeleton className="h-3.5 w-40 rounded" />
@@ -114,7 +114,7 @@ function StackedPanel() {
 
 function CardPanel() {
   return (
-    <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+    <section className="surface-lit flex h-full min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
       <header className="flex h-10 shrink-0 items-center gap-2 px-4">
         <Skeleton className="h-3.5 w-32 rounded" />
       </header>
@@ -140,12 +140,12 @@ function RosterPanel() {
       </div>
 
       <div className="flex min-h-0 flex-1 gap-3">
-        <div className="flex min-h-0 w-[300px] shrink-0 flex-col gap-1.5 overflow-hidden rounded-xl border border-border bg-card p-2">
+        <div className="surface-lit flex min-h-0 w-[300px] shrink-0 flex-col gap-1.5 overflow-hidden rounded-xl bg-surface-2 p-2">
           <Skeleton className="h-8 w-full shrink-0 rounded-lg" />
           <Rows count={6} height="h-8.5 rounded-lg" />
         </div>
 
-        <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden rounded-xl border border-border bg-card p-3">
+        <div className="surface-lit flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden rounded-xl bg-surface-2 p-3">
           <div className="flex h-10 shrink-0 items-center gap-2.5">
             <Skeleton className="size-9 shrink-0 rounded-full" />
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -191,7 +191,7 @@ function TabsPanel() {
 
 function WizardPanel() {
   return (
-    <section className="flex h-full min-h-0 overflow-hidden rounded-xl border border-border bg-card">
+    <section className="surface-lit flex h-full min-h-0 overflow-hidden rounded-xl bg-surface-2">
       <nav className="flex w-44 shrink-0 flex-col gap-1 border-r border-border bg-surface-1 p-2">
         <Skeleton className="mb-1 h-2.5 w-20 rounded" />
         <Rows count={4} height="h-9 rounded-lg" />

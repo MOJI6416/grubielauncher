@@ -241,7 +241,7 @@ export function ThemeEditor({
   return (
     <div className="flex min-w-0 flex-col">
       <div className="grid grid-cols-2 gap-4">
-        <div className="flex min-w-0 flex-col rounded-xl bg-surface-2 py-1">
+        <div className="surface-lit flex min-w-0 flex-col rounded-xl bg-surface-2 py-1">
           <Block
             title={t("theme.editor.name")}
             htmlFor="theme-editor-name"
@@ -307,7 +307,7 @@ export function ThemeEditor({
           </Block>
         </div>
 
-        <div className="flex min-w-0 flex-col rounded-xl bg-surface-2 py-1">
+        <div className="surface-lit flex min-w-0 flex-col rounded-xl bg-surface-2 py-1">
           <Block
             title={t("theme.editor.picture")}
             hint={t("theme.editor.pictureDescription")}
@@ -418,7 +418,7 @@ export function ThemeEditor({
         </div>
       </div>
 
-      <div className="sticky bottom-0 z-10 mt-4 flex min-w-0 items-center gap-2 rounded-xl bg-surface-2 px-4 py-2">
+      <div className="surface-lit sticky bottom-0 z-10 mt-4 flex min-w-0 items-center gap-2 rounded-xl bg-surface-2 px-4 py-2">
         {!isNew && (
           <Button variant="ghost" size="sm" className="text-destructive" onClick={onDelete}>
             <Trash2 />

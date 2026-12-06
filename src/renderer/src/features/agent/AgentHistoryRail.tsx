@@ -149,7 +149,7 @@ export function AgentHistoryRail({
   };
 
   return (
-    <div className="flex h-full min-h-0 w-52 shrink-0 flex-col rounded-xl bg-surface-2">
+    <div className="surface-lit flex h-full min-h-0 w-52 shrink-0 flex-col rounded-xl bg-surface-2">
       <div className="space-y-2 p-2">
         <Button
           variant="outline"

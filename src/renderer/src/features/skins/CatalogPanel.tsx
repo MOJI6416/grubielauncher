@@ -585,7 +585,7 @@ export function CatalogPanel({
       </div>
 
       <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+        <div className="surface-lit flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           {isLoading && items.length === 0 ? (
             <TileSkeleton className="flex-1 p-2.5" />
           ) : items.length === 0 ? (
@@ -728,7 +728,7 @@ export function CatalogPanel({
 
         <div className="flex min-h-0 flex-col gap-2.5">
           <SkinStage
-            className="min-h-0 flex-1"
+            className="surface-lit min-h-0 flex-1"
             skinUrl={catalogPreviewSkinUrl(selected, playerSkinUrl)}
             capeUrl={selected?.capeUrl ?? undefined}
             model={selected?.model ?? "auto"}
@@ -736,7 +736,7 @@ export function CatalogPanel({
             defaultAutoRotate={Boolean(selected) && selected?.type !== "skin"}
           />
 
-          <div className="shrink-0 rounded-xl bg-surface-2 p-3">
+          <div className="surface-lit shrink-0 rounded-xl bg-surface-2 p-3">
             {selected ? (
               <div className="grid gap-2">
                 <div className="min-w-0">

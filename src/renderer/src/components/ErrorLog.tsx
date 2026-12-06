@@ -100,7 +100,7 @@ export function ErrorLogView() {
 
   if (groups.length === 0) {
     return (
-      <Empty className="rounded-xl bg-surface-2 py-10">
+      <Empty className="surface-lit rounded-xl bg-surface-2 py-10">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <BellOff />
@@ -119,10 +119,7 @@ export function ErrorLogView() {
         const crash = group.crashKey ? aiCrashes[group.crashKey] : undefined;
 
         return (
-          <div
-            key={group.id}
-            className="rounded-xl bg-surface-2"
-          >
+          <div key={group.id} className="surface-lit rounded-xl bg-surface-2">
             <div className="flex min-w-0 items-start gap-2 px-4 py-3">
               {group.details ? (
                 <Hint content={t("errorLog.details")}>

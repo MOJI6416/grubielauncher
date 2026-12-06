@@ -48,16 +48,6 @@ import {
   type SettingsEntryId,
   type SettingsSectionId,
 } from "@renderer/features/settings/catalog";
-
-const SECTION_ICON: Record<SettingsSectionId, IconComponent> = {
-  game: Cpu,
-  downloads: Download,
-  appearance: Palette,
-  voice: Headphones,
-  privacy: Shield,
-  storage: HardDrive,
-  launcher: AppWindow,
-};
 import {
   searchSettings,
   type SettingsSearchEntry,
@@ -84,6 +74,16 @@ import {
 } from "@renderer/features/settings/settingsFocus";
 import { useSlidingIndicator } from "@renderer/utilities/useSlidingIndicator";
 import { SlidingIndicator } from "@renderer/components/SlidingIndicator";
+
+const SECTION_ICON: Record<SettingsSectionId, IconComponent> = {
+  game: Cpu,
+  downloads: Download,
+  appearance: Palette,
+  voice: Headphones,
+  privacy: Shield,
+  storage: HardDrive,
+  launcher: AppWindow,
+};
 
 export function SettingsScreen({
   section,
@@ -349,7 +349,7 @@ export function SettingsScreen({
         <nav
           ref={sectionIndicator.containerRef}
           aria-label={t("settings.title")}
-          className="relative flex w-44 shrink-0 flex-col gap-0.5 overflow-x-hidden overflow-y-auto"
+          className="surface-lit relative flex w-48 shrink-0 flex-col gap-0.5 overflow-x-hidden overflow-y-auto rounded-xl bg-surface-2 p-1.5"
         >
           <SlidingIndicator
             indicator={sectionIndicator}
@@ -414,7 +414,7 @@ export function SettingsScreen({
           className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto pr-1 pb-1"
         >
           {linkMatches.length > 0 && (
-            <SettingsGroup title={t("settings.search.elsewhere")}>
+            <SettingsGroup icon={Search} title={t("settings.search.elsewhere")}>
               {linkMatches.map((id) => (
                 <SettingRow
                   key={id}
@@ -506,7 +506,7 @@ function EmptySearch({
   const { t } = useTranslation();
 
   return (
-    <Empty className="h-full rounded-xl bg-surface-2">
+    <Empty className="surface-lit h-full rounded-xl bg-surface-2">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <Search />

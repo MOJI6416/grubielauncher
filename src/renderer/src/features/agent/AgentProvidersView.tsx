@@ -389,7 +389,7 @@ export function AgentProvidersView({
         <div className="flex w-full max-w-2xl min-w-0 flex-col gap-3">
           {!state ? (
             loadFailed ? (
-              <Empty className="rounded-xl bg-surface-2">
+              <Empty className="surface-lit rounded-xl bg-surface-2">
                 <EmptyHeader>
                   <EmptyMedia variant="icon">
                     <TriangleAlert />
@@ -606,7 +606,7 @@ export function AgentProvidersView({
               </div>
             </>
           ) : state.providers.length === 0 ? (
-            <Empty className="rounded-xl bg-surface-2">
+            <Empty className="surface-lit rounded-xl bg-surface-2">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
                   <KeyRound />

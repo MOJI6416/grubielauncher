@@ -16,7 +16,7 @@ import { countFeature } from "@renderer/features/usage/usage";
 const api = window.api;
 
 const CARD =
-  "group relative flex min-w-0 overflow-hidden rounded-xl bg-surface-2 text-left outline-none transition-colors hover:bg-surface-3 focus-visible:ring-3 focus-visible:ring-ring/40";
+  "surface-lit group relative flex min-w-0 overflow-hidden rounded-xl bg-surface-2 text-left outline-none transition-colors hover:bg-surface-3 focus-visible:ring-3 focus-visible:ring-ring/40";
 
 export type NewsCardProps = {
   card: NewsCard;
@@ -338,7 +338,7 @@ export function SponsoredCard({
   const { t } = useTranslation();
 
   return (
-    <div className="group relative flex h-[4.5rem] min-w-0 items-stretch overflow-hidden rounded-xl bg-surface-2 p-1.5 transition-colors hover:bg-surface-3">
+    <div className="surface-lit group relative flex h-[4.5rem] min-w-0 items-stretch overflow-hidden rounded-xl bg-surface-2 p-1.5 transition-colors hover:bg-surface-3">
       <button
         type="button"
         onClick={() => {

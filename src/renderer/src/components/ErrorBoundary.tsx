@@ -68,7 +68,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 
     return (
       <div className="flex h-screen w-screen items-center justify-center bg-background p-8">
-        <div className="flex w-full max-w-lg flex-col gap-4 rounded-xl border border-destructive/35 bg-card p-5">
+        <div className="surface-lit flex w-full max-w-lg flex-col gap-4 rounded-xl border border-destructive/35 bg-surface-2 p-5">
           <div className="flex flex-col gap-1.5">
             <p className="text-base font-semibold text-foreground">
               {i18n.t("errorBoundary.title")}

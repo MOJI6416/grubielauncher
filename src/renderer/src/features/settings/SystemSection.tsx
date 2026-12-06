@@ -1,3 +1,4 @@
+import { AppWindow } from "@/components/icons";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Switch } from "@/components/ui/switch";
@@ -94,7 +95,7 @@ export function SystemSection({
   };
 
   return (
-    <SettingsGroup title={t("settings.sections.system")}>
+    <SettingsGroup icon={AppWindow} title={t("settings.sections.system")}>
       {visible("closeToTray") && (
         <SettingRow
           entry="closeToTray"

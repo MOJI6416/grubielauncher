@@ -279,7 +279,7 @@ export function AgentScreen({
       return (
         <div className="flex h-full min-h-0 flex-col gap-3">
           {header}
-          <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
+          <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <CircleAlert />
@@ -328,9 +328,9 @@ export function AgentScreen({
           onOpenChat={(id) => navigate({ name: "agent", chatId: id })}
         />
 
-        <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
+        <section className="surface-lit flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
           <header className="flex h-10 shrink-0 items-center gap-2 px-4">
-            <Sparkles className="size-4 shrink-0 text-faint" />
+            <Sparkles className="size-4 shrink-0 text-muted-foreground" />
             <Hint content={chatTitle} variant="text" truncatedOnly>
               <span className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
                 {chatTitle}
