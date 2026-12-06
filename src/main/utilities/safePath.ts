@@ -264,8 +264,14 @@ export function revokeBlessedPath(target: unknown): boolean {
 
 function canonicalize(target: string): string | null {
   const resolved = path.resolve(target)
-  let existing = resolved
 
+  try {
+    return path.resolve(fs.realpathSync.native(resolved))
+  } catch {
+    if (fs.existsSync(resolved)) return null
+  }
+
+  let existing = resolved
   while (!fs.existsSync(existing)) {
     const parent = path.dirname(existing)
     if (parent === existing) return null
@@ -286,8 +292,16 @@ function canonicalizeRoot(root: string): string | null {
   const cached = canonicalRootCache.get(root)
   if (cached) return cached
 
-  const canonical = canonicalize(root)
-  if (canonical && fs.existsSync(root)) canonicalRootCache.set(root, canonical)
+  const resolved = path.resolve(root)
+  if (!fs.existsSync(resolved)) {
+    const parent = path.dirname(resolved)
+    if (parent === resolved) return null
+    const canonicalParent = canonicalizeRoot(parent)
+    return canonicalParent ? path.resolve(canonicalParent, path.basename(resolved)) : null
+  }
+
+  const canonical = canonicalize(resolved)
+  if (canonical) canonicalRootCache.set(root, canonical)
 
   return canonical
 }
@@ -314,11 +328,19 @@ function isAllowedPath(
   roots: string[],
   access: BlessedAccess = 'read'
 ): boolean {
-  loadPersistedRoots()
-  pruneBlessedEntries()
-
   const canonicalTarget = canonicalize(target)
   if (!canonicalTarget) return false
+
+  return isAllowedCanonical(canonicalTarget, roots, access)
+}
+
+function isAllowedCanonical(
+  canonicalTarget: string,
+  roots: string[],
+  access: BlessedAccess
+): boolean {
+  loadPersistedRoots()
+  pruneBlessedEntries()
 
   const insideRoot = roots.some((root) => {
     const canonicalRoot = canonicalizeRoot(root)
@@ -364,10 +386,7 @@ function managedJavaRoots(): string[] {
     .filter((root): root is string => root !== null)
 }
 
-function isProtectedWritePath(resolved: string): boolean {
-  const canonicalTarget = canonicalize(resolved)
-  if (!canonicalTarget) return true
-
+function isProtectedWritePath(canonicalTarget: string): boolean {
   const persistedRoots = canonicalizeRoot(getPersistedRootsPath())
   if (persistedRoots && isSamePath(canonicalTarget, persistedRoots)) return true
 
@@ -386,9 +405,12 @@ export function isWritablePath(target: unknown): target is string {
 
   const resolved = resolveOrNull(target)
   if (!resolved) return false
-  if (isProtectedWritePath(resolved)) return false
 
-  return isAllowedPath(resolved, getLauncherRoots(), 'readwrite')
+  const canonicalTarget = canonicalize(resolved)
+  if (!canonicalTarget) return false
+  if (isProtectedWritePath(canonicalTarget)) return false
+
+  return isAllowedCanonical(canonicalTarget, getLauncherRoots(), 'readwrite')
 }
 
 export function assertWritablePath(target: string, label = 'path'): string {

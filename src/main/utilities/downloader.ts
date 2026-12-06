@@ -3,7 +3,6 @@ import { journal } from "../journal/journal";
 import fs from "fs-extra";
 import path from "path";
 import { fileURLToPath } from "url";
-import crypto from "crypto";
 import pLimit from "p-limit";
 import {
   DownloadItem,
@@ -51,6 +50,11 @@ import {
   isWritablePath,
 } from "./safePath";
 import { isSafeRemoteUrl } from "./safeUrl";
+import {
+  hashFileContents,
+  isVerifiedFile,
+  rememberVerifiedFile,
+} from "./fileHash";
 import { buildUserAgent } from "../services/Modrinth";
 
 let downloadsPaused = false;
@@ -243,7 +247,10 @@ export class Downloader {
     const failures: DownloadFailure[] = [];
 
     try {
-      const present = await this.findPresentItems(items, throwIfAborted);
+      const { present, invalid } = await this.findPresentItems(
+        items,
+        throwIfAborted,
+      );
       this.totalBytes = items.reduce(
         (sum, item) => (present.has(item) ? sum : sum + (item.size || 0)),
         0,
@@ -290,7 +297,7 @@ export class Downloader {
                 );
               };
 
-              if (!this.validateTarget(item)) {
+              if (invalid.has(item)) {
                 rejectItem("Invalid download item.");
                 return;
               }
@@ -387,6 +394,14 @@ export class Downloader {
                 ) {
                   await adoptIntoStore(destination, expectedChecksum).catch(
                     () => 0,
+                  );
+                }
+
+                if (downloadedPath && expectedChecksum && !item.options?.extract) {
+                  await this.rememberVerified(
+                    destination,
+                    expectedChecksum,
+                    expectedChecksumType,
                   );
                 }
               }
@@ -1132,9 +1147,10 @@ export class Downloader {
   private findPresentItems = async (
     items: DownloadItem[],
     throwIfAborted: () => void,
-  ): Promise<Set<DownloadItem>> => {
+  ): Promise<{ present: Set<DownloadItem>; invalid: Set<DownloadItem> }> => {
     const limit = pLimit(16);
     const present = new Set<DownloadItem>();
+    const invalid = new Set<DownloadItem>();
     const startedAt = Date.now();
     let checked = 0;
 
@@ -1155,22 +1171,31 @@ export class Downloader {
       items.map((item) =>
         limit(async () => {
           throwIfAborted();
-          if (!this.validateTarget(item)) return;
+          if (!this.validateTarget(item)) {
+            invalid.add(item);
+            checked++;
+            return;
+          }
 
           const [checksum, checksumType] = expectedChecksumOf(item);
           if (
-            (await this.fileExistsAndMatches(
+            await this.fileExistsAndMatches(
               item.destination,
               checksum,
               checksumType,
               item.size || 0,
-            )) ||
-            (checksumType === "sha1" &&
-              !!checksum &&
-              !item.options?.extract &&
-              (await linkFromStore(item.destination, checksum, item.size || 0)))
+              item.options?.trustSize === true,
+            )
           ) {
             present.add(item);
+          } else if (
+            checksumType === "sha1" &&
+            !!checksum &&
+            !item.options?.extract &&
+            (await linkFromStore(item.destination, checksum, item.size || 0))
+          ) {
+            present.add(item);
+            await this.rememberVerified(item.destination, checksum, checksumType);
           }
           checked++;
           reportChecking();
@@ -1178,7 +1203,18 @@ export class Downloader {
       ),
     );
 
-    return present;
+    return { present, invalid };
+  };
+
+  private rememberVerified = async (
+    filePath: string,
+    checksum: string,
+    checksumType: "sha1" | "sha256",
+  ): Promise<void> => {
+    const stats = await this.statFile(filePath);
+    if (stats?.isFile()) {
+      rememberVerifiedFile(filePath, stats, checksum, checksumType);
+    }
   };
 
   private sortByGroup = (items: DownloadItem[]): DownloadItem[][] => {
@@ -1190,22 +1226,10 @@ export class Downloader {
     return Object.values(groups);
   };
 
-  private getFileHash = async (
+  private getFileHash = (
     filePath: string,
     algorithm: "sha1" | "sha256",
-  ): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const hash = crypto.createHash(algorithm);
-      const stream = fs.createReadStream(filePath);
-
-      stream.on("data", (chunk) => hash.update(chunk));
-      stream.on("end", () => resolve(hash.digest("hex")));
-      stream.on("error", (err) => {
-        stream.destroy();
-        reject(err);
-      });
-    });
-  };
+  ): Promise<string> => hashFileContents(filePath, algorithm);
 
   private statFile = async (filePath: string): Promise<fs.Stats | null> => {
     try {
@@ -1220,6 +1244,7 @@ export class Downloader {
     checksum: string,
     checksumType: "sha1" | "sha256",
     size: number,
+    trustSize = false,
   ): Promise<boolean> => {
     let actualPath = filePath;
     let stats = await this.statFile(filePath);
@@ -1234,6 +1259,7 @@ export class Downloader {
     try {
       if (size && stats.size !== size) return false;
       if (!size && !checksum && stats.size === 0) return false;
+      if (!this.verifyChecksums && trustSize && size > 0) return true;
 
       const skipHash =
         !this.verifyChecksums &&
@@ -1245,12 +1271,21 @@ export class Downloader {
         );
 
       if (checksum && !skipHash) {
+        if (
+          !this.verifyChecksums &&
+          isVerifiedFile(actualPath, stats, checksum, checksumType)
+        ) {
+          return true;
+        }
+
         const currentChecksum = await this.getFileHash(
           actualPath,
           checksumType,
         );
         if (currentChecksum.toLowerCase() !== checksum.toLowerCase())
           return false;
+
+        rememberVerifiedFile(actualPath, stats, checksum, checksumType);
       }
 
       return true;

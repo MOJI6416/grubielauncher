@@ -16,6 +16,7 @@ export interface DownloadItem {
     keepExistingWorlds?: boolean;
     silent?: boolean;
     maxBytes?: number;
+    trustSize?: boolean;
   };
 }
 
