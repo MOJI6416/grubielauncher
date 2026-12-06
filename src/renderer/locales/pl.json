@@ -303,7 +303,7 @@
     "stateRunning": "Online",
     "stateStopping": "Zatrzymywanie",
     "runError": "Nie udało się sterować serwerem",
-    "runErrorJavaUnavailable": "Launcher nie znalazł Javy dla tego serwera. Sprawdź połączenie i zainstaluj ponownie pliki serwera.",
+    "runErrorJavaUnavailable": "Nie znaleziono Javy dla serwera. Sprawdź połączenie i zainstaluj ponownie pliki serwera.",
     "runErrorNotManaged": "Ten serwer został uruchomiony poza launcherem. Zamknij jego proces Java w menedżerze zadań.",
     "syncFailed": "Nie udało się skopiować plików na serwer",
     "syncAfterRestart": "Zadziała po restarcie serwera",
@@ -316,7 +316,7 @@
     "commandErrorFailed": "Launcher nie zdołał wysłać polecenia do serwera.",
     "commandErrorEmpty": "Polecenie jest puste.",
     "repairTitle": "Nie można uruchomić serwera",
-    "repairHint": "Launcher ponownie pobierze Javę i rdzeń serwera oraz nadpisze skrypty startowe. Świat, ustawienia i mody pozostaną nietknięte.",
+    "repairHint": "Java, rdzeń i skrypty startowe pobiorą się od nowa. Świat, ustawienia i mody zostaną.",
     "repair": "Przeinstaluj pliki serwera",
     "repaired": "Przeinstalowano pliki serwera",
     "repairError": "Nie udało się przeinstalować plików serwera",
@@ -343,13 +343,13 @@
     "forceStop": "Wymuś",
     "forceStopHint": "Zabij proces serwera. Świat może pozostać niezapisany.",
     "foreignTitle": "Tego serwera nie uruchomił launcher",
-    "foreignHint": "Świat serwera jest zablokowany przez inny proces: launcher został prawdopodobnie uruchomiony ponownie, gdy serwer nadal działał. Zamknij ten proces Java w menedżerze zadań i sprawdź ponownie.",
+    "foreignHint": "Świat serwera trzyma inny proces Java. Zamknij go w menedżerze zadań i sprawdź ponownie.",
     "savePartial": "Nie zapisano: {{parts}}",
-    "savePartialHint": "Reszta została zapisana. Upewnij się, że folder serwera jest dostępny i nie jest zablokowany przez inny program, a potem zastosuj ponownie.",
+    "savePartialHint": "Reszta zapisana. Zamknij programy blokujące folder serwera i zastosuj ponownie.",
     "partProperties": "właściwości serwera",
     "partRecord": "wpis serwera",
     "settingsUnreadable": "Nie udało się odczytać server.properties",
-    "settingsUnreadableHint": "Launcher nie może odczytać pliku ustawień serwera. Może być zablokowany przez inny program albo folder serwera jest niedostępny.",
+    "settingsUnreadableHint": "Nie można odczytać pliku ustawień: blokuje go inny program albo folder jest niedostępny.",
     "closeHint": "Świat się zapisze, gracze zostaną rozłączeni.",
     "closeStopAndQuit": "Zatrzymaj i zamknij",
     "applyAfterRestart": "zadziała po ponownym uruchomieniu serwera",
@@ -1501,7 +1501,7 @@
     "speakingCount_other": "Mówi {{count}} osoby",
     "deviceSwitchFailed": "Nie udało się przełączyć urządzenia",
     "pttPermission": "Zezwól Grubie Launcher na dostęp w Dostępności",
-    "pttPermissionHint": "Włącz Grubie Launcher w Prywatność i ochrona → Dostępność i przypisz klawisz ponownie.",
+    "pttPermissionHint": "Włącz Grubie Launcher w „Dostępności” macOS i przypisz klawisz ponownie.",
     "allSettings": "Wszystkie ustawienia głosu"
   },
   "groups": {
@@ -2491,8 +2491,8 @@
     "syncInterrupted": "Synchronizacja nie została ukończona",
     "syncInterruptedHint": "Część plików została już zastąpiona: sprawdź integralność instancji.",
     "syncServers": {
-      "hint": "Lista serwerów instancji zostanie zastąpiona listą hosta. Te wpisy są Twoje i znikną po synchronizacji:",
-      "unknownHint": "Nie udało się odczytać listy serwerów instancji. Synchronizacja zastąpi servers.dat listą hosta: wszystkie własne wpisy znikną.",
+      "hint": "Lista serwerów zostanie zastąpiona listą hosta. Te Twoje wpisy znikną:",
+      "unknownHint": "Nie udało się odczytać listy serwerów. Po synchronizacji zostaną tylko adresy hosta.",
       "ask": "Zsynchronizować i zastąpić listę serwerów?"
     },
     "synchronize": "Synchronizuj",
@@ -2568,14 +2568,14 @@
     "serverInstall": "Zainstaluj serwer",
     "serverEmpty": {
       "title": "Ta instancja nie ma jeszcze serwera",
-      "hint": "Launcher zainstaluje serwer z tą samą wersją i modami: można na nim grać ze znajomymi. Możesz go w każdej chwili usunąć, trafi do kosza."
+      "hint": "Serwer z tą samą wersją i modami do gry ze znajomymi. Usunięty trafi do kosza."
     },
     "serverSetup": {
       "description": "Launcher pobierze rdzeń serwera do folderu instancji i skopiuje do niego zawartość instancji.",
       "coreHint": "Rdzeń to program serwera: od niego zależy, jakie mody i pluginy serwer może uruchomić.",
       "memoryHint": "Dla tej instancji zalecamy {{recommended}} MB. Ten komputer ma łącznie {{total}} MB.",
       "memoryHintShort": "Dla tej instancji zalecamy {{recommended}} MB.",
-      "afterInstall": "Po instalacji instancja dostanie zakładkę „Serwer instancji” — tam można uruchomić i skonfigurować serwer.",
+      "afterInstall": "Po instalacji pojawi się zakładka „Serwer instancji”: tam serwer się uruchamia i konfiguruje.",
       "eulaRequired": "Zaakceptuj umowę Minecrafta, aby kontynuować.",
       "confirmLead": "Sprawdź, co launcher zrobi z folderem instancji.",
       "continue": "Dalej",
@@ -2991,7 +2991,7 @@
       "loading": "Czytanie schematu…",
       "building": "Budowanie 3D · {{percent}}%",
       "limited": "Duży schemat: warstwy {{from}}–{{to}} z {{total}}",
-      "limitedHint": "W całości nie zmieści się w pamięci karty graficznej. Przesuń suwak warstw, aby zobaczyć resztę.",
+      "limitedHint": "Nie mieści się w całości w pamięci karty. Resztę pokaże suwak warstw.",
       "noTextures": "Bez tekstur gry",
       "noTexturesHint": "Zainstaluj dowolną wersję Minecrafta od 1.13, a launcher weźmie z niej tekstury.",
       "otherTextures": "Tekstury z innej wersji",
@@ -4250,7 +4250,7 @@
     },
     "errors": {
       "worldMissing": "Brak folderu świata lub nie ma w nim level.dat.",
-      "worldUnreadable": "Części plików świata nie da się odczytać. Zamknij programy, które je trzymają, i sprawdź uprawnienia.",
+      "worldUnreadable": "Część plików świata jest nieczytelna. Zamknij programy, które je trzymają, i sprawdź prawa.",
       "worldTooLarge": "Świat jest za duży, więc nie są dla niego tworzone kopie zapasowe. Skopiuj folder świata ręcznie.",
       "backupTooLarge": "Kopia jest za duża do przywrócenia. Rozpakuj archiwum ręcznie do folderu saves.",
       "versionRunning": "Zamknij grę przed przywróceniem świata.",
@@ -7315,11 +7315,11 @@
       "connectingHint": "Launcher łączy się z protokołem zarządzania serwerem.",
       "msmp": "Protokół zarządzania",
       "msmpSecure": "Protokół zarządzania · TLS",
-      "msmpHint": "Oficjalny protokół Mojang z sekretem, tylko na tym komputerze. Szyfrowanie wyłączone: Java serwera nie ma keytool.",
+      "msmpHint": "Protokół Mojang z sekretem, tylko lokalnie. Bez szyfrowania: Java serwera nie ma keytool.",
       "msmpSecureHint": "Oficjalny protokół Mojang: szyfrowane połączenie z sekretem, tylko na tym komputerze.",
       "console": "Przez konsolę",
-      "consoleOldHint": "Protokół zarządzania istnieje od 1.21.9. Tutaj polecenia trafiają do konsoli, a listy są czytane z plików serwera.",
-      "consoleFailedHint": "Protokół zarządzania nie odpowiedział, więc polecenia trafiają do konsoli. Zwykle pomaga restart serwera."
+      "consoleOldHint": "Przed 1.21.9 nie ma protokołu zarządzania: polecenia idą do konsoli, listy z plików.",
+      "consoleFailedHint": "Protokół zarządzania nie odpowiedział, polecenia idą do konsoli. Zwykle pomaga restart."
     }
   },
   "sharedSettings": {
@@ -7819,7 +7819,7 @@
       "forgeOlder": "wymaga {{required}}, zainstalowano {{current}}"
     },
     "notes": {
-      "terms": "Plik jest pobierany z oficjalnej strony optifine.net i przechowywany tylko na tym komputerze — nie rozpowszechniamy go. Jeśli pobieranie się nie uda, otworzy się strona OptiFine: kliknij na niej Download.",
+      "terms": "Plik zostaje u Ciebie, nie rozpowszechniamy go. Gdy się nie pobierze, kliknij Download na stronie.",
       "forgeOlder": "Wymaga Forge {{version}} lub nowszego: zaktualizuj Forge albo wybierz starszą wersję OptiFine.",
       "shaders": "Paczki shaderów umieść w shaderpacks i włącz: Opcje → Ustawienia grafiki → Shadery."
     },

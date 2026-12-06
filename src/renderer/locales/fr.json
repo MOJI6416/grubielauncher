@@ -303,7 +303,7 @@
     "stateRunning": "En ligne",
     "stateStopping": "Arrêt",
     "runError": "Impossible de piloter le serveur",
-    "runErrorJavaUnavailable": "Le launcher n’a pas trouvé d’environnement Java pour ce serveur. Vérifiez votre connexion et réinstallez les fichiers du serveur.",
+    "runErrorJavaUnavailable": "Aucun Java trouvé pour ce serveur. Vérifiez la connexion et réinstallez les fichiers du serveur.",
     "runErrorNotManaged": "Ce serveur a été démarré en dehors du launcher. Fermez son processus Java dans le gestionnaire des tâches.",
     "syncFailed": "Impossible de copier les fichiers sur le serveur",
     "syncAfterRestart": "Appliqué au redémarrage du serveur",
@@ -316,7 +316,7 @@
     "commandErrorFailed": "Le launcher n’a pas pu envoyer la commande au serveur.",
     "commandErrorEmpty": "La commande est vide.",
     "repairTitle": "Impossible de démarrer le serveur",
-    "repairHint": "Le launcher retéléchargera Java et le cœur du serveur, puis réécrira les scripts de démarrage. Le monde, les paramètres et les mods restent intacts.",
+    "repairHint": "Java, le cœur et les scripts de démarrage sont retéléchargés. Monde, paramètres et mods restent.",
     "repair": "Réinstaller les fichiers",
     "repaired": "Fichiers du serveur réinstallés",
     "repairError": "Impossible de réinstaller les fichiers du serveur",
@@ -343,13 +343,13 @@
     "forceStop": "Forcer",
     "forceStopHint": "Tuer le processus du serveur. Le monde risque de ne pas être sauvegardé.",
     "foreignTitle": "Ce serveur n’a pas été démarré par le launcher",
-    "foreignHint": "Le monde du serveur est verrouillé par un autre processus : le launcher a sans doute été redémarré pendant que le serveur tournait. Fermez ce processus Java dans le gestionnaire des tâches et vérifiez à nouveau.",
+    "foreignHint": "Un autre processus Java tient le monde. Fermez-le dans le gestionnaire des tâches, puis revérifiez.",
     "savePartial": "Non enregistré : {{parts}}",
-    "savePartialHint": "Le reste a été écrit. Vérifiez que le dossier du serveur est accessible et n’est pas verrouillé par un autre programme, puis appliquez à nouveau.",
+    "savePartialHint": "Le reste est enregistré. Fermez les programmes qui bloquent le dossier du serveur et réappliquez.",
     "partProperties": "propriétés du serveur",
     "partRecord": "fiche du serveur",
     "settingsUnreadable": "Impossible de lire server.properties",
-    "settingsUnreadableHint": "Le launcher ne peut pas lire le fichier de paramètres du serveur. Il est peut-être verrouillé par un autre programme, ou le dossier du serveur est indisponible.",
+    "settingsUnreadableHint": "Fichier de paramètres illisible : un autre programme le verrouille ou le dossier est indisponible.",
     "closeHint": "Le monde sera sauvegardé et les joueurs déconnectés.",
     "closeStopAndQuit": "Arrêter et fermer",
     "applyAfterRestart": "prend effet après le redémarrage du serveur",
@@ -1481,7 +1481,7 @@
     "speakingCount_other": "{{count}} parlent",
     "deviceSwitchFailed": "Impossible de changer de périphérique",
     "pttPermission": "Autorisez Grubie Launcher dans Accessibilité",
-    "pttPermissionHint": "Activez Grubie Launcher dans Confidentialité et sécurité → Accessibilité, puis réattribuez la touche.",
+    "pttPermissionHint": "Activez Grubie Launcher dans « Accessibilité » de macOS, puis réattribuez la touche.",
     "allSettings": "Tous les réglages vocaux"
   },
   "groups": {
@@ -2469,8 +2469,8 @@
     "syncInterrupted": "La synchronisation n’a pas abouti",
     "syncInterruptedHint": "Certains fichiers ont déjà été remplacés : vérifiez l’intégrité de l’instance.",
     "syncServers": {
-      "hint": "La liste des serveurs de l’instance sera remplacée par celle de l’hôte. Ces entrées sont les vôtres et auront disparu après la synchronisation :",
-      "unknownHint": "Impossible de lire la liste des serveurs de l’instance. La synchronisation remplace servers.dat par la liste de l’hôte : vos propres entrées disparaîtront.",
+      "hint": "La liste des serveurs sera remplacée par celle de l’hôte. Ces entrées à vous disparaîtront :",
+      "unknownHint": "Impossible de lire la liste des serveurs. Après la synchro, seules les adresses de l’hôte resteront.",
       "ask": "Synchroniser et remplacer la liste des serveurs ?"
     },
     "synchronize": "Synchroniser",
@@ -2546,14 +2546,14 @@
     "serverInstall": "Installer un serveur",
     "serverEmpty": {
       "title": "Cette instance n’a pas encore de serveur",
-      "hint": "Le launcher installe un serveur avec la même version et les mêmes mods pour jouer avec vos amis. Vous pouvez le supprimer à tout moment ; il ira à la corbeille."
+      "hint": "Un serveur avec la même version et les mêmes mods pour vos amis. Supprimé, il va à la corbeille."
     },
     "serverSetup": {
       "description": "Le launcher télécharge un cœur de serveur dans le dossier de l’instance et y copie le contenu de l’instance.",
       "coreHint": "Le cœur est le programme du serveur : il détermine quels mods et plugins le serveur peut faire tourner.",
       "memoryHint": "Nous recommandons {{recommended}} Mo pour cette instance. Cette machine dispose de {{total}} Mo au total.",
       "memoryHintShort": "Nous recommandons {{recommended}} Mo pour cette instance.",
-      "afterInstall": "Après l’installation, l’instance obtient un onglet « Serveur de l’instance » — démarrez et configurez le serveur depuis celui-ci.",
+      "afterInstall": "Après l’installation, l’onglet « Serveur de l’instance » apparaît : démarrez et réglez-le là.",
       "eulaRequired": "Acceptez le contrat de Minecraft pour continuer.",
       "confirmLead": "Vérifiez ce que le launcher s’apprête à faire avec le dossier de l’instance.",
       "continue": "Continuer",
@@ -2967,7 +2967,7 @@
       "loading": "Lecture du schéma…",
       "building": "Construction 3D · {{percent}} %",
       "limited": "Grand schéma : couches {{from}}–{{to}} sur {{total}}",
-      "limitedHint": "Il ne tient pas entier dans la mémoire de la carte graphique. Déplacez le curseur des couches pour voir le reste.",
+      "limitedHint": "Ne tient pas entier en mémoire vidéo. Le curseur des couches montre le reste.",
       "noTextures": "Sans textures du jeu",
       "noTexturesHint": "Installez n’importe quelle version de Minecraft à partir de la 1.13 et le lanceur en prendra les textures.",
       "otherTextures": "Textures d’une autre version",
@@ -4207,7 +4207,7 @@
     },
     "errors": {
       "worldMissing": "Le dossier du monde est introuvable ou ne contient pas de level.dat.",
-      "worldUnreadable": "Certains fichiers du monde sont illisibles. Fermez les programmes qui les utilisent et vérifiez les droits.",
+      "worldUnreadable": "Fichiers du monde illisibles. Fermez les programmes qui les utilisent et vérifiez les droits.",
       "worldTooLarge": "Le monde est trop volumineux, aucune sauvegarde n’est donc créée pour lui. Copiez le dossier du monde manuellement.",
       "backupTooLarge": "Cette sauvegarde est trop lourde à restaurer. Extrayez l’archive dans le dossier saves.",
       "versionRunning": "Fermez le jeu avant de restaurer un monde.",
@@ -7250,11 +7250,11 @@
       "connectingHint": "Le launcher se connecte au protocole de gestion du serveur.",
       "msmp": "Protocole de gestion",
       "msmpSecure": "Protocole de gestion · TLS",
-      "msmpHint": "Protocole officiel de Mojang avec secret, sur cet ordinateur uniquement. Chiffrement désactivé : le Java du serveur n’a pas keytool.",
+      "msmpHint": "Protocole Mojang avec secret, local uniquement. Non chiffré : le Java du serveur n’a pas keytool.",
       "msmpSecureHint": "Protocole officiel de Mojang : connexion chiffrée avec secret, sur cet ordinateur uniquement.",
       "console": "Par la console",
-      "consoleOldHint": "Le protocole de gestion existe depuis la 1.21.9. Ici, les commandes passent par la console et les listes sont lues dans ses fichiers.",
-      "consoleFailedHint": "Le protocole de gestion n’a pas répondu : les commandes passent par la console. Redémarrer le serveur aide souvent."
+      "consoleOldHint": "Avant la 1.21.9, pas de protocole de gestion : commandes via la console, listes lues des fichiers.",
+      "consoleFailedHint": "Le protocole de gestion ne répond pas : commandes via la console. Un redémarrage aide souvent."
     }
   },
   "sharedSettings": {
@@ -7724,7 +7724,7 @@
       "forgeOlder": "nécessite {{required}}, vous avez {{current}}"
     },
     "notes": {
-      "terms": "Le fichier est téléchargé depuis le site officiel optifine.net et reste uniquement sur cet ordinateur ; nous ne le diffusons pas. Si le téléchargement échoue, la page d’OptiFine s’ouvre : cliquez sur Download.",
+      "terms": "Le fichier reste chez vous, nous ne le diffusons pas. En cas d’échec, cliquez sur Download.",
       "forgeOlder": "Nécessite Forge {{version}} ou plus récent : mettez Forge à jour ou choisissez un OptiFine plus ancien.",
       "shaders": "Placez les packs de shaders dans shaderpacks et activez-les : Options → Paramètres graphiques → Shaders."
     },
