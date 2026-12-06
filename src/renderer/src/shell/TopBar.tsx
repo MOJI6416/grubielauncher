@@ -63,16 +63,7 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
       className={`grid shrink-0 grid-cols-[minmax(0,1fr)_minmax(0,24rem)_minmax(0,1fr)] items-center gap-3 border-b border-border bg-background text-foreground select-none ${
         hasWindowControls ? "app-drag" : ""
       }`}
-      style={{
-        ...zoneStyle,
-        height: TITLEBAR_HEIGHT,
-        ...(hasWindowControls
-          ? {
-              paddingRight:
-                "calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw))",
-            }
-          : {}),
-      }}
+      style={{ ...zoneStyle, height: TITLEBAR_HEIGHT }}
     >
       <div
         className="flex min-w-0 items-center gap-3"
@@ -144,7 +135,17 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
         <kbd className="shrink-0 text-xs">{MOD_KEY} K</kbd>
       </button>
 
-      <div className="app-no-drag flex min-w-0 items-center justify-end gap-1.5 pr-2">
+      <div
+        className="app-no-drag flex min-w-0 items-center justify-end gap-1.5 justify-self-end pr-2"
+        style={
+          hasWindowControls
+            ? {
+                paddingRight:
+                  "calc(0.5rem + 100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw))",
+              }
+            : undefined
+        }
+      >
         <CollapseInline show={Boolean(problem)}>
           {problem ? (
             <Hint content={status} variant="text" side="bottom">
