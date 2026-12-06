@@ -120,7 +120,7 @@ export function ServerImport({
       <DialogContent
         framed
         aria-describedby={undefined}
-        className="max-h-[85vh] sm:max-w-md"
+        className="max-h-[85vh] sm:w-min sm:max-w-lg sm:min-w-md"
       >
         <DialogHeader>
           <DialogTitle>{t("servers.importTitle")}</DialogTitle>

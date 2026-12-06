@@ -452,7 +452,7 @@ export function GroupsTab({
           if (!open) setCreateName("");
         }}
       >
-        <DialogContent className="sm:max-w-sm">
+        <DialogContent className="sm:w-min sm:max-w-md sm:min-w-sm">
           <DialogHeader>
             <DialogTitle>{t("groups.create")}</DialogTitle>
             <DialogDescription>{t("groups.createHint")}</DialogDescription>
@@ -493,7 +493,7 @@ export function GroupsTab({
           if (!open) setJoinCode("");
         }}
       >
-        <DialogContent className="sm:max-w-sm">
+        <DialogContent className="sm:w-min sm:max-w-md sm:min-w-sm">
           <DialogHeader>
             <DialogTitle>{t("groups.joinByCode")}</DialogTitle>
             <DialogDescription>{t("groups.joinByCodeHint")}</DialogDescription>

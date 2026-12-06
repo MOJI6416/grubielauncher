@@ -425,7 +425,7 @@ export function CreateServer({
       }}
     >
       <DialogContent
-        className="gap-3 sm:max-w-md"
+        className="gap-3 sm:w-min sm:max-w-lg sm:min-w-md"
         onPointerDownOutside={(event) => {
           if (isLoading) event.preventDefault();
         }}

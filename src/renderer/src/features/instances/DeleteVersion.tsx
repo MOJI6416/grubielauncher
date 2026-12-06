@@ -201,7 +201,7 @@ export function DeleteVersion({
       }}
     >
       <DialogContent
-        className="sm:max-w-sm"
+        className="sm:w-min sm:max-w-md sm:min-w-sm"
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           cancelRef.current?.focus();

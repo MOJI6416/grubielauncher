@@ -93,7 +93,7 @@ export function SegmentedControl<T extends string>({
       onKeyDown={onKeyDown}
       className={cn(
         "relative flex shrink-0 items-center gap-0.5 rounded-lg bg-surface-2 p-0.5",
-        stretch && "w-full min-w-0",
+        stretch && "grid w-full min-w-0 auto-cols-fr grid-flow-col",
         className,
       )}
     >
@@ -119,7 +119,6 @@ export function SegmentedControl<T extends string>({
             className={cn(
               "relative flex h-7 min-w-0 items-center justify-center gap-1.5 rounded-md text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 aria-checked:text-foreground [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
               showLabel ? "px-2.5" : "w-7",
-              stretch && "flex-1",
             )}
           >
             {option.icon}
@@ -138,7 +137,7 @@ export function SegmentedControl<T extends string>({
             content={option.hint ?? option.label}
             variant={option.hint || !showLabel ? "control" : "text"}
             truncatedOnly={!option.hint && showLabel}
-            wrapperClassName={stretch ? "min-w-0 flex-1" : undefined}
+            wrapperClassName={stretch ? "min-w-0" : undefined}
           >
             {button}
           </Hint>

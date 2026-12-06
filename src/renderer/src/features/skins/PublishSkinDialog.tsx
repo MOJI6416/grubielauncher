@@ -60,7 +60,7 @@ export function PublishSkinDialog({
     >
       <DialogContent
         data-account-click-ignore="true"
-        className="sm:max-w-sm"
+        className="sm:w-min sm:max-w-md sm:min-w-sm"
         onClick={(event) => event.stopPropagation()}
         onMouseDown={(event) => event.stopPropagation()}
       >

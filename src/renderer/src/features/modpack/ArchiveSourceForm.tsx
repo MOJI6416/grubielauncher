@@ -133,7 +133,7 @@ export function ArchiveSourcePopover({
           bottom: 8,
           left: 8,
         }}
-        className="w-80 p-3"
+        className="w-min max-w-md min-w-80 p-3"
       >
         <p className="mb-1 text-sm font-medium text-foreground">
           {t("modpack.archive.title")}

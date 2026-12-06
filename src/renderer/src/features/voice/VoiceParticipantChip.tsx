@@ -123,7 +123,11 @@ export function VoiceParticipantChip({
           {body}
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" side="top" className="w-60 p-2">
+      <PopoverContent
+        align="start"
+        side="top"
+        className="w-min max-w-80 min-w-60 p-2"
+      >
         <Hint content={participant.name} variant="text" truncatedOnly>
           <p className="mb-2 truncate px-1 text-sm font-medium">
             {participant.name}

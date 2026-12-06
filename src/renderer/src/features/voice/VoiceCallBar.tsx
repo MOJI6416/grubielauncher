@@ -582,7 +582,11 @@ export function VoiceCallBar({ className }: { className?: string }) {
               </Button>
             </PopoverTrigger>
           </Hint>
-          <PopoverContent align="end" side="bottom" className="w-80 p-3">
+          <PopoverContent
+            align="end"
+            side="bottom"
+            className="w-min max-w-md min-w-80 p-3"
+          >
             <VoiceAudioPanel />
           </PopoverContent>
         </Popover>

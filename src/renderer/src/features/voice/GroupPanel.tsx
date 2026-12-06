@@ -826,7 +826,7 @@ export function GroupPanel({
           setRenameValue(null);
         }}
       >
-        <DialogContent className="sm:max-w-sm">
+        <DialogContent className="sm:w-min sm:max-w-md sm:min-w-sm">
           <DialogHeader>
             <DialogTitle>{t("groups.renameTitle")}</DialogTitle>
             <DialogDescription>{t("groups.renameHint")}</DialogDescription>

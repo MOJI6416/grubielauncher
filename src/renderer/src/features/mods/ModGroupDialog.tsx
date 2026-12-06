@@ -32,7 +32,7 @@ export function ModGroupDialog({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-sm">
+      <DialogContent className="sm:w-min sm:max-w-md sm:min-w-sm">
         <DialogHeader className="min-w-0">
           <DialogTitle className="flex min-w-0 items-center">
             <Hint
