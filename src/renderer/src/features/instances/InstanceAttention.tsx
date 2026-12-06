@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronDown, Loader2 } from "@/components/icons";
+import { ChevronDown, CircleAlert, Loader2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
@@ -124,6 +124,7 @@ export function InstanceAttention({
   return (
     <Panel
       title={t("versions.overview.attention")}
+      icon={CircleAlert}
       className={cn("shrink-0", className)}
       bodyClassName="px-4 pb-2"
     >

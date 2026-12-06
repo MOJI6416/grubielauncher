@@ -4,11 +4,13 @@ import {
   Ban,
   Plus,
   RefreshCw,
+  Scale,
   Search,
   ShieldCheck,
   ShieldOff,
   Undo2,
   UserRound,
+  UserRoundCheck,
   Users,
   UserX,
   X,
@@ -231,7 +233,7 @@ export function ServerPlayersPanel({
 
   if (!isRunning || snapshot.mode === "none") {
     return (
-      <div className="flex min-h-0 items-center justify-center rounded-xl bg-surface-2">
+      <div className="surface-lit flex min-h-0 items-center justify-center rounded-xl bg-surface-2">
         <Empty className="border-0 bg-transparent">
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -258,7 +260,7 @@ export function ServerPlayersPanel({
 
   return (
     <div className="grid min-h-0 grid-cols-2 gap-3">
-      <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+      <section className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
         <div className="flex shrink-0 items-center gap-2 border-b px-3 py-2">
           <SegmentedControl
             value={tab}
@@ -394,9 +396,10 @@ export function ServerPlayersPanel({
       </section>
 
       <div className="grid min-h-0 grid-rows-[minmax(0,2fr)_minmax(0,3fr)] gap-3">
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+        <section className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           <div className="flex shrink-0 items-center gap-2 border-b px-3 py-2">
-            <span className="min-w-0 flex-1 truncate text-sm font-medium">
+            <UserRoundCheck className="size-4 shrink-0 text-muted-foreground" />
+            <span className="min-w-0 flex-1 truncate text-sm font-semibold">
               {t("serverAdmin.allowlist.title")}
             </span>
             <label className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
@@ -468,9 +471,10 @@ export function ServerPlayersPanel({
           )}
         </section>
 
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+        <section className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           <div className="flex shrink-0 items-center gap-2 border-b px-3 py-2">
-            <span className="min-w-0 flex-1 truncate text-sm font-medium">
+            <Scale className="size-4 shrink-0 text-muted-foreground" />
+            <span className="min-w-0 flex-1 truncate text-sm font-semibold">
               {t("serverAdmin.rules.title")}
             </span>
             {snapshot.gamerulesLoaded && snapshot.gamerules.length > 8 && (

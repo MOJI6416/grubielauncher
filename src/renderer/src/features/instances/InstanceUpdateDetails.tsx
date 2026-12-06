@@ -32,7 +32,7 @@ export function InstanceUpdateDetails({
       />
 
       {(summary.gameVersion || summary.loader || summary.loaderVersion) && (
-        <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1 rounded-xl bg-surface-2 px-3.5 py-2 text-xs">
+        <div className="surface-lit flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1 rounded-xl bg-surface-2 px-3.5 py-2 text-xs">
           {summary.gameVersion && (
             <span className="flex items-center gap-1.5">
               <span className="text-faint">

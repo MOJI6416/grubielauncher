@@ -205,6 +205,8 @@ export function ModTranslationPanel({
   const all = totalsOf(items);
   const current = byGroup(selected);
   const currentTotals = totalsOf(current);
+  const SelectedIcon =
+    GROUPS.find((group) => group.id === selected)?.icon ?? Blocks;
   const packs = status?.packs ?? [];
   const overview = translationOverview(status, t);
   const headline = lockedReason ?? overview.headline;
@@ -220,7 +222,7 @@ export function ModTranslationPanel({
         onBack={onClose}
       />
 
-      <div className="flex h-11 shrink-0 items-center gap-2.5 rounded-xl bg-surface-2 pr-2 pl-3.5">
+      <div className="surface-lit flex h-11 shrink-0 items-center gap-2.5 rounded-xl bg-surface-2 pr-2 pl-3.5">
         <OverviewIcon
           overview={overview}
           locked={!!lockedReason}
@@ -272,7 +274,7 @@ export function ModTranslationPanel({
       </div>
 
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,280px)_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-3">
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+        <section className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           <div
             role="radiogroup"
             aria-label={t("modTranslations.panel.parts")}
@@ -354,10 +356,11 @@ export function ModTranslationPanel({
           </div>
         </section>
 
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+        <section className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           <div className="flex shrink-0 flex-col gap-1 border-b border-border px-3.5 py-2.5">
             <div className="flex items-center gap-2">
-              <span className="min-w-0 flex-1 truncate text-sm font-medium">
+              <SelectedIcon className="size-4 shrink-0 text-muted-foreground" />
+              <span className="min-w-0 flex-1 truncate text-sm font-semibold">
                 {t(`modTranslations.panel.group.${selected}`)}
               </span>
               <StateMark totals={currentTotals} withLabel />

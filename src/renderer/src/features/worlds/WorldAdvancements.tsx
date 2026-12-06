@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { IWorld, IWorldAdvancementGroup, IWorldAdvancements } from "@/types/World";
 import { ILocalProject } from "@/types/ModManager";
+import { Trophy } from "@/components/icons";
 import { Hint } from "@renderer/components/Hint";
 import { Panel } from "@renderer/components/layout/Panel";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -136,6 +137,7 @@ export function AdvancementsBreakdown({
   return (
     <Panel
       title={t("worldAdvancements.title")}
+      icon={Trophy}
       className="shrink-0 bg-transparent"
       headerClassName="px-0"
       action={

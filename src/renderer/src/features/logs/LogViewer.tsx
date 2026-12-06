@@ -242,7 +242,7 @@ export function LogViewer({
   const activeMatch = cursor >= 0 ? view.matches[cursor] : -1;
 
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
+    <div className="surface-lit flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
       <div className="flex min-w-0 shrink-0 items-center gap-2 border-b border-border px-2 py-1.5">
         {sources.length > 0 && (
           <SegmentedControl

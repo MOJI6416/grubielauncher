@@ -196,7 +196,7 @@ export function WorldDetail({
   ].filter((entry): entry is string => Boolean(entry));
 
   return (
-    <div className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+    <div className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
       <div className="flex shrink-0 items-center gap-3 px-4 pt-3 pb-2">
         <WorldIcon
           icon={world.icon}

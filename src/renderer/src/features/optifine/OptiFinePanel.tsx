@@ -402,7 +402,7 @@ export function OptiFinePanel({
         />
 
         <div className="flex min-h-0 flex-col gap-3">
-          <section className="shrink-0 overflow-hidden rounded-xl bg-surface-2">
+          <section className="surface-lit shrink-0 overflow-hidden rounded-xl bg-surface-2">
             <div className="flex items-center gap-3 px-3.5 py-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-2">
                 <Gauge className="size-5 text-muted-foreground" />
@@ -438,7 +438,7 @@ export function OptiFinePanel({
             {facts}
           </section>
 
-          <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
+          <section className="surface-lit flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
             <ul className="grid gap-2 overflow-y-auto px-3 py-2.5">{notes}</ul>
           </section>
 

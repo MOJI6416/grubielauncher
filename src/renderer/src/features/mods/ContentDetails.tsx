@@ -2,13 +2,16 @@ import { PointerEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import {
+  AlignLeft,
   ArrowRightLeft,
   ChevronLeft,
   ChevronRight,
   CircleAlert,
   CircleArrowUp,
   Ellipsis,
+  GitCompareArrows,
   Languages,
+  Link2,
   Loader2,
   Package,
   PackageCheck,
@@ -424,7 +427,7 @@ export function ContentDetails({
       ref={asideRef}
       style={{ width }}
       aria-label={title}
-      className="relative flex shrink-0 flex-col overflow-hidden rounded-xl bg-surface-2"
+      className="surface-lit relative flex shrink-0 flex-col overflow-hidden rounded-xl bg-surface-2"
     >
       <div
         role="separator"
@@ -693,6 +696,7 @@ export function ContentDetails({
                 changelog.status === "loading") && (
                 <section className="flex flex-col gap-1.5">
                   <div className="flex min-h-6 items-center gap-1">
+                    <GitCompareArrows className="size-4 shrink-0 text-muted-foreground" />
                     <Hint
                       content={`${t("modManager.changelog")}${selectedVersion?.name ? ` · ${selectedVersion.name}` : ""}`}
                       variant="text"
@@ -738,6 +742,7 @@ export function ContentDetails({
               {body && (
                 <section className="flex flex-col gap-1.5">
                   <div className="flex min-h-6 items-center gap-1">
+                    <AlignLeft className="size-4 shrink-0 text-muted-foreground" />
                     <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
                       {t("common.description")}
                     </h3>
@@ -802,11 +807,14 @@ export function ContentDetails({
               )}
 
               {relations && resolvedDependencies.length > 0 && (
-                <h3 className="text-sm font-semibold text-foreground">
-                  {t("modManager.relations.declared", {
-                    version: selectedVersion?.name ?? "",
-                  })}
-                </h3>
+                <div className="flex items-center gap-1">
+                  <Link2 className="size-4 shrink-0 text-muted-foreground" />
+                  <h3 className="text-sm font-semibold text-foreground">
+                    {t("modManager.relations.declared", {
+                      version: selectedVersion?.name ?? "",
+                    })}
+                  </h3>
+                </div>
               )}
 
               {depsError && (

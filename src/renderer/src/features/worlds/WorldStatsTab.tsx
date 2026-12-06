@@ -8,6 +8,7 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { Pickaxe, Swords, type IconComponent } from "@/components/icons";
 import { Hint } from "@renderer/components/Hint";
 import { KeyValue } from "@renderer/components/layout/KeyValue";
 import { Panel } from "@renderer/components/layout/Panel";
@@ -107,11 +108,13 @@ export function WorldStatsTab({
       <div className="grid gap-x-8 gap-y-3 lg:grid-cols-2">
         <TopList
           title={t("worldStats.topMined")}
+          icon={Pickaxe}
           entries={stats.topMined}
           format={nf}
         />
         <TopList
           title={t("worldStats.topKilled")}
+          icon={Swords}
           entries={stats.topKilled}
           format={nf}
         />
@@ -124,10 +127,12 @@ export function WorldStatsTab({
 
 function TopList({
   title,
+  icon,
   entries,
   format,
 }: {
   title: string;
+  icon: IconComponent;
   entries: { name: string; count: number }[];
   format: (value: number) => string;
 }) {
@@ -137,6 +142,7 @@ function TopList({
   return (
     <Panel
       title={title}
+      icon={icon}
       className="bg-transparent"
       headerClassName="px-0"
       bodyClassName="flex flex-col gap-2"

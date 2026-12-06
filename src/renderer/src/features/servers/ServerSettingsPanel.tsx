@@ -81,12 +81,12 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-xl bg-surface-2">
+    <section className="surface-lit rounded-xl bg-surface-2">
       <header className="flex items-center justify-between gap-3 border-b px-3 py-1.5">
         <span className="flex min-w-0 items-center gap-2">
-          <span className="text-faint">{icon}</span>
+          <span className="text-muted-foreground [&>svg]:size-4">{icon}</span>
           <Hint content={title} variant="text" truncatedOnly>
-            <span className="truncate text-xs font-medium">{title}</span>
+            <span className="truncate text-sm font-semibold">{title}</span>
           </Hint>
         </span>
         {action}
@@ -130,7 +130,7 @@ function Toggle({
 
 function SectionSkeleton({ rows }: { rows: number[] }) {
   return (
-    <section className="rounded-xl bg-surface-2">
+    <section className="surface-lit rounded-xl bg-surface-2">
       <header className="flex items-center justify-between gap-3 border-b px-3 py-1.5">
         <span className="flex items-center gap-2">
           <Skeleton className="size-3.5 rounded" />
@@ -168,7 +168,7 @@ function ServerSettingsSkeleton() {
         </div>
       </div>
 
-      <div className="flex h-13 shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3">
+      <div className="surface-lit flex h-13 shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3">
         <Skeleton className="h-2.5 w-40 rounded" />
         <Skeleton className="ml-auto h-8 w-24 rounded-lg" />
         <Skeleton className="h-8 w-28 rounded-lg" />
@@ -752,7 +752,7 @@ export function ServerSettingsPanel({
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3 py-2">
+      <div className="surface-lit flex shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3 py-2">
         <Hint content={statusText} variant="text" truncatedOnly>
           <span
             role="status"

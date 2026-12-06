@@ -356,7 +356,7 @@ export function LoaderVersionPanel({
         />
 
         <div className="flex min-h-0 flex-col gap-3">
-          <section className="shrink-0 overflow-hidden rounded-xl bg-surface-2">
+          <section className="surface-lit shrink-0 overflow-hidden rounded-xl bg-surface-2">
             <div className="flex items-center gap-3 px-3.5 py-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-3">
                 <LoaderIcon loader={loader} className="size-6" />
@@ -452,15 +452,15 @@ export function LoaderVersionPanel({
             ))}
           </ol>
 
-          <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
+          <section className="surface-lit flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
             <header className="flex h-8 shrink-0 items-center gap-2 border-b border-border px-3">
-              <ListChecks className="size-3.5 shrink-0 text-faint" />
+              <ListChecks className="size-4 shrink-0 text-muted-foreground" />
               <Hint
                 content={t("loaderUpdate.requirements.title")}
                 variant="text"
                 truncatedOnly
               >
-                <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
+                <span className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
                   {t("loaderUpdate.requirements.title")}
                 </span>
               </Hint>
