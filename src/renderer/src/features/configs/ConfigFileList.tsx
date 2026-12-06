@@ -407,7 +407,7 @@ export function ConfigFileList({
   };
 
   return (
-    <div className="flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
+    <div className="surface-lit flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
       <SearchField
         className="shrink-0"
         inputClassName="text-body"

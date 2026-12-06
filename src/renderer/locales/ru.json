@@ -2613,6 +2613,7 @@
       "title": "Сведения",
       "modpack": "Модпак",
       "java": "Java",
+      "memory": "Память",
       "diskUsage": "На диске",
       "javaNotInstalled": "Java {{major}} ещё не скачана — лаунчер скачает её при запуске.",
       "javaProblem": {

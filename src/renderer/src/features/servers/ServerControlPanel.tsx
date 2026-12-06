@@ -2,10 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import {
+  type IconComponent,
+  AlignLeft,
   Copy,
   Cpu,
   FolderOpen,
   ImagePlus,
+  Joystick,
   Loader2,
   Play,
   Coffee,
@@ -13,6 +16,7 @@ import {
   MemoryStick,
   Radio,
   RefreshCw,
+  Share2,
   Square,
   Trash,
   TriangleAlert,
@@ -85,6 +89,21 @@ const REPAIRABLE_ERRORS = new Set([
   "server_run_script_unreadable",
   "server_start_failed",
 ]);
+
+function AsideLabel({
+  icon: Icon,
+  children,
+}: {
+  icon: IconComponent;
+  children: string;
+}) {
+  return (
+    <span className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-muted-foreground">
+      <Icon className="size-3.5 shrink-0" />
+      <span className="min-w-0 truncate">{children}</span>
+    </span>
+  );
+}
 
 function samePath(a: string, b: string) {
   return a.toLowerCase() === b.toLowerCase();
@@ -560,7 +579,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
   return (
     <>
       <div className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
-        <header className="flex shrink-0 items-center gap-3 rounded-xl bg-surface-2 px-3 py-2.5">
+        <header className="surface-lit flex shrink-0 items-center gap-3 rounded-xl bg-surface-2 px-3 py-2.5">
           <LogoPicker
             outputSize={64}
             hasImage={Boolean(logo)}
@@ -736,12 +755,10 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
               onSend={sendCommand}
             />
 
-            <aside className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+            <aside className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
               <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3">
                 <div className="grid gap-1.5">
-                  <span className="text-xs font-medium text-muted-foreground">
-                    {t("serverManager.share")}
-                  </span>
+                  <AsideLabel icon={Share2}>{t("serverManager.share")}</AsideLabel>
                   {addresses.map((entry) => (
                     <button
                       key={entry.label}
@@ -828,9 +845,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
 
                 {(live?.result?.descriptionRaw || settings?.motd) && (
                   <div className="grid gap-1">
-                    <span className="text-xs font-medium text-muted-foreground">
-                      {t("serverSettings.description")}
-                    </span>
+                    <AsideLabel icon={AlignLeft}>{t("serverSettings.description")}</AsideLabel>
                     <MotdText
                       spans={parseMotd(
                         live?.result?.descriptionRaw ?? settings?.motd,
@@ -861,9 +876,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
 
                 {settings && (
                   <div className="grid gap-1.5">
-                    <span className="text-xs font-medium text-muted-foreground">
-                      {t("serverSettings.sections.game")}
-                    </span>
+                    <AsideLabel icon={Joystick}>{t("serverSettings.sections.game")}</AsideLabel>
                     <div className="grid gap-px overflow-hidden rounded-lg bg-border">
                       {facts.map((fact) => (
                         <div
@@ -897,9 +910,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                 {admin.snapshot.mode !== "none" &&
                 admin.snapshot.players.length > 0 ? (
                   <div className="grid gap-1.5">
-                    <span className="text-xs font-medium text-muted-foreground">
-                      {t("servers.playersOnline")}
-                    </span>
+                    <AsideLabel icon={Users}>{t("servers.playersOnline")}</AsideLabel>
                     <div className="flex flex-wrap gap-1">
                       {admin.snapshot.players.map((player) => (
                         <Hint
@@ -917,9 +928,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                   </div>
                 ) : live?.result?.players?.sample?.length ? (
                   <div className="grid gap-1.5">
-                    <span className="text-xs font-medium text-muted-foreground">
-                      {t("servers.playersOnline")}
-                    </span>
+                    <AsideLabel icon={Users}>{t("servers.playersOnline")}</AsideLabel>
                     <div className="flex flex-wrap gap-1">
                       {live.result.players.sample.slice(0, 10).map((player) => (
                         <Hint

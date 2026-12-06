@@ -718,13 +718,13 @@ export function ConfigsPanel({
   if (allEntries === null) {
     return (
       <div className="grid h-full min-h-0 grid-cols-[minmax(0,15rem)_minmax(0,1fr)] gap-4">
-        <div className="flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
+        <div className="surface-lit flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
           <Skeleton className="h-8 w-full shrink-0 rounded-lg" />
           {Array.from({ length: 6 }).map((_, index) => (
             <Skeleton key={index} className="h-8 w-full shrink-0 rounded-lg" />
           ))}
         </div>
-        <div className="flex min-h-0 flex-col rounded-xl bg-surface-2">
+        <div className="surface-lit flex min-h-0 flex-col rounded-xl bg-surface-2">
           <div className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
             <Skeleton className="h-3 w-48 rounded" />
             <Skeleton className="ml-auto h-7 w-24 rounded-lg" />
@@ -978,7 +978,7 @@ export function ConfigsPanel({
         onOpenFolder={() => void api.shell.openPath(root)}
       />
 
-      <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+      <div className="surface-lit flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-surface-2">
         {selected && (
           <div className="flex h-12 shrink-0 items-center gap-1 border-b border-border pr-2 pl-4">
             <Hint content={selected.relative} variant="text" truncatedOnly>

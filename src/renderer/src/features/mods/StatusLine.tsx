@@ -18,7 +18,7 @@ export function StatusLine({
   return (
     <div
       className={cn(
-        "flex h-10 shrink-0 items-center gap-2 rounded-xl bg-surface-2 pr-1.5 pl-3 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg:not([class*='text-'])]:text-faint",
+        "surface-lit flex h-10 shrink-0 items-center gap-2 rounded-xl bg-surface-2 pr-1.5 pl-3 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg:not([class*='text-'])]:text-faint",
         className,
       )}
     >

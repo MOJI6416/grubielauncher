@@ -197,7 +197,7 @@ export function SchematicsView({
 
   return (
     <div className="grid h-full min-h-0 grid-cols-[17rem_minmax(0,1fr)] gap-3">
-      <div className="flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
+      <div className="surface-lit flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
         {header}
 
         <SearchField
@@ -433,7 +433,7 @@ function SchematicDetail({
   const blockInfo = useBlockInfo(version.versionPath, blockIds);
 
   return (
-    <div className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+    <div className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
       <div className="flex shrink-0 items-center gap-3 px-4 pt-4 pb-3">
         <SchematicThumb
           file={file}

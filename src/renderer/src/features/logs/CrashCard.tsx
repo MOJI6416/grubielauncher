@@ -40,7 +40,7 @@ export function CrashCard({
         : CircleCheck;
 
   return (
-    <div className="flex shrink-0 flex-col gap-3 rounded-xl bg-surface-2 p-4">
+    <div className="surface-lit flex shrink-0 flex-col gap-3 rounded-xl bg-surface-2 p-4">
       <div className="flex min-w-0 items-start gap-2.5">
         <Icon
           className={cn(

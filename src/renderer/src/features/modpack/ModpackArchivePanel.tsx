@@ -109,7 +109,7 @@ export function ModpackArchivePanel(props: ModpackPanelProps) {
       )
     ) : (
       <>
-        <div className="shrink-0 rounded-xl bg-surface-2 px-3.5 py-3">
+        <div className="surface-lit shrink-0 rounded-xl bg-surface-2 px-3.5 py-3">
           <div className="flex min-w-0 items-center gap-2">
             <Hint content={currentLabel} variant="text" truncatedOnly>
               <span className="min-w-0 truncate font-mono text-base font-medium">
@@ -147,7 +147,7 @@ export function ModpackArchivePanel(props: ModpackPanelProps) {
         />
 
         {state.rollback && (
-          <div className="flex h-11 shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3.5">
+          <div className="surface-lit flex h-11 shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3.5">
             <History className="size-3.5 shrink-0 text-faint" />
             <Hint content={rollbackSummary} variant="text" truncatedOnly>
               <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
@@ -182,7 +182,7 @@ export function ModpackArchivePanel(props: ModpackPanelProps) {
         <div className="flex min-h-0 flex-col gap-3">{leftColumn}</div>
 
         <div className="flex min-h-0 flex-col gap-3">
-          <section className="shrink-0 rounded-xl bg-surface-2 p-3">
+          <section className="surface-lit shrink-0 rounded-xl bg-surface-2 p-3">
             <div className="flex items-center gap-3">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-surface-3">
                 <Archive className="size-5 text-faint" />

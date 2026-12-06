@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { Version } from "@renderer/classes/Version";
 import type { KeyValueItem } from "@renderer/components/layout/KeyValue";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
-import { javaLabel } from "@renderer/features/java/javaChoices";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { formatBytes } from "@renderer/utilities/file";
 import { buildPackShareUrl } from "@renderer/utilities/packShare";
@@ -30,12 +29,6 @@ export function useInstanceFacts({
   const conf = instance.version;
   const shareCode = shortCode || conf.shareCode;
   const units = [0, 1, 2, 3, 4].map((index) => t(`sizes.${index}`));
-  const java = instance.java
-    ? `Java ${javaLabel(instance.java)}`
-    : instance.javaMajorVersion
-      ? `Java ${instance.javaMajorVersion}`
-      : "—";
-  const javaProblem = instance.java?.problem;
   const items: KeyValueItem[] = [];
 
   if (conf.modpack) {
@@ -50,21 +43,6 @@ export function useInstanceFacts({
   }
 
   items.push(
-    {
-      id: "java",
-      label: t("versions.facts.java"),
-      value: javaProblem
-        ? `${java} · ${t(`versions.facts.javaProblem.${javaProblem}`)}`
-        : java,
-      hint:
-        javaProblem === "not_installed"
-          ? t("versions.facts.javaNotInstalled", {
-              major: instance.java?.major ?? instance.javaMajorVersion,
-            })
-          : javaProblem
-            ? t(`java.launch.${javaProblem}`)
-            : undefined,
-    },
     {
       id: "disk",
       label: t("versions.facts.diskUsage"),

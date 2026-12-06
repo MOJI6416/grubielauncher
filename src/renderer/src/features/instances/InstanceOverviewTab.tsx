@@ -1,13 +1,28 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Compass, ImageOff, Skull } from "@/components/icons";
+import {
+  ArrowUp,
+  BarChart3,
+  Camera,
+  Compass,
+  History,
+  ImageOff,
+  Info,
+  Loader2,
+  NotebookPen,
+  Skull,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { Version } from "@renderer/classes/Version";
 import { Hint } from "@renderer/components/Hint";
 import { Panel } from "@renderer/components/layout/Panel";
+import {
+  KeyValue,
+  type KeyValueItem,
+} from "@renderer/components/layout/KeyValue";
 import { StatGroup } from "@renderer/components/layout/StatGroup";
 import { accountAtom, isRunningAtom } from "@renderer/stores/atoms";
 import type { InstanceTab } from "@renderer/navigation/routes";
@@ -26,6 +41,11 @@ import {
 } from "@renderer/features/servers/ServerVisuals";
 import { useServerStatuses } from "@renderer/features/servers/useServerStatuses";
 import { describePingError } from "@renderer/features/servers/ping";
+import { javaLabel } from "@renderer/features/java/javaChoices";
+import { getLoaderInfo } from "@renderer/components/Loaders";
+import { formatGigabytes } from "@renderer/features/settings/memory";
+import { isModdedLoader } from "@/shared/loaderCompat";
+import type { InstanceAction } from "./instanceActions";
 import {
   ContinueServer,
   ContinueTab,
@@ -51,10 +71,12 @@ function ContinuePanel({
   instance,
   runGame,
   onOpenTab,
+  className,
 }: {
   instance: Version;
   runGame: (params: RunGameParams) => Promise<void>;
   onOpenTab: (tab: InstanceTab) => void;
+  className?: string;
 }) {
   const { t } = useTranslation();
   const redact = useRedact();
@@ -115,8 +137,9 @@ function ContinuePanel({
   return (
     <Panel
       title={t("versions.overview.continue")}
-      className="shrink-0"
-      bodyClassName="px-4 pb-3"
+      icon={History}
+      className={className}
+      bodyClassName="px-4 pb-2"
       action={
         allTab ? (
           <Button
@@ -133,8 +156,8 @@ function ContinuePanel({
     >
       {status === "loading" ? (
         <div className="flex flex-col gap-2">
-          <Skeleton className="h-11 w-full rounded-lg" />
-          <Skeleton className="h-11 w-full rounded-lg" />
+          <Skeleton className="h-10 w-full rounded-lg" />
+          <Skeleton className="h-10 w-full rounded-lg" />
         </div>
       ) : targets.length === 0 ? (
         <p className="flex h-11 items-center text-body text-muted-foreground">
@@ -178,7 +201,7 @@ function ContinuePanel({
             return (
               <li
                 key={target.id}
-                className="flex h-12 min-w-0 items-center gap-3"
+                className="flex h-11 min-w-0 items-center gap-3"
               >
                 {target.kind === "world" ? (
                   <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-3">
@@ -284,8 +307,9 @@ function ActivityPanel({
   return (
     <Panel
       title={t("versions.overview.activity", { days: ACTIVITY_DAYS })}
+      icon={BarChart3}
       className={className}
-      bodyClassName="flex min-h-0 flex-col gap-4 px-4 pb-4"
+      bodyClassName="flex min-h-0 flex-col gap-3 px-4 pb-4"
       action={
         hasStatistics ? (
           <Button
@@ -327,7 +351,7 @@ function ActivityPanel({
       />
       <div
         aria-hidden
-        className="grid min-h-12 flex-1 grid-cols-[repeat(30,minmax(0,1fr))] items-end gap-1"
+        className="grid min-h-10 flex-1 grid-cols-[repeat(30,minmax(0,1fr))] items-end gap-1"
       >
         {activity.days.map((day) => (
           <Hint
@@ -412,6 +436,7 @@ function ScreenshotStrip({
   return (
     <Panel
       title={t("versions.screenshots.title")}
+      icon={Camera}
       className="shrink-0"
       bodyClassName="grid grid-cols-3 gap-2 px-4 pb-4"
       action={
@@ -454,10 +479,158 @@ function ScreenshotStrip({
   );
 }
 
+function ActionTile({ action }: { action: InstanceAction }) {
+  const Icon = action.icon;
+  const reason =
+    action.disabled && !action.busy ? action.blockedReason : undefined;
+
+  return (
+    <Hint content={reason ?? action.hint} variant="text">
+      <button
+        type="button"
+        disabled={action.disabled}
+        aria-busy={action.busy || undefined}
+        onClick={action.onSelect}
+        className="surface-lit flex h-11 min-w-0 items-center gap-2.5 rounded-xl bg-surface-2 px-4 text-left text-sm font-medium text-foreground transition-colors enabled:hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:text-muted-foreground"
+      >
+        {action.busy ? (
+          <Loader2 className="size-4 shrink-0 animate-spin text-muted-foreground" />
+        ) : (
+          <Icon className="size-4 shrink-0 text-muted-foreground" />
+        )}
+        <Hint content={action.label} variant="text" truncatedOnly>
+          <span className="min-w-0 truncate">{action.label}</span>
+        </Hint>
+      </button>
+    </Hint>
+  );
+}
+
+export interface OverviewFacts {
+  memoryMb: number;
+  argumentCount: number;
+  loaderUpdate?: string;
+  onOpenLoader: () => void;
+}
+
+function FactsPanel({
+  instance,
+  facts,
+  onOpenTab,
+  className,
+}: {
+  instance: Version;
+  facts: OverviewFacts;
+  onOpenTab: (tab: InstanceTab) => void;
+  className?: string;
+}) {
+  const { t } = useTranslation();
+  const conf = instance.version;
+  const java = instance.java
+    ? javaLabel(instance.java)
+    : instance.javaMajorVersion
+      ? String(instance.javaMajorVersion)
+      : "—";
+  const javaMajor = instance.java?.major ?? instance.javaMajorVersion ?? "—";
+  const javaProblem = instance.java?.problem;
+  const items: KeyValueItem[] = [];
+
+  if (isModdedLoader(conf.loader.name)) {
+    const current = conf.loader.version?.id ?? "—";
+    items.push({
+      id: "loader",
+      label: t("versions.loader"),
+      value: (
+        <span className="flex min-w-0 items-center justify-end gap-1.5">
+          <span className="truncate text-body tabular-nums">
+            {getLoaderInfo(conf.loader.name).name} {current}
+          </span>
+          {facts.loaderUpdate && (
+            <span className="flex shrink-0 items-center gap-0.5 text-body text-warning tabular-nums">
+              <ArrowUp className="size-3.5" />
+              {facts.loaderUpdate}
+            </span>
+          )}
+        </span>
+      ),
+      hint: facts.loaderUpdate
+        ? t("loaderUpdate.available", { version: facts.loaderUpdate })
+        : `${getLoaderInfo(conf.loader.name).name} ${current}`,
+      onSelect: facts.onOpenLoader,
+    });
+  }
+
+  items.push(
+    {
+      id: "java",
+      label: t("versions.facts.java"),
+      value: (
+        <span className="flex min-w-0 items-center justify-end gap-1.5">
+          <span
+            className={cn(
+              "tabular-nums",
+              javaProblem ? "shrink-0" : "truncate",
+            )}
+          >
+            {javaProblem ? javaMajor : java}
+          </span>
+          {javaProblem && (
+            <span
+              className={cn(
+                "truncate",
+                javaProblem === "not_installed"
+                  ? "text-warning"
+                  : "text-destructive",
+              )}
+            >
+              {t(`versions.facts.javaProblem.${javaProblem}`)}
+            </span>
+          )}
+        </span>
+      ),
+      hint:
+        javaProblem === "not_installed"
+          ? t("versions.facts.javaNotInstalled", {
+              major: instance.java?.major ?? instance.javaMajorVersion,
+            })
+          : javaProblem
+            ? t(`java.launch.${javaProblem}`)
+            : `Java ${java}`,
+      onSelect: () => onOpenTab("settings"),
+    },
+    {
+      id: "memory",
+      label: t("versions.facts.memory"),
+      value: `${formatGigabytes(facts.memoryMb)} ${t("settings.game.gb")}`,
+      onSelect: () => onOpenTab("settings"),
+    },
+    {
+      id: "arguments",
+      label: t("shell.tabs.arguments"),
+      value:
+        facts.argumentCount > 0 ? formatNumber(facts.argumentCount) : "—",
+      onSelect: () => onOpenTab("arguments"),
+    },
+  );
+
+  return (
+    <Panel
+      title={t("versions.facts.title")}
+      icon={Info}
+      className={className}
+      bodyClassName="px-4 pb-2"
+    >
+      <KeyValue items={items} />
+    </Panel>
+  );
+}
+
 export function InstanceOverviewTab({
   instance,
   runGame,
   hasStatistics,
+  actions,
+  facts,
   attention,
   channel,
   updateDetails,
@@ -467,6 +640,8 @@ export function InstanceOverviewTab({
   instance: Version;
   runGame: (params: RunGameParams) => Promise<void>;
   hasStatistics: boolean;
+  actions: InstanceAction[];
+  facts: OverviewFacts;
   attention?: ReactNode;
   channel?: ReactNode;
   updateDetails?: ReactNode;
@@ -480,35 +655,56 @@ export function InstanceOverviewTab({
   }
 
   return (
-    <div className="grid h-full min-h-0 grid-cols-[minmax(0,1fr)_320px] grid-rows-[minmax(0,1fr)] gap-3">
-      <div className="flex min-h-0 min-w-0 flex-col gap-3">
+    <div className="flex h-full min-h-0 flex-col gap-3">
+      {actions.length > 0 && (
+        <div
+          className="grid shrink-0 gap-3"
+          style={{
+            gridTemplateColumns: `repeat(${actions.length}, minmax(0, 1fr))`,
+          }}
+        >
+          {actions.map((action) => (
+            <ActionTile key={action.id} action={action} />
+          ))}
+        </div>
+      )}
+
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_304px_320px] grid-rows-[auto_minmax(0,1fr)] gap-3">
         <ContinuePanel
           instance={instance}
           runGame={runGame}
           onOpenTab={onOpenTab}
+          className="col-start-1 row-start-1"
+        />
+        <FactsPanel
+          instance={instance}
+          facts={facts}
+          onOpenTab={onOpenTab}
+          className="col-start-2 row-start-1"
         />
         <ActivityPanel
           instance={instance}
           hasStatistics={hasStatistics}
           onOpenTab={onOpenTab}
-          className="min-h-0 flex-1"
+          className="col-span-2 col-start-1 row-start-2 min-h-0"
         />
-      </div>
 
-      <div className="flex min-h-0 flex-col gap-3">
-        {attention}
-        {channel}
-        <Panel
-          title={t("versions.notes.title")}
-          className="min-h-28 flex-1"
-          bodyClassName="flex min-h-0 flex-col"
-        >
-          <InstanceNotes versionPath={instance.versionPath} />
-        </Panel>
-        <ScreenshotStrip
-          instance={instance}
-          onUseAsCover={onUseScreenshotAsCover}
-        />
+        <div className="col-start-3 row-span-2 row-start-1 flex min-h-0 flex-col gap-3">
+          {attention}
+          {channel}
+          <Panel
+            title={t("versions.notes.title")}
+            icon={NotebookPen}
+            className="min-h-24 flex-1"
+            bodyClassName="flex min-h-0 flex-col"
+          >
+            <InstanceNotes versionPath={instance.versionPath} />
+          </Panel>
+          <ScreenshotStrip
+            instance={instance}
+            onUseAsCover={onUseScreenshotAsCover}
+          />
+        </div>
       </div>
     </div>
   );

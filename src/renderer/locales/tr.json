@@ -2572,6 +2572,7 @@
       "title": "Ayrıntılar",
       "modpack": "Mod paketi",
       "java": "Java",
+      "memory": "Bellek",
       "diskUsage": "Diskte",
       "javaNotInstalled": "Java {{major}} henüz indirilmedi — başlatıcı onu açılışta indirir.",
       "javaProblem": {

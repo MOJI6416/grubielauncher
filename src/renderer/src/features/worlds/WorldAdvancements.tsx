@@ -4,8 +4,9 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import { IWorld, IWorldAdvancementGroup, IWorldAdvancements } from "@/types/World";
 import { ILocalProject } from "@/types/ModManager";
+import { Trophy } from "@/components/icons";
 import { Hint } from "@renderer/components/Hint";
-import { Panel } from "@renderer/components/layout/Panel";
+import { WorldSubSection } from "./WorldSubSection";
 import { Skeleton } from "@/components/ui/skeleton";
 import { accountAtom } from "@renderer/stores/atoms";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
@@ -134,16 +135,15 @@ export function AdvancementsBreakdown({
   const nf = (value: number) => formatNumber(value, locale);
 
   return (
-    <Panel
+    <WorldSubSection
       title={t("worldAdvancements.title")}
-      className="shrink-0 bg-transparent"
-      headerClassName="px-0"
+      icon={Trophy}
+      className="shrink-0"
       action={
         <span className="text-xs whitespace-nowrap text-muted-foreground tabular-nums">
           {advancementsLine(state, locale, t)}
         </span>
       }
-      bodyClassName="flex flex-col gap-2"
     >
       {data.groups.map((group) => {
         const title = titleOf(group);
@@ -162,6 +162,6 @@ export function AdvancementsBreakdown({
           </div>
         );
       })}
-    </Panel>
+    </WorldSubSection>
   );
 }

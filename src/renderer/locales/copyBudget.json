@@ -642,7 +642,7 @@
     "multiSentence": 0
   },
   "versions": {
-    "chars": 8988,
+    "chars": 8994,
     "explanatory": 50,
     "long": 4,
     "multiSentence": 5
@@ -708,7 +708,7 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 169918,
+    "chars": 169924,
     "explanatory": 686,
     "long": 21,
     "multiSentence": 55

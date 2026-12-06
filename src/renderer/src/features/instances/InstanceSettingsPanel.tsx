@@ -1,6 +1,13 @@
 import { ReactNode } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
+import {
+  Cpu,
+  Info,
+  Languages,
+  MemoryStick,
+  type IconComponent,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -133,17 +140,19 @@ function GroupReset({
 
 function SettingsCard({
   title,
+  icon,
   action,
   lockedReason,
   children,
 }: {
   title: string;
+  icon: IconComponent;
   action?: ReactNode;
   lockedReason?: string;
   children: ReactNode;
 }) {
   return (
-    <Panel title={title} action={action} className="shrink-0">
+    <Panel title={title} icon={icon} action={action} className="shrink-0">
       {lockedReason && (
         <LockedNote reason={lockedReason} className="px-4 pb-2" />
       )}
@@ -228,6 +237,7 @@ export function InstanceSettingsPanel({
 
         <SettingsCard
           title={t("instanceSettings.groups.performance")}
+          icon={MemoryStick}
           lockedReason={hint}
           action={
             <>
@@ -362,6 +372,7 @@ export function InstanceSettingsPanel({
       <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
         <SettingsCard
           title={t("instanceSettings.groups.compatibility")}
+          icon={Cpu}
           lockedReason={hint}
           action={
             <GroupReset
@@ -460,6 +471,7 @@ export function InstanceSettingsPanel({
         {languageRow && (
           <Panel
             title={t("instanceSettings.groups.language")}
+            icon={Languages}
             className="shrink-0"
           >
             {languageRow}
@@ -470,6 +482,7 @@ export function InstanceSettingsPanel({
 
         <Panel
           title={t("versions.facts.title")}
+          icon={Info}
           className="shrink-0"
           bodyClassName="px-4 pb-3"
         >

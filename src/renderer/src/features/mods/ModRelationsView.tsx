@@ -20,7 +20,7 @@ function Group({
 }) {
   return (
     <section className="flex flex-col gap-1">
-      <h4 className="flex items-center gap-1.5 text-sm font-semibold text-foreground [&>svg]:size-4 [&>svg]:text-faint">
+      <h4 className="flex items-center gap-1.5 text-sm font-semibold text-foreground [&>svg]:size-4 [&>svg]:text-muted-foreground">
         {icon}
         {title}
         <span className="text-xs font-normal text-faint tabular-nums">

@@ -1,6 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Gauge } from "@/components/icons";
+import {
+  ArrowUpToLine,
+  Cpu,
+  Gauge,
+  GitCompareArrows,
+  Hourglass,
+  Lightbulb,
+  MemoryStick,
+  Pause,
+  Puzzle,
+} from "@/components/icons";
 import type { IVersionSession } from "@/types/VersionStatistics";
 import {
   Empty,
@@ -15,14 +25,10 @@ import { formatDay } from "@renderer/utilities/date";
 import { toTotalMemoryMb } from "@renderer/features/settings/memory";
 import { formatNumber } from "@renderer/utilities/numbers";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
-import { Panel } from "./statisticsParts";
+import { Panel, StatTiles, type StatTileItem } from "./statisticsParts";
 import { Panel as LayoutPanel } from "@renderer/components/layout/Panel";
 import { HelpHint } from "@renderer/components/layout/HelpHint";
-import {
-  StatGroup,
-  type StatDelta,
-  type StatItem,
-} from "@renderer/components/layout/StatGroup";
+import type { StatDelta } from "@renderer/components/layout/StatGroup";
 import {
   delta,
   measuredSessions,
@@ -234,9 +240,10 @@ export function InstanceResourcesView({
       ? null
       : { value, text: formatValue(value) };
 
-  const stats: StatItem[] = [
+  const stats: StatTileItem[] = [
     {
       id: "heap",
+      icon: MemoryStick,
       label: t("versionStatistics.resources.heap"),
       value: memory(current.heapTypicalMb),
       hint: t("versionStatistics.resources.heapHint"),
@@ -248,6 +255,7 @@ export function InstanceResourcesView({
     },
     {
       id: "heapPeak",
+      icon: ArrowUpToLine,
       label: t("versionStatistics.resources.heapPeak"),
       value: memory(current.heapPeakMb),
       note:
@@ -259,6 +267,7 @@ export function InstanceResourcesView({
     },
     {
       id: "process",
+      icon: Cpu,
       label: t("versionStatistics.resources.process"),
       value: memory(current.processPeakMb),
       hint: t("versionStatistics.resources.processHint"),
@@ -270,6 +279,7 @@ export function InstanceResourcesView({
     },
     {
       id: "load",
+      icon: Hourglass,
       label: t("versionStatistics.resources.load"),
       value: seconds(current.loadSec),
       hint: t("versionStatistics.resources.loadHint"),
@@ -281,6 +291,7 @@ export function InstanceResourcesView({
     },
     {
       id: "pauses",
+      icon: Pause,
       label: t("versionStatistics.resources.pauses"),
       value: !pauses
         ? "—"
@@ -297,6 +308,7 @@ export function InstanceResourcesView({
     },
     {
       id: "mods",
+      icon: Puzzle,
       label: t("versionStatistics.resources.mods"),
       value: latest.config ? formatNumber(latest.config.mods) : "—",
       delta: deltaOf(
@@ -308,16 +320,12 @@ export function InstanceResourcesView({
 
   return (
     <>
-      <LayoutPanel className="shrink-0" bodyClassName="px-4 py-3">
-        <StatGroup
-          items={stats}
-          className="flex-nowrap justify-between gap-x-6"
-        />
-      </LayoutPanel>
+      <StatTiles items={stats} />
 
       <div className="grid min-h-[150px] flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
         <Panel
           title={t("versionStatistics.resources.memoryChart")}
+          icon={MemoryStick}
           hint={
             <span className="flex items-center gap-2.5 font-sans">
               <span className="flex items-center gap-1">
@@ -376,6 +384,7 @@ export function InstanceResourcesView({
 
         <LayoutPanel
           title={t("versionStatistics.resources.adviceTitle")}
+          icon={Lightbulb}
           action={<HelpHint content={t("versionStatistics.resources.about")} />}
           bodyClassName="flex min-h-0 flex-col gap-2 overflow-y-auto px-4 pb-3"
         >
@@ -408,6 +417,7 @@ export function InstanceResourcesView({
       <div className="grid h-[200px] shrink-0 grid-cols-[minmax(0,1fr)_340px] gap-3">
         <Panel
           title={t("versionStatistics.resources.changesTitle")}
+          icon={GitCompareArrows}
           bodyClassName="overflow-y-auto py-1"
         >
           {changed.length === 0 ? (
@@ -494,6 +504,7 @@ export function InstanceResourcesView({
 
         <Panel
           title={t("versionStatistics.resources.loadChart")}
+          icon={Hourglass}
           hint={seconds(loadPeak === 1 ? undefined : loadPeak)}
         >
           <div className="flex h-full items-end gap-1 px-3 pt-3 pb-2">

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Layers } from "@/components/icons";
+import { MonitorCog } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
@@ -128,7 +128,7 @@ export function SharedSettingsCard({
   return (
     <SectionCard
       title={t("sharedSettings.title")}
-      icon={Layers}
+      icon={MonitorCog}
       className="shrink-0"
       action={
         connected ? (

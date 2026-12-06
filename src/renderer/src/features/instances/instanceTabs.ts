@@ -24,23 +24,6 @@ export interface InstanceTabsInput {
   isBisectActive?: boolean;
 }
 
-export const PRIMARY_TABS: readonly InstanceTab[] = [
-  "overview",
-  "content",
-  "worlds",
-  "servers",
-  "settings",
-];
-
-export const MORE_TABS: readonly InstanceTab[] = [
-  "modpack",
-  "server",
-  "configs",
-  "statistics",
-  "logs",
-  "bisect",
-];
-
 export function buildInstanceTabs(input: InstanceTabsInput): InstanceTabItem[] {
   const tabs: InstanceTabItem[] = [
     { id: "overview" },
@@ -72,14 +55,42 @@ export function buildInstanceTabs(input: InstanceTabsInput): InstanceTabItem[] {
   return tabs;
 }
 
-export function splitInstanceTabs(tabs: InstanceTabItem[]): {
-  primary: InstanceTabItem[];
-  more: InstanceTabItem[];
-} {
-  return {
-    primary: tabs.filter((tab) => PRIMARY_TABS.includes(tab.id)),
-    more: tabs.filter((tab) => MORE_TABS.includes(tab.id)),
-  };
+export interface TabFitInput {
+  widths: number[];
+  available: number;
+  gap: number;
+  moreWidth: number;
+  activeIndex?: number;
+  activeMoreWidth?: number;
+}
+
+function countFitting(widths: number[], room: number, gap: number): number {
+  let used = 0;
+  let count = 0;
+  for (const width of widths) {
+    const next = used + (count > 0 ? gap : 0) + width;
+    if (next > room) break;
+    used = next;
+    count += 1;
+  }
+  return count;
+}
+
+export function fitInstanceTabs({
+  widths,
+  available,
+  gap,
+  moreWidth,
+  activeIndex = -1,
+  activeMoreWidth = moreWidth,
+}: TabFitInput): number {
+  if (countFitting(widths, available, gap) === widths.length) {
+    return widths.length;
+  }
+
+  const count = countFitting(widths, available - gap - moreWidth, gap);
+  if (activeIndex < count) return count;
+  return countFitting(widths, available - gap - activeMoreWidth, gap);
 }
 
 export function resolveActiveTab(

@@ -99,7 +99,7 @@ export function ModpackDiffPanel({
   return (
     <div
       className={cn(
-        "rounded-xl bg-surface-2 p-3",
+        "surface-lit rounded-xl bg-surface-2 p-3",
         fill && "flex h-full min-h-0 flex-col",
       )}
     >

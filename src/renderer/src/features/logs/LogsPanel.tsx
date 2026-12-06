@@ -9,6 +9,7 @@ import {
   MoreHorizontal,
   Play,
   RefreshCw,
+  Rocket,
   ScrollText,
   Sparkles,
   Square,
@@ -442,9 +443,10 @@ export function LogsPanel({
 
   return (
     <div className="grid h-full min-h-0 grid-cols-[13.5rem_minmax(0,1fr)] gap-3">
-      <aside className="flex min-h-0 flex-col gap-1.5 rounded-xl bg-surface-2 p-2">
-        <div className="flex shrink-0 items-center justify-between gap-2 pl-1">
-          <span className="text-sm font-medium text-foreground">
+      <aside className="surface-lit flex min-h-0 flex-col gap-1.5 rounded-xl bg-surface-2 p-2">
+        <div className="flex shrink-0 items-center gap-2 pl-2">
+          <Rocket className="size-4 shrink-0 text-muted-foreground" />
+          <span className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
             {t("logs.runs")}
           </span>
           <Hint content={t("logs.refresh")}>

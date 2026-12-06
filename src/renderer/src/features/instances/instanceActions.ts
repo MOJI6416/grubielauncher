@@ -284,6 +284,13 @@ export function buildInstanceActions(
   return groups;
 }
 
+export const OVERVIEW_TILE_IDS = [
+  "folder",
+  "integrity",
+  "export",
+  "shortcut",
+] as const;
+
 export function pickActions(
   groups: InstanceAction[][],
   ids: readonly string[],

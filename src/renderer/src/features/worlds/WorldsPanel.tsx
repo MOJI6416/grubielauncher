@@ -450,7 +450,7 @@ export function Worlds({
 
   if (!worlds.length && !hasSchematics && catalogOpen) {
     return (
-      <div className="h-full min-h-0 rounded-xl bg-surface-2 p-3">
+      <div className="surface-lit h-full min-h-0 rounded-xl bg-surface-2 p-3">
         {catalogNode}
       </div>
     );
@@ -506,7 +506,7 @@ export function Worlds({
 
   return (
     <div className="grid h-full min-h-0 grid-cols-[17rem_minmax(0,1fr)] gap-3">
-      <div className="flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
+      <div className="surface-lit flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
         {viewSwitch}
 
         <div className="flex items-center gap-1.5">
@@ -758,7 +758,7 @@ export function Worlds({
       </div>
 
       {catalogOpen ? (
-        <div className="min-h-0 rounded-xl bg-surface-2 p-3">{catalogNode}</div>
+        <div className="surface-lit min-h-0 rounded-xl bg-surface-2 p-3">{catalogNode}</div>
       ) : selectedWorld ? (
         <WorldDetail
           key={selectedWorld.path}
@@ -817,7 +817,7 @@ export function Worlds({
           </EmptyHeader>
         </Empty>
       ) : (
-        <div className="flex items-center justify-center rounded-xl bg-surface-2 text-body text-muted-foreground">
+        <div className="surface-lit flex items-center justify-center rounded-xl bg-surface-2 text-body text-muted-foreground">
           {t("worlds.selectWorld")}
         </div>
       )}

@@ -2619,6 +2619,7 @@
       "title": "Szczegóły",
       "modpack": "Modpack",
       "java": "Java",
+      "memory": "Pamięć",
       "diskUsage": "Na dysku",
       "javaNotInstalled": "Java {{major}} nie jest jeszcze pobrana — launcher pobierze ją przy uruchomieniu.",
       "javaProblem": {

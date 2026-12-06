@@ -709,7 +709,7 @@ export function ServersPanel({
           )}
 
           {showDetails && (
-            <aside className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+            <aside className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
               {mode !== "details" ? (
                 <ServerEditor
                   key={mode === "edit" ? `edit:${selected}` : "create"}

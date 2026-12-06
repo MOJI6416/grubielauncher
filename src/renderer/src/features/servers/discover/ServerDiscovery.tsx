@@ -584,7 +584,7 @@ export function ServerDiscovery({
           )}
         </section>
 
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+        <section className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           {!active ? (
             <Empty className="h-full">
               <EmptyHeader>

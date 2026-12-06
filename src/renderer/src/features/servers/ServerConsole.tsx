@@ -68,11 +68,11 @@ export function ServerConsole({
   };
 
   return (
-    <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
+    <section className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2">
       <div className="flex shrink-0 items-center gap-2 border-b px-3 py-2">
-        <Terminal className="size-3.5 text-faint" />
+        <Terminal className="size-4 shrink-0 text-muted-foreground" />
         <Hint content={t("serverManager.console")} variant="text" truncatedOnly>
-          <p className="min-w-0 flex-1 truncate text-sm font-medium">
+          <p className="min-w-0 flex-1 truncate text-sm font-semibold">
             {t("serverManager.console")}
           </p>
         </Hint>
