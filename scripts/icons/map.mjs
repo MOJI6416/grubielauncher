@@ -82,6 +82,7 @@ export const ICON_MAP = {
   Crown: "crown",
   Database: "database",
   Dices: "dices",
+  Discord: "discord",
   DoorOpen: "door-open",
   Download: "download-04",
   Earth: "earth",

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import {
   FolderOpen,
   MonitorPlay,
-  Gamepad2,
+  Discord,
   Shield,
   Sparkles,
   FolderSearch,
@@ -124,7 +124,7 @@ export function PrivacySection({
         )}
       </SettingsGroup>
 
-      <SettingsGroup icon={Gamepad2} title={t("settings.discordGroup")}>
+      <SettingsGroup icon={Discord} title={t("settings.discordGroup")}>
         {visible("discordActivity") && (
           <SettingRow
             entry="discordActivity"

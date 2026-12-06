@@ -6,6 +6,7 @@ import {
   RotateCw,
   TriangleAlert,
   PackagePlus,
+  PackageOpen,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { VirtualizedSelect } from "@/components/ui/virtualized-select";
@@ -289,6 +290,7 @@ export function PackConfirm({
 
         <PackContentList
           className="surface-lit"
+          icon={PackageOpen}
           title={t("addVersion.preview.content")}
           items={contentItems}
           emptyText={t("newInstance.emptyContent")}

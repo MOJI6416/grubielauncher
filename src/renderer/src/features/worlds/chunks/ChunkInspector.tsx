@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import {
   Copy,
   Loader2,
+  Locate,
   MousePointer2,
   Timer,
   Trash,
@@ -78,7 +79,8 @@ export function ChunkInspector({
     <div className="flex min-h-0 flex-col">
       <section className="flex flex-col gap-2.5 p-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold">
+          <h3 className="flex items-center gap-2 text-sm font-semibold">
+            <MousePointer2 className="size-4 shrink-0 text-muted-foreground" />
             {t("worldChunks.selection.title")}
           </h3>
           <span className="text-xs text-muted-foreground tabular-nums">
@@ -155,7 +157,8 @@ export function ChunkInspector({
 
       <section className="flex min-h-0 flex-col gap-2.5 p-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold">
+          <h3 className="flex items-center gap-2 text-sm font-semibold">
+            <Locate className="size-4 shrink-0 text-muted-foreground" />
             {t("worldChunks.chunk.title")}
           </h3>
           {focused && (
