@@ -86,10 +86,7 @@ import {
   useFriendsByServer,
 } from "@renderer/features/friends/ServerFriends";
 import { friendsOn } from "@renderer/features/friends/friendsOnServers";
-import {
-  ClearSearchButton,
-  clearsOnEscape,
-} from "@renderer/components/SearchField";
+import { SearchField } from "@renderer/components/SearchField";
 
 const api = window.api;
 
@@ -121,7 +118,6 @@ export function ServersPanel({
 
   const [statuses, setStatuses] = useState<Record<string, ServerPingState>>({});
   const [query, setQuery] = useState("");
-  const searchRef = useRef<HTMLInputElement>(null);
   const [sort, setSort] = useState<ServerSort>("manual");
   const [selected, setSelected] = useState(0);
   const [mode, setMode] = useState<"details" | "create" | "edit">("details");
@@ -432,33 +428,14 @@ export function ServersPanel({
     <div className="flex h-9 min-w-0 shrink-0 items-center gap-2">
       {viewSwitch}
 
-      <label
-        className={cn(
-          "flex h-9 w-full max-w-90 min-w-36 flex-1 items-center gap-2 rounded-lg bg-surface-2 pl-3 focus-within:ring-2 focus-within:ring-ring",
-          query ? "pr-1" : "pr-3",
-        )}
-      >
-        <Search className="size-4 shrink-0 text-faint" />
-        <input
-          ref={searchRef}
-          value={query}
-          placeholder={t("common.search")}
-          aria-label={t("common.search")}
-          className="h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-faint"
-          onChange={(event) => setQuery(event.target.value)}
-          onKeyDown={(event) =>
-            clearsOnEscape(event, query, () => setQuery(""))
-          }
-        />
-        {query && (
-          <ClearSearchButton
-            onClear={() => {
-              setQuery("");
-              searchRef.current?.focus();
-            }}
-          />
-        )}
-      </label>
+      <SearchField
+        className="w-full max-w-90 min-w-36 flex-1"
+        inputClassName="h-9 text-body"
+        value={query}
+        placeholder={t("common.search")}
+        aria-label={t("common.search")}
+        onValueChange={setQuery}
+      />
 
       <SortMenu
         labelled
@@ -483,7 +460,7 @@ export function ServersPanel({
 
       <Hint content={t("common.refresh")}>
         <Button
-          variant="ghost"
+          variant="outline"
           size="icon"
           aria-label={t("common.refresh")}
           disabled={isRefreshing || !addresses.length}
@@ -538,14 +515,14 @@ export function ServersPanel({
               </EmptyContent>
             </Empty>
           ) : (
-            <ScrollArea className="h-full min-h-0">
+            <ScrollArea className="surface-lit h-full min-h-0 rounded-xl bg-surface-2">
               <div
                 ref={listRef}
                 role="listbox"
                 tabIndex={0}
                 aria-label={t("servers.title")}
                 onKeyDown={handleKeyDown}
-                className="flex flex-col gap-1 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex flex-col gap-0.5 rounded-xl p-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
               >
                 <RemovalList sourceKeys={serverKeySet}>
                   {visible.map((server) => {
@@ -593,10 +570,10 @@ export function ServersPanel({
                               }}
                               onDoubleClick={() => play(server)}
                               className={cn(
-                                "flex h-13 min-w-0 cursor-default items-center gap-3 rounded-xl pr-3 pl-2.5 transition-colors",
+                                "flex h-13 min-w-0 cursor-default items-center gap-3 rounded-lg pr-3 pl-2 transition-colors",
                                 index === selected
                                   ? "bg-row-selected"
-                                  : "bg-surface-2 hover:bg-surface-3",
+                                  : "hover:bg-row-hover",
                                 dragIndex === index && "opacity-40",
                               )}
                             >
