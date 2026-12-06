@@ -94,6 +94,49 @@ describe("syncServerExtraFiles", () => {
     ).resolves.toBe("a=1");
   });
 
+  it("leaves an unchanged server config alone and makes no backup", async () => {
+    const versionPath = await makeTempRoot();
+    const serverPath = path.join(versionPath, "server");
+    await fs.ensureDir(serverPath);
+
+    await fs.outputFile(path.join(versionPath, "config", "mod.toml"), "a=1");
+    await fs.outputFile(path.join(versionPath, "config", "nested", "b.json"), "{}");
+    await fs.outputFile(path.join(serverPath, "config", "mod.toml"), "a=1");
+    await fs.outputFile(path.join(serverPath, "config", "nested", "b.json"), "{}");
+    await fs.outputFile(path.join(serverPath, "config", "server-only.toml"), "x");
+
+    const result = await syncServerExtraFiles(versionPath, serverPath, ["config"]);
+
+    expect(result.copied).toEqual([]);
+    await expect(
+      fs.pathExists(path.join(serverPath, "storage", "sync-backups")),
+    ).resolves.toBe(false);
+    await expect(
+      fs.readFile(path.join(serverPath, "config", "server-only.toml"), "utf-8"),
+    ).resolves.toBe("x");
+  });
+
+  it("syncs a folder again when one nested file changed with the same size", async () => {
+    const versionPath = await makeTempRoot();
+    const serverPath = path.join(versionPath, "server");
+    await fs.ensureDir(serverPath);
+
+    await fs.outputFile(path.join(versionPath, "config", "same.toml"), "a=1");
+    await fs.outputFile(path.join(versionPath, "config", "deep", "mod.toml"), "b=2");
+    await fs.outputFile(path.join(serverPath, "config", "same.toml"), "a=1");
+    await fs.outputFile(path.join(serverPath, "config", "deep", "mod.toml"), "b=1");
+
+    const result = await syncServerExtraFiles(versionPath, serverPath, ["config"]);
+
+    expect(result.copied).toEqual(["config"]);
+    await expect(
+      fs.readFile(path.join(serverPath, "config", "deep", "mod.toml"), "utf-8"),
+    ).resolves.toBe("b=2");
+    await expect(
+      fs.readdir(path.join(serverPath, "storage", "sync-backups")),
+    ).resolves.toHaveLength(1);
+  });
+
   it("mirrors config-type directories but leaves mods to the mod sync", async () => {
     const versionPath = await makeTempRoot();
     const serverPath = path.join(versionPath, "server");
