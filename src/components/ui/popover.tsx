@@ -27,7 +27,6 @@ function PopoverContent({
   align = "end",
   sideOffset = 8,
   collisionPadding = FLOATING_EDGE,
-  hideWhenDetached = true,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content>) {
   return (
@@ -37,7 +36,6 @@ function PopoverContent({
         align={align}
         sideOffset={sideOffset}
         collisionPadding={collisionPadding}
-        hideWhenDetached={hideWhenDetached}
         className={cn(
           "z-50 max-h-(--radix-popover-content-available-height) origin-(--radix-popover-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-xl text-popover-foreground surface-glass outline-hidden has-data-[slot=popover-scroll]:flex has-data-[slot=popover-scroll]:flex-col has-data-[slot=popover-scroll]:overflow-y-hidden data-[side=bottom]:slide-in-from-top-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
           className,
