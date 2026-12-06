@@ -432,9 +432,9 @@
     "multiSentence": 0
   },
   "optifine": {
-    "chars": 1764,
+    "chars": 1666,
     "explanatory": 0,
-    "long": 1,
+    "long": 0,
     "multiSentence": 1
   },
   "overlay": {
@@ -480,10 +480,10 @@
     "multiSentence": 0
   },
   "schematics": {
-    "chars": 1830,
+    "chars": 1797,
     "explanatory": 7,
-    "long": 2,
-    "multiSentence": 3
+    "long": 0,
+    "multiSentence": 2
   },
   "screenshots": {
     "chars": 730,
@@ -504,16 +504,16 @@
     "multiSentence": 0
   },
   "serverAdmin": {
-    "chars": 1318,
+    "chars": 1242,
     "explanatory": 6,
-    "long": 3,
-    "multiSentence": 5
+    "long": 0,
+    "multiSentence": 4
   },
   "serverManager": {
-    "chars": 2508,
+    "chars": 2344,
     "explanatory": 8,
-    "long": 5,
-    "multiSentence": 12
+    "long": 0,
+    "multiSentence": 11
   },
   "serverSettings": {
     "chars": 397,
@@ -642,15 +642,15 @@
     "multiSentence": 0
   },
   "versions": {
-    "chars": 8994,
+    "chars": 8846,
     "explanatory": 50,
-    "long": 4,
+    "long": 0,
     "multiSentence": 5
   },
   "voice": {
-    "chars": 1817,
+    "chars": 1786,
     "explanatory": 10,
-    "long": 1,
+    "long": 0,
     "multiSentence": 0
   },
   "voiceCall": {
@@ -678,9 +678,9 @@
     "multiSentence": 0
   },
   "worldBackups": {
-    "chars": 1897,
+    "chars": 1888,
     "explanatory": 3,
-    "long": 1,
+    "long": 0,
     "multiSentence": 7
   },
   "worldCatalog": {
@@ -708,9 +708,9 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 169554,
+    "chars": 168995,
     "explanatory": 686,
-    "long": 21,
-    "multiSentence": 55
+    "long": 4,
+    "multiSentence": 52
   }
 }
