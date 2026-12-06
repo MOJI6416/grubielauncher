@@ -16,7 +16,7 @@ import { formatNumber } from "@renderer/utilities/numbers";
 import { fitInstanceTabs, type InstanceTabItem } from "./instanceTabs";
 
 const TAB =
-  "relative flex h-10 shrink-0 items-center gap-1.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
+  "relative flex h-10 shrink-0 items-center gap-1.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
 
 function AlertDot() {
   return <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-warning" />;
@@ -164,7 +164,7 @@ export function InstanceTabBar({
         ref={indicator.containerRef}
         role="tablist"
         aria-label={t("versions.tabsLabel")}
-        className="relative flex h-10 min-w-0 shrink-0 items-center gap-6 overflow-hidden border-b border-border px-1"
+        className="relative flex h-10 min-w-0 shrink-0 items-center gap-6 overflow-x-clip border-b border-border px-1"
         onKeyDown={(event) => {
           const buttons = focusables();
           const index = buttons.findIndex(

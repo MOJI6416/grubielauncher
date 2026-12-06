@@ -11,7 +11,7 @@ import {
 import { Pickaxe, Swords, type IconComponent } from "@/components/icons";
 import { Hint } from "@renderer/components/Hint";
 import { KeyValue } from "@renderer/components/layout/KeyValue";
-import { Panel } from "@renderer/components/layout/Panel";
+import { WorldSubSection } from "./WorldSubSection";
 import { StatGroup } from "@renderer/components/layout/StatGroup";
 import { worldDisplayStats } from "@renderer/utilities/worldStats";
 import { formatDuration } from "@renderer/utilities/duration";
@@ -140,13 +140,7 @@ function TopList({
   const max = entries[0]?.count ?? 0;
 
   return (
-    <Panel
-      title={title}
-      icon={icon}
-      className="bg-transparent"
-      headerClassName="px-0"
-      bodyClassName="flex flex-col gap-2"
-    >
+    <WorldSubSection title={title} icon={icon}>
       {entries.length === 0 ? (
         <p className="text-body text-muted-foreground">
           {t("worldStats.topEmpty")}
@@ -173,6 +167,6 @@ function TopList({
           </div>
         ))
       )}
-    </Panel>
+    </WorldSubSection>
   );
 }
