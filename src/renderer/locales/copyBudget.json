@@ -546,7 +546,7 @@
     "multiSentence": 0
   },
   "shell": {
-    "chars": 604,
+    "chars": 625,
     "explanatory": 4,
     "long": 0,
     "multiSentence": 0
@@ -708,7 +708,7 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 169812,
+    "chars": 169833,
     "explanatory": 686,
     "long": 21,
     "multiSentence": 55

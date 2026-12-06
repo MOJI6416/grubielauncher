@@ -5399,6 +5399,7 @@
     "forward": "Forward",
     "searchHint": "Search and commands",
     "now": "Now",
+    "sidebarResize": "Sidebar width",
     "nav": {
       "instances": "Instances",
       "newInstance": "New instance",

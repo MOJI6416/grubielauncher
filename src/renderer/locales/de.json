@@ -5399,6 +5399,7 @@
     "forward": "Vorwärts",
     "searchHint": "Suche und Befehle",
     "now": "Jetzt",
+    "sidebarResize": "Breite der Seitenleiste",
     "nav": {
       "instances": "Instanzen",
       "newInstance": "Neue Instanz",

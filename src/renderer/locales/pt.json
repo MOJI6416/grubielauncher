@@ -5451,6 +5451,7 @@
     "forward": "Avançar",
     "searchHint": "Busca e comandos",
     "now": "Agora",
+    "sidebarResize": "Largura da barra lateral",
     "nav": {
       "instances": "Instâncias",
       "newInstance": "Nova instância",

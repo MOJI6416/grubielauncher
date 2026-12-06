@@ -5451,6 +5451,7 @@
     "forward": "Suivant",
     "searchHint": "Recherche et commandes",
     "now": "Maintenant",
+    "sidebarResize": "Largeur de la barre latérale",
     "nav": {
       "instances": "Instances",
       "newInstance": "Nouvelle instance",

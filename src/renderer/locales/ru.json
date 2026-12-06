@@ -5483,6 +5483,7 @@
     "forward": "Вперёд",
     "searchHint": "Поиск и команды",
     "now": "Сейчас",
+    "sidebarResize": "Ширина боковой панели",
     "nav": {
       "instances": "Сборки",
       "newInstance": "Новая сборка",

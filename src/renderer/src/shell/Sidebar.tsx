@@ -63,6 +63,12 @@ import { SlidingIndicator } from "@renderer/components/SlidingIndicator";
 import { SeasonalSidebarWeb } from "@renderer/features/seasonal/SeasonalDecor";
 import { cn } from "@/lib/utils";
 import { useSidebarCollapsed } from "./sidebarCollapse";
+import { SidebarResizeHandle } from "./SidebarResizeHandle";
+import {
+  SIDEBAR_WIDTH,
+  sidebarDragAtom,
+  sidebarWidthAtom,
+} from "./sidebarWidth";
 import { useZoneStyle } from "@renderer/features/theme/zoneStyle";
 import { countFeature } from "@renderer/features/usage/usage";
 import {
@@ -255,6 +261,8 @@ export function Sidebar() {
   const { t } = useTranslation();
   const navIndicator = useSlidingIndicator<HTMLDivElement>();
   const collapsed = useSidebarCollapsed();
+  const sidebarWidth = useAtomValue(sidebarWidthAtom);
+  const sidebarDrag = useAtomValue(sidebarDragAtom);
   const layout = useLayout();
   const editing = useLayoutEditing();
   const isNowVisible = !isSlotHidden(layout, slotId.section("now"));
@@ -416,11 +424,13 @@ export function Sidebar() {
   return (
     <>
       <aside
-        className={cn(
-          "relative isolate flex shrink-0 flex-col bg-sidebar text-foreground",
-          collapsed ? "w-16" : "w-55",
-        )}
-        style={zoneStyle}
+        className="relative isolate flex shrink-0 flex-col bg-sidebar text-foreground"
+        style={{
+          ...zoneStyle,
+          width: collapsed
+            ? SIDEBAR_WIDTH.collapsed
+            : (sidebarDrag?.width ?? sidebarWidth),
+        }}
       >
         <SeasonalSidebarWeb />
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pt-2 pb-3 [scrollbar-width:none]">
@@ -452,6 +462,7 @@ export function Sidebar() {
           <VoicePanel />
           <AccountSwitcher collapsed={collapsed} />
         </div>
+        <SidebarResizeHandle />
       </aside>
     </>
   );
