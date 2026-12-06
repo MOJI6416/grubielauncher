@@ -102,41 +102,6 @@ export function TaskCenter() {
   const badge =
     hasUnseenFailures && !progress ? (failures?.failedItems ?? 0) : 0;
 
-  const trigger = (
-    <Button
-      variant="ghost"
-      size="icon-sm"
-      aria-label={triggerLabel}
-      className={cn(
-        "relative text-muted-foreground",
-        (progress || badge > 0) && "text-foreground",
-      )}
-    >
-      <ListTodo />
-      {progress && (
-        <span className="absolute right-1 bottom-1 flex rounded-full bg-background p-px">
-          <ProgressRing percent={percent} isPaused={isPaused} />
-        </span>
-      )}
-      {taskCount > 1 && (
-        <span
-          aria-hidden
-          className="absolute -top-0.5 -right-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-info px-0.5 text-2xs leading-none text-background tabular-nums"
-        >
-          {taskCount}
-        </span>
-      )}
-      {badge > 0 && (
-        <span
-          aria-hidden
-          className="absolute -top-0.5 -right-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-destructive px-0.5 text-2xs leading-none text-background tabular-nums"
-        >
-          {badge}
-        </span>
-      )}
-    </Button>
-  );
-
   return (
     <Popover
       open={isOpen}
@@ -146,7 +111,40 @@ export function TaskCenter() {
       }}
     >
       <Hint content={triggerLabel} side="bottom">
-        <PopoverTrigger asChild>{trigger}</PopoverTrigger>
+        <PopoverTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={triggerLabel}
+            className={cn(
+              "relative text-muted-foreground",
+              (progress || badge > 0) && "text-foreground",
+            )}
+          >
+            <ListTodo />
+            {progress && (
+              <span className="absolute right-1 bottom-1 flex rounded-full bg-background p-px">
+                <ProgressRing percent={percent} isPaused={isPaused} />
+              </span>
+            )}
+            {taskCount > 1 && (
+              <span
+                aria-hidden
+                className="absolute -top-0.5 -right-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-info px-0.5 text-2xs leading-none text-background tabular-nums"
+              >
+                {taskCount}
+              </span>
+            )}
+            {badge > 0 && (
+              <span
+                aria-hidden
+                className="absolute -top-0.5 -right-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-destructive px-0.5 text-2xs leading-none text-background tabular-nums"
+              >
+                {badge}
+              </span>
+            )}
+          </Button>
+        </PopoverTrigger>
       </Hint>
       <PopoverContent
         className="w-[27.5rem] p-0"
