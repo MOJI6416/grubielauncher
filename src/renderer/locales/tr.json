@@ -800,20 +800,11 @@
       "fromPack": "Mod paketinden",
       "addedByYou": "Sizin eklediğiniz"
     },
-    "dependencies": "Bağımlılıklar",
     "deleted": "Mod silindi",
     "requiredBy": "Gerektiren",
     "deleteTitle": "Modları kaldır",
     "alsoRemoves": "Kullanılmayan bağımlılıkları da kaldırır",
-    "dependencyTypes": [
-      "Bilinmiyor",
-      "Zorunlu",
-      "İsteğe bağlı",
-      "Gömülü",
-      "Uyumsuz"
-    ],
     "notFoundMod": "Mod bulunamadı",
-    "noDependencies": "Bağımlılık yok",
     "dependenciesFailed": "Bağımlılıklar yüklenemedi",
     "dependenciesUnresolved": "Kaynak bağımlılıkları göndermedi — kendiniz kontrol edin veya sonra tekrar deneyin.",
     "dependenciesMissing": "Oyun sürümünüz ve yükleyiciniz için {{names}} sürümü yok — “{{title}}” başlamayabilir.",
@@ -1122,14 +1113,14 @@
     "disabledWithDependencies": "Başka hiçbir şeyin kullanmadığı bağımlılıklar da devre dışı bırakıldı: {{names}}",
     "relations": {
       "tab": "İlişkiler",
-      "requires": "Gerektirir",
+      "requires": "Gerekli",
       "requiredBy": "Gerektirenler",
-      "optional": "Birlikte çalışır (isteğe bağlı)",
+      "optional": "İsteğe bağlı",
       "embedded": "Dosyaya gömülü",
-      "conflicts": "Çakışır",
-      "notInstalled": "yüklü değil",
-      "none": "Bu kurulumda başka modlarla ilişki yok.",
-      "declared": "{{version}} sürümü için belirtilen"
+      "conflicts": "Uyumsuz",
+      "notInstalled": "Yüklü değil",
+      "willInstall": "Birlikte kurulacak",
+      "none": "Başka modlarla ilişki yok"
     },
     "modpackDownloadFailed": "Mod paketi indirilemedi",
     "modpackDownloadFailedHint": "{{source}} mod paketi arşivini göndermedi: bağlantınızı kontrol edip tekrar deneyin.",

@@ -800,20 +800,11 @@
       "fromPack": "From the modpack",
       "addedByYou": "Added by you"
     },
-    "dependencies": "Dependencies",
     "deleted": "Mod deleted",
     "requiredBy": "Required by",
     "deleteTitle": "Remove mods",
     "alsoRemoves": "Also removes unused dependencies",
-    "dependencyTypes": [
-      "Unknown",
-      "Required",
-      "Optional",
-      "Embedded",
-      "Incompatible"
-    ],
     "notFoundMod": "Mod not found",
-    "noDependencies": "No dependencies",
     "dependenciesFailed": "Could not load dependencies",
     "dependenciesUnresolved": "The source sent no dependencies — check them yourself or try again later.",
     "dependenciesMissing": "No version of {{names}} fits your game version and loader — “{{title}}” may not start.",
@@ -1122,14 +1113,14 @@
     "disabledWithDependencies": "Dependencies nothing else uses were turned off too: {{names}}",
     "relations": {
       "tab": "Links",
-      "requires": "Needs",
+      "requires": "Required",
       "requiredBy": "Needed by",
-      "optional": "Works with (optional)",
+      "optional": "Optional",
       "embedded": "Built into the file",
-      "conflicts": "Conflicts with",
-      "notInstalled": "not installed",
-      "none": "No links with other mods in this instance.",
-      "declared": "Declared for version {{version}}"
+      "conflicts": "Incompatible",
+      "notInstalled": "Not installed",
+      "willInstall": "Will be installed",
+      "none": "No links with other mods"
     },
     "modpackDownloadFailed": "Failed to download the modpack",
     "modpackDownloadFailedHint": "{{source}} didn't send the modpack archive: check your connection and try again.",

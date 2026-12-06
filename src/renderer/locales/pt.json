@@ -802,20 +802,11 @@
       "fromPack": "Do modpack",
       "addedByYou": "Adicionados por você"
     },
-    "dependencies": "Dependências",
     "deleted": "Mod excluído",
     "requiredBy": "Exigido por",
     "deleteTitle": "Remover mods",
     "alsoRemoves": "Também remove dependências sem uso",
-    "dependencyTypes": [
-      "Desconhecida",
-      "Obrigatória",
-      "Opcional",
-      "Embutida",
-      "Incompatível"
-    ],
     "notFoundMod": "Mod não encontrado",
-    "noDependencies": "Sem dependências",
     "dependenciesFailed": "Não foi possível carregar as dependências",
     "dependenciesUnresolved": "A fonte não enviou as dependências — confira você mesmo ou tente mais tarde.",
     "dependenciesMissing": "Não há versão de {{names}} para a sua versão do jogo e loader — “{{title}}” pode não iniciar.",
@@ -1136,14 +1127,14 @@
     "disabledWithDependencies": "Dependências que nada mais usa também foram desativadas: {{names}}",
     "relations": {
       "tab": "Relações",
-      "requires": "Precisa de",
+      "requires": "Necessários",
       "requiredBy": "Necessário para",
-      "optional": "Funciona com (opcional)",
+      "optional": "Opcionais",
       "embedded": "Embutido no arquivo",
-      "conflicts": "Conflita com",
-      "notInstalled": "não instalado",
-      "none": "Sem relações com outros mods nesta instância.",
-      "declared": "Declarado para a versão {{version}}"
+      "conflicts": "Incompatíveis",
+      "notInstalled": "Não instalado",
+      "willInstall": "Será instalado",
+      "none": "Sem relações com outros mods"
     },
     "modpackDownloadFailed": "Não foi possível baixar o modpack",
     "modpackDownloadFailedHint": "{{source}} não enviou o arquivo do modpack: verifique a conexão e tente de novo.",
