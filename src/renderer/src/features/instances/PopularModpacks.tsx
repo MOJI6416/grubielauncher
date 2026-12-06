@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Download, Loader2, Package } from "@/components/icons";
+import { Download, Loader2, Package, TrendingUp } from "@/components/icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { IProject, ProjectType, Provider } from "@/types/ModManager";
@@ -81,6 +81,7 @@ export function PopularModpacks({ className }: { className?: string }) {
   return (
     <div className={cn("flex w-full max-w-2xl flex-col gap-2", className)}>
       <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+        <TrendingUp className="size-4 shrink-0 text-muted-foreground" />
         {t("home.popular.title")}
         <ContentProviderIcon provider={Provider.MODRINTH} className="size-3" />
       </span>

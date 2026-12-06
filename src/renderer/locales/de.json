@@ -2167,8 +2167,8 @@
         "keywords": "seitenleiste menü einträge reihenfolge ausblenden leute neuigkeiten instanzen umsortieren"
       },
       "layoutHome": {
-        "title": "Instanzkarte",
-        "keywords": "startseite spielen karte hero ausblenden über instanzliste"
+        "title": "Blöcke auf „Spielen“",
+        "keywords": "startseite spielen karte hero ausblenden über instanzliste statistik weiterspielen welten server"
       },
       "layoutInstanceTab": {
         "title": "Tab beim Öffnen",
@@ -2273,6 +2273,14 @@
       "bigMode": {
         "title": "Großer Modus",
         "keywords": "großer modus fernseher tv steam deck big picture vollbild sofa große instanz-kacheln"
+      },
+      "layoutDock": {
+        "title": "Instanzliste ausblenden",
+        "keywords": "instanzen liste seitenleiste ausblenden dock angeheftet"
+      },
+      "layoutDockLimit": {
+        "title": "Instanzen in der Liste",
+        "keywords": "instanzen seitenleiste anzahl limit ausgeblendet anzeigen"
       }
     },
     "voicePttCaptureTimeout": "Es wurde keine Taste gedrückt – das Tastenkürzel bleibt unverändert.",
@@ -5964,9 +5972,9 @@
     },
     "hiddenByFilter_one": "{{count}} ausgeblendet",
     "hiddenByFilter_other": "{{count}} ausgeblendet",
-    "continueTo": "„{{name}}“ fortsetzen",
     "played": "gespielt {{when}}",
-    "newMenu": "Weitere Wege"
+    "newMenu": "Weitere Wege",
+    "settings": "Instanzeinstellungen"
   },
   "logs": {
     "searchPlaceholder": "Log durchsuchen",
@@ -6824,7 +6832,11 @@
       "now": "Jetzt"
     },
     "home": {
-      "hero": "Instanzkarte"
+      "hero": "Instanzkarte",
+      "rowTitle": "Blöcke auf „Spielen“",
+      "stats": "Statistik",
+      "continue": "„Weiterspielen“",
+      "needsHero": "Blenden Sie zuerst die Instanzkarte ein"
     },
     "instance": {
       "defaultTab": "Tab beim Öffnen",
@@ -6860,7 +6872,16 @@
     "restore": "Zurückholen",
     "reorder": "„{{name}}“ verschieben: ziehen oder ↑ ↓ drücken",
     "cancelHint": "Änderungen verwerfen · Esc",
-    "resetPart": "Zurückgesetzt: „{{name}}“"
+    "resetPart": "Zurückgesetzt: „{{name}}“",
+    "dock": {
+      "hide": "Instanzliste ausblenden",
+      "title": "Instanzen in der Liste",
+      "all": "Alle",
+      "hiddenCount": "Ausgeblendet: {{count}}",
+      "showAll": "Alle anzeigen",
+      "shownAll": "Alle Instanzen sind wieder in der Liste"
+    },
+    "dockMore": "{{count}} weitere"
   },
   "theme": {
     "title": "Design der Oberfläche",

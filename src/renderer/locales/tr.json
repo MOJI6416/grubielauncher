@@ -2167,8 +2167,8 @@
         "keywords": "kenar çubuğu menü öğe sıra gizle kişiler haberler kurulumlar yeniden sırala"
       },
       "layoutHome": {
-        "title": "Kurulum kartı",
-        "keywords": "ana ekran oyna kart hero gizle listesinin üstünde"
+        "title": "“Oyna” ekranı blokları",
+        "keywords": "ana ekran oyna kart hero gizle listesinin üstünde istatistikler devam et dünyalar sunucular"
       },
       "layoutInstanceTab": {
         "title": "Açılışta sekme",
@@ -2273,6 +2273,14 @@
       "bigMode": {
         "title": "Büyük mod",
         "keywords": "büyük mod televizyon tv steam deck big picture tam ekran koltuk için kurulum kutucukları"
+      },
+      "layoutDock": {
+        "title": "Kurulum listesini gizle",
+        "keywords": "kurulumlar liste kenar çubuğu gizle dock sabitlenmiş"
+      },
+      "layoutDockLimit": {
+        "title": "Listedeki kurulumlar",
+        "keywords": "kurulumlar kenar çubuğu kaç sınır sayı gizli göster"
       }
     },
     "voicePttCaptureTimeout": "Hiçbir tuşa basılmadı — kısayol değişmedi.",
@@ -5964,9 +5972,9 @@
     },
     "hiddenByFilter_one": "{{count}} gizli",
     "hiddenByFilter_other": "{{count}} gizli",
-    "continueTo": "Devam et: {{name}}",
     "played": "{{when}} oynandı",
-    "newMenu": "Diğer yollar"
+    "newMenu": "Diğer yollar",
+    "settings": "Kurulum ayarları"
   },
   "logs": {
     "searchPlaceholder": "Günlükte ara",
@@ -6824,7 +6832,11 @@
       "now": "Şimdi"
     },
     "home": {
-      "hero": "Kurulum kartı"
+      "hero": "Kurulum kartı",
+      "rowTitle": "“Oyna” ekranı blokları",
+      "stats": "İstatistikler",
+      "continue": "“Devam et”",
+      "needsHero": "Önce kurulum kartını gösterin"
     },
     "instance": {
       "defaultTab": "Açılışta sekme",
@@ -6860,7 +6872,16 @@
     "restore": "Geri getir",
     "reorder": "“{{name}}” öğesini taşı: sürükleyin ya da ↑ ↓ tuşlarına basın",
     "cancelHint": "Değişiklikleri geri al · Esc",
-    "resetPart": "Sıfırlandı: “{{name}}”"
+    "resetPart": "Sıfırlandı: “{{name}}”",
+    "dock": {
+      "hide": "Kurulum listesini gizle",
+      "title": "Listedeki kurulumlar",
+      "all": "Tümü",
+      "hiddenCount": "Listeden gizlenen: {{count}}",
+      "showAll": "Tümünü göster",
+      "shownAll": "Tüm kurulumlar listeye geri döndü"
+    },
+    "dockMore": "{{count}} tane daha"
   },
   "theme": {
     "title": "Arayüz teması",

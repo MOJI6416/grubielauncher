@@ -20,14 +20,18 @@ const PRESETS: Record<LayoutPresetId, PresetValues> = {
     instancesView: "list",
   },
   compact: {
-    interface: DEFAULT_INTERFACE_LAYOUT,
+    interface: {
+      ...DEFAULT_INTERFACE_LAYOUT,
+      hidden: ["home.stats"],
+      dockLimit: 10,
+    },
     sidebarCollapsed: true,
     instancesView: "compact",
   },
   minimal: {
     interface: {
       ...DEFAULT_INTERFACE_LAYOUT,
-      hidden: ["sidebar.people", "sidebar.news"],
+      hidden: ["sidebar.people", "sidebar.news", "home.stats", "home.continue"],
     },
     sidebarCollapsed: false,
     instancesView: "compact",

@@ -2167,8 +2167,8 @@
         "keywords": "sidebar menu items order hide people news dock reorder"
       },
       "layoutHome": {
-        "title": "Instance card",
-        "keywords": "home play hero card hide above list"
+        "title": "Play screen blocks",
+        "keywords": "home play hero card hide above list statistics continue worlds servers"
       },
       "layoutInstanceTab": {
         "title": "Tab to open",
@@ -2273,6 +2273,14 @@
       "bigMode": {
         "title": "Big mode",
         "keywords": "big mode tv television steam deck big picture full screen couch instance tiles"
+      },
+      "layoutDock": {
+        "title": "Hide the instance list",
+        "keywords": "instances list sidebar hide dock pinned"
+      },
+      "layoutDockLimit": {
+        "title": "Instances in the list",
+        "keywords": "instances sidebar how many limit count hidden show"
       }
     },
     "voicePttCaptureTimeout": "No key was pressed — the shortcut is unchanged.",
@@ -5964,9 +5972,9 @@
     },
     "hiddenByFilter_one": "{{count}} hidden",
     "hiddenByFilter_other": "{{count}} hidden",
-    "continueTo": "Continue “{{name}}”",
     "played": "played {{when}}",
-    "newMenu": "More ways"
+    "newMenu": "More ways",
+    "settings": "Instance settings"
   },
   "logs": {
     "searchPlaceholder": "Search the log",
@@ -6824,7 +6832,11 @@
       "now": "Now"
     },
     "home": {
-      "hero": "Instance card"
+      "hero": "Instance card",
+      "rowTitle": "Play screen blocks",
+      "stats": "Statistics",
+      "continue": "Continue",
+      "needsHero": "Show the instance card first"
     },
     "instance": {
       "defaultTab": "Tab to open",
@@ -6860,7 +6872,16 @@
     "restore": "Restore",
     "reorder": "Move “{{name}}”: drag it or press ↑ ↓",
     "cancelHint": "Undo changes · Esc",
-    "resetPart": "Reset: “{{name}}”"
+    "resetPart": "Reset: “{{name}}”",
+    "dock": {
+      "hide": "Hide the instance list",
+      "title": "Instances in the list",
+      "all": "All",
+      "hiddenCount": "Hidden from the list: {{count}}",
+      "showAll": "Show all",
+      "shownAll": "All instances are back in the list"
+    },
+    "dockMore": "{{count}} more"
   },
   "theme": {
     "title": "Interface theme",

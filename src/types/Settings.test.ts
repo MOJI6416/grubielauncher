@@ -37,6 +37,33 @@ describe("normalizeSettings", () => {
     expect(settings.backgroundGrain).toBe(true);
   });
 
+  it("keeps the sidebar instance list and the home blocks of a 2.x file", () => {
+    const settings = normalizeSettings({
+      interface: {
+        hidden: ["sidebar.dock", "home.stats", "home.continue"],
+        navOrder: [],
+        instanceTab: "overview",
+        dockLimit: 10,
+      },
+    });
+
+    expect(settings.interface.hidden).toEqual([
+      "sidebar.dock",
+      "home.stats",
+      "home.continue",
+    ]);
+    expect(settings.interface.dockLimit).toBe(10);
+  });
+
+  it("shows every instance in the sidebar for an unknown list size", () => {
+    const settings = normalizeSettings({
+      interface: { hidden: [], navOrder: [], instanceTab: "overview", dockLimit: 7 },
+    });
+
+    expect(settings.interface.dockLimit).toBe(0);
+    expect(normalizeSettings({ lang: "ru" }).interface.dockLimit).toBe(0);
+  });
+
   it("accepts every supported choice", () => {
     const settings = normalizeSettings({
       motion: "off",

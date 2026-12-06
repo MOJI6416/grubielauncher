@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_INTERFACE_LAYOUT, type InterfaceLayout } from "@/types/Settings";
 import {
+  dockEntries,
   isLayoutCustomized,
   moveNav,
   orderedNav,
@@ -157,5 +158,45 @@ describe("isLayoutCustomized", () => {
   it("is false for the shipped layout only", () => {
     expect(isLayoutCustomized(layout())).toBe(false);
     expect(isLayoutCustomized(layout({ instanceTab: "content" }))).toBe(true);
+    expect(isLayoutCustomized(layout({ dockLimit: 5 }))).toBe(true);
+  });
+});
+
+describe("dockEntries", () => {
+  const items = ["a", "b", "c", "d", "e"];
+  const options = {
+    key: (item: string) => item,
+    pinned: [] as string[],
+    hidden: [] as string[],
+    limit: 0,
+  };
+
+  it("shows everything by default", () => {
+    expect(dockEntries(items, options)).toEqual(items);
+  });
+
+  it("puts pinned instances first in their pinned order", () => {
+    expect(dockEntries(items, { ...options, pinned: ["d", "b"] })).toEqual([
+      "d",
+      "b",
+      "a",
+      "c",
+      "e",
+    ]);
+  });
+
+  it("drops hidden instances and ignores pins of deleted ones", () => {
+    expect(
+      dockEntries(items, { ...options, pinned: ["zz"], hidden: ["a", "c"] }),
+    ).toEqual(["b", "d", "e"]);
+  });
+
+  it("limits the recent part but always keeps pins", () => {
+    expect(
+      dockEntries(items, { ...options, pinned: ["e", "d", "c"], limit: 2 }),
+    ).toEqual(["e", "d", "c"]);
+    expect(
+      dockEntries(items, { ...options, pinned: ["e"], limit: 3 }),
+    ).toEqual(["e", "a", "b"]);
   });
 });

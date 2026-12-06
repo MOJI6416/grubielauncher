@@ -89,14 +89,16 @@ export type InterfaceLayout = {
   hidden: string[];
   navOrder: string[];
   instanceTab: string;
+  dockLimit: number;
 };
 
-const RETIRED_SLOTS = ["sidebar.dock", "home.stats", "home.continue"];
+export const DOCK_LIMITS = [0, 5, 10, 15] as const;
 
 export const DEFAULT_INTERFACE_LAYOUT: InterfaceLayout = {
   hidden: [],
   navOrder: [],
   instanceTab: "overview",
+  dockLimit: 0,
 };
 
 function uniqueStrings(value: unknown): string[] {
@@ -113,15 +115,18 @@ function uniqueStrings(value: unknown): string[] {
 export function normalizeInterfaceLayout(value: unknown): InterfaceLayout {
   if (!value || typeof value !== "object") return DEFAULT_INTERFACE_LAYOUT;
   const raw = value as Partial<Record<keyof InterfaceLayout, unknown>>;
+  const dockLimit = Number(raw.dockLimit);
+
   return {
-    hidden: uniqueStrings(raw.hidden).filter(
-      (id) => !RETIRED_SLOTS.includes(id),
-    ),
+    hidden: uniqueStrings(raw.hidden),
     navOrder: uniqueStrings(raw.navOrder),
     instanceTab:
       typeof raw.instanceTab === "string" && raw.instanceTab
         ? raw.instanceTab
         : DEFAULT_INTERFACE_LAYOUT.instanceTab,
+    dockLimit: DOCK_LIMITS.includes(dockLimit as (typeof DOCK_LIMITS)[number])
+      ? dockLimit
+      : DEFAULT_INTERFACE_LAYOUT.dockLimit,
   };
 }
 

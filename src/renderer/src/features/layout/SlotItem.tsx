@@ -7,6 +7,8 @@ export function SlotItem({
   label,
   hidden,
   onToggle,
+  disabled,
+  disabledReason,
   icon,
   lead,
   trail,
@@ -16,6 +18,8 @@ export function SlotItem({
   label: string;
   hidden: boolean;
   onToggle?: () => void;
+  disabled?: boolean;
+  disabledReason?: string;
   icon?: ReactNode;
   lead?: ReactNode;
   trail?: ReactNode;
@@ -44,7 +48,7 @@ export function SlotItem({
         <span
           className={cn(
             "min-w-0 flex-1 truncate text-sm",
-            hidden ? "text-faint" : "text-foreground",
+            hidden || disabled ? "text-faint" : "text-foreground",
           )}
         >
           {label}
@@ -52,7 +56,13 @@ export function SlotItem({
       </Hint>
       {trail}
       {onToggle && (
-        <SlotToggle hidden={hidden} label={label} onToggle={onToggle} />
+        <SlotToggle
+          hidden={hidden}
+          label={label}
+          disabled={disabled}
+          disabledReason={disabledReason}
+          onToggle={onToggle}
+        />
       )}
     </div>
   );

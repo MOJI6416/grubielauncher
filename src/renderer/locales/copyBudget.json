@@ -234,7 +234,7 @@
     "multiSentence": 0
   },
   "home": {
-    "chars": 447,
+    "chars": 442,
     "explanatory": 4,
     "long": 0,
     "multiSentence": 0
@@ -318,7 +318,7 @@
     "multiSentence": 0
   },
   "layout": {
-    "chars": 791,
+    "chars": 982,
     "explanatory": 7,
     "long": 0,
     "multiSentence": 0
@@ -528,7 +528,7 @@
     "multiSentence": 1
   },
   "settings": {
-    "chars": 11157,
+    "chars": 11200,
     "explanatory": 39,
     "long": 0,
     "multiSentence": 0
@@ -708,7 +708,7 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 169732,
+    "chars": 169961,
     "explanatory": 687,
     "long": 21,
     "multiSentence": 55

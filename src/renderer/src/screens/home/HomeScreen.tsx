@@ -20,16 +20,20 @@ import { instanceKey } from "@renderer/features/instances/selectors";
 import { useInstanceStatsSync } from "@renderer/features/instances/instanceStats";
 import type { RunGameParams } from "@renderer/features/launch/types";
 import { isSlotHidden, slotId } from "@renderer/features/layout/layout";
-import { useLayout } from "@renderer/features/layout/useLayout";
+import {
+  useLayout,
+  useLayoutEditing,
+} from "@renderer/features/layout/useLayout";
+import { HomeLayoutBar } from "@renderer/features/layout/HomeLayoutBar";
 
-const HERO_HEIGHT = 176;
+const HERO_HEIGHT = 208;
 
 function HeroPlaceholder() {
   const { t } = useTranslation();
 
   return (
-    <section className="flex h-full flex-col items-center justify-center gap-3 rounded-xl bg-surface-2 px-6 text-center">
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-faint">
+    <section className="surface-lit flex h-full flex-col items-center justify-center gap-3 rounded-xl bg-surface-2 px-6 text-center">
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-surface-3 text-faint">
         <LayoutGrid className="size-5" />
       </span>
       <div className="flex min-w-0 flex-col gap-1 text-center">
@@ -73,6 +77,7 @@ export function HomeScreen({
     setTagsEditor({ key, name });
 
   const layout = useLayout();
+  const editing = useLayoutEditing();
   const hasHero =
     (!versionsLoaded || versions.length > 0) &&
     !isSlotHidden(layout, slotId.home("hero"));
@@ -84,6 +89,8 @@ export function HomeScreen({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-4">
+      {editing && versions.length > 0 && <HomeLayoutBar />}
+
       {hasHero && (
         <LazyMotion features={domAnimation}>
           <div
