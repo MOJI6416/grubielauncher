@@ -540,8 +540,8 @@
     "multiSentence": 0
   },
   "sharedSettings": {
-    "chars": 1743,
-    "explanatory": 3,
+    "chars": 1700,
+    "explanatory": 2,
     "long": 0,
     "multiSentence": 0
   },
@@ -708,8 +708,8 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 169878,
-    "explanatory": 686,
+    "chars": 169835,
+    "explanatory": 685,
     "long": 21,
     "multiSentence": 55
   }
