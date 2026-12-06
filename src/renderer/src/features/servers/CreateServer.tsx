@@ -567,12 +567,6 @@ export function CreateServer({
           </p>
         )}
 
-        {blockedReason && !isLoading && (
-          <p className="text-right text-xs leading-snug text-warning">
-            {blockedReason}
-          </p>
-        )}
-
         <DialogFooter>
           {step === "confirm" ? (
             <>
@@ -584,17 +578,19 @@ export function CreateServer({
                 <ArrowLeft />
                 {t("shell.back")}
               </Button>
-              <Button
-                disabled={!canInstall || !!blockedReason}
-                onClick={handleInstall}
-              >
-                {isLoading ? (
-                  <Loader2 className="animate-spin" />
-                ) : (
-                  <HardDriveDownload />
-                )}
-                {t("versions.serverSetup.confirmAction")}
-              </Button>
+              <Hint content={isLoading ? undefined : blockedReason}>
+                <Button
+                  disabled={!canInstall || !!blockedReason}
+                  onClick={handleInstall}
+                >
+                  {isLoading ? (
+                    <Loader2 className="animate-spin" />
+                  ) : (
+                    <HardDriveDownload />
+                  )}
+                  {t("versions.serverSetup.confirmAction")}
+                </Button>
+              </Hint>
             </>
           ) : (
             <>
@@ -605,12 +601,14 @@ export function CreateServer({
               >
                 {t("common.cancel")}
               </Button>
-              <Button
-                disabled={!canInstall || !!blockedReason}
-                onClick={() => setStep("confirm")}
-              >
-                {t("versions.serverSetup.continue")}
-              </Button>
+              <Hint content={blockedReason}>
+                <Button
+                  disabled={!canInstall || !!blockedReason}
+                  onClick={() => setStep("confirm")}
+                >
+                  {t("versions.serverSetup.continue")}
+                </Button>
+              </Hint>
             </>
           )}
         </DialogFooter>
