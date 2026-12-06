@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useReducedMotionPreference } from "@/lib/motionPreference";
 import {
   Dices,
+  Image as ImageIcon,
   ImageUp,
   PaintBucket,
   SquareDashed,
@@ -147,14 +148,12 @@ function Preview({
   backdropId,
   isRolling,
   canTilt,
-  placeholder,
 }: {
   preset: LogoPreset | null;
   pack: TexturePack | null;
   backdropId: string;
   isRolling: boolean;
   canTilt: boolean;
-  placeholder: string;
 }) {
   const thumb = useLogoThumb(preset, pack, backdropId, PREVIEW_SIZE);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -194,8 +193,8 @@ function Preview({
             className="size-full animate-in object-cover duration-(--dur) fade-in-0 zoom-in-90"
           />
         ) : (
-          <span className="flex size-full items-center justify-center p-2 text-center text-xs leading-tight text-faint">
-            {placeholder}
+          <span className="flex size-full items-center justify-center text-faint">
+            <ImageIcon className="size-6" />
           </span>
         )}
       </div>
@@ -348,7 +347,6 @@ export function LogoPickerBody({
           backdropId={shownBackdrop}
           isRolling={isRolling}
           canTilt={!reducedMotion}
-          placeholder={isReady && !pack ? "" : t("logoPicker.placeholder")}
         />
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
