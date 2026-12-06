@@ -5,6 +5,9 @@ import { cn } from "@/lib/utils";
 import {
   BAT_DOWN,
   BAT_UP,
+  FIR_TREE,
+  PUMPKIN,
+  SNOW_DRIFT,
   cobwebPath,
   spriteRuns,
   spriteSize,
@@ -17,6 +20,8 @@ const FLOCK_LIMIT = 2;
 const PATH_STEPS = 14;
 const FIRST_FLIGHT_MS = 9000;
 const BAT_SCALE = 2;
+const CORNER_HEIGHT = 64;
+const CORNER_WEB_MIN_WIDTH = 120;
 
 export function PixelSprite({
   sprite,
@@ -53,13 +58,13 @@ export function PixelSprite({
   );
 }
 
-function CornerWeb({ className }: { className?: string }) {
+function Cobweb({ className }: { className?: string }) {
   return (
     <svg
       aria-hidden
       focusable="false"
       viewBox="0 0 100 100"
-      className={cn("halloween-web pointer-events-none absolute", className)}
+      className={cn("seasonal-web pointer-events-none absolute", className)}
     >
       <path
         d={COBWEB}
@@ -73,45 +78,132 @@ function CornerWeb({ className }: { className?: string }) {
   );
 }
 
-function useHalloween(): boolean {
-  return useAtomValue(seasonalEventAtom)?.id === "halloween";
-}
-
 export function SeasonalBackdrop() {
   const event = useAtomValue(seasonalEventAtom);
-
-  if (event?.id === "winter") {
-    return (
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="winter-glow absolute inset-0" />
-        <div className="winter-snow winter-snow-far" />
-        <div className="winter-snow winter-snow-near" />
-      </div>
-    );
-  }
-
-  if (event?.id !== "halloween") return null;
+  if (!event) return null;
 
   return (
     <div
       aria-hidden
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
-      <div className="halloween-glow absolute inset-0" />
-      <div className="halloween-fog halloween-fog-far" />
-      <div className="halloween-fog halloween-fog-near" />
-      <CornerWeb className="right-0 bottom-0 size-32 rotate-180" />
+      {event.id === "winter" ? (
+        <>
+          <div className="winter-snow winter-snow-far" />
+          <div className="winter-snow winter-snow-mid" />
+          <div className="winter-snow winter-snow-near" />
+        </>
+      ) : (
+        <>
+          <Cobweb className="right-0 bottom-0 size-32 rotate-180" />
+          <SeasonalBats isPeak={event.isPeak} />
+        </>
+      )}
     </div>
   );
 }
 
-export function SeasonalSidebarWeb() {
-  if (!useHalloween()) return null;
+const CORNER_CONTENT = "button, a, img, svg, p, input";
 
-  return <CornerWeb className="top-0 right-0 -z-10 size-24 -scale-x-100" />;
+function useFreeCorner(enabled: boolean) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [corner, setCorner] = useState({ free: false, wide: false });
+
+  useEffect(() => {
+    const floor = ref.current;
+    const column = floor?.previousElementSibling;
+    if (!enabled || !floor || !column) return;
+
+    let frame = 0;
+    const check = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const bottom = floor.getBoundingClientRect().top;
+        const top = bottom - CORNER_HEIGHT;
+        const blocked = [...column.querySelectorAll(CORNER_CONTENT)].some(
+          (element) => {
+            const rect = element.getBoundingClientRect();
+            return rect.height > 0 && rect.bottom > top && rect.top < bottom;
+          },
+        );
+        const wide = floor.clientWidth >= CORNER_WEB_MIN_WIDTH;
+        setCorner((current) =>
+          current.free === !blocked && current.wide === wide
+            ? current
+            : { free: !blocked, wide },
+        );
+      });
+    };
+
+    check();
+    const resize = new ResizeObserver(check);
+    resize.observe(column);
+    resize.observe(floor);
+    const mutation = new MutationObserver(check);
+    mutation.observe(column, { childList: true, subtree: true });
+    column.addEventListener("scroll", check, true);
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      mutation.disconnect();
+      column.removeEventListener("scroll", check, true);
+    };
+  }, [enabled]);
+
+  return { ref, ...corner };
+}
+
+export function SeasonalSidebarCorner() {
+  const event = useAtomValue(seasonalEventAtom);
+  const { ref, free, wide } = useFreeCorner(event !== null);
+
+  if (!event) return null;
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden
+      className="pointer-events-none relative h-0 shrink-0"
+    >
+      {free && (
+        <div
+          className="absolute inset-x-0 bottom-0 -z-10 overflow-hidden"
+          style={{ height: CORNER_HEIGHT }}
+        >
+          {event.id === "halloween" ? (
+            <>
+              {wide && (
+                <Cobweb className="right-0 bottom-0 size-16 rotate-180" />
+              )}
+              <PixelSprite
+                sprite={PUMPKIN}
+                scale={2}
+                className="absolute bottom-1 left-4"
+              />
+            </>
+          ) : (
+            <>
+              {wide && (
+                <PixelSprite
+                  sprite={SNOW_DRIFT}
+                  scale={3}
+                  className="absolute bottom-0 left-0"
+                />
+              )}
+              <PixelSprite
+                sprite={FIR_TREE}
+                scale={2}
+                className={cn(
+                  "absolute",
+                  wide ? "right-5 bottom-1" : "bottom-1 left-4",
+                )}
+              />
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
 }
 
 interface BatFlight {
@@ -128,6 +220,7 @@ interface BatFlight {
 
 interface Flock {
   id: number;
+  width: number;
   bats: BatFlight[];
 }
 
@@ -135,14 +228,15 @@ function between(min: number, max: number): number {
   return min + Math.random() * (max - min);
 }
 
-function makeFlock(id: number, height: number): Flock {
+function makeFlock(id: number, width: number, height: number): Flock {
   const fromLeft = Math.random() < 0.5;
-  const startY = between(0.35, 0.85) * height;
-  const endY = startY - between(0.2, 0.5) * height;
+  const startY = between(0.5, 0.95) * height;
+  const endY = startY - between(0.2, 0.45) * height;
   const size = 2 + Math.floor(Math.random() * 3);
 
   return {
     id,
+    width,
     bats: Array.from({ length: size }, (_, index) => ({
       key: `${id}:${index}`,
       fromLeft,
@@ -183,25 +277,22 @@ function nextFlightDelay(isPeak: boolean): number {
   return isPeak ? between(25_000, 55_000) : between(70_000, 160_000);
 }
 
-function Bat({ flight }: { flight: BatFlight }) {
+function Bat({ flight, width }: { flight: BatFlight; width: number }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
 
-    const animation = element.animate(
-      flightKeyframes(flight, window.innerWidth),
-      {
-        duration: flight.duration,
-        delay: flight.delay,
-        easing: "linear",
-        fill: "both",
-      },
-    );
+    const animation = element.animate(flightKeyframes(flight, width), {
+      duration: flight.duration,
+      delay: flight.delay,
+      easing: "linear",
+      fill: "both",
+    });
 
     return () => animation.cancel();
-  }, [flight]);
+  }, [flight, width]);
 
   return (
     <div ref={ref} className="absolute top-0 left-0 will-change-transform">
@@ -213,23 +304,27 @@ function Bat({ flight }: { flight: BatFlight }) {
   );
 }
 
-export function SeasonalBats() {
-  const event = useAtomValue(seasonalEventAtom);
+function SeasonalBats({ isPeak }: { isPeak: boolean }) {
   const request = useAtomValue(batFlockRequestAtom);
   const reducedMotion = useReducedMotionPreference() === true;
   const [flocks, setFlocks] = useState<Flock[]>([]);
   const nextId = useRef(0);
   const timers = useRef(new Set<number>());
+  const box = useRef<HTMLDivElement>(null);
+  const firstRequest = useRef(request);
 
-  const isHalloween = event?.id === "halloween";
-  const isPeak = event?.isPeak === true;
-  const canFly = isHalloween && !reducedMotion;
+  const canFly = !reducedMotion;
 
   const launch = useCallback(() => {
-    if (document.visibilityState !== "visible") return;
+    const element = box.current;
+    if (!element || document.visibilityState !== "visible") return;
 
     nextId.current += 1;
-    const flock = makeFlock(nextId.current, window.innerHeight);
+    const flock = makeFlock(
+      nextId.current,
+      element.clientWidth,
+      element.clientHeight,
+    );
 
     setFlocks((current) =>
       current.length >= FLOCK_LIMIT ? current : [...current, flock],
@@ -258,7 +353,7 @@ export function SeasonalBats() {
   }, [canFly, isPeak, launch]);
 
   useEffect(() => {
-    if (request > 0 && canFly) launch();
+    if (request !== firstRequest.current && canFly) launch();
   }, [request, canFly, launch]);
 
   useEffect(() => {
@@ -269,15 +364,14 @@ export function SeasonalBats() {
     };
   }, []);
 
-  if (!canFly || flocks.length === 0) return null;
+  if (!canFly) return null;
 
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none fixed inset-0 z-40 overflow-hidden"
-    >
+    <div ref={box} className="absolute inset-0">
       {flocks.flatMap((flock) =>
-        flock.bats.map((bat) => <Bat key={bat.key} flight={bat} />),
+        flock.bats.map((bat) => (
+          <Bat key={bat.key} flight={bat} width={flock.width} />
+        )),
       )}
     </div>
   );

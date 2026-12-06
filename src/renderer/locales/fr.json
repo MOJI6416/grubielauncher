@@ -6842,18 +6842,17 @@
   },
   "seasonal": {
     "turnOff": "Désactiver les décorations",
-    "turnOffHint": "Vous pouvez les rétablir dans les paramètres de l’interface",
+    "turnedOff": "Décorations désactivées",
+    "until": "Jusqu’au {{end}}",
     "halloween": {
       "name": "Halloween",
       "title": "Halloween sur Grubie",
-      "peakTitle": "Joyeux Halloween !",
-      "description": "Chauves-souris, citrouilles et toiles d’araignée jusqu’au {{end}} — cliquez sur la citrouille pour faire fuir d’autres chauves-souris."
+      "peakTitle": "Joyeux Halloween !"
     },
     "winter": {
       "name": "Nouvel An",
       "title": "Le Nouvel An dans Grubie",
-      "peakTitle": "Bonne année !",
-      "description": "De la neige et un sapin de fête jusqu’au {{end}}."
+      "peakTitle": "Bonne année !"
     }
   },
   "crashFix": {

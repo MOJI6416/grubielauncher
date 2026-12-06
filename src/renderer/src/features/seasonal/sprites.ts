@@ -75,6 +75,17 @@ export const FIR_TREE: Sprite = {
   },
 };
 
+export const SNOW_DRIFT: Sprite = {
+  rows: [
+    "..........ssss..................",
+    "......ssssSSSSss.........sss....",
+    "...sssSSSSSSSSSSSss....ssSSSss..",
+    ".ssSSSSSSSSSSSSSSSSSssSSSSSSSSs.",
+    "sSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSs",
+  ],
+  palette: { S: "var(--snow)", s: "var(--snow-shade)" },
+};
+
 interface Run {
   x: number;
   y: number;
@@ -123,9 +134,7 @@ function polar(radius: number, degrees: number): string {
 }
 
 export function cobwebPath(): string {
-  const spokes = WEB_SPOKES.map(
-    (angle) => `M0 0L${polar(WEB_RADIUS, angle)}`,
-  );
+  const spokes = WEB_SPOKES.map((angle) => `M0 0L${polar(WEB_RADIUS, angle)}`);
 
   const rings = WEB_RINGS.map((ring) => {
     const radius = ring * WEB_RADIUS;

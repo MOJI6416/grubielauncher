@@ -6838,18 +6838,17 @@
   },
   "seasonal": {
     "turnOff": "Desactivar la decoración",
-    "turnOffHint": "Puede volver a activarla en la configuración de la interfaz",
+    "turnedOff": "Decoración desactivada",
+    "until": "Hasta el {{end}}",
     "halloween": {
       "name": "Halloween",
       "title": "Halloween en Grubie",
-      "peakTitle": "¡Feliz Halloween!",
-      "description": "Murciélagos, calabazas y telarañas hasta el {{end}}: haga clic en la calabaza para espantar más murciélagos."
+      "peakTitle": "¡Feliz Halloween!"
     },
     "winter": {
       "name": "Año Nuevo",
       "title": "Año Nuevo en Grubie",
-      "peakTitle": "¡Feliz Año Nuevo!",
-      "description": "Nieve y un árbol navideño hasta el {{end}}."
+      "peakTitle": "¡Feliz Año Nuevo!"
     }
   },
   "crashFix": {

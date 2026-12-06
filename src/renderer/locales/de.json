@@ -6774,18 +6774,17 @@
   },
   "seasonal": {
     "turnOff": "Dekoration ausschalten",
-    "turnOffHint": "In den Oberflächeneinstellungen können Sie sie zurückholen",
+    "turnedOff": "Dekoration aus",
+    "until": "Bis {{end}}",
     "halloween": {
       "name": "Halloween",
       "title": "Halloween bei Grubie",
-      "peakTitle": "Fröhliches Halloween!",
-      "description": "Fledermäuse, Kürbisse und Spinnweben bis {{end}} – klicken Sie auf den Kürbis, um mehr Fledermäuse aufzuscheuchen."
+      "peakTitle": "Fröhliches Halloween!"
     },
     "winter": {
       "name": "Neujahr",
       "title": "Neujahr in Grubie",
-      "peakTitle": "Frohes neues Jahr!",
-      "description": "Schnee und ein festlicher Baum bis {{end}}."
+      "peakTitle": "Frohes neues Jahr!"
     }
   },
   "crashFix": {

@@ -6838,18 +6838,17 @@
   },
   "seasonal": {
     "turnOff": "Desativar a decoração",
-    "turnOffHint": "Você pode trazê-la de volta nas configurações da interface",
+    "turnedOff": "Decoração desativada",
+    "until": "Até {{end}}",
     "halloween": {
       "name": "Halloween",
       "title": "Halloween no Grubie",
-      "peakTitle": "Feliz Halloween!",
-      "description": "Morcegos, abóboras e teias até {{end}} — clique na abóbora para espantar mais morcegos."
+      "peakTitle": "Feliz Halloween!"
     },
     "winter": {
       "name": "Ano-Novo",
       "title": "Ano-Novo no Grubie",
-      "peakTitle": "Feliz Ano-Novo!",
-      "description": "Neve e uma árvore de festas até {{end}}."
+      "peakTitle": "Feliz Ano-Novo!"
     }
   },
   "crashFix": {
