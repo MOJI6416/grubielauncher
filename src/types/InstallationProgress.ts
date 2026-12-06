@@ -38,6 +38,7 @@ export interface VersionInstallOptions {
   keepProgressOpen?: boolean;
   plan?: VersionInstallStage[];
   downloadReasons?: Record<string, ModrinthDownloadReason>;
+  changedFiles?: string[];
 }
 
 export interface VersionInstallResult {

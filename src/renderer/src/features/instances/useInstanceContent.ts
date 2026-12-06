@@ -36,6 +36,7 @@ import {
   type ContentApplierState,
 } from "./contentApplier";
 import {
+  changedFileNames,
   diffContent,
   invertContent,
   planTrashRestore,
@@ -169,9 +170,12 @@ export function useInstanceContent({
 
           if (options?.sync !== false) {
             const content = new Mods(current.settings, conf, current.server);
-            const install = options?.downloadReasons
-              ? { downloadReasons: options.downloadReasons }
-              : undefined;
+            const install = {
+              changedFiles: changedFileNames(diff),
+              ...(options?.downloadReasons
+                ? { downloadReasons: options.downloadReasons }
+                : {}),
+            };
             if (current.isRunning) await content.syncLive(install);
             else await content.check(install);
           }

@@ -46,6 +46,19 @@ export function diffContent(
   };
 }
 
+export function changedFileNames(diff: ContentDiff): string[] {
+  const names = new Set<string>();
+  for (const mod of [
+    ...diff.added,
+    ...diff.changed.map((change) => change.after),
+  ]) {
+    for (const file of mod.version?.files ?? []) {
+      if (file.filename) names.add(file.filename);
+    }
+  }
+  return [...names];
+}
+
 export function isEmptyDiff(diff: ContentDiff): boolean {
   return (
     diff.added.length === 0 &&

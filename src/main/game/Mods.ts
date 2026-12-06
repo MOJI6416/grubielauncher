@@ -54,6 +54,7 @@ import {
   isForeignFile,
 } from "./managedFiles";
 import { fileStem, moveFilesToTrash } from "./trash";
+import { changedFileSet, isSameCopy } from "./contentDelta";
 import { readModpackBase } from "./modpackSource";
 import { Provider } from "@/types/ModManager";
 import {
@@ -104,6 +105,7 @@ export class Mods {
   private installAbortSignal: AbortSignal | null = null;
   private installPlan: VersionInstallStage[] | undefined = undefined;
   private downloadReasons: Record<string, ModrinthDownloadReason> = {};
+  private changedFiles: Set<string> | null = null;
   public lastFailures: DownloaderFailuresInfo | null = null;
 
   constructor(
@@ -248,6 +250,7 @@ export class Mods {
         isModrinthDownloadReason(reason),
       ),
     );
+    this.changedFiles = changedFileSet(options);
     try {
       await this.runWithProgress(
         options,
@@ -256,7 +259,12 @@ export class Mods {
       );
     } finally {
       this.downloadReasons = {};
+      this.changedFiles = null;
     }
+  }
+
+  private trustsExisting(filename: string): boolean {
+    return this.changedFiles !== null && !this.changedFiles.has(filename);
   }
 
   private async modrinthMetaResolver(): Promise<
@@ -407,6 +415,9 @@ export class Mods {
               sha1: file.sha1,
               size: file.size,
               ...(modrinthMeta ? { modrinthMeta } : {}),
+              ...(this.trustsExisting(filename)
+                ? { options: { trustSize: true } }
+                : {}),
             });
           }
         }
@@ -664,6 +675,13 @@ export class Mods {
       }
 
       if (file.clientSupported && (await fs.pathExists(file.clientPath))) {
+        if (
+          !this.changedFiles?.has(file.filename) &&
+          (await isSameCopy(file.clientPath, destination))
+        ) {
+          continue;
+        }
+
         const copied = await fs
           .copy(file.clientPath, destination, { overwrite: true })
           .then(() => true)
@@ -692,6 +710,9 @@ export class Mods {
           group: "mods",
           sha1: file.sha1,
           size: file.size,
+          ...(this.trustsExisting(file.filename)
+            ? { options: { trustSize: true } }
+            : {}),
         });
       }
     }
@@ -887,12 +908,14 @@ export class Mods {
         isModrinthDownloadReason(reason),
       ),
     );
+    this.changedFiles = changedFileSet(options);
     try {
       await this.runWithProgress(options, ["packs"], () =>
         this.syncLiveInternal(),
       );
     } finally {
       this.downloadReasons = {};
+      this.changedFiles = null;
     }
   }
 
@@ -924,10 +947,8 @@ export class Mods {
         if (file.url?.startsWith("blocked::") && !file.localPath) continue;
         if (file.isClient === false) continue;
 
-        const filepath = path.join(
-          folderPath,
-          toSafeFileName(file.filename, "mod file name"),
-        );
+        const safeName = toSafeFileName(file.filename, "mod file name");
+        const filepath = path.join(folderPath, safeName);
         if (await fs.pathExists(`${filepath}${DISABLED_SUFFIX}`)) continue;
         if (file.disabled === true && !(await fs.pathExists(filepath))) continue;
 
@@ -939,6 +960,9 @@ export class Mods {
           sha1: file.sha1,
           size: file.size,
           ...(modrinthMeta ? { modrinthMeta } : {}),
+          ...(this.trustsExisting(safeName)
+            ? { options: { trustSize: true } }
+            : {}),
         });
       }
     }
