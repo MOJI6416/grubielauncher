@@ -620,86 +620,27 @@ body {
 
 [data-season="halloween"] {
   --pumpkin: #ff8a1f;
-  --pumpkin-glow: color-mix(in oklab, var(--pumpkin) 65%, transparent);
   --brand-tongue: var(--pumpkin);
+  --glow-bottom: var(--pumpkin);
+  --season-web: color-mix(in oklab, var(--foreground) 14%, transparent);
 }
 
-[data-season="halloween"] .brand-tongue {
-  filter: drop-shadow(0 0 1.5px var(--pumpkin-glow));
+[data-season="winter"] {
+  --frost: #8fd3ff;
+  --brand-tongue: var(--frost);
+  --glow-top: var(--frost);
+  --snow: oklch(0.95 0.025 230);
+  --snow-shade: oklch(0.8 0.05 235);
 }
 
-.halloween-glow {
-  background:
-    radial-gradient(
-      60% 40% at 50% 115%,
-      color-mix(in oklab, var(--pumpkin) 13%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      38% 32% at 100% 100%,
-      color-mix(in oklab, var(--primary) 9%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      30% 26% at 0% 100%,
-      color-mix(in oklab, var(--pumpkin) 6%, transparent),
-      transparent 70%
-    );
+:root:not(.dark)[data-season="winter"] {
+  --frost: #3d9ad6;
+  --snow: oklch(0.86 0.05 235);
+  --snow-shade: oklch(0.76 0.075 238);
 }
 
-.halloween-fog {
-  position: absolute;
-  left: 0;
-  background-repeat: repeat-x;
-  background-position: 0 100%;
-  will-change: transform;
-}
-
-.halloween-fog-far {
-  bottom: -28px;
-  width: calc(100% + 960px);
-  height: 160px;
-  background-image: radial-gradient(
-    closest-side,
-    oklch(0.92 0.01 280 / 5%),
-    transparent
-  );
-  background-size: 960px 160px;
-  transform: translateX(-960px);
-}
-
-.halloween-fog-near {
-  bottom: -36px;
-  width: calc(100% + 720px);
-  height: 120px;
-  background-image: radial-gradient(
-    closest-side,
-    oklch(0.92 0.01 280 / 6%),
-    transparent
-  );
-  background-size: 720px 120px;
-}
-
-@keyframes fog-drift-far {
-  from {
-    transform: translateX(-960px);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes fog-drift-near {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-720px);
-  }
-}
-
-.halloween-web {
-  color: oklch(1 0 0 / 13%);
+.seasonal-web {
+  color: var(--season-web);
 }
 
 @keyframes bat-flap {
@@ -727,165 +668,83 @@ body {
   animation-delay: -130ms;
 }
 
-.halloween-pill svg {
-  transition: filter var(--dur) var(--ease-swift);
-}
-
-.halloween-pill:hover svg,
-.halloween-pill[data-state="open"] svg {
-  filter: drop-shadow(0 0 4px var(--pumpkin-glow));
-}
-
-.halloween-pumpkin-glow {
-  filter: drop-shadow(0 0 8px var(--pumpkin-glow));
-}
-
-@keyframes candle-flicker {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 5px var(--pumpkin-glow));
-  }
-  18% {
-    filter: drop-shadow(0 0 2px var(--pumpkin-glow));
-  }
-  24% {
-    filter: drop-shadow(0 0 6px var(--pumpkin-glow));
-  }
-  61% {
-    filter: drop-shadow(0 0 3px var(--pumpkin-glow));
-  }
-  67% {
-    filter: drop-shadow(0 0 5px var(--pumpkin-glow));
-  }
-}
-
-:root[data-motion="on"] .halloween-fog-far {
-  animation: fog-drift-far 150s linear infinite;
-}
-
-:root[data-motion="on"] .halloween-fog-near {
-  animation: fog-drift-near 95s linear infinite;
-}
-
-:root[data-motion="on"] .halloween-pill[data-peak="true"] svg,
-:root[data-motion="on"] .halloween-pumpkin-glow {
-  animation: candle-flicker 2.8s linear infinite;
-}
-
-[data-season="winter"] {
-  --frost: #8fd3ff;
-  --frost-glow: color-mix(in oklab, var(--frost) 60%, transparent);
-  --snow: color-mix(in oklab, var(--frost) 45%, var(--foreground));
-  --brand-tongue: var(--frost);
-}
-
-[data-season="winter"] .brand-tongue {
-  filter: drop-shadow(0 0 1.5px var(--frost-glow));
-}
-
-.winter-glow {
-  background:
-    radial-gradient(
-      70% 38% at 50% -12%,
-      color-mix(in oklab, var(--frost) 10%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      34% 30% at 100% 100%,
-      color-mix(in oklab, var(--primary) 7%, transparent),
-      transparent 70%
-    );
-}
-
 .winter-snow {
   position: absolute;
-  left: 0;
-  width: 100%;
+  inset-inline: -24px;
+  bottom: 0;
+  background-color: var(--snow);
+  mask-repeat: repeat;
   will-change: transform;
 }
 
 .winter-snow-far {
   top: -240px;
-  height: calc(100% + 240px);
-  background-image:
-    radial-gradient(
-      circle at 22px 34px,
-      color-mix(in oklab, var(--snow) 60%, transparent) 1.5px,
-      transparent 2px
-    ),
-    radial-gradient(
-      circle at 131px 102px,
-      color-mix(in oklab, var(--snow) 50%, transparent) 1.5px,
-      transparent 2px
-    ),
-    radial-gradient(
-      circle at 76px 188px,
-      color-mix(in oklab, var(--snow) 55%, transparent) 1.5px,
-      transparent 2px
-    ),
-    radial-gradient(
-      circle at 201px 61px,
-      color-mix(in oklab, var(--snow) 45%, transparent) 1.5px,
-      transparent 2px
-    );
-  background-size: 240px 240px;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='310' height='240' shape-rendering='crispEdges'%3E%3Cpath d='M4 9h2v2h-2zM116 129h2v2h-2zM79 12h2v2h-2zM28 143h2v2h-2zM189 117h2v2h-2zM248 219h2v2h-2zM134 44h2v2h-2zM183 185h2v2h-2z'/%3E%3C/svg%3E");
+  mask-size: 310px 240px;
+  opacity: 0.45;
+}
+
+.winter-snow-mid {
+  top: -280px;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='370' height='280' shape-rendering='crispEdges'%3E%3Cpath d='M201 111h2v2h2v2h-2v2h-2v-2h-2v-2h2zM169 35h2v2h-2zM45 14h2v2h-2zM339 146h2v2h-2zM248 164h2v2h-2zM229 268h2v2h-2zM98 226h2v2h-2z'/%3E%3C/svg%3E");
+  mask-size: 370px 280px;
+  opacity: 0.55;
+  display: none;
 }
 
 .winter-snow-near {
   top: -320px;
-  height: calc(100% + 320px);
-  background-image:
-    radial-gradient(
-      circle at 48px 70px,
-      color-mix(in oklab, var(--snow) 75%, transparent) 2px,
-      transparent 2.5px
-    ),
-    radial-gradient(
-      circle at 236px 214px,
-      color-mix(in oklab, var(--snow) 65%, transparent) 2px,
-      transparent 2.5px
-    ),
-    radial-gradient(
-      circle at 151px 292px,
-      color-mix(in oklab, var(--snow) 70%, transparent) 2px,
-      transparent 2.5px
-    );
-  background-size: 320px 320px;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='430' height='320' shape-rendering='crispEdges'%3E%3Cpath d='M85 202h2v2h2v2h-2v2h-2v-2h-2v-2h2zM387 125h2v2h2v2h-2v2h-2v-2h-2v-2h2zM293 115h3v3h-3zM54 30h3v3h-3zM337 218h3v3h-3zM219 261h3v3h-3z'/%3E%3C/svg%3E");
+  mask-size: 430px 320px;
+  opacity: 0.7;
+}
+
+:root[data-season-peak] .winter-snow-mid {
+  display: block;
 }
 
 @keyframes snow-fall-far {
-  from {
-    transform: translateY(0);
+  0% {
+    transform: translate(0, 0);
   }
-  to {
-    transform: translateY(240px);
+  50% {
+    transform: translate(-10px, 120px);
+  }
+  100% {
+    transform: translate(0, 240px);
+  }
+}
+
+@keyframes snow-fall-mid {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(12px, 140px);
+  }
+  100% {
+    transform: translate(0, 280px);
   }
 }
 
 @keyframes snow-fall-near {
-  from {
-    transform: translateY(0);
+  0% {
+    transform: translate(0, 0);
   }
-  to {
-    transform: translateY(320px);
+  50% {
+    transform: translate(-14px, 160px);
   }
-}
-
-.winter-pill svg {
-  transition: filter var(--dur) var(--ease-swift);
-}
-
-.winter-pill:hover svg,
-.winter-pill[data-state="open"] svg {
-  filter: drop-shadow(0 0 4px var(--frost-glow));
-}
-
-.winter-tree-glow {
-  filter: drop-shadow(0 0 8px var(--frost-glow));
+  100% {
+    transform: translate(0, 320px);
+  }
 }
 
 :root[data-motion="on"] .winter-snow-far {
   animation: snow-fall-far 26s linear infinite;
+}
+
+:root[data-motion="on"] .winter-snow-mid {
+  animation: snow-fall-mid 21s linear infinite;
 }
 
 :root[data-motion="on"] .winter-snow-near {

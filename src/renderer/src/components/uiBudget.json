@@ -1,6 +1,6 @@
 {
   "assets": {
-    "gradient": 17
+    "gradient": 3
   },
   "components": {
     "fontMono": 18,
@@ -89,7 +89,7 @@
     "tracking": 0,
     "fontMono": 114,
     "bigRadius": 0,
-    "gradient": 23,
+    "gradient": 9,
     "backdropBlur": 0,
     "borderDashed": 0,
     "microText": 0,

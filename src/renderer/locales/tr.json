@@ -6774,18 +6774,17 @@
   },
   "seasonal": {
     "turnOff": "Süslemeleri kapat",
-    "turnOffHint": "Onları arayüz ayarlarından geri getirebilirsiniz",
+    "turnedOff": "Süslemeler kapatıldı",
+    "until": "{{end}} tarihine kadar",
     "halloween": {
       "name": "Cadılar Bayramı",
       "title": "Grubie’de Cadılar Bayramı",
-      "peakTitle": "Cadılar Bayramınız kutlu olsun!",
-      "description": "{{end}} tarihine kadar yarasalar, balkabakları ve örümcek ağları — daha fazla yarasa ürkütmek için balkabağına tıklayın."
+      "peakTitle": "Cadılar Bayramınız kutlu olsun!"
     },
     "winter": {
       "name": "Yılbaşı",
       "title": "Grubie’de yılbaşı",
-      "peakTitle": "Mutlu yıllar!",
-      "description": "{{end}} tarihine kadar kar ve yılbaşı ağacı."
+      "peakTitle": "Mutlu yıllar!"
     }
   },
   "crashFix": {

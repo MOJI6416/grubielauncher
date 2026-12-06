@@ -11,10 +11,7 @@ import { CommandPalette } from "./CommandPalette";
 import type { RunGameParams } from "@renderer/features/launch/types";
 import { openAgent } from "@renderer/features/agent/openAgent";
 import { AmbientTint } from "@renderer/features/instances/AmbientTint";
-import {
-  SeasonalBackdrop,
-  SeasonalBats,
-} from "@renderer/features/seasonal/SeasonalDecor";
+import { SeasonalBackdrop } from "@renderer/features/seasonal/SeasonalDecor";
 import { goBack, goForward } from "@renderer/navigation/navigate";
 import { isAgentShortcut, isSidebarShortcut } from "./shortcuts";
 import { toggleSidebar } from "./sidebarCollapse";
@@ -133,8 +130,6 @@ export function Shell({
         initialQuery={paletteQuery}
         runGame={runGame}
       />
-
-      <SeasonalBats />
     </div>
   );
 }

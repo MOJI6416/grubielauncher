@@ -6774,18 +6774,17 @@
   },
   "seasonal": {
     "turnOff": "Turn off decorations",
-    "turnOffHint": "You can bring them back in interface settings",
+    "turnedOff": "Decorations off",
+    "until": "Until {{end}}",
     "halloween": {
       "name": "Halloween",
       "title": "Halloween in Grubie",
-      "peakTitle": "Happy Halloween!",
-      "description": "Bats, pumpkins and cobwebs until {{end}} — click the pumpkin to scare up more bats."
+      "peakTitle": "Happy Halloween!"
     },
     "winter": {
       "name": "New Year",
       "title": "New Year in Grubie",
-      "peakTitle": "Happy New Year!",
-      "description": "Snow and a holiday tree until {{end}}."
+      "peakTitle": "Happy New Year!"
     }
   },
   "crashFix": {

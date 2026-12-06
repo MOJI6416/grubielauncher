@@ -6907,18 +6907,17 @@
   },
   "seasonal": {
     "turnOff": "Wyłącz dekoracje",
-    "turnOffHint": "Można je przywrócić w ustawieniach interfejsu",
+    "turnedOff": "Dekoracje wyłączone",
+    "until": "Do {{end}}",
     "halloween": {
       "name": "Halloween",
       "title": "Halloween w Grubie",
-      "peakTitle": "Wesołego Halloween!",
-      "description": "Nietoperze, dynie i pajęczyny do {{end}} — kliknij dynię, żeby spłoszyć więcej nietoperzy."
+      "peakTitle": "Wesołego Halloween!"
     },
     "winter": {
       "name": "Nowy Rok",
       "title": "Nowy Rok w Grubie",
-      "peakTitle": "Szczęśliwego Nowego Roku!",
-      "description": "Śnieg i świąteczna choinka — do {{end}}."
+      "peakTitle": "Szczęśliwego Nowego Roku!"
     }
   },
   "crashFix": {

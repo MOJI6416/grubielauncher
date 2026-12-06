@@ -36,6 +36,8 @@ export function SeasonalHost() {
     const root = document.documentElement;
     if (event) root.dataset.season = event.id;
     else delete root.dataset.season;
+    if (event?.isPeak) root.dataset.seasonPeak = "";
+    else delete root.dataset.seasonPeak;
   }, [event]);
 
   return null;
