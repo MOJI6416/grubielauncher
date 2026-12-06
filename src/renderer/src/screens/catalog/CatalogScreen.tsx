@@ -183,7 +183,6 @@ export function CatalogScreen() {
         <TabsList
           variant="line"
           aria-label={t("modManager.contentType")}
-          data-value={projectType}
           className="h-10 gap-0 p-0"
         >
           {TYPES.map((type) => {

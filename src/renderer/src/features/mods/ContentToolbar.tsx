@@ -15,7 +15,6 @@ import {
   PackageSearch,
   Plus,
   RefreshCw,
-  Search,
   SquareSplitHorizontal,
 } from "@/components/icons";
 import { ProjectType, Provider } from "@/types/ModManager";
@@ -81,10 +80,7 @@ import type { IFilterGroup } from "@/types/ModManager";
 import type { UpdateCheckResult } from "./useUpdateCheck";
 import { ContentProviderIcon } from "@renderer/components/ContentProviderIcon";
 import { formatNumber } from "@renderer/utilities/numbers";
-import {
-  ClearSearchButton,
-  clearsOnEscape,
-} from "@renderer/components/SearchField";
+import { SearchField } from "@renderer/components/SearchField";
 
 export interface ContentToolbarProps {
   browseLoader: CatalogLoaderChoice | undefined;
@@ -436,72 +432,59 @@ export function ContentToolbar({
         </>
       )}
 
-      <label className="flex h-9 w-full max-w-90 min-w-36 flex-1 items-center gap-2 rounded-lg bg-surface-2 pr-1 pl-3 focus-within:ring-2 focus-within:ring-ring">
-        {listBusy || (scope === "library" && updateCheck.isChecking) ? (
-          <Loader2 className="size-4 shrink-0 animate-spin text-faint" />
-        ) : (
-          <Search className="size-4 shrink-0 text-faint" />
-        )}
-        <input
-          ref={searchRef}
-          value={rawQuery}
-          placeholder={searchLabel}
-          aria-label={searchLabel}
-          className="h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-faint"
-          onChange={(event) => setRawQuery(event.target.value)}
-          onKeyDown={(event) =>
-            clearsOnEscape(event, rawQuery, () => setRawQuery(""))
-          }
-        />
-        {rawQuery && (
-          <ClearSearchButton
-            onClear={() => {
-              setRawQuery("");
-              searchRef.current?.focus();
-            }}
-          />
-        )}
-        <Popover onOpenChange={(open) => !open && setFilterQuery("")}>
-          <Hint
-            content={
-              filterCount > 0
-                ? withCount(t("modManager.filter"), filterCount)
-                : t("modManager.filter")
-            }
-          >
-            <PopoverTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon-xs"
-                aria-label={t("modManager.filter")}
-                className={cn(
-                  "relative shrink-0",
-                  filterCount > 0 && "text-foreground",
-                )}
-              >
-                <ListFilter />
-                {filterCount > 0 && (
-                  <span className="absolute top-1 right-1 size-1.5 rounded-full bg-info" />
-                )}
-              </Button>
-            </PopoverTrigger>
-          </Hint>
-          <PopoverContent
-            align="end"
-            collisionPadding={8}
-            className="flex max-h-[min(30rem,var(--radix-popover-content-available-height))] w-72 flex-col overflow-hidden p-0"
-          >
-            <FilterOptionList
-              sections={filterSectionsForScope}
-              query={filterQuery}
-              onQueryChange={setFilterQuery}
-              placeholder={t("common.search")}
-              emptyText={t("common.notFound")}
-              isLoading={scope !== "library" && !meta.isReady}
-            />
-          </PopoverContent>
-        </Popover>
-      </label>
+      <SearchField
+        ref={searchRef}
+        size="lg"
+        className="w-full max-w-90 min-w-36 flex-1"
+        inputClassName="text-body placeholder:text-faint"
+        value={rawQuery}
+        onValueChange={setRawQuery}
+        loading={listBusy || (scope === "library" && updateCheck.isChecking)}
+        placeholder={searchLabel}
+        aria-label={searchLabel}
+        trailing={
+          <Popover onOpenChange={(open) => !open && setFilterQuery("")}>
+            <Hint
+              content={
+                filterCount > 0
+                  ? withCount(t("modManager.filter"), filterCount)
+                  : t("modManager.filter")
+              }
+            >
+              <PopoverTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  aria-label={t("modManager.filter")}
+                  className={cn(
+                    "relative shrink-0",
+                    filterCount > 0 && "text-foreground",
+                  )}
+                >
+                  <ListFilter />
+                  {filterCount > 0 && (
+                    <span className="absolute top-1 right-1 size-1.5 rounded-full bg-info" />
+                  )}
+                </Button>
+              </PopoverTrigger>
+            </Hint>
+            <PopoverContent
+              align="end"
+              collisionPadding={8}
+              className="flex max-h-[min(30rem,var(--radix-popover-content-available-height))] w-72 flex-col overflow-hidden p-0"
+            >
+              <FilterOptionList
+                sections={filterSectionsForScope}
+                query={filterQuery}
+                onQueryChange={setFilterQuery}
+                placeholder={t("common.search")}
+                emptyText={t("common.notFound")}
+                isLoading={scope !== "library" && !meta.isReady}
+              />
+            </PopoverContent>
+          </Popover>
+        }
+      />
 
       {scope === "library" ? (
         <SortMenu

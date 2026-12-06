@@ -90,14 +90,12 @@ export function MemoryControl({
   optimizedJvm,
   onChange,
   disabled,
-  compact = false,
 }: {
   value: number;
   totalMemoryMb: number;
   optimizedJvm: boolean;
   onChange: (mb: number) => void;
   disabled?: boolean;
-  compact?: boolean;
 }) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState(value);
@@ -113,9 +111,6 @@ export function MemoryControl({
   const presetFocus = radioFocusIndex(presetIds, active);
   const advice = memoryAdvice(draft, totalMemoryMb, optimizedJvm);
   const shortfall = memoryShortfall({ allocatedMb: draft, availableBytes });
-  const gameShare = totalMemoryMb
-    ? Math.min(100, Math.round((draft / totalMemoryMb) * 100))
-    : 0;
   const systemMb = Math.max(0, totalMemoryMb - draft);
   const widestSystemMb = Math.max(0, totalMemoryMb - MEMORY_MIN_MB);
 
@@ -140,7 +135,7 @@ export function MemoryControl({
   );
 
   return (
-    <div className={cn("flex flex-col", compact ? "gap-2" : "gap-3")}>
+    <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
         <div
           role="radiogroup"
@@ -148,10 +143,7 @@ export function MemoryControl({
           onKeyDown={(event) =>
             onRadioKeyDown(event, presetIds, active, selectPreset)
           }
-          className={cn(
-            "flex min-w-0 flex-1 items-center gap-1.5",
-            !compact && "flex-wrap",
-          )}
+          className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5"
         >
           {presets.map((preset, index) => (
             <button
@@ -176,7 +168,7 @@ export function MemoryControl({
             </button>
           ))}
         </div>
-        {!compact && valueLabel}
+        {valueLabel}
       </div>
 
       <div className="flex items-center gap-3">
@@ -208,52 +200,27 @@ export function MemoryControl({
             ))}
           </div>
         </div>
-        {compact && valueLabel}
       </div>
 
-      {totalMemoryMb > 0 &&
-        (compact ? (
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="flex shrink-0 items-center gap-1.5">
-              <span className="size-1.5 shrink-0 rounded-[2px] bg-info" />
-              {t("settings.game.splitGame")}
-              <span className="whitespace-nowrap tabular-nums text-faint">
-                <Amount mb={draft} widestMb={max} /> {t("settings.game.gb")}
-              </span>
+      {totalMemoryMb > 0 && (
+        <div className="flex items-center gap-4 text-xs text-muted-foreground">
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="size-1.5 shrink-0 rounded-full bg-info" />
+            {t("settings.game.splitGame")}
+            <span className="whitespace-nowrap tabular-nums text-faint">
+              <Amount mb={draft} widestMb={max} /> {t("settings.game.gb")}
             </span>
-            <span className="flex h-1.5 min-w-8 flex-1 overflow-hidden rounded-full bg-surface-3">
-              <span
-                className="h-full bg-info"
-                style={{ width: `${gameShare}%` }}
-              />
+          </span>
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="size-1.5 shrink-0 rounded-full bg-surface-3" />
+            {t("settings.game.splitSystem")}
+            <span className="whitespace-nowrap tabular-nums text-faint">
+              <Amount mb={systemMb} widestMb={widestSystemMb} />{" "}
+              {t("settings.game.gb")}
             </span>
-            <span className="flex shrink-0 items-center gap-1.5">
-              {t("settings.game.splitSystem")}
-              <span className="whitespace-nowrap tabular-nums text-faint">
-                <Amount mb={systemMb} widestMb={widestSystemMb} />{" "}
-                {t("settings.game.gb")}
-              </span>
-            </span>
-          </div>
-        ) : (
-          <div className="flex items-center gap-4 text-xs text-muted-foreground">
-            <span className="flex min-w-0 items-center gap-1.5">
-              <span className="size-1.5 shrink-0 rounded-full bg-info" />
-              {t("settings.game.splitGame")}
-              <span className="whitespace-nowrap tabular-nums text-faint">
-                <Amount mb={draft} widestMb={max} /> {t("settings.game.gb")}
-              </span>
-            </span>
-            <span className="flex min-w-0 items-center gap-1.5">
-              <span className="size-1.5 shrink-0 rounded-full bg-surface-3" />
-              {t("settings.game.splitSystem")}
-              <span className="whitespace-nowrap tabular-nums text-faint">
-                <Amount mb={systemMb} widestMb={widestSystemMb} />{" "}
-                {t("settings.game.gb")}
-              </span>
-            </span>
-          </div>
-        ))}
+          </span>
+        </div>
+      )}
 
       {shortfall ? (
         <p className="flex items-start gap-1.5 text-xs leading-snug text-warning">

@@ -475,7 +475,7 @@ export function InstanceHeader({
 
   const strip = launchHere ? (
     <LaunchStageStrip progress={launchHere} />
-  ) : installingHere ? (
+  ) : installingHere && !compact ? (
     <InstallStageStrip />
   ) : null;
 
@@ -584,9 +584,6 @@ export function InstanceHeader({
 
       {logo.editable && (
         <LogoPicker {...pickerProps}>
-          <PopoverAnchor asChild>
-            <span aria-hidden className="absolute top-3 right-3 size-0" />
-          </PopoverAnchor>
           <LogoTrigger
             logo={logo}
             className="absolute inset-0 cursor-pointer rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset"
@@ -595,6 +592,9 @@ export function InstanceHeader({
               <ImagePlus className="size-4" />
             </span>
           </LogoTrigger>
+          <PopoverAnchor asChild>
+            <span aria-hidden className="absolute top-3 right-3 size-0" />
+          </PopoverAnchor>
         </LogoPicker>
       )}
 

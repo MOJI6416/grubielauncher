@@ -94,7 +94,7 @@ export function TagsInput({
         <PopoverAnchor asChild>
           <div
             className={cn(
-              "flex min-h-9 flex-wrap items-center gap-1 rounded-lg border border-input bg-background p-1.5 transition-[color,box-shadow,border-color] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50 dark:bg-input/30",
+              "flex min-h-9 flex-wrap items-center gap-1 rounded-lg border border-input bg-background p-1.5 transition-[color,border-color] focus-within:border-ring dark:bg-input/30",
               disabled && "opacity-60",
             )}
             onMouseDown={(event) => {
