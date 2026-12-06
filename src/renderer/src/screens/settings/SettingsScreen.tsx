@@ -2,13 +2,21 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
+  AppWindow,
   Check,
   ChevronRight,
+  Cpu,
+  Download,
+  HardDrive,
+  Headphones,
+  Palette,
+  Shield,
   Loader2,
   RotateCcw,
   Search,
   TriangleAlert,
   X,
+  type IconComponent,
 } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -40,6 +48,16 @@ import {
   type SettingsEntryId,
   type SettingsSectionId,
 } from "@renderer/features/settings/catalog";
+
+const SECTION_ICON: Record<SettingsSectionId, IconComponent> = {
+  game: Cpu,
+  downloads: Download,
+  appearance: Palette,
+  voice: Headphones,
+  privacy: Shield,
+  storage: HardDrive,
+  launcher: AppWindow,
+};
 import {
   searchSettings,
   type SettingsSearchEntry,
@@ -339,6 +357,7 @@ export function SettingsScreen({
             className="rounded-lg bg-row-selected"
           />
           {SETTINGS_SECTIONS.map((id) => {
+            const Icon = SECTION_ICON[id];
             const isDimmed = isFiltering && !visibleSections.includes(id);
             const count = isFiltering
               ? [...matchedIds].filter(
@@ -364,6 +383,7 @@ export function SettingsScreen({
                   isDimmed && "opacity-35",
                 )}
               >
+                <Icon className="size-4 shrink-0 text-faint" />
                 <Hint
                   content={t(`settings.sections.${id}`)}
                   variant="text"

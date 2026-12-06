@@ -189,7 +189,6 @@ export function SettingRow({
                 <Highlighted text={title} query={query} />
               </span>
             </Label>
-            {hint && <HelpHint content={hint} />}
             {changed && onReset && (
               <Hint content={t("settings.resetOne")}>
                 <button
@@ -203,6 +202,11 @@ export function SettingRow({
               </Hint>
             )}
           </div>
+          {hint && (
+            <p className="mt-0.5 text-xs leading-snug text-muted-foreground">
+              <Highlighted text={hint} query={query} />
+            </p>
+          )}
           {danger && (
             <p className="mt-0.5 text-xs leading-snug text-destructive">
               {danger}

@@ -342,8 +342,8 @@ function ActivityPanel({
                 day.seconds === 0
                   ? "bg-surface-3"
                   : day.day === todayKey
-                    ? "bg-foreground"
-                    : "bg-muted-foreground/60",
+                    ? "bg-chart-2"
+                    : "bg-chart-2/75",
               )}
               style={{
                 height: `${Math.max(4, (day.seconds / peak) * 100)}%`,
