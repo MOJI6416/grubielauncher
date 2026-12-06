@@ -1352,6 +1352,54 @@ describe("getModDescriptor", () => {
     expect(descriptor.hardDeps).not.toContain("laserio");
     expect(descriptor.hardDeps).not.toContain("minecraft");
   });
+
+  it("reads a fabric manifest saved with a byte order mark", async () => {
+    const root = await makeTempRoot();
+    const jar = writeJar(root, "bom.jar", {
+      "fabric.mod.json": `\uFEFF${JSON.stringify({ id: "bommod", environment: "client" })}`,
+    });
+
+    const descriptor = await getModDescriptor(jar);
+    expect(descriptor.modId).toBe("bommod");
+    expect(descriptor.environment).toBe("client");
+  });
+
+  it("prefers the fabric manifest when a jar carries several", async () => {
+    const root = await makeTempRoot();
+    const jar = writeJar(root, "multi.jar", {
+      "META-INF/mods.toml": ['modLoader="javafml"', "[[mods]]", 'modId="forgeside"'].join("\n"),
+      "fabric.mod.json": JSON.stringify({ id: "fabricside" }),
+    });
+
+    const descriptor = await getModDescriptor(jar);
+    expect(descriptor.modId).toBe("fabricside");
+  });
+
+  it("falls back to mods.toml when the fabric manifest is broken", async () => {
+    const root = await makeTempRoot();
+    const jar = writeJar(root, "broken.jar", {
+      "fabric.mod.json": "{ not json",
+      "META-INF/mods.toml": ['modLoader="javafml"', "[[mods]]", 'modId="tomlside"'].join("\n"),
+    });
+
+    const descriptor = await getModDescriptor(jar);
+    expect(descriptor.modId).toBe("tomlside");
+  });
+
+  it("returns an empty descriptor for a file that is not a jar", async () => {
+    const root = await makeTempRoot();
+    const file = path.join(root, "fake.jar");
+    fs.writeFileSync(file, "not a zip");
+
+    const descriptor = await getModDescriptor(file);
+    expect(descriptor).toEqual({
+      environment: null,
+      modId: null,
+      name: null,
+      hardDeps: [],
+      loaderRequirements: [],
+    });
+  });
 });
 
 describe("checkLocalMod", () => {
