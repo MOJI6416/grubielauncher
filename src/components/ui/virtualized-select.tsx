@@ -6,6 +6,7 @@ import { CheckIcon, ChevronDownIcon, SearchIcon } from "@/components/icons";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
 import { cn } from "@/lib/utils";
+import { FLOATING_EDGE } from "./floating";
 import { Hint } from "@renderer/components/Hint";
 
 export interface VirtualizedSelectOption {
@@ -110,8 +111,8 @@ function Row({
           onClick={() => data.onSelect(option.value)}
           onMouseMove={() => data.onActivate(index)}
           className={cn(
-            "relative flex h-full w-full cursor-default items-center gap-2 rounded-md py-1 pr-8 pl-1.5 text-sm outline-none select-none",
-            isActive && "bg-accent text-accent-foreground",
+            "relative flex h-full w-full cursor-default items-center gap-2 rounded-lg py-1 pr-8 pl-1.5 text-sm outline-none select-none",
+            isActive && "bg-float-hover",
           )}
         >
           <OptionContent option={option} />
@@ -340,7 +341,7 @@ export function VirtualizedSelect({
           aria-label={ariaLabel}
           disabled={disabled}
           className={cn(
-            "flex w-full items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 py-1 text-sm leading-5 whitespace-nowrap transition-[color,box-shadow,border-color] outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:border-ring data-[size=default]:h-9 data-[size=sm]:h-8 dark:bg-input/30 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+            "flex w-full items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 py-1 text-sm leading-5 whitespace-nowrap transition-[color,box-shadow,border-color] outline-none select-none focus-visible:border-ring disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:border-ring data-[size=default]:h-9 data-[size=sm]:h-8 dark:bg-input/30 [&_svg]:pointer-events-none [&_svg]:shrink-0",
             className,
           )}
         >
@@ -361,13 +362,13 @@ export function VirtualizedSelect({
           side="bottom"
           align="start"
           sideOffset={4}
-          collisionPadding={8}
+          collisionPadding={FLOATING_EDGE}
           style={{ width: contentWidth ?? "var(--radix-popover-trigger-width)" }}
           onOpenAutoFocus={(event) => event.preventDefault()}
           onKeyDown={handleKeyDown}
-          className="z-50 min-w-(--radix-popover-trigger-width) max-w-[min(32rem,var(--radix-popover-content-available-width))] overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95"
+          className="z-50 min-w-(--radix-popover-trigger-width) max-w-[min(32rem,var(--radix-popover-content-available-width))] overflow-hidden rounded-xl text-popover-foreground surface-glass duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95"
         >
-          <div className="flex items-center gap-2 border-b px-2.5">
+          <div className="flex items-center gap-2 border-b border-border px-2.5">
             <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
             <input
               ref={inputRef}

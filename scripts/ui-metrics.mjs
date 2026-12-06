@@ -49,6 +49,7 @@ export const GLASS_LAYERS = [
   "src/components/ui/select.tsx",
   "src/components/ui/sonner.tsx",
   "src/components/ui/tooltip.tsx",
+  "src/components/ui/virtualized-select.tsx",
   "src/renderer/src/assets/main.css",
   "src/renderer/src/features/configs/ConfigTextEditor.tsx",
   "src/renderer/src/features/editMenu/EditContextMenu.tsx",
