@@ -51,7 +51,11 @@ import { Hint } from "@renderer/components/Hint";
 import { LoaderLabel } from "@renderer/components/Loaders";
 import { AskAgentButton } from "@renderer/features/agent/AskAgentButton";
 import { ContentEntry } from "./entries";
-import { catalogLoaderHintKey } from "./catalogLoader";
+import {
+  ALL_LOADERS,
+  catalogLoaderHintKey,
+  type CatalogLoaderChoice,
+} from "./catalogLoader";
 import {
   LIBRARY_FACETS,
   LIBRARY_SORTS,
@@ -83,7 +87,7 @@ import {
 } from "@renderer/components/SearchField";
 
 export interface ContentToolbarProps {
-  browseLoader: Loader | undefined;
+  browseLoader: CatalogLoaderChoice | undefined;
   canApplySet: boolean;
   canBrowse: boolean;
   canEdit: boolean;
@@ -110,7 +114,7 @@ export interface ContentToolbarProps {
   librarySort: LibrarySort;
   listBusy: boolean;
   loader: Loader | undefined;
-  loaderOptions: Loader[];
+  loaderOptions: CatalogLoaderChoice[];
   meta: { sorts: string[]; filters: IFilterGroup[]; isReady: boolean };
   openSets: (kind: "save" | "apply" | "import") => void;
   pickLocalFiles: () => Promise<void>;
@@ -122,7 +126,7 @@ export interface ContentToolbarProps {
   browseScope: Scope;
   searchRef: RefObject<HTMLInputElement | null>;
   setCatalogFilters: Dispatch<SetStateAction<string[]>>;
-  setCatalogLoader: Dispatch<SetStateAction<Loader | null>>;
+  setCatalogLoader: Dispatch<SetStateAction<CatalogLoaderChoice | null>>;
   setCatalogSort: Dispatch<SetStateAction<string>>;
   setFilterQuery: Dispatch<SetStateAction<string>>;
   setHideLibraries: Dispatch<SetStateAction<boolean>>;
@@ -527,7 +531,7 @@ export function ContentToolbar({
           <div className="shrink-0">
             <Select
               value={browseLoader ?? loaderOptions[0]}
-              onValueChange={(value: Loader) =>
+              onValueChange={(value: CatalogLoaderChoice) =>
                 setCatalogLoader(value === loader ? null : value)
               }
             >
@@ -540,7 +544,11 @@ export function ContentToolbar({
               <SelectContent>
                 {loaderOptions.map((item) => (
                   <SelectItem key={item} value={item}>
-                    <LoaderLabel loader={item} />
+                    {item === ALL_LOADERS ? (
+                      t("modManager.allLoaders")
+                    ) : (
+                      <LoaderLabel loader={item} />
+                    )}
                   </SelectItem>
                 ))}
               </SelectContent>

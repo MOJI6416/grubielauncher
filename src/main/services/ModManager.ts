@@ -70,6 +70,18 @@ function modpackLoader(loader: Loader | undefined, projectType: ProjectType) {
   return projectType === ProjectType.MODPACK && isLegacyLoader(loader) ? 'fabric' : loader
 }
 
+export function searchLoaders(value: unknown): Loader[] | undefined {
+  if (!Array.isArray(value)) return undefined
+  const loaders = [
+    ...new Set(
+      value.filter(
+        (item): item is Loader => typeof item === 'string' && CURSEFORGE_LOADER_NAMES.has(item)
+      )
+    )
+  ].slice(0, 4)
+  return loaders.length > 1 ? loaders : undefined
+}
+
 function chunk<T>(items: T[], size: number): T[][] {
   const chunks: T[][] = []
   for (let index = 0; index < items.length; index += size) {
@@ -85,6 +97,7 @@ export class ModManager {
     options: {
       version: string | undefined
       loader: Loader | ServerCore | undefined
+      loaders?: Loader[]
       projectType: ProjectType
       sort: string
       filter: string[]
@@ -96,6 +109,7 @@ export class ModManager {
     }
   ): Promise<ISearchData> {
     const { version, loader, projectType, sort, filter } = options
+    const loaders = projectType === ProjectType.MOD ? searchLoaders(options.loaders) : undefined
     const author =
       typeof options.author === 'string' && options.author.trim()
         ? options.author.trim()
@@ -158,6 +172,7 @@ export class ModManager {
           query,
           {
             loader: loader ? loaderToCfLoader(loader) : undefined,
+            loaders: loaders?.map(loaderToCfLoader),
             version: version,
             modType: ModTypeClassIds[projectType],
             sortField: cfSortField,
@@ -186,6 +201,7 @@ export class ModManager {
           query,
           {
             loader,
+            loaders,
             projectType,
             version: version,
             sort: sort != '' ? SortValue[sort] : undefined,

@@ -1037,6 +1037,7 @@
     "identifyLink": "Powiąż ({{count}})",
     "identifyLinked": "Mody będą aktualizowane: {{count}}",
     "catalogLoader": "Loader do wyszukiwania",
+    "allLoaders": "Wszystkie",
     "catalogLoaderHint": "Mody pod inny loader, np. mody Fabric dla Sinytra Connector",
     "connectorHint": "Mody Fabric działają na {{loader}} tylko przez Sinytra Connector",
     "connectorFind": "Znajdź Connector",

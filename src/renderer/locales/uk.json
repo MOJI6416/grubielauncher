@@ -1035,6 +1035,7 @@
     "identifyLink": "Пов'язати ({{count}})",
     "identifyLinked": "Моди оновлюватимуться: {{count}}",
     "catalogLoader": "Завантажувач для пошуку",
+    "allLoaders": "Усі",
     "catalogLoaderHint": "Моди під інший завантажувач, наприклад Fabric-моди для Sinytra Connector",
     "connectorHint": "Fabric-моди працюють на {{loader}} лише через Sinytra Connector",
     "connectorFind": "Знайти Connector",

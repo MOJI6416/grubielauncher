@@ -1023,6 +1023,7 @@
     "identifyLink": "Link ({{count}})",
     "identifyLinked": "Mods now getting updates: {{count}}",
     "catalogLoader": "Loader to search for",
+    "allLoaders": "All",
     "catalogLoaderHint": "Mods for another loader, such as Fabric mods for Sinytra Connector",
     "connectorHint": "Fabric mods run on {{loader}} only through Sinytra Connector",
     "connectorFind": "Find Connector",

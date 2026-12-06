@@ -62,6 +62,7 @@ export class CurseForge {
     options: {
       version?: string
       loader?: ModLoaderType
+      loaders?: ModLoaderType[]
       modType: ModTypeClassIds
       category: string[]
       sortField?: ModsSearchSortField
@@ -74,7 +75,7 @@ export class CurseForge {
     }
   ): Promise<ISearchModsResponse | null> {
     try {
-      const { version, loader, modType, category, sortField, authorId, slug } = options
+      const { version, loader, loaders, modType, category, sortField, authorId, slug } = options
       const params = new URLSearchParams()
 
       params.append('query', query)
@@ -85,6 +86,7 @@ export class CurseForge {
 
       if (version) params.append('version', version)
       if (loader !== undefined) params.append('loader', loader.toString())
+      if (loaders && loaders.length > 1) params.append('loaders', loaders.join(','))
       if (sortField !== undefined) params.append('sortField', sortField.toString())
       if (authorId) params.append('authorId', authorId)
       if (slug) params.append('slug', slug)

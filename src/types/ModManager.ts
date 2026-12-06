@@ -44,6 +44,7 @@ export interface IProject {
   body: string;
   stats?: IProjectStats;
   author?: IProjectAuthor;
+  loaders?: string[];
 }
 
 export interface IProjectAuthor {

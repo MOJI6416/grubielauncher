@@ -1030,6 +1030,7 @@
     "identifyLink": "Lier ({{count}})",
     "identifyLinked": "Mods désormais mis à jour : {{count}}",
     "catalogLoader": "Chargeur recherché",
+    "allLoaders": "Tous",
     "catalogLoaderHint": "Mods pour un autre chargeur, comme des mods Fabric pour Sinytra Connector",
     "connectorHint": "Les mods Fabric ne tournent sur {{loader}} que via Sinytra Connector",
     "connectorFind": "Trouver Connector",

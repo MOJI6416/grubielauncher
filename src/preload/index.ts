@@ -1342,6 +1342,7 @@ export interface IElectronAPI {
       options: {
         version: string | undefined;
         loader: Loader | ServerCore | undefined;
+        loaders?: Loader[];
         projectType: ProjectType;
         sort: string;
         filter: string[];

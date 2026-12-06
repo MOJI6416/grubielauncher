@@ -372,7 +372,7 @@
     "multiSentence": 0
   },
   "modManager": {
-    "chars": 8720,
+    "chars": 8723,
     "explanatory": 28,
     "long": 0,
     "multiSentence": 0
@@ -708,7 +708,7 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 169833,
+    "chars": 169836,
     "explanatory": 686,
     "long": 21,
     "multiSentence": 55

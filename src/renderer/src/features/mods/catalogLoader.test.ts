@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { ILocalProject, ProjectType, Provider } from "@/types/ModManager";
 import {
+  ALL_LOADERS,
+  catalogLoaderChoices,
   catalogLoaderHintKey,
   catalogLoaderOptions,
+  foreignCatalogLoader,
+  projectLoaderOrder,
   hasConnector,
   needsConnector,
   sharedTagLoader,
@@ -107,5 +111,66 @@ describe("Legacy Fabric and the plain Fabric tag", () => {
     expect(skipsDependencies("quilt", "fabric")).toBe(true);
     expect(skipsDependencies("fabric", undefined)).toBe(false);
     expect(skipsDependencies("fabric", "fabric")).toBe(false);
+  });
+});
+
+describe("catalogLoaderChoices", () => {
+  it("adds All where two loaders can share one instance", () => {
+    expect(catalogLoaderChoices("neoforge", ProjectType.MOD)).toEqual([
+      "neoforge",
+      "fabric",
+      ALL_LOADERS,
+    ]);
+    expect(catalogLoaderChoices("quilt", ProjectType.MOD)).toContain(
+      ALL_LOADERS,
+    );
+    expect(catalogLoaderChoices("legacy-fabric", ProjectType.MOD)).toEqual([
+      "legacy-fabric",
+      "fabric",
+    ]);
+    expect(catalogLoaderChoices("fabric", ProjectType.MOD)).toEqual([]);
+    expect(catalogLoaderChoices("neoforge", ProjectType.SHADER)).toEqual([]);
+  });
+});
+
+describe("projectLoaderOrder", () => {
+  const options = ["neoforge", "fabric"] as const;
+
+  it("tries the instance loader first, then the others", () => {
+    expect(projectLoaderOrder(undefined, "neoforge", [...options])).toEqual([
+      "neoforge",
+      "fabric",
+    ]);
+    expect(
+      projectLoaderOrder(["fabric", "neoforge"], "neoforge", [...options]),
+    ).toEqual(["neoforge", "fabric"]);
+  });
+
+  it("skips loaders the project has no files for", () => {
+    expect(projectLoaderOrder(["fabric"], "neoforge", [...options])).toEqual([
+      "fabric",
+    ]);
+    expect(projectLoaderOrder(["forge"], "neoforge", [...options])).toEqual([
+      "neoforge",
+      "fabric",
+    ]);
+  });
+});
+
+describe("foreignCatalogLoader", () => {
+  const options = ["neoforge", "fabric"] as Parameters<
+    typeof foreignCatalogLoader
+  >[2];
+
+  it("names the other loader only for a project without the instance one", () => {
+    expect(foreignCatalogLoader(["fabric"], "neoforge", options)).toBe(
+      "fabric",
+    );
+    expect(
+      foreignCatalogLoader(["fabric", "neoforge"], "neoforge", options),
+    ).toBeUndefined();
+    expect(
+      foreignCatalogLoader(undefined, "neoforge", options),
+    ).toBeUndefined();
   });
 });

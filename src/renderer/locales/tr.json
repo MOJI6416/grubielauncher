@@ -1023,6 +1023,7 @@
     "identifyLink": "Bağla ({{count}})",
     "identifyLinked": "Güncelleme alacak modlar: {{count}}",
     "catalogLoader": "Aranacak yükleyici",
+    "allLoaders": "Tümü",
     "catalogLoaderHint": "Başka bir yükleyici için modlar, örneğin Sinytra Connector için Fabric modları",
     "connectorHint": "Fabric modları {{loader}} üzerinde yalnızca Sinytra Connector ile çalışır",
     "connectorFind": "Connector’ı bul",

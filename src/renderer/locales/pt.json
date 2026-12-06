@@ -1030,6 +1030,7 @@
     "identifyLink": "Vincular ({{count}})",
     "identifyLinked": "Mods que vão receber atualizações: {{count}}",
     "catalogLoader": "Loader da busca",
+    "allLoaders": "Todos",
     "catalogLoaderHint": "Mods para outro carregador, como mods Fabric para o Sinytra Connector",
     "connectorHint": "Mods de Fabric só rodam no {{loader}} pelo Sinytra Connector",
     "connectorFind": "Encontrar o Connector",

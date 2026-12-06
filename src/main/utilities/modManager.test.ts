@@ -1618,6 +1618,41 @@ describe("project authors", () => {
   });
 });
 
+describe("project loaders", () => {
+  it("reads CurseForge loaders from the compact list or the file indexes", () => {
+    const compact = cfModToProject({
+      id: 1,
+      name: "x",
+      summary: "",
+      classId: 6,
+      loaders: [6, 4, 2],
+    } as never);
+    const full = cfModToProject({
+      id: 1,
+      name: "x",
+      summary: "",
+      classId: 6,
+      latestFilesIndexes: [{ modLoader: 4 }, { modLoader: 4 }, { modLoader: 1 }],
+    } as never);
+
+    expect(compact.loaders).toEqual(["neoforge", "fabric"]);
+    expect(full.loaders).toEqual(["fabric", "forge"]);
+  });
+
+  it("keeps only loader tags from a Modrinth hit", () => {
+    const hit = mrProjectToProject(
+      {
+        project_id: "AANobbMI",
+        slug: "sodium",
+        categories: ["optimization", "fabric", "neoforge", "quilt"],
+      } as never,
+      ProjectType.MOD,
+    );
+
+    expect(hit.loaders).toEqual(["fabric", "neoforge", "quilt"]);
+  });
+});
+
 describe("classIdToProjectType", () => {
   it("maps known CurseForge class ids to project types", () => {
     expect(classIdToProjectType(6)).toBe(ProjectType.MOD);

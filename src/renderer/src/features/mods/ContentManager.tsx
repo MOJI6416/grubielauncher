@@ -171,9 +171,13 @@ import { ImportMode } from "./ImportLocalDialog";
 import { IdentifyReport } from "./IdentifyLocalDialog";
 import { isIdentifiable, linkIdentified } from "./identify";
 import {
+  ALL_LOADERS,
+  type CatalogLoaderChoice,
+  catalogLoaderChoices,
   catalogLoaderOptions,
   hasConnector,
   needsConnector,
+  projectLoaderOrder,
   sharedTagLoader,
   skipsDependencies,
 } from "./catalogLoader";
@@ -457,7 +461,8 @@ export function ContentManager({
   const [hideLibraries, setHideLibraries] = useState(false);
   const [catalogSort, setCatalogSort] = useState("");
   const [catalogFilters, setCatalogFilters] = useState<string[]>([]);
-  const [catalogLoader, setCatalogLoader] = useState<Loader | null>(null);
+  const [catalogLoader, setCatalogLoader] =
+    useState<CatalogLoaderChoice | null>(null);
   const [filterQuery, setFilterQuery] = useState("");
   const [selection, setSelection] = useState<Set<string>>(new Set());
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -630,13 +635,29 @@ export function ContentManager({
     [isModpacks, loader, projectType],
   );
 
+  const loaderChoices = useMemo(
+    () => (isModpacks ? [] : catalogLoaderChoices(loader, projectType)),
+    [isModpacks, loader, projectType],
+  );
+
   const overrideLoader =
     scope !== "library" &&
     catalogLoader &&
+    catalogLoader !== ALL_LOADERS &&
     catalogLoader !== loader &&
     loaderOptions.includes(catalogLoader)
       ? catalogLoader
       : undefined;
+
+  const browseLoaders = useMemo(
+    () =>
+      scope !== "library" &&
+      catalogLoader === ALL_LOADERS &&
+      loaderChoices.includes(ALL_LOADERS)
+        ? loaderOptions
+        : undefined,
+    [catalogLoader, loaderChoices, loaderOptions, scope],
+  );
 
   const browseLoader = overrideLoader ?? resolvedLoader;
 
@@ -651,6 +672,7 @@ export function ContentManager({
       filters: catalogFilters,
       gameVersion: version?.id,
       loader: browseLoader,
+      loaders: browseLoaders,
       author: activeAuthor?.id,
     },
     scope !== "library" && isCatalogReady,
@@ -1026,16 +1048,30 @@ export function ContentManager({
         return;
       }
 
-      const [versions, info] = await Promise.all([
+      const detailLoaders: (Loader | undefined)[] =
+        !entry.installed && browseLoaders
+          ? projectLoaderOrder(entry.project?.loaders, loader, browseLoaders)
+          : [entry.installed?.loader ?? browseLoader];
+      const versionsFor = (target: Loader | undefined) =>
         api.modManager
           .getVersions(entry.provider, entry.id, {
-            loader: entry.installed?.loader ?? browseLoader,
+            loader: target,
             version: version?.id,
             projectType: entry.projectType,
             modUrl: entry.url,
           })
           .catch(ignoreFailure)
-          .then((list) => list ?? []),
+          .then((list) => list ?? []);
+      const firstVersions = async () => {
+        for (const target of detailLoaders) {
+          const list = await versionsFor(target);
+          if (list.length > 0) return { list, target };
+        }
+        return { list: [], target: detailLoaders[0] };
+      };
+
+      const [{ list: versions, target: detailLoader }, info] = await Promise.all([
+        firstVersions(),
         api.modManager
           .getProject(entry.provider, entry.id)
           .catch(ignoreFailure)
@@ -1078,6 +1114,7 @@ export function ContentManager({
         isLoading: false,
         error: false,
         depsError: false,
+        loader: detailLoader,
       });
 
       if (selected && selected.dependencies.length > 0 && !isModpacks) {
@@ -1110,7 +1147,7 @@ export function ContentManager({
         );
       }
     },
-    [browseLoader, isModpacks, version?.id],
+    [browseLoader, browseLoaders, isModpacks, loader, version?.id],
   );
 
   const openDetail = useCallback(
@@ -1187,25 +1224,30 @@ export function ContentManager({
   const unresolvedDepsRef = useRef(false);
   const skippedDepsRef = useRef(false);
 
-  const fetchers = useMemo(
-    () => ({
+  const requestVersions = useCallback(
+    (project: IProject, target: Loader) =>
+      api.modManager
+        .getVersions(project.provider, project.id, {
+          loader: target,
+          version: version?.id,
+          projectType: project.projectType,
+          modUrl: project.url,
+        })
+        .catch(ignoreFailure)
+        .then((list) => list ?? []),
+    [version?.id],
+  );
+
+  const makeFetchers = useCallback(
+    (installOverride: Loader | undefined) => ({
       pickVersion: ornitheGuard?.pick,
       fetchVersions: async (project: IProject) => {
-        const request = (target: Loader) =>
-          api.modManager
-            .getVersions(project.provider, project.id, {
-              loader: target,
-              version: version?.id,
-              projectType: project.projectType,
-              modUrl: project.url,
-            })
-            .catch(ignoreFailure)
-            .then((list) => list ?? []);
+        const request = (target: Loader) => requestVersions(project, target);
 
         const primary =
           project.projectType === ProjectType.PLUGIN && server
             ? (server.core as unknown as Loader)
-            : overrideLoader || loader || "vanilla";
+            : installOverride || loader || "vanilla";
         const versions = await request(primary);
         const fallback = sharedTagLoader(loader, primary, project.projectType);
         return versions.length > 0 || !fallback ? versions : request(fallback);
@@ -1238,7 +1280,32 @@ export function ContentManager({
         return resolved;
       },
     }),
-    [loader, ornitheGuard, overrideLoader, server, version?.id],
+    [loader, ornitheGuard, requestVersions, server],
+  );
+
+  const fetchers = useMemo(
+    () => makeFetchers(overrideLoader),
+    [makeFetchers, overrideLoader],
+  );
+
+  const resolveInstallLoader = useCallback(
+    async (
+      project: IProject,
+      detailLoader: Loader | undefined,
+    ): Promise<Loader | undefined> => {
+      if (!browseLoaders) return overrideLoader;
+      if (detailLoader) return detailLoader === loader ? undefined : detailLoader;
+      for (const target of projectLoaderOrder(
+        project.loaders,
+        loader,
+        browseLoaders,
+      )) {
+        const versions = await requestVersions(project, target);
+        if (versions.length > 0) return target === loader ? undefined : target;
+      }
+      return undefined;
+    },
+    [browseLoaders, loader, overrideLoader, requestVersions],
   );
 
   const installProject = useCallback(
@@ -1276,6 +1343,15 @@ export function ContentManager({
           url: entry.url,
         };
 
+        const installOverride = await resolveInstallLoader(
+          source,
+          detail?.entry.key === entry.key ? detail.loader : undefined,
+        );
+        const installFetchers =
+          installOverride === overrideLoader
+            ? fetchers
+            : makeFetchers(installOverride);
+
         const added: ILocalProject[] = [];
         const missingDependencies: IProject[] = [];
         let next = [...mods];
@@ -1284,7 +1360,7 @@ export function ContentManager({
           const installedKey = entry.installed
             ? entryKey(entry.installed.provider, entry.installed.id)
             : entry.key;
-          const installLoader = overrideLoader ?? entry.installed?.loader;
+          const installLoader = installOverride ?? entry.installed?.loader;
           const local = toLocalProject(source, explicit, {
             disabled:
               fileStates.disabled.has(entry.key) ||
@@ -1342,11 +1418,11 @@ export function ContentManager({
           const plan = await planQuickInstall(
             source,
             next,
-            fetchers,
-            overrideLoader
+            installFetchers,
+            installOverride
               ? {
-                  loader: overrideLoader,
-                  dependencies: !skipsDependencies(loader, overrideLoader),
+                  loader: installOverride,
+                  dependencies: !skipsDependencies(loader, installOverride),
                   channel: effectiveChannel,
                 }
               : { channel: effectiveChannel },
@@ -1443,9 +1519,11 @@ export function ContentManager({
       fileStates.disabled,
       forgetRemoved,
       isLocked,
+      makeFetchers,
       mods,
       loader,
       overrideLoader,
+      resolveInstallLoader,
       t,
       version,
     ],
@@ -3428,7 +3506,7 @@ export function ContentManager({
   const canShowUpdateBar = scope === "library" && canEdit && !isModpacks;
   const showConnectorHint =
     scope !== "library" &&
-    needsConnector(loader, browseLoader) &&
+    needsConnector(loader, browseLoaders ? "fabric" : browseLoader) &&
     !hasConnector(mods);
 
   const bar =
@@ -3512,7 +3590,7 @@ export function ContentManager({
         )}
 
         <ContentToolbar
-          browseLoader={browseLoader}
+          browseLoader={browseLoaders ? ALL_LOADERS : browseLoader}
           canBrowse={canBrowse}
           browseScope={browseScope}
           canEdit={canEdit}
@@ -3541,7 +3619,7 @@ export function ContentManager({
           librarySort={librarySort}
           listBusy={listBusy}
           loader={loader}
-          loaderOptions={loaderOptions}
+          loaderOptions={loaderChoices}
           meta={meta}
           pickLocalFiles={pickLocalFiles}
           openSets={openSets}
@@ -3605,6 +3683,7 @@ export function ContentManager({
         />
 
         <ContentListPane
+          browseLoaders={browseLoaders}
           conflictKeys={modIdConflicts.keys}
           libraryPackKeys={packKeys}
           detailRelations={detailRelations}

@@ -1035,6 +1035,7 @@
     "identifyLink": "Связать ({{count}})",
     "identifyLinked": "Моды будут обновляться: {{count}}",
     "catalogLoader": "Загрузчик для поиска",
+    "allLoaders": "Все",
     "catalogLoaderHint": "Моды под другой загрузчик, например Fabric-моды для Sinytra Connector",
     "connectorHint": "Fabric-моды работают на {{loader}} только через Sinytra Connector",
     "connectorFind": "Найти Connector",

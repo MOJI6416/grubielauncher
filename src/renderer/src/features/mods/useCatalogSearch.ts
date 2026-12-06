@@ -59,6 +59,7 @@ export function useCatalogSearch(
           {
             version: current.gameVersion,
             loader: current.loader,
+            loaders: current.loaders,
             projectType: current.projectType,
             sort: current.sort,
             filter: current.filters.filter(Boolean),
