@@ -82,14 +82,26 @@ const NAV_LABELS: Record<NavSlot, string> = {
   settings: "settings.title",
 };
 
-function hasPrefix(layout: InterfaceLayout, prefix: string): boolean {
-  return layout.hidden.some((id) => id.startsWith(prefix));
+function hasPrefix(
+  layout: InterfaceLayout,
+  prefix: string,
+  except: string[] = [],
+): boolean {
+  return layout.hidden.some(
+    (id) => id.startsWith(prefix) && !except.includes(id),
+  );
 }
 
-function clearPrefix(layout: InterfaceLayout, prefix: string): InterfaceLayout {
+function clearPrefix(
+  layout: InterfaceLayout,
+  prefix: string,
+  except: string[] = [],
+): InterfaceLayout {
   return {
     ...layout,
-    hidden: layout.hidden.filter((id) => !id.startsWith(prefix)),
+    hidden: layout.hidden.filter(
+      (id) => !id.startsWith(prefix) || except.includes(id),
+    ),
   };
 }
 
@@ -167,9 +179,7 @@ export function LayoutSection({
   const isDockHidden = isSlotHidden(layout, dockSlot);
   const dockTitle = t("shell.nav.instances");
 
-  const slots = (
-    ids: { id: string; label: string; disabled?: boolean }[],
-  ) => (
+  const slots = (ids: { id: string; label: string; disabled?: boolean }[]) => (
     <div className="mt-2.5 grid grid-cols-3 gap-1.5">
       {ids.map(({ id, label, disabled }) => {
         const hidden = isSlotHidden(layout, id);
@@ -271,11 +281,12 @@ export function LayoutSection({
             title={t("layout.sidebar.title")}
             query={query}
             changed={
-              layout.navOrder.length > 0 || hasPrefix(layout, "sidebar.")
+              layout.navOrder.length > 0 ||
+              hasPrefix(layout, "sidebar.", [dockSlot])
             }
             onReset={() =>
               resetLayoutPart(t("layout.sidebar.title"), (current) => ({
-                ...clearPrefix(current, "sidebar."),
+                ...clearPrefix(current, "sidebar.", [dockSlot]),
                 navOrder: [],
               }))
             }
@@ -361,11 +372,7 @@ export function LayoutSection({
         )}
       </SettingsGroup>
 
-
-      <SettingsGroup
-        title={t("layout.groups.instance")}
-        icon={LayoutDashboard}
-      >
+      <SettingsGroup title={t("layout.groups.instance")} icon={LayoutDashboard}>
         {visible("layoutInstanceTab") && (
           <SettingRow
             entry="layoutInstanceTab"
