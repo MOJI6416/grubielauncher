@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CircleAlert, RotateCcw, TriangleAlert } from "@/components/icons";
+import {
+  Check,
+  CircleAlert,
+  RotateCcw,
+  TriangleAlert,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Hint } from "@renderer/components/Hint";
@@ -59,17 +64,24 @@ export function InstanceMemoryRow({
       title={t("settings.memory")}
       changed={changed}
       control={
-        <Button
-          type="button"
-          size="xs"
-          variant="ghost"
-          className="text-muted-foreground"
-          disabled={disabled || !changed}
-          onClick={onReset}
-        >
-          <RotateCcw />
-          {t("instanceSettings.asLauncher")}
-        </Button>
+        changed ? (
+          <Button
+            type="button"
+            size="xs"
+            variant="ghost"
+            className="text-muted-foreground"
+            disabled={disabled}
+            onClick={onReset}
+          >
+            <RotateCcw />
+            {t("instanceSettings.asLauncher")}
+          </Button>
+        ) : (
+          <span className="flex h-7 items-center gap-1 px-2 text-xs text-faint">
+            <Check className="size-3.5" />
+            {t("instanceSettings.asLauncher")}
+          </span>
+        )
       }
     >
       <div className="flex items-center gap-3">
