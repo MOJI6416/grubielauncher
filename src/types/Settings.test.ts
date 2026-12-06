@@ -26,15 +26,15 @@ describe("normalizeSettings", () => {
     });
   });
 
-  it("drops the removed background tint and grain switches", () => {
+  it("keeps the background tint and grain switches", () => {
     const settings = normalizeSettings({
       lang: "ru",
       ambientTint: false,
-      backgroundGrain: false,
-    } as Parameters<typeof normalizeSettings>[0]);
+      backgroundGrain: "yes",
+    } as unknown as Parameters<typeof normalizeSettings>[0]);
 
-    expect(settings).not.toHaveProperty("ambientTint");
-    expect(settings).not.toHaveProperty("backgroundGrain");
+    expect(settings.ambientTint).toBe(false);
+    expect(settings.backgroundGrain).toBe(true);
   });
 
   it("accepts every supported choice", () => {

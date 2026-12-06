@@ -27,6 +27,7 @@ import type { RunGameParams } from "@renderer/features/launch/types";
 import { InstallStageStrip } from "@renderer/features/install/InstallStageStrip";
 import { installingVersionAtom } from "@renderer/features/install/installUi";
 import { LaunchCompanion } from "@renderer/features/launch/LaunchCompanion";
+import { LaunchGlow } from "@renderer/features/launch/LaunchGlow";
 import { LaunchStageStrip } from "@renderer/features/launch/LaunchStageStrip";
 import { launchProgressAtom } from "@renderer/features/launch/launchProgress";
 import { countFeature } from "@renderer/features/usage/usage";
@@ -319,25 +320,27 @@ export function HomeHero({
 
         <div className="flex min-w-0 items-center gap-2">
           {account ? (
-            <Hint
-              content={
-                isRunningInstance && canPlay
-                  ? t("versions.playAnotherInstance")
-                  : undefined
-              }
-            >
-              <Button
-                size="lg"
-                disabled={!canPlay}
-                className="shrink-0 px-6"
-                onClick={() => void runGame({ version: instance })}
+            <LaunchGlow active={waiting}>
+              <Hint
+                content={
+                  isRunningInstance && canPlay
+                    ? t("versions.playAnotherInstance")
+                    : undefined
+                }
               >
-                {isLaunching ? <Loader2 className="animate-spin" /> : <Play />}
-                {isRunningInstance
-                  ? t("versions.playAnotherShort")
-                  : t("nav.play")}
-              </Button>
-            </Hint>
+                <Button
+                  size="lg"
+                  disabled={!canPlay}
+                  className="shrink-0 px-6"
+                  onClick={() => void runGame({ version: instance })}
+                >
+                  {isLaunching ? <Loader2 className="animate-spin" /> : <Play />}
+                  {isRunningInstance
+                    ? t("versions.playAnotherShort")
+                    : t("nav.play")}
+                </Button>
+              </Hint>
+            </LaunchGlow>
           ) : (
             <Button
               size="lg"

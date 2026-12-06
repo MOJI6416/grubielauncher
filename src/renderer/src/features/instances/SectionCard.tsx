@@ -4,6 +4,7 @@ import { Panel } from "@renderer/components/layout/Panel";
 
 export function SectionCard({
   title,
+  icon,
   action,
   className,
   bodyClassName,
@@ -19,6 +20,7 @@ export function SectionCard({
   return (
     <Panel
       title={title}
+      icon={icon}
       action={action}
       className={className}
       bodyClassName={bodyClassName}

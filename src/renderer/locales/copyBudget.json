@@ -528,7 +528,7 @@
     "multiSentence": 1
   },
   "settings": {
-    "chars": 11097,
+    "chars": 11163,
     "explanatory": 39,
     "long": 0,
     "multiSentence": 0
@@ -708,7 +708,7 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 169812,
+    "chars": 169878,
     "explanatory": 686,
     "long": 21,
     "multiSentence": 55

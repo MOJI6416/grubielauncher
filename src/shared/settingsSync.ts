@@ -6,6 +6,8 @@ export const SYNCED_SETTING_KEYS = [
   "themeId",
   "highContrast",
   "motion",
+  "ambientTint",
+  "backgroundGrain",
   "seasonalDecor",
   "sounds",
   "soundVolume",

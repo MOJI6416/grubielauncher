@@ -1,14 +1,16 @@
 import { ReactNode, useCallback, useEffect, useState } from "react";
-import { getDefaultStore } from "jotai";
+import { getDefaultStore, useAtomValue } from "jotai";
+import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import i18n from "@renderer/i18n";
 import { agentBlockReason, blockReasonKey } from "@renderer/navigation/access";
-import { accountAtom } from "@renderer/stores/atoms";
+import { accountAtom, settingsAtom } from "@renderer/stores/atoms";
 import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
 import { CommandPalette } from "./CommandPalette";
 import type { RunGameParams } from "@renderer/features/launch/types";
 import { openAgent } from "@renderer/features/agent/openAgent";
+import { AmbientTint } from "@renderer/features/instances/AmbientTint";
 import {
   SeasonalBackdrop,
   SeasonalBats,
@@ -29,6 +31,7 @@ export function Shell({
   aside?: ReactNode;
 }) {
   const [isPaletteOpen, setPaletteOpen] = useState(false);
+  const settings = useAtomValue(settingsAtom);
   const [paletteQuery, setPaletteQuery] = useState("");
 
   useEffect(() => {
@@ -104,13 +107,19 @@ export function Shell({
   }, []);
 
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden">
+    <div
+      className={cn(
+        "flex h-screen w-full flex-col overflow-hidden",
+        settings.backgroundGrain && "app-grain",
+      )}
+    >
       <TopBar onOpenPalette={openPalette} />
 
       <div className="flex min-h-0 flex-1">
         <Sidebar />
 
         <main className="relative isolate min-h-0 min-w-0 flex-1 overflow-hidden px-4 py-3">
+          {settings.ambientTint && <AmbientTint />}
           <SeasonalBackdrop />
           {children}
           <LayoutEditBar />

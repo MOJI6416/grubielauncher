@@ -1956,6 +1956,8 @@
       "accent": "Cor de destaque",
       "highContrast": "Alto contraste",
       "motion": "Animações",
+      "ambientTint": "Brilho da capa",
+      "backgroundGrain": "Granulado no fundo",
       "motionModes": {
         "system": "Como no sistema",
         "on": "Ativadas",
@@ -2158,6 +2160,14 @@
       "motion": {
         "title": "Animações",
         "keywords": "animação movimento transições efeitos desativar suavidade como sistema ativadas desativadas"
+      },
+      "ambientTint": {
+        "title": "Brilho da capa",
+        "keywords": "brilho cor fundo capa efeitos"
+      },
+      "backgroundGrain": {
+        "title": "Granulado no fundo",
+        "keywords": "granulado ruído fundo textura efeitos"
       },
       "seasonalDecor": {
         "title": "Decoração de feriados",

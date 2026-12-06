@@ -1932,6 +1932,8 @@
       "accent": "Akzentfarbe",
       "highContrast": "Hoher Kontrast",
       "motion": "Animationen",
+      "ambientTint": "Leuchten vom Cover",
+      "backgroundGrain": "Hintergrundkörnung",
       "motionModes": {
         "system": "Wie im System",
         "on": "An",
@@ -2134,6 +2136,14 @@
       "motion": {
         "title": "Animationen",
         "keywords": "animation bewegung übergänge effekte aus flüssig system oder"
+      },
+      "ambientTint": {
+        "title": "Leuchten vom Cover",
+        "keywords": "leuchten farbe hintergrund cover effekte"
+      },
+      "backgroundGrain": {
+        "title": "Hintergrundkörnung",
+        "keywords": "körnung rauschen hintergrund textur effekte"
       },
       "seasonalDecor": {
         "title": "Festtagsdekoration",

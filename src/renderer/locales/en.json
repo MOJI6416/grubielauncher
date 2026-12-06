@@ -1932,6 +1932,8 @@
       "accent": "Accent color",
       "highContrast": "High contrast",
       "motion": "Animations",
+      "ambientTint": "Cover glow",
+      "backgroundGrain": "Background grain",
       "motionModes": {
         "system": "Follow system",
         "on": "On",
@@ -2134,6 +2136,14 @@
       "motion": {
         "title": "Animations",
         "keywords": "animation motion transitions effects reduce smooth follow system"
+      },
+      "ambientTint": {
+        "title": "Cover glow",
+        "keywords": "glow tint background cover color effects"
+      },
+      "backgroundGrain": {
+        "title": "Background grain",
+        "keywords": "grain noise background texture effects"
       },
       "seasonalDecor": {
         "title": "Holiday decorations",

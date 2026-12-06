@@ -66,7 +66,8 @@ describe("themeVariables", () => {
   it("switches semantic colours to darker shades on a light theme", () => {
     const vars = themeVariables(findTheme("light", []), VIOLET);
     expect(vars["--success"]).toBe("oklch(0.52 0.13 158)");
-    expect(vars).not.toHaveProperty("--grain-opacity");
+    expect(vars["--grain-opacity"]).toBe("0.025");
+    expect(vars["--lit-shadow-far"]).toBe("rgb(0 0 0 / 16%)");
   });
 
   it("brightens secondary text in high contrast mode", () => {

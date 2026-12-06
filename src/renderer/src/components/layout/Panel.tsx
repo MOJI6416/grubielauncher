@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import type { IconComponent } from "@/components/icons";
 import { Hint } from "@renderer/components/Hint";
 
 export function PanelTitle({
@@ -27,6 +28,7 @@ export function PanelTitle({
 
 export function Panel({
   title,
+  icon: Icon,
   action,
   className,
   headerClassName,
@@ -35,6 +37,7 @@ export function Panel({
   ...rest
 }: {
   title?: ReactNode;
+  icon?: IconComponent;
   action?: ReactNode;
   className?: string;
   headerClassName?: string;
@@ -45,7 +48,7 @@ export function Panel({
     <section
       {...rest}
       className={cn(
-        "flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-surface-2",
+        "surface-lit flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-surface-2",
         className,
       )}
     >
@@ -56,6 +59,9 @@ export function Panel({
             headerClassName,
           )}
         >
+          {Icon && (
+            <Icon className="size-4 shrink-0 text-muted-foreground" />
+          )}
           {title ? (
             <PanelTitle>{title}</PanelTitle>
           ) : (

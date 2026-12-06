@@ -199,6 +199,10 @@
   --sidebar-ring: var(--primary);
 
   --scrim: oklch(0 0 0 / 45%);
+  --lit-edge: oklch(1 0 0 / 6%);
+  --lit-shadow-near: oklch(0 0 0 / 35%);
+  --lit-shadow-far: oklch(0 0 0 / 55%);
+  --grain-opacity: 0.035;
   --row-hover: color-mix(in oklab, var(--foreground) 6%, transparent);
   --row-selected: var(--primary-soft);
 }
@@ -229,6 +233,68 @@
   box-shadow:
     inset 0 0 0 1px var(--float-edge),
     var(--float-shadow);
+}
+
+@utility surface-lit {
+  box-shadow:
+    inset 0 1px 0 0 var(--lit-edge),
+    0 1px 2px 0 var(--lit-shadow-near),
+    0 14px 28px -18px var(--lit-shadow-far);
+}
+
+.app-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@property --art-tint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+.ambient-tint {
+  pointer-events: none;
+  background:
+    radial-gradient(
+      70% 55% at 88% -12%,
+      color-mix(in oklab, var(--art-tint) 20%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      45% 40% at 0% 105%,
+      color-mix(in oklab, var(--art-tint) 9%, transparent),
+      transparent 70%
+    );
+  transition: --art-tint 700ms var(--ease-swift);
+}
+
+@keyframes launch-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+
+.launch-glow {
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--primary-veil), transparent);
+  animation: launch-breathe 3.2s ease-in-out infinite;
+}
+
+:root[data-motion="off"] .launch-glow {
+  animation: none;
+  opacity: 0.6;
 }
 
 :root[data-contrast="more"] {

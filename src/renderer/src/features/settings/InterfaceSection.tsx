@@ -251,6 +251,42 @@ export function InterfaceSection({
           />
         )}
 
+        {visible("ambientTint") && (
+          <SettingRow
+            entry="ambientTint"
+            htmlFor="settings-ambient-tint"
+            title={t("settings.interface.ambientTint")}
+            query={query}
+            changed={isChanged("ambientTint")}
+            onReset={() => reset("ambientTint")}
+            control={
+              <Switch
+                id="settings-ambient-tint"
+                checked={settings.ambientTint}
+                onCheckedChange={(value) => commit({ ambientTint: value })}
+              />
+            }
+          />
+        )}
+
+        {visible("backgroundGrain") && (
+          <SettingRow
+            entry="backgroundGrain"
+            htmlFor="settings-background-grain"
+            title={t("settings.interface.backgroundGrain")}
+            query={query}
+            changed={isChanged("backgroundGrain")}
+            onReset={() => reset("backgroundGrain")}
+            control={
+              <Switch
+                id="settings-background-grain"
+                checked={settings.backgroundGrain}
+                onCheckedChange={(value) => commit({ backgroundGrain: value })}
+              />
+            }
+          />
+        )}
+
         {visible("seasonalDecor") && (
           <SettingRow
             entry="seasonalDecor"

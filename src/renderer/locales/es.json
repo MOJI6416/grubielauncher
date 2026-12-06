@@ -1956,6 +1956,8 @@
       "accent": "Color de acento",
       "highContrast": "Alto contraste",
       "motion": "Animaciones",
+      "ambientTint": "Brillo de la portada",
+      "backgroundGrain": "Grano de fondo",
       "motionModes": {
         "system": "Como el sistema",
         "on": "Activadas",
@@ -2158,6 +2160,14 @@
       "motion": {
         "title": "Animaciones",
         "keywords": "animación movimiento transiciones efectos desactivar fluidez como sistema activadas desactivadas"
+      },
+      "ambientTint": {
+        "title": "Brillo de la portada",
+        "keywords": "brillo color fondo portada efectos"
+      },
+      "backgroundGrain": {
+        "title": "Grano de fondo",
+        "keywords": "grano ruido fondo textura efectos"
       },
       "seasonalDecor": {
         "title": "Decoración festiva",

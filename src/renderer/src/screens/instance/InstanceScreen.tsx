@@ -34,6 +34,8 @@ import { BlockedMods } from "@renderer/components/Modals/BlockedMods";
 import { CreateServer } from "@renderer/features/servers/CreateServer";
 import { ServerCreateEmpty } from "@renderer/features/servers/ServerCreateEmpty";
 import { isRunningAtom, pathsAtom, versionsAtom } from "@renderer/stores/atoms";
+import { launchProgressAtom } from "@renderer/features/launch/launchProgress";
+import { LaunchGlow } from "@renderer/features/launch/LaunchGlow";
 import { hasShaderLoader } from "@/shared/shaderLoaders";
 import { navigate } from "@renderer/navigation/navigate";
 import { getBlockingIds } from "@renderer/navigation/guards";
@@ -151,6 +153,7 @@ export function InstanceScreen({
   const currentRoute = useAtomValue(currentRouteAtom);
   const paths = useAtomValue(pathsAtom);
   const isLaunching = useAtomValue(isRunningAtom);
+  const launchProgress = useAtomValue(launchProgressAtom);
 
   const [isOpenExportModal, setIsOpenExportModal] = useState(false);
   const [isCropping, setIsCropping] = useState(false);
@@ -221,6 +224,8 @@ export function InstanceScreen({
 
   useInstancePanelPreload();
 
+  const launchingHere =
+    isLaunching && launchProgress?.versionName === version?.version.name;
   const contents = useInstanceContents(version?.versionPath);
   const modpackState = useModpackSource(version, isInternetOnline);
 
@@ -572,33 +577,35 @@ export function InstanceScreen({
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <Hint
-        content={
-          playBlockedReason ??
-          (isVersionRunning && !isLaunching
-            ? t("versions.playAnotherInstance")
-            : undefined)
-        }
-      >
-        <Button
-          type="button"
-          size="lg"
-          className="min-w-32"
-          disabled={
-            !account || isInstallActive || isLaunching || content.isApplying
+      <LaunchGlow active={launchingHere}>
+        <Hint
+          content={
+            playBlockedReason ??
+            (isVersionRunning && !isLaunching
+              ? t("versions.playAnotherInstance")
+              : undefined)
           }
-          onClick={editor.requestPlay}
         >
-          {isLaunching || content.isApplying ? (
-            <Loader2 className="animate-spin" />
-          ) : (
-            <Play />
-          )}
-          {isVersionRunning && !isLaunching
-            ? t("versions.playAnotherShort")
-            : t("nav.play")}
-        </Button>
-      </Hint>
+          <Button
+            type="button"
+            size="lg"
+            className="min-w-32"
+            disabled={
+              !account || isInstallActive || isLaunching || content.isApplying
+            }
+            onClick={editor.requestPlay}
+          >
+            {isLaunching || content.isApplying ? (
+              <Loader2 className="animate-spin" />
+            ) : (
+              <Play />
+            )}
+            {isVersionRunning && !isLaunching
+              ? t("versions.playAnotherShort")
+              : t("nav.play")}
+          </Button>
+        </Hint>
+      </LaunchGlow>
     </>
   );
 

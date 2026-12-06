@@ -1932,6 +1932,8 @@
       "accent": "Vurgu rengi",
       "highContrast": "Yüksek kontrast",
       "motion": "Animasyonlar",
+      "ambientTint": "Kapak parıltısı",
+      "backgroundGrain": "Arka plan greni",
       "motionModes": {
         "system": "Sistemdeki gibi",
         "on": "Açık",
@@ -2134,6 +2136,14 @@
       "motion": {
         "title": "Animasyonlar",
         "keywords": "animasyon hareket geçiş efekt kapat akıcılık sistemdeki gibi açık veya kapalı"
+      },
+      "ambientTint": {
+        "title": "Kapak parıltısı",
+        "keywords": "parıltı renk arka plan kapak efekt"
+      },
+      "backgroundGrain": {
+        "title": "Arka plan greni",
+        "keywords": "gren parazit arka plan doku efekt"
       },
       "seasonalDecor": {
         "title": "Bayram süslemeleri",

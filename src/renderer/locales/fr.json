@@ -1956,6 +1956,8 @@
       "accent": "Couleur d’accent",
       "highContrast": "Contraste élevé",
       "motion": "Animations",
+      "ambientTint": "Halo de la couverture",
+      "backgroundGrain": "Grain de fond",
       "motionModes": {
         "system": "Comme le système",
         "on": "Activées",
@@ -2158,6 +2160,14 @@
       "motion": {
         "title": "Animations",
         "keywords": "animation mouvement transitions effets désactiver fluidité comme système activées désactivées"
+      },
+      "ambientTint": {
+        "title": "Halo de la couverture",
+        "keywords": "halo couleur fond couverture effets"
+      },
+      "backgroundGrain": {
+        "title": "Grain de fond",
+        "keywords": "grain bruit fond texture effets"
       },
       "seasonalDecor": {
         "title": "Décorations de fête",

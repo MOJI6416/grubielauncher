@@ -35,7 +35,7 @@ export const UI_METRICS = {
 export const METRIC_NAMES = Object.keys(UI_METRICS);
 
 export const FORBIDDEN = new RegExp(
-  `${TOKEN_START}(?:surface-lit|spotlight|btn-sheen|hero-drift|launch-glow|stage-sweep|slide-drift|app-grain|ambient-tint|AmbientTint|ambientTint|backgroundGrain|grain-opacity|art-tint)${TOKEN_END}`,
+  `${TOKEN_START}(?:spotlight|btn-sheen|hero-drift|stage-sweep|slide-drift)${TOKEN_END}`,
   "g",
 );
 

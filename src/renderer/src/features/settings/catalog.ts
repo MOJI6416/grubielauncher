@@ -33,6 +33,8 @@ export type SettingsEntryId =
   | "gamepad"
   | "bigMode"
   | "motion"
+  | "ambientTint"
+  | "backgroundGrain"
   | "seasonalDecor"
   | "sidebarCollapsed"
   | "layoutPresets"
@@ -179,6 +181,8 @@ export const SETTINGS_ENTRIES: SettingsEntryDef[] = [
   { id: "uiScale", section: "appearance", keys: ["uiScale"] },
   { id: "highContrast", section: "appearance", keys: ["highContrast"] },
   { id: "motion", section: "appearance", keys: ["motion"] },
+  { id: "ambientTint", section: "appearance", keys: ["ambientTint"] },
+  { id: "backgroundGrain", section: "appearance", keys: ["backgroundGrain"] },
   { id: "seasonalDecor", section: "appearance", keys: ["seasonalDecor"] },
   { id: "sounds", section: "appearance", keys: ["sounds", "soundVolume"] },
   { id: "logFontSize", section: "appearance", keys: ["logFontSize"] },

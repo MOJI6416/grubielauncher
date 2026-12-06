@@ -1977,6 +1977,8 @@
       "accent": "Kolor akcentu",
       "highContrast": "Wysoki kontrast",
       "motion": "Animacje",
+      "ambientTint": "Poświata okładki",
+      "backgroundGrain": "Ziarno w tle",
       "motionModes": {
         "system": "Jak w systemie",
         "on": "Włączone",
@@ -2179,6 +2181,14 @@
       "motion": {
         "title": "Animacje",
         "keywords": "animacje ruch przejścia efekty wyłącz płynność systemie włączone wyłączone"
+      },
+      "ambientTint": {
+        "title": "Poświata okładki",
+        "keywords": "poświata kolor tło okładka efekty"
+      },
+      "backgroundGrain": {
+        "title": "Ziarno w tle",
+        "keywords": "ziarno szum tło tekstura efekty"
       },
       "seasonalDecor": {
         "title": "Świąteczne dekoracje",
