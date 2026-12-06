@@ -8,7 +8,7 @@ import {
   LifeBuoy,
   TriangleAlert,
   MessageSquareReply,
-  History,
+  Ticket,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -245,7 +245,7 @@ export function SupportSection({
 
       {visible("supportReport") && history.length > 0 && (
         <SettingsGroup
-          icon={History}
+          icon={Ticket}
           entry="supportReport"
           title={t("settings.supportSection.historyTitle")}
         >
