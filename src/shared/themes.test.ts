@@ -1,23 +1,64 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   BUILT_IN_THEMES,
   DEFAULT_THEME_ID,
+  LIGHT_SEMANTIC,
   contrastReport,
   findTheme,
+  fromOklab,
   isThemeReadable,
   mixHex,
+  mixOklab,
   normalizeTheme,
   normalizeThemesFile,
   textOn,
+  themePalette,
   themeVariables,
   titleBarColors,
+  toOklab,
   visibleAccent,
   zonePalette,
   zoneVariables,
   type ThemeDefinition,
 } from "./themes";
-import { contrastRatio } from "./accents";
+import { ACCENTS, ACCENT_IDS, contrastRatio } from "./accents";
 import { TITLEBAR_OVERLAY } from "./titlebar";
+
+const STYLESHEET = readFileSync(resolve(__dirname, "../renderer/src/assets/main.css"), "utf8");
+
+function oklchHex(value: string): string {
+  const match = /oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)/.exec(value);
+  if (!match) return value;
+  const [lightness, chroma, hue] = match.slice(1).map(Number);
+  const angle = (hue * Math.PI) / 180;
+  return fromOklab([lightness, chroma * Math.cos(angle), chroma * Math.sin(angle)]);
+}
+
+function cssBlock(opening: number): Record<string, string> {
+  const body = STYLESHEET.slice(opening, STYLESHEET.indexOf("}", opening));
+  return Object.fromEntries(
+    [...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, oklchHex(value.trim())]),
+  );
+}
+
+function stylesheetTokens(highContrast: boolean): Record<string, string> {
+  const base = cssBlock(STYLESHEET.lastIndexOf("{", STYLESHEET.indexOf("--radius: 0.5rem;")));
+  const more = cssBlock(STYLESHEET.indexOf('[data-contrast="more"] {'));
+  return highContrast ? { ...base, ...more } : base;
+}
+
+function oklabGap(a: string, b: string): number {
+  const [x, y] = [toOklab(a), toOklab(b)];
+  return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+}
+
+function minGap(colors: string[]): number {
+  let gap = Infinity;
+  colors.forEach((a, i) => colors.slice(i + 1).forEach((b) => (gap = Math.min(gap, oklabGap(a, b)))));
+  return gap;
+}
 
 const VIOLET = "#7c5cff";
 
@@ -95,12 +136,26 @@ describe("visibleAccent", () => {
 });
 
 describe("contrastReport", () => {
-  it("passes every built-in theme with every accent", () => {
+  it("passes every built-in theme with every accent in both contrast modes, 3.1 surfaces included", () => {
     for (const theme of BUILT_IN_THEMES) {
-      for (const accent of [VIOLET, "#3d6eff", "#22b8cf", "#d13d8a", "#e4e4e7"]) {
-        expect(isThemeReadable(theme, accent), `${theme.id} ${accent}`).toBe(true);
+      for (const id of ACCENT_IDS) {
+        for (const highContrast of [false, true]) {
+          const report = contrastReport(theme, ACCENTS[id].primary, { highContrast, surfaces: true });
+          const weak = report.filter(
+            (check) => check.level === "fail" || (check.level === "warn" && check.id !== "faint" && check.id !== "selectedFaint" && check.id !== "raisedFaint" && check.id !== "accentText"),
+          );
+          expect(weak, `${theme.id} ${id}${highContrast ? " more" : ""}`).toEqual([]);
+          expect(report.map((check) => check.id)).toEqual(
+            expect.arrayContaining(["selected", "raised", "tooltip", "info", "infoRaised"]),
+          );
+        }
       }
     }
+  });
+
+  it("keeps the editor's own checks unchanged unless 3.1 surfaces are asked for", () => {
+    const ids = contrastReport(custom(), VIOLET).map((check) => check.id);
+    expect(ids).toEqual(["text", "background", "muted", "faint", "accent", "accentText"]);
   });
 
   it("fails text that blends into the panels", () => {
@@ -110,6 +165,73 @@ describe("contrastReport", () => {
     const report = contrastReport(unreadable, VIOLET);
     expect(report.find((check) => check.id === "text")?.level).toBe("fail");
     expect(isThemeReadable(unreadable, VIOLET)).toBe(false);
+  });
+});
+
+describe("built-in theme tokens", () => {
+  const TONES = ["--info", "--warning", "--success", "--destructive"];
+  const CHARTS = ["--chart-2", "--chart-3", "--chart-4", "--chart-5"];
+  const loaders = (tokens: Record<string, string>) =>
+    Object.keys(tokens).filter((name) => name.startsWith("--loader-"));
+
+  it("reads in the stylesheet's Grubie with every accent in both contrast modes", () => {
+    for (const highContrast of [false, true]) {
+      const css = stylesheetTokens(highContrast);
+      const surface = css["--surface-2"];
+      const raised = css["--surface-3"];
+      const glass = mixHex(surface, raised, 0.8);
+      for (const id of ACCENT_IDS) {
+        const primary = ACCENTS[id].primary;
+        const selected = mixOklab(surface, primary, ACCENTS[id].soft / 100);
+        const where = `grubie ${id}${highContrast ? " more" : ""}`;
+        expect(contrastRatio(primary, surface), where).toBeGreaterThanOrEqual(3);
+        for (const [name, layer] of [["surface-2", surface], ["surface-3", raised], ["selected", selected], ["glass", glass]]) {
+          expect(contrastRatio(css["--foreground"], layer), `${where} text/${name}`).toBeGreaterThanOrEqual(7);
+          expect(contrastRatio(css["--muted-foreground"], layer), `${where} muted/${name}`).toBeGreaterThanOrEqual(4.5);
+          expect(contrastRatio(css["--faint"], layer), `${where} faint/${name}`).toBeGreaterThanOrEqual(3);
+        }
+      }
+      for (const name of [...TONES, ...CHARTS, ...loaders(css)]) {
+        expect(contrastRatio(css[name], raised), `grubie ${name}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it("gives the light themes darker meanings, charts and loaders that read on white", () => {
+    const light = findTheme("light", []);
+    const palette = themePalette(light, VIOLET);
+    const tokens = Object.fromEntries(
+      Object.entries(LIGHT_SEMANTIC).map(([name, value]) => [name, oklchHex(value)]),
+    );
+    for (const name of TONES) {
+      expect(contrastRatio(tokens[name], palette.surface2), name).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(tokens[name], palette.surface3), name).toBeGreaterThanOrEqual(4);
+    }
+    for (const name of [...CHARTS, ...loaders(tokens)]) {
+      expect(contrastRatio(tokens[name], palette.surface3), name).toBeGreaterThanOrEqual(3);
+    }
+    expect(themeVariables(light, VIOLET)["--chart-4"]).toBe(LIGHT_SEMANTIC["--chart-4"]);
+  });
+
+  it("keeps loader and chart colours apart from each other", () => {
+    const dark = stylesheetTokens(false);
+    const light = Object.fromEntries(
+      Object.entries(LIGHT_SEMANTIC).map(([name, value]) => [name, oklchHex(value)]),
+    );
+    for (const [mode, tokens] of [["dark", dark], ["light", light]] as const) {
+      expect(minGap(loaders(tokens).map((name) => tokens[name])), `${mode} loaders`).toBeGreaterThanOrEqual(0.05);
+      expect(minGap(CHARTS.map((name) => tokens[name])), `${mode} charts`).toBeGreaterThanOrEqual(0.1);
+    }
+  });
+
+  it("keeps the accent fill visible on every built-in theme", () => {
+    for (const theme of BUILT_IN_THEMES) {
+      for (const id of ACCENT_IDS) {
+        const primary = visibleAccent(ACCENTS[id].primary, theme.colors, theme.mode);
+        expect(contrastRatio(primary, theme.colors.surface), `${theme.id} ${id}`).toBeGreaterThanOrEqual(3);
+        expect(contrastRatio(textOn(primary), primary), `${theme.id} ${id}`).toBeGreaterThanOrEqual(4);
+      }
+    }
   });
 });
 

@@ -25,13 +25,19 @@ describe("accent palette", () => {
     }
   });
 
-  it("drives the ring and the first chart colour from the accent", () => {
+  it("drives the ring, the first chart colour and the selection tint from the accent", () => {
     expect(accentVariables("cyan")).toEqual({
       "--primary": "#22b8cf",
       "--ring": "#22b8cf",
       "--primary-foreground": "#111316",
       "--chart-1": "#22b8cf",
+      "--primary-soft": "color-mix(in oklab, var(--primary) 22%, var(--surface-2))",
+      "--primary-soft-raised": "color-mix(in oklab, var(--primary) 22%, var(--surface-3))",
     });
+  });
+
+  it("tints the selection less with the neutral accent so secondary text stays readable", () => {
+    expect(accentVariables("graphite")["--primary-soft"]).toContain(" 12%,");
   });
 
   it("recognises only the shipped accents", () => {
