@@ -239,7 +239,7 @@ export function WorldDetail({
               </Hint>
               <Hint content={t("common.cancel")}>
                 <Button
-                  variant="ghost"
+                  variant="outline"
                   size="icon-sm"
                   aria-label={t("common.cancel")}
                   onClick={() => setEditValue(null)}

@@ -330,8 +330,8 @@ export function LogViewer({
         <Hint content={t("logs.onlyMatches")}>
           <Button
             size="icon-sm"
-            variant={onlyMatches ? "secondary" : "ghost"}
-            className="size-8 shrink-0"
+            variant="outline"
+            className={cn("size-8 shrink-0", onlyMatches && "bg-row-selected")}
             aria-pressed={onlyMatches}
             aria-label={t("logs.onlyMatches")}
             onClick={() => setOnlyMatches((value) => !value)}
@@ -343,8 +343,8 @@ export function LogViewer({
         <Hint content={t("logs.wrap")}>
           <Button
             size="icon-sm"
-            variant={wrap ? "secondary" : "ghost"}
-            className="size-8 shrink-0"
+            variant="outline"
+            className={cn("size-8 shrink-0", wrap && "bg-row-selected")}
             aria-pressed={wrap}
             aria-label={t("logs.wrap")}
             onClick={() => setWrap((value) => !value)}
@@ -357,8 +357,8 @@ export function LogViewer({
           <Hint content={t("logs.follow")}>
             <Button
               size="icon-sm"
-              variant={follow ? "secondary" : "ghost"}
-              className="size-8 shrink-0"
+              variant="outline"
+              className={cn("size-8 shrink-0", follow && "bg-row-selected")}
               aria-pressed={follow}
               aria-label={t("logs.follow")}
               onClick={() => onFollowChange(!follow)}

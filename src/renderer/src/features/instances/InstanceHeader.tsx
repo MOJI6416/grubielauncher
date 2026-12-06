@@ -155,7 +155,7 @@ function RenameField({
         <Button
           type="button"
           size={compact ? "icon" : "icon-lg"}
-          variant="ghost"
+          variant="outline"
           aria-label={t("common.cancel")}
           disabled={rename.busy}
           onClick={rename.onCancel}
