@@ -43,7 +43,11 @@ import {
 import { formatCompactNumber } from "@renderer/utilities/numbers";
 import { ContentEntry } from "./entries";
 import { ProjectIcon } from "./ProjectIcon";
-import { displayTitle, installedVersionLabel } from "./titles";
+import {
+  displayTitle,
+  installedVersionLabel,
+  versionChange,
+} from "./titles";
 import {
   type ContentAction,
   type ContentActionSections,
@@ -109,6 +113,7 @@ export const ContentRow = memo(function ContentRow({
   canEdit,
   canToggle,
   fileMissing,
+  isInstalling = false,
   hasUpdate,
   latestVersion,
   isUnavailable,
@@ -140,6 +145,7 @@ export const ContentRow = memo(function ContentRow({
   canEdit: boolean;
   canToggle: boolean;
   fileMissing: boolean;
+  isInstalling?: boolean;
   hasUpdate: boolean;
   latestVersion?: string;
   isUnavailable: boolean;
@@ -173,21 +179,29 @@ export const ContentRow = memo(function ContentRow({
   const isOff = isLibrary && !isEnabled && !entry.pendingRemoved;
   const sections = menuOpen || contextOpen ? actions.menuFor(entry) : [];
 
+  const isDownloading = isLibrary && fileMissing && isInstalling;
   const subline = entry.pendingRemoved
     ? t("modManager.deleted")
-    : isLibrary && fileMissing
-      ? t("modManager.notDownloaded")
-      : isOff
-        ? t("modManager.disabledState")
-        : entry.description || entry.fileName;
+    : isDownloading
+      ? t("modManager.installing")
+      : isLibrary && fileMissing
+        ? t("modManager.notDownloaded")
+        : isOff
+          ? t("modManager.disabledState")
+          : entry.description || entry.fileName;
 
+  const change =
+    latestVersion && installed
+      ? versionChange(installed, latestVersion, gameVersion)
+      : null;
   const updateLabel = latestVersion
     ? t("modManager.updateTo", { version: latestVersion })
     : t("common.update");
-  const updateHint =
-    versionLabel && latestVersion
-      ? `${versionLabel} → ${latestVersion}`
-      : updateLabel;
+  const updateChip = change
+    ? change.from
+      ? `${change.from} → ${change.to}`
+      : change.to
+    : t("common.update");
 
   return (
     <ContextMenu onOpenChange={setContextOpen}>
@@ -292,13 +306,19 @@ export const ContentRow = memo(function ContentRow({
             <Hint content={subline} variant="text" truncatedOnly>
               <span
                 className={cn(
-                  "min-w-0 truncate text-xs",
-                  isLibrary && fileMissing && !entry.pendingRemoved
+                  "flex min-w-0 items-center gap-1 text-xs",
+                  isLibrary &&
+                    fileMissing &&
+                    !isDownloading &&
+                    !entry.pendingRemoved
                     ? "text-warning"
                     : "text-muted-foreground",
                 )}
               >
-                {subline}
+                {isDownloading && (
+                  <Loader2 className="size-3 shrink-0 animate-spin" />
+                )}
+                <span className="min-w-0 truncate">{subline}</span>
               </span>
             </Hint>
           </div>
@@ -414,19 +434,17 @@ export const ContentRow = memo(function ContentRow({
             ) : isLibrary ? (
               <>
                 {hasUpdate && canEdit && (
-                  <Hint content={lockedHint ?? updateHint}>
+                  <Hint content={lockedHint ?? updateLabel}>
                     <Button
                       size="xs"
                       variant="ghost"
-                      className="text-success hover:bg-success/15 hover:text-success"
+                      className="text-success tabular-nums hover:bg-success/15 hover:text-success"
                       disabled={isBusy || locked}
                       aria-label={updateLabel}
                       onClick={() => actions.onUpdate(entry)}
                     >
                       <CircleArrowUp />
-                      <span className="max-w-20 truncate">
-                        {latestVersion ?? t("common.update")}
-                      </span>
+                      <span className="max-w-36 truncate">{updateChip}</span>
                     </Button>
                   </Hint>
                 )}

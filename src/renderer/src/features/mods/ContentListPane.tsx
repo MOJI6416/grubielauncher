@@ -156,6 +156,7 @@ export interface ContentListPaneProps {
   installProject: (entry: ContentEntry, explicit?: ModVersion) => Promise<void>;
   instancePath: string | undefined;
   isBusy: boolean;
+  isInstalling: boolean;
   lockedHint?: string;
   detailLockedHint?: string;
   isEmptyLibrary: boolean;
@@ -251,6 +252,7 @@ export function ContentListPane({
   installProject,
   instancePath,
   isBusy,
+  isInstalling,
   lockedHint,
   detailLockedHint,
   isEmptyLibrary,
@@ -483,6 +485,7 @@ export function ContentListPane({
                       fileMissing={
                         fileStates.ready && !fileStates.present.has(entry.key)
                       }
+                      isInstalling={isInstalling}
                       hasUpdate={updateCheck.updatable.has(entry.key)}
                       latestVersion={
                         updateCheck.updatable.has(entry.key) && latest
@@ -656,7 +659,7 @@ export function ContentListPane({
                 <DropdownMenuTrigger asChild>
                   <Button
                     size="icon-xs"
-                    variant="ghost"
+                    variant="outline"
                     className="shrink-0"
                     aria-label={t("common.more")}
                   >
