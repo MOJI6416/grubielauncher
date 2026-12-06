@@ -11,6 +11,7 @@ import {
   renameGroup,
   renameInstanceKey,
   reorderGroups,
+  setDockHidden,
   setInstancePinned,
   toggleGroup,
   toggleUngrouped,
@@ -211,21 +212,34 @@ describe("dock pins and hidden instances", () => {
       .not.toHaveProperty("pinned");
   });
 
+  it("never keeps an instance pinned and hidden at once", () => {
+    const hidden = setDockHidden(
+      setInstancePinned(EMPTY_INSTANCES_FILE, "a", true),
+      "a",
+      true,
+    );
+    expect(hidden.pinned).toBeUndefined();
+    expect(hidden.dockHidden).toEqual(["a"]);
+    expect(setInstancePinned(hidden, "a", true).dockHidden).toBeUndefined();
+  });
+
   it("follows renames and forgets deleted instances", () => {
-    const file = fileWith({ pinned: ["old", "x"] });
+    const file = fileWith({ pinned: ["old", "x"], dockHidden: ["old"] });
     const renamed = renameInstanceKey(file, "old", "new");
     expect(renamed.pinned).toEqual(["new", "x"]);
+    expect(renamed.dockHidden).toEqual(["new"]);
 
     const forgotten = forgetInstanceKey(renamed, "new");
     expect(forgotten.pinned).toEqual(["x"]);
+    expect(forgotten.dockHidden).toBeUndefined();
   });
 
-  it("drops junk and the removed sidebar list while reading the file", () => {
+  it("drops junk while reading the file", () => {
     const file = normalizeInstancesFile({
       pinned: ["a", 3, "a", ""],
-      dockHidden: ["b"],
+      dockHidden: "b",
     });
     expect(file.pinned).toEqual(["a"]);
-    expect(file).not.toHaveProperty("dockHidden");
+    expect(file.dockHidden).toBeUndefined();
   });
 });

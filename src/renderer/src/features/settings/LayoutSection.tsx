@@ -1,11 +1,14 @@
+import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
   Blocks,
   BookUser,
   Camera,
+  LayoutDashboard,
   LayoutTemplate,
   Lock,
   Newspaper,
+  PanelLeftOpen,
   Play,
   Settings as LSettings,
   Shirt,
@@ -22,13 +25,16 @@ import {
 } from "@/components/ui/select";
 import {
   DEFAULT_INTERFACE_LAYOUT,
+  DOCK_LIMITS,
   type InterfaceLayout,
   type TSettings,
 } from "@/types/Settings";
 import { Hint } from "@renderer/components/Hint";
+import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import {
   DEFAULT_TAB_CHOICES,
   HIDEABLE_TABS,
+  HOME_BLOCKS,
   OVERVIEW_CARDS,
   SIDEBAR_SECTIONS,
   isNavFixed,
@@ -38,9 +44,11 @@ import {
   type NavSlot,
 } from "@renderer/features/layout/layout";
 import {
+  dockHiddenAtom,
   resetLayout,
   resetLayoutPart,
   setSlotVisible,
+  showWholeDock,
   startLayoutEditing,
   updateLayout,
   useLayout,
@@ -153,17 +161,25 @@ export function LayoutSection({
 }) {
   const { t } = useTranslation();
   const layout = useLayout();
+  const dockHidden = useAtomValue(dockHiddenAtom);
   const isHeroHidden = isSlotHidden(layout, slotId.home("hero"));
+  const dockSlot = slotId.section("dock");
+  const isDockHidden = isSlotHidden(layout, dockSlot);
+  const dockTitle = t("shell.nav.instances");
 
-  const slots = (ids: { id: string; label: string }[]) => (
+  const slots = (
+    ids: { id: string; label: string; disabled?: boolean }[],
+  ) => (
     <div className="mt-2.5 grid grid-cols-3 gap-1.5">
-      {ids.map(({ id, label }) => {
+      {ids.map(({ id, label, disabled }) => {
         const hidden = isSlotHidden(layout, id);
         return (
           <SlotItem
             key={id}
             label={label}
             hidden={hidden}
+            disabled={disabled}
+            disabledReason={t("layout.home.needsHero")}
             onToggle={() => setSlotVisible(id, label, hidden)}
           />
         );
@@ -173,7 +189,10 @@ export function LayoutSection({
 
   return (
     <div className="flex flex-col gap-4">
-      <SettingsGroup title={t("settings.sections.layout")}>
+      <SettingsGroup
+        title={t("settings.sections.layout")}
+        icon={LayoutTemplate}
+      >
         {visible("layoutPresets") && (
           <SettingRow
             entry="layoutPresets"
@@ -225,33 +244,27 @@ export function LayoutSection({
         {visible("layoutHome") && (
           <SettingRow
             entry="layoutHome"
-            htmlFor="settings-layoutHome"
-            title={t("layout.home.hero")}
+            title={t("layout.home.rowTitle")}
             query={query}
-            changed={isHeroHidden}
+            changed={hasPrefix(layout, "home.")}
             onReset={() =>
-              resetLayoutPart(t("layout.home.hero"), (current) =>
+              resetLayoutPart(t("layout.home.rowTitle"), (current) =>
                 clearPrefix(current, "home."),
               )
             }
-            control={
-              <Switch
-                id="settings-layoutHome"
-                checked={!isHeroHidden}
-                onCheckedChange={() =>
-                  setSlotVisible(
-                    slotId.home("hero"),
-                    t("layout.home.hero"),
-                    isHeroHidden,
-                  )
-                }
-              />
-            }
-          />
+          >
+            {slots(
+              HOME_BLOCKS.map((block) => ({
+                id: slotId.home(block),
+                label: t(`layout.home.${block}`),
+                disabled: block !== "hero" && isHeroHidden,
+              })),
+            )}
+          </SettingRow>
         )}
       </SettingsGroup>
 
-      <SettingsGroup title={t("layout.groups.sidebar")}>
+      <SettingsGroup title={t("layout.groups.sidebar")} icon={PanelLeftOpen}>
         {visible("layoutSidebar") && (
           <SettingRow
             entry="layoutSidebar"
@@ -269,17 +282,90 @@ export function LayoutSection({
           >
             <NavOrderList layout={layout} />
             {slots(
-              SIDEBAR_SECTIONS.map((section) => ({
-                id: slotId.section(section),
-                label: t(`layout.sidebar.${section}`),
-              })),
+              SIDEBAR_SECTIONS.filter((section) => section !== "dock").map(
+                (section) => ({
+                  id: slotId.section(section),
+                  label: t(`layout.sidebar.${section}`),
+                }),
+              ),
+            )}
+          </SettingRow>
+        )}
+
+        {visible("layoutDock") && (
+          <SettingRow
+            entry="layoutDock"
+            htmlFor="settings-layoutDock"
+            title={t("layout.dock.hide")}
+            query={query}
+            changed={isDockHidden}
+            onReset={() => setSlotVisible(dockSlot, dockTitle, true)}
+            control={
+              <Switch
+                id="settings-layoutDock"
+                checked={isDockHidden}
+                onCheckedChange={(hide) =>
+                  setSlotVisible(dockSlot, dockTitle, !hide)
+                }
+              />
+            }
+          />
+        )}
+
+        {visible("layoutDockLimit") && (
+          <SettingRow
+            entry="layoutDockLimit"
+            title={t("layout.dock.title")}
+            query={query}
+            disabled={isDockHidden}
+            changed={
+              layout.dockLimit !== DEFAULT_INTERFACE_LAYOUT.dockLimit ||
+              dockHidden.length > 0
+            }
+            onReset={() => {
+              resetLayoutPart(t("layout.dock.title"), (current) => ({
+                ...current,
+                dockLimit: DEFAULT_INTERFACE_LAYOUT.dockLimit,
+              }));
+              showWholeDock();
+            }}
+            control={
+              <SegmentedControl<string>
+                ariaLabel={t("layout.dock.title")}
+                disabled={isDockHidden}
+                value={String(layout.dockLimit)}
+                onChange={(value) =>
+                  updateLayout((current) => ({
+                    ...current,
+                    dockLimit: Number(value),
+                  }))
+                }
+                options={DOCK_LIMITS.map((limit) => ({
+                  value: String(limit),
+                  label: limit === 0 ? t("layout.dock.all") : String(limit),
+                }))}
+              />
+            }
+          >
+            {dockHidden.length > 0 && !isDockHidden && (
+              <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+                <span>
+                  {t("layout.dock.hiddenCount", { count: dockHidden.length })}
+                </span>
+                <Button variant="ghost" size="xs" onClick={showWholeDock}>
+                  {t("layout.dock.showAll")}
+                </Button>
+              </div>
             )}
           </SettingRow>
         )}
       </SettingsGroup>
 
 
-      <SettingsGroup title={t("layout.groups.instance")}>
+      <SettingsGroup
+        title={t("layout.groups.instance")}
+        icon={LayoutDashboard}
+      >
         {visible("layoutInstanceTab") && (
           <SettingRow
             entry="layoutInstanceTab"

@@ -2190,8 +2190,8 @@
         "keywords": "barra lateral menu itens ordem ocultar pessoas notícias instâncias reordenar"
       },
       "layoutHome": {
-        "title": "Cartão da instância",
-        "keywords": "início jogar cartão hero ocultar acima lista instâncias"
+        "title": "Blocos da tela “Jogar”",
+        "keywords": "início jogar cartão hero ocultar acima lista instâncias estatísticas continuar mundos servidores"
       },
       "layoutInstanceTab": {
         "title": "Aba ao abrir",
@@ -2296,6 +2296,14 @@
       "bigMode": {
         "title": "Modo grande",
         "keywords": "modo grande tv televisão steam deck big picture tela cheia sofá blocos grandes instâncias para"
+      },
+      "layoutDock": {
+        "title": "Ocultar a lista de instâncias",
+        "keywords": "instâncias lista barra lateral ocultar dock fixadas"
+      },
+      "layoutDockLimit": {
+        "title": "Instâncias na lista",
+        "keywords": "instâncias barra lateral quantas limite ocultas mostrar"
       }
     },
     "voicePttCaptureTimeout": "Nenhuma tecla foi pressionada — o atalho não mudou.",
@@ -6020,9 +6028,9 @@
     "hiddenByFilter_one": "{{count}} oculta",
     "hiddenByFilter_many": "{{count}} ocultas",
     "hiddenByFilter_other": "{{count}} ocultas",
-    "continueTo": "Continuar “{{name}}”",
     "played": "jogado {{when}}",
-    "newMenu": "Outras formas"
+    "newMenu": "Outras formas",
+    "settings": "Configurações da instância"
   },
   "logs": {
     "searchPlaceholder": "Buscar no log",
@@ -6886,7 +6894,11 @@
       "now": "Agora"
     },
     "home": {
-      "hero": "Cartão da instância"
+      "hero": "Cartão da instância",
+      "rowTitle": "Blocos da tela “Jogar”",
+      "stats": "Estatísticas",
+      "continue": "“Continuar”",
+      "needsHero": "Mostre primeiro o cartão da instância"
     },
     "instance": {
       "defaultTab": "Aba ao abrir",
@@ -6922,7 +6934,16 @@
     "restore": "Restaurar",
     "reorder": "Mover “{{name}}”: arraste ou pressione ↑ ↓",
     "cancelHint": "Desfazer alterações · Esc",
-    "resetPart": "Redefinido: “{{name}}”"
+    "resetPart": "Redefinido: “{{name}}”",
+    "dock": {
+      "hide": "Ocultar a lista de instâncias",
+      "title": "Instâncias na lista",
+      "all": "Todas",
+      "hiddenCount": "Ocultas da lista: {{count}}",
+      "showAll": "Mostrar todas",
+      "shownAll": "Todas as instâncias voltaram à lista"
+    },
+    "dockMore": "Mais {{count}}"
   },
   "theme": {
     "title": "Tema da interface",

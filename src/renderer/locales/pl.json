@@ -2211,8 +2211,8 @@
         "keywords": "panel boczny menu elementy kolejność ukryj ludzie aktualności instancje zmień elementów"
       },
       "layoutHome": {
-        "title": "Karta instancji",
-        "keywords": "strona główna graj karta hero ukryj listą"
+        "title": "Bloki ekranu „Graj”",
+        "keywords": "strona główna graj karta hero ukryj listą statystyki kontynuuj światy serwery"
       },
       "layoutInstanceTab": {
         "title": "Karta przy otwarciu",
@@ -2317,6 +2317,14 @@
       "bigMode": {
         "title": "Tryb duży",
         "keywords": "tryb duży telewizor tv steam deck big picture pełny ekran kanapa duże kafelki instancji decka"
+      },
+      "layoutDock": {
+        "title": "Ukrywaj listę instancji",
+        "keywords": "instancje lista panel boczny ukryj dok przypięte"
+      },
+      "layoutDockLimit": {
+        "title": "Instancje na liście",
+        "keywords": "instancje panel boczny ile limit liczba ukryte pokaż"
       }
     },
     "voicePttCaptureTimeout": "Nie naciśnięto żadnego klawisza — skrót się nie zmienił.",
@@ -6083,9 +6091,9 @@
     "hiddenByFilter_few": "{{count}} ukryte",
     "hiddenByFilter_many": "{{count}} ukrytych",
     "hiddenByFilter_other": "{{count}} ukrytej",
-    "continueTo": "Kontynuuj „{{name}}”",
     "played": "grano {{when}}",
-    "newMenu": "Inne sposoby"
+    "newMenu": "Inne sposoby",
+    "settings": "Ustawienia instancji"
   },
   "logs": {
     "searchPlaceholder": "Szukaj w logu",
@@ -6955,7 +6963,11 @@
       "now": "Teraz"
     },
     "home": {
-      "hero": "Karta instancji"
+      "hero": "Karta instancji",
+      "rowTitle": "Bloki ekranu „Graj”",
+      "stats": "Statystyki",
+      "continue": "„Kontynuuj”",
+      "needsHero": "Najpierw pokaż kartę instancji"
     },
     "instance": {
       "defaultTab": "Karta przy otwarciu",
@@ -6991,7 +7003,16 @@
     "restore": "Przywróć",
     "reorder": "Przenieś „{{name}}”: przeciągnij lub naciśnij ↑ ↓",
     "cancelHint": "Cofnij zmiany · Esc",
-    "resetPart": "Zresetowano: „{{name}}”"
+    "resetPart": "Zresetowano: „{{name}}”",
+    "dock": {
+      "hide": "Ukrywaj listę instancji",
+      "title": "Instancje na liście",
+      "all": "Wszystkie",
+      "hiddenCount": "Ukryte z listy: {{count}}",
+      "showAll": "Pokaż wszystkie",
+      "shownAll": "Wszystkie instancje wróciły na listę"
+    },
+    "dockMore": "Jeszcze {{count}}"
   },
   "theme": {
     "title": "Motyw interfejsu",

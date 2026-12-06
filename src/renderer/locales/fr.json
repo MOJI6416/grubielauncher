@@ -2190,8 +2190,8 @@
         "keywords": "barre latérale menu éléments ordre masquer personnes actualités instances réordonner"
       },
       "layoutHome": {
-        "title": "Carte d’instance",
-        "keywords": "accueil jouer carte hero masquer au-dessus liste instances"
+        "title": "Blocs de « Jouer »",
+        "keywords": "accueil jouer carte hero masquer au-dessus liste instances statistiques reprendre mondes serveurs"
       },
       "layoutInstanceTab": {
         "title": "Onglet à l’ouverture",
@@ -2296,6 +2296,14 @@
       "bigMode": {
         "title": "Mode grand écran",
         "keywords": "mode grand écran télé tv steam deck big picture plein écran canapé grandes tuiles d’instances pour"
+      },
+      "layoutDock": {
+        "title": "Masquer la liste des instances",
+        "keywords": "instances liste barre latérale masquer dock épinglées"
+      },
+      "layoutDockLimit": {
+        "title": "Instances dans la liste",
+        "keywords": "instances barre latérale combien limite masquées afficher"
       }
     },
     "voicePttCaptureTimeout": "Aucune touche n’a été pressée — le raccourci reste inchangé.",
@@ -6024,9 +6032,9 @@
     "hiddenByFilter_one": "{{count}} masquée",
     "hiddenByFilter_many": "{{count}} masquées",
     "hiddenByFilter_other": "{{count}} masquées",
-    "continueTo": "Reprendre « {{name}} »",
     "played": "joué {{when}}",
-    "newMenu": "Autres façons"
+    "newMenu": "Autres façons",
+    "settings": "Paramètres de l’instance"
   },
   "logs": {
     "searchPlaceholder": "Rechercher dans le journal",
@@ -6890,7 +6898,11 @@
       "now": "En cours"
     },
     "home": {
-      "hero": "Carte d’instance"
+      "hero": "Carte d’instance",
+      "rowTitle": "Blocs de « Jouer »",
+      "stats": "Statistiques",
+      "continue": "« Reprendre »",
+      "needsHero": "Affichez d’abord la carte d’instance"
     },
     "instance": {
       "defaultTab": "Onglet à l’ouverture",
@@ -6926,7 +6938,16 @@
     "restore": "Rétablir",
     "reorder": "Déplacer « {{name}} » : faites-le glisser ou appuyez sur ↑ ↓",
     "cancelHint": "Annuler les changements · Échap",
-    "resetPart": "Réinitialisé : « {{name}} »"
+    "resetPart": "Réinitialisé : « {{name}} »",
+    "dock": {
+      "hide": "Masquer la liste des instances",
+      "title": "Instances dans la liste",
+      "all": "Toutes",
+      "hiddenCount": "Masquées de la liste : {{count}}",
+      "showAll": "Tout afficher",
+      "shownAll": "Toutes les instances sont de retour dans la liste"
+    },
+    "dockMore": "{{count}} de plus"
   },
   "theme": {
     "title": "Thème de l’interface",

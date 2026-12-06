@@ -50,12 +50,14 @@ import {
   routeBlockedKey,
 } from "@renderer/navigation/access";
 import { Route } from "@renderer/navigation/routes";
+import type { RunGameParams } from "@renderer/features/launch/types";
 import {
   LazyAgentScreen,
   LazyInstanceScreen,
   LazySettingsScreen,
 } from "@renderer/screens/lazyScreens";
 import { preloadProfileScreen } from "@renderer/screens/profile/ProfileScreen";
+import { InstanceDock } from "./InstanceDock";
 import { NowBlock } from "./NowBlock";
 import { VoicePanel } from "./VoicePanel";
 import { useSlidingIndicator } from "@renderer/utilities/useSlidingIndicator";
@@ -207,7 +209,6 @@ function NavRow({
     </button>
   );
 
-
   return (
     <ContextMenu>
       <Hint
@@ -237,7 +238,11 @@ function isRoute(route: Route, name: Route["name"]): boolean {
   return route.name === name;
 }
 
-export function Sidebar() {
+export function Sidebar({
+  runGame,
+}: {
+  runGame: (params: RunGameParams) => Promise<void>;
+}) {
   const selectedAccount = useAtomValue(accountAtom);
   const isInternetOnline = useAtomValue(internetAtom);
   const isBackendOnline = useAtomValue(networkAtom);
@@ -258,6 +263,7 @@ export function Sidebar() {
   const layout = useLayout();
   const editing = useLayoutEditing();
   const isNowVisible = !isSlotHidden(layout, slotId.section("now"));
+  const isDockVisible = !isSlotHidden(layout, slotId.section("dock"));
   const navSlots = editing ? orderedNav(layout) : visibleNav(layout);
   const navDragProps = useNavDrag();
 
@@ -444,6 +450,8 @@ export function Sidebar() {
               />
             ))}
           </div>
+
+          {(editing || isDockVisible) && <InstanceDock runGame={runGame} />}
 
           {(editing || isNowVisible) && <NowBlock />}
         </div>

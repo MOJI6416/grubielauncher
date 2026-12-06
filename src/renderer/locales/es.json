@@ -2190,8 +2190,8 @@
         "keywords": "barra lateral menú elementos orden ocultar personas noticias instancias reordenar"
       },
       "layoutHome": {
-        "title": "Tarjeta de instancia",
-        "keywords": "inicio jugar tarjeta hero ocultar sobre lista instancias"
+        "title": "Bloques de «Jugar»",
+        "keywords": "inicio jugar tarjeta hero ocultar sobre lista instancias estadísticas continuar mundos servidores"
       },
       "layoutInstanceTab": {
         "title": "Pestaña al abrir",
@@ -2296,6 +2296,14 @@
       "bigMode": {
         "title": "Modo grande",
         "keywords": "modo grande televisor tv steam deck big picture pantalla completa sofá mosaicos grandes instancias para"
+      },
+      "layoutDock": {
+        "title": "Ocultar la lista de instancias",
+        "keywords": "instancias lista barra lateral ocultar dock fijadas"
+      },
+      "layoutDockLimit": {
+        "title": "Instancias en la lista",
+        "keywords": "instancias barra lateral cuántas límite ocultas mostrar"
       }
     },
     "voicePttCaptureTimeout": "No se presionó ninguna tecla: el atajo no cambió.",
@@ -6020,9 +6028,9 @@
     "hiddenByFilter_one": "{{count}} oculta",
     "hiddenByFilter_many": "{{count}} ocultas",
     "hiddenByFilter_other": "{{count}} ocultas",
-    "continueTo": "Continuar «{{name}}»",
     "played": "jugado {{when}}",
-    "newMenu": "Otras formas"
+    "newMenu": "Otras formas",
+    "settings": "Configuración de la instancia"
   },
   "logs": {
     "searchPlaceholder": "Buscar en el registro",
@@ -6886,7 +6894,11 @@
       "now": "Ahora"
     },
     "home": {
-      "hero": "Tarjeta de instancia"
+      "hero": "Tarjeta de instancia",
+      "rowTitle": "Bloques de «Jugar»",
+      "stats": "Estadísticas",
+      "continue": "«Continuar»",
+      "needsHero": "Muestre primero la tarjeta de instancia"
     },
     "instance": {
       "defaultTab": "Pestaña al abrir",
@@ -6922,7 +6934,16 @@
     "restore": "Restaurar",
     "reorder": "Mover «{{name}}»: arrástrelo o pulse ↑ ↓",
     "cancelHint": "Deshacer cambios · Esc",
-    "resetPart": "Restablecido: «{{name}}»"
+    "resetPart": "Restablecido: «{{name}}»",
+    "dock": {
+      "hide": "Ocultar la lista de instancias",
+      "title": "Instancias en la lista",
+      "all": "Todas",
+      "hiddenCount": "Ocultas de la lista: {{count}}",
+      "showAll": "Mostrar todas",
+      "shownAll": "Todas las instancias vuelven a la lista"
+    },
+    "dockMore": "{{count}} más"
   },
   "theme": {
     "title": "Tema de la interfaz",
