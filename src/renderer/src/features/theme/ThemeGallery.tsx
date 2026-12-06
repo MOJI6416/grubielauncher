@@ -10,6 +10,7 @@ import {
   Search,
   Trash2,
   TriangleAlert,
+  Upload,
 } from "@/components/icons";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,7 @@ import {
   type PublishedTheme,
 } from "@/shared/themeGallery";
 import { Hint } from "@renderer/components/Hint";
+import { Panel } from "@renderer/components/layout/Panel";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { AuthorLink } from "@renderer/features/profile/AuthorLink";
 import { accountAtom } from "@renderer/stores/atoms";
@@ -94,7 +96,7 @@ function GalleryCard({
   return (
     <div
       className={cn(
-        "flex flex-col gap-2 rounded-xl p-1.5",
+        "surface-lit flex flex-col gap-2 rounded-xl p-1.5",
         state === "active" ? "bg-row-selected" : "bg-surface-3/60",
       )}
     >
@@ -219,20 +221,23 @@ function MyPublications({ token }: { token: string }) {
   if (!error && (!items || items.length === 0)) return null;
 
   return (
-    <section className="flex flex-col gap-1.5" aria-label={t("theme.gallery.mine")}>
-      <div className="flex items-baseline gap-2 px-0.5">
-        <h4 className="text-sm font-medium text-foreground">
-          {t("theme.gallery.mine")}
-        </h4>
-        {items && items.length > 0 && (
+    <Panel
+      icon={Upload}
+      title={t("theme.gallery.mine")}
+      aria-label={t("theme.gallery.mine")}
+      action={
+        items &&
+        items.length > 0 && (
           <span className="text-xs tabular-nums text-faint">{items.length}</span>
-        )}
-      </div>
+        )
+      }
+      bodyClassName="flex flex-col gap-0.5 px-2 pb-2"
+    >
 
       {error && (
         <div
           role="alert"
-          className="flex min-h-10 items-center gap-3 rounded-lg bg-surface-2 px-3 py-1.5"
+          className="flex min-h-10 items-center gap-3 rounded-lg px-2 py-1.5"
         >
           <TriangleAlert className="size-3.5 shrink-0 text-destructive" />
           <div className="min-w-0 flex-1">
@@ -252,7 +257,7 @@ function MyPublications({ token }: { token: string }) {
         items?.map((item) => (
           <div
             key={item.id}
-            className="flex min-h-10 items-center gap-3 rounded-lg bg-surface-2 px-3 py-1.5"
+            className="flex min-h-10 items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-surface-3"
           >
             <Hint content={item.name} variant="text" truncatedOnly>
               <span className="min-w-0 flex-1 truncate text-sm text-foreground">{item.name}</span>
@@ -299,7 +304,7 @@ function MyPublications({ token }: { token: string }) {
           ]}
         />
       )}
-    </section>
+    </Panel>
   );
 }
 
@@ -506,7 +511,7 @@ export function ThemeGallery({
       </div>
 
       {status === "error" && items.length === 0 ? (
-        <div role="alert" className="flex flex-col items-start gap-2 rounded-lg bg-surface-2 px-4 py-3.5">
+        <div role="alert" className="surface-lit flex flex-col items-start gap-2 rounded-xl bg-surface-2 px-4 py-3.5">
           <div className="text-sm text-foreground">{t("theme.gallery.errors.loadFailed")}</div>
           {loadError && <div className="text-xs text-muted-foreground">{loadError}</div>}
           <Button variant="secondary" size="sm" onClick={() => void load(1)}>
@@ -517,11 +522,11 @@ export function ThemeGallery({
       ) : status === "loading" && items.length === 0 ? (
         <div className="grid grid-cols-4 gap-2">
           {Array.from({ length: 8 }, (_, index) => (
-            <Skeleton key={index} className="h-48 rounded-lg" />
+            <Skeleton key={index} className="h-48 rounded-xl" />
           ))}
         </div>
       ) : items.length === 0 ? (
-        <Empty className="rounded-lg bg-surface-2 p-5">
+        <Empty className="surface-lit rounded-xl bg-surface-2 p-5">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               {filtered ? <Search /> : <Palette />}

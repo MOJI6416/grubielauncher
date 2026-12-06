@@ -2,8 +2,11 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Check,
+  Eye,
+  Image,
   ImageOff,
   ImagePlus,
+  Palette,
   Save,
   Trash2,
   TriangleAlert,
@@ -33,6 +36,7 @@ import {
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { Hint } from "@renderer/components/Hint";
 import { HelpHint } from "@renderer/components/layout/HelpHint";
+import { Panel } from "@renderer/components/layout/Panel";
 import { pickBackdrop } from "./themesStore";
 import { BackdropFramer } from "./BackdropFramer";
 import { countFeature } from "@renderer/features/usage/usage";
@@ -242,8 +246,8 @@ export function ThemeEditor({
 
   return (
     <div className="flex min-w-0 flex-col">
-      <div className="grid grid-cols-2 gap-4">
-        <div className="surface-lit flex min-w-0 flex-col rounded-xl bg-surface-2 py-1">
+      <div className="grid grid-cols-2 items-start gap-4">
+        <Panel icon={Palette} title={t("theme.editor.colors")} bodyClassName="pb-1">
           <Block
             title={t("theme.editor.name")}
             htmlFor="theme-editor-name"
@@ -274,18 +278,16 @@ export function ThemeEditor({
             }
           />
 
-          <Block title={t("theme.editor.colors")}>
-            <div className="grid grid-cols-3 gap-1.5">
-              {BASE_COLORS.map((key) => (
-                <ColorField
-                  key={key}
-                  label={t(`theme.editor.${key}`)}
-                  value={draft.colors[key]}
-                  onChange={(value) => setBase(key, value)}
-                />
-              ))}
-            </div>
-          </Block>
+          <div className="grid grid-cols-3 gap-1.5 px-4 py-2">
+            {BASE_COLORS.map((key) => (
+              <ColorField
+                key={key}
+                label={t(`theme.editor.${key}`)}
+                value={draft.colors[key]}
+                onChange={(value) => setBase(key, value)}
+              />
+            ))}
+          </div>
 
           <Block
             title={t("theme.editor.ownColors")}
@@ -307,14 +309,15 @@ export function ThemeEditor({
               })}
             </div>
           </Block>
-        </div>
+        </Panel>
 
-        <div className="surface-lit flex min-w-0 flex-col rounded-xl bg-surface-2 py-1">
-          <Block
+        <div className="flex min-w-0 flex-col gap-4">
+          <Panel
+            icon={Image}
             title={t("theme.editor.picture")}
-            hint={t("theme.editor.pictureDescription")}
-            control={
-              <div className="flex items-center gap-1">
+            action={
+              <>
+                <HelpHint content={t("theme.editor.pictureDescription")} />
                 <Button variant="secondary" size="sm" onClick={() => void choosePicture()}>
                   <ImagePlus />
                   {draft.backdrop ? t("theme.editor.change") : t("theme.editor.pick")}
@@ -331,11 +334,11 @@ export function ThemeEditor({
                     </Button>
                   </Hint>
                 )}
-              </div>
+              </>
             }
           >
             {draft.backdrop && (
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2 px-4 pt-1 pb-3">
                 <div className="flex items-start gap-3">
                   <BackdropFramer
                     backdrop={draft.backdrop}
@@ -384,13 +387,14 @@ export function ThemeEditor({
                 </p>
               </div>
             )}
-          </Block>
+          </Panel>
 
-          <Block
+          <Panel
+            icon={Eye}
             title={t("theme.editor.readability")}
-            hint={t("theme.editor.readabilityDescription")}
+            action={<HelpHint content={t("theme.editor.readabilityDescription")} />}
           >
-            <ul className="grid gap-y-1">
+            <ul className="grid gap-y-1 px-4 pt-1 pb-3">
               {report.map((check) => (
                 <li key={check.id} className="flex min-w-0 items-center gap-1.5 text-xs">
                   {check.level === "ok" ? (
@@ -416,7 +420,7 @@ export function ThemeEditor({
                 </li>
               ))}
             </ul>
-          </Block>
+          </Panel>
         </div>
       </div>
 

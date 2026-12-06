@@ -170,7 +170,7 @@ export function ThemeCard({
             }
           }}
           className={cn(
-            "group flex cursor-pointer flex-col gap-2 rounded-xl p-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+            "group surface-lit flex cursor-pointer flex-col gap-2 rounded-xl p-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
             active ? "bg-row-selected" : "bg-surface-3/60 hover:bg-surface-3",
           )}
         >

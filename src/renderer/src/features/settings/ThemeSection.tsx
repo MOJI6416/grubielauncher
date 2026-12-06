@@ -20,6 +20,7 @@ import {
   MAX_USER_THEMES,
   findTheme,
   isThemeReadable,
+  themePalette,
   type ThemeDefinition,
 } from "@/shared/themes";
 import type { TSettings } from "@/types/Settings";
@@ -389,6 +390,7 @@ export function ThemeSection({
                   >
                     {ACCENT_IDS.map((id, index) => {
                       const isActive = settings.accent === id;
+                      const swatch = themePalette(active, ACCENTS[id].primary);
                       return (
                         <Hint key={id} content={t(`settings.interface.accents.${id}`)}>
                           <button
@@ -398,13 +400,13 @@ export function ThemeSection({
                             tabIndex={index === accentFocus ? 0 : -1}
                             aria-label={t(`settings.interface.accents.${id}`)}
                             onClick={() => commit({ accent: id })}
-                            style={{ backgroundColor: ACCENTS[id].primary }}
+                            style={{ backgroundColor: swatch.primary }}
                             className="flex size-7 items-center justify-center rounded-full ring-offset-2 ring-offset-surface-2 transition-shadow hover:ring-2 hover:ring-border aria-checked:ring-2 aria-checked:ring-foreground/70 focus-visible:ring-2 focus-visible:ring-foreground focus-visible:outline-none"
                           >
                             {isActive && (
                               <Check
                                 className="size-3.5"
-                                style={{ color: ACCENTS[id].foreground }}
+                                style={{ color: swatch.primaryText }}
                               />
                             )}
                           </button>
