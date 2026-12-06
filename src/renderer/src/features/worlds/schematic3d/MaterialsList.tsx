@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { Copy, Search } from "@/components/icons";
+import { Copy } from "@/components/icons";
 import type { BlockInfo, ISchematicBlock } from "@/types/Schematic";
 import { stackSizeOf } from "@/shared/blockState";
 import { DEFAULT_TINT, paintForBlock, resolvePaint } from "@/shared/blockColors";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
@@ -14,6 +13,7 @@ import { SortMenu } from "@renderer/components/SortMenu";
 import { formatNumber } from "@renderer/utilities/numbers";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { countFeature } from "@renderer/features/usage/usage";
+import { SearchField } from "@renderer/components/SearchField";
 
 type MaterialSort = "count" | "countAsc" | "name";
 
@@ -178,23 +178,16 @@ export function MaterialsList({
         </Hint>
       </header>
 
-      <div className="relative shrink-0 px-1.5 pb-1">
-        <Search className="pointer-events-none absolute top-1/2 left-4 size-3.5 -translate-y-[calc(50%+2px)] text-faint" />
-        <Input
+      <div className="shrink-0 px-1.5 pb-1">
+        <SearchField
           value={query}
-          onChange={(event) => {
+          onValueChange={(value) => {
             touch();
-            setQuery(event.target.value);
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && query) {
-              event.stopPropagation();
-              setQuery("");
-            }
+            setQuery(value);
           }}
           placeholder={t("schematics.materials.search")}
           aria-label={t("schematics.materials.search")}
-          className="h-8 border-transparent bg-surface-2 pl-8 text-body"
+          inputClassName="border-transparent bg-surface-2 text-body"
         />
       </div>
 

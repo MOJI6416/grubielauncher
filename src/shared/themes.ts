@@ -7,9 +7,9 @@ export type ThemeZone = "sidebar" | "topbar";
 
 export const THEME_ZONES: ThemeZone[] = ["sidebar", "topbar"];
 
-export type ThemeOptionalColor = ThemeZone | "info";
+export type ThemeOptionalColor = ThemeZone | "info" | "tooltip";
 
-export const THEME_OPTIONAL_COLORS: ThemeOptionalColor[] = [...THEME_ZONES, "info"];
+export const THEME_OPTIONAL_COLORS: ThemeOptionalColor[] = [...THEME_ZONES, "info", "tooltip"];
 
 export interface ThemeColors {
   background: string;
@@ -19,6 +19,7 @@ export interface ThemeColors {
   sidebar?: string;
   topbar?: string;
   info?: string;
+  tooltip?: string;
 }
 
 export const DEFAULT_INFO: Record<ThemeMode, string> = {
@@ -369,6 +370,12 @@ export function themeVariables(
     ...(light ? LIGHT_SEMANTIC : {}),
     ...(theme.colors.info
       ? { "--info": theme.colors.info, "--info-foreground": textOn(theme.colors.info) }
+      : {}),
+    ...(theme.colors.tooltip
+      ? {
+          "--tooltip": theme.colors.tooltip,
+          "--tooltip-foreground": zoneForeground(theme.colors.tooltip, foreground),
+        }
       : {}),
   };
 }

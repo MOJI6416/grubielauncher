@@ -70,6 +70,7 @@ export class Modrinth {
       version?: string
       versions?: string[]
       loader?: Loader | ServerCore
+      loaders?: Loader[]
       projectType: ProjectType
       category?: string[]
       sort?: SortValue
@@ -81,7 +82,8 @@ export class Modrinth {
     }
   ) {
     try {
-      const { version, versions, loader, projectType, category, sort, author } = options
+      const { version, versions, loader, loaders, projectType, category, sort, author } =
+        options
       const params = new URLSearchParams()
 
       params.append('query', query)
@@ -101,7 +103,8 @@ export class Modrinth {
         projectType !== ProjectType.SHADER &&
         projectType !== ProjectType.DATAPACK
       ) {
-        facets.push([`categories:${contentLoaderOf(loader)}`])
+        const anyOf = loaders && loaders.length > 1 ? loaders : [loader]
+        facets.push([...new Set(anyOf.map((item) => `categories:${contentLoaderOf(item)}`))])
       }
 
       if (category && category.length > 0) {

@@ -11,7 +11,7 @@
     "save": "Kaydet",
     "copied": "Panoya kopyalandı",
     "copyFailed": "Panoya kopyalanamadı",
-    "copyFailedHint": "Pano meşgul ya da metin çok büyük — tekrar deneyin veya dosyadan kopyalayın.",
+    "copyFailedHint": "Pano meşgul ya da metin çok büyük: tekrar deneyin veya dosyadan kopyalayın.",
     "openFolder": "Konum",
     "edit": "Düzenle",
     "reversible": "Bu işlem geri alınabilir",
@@ -88,11 +88,11 @@
     "removeFailed": "Hesap kaldırılmadı",
     "switchFailed": "Hesap değiştirilemedi",
     "loadFailedTitle": "Hesap listesi okunamadı",
-    "loadFailedHint": "Hesaplarınız silinmedi — accounts.json erişilebilir olduğunda tekrar deneyin.",
+    "loadFailedHint": "Hesaplarınız silinmedi. accounts.json erişilebilir olduğunda tekrar deneyin.",
     "uuid": "UUID",
     "friendCode": "Arkadaş kodu",
     "capabilities": "Bu hesap neler sağlar",
-    "longNicknameHint": "Oyun 16 karakterden uzun ya da özel karakter içeren bir kullanıcı adını kabul etmez — yeniden giriş yapın.",
+    "longNicknameHint": "Oyun 16 karakterden uzun ya da özel karakter içeren bir kullanıcı adını kabul etmez: yeniden giriş yapın.",
     "offlineTitle": "Çevrim dışı hesap",
     "offlineHint": "Parolasız: tek oyunculu mod ve çevrim dışı sunucular, ama skin, arkadaş ve çevrim içi sunucu yok.",
     "removeRisk": {
@@ -244,11 +244,11 @@
       "submit": "Giriş yap",
       "register": "littleskin.cn’de kaydol",
       "chooseTitle": "Bir oyuncu seçin",
-      "chooseHint": "Bu LittleSkin hesabında birden fazla oyuncu var — oyunda seçtiğiniz kullanılır.",
+      "chooseHint": "Bu LittleSkin hesabında birden fazla oyuncu var: oyunda seçtiğiniz kullanılır.",
       "back": "Geri",
       "invalidCredentials": "E-posta, oyuncu adı veya şifre yanlış.",
       "noProfiles": "Bu LittleSkin hesabında oyuncu yok — littleskin.cn’de bir tane oluşturup yeniden giriş yapın.",
-      "oauthHint": "LittleSkin sitesinde erişimi onaylayıp oyuncu seçersiniz — başlatıcı parolanızı hiç görmez.",
+      "oauthHint": "LittleSkin sitesinde erişimi onaylayıp oyuncu seçersiniz, başlatıcı parolanızı hiç görmez.",
       "oauthSubmit": "LittleSkin sitesiyle giriş yap",
       "oauthWaitingTitle": "Girişi LittleSkin'de onaylayın",
       "oauthWaitingHint": "Site kod isterse aşağıdaki kodu girin ve bir oyuncu seçin.",
@@ -274,7 +274,7 @@
       "register": "Sunucuya kaydol",
       "openSite": "Sunucunun sitesi",
       "chooseTitle": "Bir oyuncu seçin",
-      "chooseHint": "Bu hesapta birden fazla oyuncu var — oyunda seçtiğiniz kullanılır.",
+      "chooseHint": "Bu hesapta birden fazla oyuncu var: oyunda seçtiğiniz kullanılır.",
       "back": "Geri",
       "invalidAddress": "Bir site adresi girin, örneğin skin.example.com",
       "notAServer": "authlib-injector sunucusu bulunamadı — adresi kontrol edin veya bağlantıyı sunucunun sitesinden kopyalayın.",
@@ -359,7 +359,7 @@
     "addressFriends": "Arkadaşlar için",
     "friendsAction": "Grubie ile arkadaşlara aç",
     "friendsNeedsRun": "Arkadaşlara açmak için sunucuyu başlatın",
-    "friendsOpen": "Açık — Birlikte oyna bölümünden yönetin",
+    "friendsOpen": "Açık: Birlikte oyna bölümünden yönetin",
     "friendsStarting": "Açılıyor…",
     "friendsError": "Sunucu arkadaşlara açılamadı",
     "friendsBusy": "Şu anda başka bir dünya açık. Sunucuyu açmak için onu Birlikte oyna bölümünden kapatın."
@@ -414,9 +414,9 @@
     "noAccount": "Giriş için etkin bir hesap yok.",
     "approved": "Web sitesine giriş yapıldı.",
     "failed": "Web sitesine giriş yapılamadı.",
-    "failedHint": "Grubie sunucusu girişi onaylamadı — tekrar deneyin.",
+    "failedHint": "Grubie sunucusu girişi onaylamadı: tekrar deneyin.",
     "declineFailed": "Giriş reddedilemedi.",
-    "declineFailedHint": "Web sitesindeki istek etkin kalabilir — oradaki giriş sayfasını kapatın.",
+    "declineFailedHint": "Web sitesindeki istek etkin kalabilir: oradaki giriş sayfasını kapatın.",
     "selectAccount": "Giriş yapılacak hesap"
   },
   "donor": {
@@ -450,7 +450,7 @@
       "friendRequest": "Arkadaşlık istekleri",
       "worldShare": "Bir arkadaş dünyasını açtı"
     },
-    "providerLinkTimeoutHint": "Bağlantı zamanında tamamlanmadı — açılan pencerede onaylayıp tekrar deneyin.",
+    "providerLinkTimeoutHint": "Bağlantı zamanında tamamlanmadı: açılan pencerede onaylayıp tekrar deneyin.",
     "signInProvider": "Giriş",
     "signInProviderHint": "Başlatıcıya bu hesapla giriş yapıyorsunuz, bu yüzden bağlı kalır.",
     "waitingBrowserHint": "Tarayıcıda erişimi onaylayın ve başlatıcıya dönün.",
@@ -634,7 +634,7 @@
     "sortName": "Ada göre",
     "lastSeen": "Çevrim dışı · {{value}}",
     "nothingFound": "Kimse bulunamadı",
-    "noFriendsHint": "Kodla bir arkadaş ekleyin — kimin çevrim içi olduğunu ve ne oynadığını göreceksiniz.",
+    "noFriendsHint": "Kodla bir arkadaş ekleyin; kimin çevrim içi olduğunu ve ne oynadığını göreceksiniz.",
     "listLoadError": "Arkadaş listeniz yüklenemedi",
     "noRequestsHint": "Gelen ve gönderilen istekler ile grup davetleri burada görünecek.",
     "wantsToBeFriend": "Sizi arkadaş olarak eklemek istiyor",
@@ -647,7 +647,7 @@
     },
     "chatPlaceholder": "Mesaj",
     "chatEmpty": "Henüz mesaj yok",
-    "chatEmptyHint": "İlk siz yazın — {{nickname}} bir bildirim alacak.",
+    "chatEmptyHint": "İlk siz yazın, {{nickname}} bir bildirim alacak.",
     "chatHistoryStart": "Sohbetin başlangıcı",
     "chatQuoteMissing": "Bu mesaj henüz yüklenmedi — sohbette yukarı kaydırın",
     "chatQuoteGone": "Bu mesaj artık sohbette yok",
@@ -661,7 +661,7 @@
     "chatTyping": "Yazıyor…",
     "chatDeleteConfirm": "Mesaj ikiniz için de silinir.",
     "pickGroup": "Bir grup seçin",
-    "pickGroupHint": "Her grubun kendi sohbeti ve ses odası vardır — soldan birini açın.",
+    "pickGroupHint": "Her grubun kendi sohbeti ve ses odası vardır: soldan birini açın.",
     "deleteLoss": "Birbirinizi yeniden ekleyene kadar dünyalara katılma, aramalar ve davetler durur.",
     "deleteAction": "Arkadaşlardan çıkar",
     "acceptRequest": "İsteği kabul et",
@@ -891,8 +891,8 @@
       "beta": "Beta",
       "alpha": "Alfa"
     },
-    "notFoundModHint": "CurseForge veya Modrinth mod dosyası döndürmedi — daha sonra tekrar deneyin.",
-    "notModpackHint": "Arşivde mod paketi yok — yeniden indirin veya başka bir sürüm seçin.",
+    "notFoundModHint": "CurseForge veya Modrinth mod dosyası döndürmedi: daha sonra tekrar deneyin.",
+    "notModpackHint": "Arşivde mod paketi yok: yeniden indirin veya başka bir sürüm seçin.",
     "toggleErrorHint": "Oyunu kapatın ve bir antivirüsün dosyayı kilitleyip kilitlemediğini kontrol edin.",
     "availableUpdates_one": "{{count}} mod güncellemesi var",
     "availableUpdates_other": "{{count}} mod güncellemesi var",
@@ -1005,11 +1005,11 @@
     "foreignTrash": "Çöp kutusuna taşı",
     "foreignTrashed": "Son silinenlere taşındı: {{count}}",
     "foreignTrashFailed": "Bazı dosyalar taşınamadı",
-    "duplicateHint": "Bu mod kurulumda başka bir kayıtla zaten var — bu kopya fazla",
-    "duplicateReviewHint": "Mod, CurseForge ve Modrinth'ten farklı dosyalarla kurulu — bir kopyayı bırakın",
+    "duplicateHint": "Bu mod kurulumda başka bir kayıtla zaten var: bu kopya fazla",
+    "duplicateReviewHint": "Mod, CurseForge ve Modrinth'ten farklı dosyalarla kurulu; bir kopyayı bırakın",
     "duplicatesFound_one": "{{count}} mod iki kez kurulu",
     "duplicatesFound_other": "{{count}} mod iki kez kurulu",
-    "duplicatesHint": "Bir mod iki kez kayıtlı — fazla kopyalar kaldırılabilir, her birinden biri kalır.",
+    "duplicatesHint": "Bir mod iki kez kayıtlı: fazla kopyalar kaldırılabilir, her birinden biri kalır.",
     "duplicatesShow": "Göster",
     "duplicatesRemove": "Fazla kopyaları kaldır",
     "identifyAction": "Dosyaları tanı",
@@ -1023,6 +1023,7 @@
     "identifyLink": "Bağla ({{count}})",
     "identifyLinked": "Güncelleme alacak modlar: {{count}}",
     "catalogLoader": "Aranacak yükleyici",
+    "allLoaders": "Tümü",
     "catalogLoaderHint": "Başka bir yükleyici için modlar, örneğin Sinytra Connector için Fabric modları",
     "connectorHint": "Fabric modları {{loader}} üzerinde yalnızca Sinytra Connector ile çalışır",
     "connectorFind": "Connector’ı bul",
@@ -1039,7 +1040,7 @@
     "source": "Kaynak",
     "addFromDisk": "Diskten dosyalar…",
     "searchFailedSource": "{{source}} yanıt vermiyor",
-    "searchFailedSourceHint": "Katalog araması şu an kullanılamıyor — bir dakika sonra yeniden deneyin.",
+    "searchFailedSourceHint": "Katalog araması şu an kullanılamıyor: bir dakika sonra yeniden deneyin.",
     "deletedWithDependencies": "Kullanılmayan bağımlılıklar da kaldırıldı: {{names}}",
     "deletedBreaksDependents": "{{names}} kaldırılana bağlı — oyun açılmayabilir.",
     "done": {
@@ -1113,8 +1114,8 @@
     "origin": {
       "pack": "mod paketinden",
       "user": "sizin eklediğiniz",
-      "packHint": "Mod paketiyle geldi — paket güncellemesi onu değiştirebilir",
-      "userHint": "Sizin eklediğiniz — paket güncellemesi onu korur"
+      "packHint": "Mod paketiyle geldi: paket güncellemesi onu değiştirebilir",
+      "userHint": "Sizin eklediğiniz: paket güncellemesi onu korur"
     },
     "disabledBreaksDependents": "{{names}} devre dışı bırakılana bağlı — oyun açılmayabilir.",
     "enabledWithDependencies": "Bağımlılıkları da etkinleştirildi: {{names}}",
@@ -1131,7 +1132,7 @@
       "declared": "{{version}} sürümü için belirtilen"
     },
     "modpackDownloadFailed": "Mod paketi indirilemedi",
-    "modpackDownloadFailedHint": "{{source}} mod paketi arşivini göndermedi — bağlantınızı kontrol edip tekrar deneyin.",
+    "modpackDownloadFailedHint": "{{source}} mod paketi arşivini göndermedi: bağlantınızı kontrol edip tekrar deneyin.",
     "worldsTabFiles": "Dünyalar ve veri paketleri “Dünyalar” sekmesinden kurulur",
     "worldsTabLink": "{{type}}: “Dünyalar” sekmesinden kurulur",
     "conflict": {
@@ -1140,10 +1141,10 @@
       "newest": "daha yeni",
       "apply_one": "{{count}} kopyayı kaldır",
       "apply_other": "{{count}} kopyayı kaldır",
-      "rowHint": "mods klasöründe bu modun birkaç sürümü var — oyun çöker ya da yanlış olanı yükler",
+      "rowHint": "mods klasöründe bu modun birkaç sürümü var: oyun çöker ya da yanlış olanı yükler",
       "bar_one": "{{count}} mod klasörde birkaç sürüm hâlinde duruyor",
       "bar_other": "{{count}} mod klasörde birkaç sürüm hâlinde duruyor",
-      "barHint": "Aynı mod farklı dosyalarda — oyun çöker ya da yanlış sürümü yükler",
+      "barHint": "Aynı mod farklı dosyalarda: oyun çöker ya da yanlış sürümü yükler",
       "keepOne": "Tek sürüm tut",
       "done_one": "{{count}} fazla kopya çöp kutusunda",
       "done_other": "{{count}} fazla kopya çöp kutusunda",
@@ -1184,8 +1185,8 @@
       "notFound": "Kurulum bulunamadı",
       "browsePublic": "Herkese açık kurulumlar",
       "loadError": "Mod paketi sunucudan yüklenemedi",
-      "timeoutHint": "Grubie sunucusu zamanında yanıt vermedi — bağlantınızı kontrol edip tekrar deneyin.",
-      "loadErrorHint": "Grubie sunucusu kurulumu döndürmedi — bağlantınızı kontrol edip tekrar deneyin."
+      "timeoutHint": "Grubie sunucusu zamanında yanıt vermedi: bağlantınızı kontrol edip tekrar deneyin.",
+      "loadErrorHint": "Grubie sunucusu kurulumu döndürmedi: bağlantınızı kontrol edip tekrar deneyin."
     },
     "fromFile": {
       "error": "Dosya tanınamadı",
@@ -1427,7 +1428,7 @@
     "deviceNotFound": "Cihaz bulunamadı",
     "micTestSpeak": "bir şey söyleyin",
     "micTestHearSelf": "Kendinizi duyun",
-    "micTestHearSelfHint": "Kendinizi başkalarının duyduğu gibi duyarsınız — kulaklık kullanın, hoparlörde yankı olur",
+    "micTestHearSelfHint": "Kendinizi başkalarının duyduğu gibi duyarsınız: kulaklık kullanın, hoparlörde yankı olur",
     "speakerTest": "Ses çal",
     "moreParticipants_one": "{{count}} kişi daha",
     "moreParticipants_other": "{{count}} kişi daha",
@@ -1451,7 +1452,7 @@
     "micMissing": "Mikrofon bulunamadı",
     "micMissingHint": "Bir mikrofon bağlayın veya başka bir cihaz seçin.",
     "micBusy": "Mikrofon meşgul",
-    "micBusyHint": "Başka bir uygulama onu kullanıyor — o uygulamayı kapatıp tekrar deneyin.",
+    "micBusyHint": "Başka bir uygulama onu kullanıyor: o uygulamayı kapatıp tekrar deneyin.",
     "micFailed": "Mikrofon kullanılamıyor",
     "micFailedHint": "Odada yalnızca dinleme modundasınız.",
     "micTestSilent": "Mikrofona ses ulaşmıyor",
@@ -1533,7 +1534,7 @@
     "noGroupsHint": "Grup, arkadaşlarınız için ortak bir sohbet ve ses odasıdır.",
     "nothingFound": "Hiçbir şey bulunamadı",
     "nothingFoundHint": "Başka bir ad veya davet kodu deneyin.",
-    "createHint": "Davet kodunu hemen alırsınız — arkadaşlarınızla paylaşın.",
+    "createHint": "Davet kodunu hemen alırsınız, arkadaşlarınızla paylaşın.",
     "created": "“{{name}}” grubu oluşturuldu",
     "joinByCodeHint": "Bir arkadaşınızın gönderdiği kodu girin.",
     "manage": "Grup ayarları",
@@ -1565,7 +1566,7 @@
     "kicked": "Oyuncu gruptan çıkarıldı",
     "banApplied": "Oyuncu grupta yasaklandı",
     "renameHint": "Gruptaki herkes yeni adı görür.",
-    "inviteHint": "Davet başlatıcıya gelir — tek tıkla arkadaşınız gruba katılır.",
+    "inviteHint": "Davet başlatıcıya gelir: tek tıkla arkadaşınız gruba katılır.",
     "alreadyJoined": "Zaten “{{group}}” grubundasınız",
     "noGameInviteRecipients": "Davet edilecek kimse yok: bu grupta arkadaşınız yok",
     "inviteSending": "Gönderiliyor…",
@@ -1755,7 +1756,7 @@
         "appData": "Geçici dosyalar",
         "other": "Diğer"
       },
-      "actionFailedHint": "Bazı dosyalar oyun tarafından kullanılıyor veya korunuyor — silinemediler.",
+      "actionFailedHint": "Bazı dosyalar oyun tarafından kullanılıyor veya korunuyor: silinemediler.",
       "cleanupInstancesConfirmTitle": "Bozuk kurulum klasörleri geri dönüşüm kutusuna taşınsın mı?",
       "cleanupInstancesConfirmBody": "Başlatıcı bu klasörleri açamıyor, geri dönüşüm kutusuna taşınacaklar: {{names}}.",
       "cleanupInstancesData": "Dikkat: {{names}} dünya veya sunucu içeriyor.",
@@ -2395,9 +2396,9 @@
     "share": "Paylaş",
     "publish": "Güncellemeyi yayımla",
     "savesInfo": "Kurulum klasörü dünyalarıyla birlikte çöp kutusuna gider ve kutu boşaltılana kadar geri alınabilir.",
-    "worldsUnknownHint": "Dünyalar klasörü açılamadı — içinde dünya varsa klasörle birlikte çöp kutusuna gider.",
-    "worldsLostHint_one": "{{count}} dünya klasörle birlikte çöp kutusuna gidiyor — kopya için önce kurulumu dışa aktarın.",
-    "worldsLostHint_other": "{{count}} dünya klasörle birlikte çöp kutusuna gidiyor — kopya için önce kurulumu dışa aktarın.",
+    "worldsUnknownHint": "Dünyalar klasörü açılamadı: içinde dünya varsa klasörle birlikte çöp kutusuna gider.",
+    "worldsLostHint_one": "{{count}} dünya klasörle birlikte çöp kutusuna gidiyor: kopya için önce kurulumu dışa aktarın.",
+    "worldsLostHint_other": "{{count}} dünya klasörle birlikte çöp kutusuna gidiyor: kopya için önce kurulumu dışa aktarın.",
     "hostInfo": "Bu kurulumun sahibi sizsiniz, artık indirilemeyecek",
     "completeRemoval": "Tamamen kaldır",
     "willReturn": "Geri dön",
@@ -2424,7 +2425,7 @@
     "logoSaveError": "Logo kaydedilemedi",
     "organizeSaveFailed": "Etiketler, gruplar ve sıra kaydedilemedi",
     "organizeLoadFailed": "Etiketler, gruplar ve sıra okunamadı",
-    "organizeLoadFailedHint": "instances.json bozuk ya da kullanımda, bu yüzden gruplar ve etiketler kilitli — başlatıcıyı yeniden başlatın.",
+    "organizeLoadFailedHint": "instances.json bozuk ya da kullanımda, bu yüzden gruplar ve etiketler kilitli: başlatıcıyı yeniden başlatın.",
     "publishError": "Kurulum yayımlanamadı",
     "deleteError": "Kurulum silinemedi",
     "createingServer": "Sunucu oluşturuluyor",
@@ -2442,10 +2443,10 @@
     "ownerUpdatesHint": "{{nickname}} kurulumu, güncellemeler yazardan gelir",
     "syncReplacesFiles": "Yapılandırmalarda ve dünyalarda yaptığın düzenlemeler kaybolacak",
     "syncInterrupted": "Eşitleme tamamlanmadı",
-    "syncInterruptedHint": "Bazı dosyalar zaten değiştirildi — kurulumun bütünlüğünü denetleyin.",
+    "syncInterruptedHint": "Bazı dosyalar zaten değiştirildi: kurulumun bütünlüğünü denetleyin.",
     "syncServers": {
-      "hint": "Kurulumun sunucu listesi, sahibinin listesiyle değiştirilecek. Bu kayıtlar sizin — eşitlemeden sonra kaybolacaklar:",
-      "unknownHint": "Kurulumun sunucu listesi okunamadı. Eşitleme servers.dat dosyasını sahibinin listesiyle değiştirir — kendi kayıtlarınız kaybolur.",
+      "hint": "Kurulumun sunucu listesi, sahibinin listesiyle değiştirilecek. Bu kayıtlar sizin, eşitlemeden sonra kaybolacaklar:",
+      "unknownHint": "Kurulumun sunucu listesi okunamadı. Eşitleme servers.dat dosyasını sahibinin listesiyle değiştirir: kendi kayıtlarınız kaybolur.",
       "ask": "Eşitlenip sunucu listesi değiştirilsin mi?"
     },
     "synchronize": "Eşitle",
@@ -2501,9 +2502,9 @@
     "loaderListLoadError": "Yükleyici sürüm listesi yüklenemedi",
     "serverCoreLoadError": "Sunucu çekirdeği listesi yüklenemedi",
     "modpackGoneHint": "Sunucu bu paketin artık var olmadığını söylüyor: kaldırılmış veya yayından çekilmiş.",
-    "modpackUnavailableHint": "Grubie sunucusu yanıt vermedi, yayımlanan kurulum değişmedi — daha sonra tekrar deneyin.",
-    "deleteErrorHint": "Dosyalar oyun ya da bir antivirüs tarafından kullanılıyor olabilir — oyunu kapatıp tekrar deneyin.",
-    "deleteBusyHint": "Başlatıcı başka bir kurulum veya kaldırma işlemiyle meşgul — bitmesini bekleyip tekrar deneyin.",
+    "modpackUnavailableHint": "Grubie sunucusu yanıt vermedi, yayımlanan kurulum değişmedi: daha sonra tekrar deneyin.",
+    "deleteErrorHint": "Dosyalar oyun ya da bir antivirüs tarafından kullanılıyor olabilir: oyunu kapatıp tekrar deneyin.",
+    "deleteBusyHint": "Başlatıcı başka bir kurulum veya kaldırma işlemiyle meşgul: bitmesini bekleyip tekrar deneyin.",
     "groups": {
       "create": "Yeni grup",
       "placeholder": "Grup adı",
@@ -2542,13 +2543,13 @@
     },
     "runCommand": "Başlatma komutu",
     "runCommandError": "Başlatma komutu oluşturulamadı",
-    "runCommandErrorHint": "Kurulum yüklenmemiş ya da Java bulunamamış olabilir — bütünlüğü denetleyip tekrar deneyin.",
+    "runCommandErrorHint": "Kurulum yüklenmemiş ya da Java bulunamamış olabilir: bütünlüğü denetleyip tekrar deneyin.",
     "resetConfirm": {
       "title": "Kaydedilmemiş değişiklikler atılsın mı?",
       "body": "Kaybolacak: {{kinds}}."
     },
     "repair": "Onar",
-    "repairHint": "Oyun dosyaları eksik — yeniden indirilecek.",
+    "repairHint": "Oyun dosyaları eksik: yeniden indirilecek.",
     "integrityHint": "Eksik ve bozuk oyun ve mod dosyalarını yeniden indirir",
     "integrityBlocked": {
       "noAccount": "Dosyaları denetlemek için bir hesap seçin.",
@@ -2648,9 +2649,9 @@
       "publishedAhead": "Yayımlanan sürüm bu kurulumdan daha yeni",
       "publishSectionTitle": "Sunucuda neler değişecek"
     },
-    "deleteRemoteErrorHint": "Grubie sunucusu yayını kaldırmadı, bu bilgisayardaki kurulum sağlam — daha sonra tekrar deneyin.",
+    "deleteRemoteErrorHint": "Grubie sunucusu yayını kaldırmadı, bu bilgisayardaki kurulum sağlam: daha sonra tekrar deneyin.",
     "libraryUnreadable": "Kurulum listesi okunamadı",
-    "libraryUnreadableHint": "Kurulumlar hâlâ diskte — versions klasörünü ve sürücüyü kontrol edip tekrar deneyin.",
+    "libraryUnreadableHint": "Kurulumlar hâlâ diskte. versions klasörünü ve sürücüyü kontrol edip tekrar deneyin.",
     "rejected": {
       "tooLong": "Açılmadı: klasör adı {{max}} karakterden uzun",
       "unreadable": "Açılmadı: version.json okunamıyor",
@@ -2738,7 +2739,7 @@
     "name": "Set adı",
     "namePlaceholder": "Örneğin, “Performans”",
     "saveCount": "Setteki mod sayısı: {{count}}",
-    "mergeHint": "“{{name}}” seti zaten var — modlar ona eklenecek ({{count}}).",
+    "mergeHint": "“{{name}}” seti zaten var: modlar ona eklenecek ({{count}}).",
     "nothingToSave": "Burada kaydedilecek Modrinth veya CurseForge modu yok.",
     "save": "Kaydet",
     "saved": "“{{name}}” seti kaydedildi",
@@ -2809,7 +2810,7 @@
     "authlibUnavailable": "Giriş modülü kullanılamıyor — internete bağlanın",
     "authlibDownloadFailed": "Giriş modülü indirilemedi — bağlantınızı kontrol edin",
     "jarUrlNameTitle": "Başlatılamaz: adın sonunda “!” var",
-    "jarUrlNameHint": "Yükleyici sonu “!” ile biten klasörü okuyamaz — işareti kurulum adından kaldırın.",
+    "jarUrlNameHint": "Yükleyici sonu “!” ile biten klasörü okuyamaz: işareti kurulum adından kaldırın.",
     "sponsored": "Reklam",
     "hideAd": "Reklamı gizle",
     "adHidden": "Reklam gizlendi",
@@ -2825,9 +2826,9 @@
     },
     "updateFailed": "Başlatıcı güncellenmedi",
     "updateLoopTitle": "Eski sürüm açılıyor",
-    "updateLoopHint": "{{path}} eski sürümü açıyor — başlatıcıyı kısayolundan açın veya yeniden kurun.",
+    "updateLoopHint": "{{path}} eski sürümü açıyor: başlatıcıyı kısayolundan açın veya yeniden kurun.",
     "updateSignatureTitle": "Güncelleme kurulmadı",
-    "updateSignatureHint": "{{version}} sürümü Grubie imzası taşımadığı için silindi — tekrar olursa başlatıcıyı grubielauncher.com'dan indirin.",
+    "updateSignatureHint": "{{version}} sürümü Grubie imzası taşımadığı için silindi: tekrar olursa başlatıcıyı grubielauncher.com'dan indirin.",
     "startupNoVersion": "Başlatmak için kurulum seçilmedi",
     "startupNoVersionHint": "Soldaki listeden bir kurulum seçin veya yenisini kurun.",
     "startupNoAccount": "Etkin hesap yok",
@@ -2975,7 +2976,7 @@
     "crashes": "Çökmeler",
     "dailyPlaytime": "Günlük oynama süresi",
     "lastDays": "{{days}} g",
-    "noSessionsHint": "Bir oturum oynayın — güne, saate ve sunucuya göre grafikler burada görünecek.",
+    "noSessionsHint": "Bir oturum oynayın; güne, saate ve sunucuya göre grafikler burada görünecek.",
     "recentSessions": "Son oturumlar",
     "noSessions": "Henüz oturum yok",
     "journal": "Başlatma kaydı",
@@ -2996,7 +2997,7 @@
     "jumps": "Zıplamalar",
     "km": "km",
     "loadFailed": "İstatistikler okunamadı",
-    "loadFailedHint": "statistics.json açılamadı — oyun açıksa kapanmasını bekleyip tekrar deneyin.",
+    "loadFailedHint": "statistics.json açılamadı: oyun açıksa kapanmasını bekleyip tekrar deneyin.",
     "resources": {
       "viewLabel": "Gösterilecek",
       "viewGame": "Oyun",
@@ -3004,7 +3005,7 @@
       "empty": "Henüz ölçüm yok",
       "emptyHint": "Bellek, yükleme ve takılmalar bir sonraki başlatmadan sonra görünür.",
       "heap": "Oyun belleği",
-      "heapHint": "Oyunun modlarıyla gerçekten ihtiyaç duyduğu bellek — son başlatmadaki olağan değer.",
+      "heapHint": "Oyunun modlarıyla gerçekten ihtiyaç duyduğu bellek: son başlatmadaki olağan değer.",
       "heapPeak": "Bellek zirvesi",
       "ofAllocated": "/ {{allocated}}",
       "process": "İşlem RAM'i",
@@ -3085,7 +3086,7 @@
     "fromSettings": "Ayarlar’dan:",
     "fromInstance": "Kurulumdan:",
     "optimizedOff": "standart çöp toplayıcı",
-    "optimizedHint": "Ayarlar'daki G1GC seti kendiliğinden eklenir — tüm bayrakları görmek için tıklayın.",
+    "optimizedHint": "Ayarlar'daki G1GC seti kendiliğinden eklenir: tüm bayrakları görmek için tıklayın.",
     "diag": {
       "malformed": "{{flag}} sözdizimi hatası içeriyor gibi görünüyor",
       "duplicate": "{{flag}} zaten eklendi — sonuncusu geçerli olur",
@@ -3197,7 +3198,7 @@
     "insideSelected": "içinde: {{count}}",
     "nothingSelected": "Henüz hiçbir şey seçilmedi",
     "picked": "Seçilen: {{count}}",
-    "overLimit": "1 GB’ın üzerinde — yayımlama başarısız olacak",
+    "overLimit": "1 GB’ın üzerinde: yayımlama başarısız olacak",
     "remove": "Seçimden kaldır",
     "nothingSelectedHint": "Paketle birlikte gitmesi gerekenleri işaretleyin.",
     "pickedTitle": "Seçilen dosyalar",
@@ -3330,7 +3331,7 @@
     "catalogPublic": "Site kataloğunda göster",
     "catalogPublicDescription": "Tüm oyuncular paketi bulabilir; bağlantı her durumda çalışır.",
     "catalogPublicBanned": "Bir yönetici kataloğu size kapattı; bağlantı paylaşmaya devam edebilirsiniz.",
-    "downloadedOtherFilesHint": "İndirilen modlar çoğu zaman kendi ayarlarını getirir — bunları ek dosyalarda işaretleyin.",
+    "downloadedOtherFilesHint": "İndirilen modlar çoğu zaman kendi ayarlarını getirir: bunları ek dosyalarda işaretleyin.",
     "panel": {
       "start": "Erişimi aç",
       "openFor": "Erişimin açık olduğu süre",
@@ -3414,7 +3415,7 @@
         "friendsHint": "Yalnızca arkadaşlarınız, doğrudan kendi başlatıcılarından katılabilir.",
         "publicHint": "Ağ dünyası hesapları denetlemez: adresi öğrenen herkes herhangi bir kullanıcı adıyla girebilir.",
         "invite": "Davetliler",
-        "inviteHint": "Yalnızca listedeki arkadaşlar katılır — liste bu dünya için saklanır.",
+        "inviteHint": "Yalnızca listedeki arkadaşlar katılır: liste bu dünya için saklanır.",
         "publicShort": "Herkese açık"
       },
       "address": {
@@ -3588,7 +3589,7 @@
     "catalogTake": "Skinlerime ekle",
     "catalogImported": "Skin koleksiyonunuza eklendi",
     "importedNotShown": "Skin eklendi, ancak gardırop yenilenmedi",
-    "importedNotShownHint": "Skin kaydedildi — “Skinlerim”i açıp “Yeniden dene”ye basın.",
+    "importedNotShownHint": "Skin kaydedildi. “Skinlerim”i açıp “Yeniden dene”ye basın.",
     "source_all": "Tümü",
     "source_official": "Resmî",
     "source_community": "Topluluk",
@@ -3608,7 +3609,7 @@
     "statusApproved": "Katalogda",
     "statusRejected": "Reddedildi",
     "myEmpty": "Henüz hiç skin yayımlamadınız",
-    "myEmptyHint": "“Skinlerim” sekmesinden bir skin yayımlayın — incelemeyi geçince burada görünür.",
+    "myEmptyHint": "“Skinlerim” sekmesinden bir skin yayımlayın, incelemeyi geçince burada görünür.",
     "rejectionReason": "Ret nedeni",
     "removeFromGallery": "Galeriden kaldır",
     "type_skin": "Skinler",
@@ -3685,7 +3686,7 @@
     "renameTaken": "Bu adda bir skin zaten var",
     "imported": "Gardırobunuza eklendi",
     "loadErrorTitle": "Skinler kullanılamıyor",
-    "loadErrorHint": "Gardırobunuz okunamadı — tekrar deneyin, neden bir bildirimde görünecek.",
+    "loadErrorHint": "Gardırobunuz okunamadı: tekrar deneyin, neden bir bildirimde görünecek.",
     "catalogPickHint": "Modelde görmek için bir öğe seçin.",
     "catalogSource": "Kaynak: {{site}}",
     "catalogAdded": "Kataloğa eklendi",
@@ -3726,7 +3727,7 @@
     "renameError": "Skin yeniden adlandırılamadı",
     "pasteError": "Yapıştırılan görsel okunamadı",
     "catalogLoadError": "Katalog yüklenemedi",
-    "catalogLoadErrorHint": "Grubie sunucusu yanıt vermedi — bir dakika sonra tekrar deneyin.",
+    "catalogLoadErrorHint": "Grubie sunucusu yanıt vermedi: bir dakika sonra tekrar deneyin.",
     "catalogLoadErrorAuth": "Yayımladığınız skinleri görmek için yeniden giriş yapın.",
     "removeFromGalleryConfirm": "“{{name}}” galeriye ancak yeniden yayımlanıp moderasyondan geçince döner.",
     "removeFromGalleryError": "Skin galeriden kaldırılamadı",
@@ -3780,7 +3781,7 @@
     "searchEmpty": "Modrinth'te bir şey bulunamadı",
     "searchError": "Modrinth yanıt vermedi — bağlantınızı kontrol edip tekrar deneyin.",
     "substituteHint": "Modrinth'te yerine geçecek mod bulun",
-    "substituteFailedHint": "Yerine geçecek mod indirilemedi — bağlantınızı kontrol edin veya başka bir mod seçin.",
+    "substituteFailedHint": "Yerine geçecek mod indirilemedi: bağlantınızı kontrol edin veya başka bir mod seçin.",
     "progress": "Kuruluma hazır",
     "skipWarning": "Atlanan modlar kurulumda olmayacak — oyun çökebilir.",
     "continueWithSkipped": "Onlarsız devam et",
@@ -4666,7 +4667,7 @@
     "pause": "Duraklat",
     "resume": "Sürdür",
     "paused": "Duraklatıldı",
-    "pausing": "Duraklatılıyor — mevcut adım bekleniyor",
+    "pausing": "Duraklatılıyor: mevcut adım bekleniyor",
     "loaderTitle": "Yükleyici sürümü değiştiriliyor",
     "checkingFiles": "Dosyalar denetleniyor… {{done}}/{{total}}"
   },
@@ -4818,10 +4819,10 @@
     "title": "Haberler",
     "new": "Yeni",
     "noDate": "Tarih yok",
-    "emptyHint": "Akış şu anda boş — daha sonra tekrar bakın.",
+    "emptyHint": "Akış şu anda boş: daha sonra tekrar bakın.",
     "partialFailed": "Minecraft haberleri yüklenmedi",
     "offlineTitle": "Haberler çevrim dışıyken kullanılamaz",
-    "offlineHint": "İnternete bağlanın — akış kendiliğinden yüklenecek.",
+    "offlineHint": "İnternete bağlanın, akış kendiliğinden yüklenecek.",
     "sources": {
       "all": "Tümü",
       "minecraft": "Minecraft",
@@ -4972,7 +4973,7 @@
       },
       "emptyTurnWithTools": {
         "title": "Model hiçbir şey söylemedi",
-        "hint": "Model araç çağıramıyor gibi görünüyor — başka birini seçin."
+        "hint": "Model araç çağıramıyor gibi görünüyor: başka birini seçin."
       },
       "emptyTurnMidRun": {
         "title": "Model görevin ortasında durdu",
@@ -4980,11 +4981,11 @@
       },
       "auth": {
         "title": "Sağlayıcı anahtarı kabul etmedi",
-        "hint": "Sağlayıcı ayarlarındaki anahtarı kontrol edin — iptal edilmiş ya da hatalı kopyalanmış olabilir."
+        "hint": "Sağlayıcı ayarlarındaki anahtarı kontrol edin: iptal edilmiş ya da hatalı kopyalanmış olabilir."
       },
       "credit": {
         "title": "Sağlayıcı isteği ücretlendirmeyi reddetti",
-        "hint": "Anahtarın bakiyesi bitti — bakiye yükleyin veya başka bir sağlayıcı bağlayın."
+        "hint": "Anahtarın bakiyesi bitti: bakiye yükleyin veya başka bir sağlayıcı bağlayın."
       },
       "rateLimit": {
         "title": "Sağlayıcı istekleri sınırlıyor",
@@ -4992,15 +4993,15 @@
       },
       "badModel": {
         "title": "Sağlayıcıda bu model yok",
-        "hint": "Model kaldırılmış ya da bu anahtarla kullanılamıyor — başka birini seçin."
+        "hint": "Model kaldırılmış ya da bu anahtarla kullanılamıyor: başka birini seçin."
       },
       "noTools": {
         "title": "Bu model araç kullanamıyor",
-        "hint": "Kurulumlarınızı göremez — araç destekli bir model seçin."
+        "hint": "Kurulumlarınızı göremez: araç destekli bir model seçin."
       },
       "context": {
         "title": "Sohbet artık modele sığmıyor",
-        "hint": "Sohbetin başını özete sıkıştırın — asistan özetten devam eder."
+        "hint": "Sohbetin başını özete sıkıştırın, asistan özetten devam eder."
       },
       "timeout": {
         "title": "Sağlayıcı yanıt vermeyi bıraktı",
@@ -5008,11 +5009,11 @@
       },
       "network": {
         "title": "Sağlayıcıya ulaşılamadı",
-        "hint": "İstek bilgisayarınızdan hiç çıkmadı — bağlantıyı, VPN’i veya güvenlik duvarını kontrol edin."
+        "hint": "İstek bilgisayarınızdan hiç çıkmadı: bağlantıyı, VPN’i veya güvenlik duvarını kontrol edin."
       },
       "server": {
         "title": "Sağlayıcıda sorun var",
-        "hint": "Sorun başlatıcıda değil — bir dakika sonra tekrar deneyin."
+        "hint": "Sorun başlatıcıda değil: bir dakika sonra tekrar deneyin."
       },
       "unknown": {
         "title": "İstek başarısız",
@@ -5032,7 +5033,7 @@
       },
       "supportersOnly": {
         "title": "Grubie, projeyi destekleyenler içindir",
-        "hint": "Kendi yapay zekâ anahtarınızı bağlayın — sınırsız çalışır."
+        "hint": "Kendi yapay zekâ anahtarınızı bağlayın, sınırsız çalışır."
       }
     },
     "permission": {
@@ -5150,10 +5151,10 @@
       "defaultModelHint": "Model araç çağırmayı desteklemeli, yoksa asistan yalnızca yanıt verebilir.",
       "addTitle": "Yeni sağlayıcı",
       "editTitle": "Sağlayıcı ayarları",
-      "emptyHint": "Bir uç nokta ve anahtarını ekleyin — başlatıcı anahtarı asla başka bir yere göndermez.",
+      "emptyHint": "Bir uç nokta ve anahtarını ekleyin: başlatıcı anahtarı asla başka bir yere göndermez.",
       "apiKeyPlaceholder": "Anahtarı yapıştırın",
       "keyPrivacy": "Anahtar bu bilgisayarda, sistem tarafından şifrelenmiş olarak saklanır ve yalnızca {{host}} adresine gönderilir.",
-      "testHint": "Kaydetmeden önce anahtarı denetleyin — model listesi aynı yanıttan gelir.",
+      "testHint": "Kaydetmeden önce anahtarı denetleyin: model listesi aynı yanıttan gelir.",
       "selectHint": "Yeni sohbetlerin onunla başlaması için bir sağlayıcıya tıklayın.",
       "deleteConfirm": "“{{name}}” anahtarıyla birlikte silinsin mi?",
       "blocked": {
@@ -5163,11 +5164,11 @@
         "model": "Varsayılan bir model seçin"
       },
       "loadFailed": "Sağlayıcı listesi okunamadı",
-      "loadFailedHint": "Sağlayıcılarınız silinmedi — ai-providers.json erişilebilir olduğunda tekrar deneyin.",
+      "loadFailedHint": "Sağlayıcılarınız silinmedi. ai-providers.json erişilebilir olduğunda tekrar deneyin.",
       "deleteFailed": "Sağlayıcı silinmedi",
       "selectFailed": "Sağlayıcı değiştirilmedi",
       "builtinHint": "Başlatıcıya yerleşik · anahtarsız · destekleyenler için",
-      "deleteHint": "Anahtar bu bilgisayardan silinir — sağlayıcıyı geri getirmek için onu yeniden girmeniz gerekir."
+      "deleteHint": "Anahtar bu bilgisayardan silinir: sağlayıcıyı geri getirmek için onu yeniden girmeniz gerekir."
     },
     "searchChats": "Sohbet ara",
     "syncFailed": "Sohbetler eşitlenmedi — yeniden deneyin",
@@ -5177,8 +5178,8 @@
     "retry": "Tekrar sor",
     "copyTranscript": "Sohbeti kopyala",
     "answerFirst": "Önce yukarıdaki soruyu yanıtlayın",
-    "sendHint": "Enter — gönder, Shift+Enter — yeni satır",
-    "stopHint": "Esc — durdur",
+    "sendHint": "Enter: gönder, Shift+Enter: yeni satır",
+    "stopHint": "Esc: durdur",
     "toolsReady": "{{count}} araç kullanılabilir",
     "moreItems": "+{{count}} tane daha",
     "fieldCount": "{{count}} alan",
@@ -5409,6 +5410,7 @@
     "forward": "İleri",
     "searchHint": "Arama ve komutlar",
     "now": "Şimdi",
+    "sidebarResize": "Kenar çubuğu genişliği",
     "nav": {
       "instances": "Kurulumlar",
       "newInstance": "Yeni kurulum",
@@ -5777,15 +5779,15 @@
     "noChangelog": "Yazar bu sürümdeki değişiklikleri açıklamamış.",
     "changelogFailed": "Değişiklik günlüğü {{site}} sitesinden yüklenemedi.",
     "loadFailed": "Mod paketi {{site}} sitesinden yüklenemedi",
-    "loadFailedHint": "Kurulum her zamanki gibi çalışıyor — bağlantınızı kontrol edip tekrar deneyin.",
-    "downloadFailedHint": "Yeni sürüm {{site}} sitesinden indirilemedi — bağlantınızı kontrol edip tekrar deneyin.",
+    "loadFailedHint": "Kurulum her zamanki gibi çalışıyor: bağlantınızı kontrol edip tekrar deneyin.",
+    "downloadFailedHint": "Yeni sürüm {{site}} sitesinden indirilemedi: bağlantınızı kontrol edip tekrar deneyin.",
     "downloadsCount": "İndirmeler: {{value}}",
     "upToDate": "Mod paketinin en son sürümüne sahipsiniz.",
     "updateTo": "{{version}} sürümüne güncelle",
     "switchTo": "{{version}} sürümüne geç",
     "newInstance": "{{version}} ile yeni kurulum",
     "otherGame": "Bu sürüm Minecraft {{version}} için",
-    "otherGameHint": "Oyun sürümü değiştirilemez — mod paketi yeni bir kurulum olarak yüklenir, mevcut kurulum olduğu gibi kalır.",
+    "otherGameHint": "Oyun sürümü değiştirilemez: mod paketi yeni bir kurulum olarak yüklenir, mevcut kurulum olduğu gibi kalır.",
     "otherProject": "Bu dosya başka bir mod paketine ait: {{title}}",
     "loaderMissing": "Bu mod paketi sürümünün ihtiyaç duyduğu yükleyici sürümü bulunamadı.",
     "openSite": "{{site}} sitesinde aç",
@@ -5877,7 +5879,7 @@
       },
       "mirror-cooldown": {
         "label": "Yedek sunucu kullanılamıyor",
-        "hint": "Yedek sunucu yanıt vermiyor — birkaç dakika indirmeler resmî sunuculardan yapılır"
+        "hint": "Yedek sunucu yanıt vermiyor: birkaç dakika indirmeler resmî sunuculardan yapılır"
       },
       "official-first": {
         "label": "Resmî kaynak",
@@ -6003,7 +6005,7 @@
     "noLinesHint": "Satırlar, oyun onları yazar yazmaz görünür.",
     "analyzing": "Ne olduğu anlaşılıyor…",
     "unknownCrash": "Bu çökmeyi tanıyamadık",
-    "unknownCrashHint": "Raporu açın veya yapay zekâ asistanına sorun — günlüğün tamamını okur.",
+    "unknownCrashHint": "Raporu açın veya yapay zekâ asistanına sorun, günlüğün tamamını okur.",
     "exitCode": "Çıkış kodu",
     "exit": {
       "ok": "Normal şekilde kapandı",
@@ -6054,7 +6056,7 @@
     "worldStats": "Dünya istatistikleri",
     "worldStatsEmpty": "Henüz dünya verisi yok: rakamlar ilk oturumdan sonra görünür",
     "worldStatsFailed": "Dünya istatistikleri okunamadı — aşağıdaki rakamlar eksik",
-    "worldStatsPartial": "Bazı dünya istatistikleri okunamadı — aşağıdaki rakamlar düşük olabilir",
+    "worldStatsPartial": "Bazı dünya istatistikleri okunamadı: aşağıdaki rakamlar düşük olabilir",
     "worldStatsPartialShort": "Eksik veri",
     "favouriteInstance": "En çok oynanan",
     "mutualFriends": "Ortak arkadaşlar",
@@ -6201,7 +6203,7 @@
     "similar": "Zaten var: {{names}}",
     "ownPacks": "Yayımladığınız paketler",
     "alreadyInstalled": "kurulu",
-    "openInstalled": "Zaten kurulu — kurulumu açın",
+    "openInstalled": "Zaten kurulu: kurulumu açın",
     "stats": {
       "downloads": "İndirmeler",
       "follows": "Takipçiler"
@@ -6212,7 +6214,7 @@
     "cancelConfirmKeep": "Kuruluma devam et",
     "installCancelled": "Kurulum iptal edildi",
     "modpackFileRequired": "Mod paketi dosyası hâlâ eksik",
-    "modpackFileRequiredHint": "Mod paketi atlanamaz veya değiştirilemez — dosyayı elle indirip pencereye ekleyin.",
+    "modpackFileRequiredHint": "Mod paketi atlanamaz veya değiştirilemez: dosyayı elle indirip pencereye ekleyin.",
     "contentFailed": "Kurulum oluşturulmadı: dosyaları yazılamadı",
     "contentFailedHint": "Diskteki boş alanı kontrol edip tekrar deneyin.",
     "extraFilesFailed": "Kurulum oluşturuldu, ancak her dosya indirilmedi",
@@ -6332,7 +6334,7 @@
       "notFound": "Bu sürüm artık Minecraft sürümünüz için mevcut değil."
     },
     "done": "Yükleyici {{version}} sürümüne geçti",
-    "doneHint": "{{version}} saklanıyor — kurulum ayarlarından geri yükleyebilirsiniz.",
+    "doneHint": "{{version}} saklanıyor: kurulum ayarlarından geri yükleyebilirsiniz.",
     "failed": "Yükleyici sürümü değiştirilemedi",
     "failedHint": "Kurulum {{version}} sürümünde kalıyor.",
     "cancelled": "Sürüm değişikliği iptal edildi — kurulum değiştirilmedi.",
@@ -6342,11 +6344,11 @@
     },
     "ornithe": {
       "title": "Modlar başka bir Ornithe nesli için derlenmiş",
-      "switchHint": "{{mods}}: gen{{generation}} için derlenmiş, kurulum ise gen{{current}} kullanıyor — yükleyiciyi değiştirin.",
+      "switchHint": "{{mods}}: gen{{generation}} için derlenmiş, kurulum ise gen{{current}} kullanıyor; yükleyiciyi değiştirin.",
       "switchAction": "gen{{generation}} nesline geç",
       "switching": "Yükleyici {{version}} sürümüne geçiriliyor…",
       "mixedTitle": "Farklı Ornithe nesilleri için modlar",
-      "mixedHint": "{{mods}}: gen{{generation}} için derlenmiş — bunları kaldırın ya da gen{{current}} sürümlerini kurun.",
+      "mixedHint": "{{mods}}: gen{{generation}} için derlenmiş; bunları kaldırın ya da gen{{current}} sürümlerini kurun.",
       "more": "{{list}} ve {{count}} tane daha"
     }
   },
@@ -6387,7 +6389,7 @@
     },
     "whatsNew": "{{version}} sürümünde neler yeni",
     "notesUnavailable": "Değişiklik listesi kullanılamıyor",
-    "notesUnavailableHint": "Notlar henüz yayımlanmadı — güncelleme onlarsız da olur.",
+    "notesUnavailableHint": "Notlar henüz yayımlanmadı: güncelleme onlarsız da olur.",
     "errors": {
       "unknown": "Güncelleme indirilemedi — başlatıcı daha sonra yeniden deneyecek.",
       "target": "Güncelleme sunucusu",
@@ -6461,7 +6463,7 @@
       "running": "Aynı dosyalar birleştiriliyor…"
     },
     "otherDrives": "Diğer sürücüler:",
-    "driveHint": "Kurulumları, Java'yı ve dünyaları {{drive}} sürücüsünde tutun — orada {{free}} boş"
+    "driveHint": "Kurulumları, Java'yı ve dünyaları {{drive}} sürücüsünde tutun (orada {{free}} boş)"
   },
   "supportReport": {
     "title": "Destek için rapor",
@@ -6925,6 +6927,7 @@
         "topbar": "Üst çubuk"
       },
       "info": "İşaretler",
+      "tooltip": "İpuçları",
       "ownColors": "Kendi renkleri",
       "ownColorsDescription": "Rengi kendiniz belirlemek için işaretleyin, yoksa temelden gelir",
       "ownColor": "Kendi rengi: {{name}}",
@@ -7062,7 +7065,7 @@
       "postExit": "Oyun kapandıktan sonra",
       "postExitDescription": "Oyun kapandığında çalışır; çıkış kodu $INST_EXIT_CODE içindedir.",
       "configure": "Ayarla",
-      "inheritedHint": "Şu an başlatıcının genel ayarları geçerli — burada yapılan her değişiklik bu kurulum için ayrı ayar oluşturur.",
+      "inheritedHint": "Şu an başlatıcının genel ayarları geçerli: burada yapılan her değişiklik bu kurulum için ayrı ayar oluşturur.",
       "summaryWrapper": "sarmalayıcı",
       "summaryEnv": "değişkenler",
       "summaryHooks": "komutlar",
@@ -7100,7 +7103,7 @@
     "optionalHint": "İşaretlenmeyen dosyalar kapalı olarak indirilir.",
     "optionalFooter": "İşaretsiz dosyalar kapalı indirilir; daha sonra İçerik bölümünden açabilirsiniz",
     "unknown": "Bulunamadı",
-    "unknownHint": "Bu dosyalar CurseForge ve Modrinth'te yok — yalnızca yazarına güvendiklerinizi işaretleyin.",
+    "unknownHint": "Bu dosyalar CurseForge ve Modrinth'te yok: yalnızca yazarına güvendiklerinizi işaretleyin.",
     "unknownRow": "CurseForge’da ve Modrinth’te bulunamadı",
     "uncheckedRow": "CurseForge ve Modrinth’te kontrol edilemedi",
     "unknownFooter": "CurseForge’da veya Modrinth’te olmayan işaretsiz dosyalar kurulmaz",
@@ -7177,7 +7180,7 @@
     "title": "Ortak oyun ayarları",
     "connect": "Bağla",
     "disconnect": "Bağlantıyı kes",
-    "offHint": "Bu kurulumun kendi ayarları var — bağlanınca bir yedeğe kaydedilir.",
+    "offHint": "Bu kurulumun kendi ayarları var: bağlanınca bir yedeğe kaydedilir.",
     "pending": "Ortak ayarlar ilk başlatmada uygulanır",
     "connected": "Kurulum artık ortak ayarları kullanıyor",
     "disconnected": "Bağlantı kesildi: kurulumun kendi ayarları geri geldi",
@@ -7319,7 +7322,7 @@
     "loadingTitle": "Bağlantı açılıyor…",
     "description": "Sürüm ve bağımlılıklar kendiliğinden seçilir.",
     "notFound": "Bağlantı açılamadı",
-    "notFoundHint": "Modrinth veya CurseForge yanıt vermedi ya da bağlantıda bir şey yok — daha sonra tekrar deneyin.",
+    "notFoundHint": "Modrinth veya CurseForge yanıt vermedi ya da bağlantıda bir şey yok: daha sonra tekrar deneyin.",
     "noInstances": "Henüz değiştirebileceğiniz bir kurulum yok",
     "createInstance": "Yeni kurulum",
     "installed": "“{{title}}”, “{{instance}}” kurulumuna yüklendi",
@@ -7398,7 +7401,7 @@
       "since": "Oturumlar {{date}} tarihinden beri sayılıyor; yalnızca toplamları, takma adlar olmadan görürsünüz.",
       "noSessionsYet": "Sayım başladığından beri kimse oynamadı — yalnızca toplamları, takma adlar olmadan göreceksiniz.",
       "failed": "Analiz yüklenemedi",
-      "failedHint": "Grubie sunucusu yanıt vermedi — bir dakika sonra tekrar deneyin.",
+      "failedHint": "Grubie sunucusu yanıt vermedi: bir dakika sonra tekrar deneyin.",
       "unavailable": "Analiz henüz kullanılamıyor",
       "unavailableHint": "Analiz, Grubie sunucusu oturumları saymaya başlayınca görünecek.",
       "activePlayersCount_one": "30 günde {{count}} oyuncu",
@@ -7477,13 +7480,13 @@
     "continue": "Devam et",
     "locked": "Suçlu aranıyor — modları sihirbazdan çıktıktan sonra değiştirebilirsiniz",
     "reminder": "“{{name}}” içindeki suçlu araması bitmedi",
-    "reminderHint": "Bazı modlar kapalı — aramaya devam edin ya da onları geri getirmek için sihirbazdan çıkın.",
+    "reminderHint": "Bazı modlar kapalı: aramaya devam edin ya da onları geri getirmek için sihirbazdan çıkın.",
     "finished": "Modlar eski hâline döndü",
     "finishedDisabled_one": "Modlar eski hâline döndü, suçlu kapalı",
     "finishedDisabled_other": "Modlar eski hâline döndü, {{count}} mod kapalı",
     "renameFailed_one": "{{count}} dosya değiştirilemedi",
     "renameFailed_other": "{{count}} dosya değiştirilemedi",
-    "renameFailedHint": "Dosyayı başka bir program kullanıyor — onu kapatıp adımı tekrarlayın.",
+    "renameFailedHint": "Dosyayı başka bir program kullanıyor: onu kapatıp adımı tekrarlayın.",
     "reason": {
       "running": "Önce oyunu kapatın — oyun açıkken mod dosyaları kilitlidir.",
       "exists": "Bu kurulumda zaten bir arama sürüyor.",
@@ -7575,8 +7578,8 @@
   },
   "modpackScan": {
     "unlisted": "“{{name}}” katalogdan kaldırıldı",
-    "unlistedHint_one": "{{files}} içinde kötü amaçlı kod bulundu — modu değiştirip kurulumu yeniden yayımlayın.",
-    "unlistedHint_other": "{{files}} içinde kötü amaçlı kod bulundu — modları değiştirip kurulumu yeniden yayımlayın.",
+    "unlistedHint_one": "{{files}} içinde kötü amaçlı kod bulundu: modu değiştirip kurulumu yeniden yayımlayın.",
+    "unlistedHint_other": "{{files}} içinde kötü amaçlı kod bulundu: modları değiştirip kurulumu yeniden yayımlayın.",
     "open": "Kurulumu aç"
   },
   "optifine": {
@@ -7617,7 +7620,7 @@
     },
     "notes": {
       "terms": "Dosya resmi optifine.net sitesinden indirilir ve yalnızca bu bilgisayarda saklanır; biz onu dağıtmıyoruz. İndirme başarısız olursa OptiFine sayfası açılır: oradaki Download düğmesine tıklayın.",
-      "forgeOlder": "Forge {{version}} veya daha yenisi gerekli — Forge'u güncelleyin ya da daha eski bir OptiFine seçin.",
+      "forgeOlder": "Forge {{version}} veya daha yenisi gerekli: Forge'u güncelleyin ya da daha eski bir OptiFine seçin.",
       "shaders": "Gölgelendirici paketlerini shaderpacks klasörüne koyup açın: Seçenekler → Görüntü Ayarları → Shaders."
     },
     "actions": {

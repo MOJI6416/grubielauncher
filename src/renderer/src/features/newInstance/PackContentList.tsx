@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { Package, Search, ShieldQuestion } from "@/components/icons";
+import { Package, ShieldQuestion } from "@/components/icons";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
 import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
 import type { ProjectType, Provider } from "@/types/ModManager";
@@ -12,6 +11,7 @@ import { ContentProviderIcon } from "@renderer/components/ContentProviderIcon";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { PACK_CONTENT_ORDER } from "./packSummary";
+import { SearchField } from "@renderer/components/SearchField";
 
 const ROW_HEIGHT = 36;
 
@@ -175,22 +175,13 @@ export function PackContentList({
       </header>
 
       {items.length > 8 && (
-        <div className="relative mx-2 mb-1 shrink-0">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
-          <Input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape" && query) {
-                event.stopPropagation();
-                setQuery("");
-              }
-            }}
-            placeholder={t("packContent.filter")}
-            aria-label={t("packContent.filter")}
-            className="h-8 pl-8"
-          />
-        </div>
+        <SearchField
+          className="mx-2 mb-1 shrink-0"
+          value={query}
+          onValueChange={setQuery}
+          placeholder={t("packContent.filter")}
+          aria-label={t("packContent.filter")}
+        />
       )}
 
       <div ref={setScrollElement} className="min-h-0 flex-1 overflow-y-auto px-1 pb-1">

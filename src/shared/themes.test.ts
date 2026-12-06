@@ -268,6 +268,20 @@ describe("info colour", () => {
   });
 });
 
+describe("tooltip colour", () => {
+  it("leaves tooltips on the floating glass when the theme has none", () => {
+    expect(themeVariables(custom(), VIOLET)).not.toHaveProperty("--tooltip");
+  });
+
+  it("paints tooltips in the theme's own colour with readable text", () => {
+    const theme = normalizeTheme({ ...custom(), colors: { ...custom().colors, tooltip: "#F4F1E8" } })!;
+    expect(theme.colors.tooltip).toBe("#f4f1e8");
+    const vars = themeVariables(theme, VIOLET);
+    expect(vars["--tooltip"]).toBe("#f4f1e8");
+    expect(contrastRatio(vars["--tooltip-foreground"], "#f4f1e8")).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
 describe("titleBarColors", () => {
   it("keeps the window buttons of Grubie exactly as before", () => {
     expect(titleBarColors(findTheme(DEFAULT_THEME_ID, []))).toEqual({

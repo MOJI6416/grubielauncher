@@ -73,6 +73,7 @@ import { ContentDetails, DetailProgress } from "./ContentDetails";
 import { ImportMode } from "./ImportLocalDialog";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { type DetailState, type Scope } from "./contentManagerParts";
+import { foreignCatalogLoader } from "./catalogLoader";
 import {
   Empty,
   EmptyContent,
@@ -165,6 +166,7 @@ export interface ContentListPaneProps {
   listBusy: boolean;
   loadDetail: (entry: ContentEntry, keepStack: boolean) => Promise<void>;
   loader: Loader | undefined;
+  browseLoaders?: Loader[];
   modpackProgress: DetailProgress | null;
   needsFileTimes: boolean;
   openTrashFolder: () => Promise<void>;
@@ -259,6 +261,7 @@ export function ContentListPane({
   listBusy,
   loadDetail,
   loader,
+  browseLoaders,
   modpackProgress,
   needsFileTimes,
   openTrashFolder,
@@ -506,10 +509,18 @@ export function ContentListPane({
                                 : undefined
                       }
                       foreignLoader={
-                        entry.installed?.loader &&
-                        entry.installed.loader !== loader
-                          ? entry.installed.loader
-                          : undefined
+                        entry.installed
+                          ? entry.installed.loader &&
+                            entry.installed.loader !== loader
+                            ? entry.installed.loader
+                            : undefined
+                          : browseLoaders
+                            ? foreignCatalogLoader(
+                                entry.project?.loaders,
+                                loader,
+                                browseLoaders,
+                              )
+                            : undefined
                       }
                       metric={metric}
                       changedAt={

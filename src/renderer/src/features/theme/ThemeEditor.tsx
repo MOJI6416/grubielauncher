@@ -41,13 +41,14 @@ type BaseColor = "background" | "surface" | "foreground";
 type OwnColor = "accent" | ThemeOptionalColor;
 
 const BASE_COLORS: BaseColor[] = ["background", "surface", "foreground"];
-const OWN_COLORS: OwnColor[] = ["accent", "info", "sidebar", "topbar"];
+const OWN_COLORS: OwnColor[] = ["accent", "info", "sidebar", "topbar", "tooltip"];
 
 const OWN_LABEL: Record<OwnColor, string> = {
   accent: "theme.editor.accent",
   info: "theme.editor.info",
   sidebar: "theme.editor.zone.sidebar",
   topbar: "theme.editor.zone.topbar",
+  tooltip: "theme.editor.tooltip",
 };
 
 function ColorField({
@@ -192,6 +193,7 @@ export function ThemeEditor({
     info: DEFAULT_INFO[draft.mode],
     sidebar: themePalette(draft, accent).surface1,
     topbar: draft.colors.background,
+    tooltip: themePalette(draft, accent).surface3,
   };
 
   const ownValue = (key: OwnColor): string | undefined =>

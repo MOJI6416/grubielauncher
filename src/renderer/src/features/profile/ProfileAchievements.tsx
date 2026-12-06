@@ -6,13 +6,11 @@ import {
   LayoutGrid,
   Lock,
   RefreshCw,
-  Search,
   SearchX,
   Trophy,
   TriangleAlert,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
@@ -61,6 +59,7 @@ import { ServerProgressNote } from "@renderer/features/companion/ServerProgressN
 import { accountAtom, accountsAtom } from "@renderer/stores/atoms";
 import { transferCandidates } from "./progressTransfer";
 import { TransferProgressDialog } from "./TransferProgressDialog";
+import { SearchField } from "@renderer/components/SearchField";
 
 const api = window.api;
 
@@ -244,15 +243,14 @@ export function ProfileAchievements({
 
       <div className="flex shrink-0 flex-col gap-2">
         <div className="flex items-center gap-2">
-          <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
-            <Input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={t("achievements.search")}
-              className="h-9 pl-8"
-            />
-          </div>
+          <SearchField
+            className="flex-1"
+            inputClassName="h-9"
+            value={query}
+            onValueChange={setQuery}
+            placeholder={t("achievements.search")}
+            aria-label={t("achievements.search")}
+          />
 
           <SegmentedControl
             value={status}

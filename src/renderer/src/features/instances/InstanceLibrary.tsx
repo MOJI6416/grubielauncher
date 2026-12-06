@@ -165,6 +165,10 @@ import { showUndoToast } from "@renderer/utilities/undoToast";
 import { openAddAccount } from "@renderer/features/accounts/addAccountRequest";
 import { PopularModpacks } from "./PopularModpacks";
 import { countFeature } from "@renderer/features/usage/usage";
+import {
+  ClearSearchButton,
+  clearsOnEscape,
+} from "@renderer/components/SearchField";
 
 const api = window.api;
 
@@ -223,6 +227,7 @@ export function InstanceLibrary({
   const { t } = useTranslation();
 
   const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
   const [filters, setFilters] = useState<LibraryFilters>(EMPTY_LIBRARY_FILTERS);
   const [renamingGroup, setRenamingGroup] = useState<{
     id: string;
@@ -623,21 +628,26 @@ export function InstanceLibrary({
               <label className="flex h-9 w-full max-w-90 min-w-0 items-center gap-2 rounded-lg bg-surface-2 pr-1 pl-3 focus-within:ring-2 focus-within:ring-ring">
                 <Search className="size-4 shrink-0 text-faint" />
                 <input
+                  ref={searchRef}
                   value={query}
                   placeholder={t("versions.searchPlaceholder")}
                   aria-label={t("versions.searchPlaceholder")}
                   className="h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-faint"
                   onChange={(event) => setQuery(event.target.value)}
                   onKeyDown={(event) => {
-                    if (event.key === "Escape" && query) {
-                      event.preventDefault();
-                      setQuery("");
-                      return;
-                    }
+                    clearsOnEscape(event, query, () => setQuery(""));
                     if (event.key !== "ArrowDown") return;
                     if (focusOption(1)) event.preventDefault();
                   }}
                 />
+                {query && (
+                  <ClearSearchButton
+                    onClear={() => {
+                      setQuery("");
+                      searchRef.current?.focus();
+                    }}
+                  />
+                )}
                 <DropdownMenu>
                   <Hint content={t("versions.filters.title")}>
                     <DropdownMenuTrigger asChild>

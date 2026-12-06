@@ -11,7 +11,9 @@ import {
   LONG_LIMIT,
   budgetFrom,
   flattenStrings,
+  hintContentKeys,
   measureBundle,
+  tooltipDashes,
 } from "./copy-metrics.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -94,21 +96,23 @@ function objectPaths(bundle, prefix = "", into = new Map()) {
 function scanSources() {
   const literals = new Set();
   const stems = new Set();
+  const hintKeys = new Set();
 
   for (const file of sourceFiles(SOURCE_ROOT)) {
     const source = readFileSync(file, "utf-8");
+    for (const key of hintContentKeys(source)) hintKeys.add(key);
     for (const match of source.matchAll(LITERAL)) literals.add(match[2]);
     for (const match of source.matchAll(TEMPLATE_STEM)) stems.add(match[1]);
     for (const match of source.matchAll(CONCAT_STEM)) stems.add(match[2]);
   }
 
-  return { literals, stems };
+  return { literals, stems, hintKeys };
 }
 
 function classifyKeys(bundle) {
   const keys = flattenStrings(bundle).map((entry) => entry.key);
   const containers = objectPaths(bundle);
-  const { literals, stems } = scanSources();
+  const { literals, stems, hintKeys } = scanSources();
 
   const dynamicStems = new Set(
     [...stems].filter((stem) => stem.includes(".")),
@@ -143,7 +147,11 @@ function classifyKeys(bundle) {
     unused.push(key);
   }
 
-  return { unused: unused.sort(), dynamic };
+  return {
+    unused: unused.sort(),
+    dynamic,
+    tooltipDashes: tooltipDashes(bundle, hintKeys),
+  };
 }
 
 function pad(value, width, left = false) {
@@ -207,6 +215,7 @@ function printReport(lang, report, usage, all) {
   console.log(`  longer than ${LONG_LIMIT}:        ${report.total.long}`);
   console.log(`  2+ sentences:          ${report.total.multiSentence}`);
   console.log(`  with jargon:           ${report.total.jargon}`);
+  console.log(`  tooltips with a dash:  ${usage.tooltipDashes.length}`);
   console.log(`  probably unused keys:  ${usage.unused.length}`);
   console.log(
     `  dynamic, not checked:  ${dynamicKeys} keys under ${usage.dynamic.size} prefixes`,
@@ -227,6 +236,11 @@ function printReport(lang, report, usage, all) {
     console.log(`  ${entry.key}: ${entry.jargon.join(", ")}`);
   }
   printMore(jargon, all);
+  console.log("");
+
+  console.log("Tooltips with a long dash (write a colon, a comma or two sentences)");
+  for (const key of capped(usage.tooltipDashes, all)) console.log(`  ${key}`);
+  printMore(usage.tooltipDashes, all);
   console.log("");
 
   console.log("Probably unused keys");

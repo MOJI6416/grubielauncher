@@ -6,7 +6,7 @@
     "multiSentence": 0
   },
   "accounts": {
-    "chars": 7388,
+    "chars": 7378,
     "explanatory": 20,
     "long": 0,
     "multiSentence": 0
@@ -18,13 +18,13 @@
     "multiSentence": 0
   },
   "addVersion": {
-    "chars": 827,
+    "chars": 825,
     "explanatory": 3,
     "long": 0,
     "multiSentence": 0
   },
   "agent": {
-    "chars": 9233,
+    "chars": 9221,
     "explanatory": 38,
     "long": 0,
     "multiSentence": 0
@@ -36,13 +36,13 @@
     "multiSentence": 0
   },
   "app": {
-    "chars": 1150,
+    "chars": 1149,
     "explanatory": 6,
     "long": 1,
     "multiSentence": 0
   },
   "appUpdate": {
-    "chars": 847,
+    "chars": 846,
     "explanatory": 4,
     "long": 0,
     "multiSentence": 0
@@ -60,13 +60,13 @@
     "multiSentence": 0
   },
   "bisect": {
-    "chars": 3364,
+    "chars": 3362,
     "explanatory": 4,
     "long": 0,
     "multiSentence": 0
   },
   "blockedMods": {
-    "chars": 999,
+    "chars": 998,
     "explanatory": 4,
     "long": 0,
     "multiSentence": 0
@@ -84,7 +84,7 @@
     "multiSentence": 0
   },
   "catalogInstall": {
-    "chars": 428,
+    "chars": 427,
     "explanatory": 2,
     "long": 0,
     "multiSentence": 0
@@ -96,31 +96,31 @@
     "multiSentence": 0
   },
   "common": {
-    "chars": 519,
+    "chars": 518,
     "explanatory": 2,
     "long": 0,
     "multiSentence": 0
   },
   "community": {
-    "chars": 382,
+    "chars": 381,
     "explanatory": 3,
     "long": 0,
     "multiSentence": 0
   },
   "companion": {
-    "chars": 647,
+    "chars": 646,
     "explanatory": 2,
     "long": 0,
     "multiSentence": 0
   },
   "configs": {
-    "chars": 2971,
+    "chars": 2970,
     "explanatory": 12,
     "long": 0,
     "multiSentence": 2
   },
   "connections": {
-    "chars": 996,
+    "chars": 995,
     "explanatory": 5,
     "long": 0,
     "multiSentence": 0
@@ -138,7 +138,7 @@
     "multiSentence": 0
   },
   "dataLocation": {
-    "chars": 1344,
+    "chars": 1340,
     "explanatory": 5,
     "long": 0,
     "multiSentence": 0
@@ -204,7 +204,7 @@
     "multiSentence": 0
   },
   "friends": {
-    "chars": 8105,
+    "chars": 8099,
     "explanatory": 17,
     "long": 0,
     "multiSentence": 0
@@ -228,7 +228,7 @@
     "multiSentence": 0
   },
   "groups": {
-    "chars": 2987,
+    "chars": 2981,
     "explanatory": 10,
     "long": 0,
     "multiSentence": 0
@@ -246,7 +246,7 @@
     "multiSentence": 0
   },
   "installationProgress": {
-    "chars": 1009,
+    "chars": 1008,
     "explanatory": 0,
     "long": 0,
     "multiSentence": 0
@@ -294,7 +294,7 @@
     "multiSentence": 0
   },
   "launchSettings": {
-    "chars": 1148,
+    "chars": 1136,
     "explanatory": 11,
     "long": 0,
     "multiSentence": 0
@@ -312,7 +312,7 @@
     "multiSentence": 3
   },
   "launcherImport": {
-    "chars": 2166,
+    "chars": 2165,
     "explanatory": 5,
     "long": 0,
     "multiSentence": 0
@@ -330,7 +330,7 @@
     "multiSentence": 0
   },
   "loaderUpdate": {
-    "chars": 2545,
+    "chars": 2540,
     "explanatory": 4,
     "long": 0,
     "multiSentence": 0
@@ -342,13 +342,13 @@
     "multiSentence": 0
   },
   "logs": {
-    "chars": 1784,
+    "chars": 1783,
     "explanatory": 9,
     "long": 0,
     "multiSentence": 0
   },
   "manageSkins": {
-    "chars": 5040,
+    "chars": 5038,
     "explanatory": 14,
     "long": 0,
     "multiSentence": 0
@@ -360,7 +360,7 @@
     "multiSentence": 0
   },
   "mirror": {
-    "chars": 283,
+    "chars": 282,
     "explanatory": 4,
     "long": 0,
     "multiSentence": 0
@@ -372,13 +372,13 @@
     "multiSentence": 0
   },
   "modManager": {
-    "chars": 8720,
+    "chars": 8708,
     "explanatory": 28,
     "long": 0,
     "multiSentence": 0
   },
   "modSets": {
-    "chars": 1461,
+    "chars": 1458,
     "explanatory": 5,
     "long": 0,
     "multiSentence": 0
@@ -390,7 +390,7 @@
     "multiSentence": 0
   },
   "modpack": {
-    "chars": 3364,
+    "chars": 3359,
     "explanatory": 11,
     "long": 0,
     "multiSentence": 0
@@ -402,7 +402,7 @@
     "multiSentence": 0
   },
   "modpackScan": {
-    "chars": 386,
+    "chars": 382,
     "explanatory": 4,
     "long": 0,
     "multiSentence": 0
@@ -414,13 +414,13 @@
     "multiSentence": 0
   },
   "newInstance": {
-    "chars": 2941,
+    "chars": 2937,
     "explanatory": 8,
     "long": 0,
     "multiSentence": 0
   },
   "news": {
-    "chars": 559,
+    "chars": 558,
     "explanatory": 3,
     "long": 0,
     "multiSentence": 0
@@ -432,13 +432,13 @@
     "multiSentence": 0
   },
   "optifine": {
-    "chars": 1981,
+    "chars": 1980,
     "explanatory": 0,
     "long": 1,
     "multiSentence": 1
   },
   "overlay": {
-    "chars": 299,
+    "chars": 298,
     "explanatory": 2,
     "long": 0,
     "multiSentence": 0
@@ -450,13 +450,13 @@
     "multiSentence": 0
   },
   "packAuthor": {
-    "chars": 1903,
+    "chars": 1902,
     "explanatory": 10,
     "long": 0,
     "multiSentence": 0
   },
   "packContent": {
-    "chars": 648,
+    "chars": 647,
     "explanatory": 2,
     "long": 0,
     "multiSentence": 0
@@ -474,7 +474,7 @@
     "multiSentence": 0
   },
   "profile": {
-    "chars": 1060,
+    "chars": 1057,
     "explanatory": 3,
     "long": 0,
     "multiSentence": 0
@@ -486,7 +486,7 @@
     "multiSentence": 3
   },
   "screenshots": {
-    "chars": 732,
+    "chars": 730,
     "explanatory": 4,
     "long": 0,
     "multiSentence": 0
@@ -498,7 +498,7 @@
     "multiSentence": 0
   },
   "selectPaths": {
-    "chars": 743,
+    "chars": 742,
     "explanatory": 5,
     "long": 0,
     "multiSentence": 0
@@ -510,7 +510,7 @@
     "multiSentence": 5
   },
   "serverManager": {
-    "chars": 2511,
+    "chars": 2508,
     "explanatory": 8,
     "long": 5,
     "multiSentence": 12
@@ -522,31 +522,31 @@
     "multiSentence": 0
   },
   "servers": {
-    "chars": 2490,
+    "chars": 2489,
     "explanatory": 7,
     "long": 0,
     "multiSentence": 1
   },
   "settings": {
-    "chars": 11163,
+    "chars": 11157,
     "explanatory": 39,
     "long": 0,
     "multiSentence": 0
   },
   "share": {
-    "chars": 7817,
+    "chars": 7815,
     "explanatory": 28,
     "long": 0,
     "multiSentence": 0
   },
   "sharedSettings": {
-    "chars": 1743,
+    "chars": 1742,
     "explanatory": 3,
     "long": 0,
     "multiSentence": 0
   },
   "shell": {
-    "chars": 604,
+    "chars": 625,
     "explanatory": 4,
     "long": 0,
     "multiSentence": 0
@@ -600,8 +600,8 @@
     "multiSentence": 0
   },
   "theme": {
-    "chars": 3539,
-    "explanatory": 14,
+    "chars": 3546,
+    "explanatory": 15,
     "long": 0,
     "multiSentence": 0
   },
@@ -636,19 +636,19 @@
     "multiSentence": 0
   },
   "versionStatistics": {
-    "chars": 2471,
+    "chars": 2453,
     "explanatory": 9,
     "long": 0,
     "multiSentence": 0
   },
   "versions": {
-    "chars": 9011,
+    "chars": 8988,
     "explanatory": 50,
     "long": 4,
     "multiSentence": 5
   },
   "voice": {
-    "chars": 1818,
+    "chars": 1817,
     "explanatory": 10,
     "long": 1,
     "multiSentence": 0
@@ -660,7 +660,7 @@
     "multiSentence": 0
   },
   "webLogin": {
-    "chars": 448,
+    "chars": 446,
     "explanatory": 5,
     "long": 0,
     "multiSentence": 0
@@ -702,14 +702,14 @@
     "multiSentence": 0
   },
   "worlds": {
-    "chars": 2108,
+    "chars": 2104,
     "explanatory": 8,
     "long": 0,
     "multiSentence": 5
   },
   "_total": {
-    "chars": 169878,
-    "explanatory": 686,
+    "chars": 169732,
+    "explanatory": 687,
     "long": 21,
     "multiSentence": 55
   }

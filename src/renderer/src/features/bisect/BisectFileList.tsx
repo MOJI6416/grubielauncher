@@ -1,13 +1,13 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { Package, Pin, Search } from "@/components/icons";
+import { Package, Pin } from "@/components/icons";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
 import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
+import { SearchField } from "@renderer/components/SearchField";
 
 const ROW_HEIGHT = 34;
 
@@ -66,20 +66,14 @@ export function BisectFileList({
       </header>
 
       {items.length > 8 && (
-        <div className="relative shrink-0 border-b border-border px-1.5 py-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-3.5 -translate-y-1/2 text-faint" />
-          <Input
+        <div className="shrink-0 border-b border-border px-1.5 py-1">
+          <SearchField
+            size="sm"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape" && query) {
-                event.stopPropagation();
-                setQuery("");
-              }
-            }}
+            onValueChange={setQuery}
             placeholder={t("bisect.search")}
             aria-label={t("bisect.search")}
-            className="h-7 border-transparent bg-surface-2 pl-7 text-xs"
+            inputClassName="border-transparent bg-surface-2"
           />
         </div>
       )}

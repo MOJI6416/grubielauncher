@@ -184,6 +184,10 @@ export const ContentRow = memo(function ContentRow({
   const updateLabel = latestVersion
     ? t("modManager.updateTo", { version: latestVersion })
     : t("common.update");
+  const updateHint =
+    versionLabel && latestVersion
+      ? `${versionLabel} → ${latestVersion}`
+      : updateLabel;
 
   return (
     <ContextMenu onOpenChange={setContextOpen}>
@@ -410,11 +414,11 @@ export const ContentRow = memo(function ContentRow({
             ) : isLibrary ? (
               <>
                 {hasUpdate && canEdit && (
-                  <Hint content={lockedHint ?? updateLabel}>
+                  <Hint content={lockedHint ?? updateHint}>
                     <Button
                       size="xs"
                       variant="ghost"
-                      className="text-warning hover:bg-warning/15 hover:text-warning"
+                      className="text-success hover:bg-success/15 hover:text-success"
                       disabled={isBusy || locked}
                       aria-label={updateLabel}
                       onClick={() => actions.onUpdate(entry)}

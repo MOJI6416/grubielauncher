@@ -74,6 +74,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-tooltip-foreground: var(--tooltip-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -225,6 +226,15 @@
   :root {
     --float: var(--popover);
   }
+}
+
+:root {
+  --tooltip: var(--float);
+  --tooltip-foreground: var(--popover-foreground);
+}
+
+[data-slot="tooltip-content"] {
+  --float: var(--tooltip);
 }
 
 @utility surface-glass {

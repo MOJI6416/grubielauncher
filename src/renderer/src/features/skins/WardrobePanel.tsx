@@ -16,7 +16,6 @@ import {
   Plus,
   RefreshCw,
   RotateCcw,
-  Search,
   Shirt,
   Star,
   Trash2,
@@ -96,6 +95,7 @@ import { LITTLESKIN_CLOSET_URL } from "@/shared/config";
 import { accountAuthServer } from "@renderer/features/accounts/identity";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { countFeature } from "@renderer/features/usage/usage";
+import { SearchField } from "@renderer/components/SearchField";
 
 const api = window.api;
 const ELYBY_SKINS_URL = "https://ely.by/skins";
@@ -739,27 +739,13 @@ export function WardrobePanel({
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
       <div className="flex shrink-0 items-center gap-2">
-        <div className="relative min-w-40 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={t("manageSkins.searchOwn")}
-            className="h-8 pr-8 pl-8"
-          />
-          {query ? (
-            <Hint content={t("common.clearSearch")}>
-              <button
-                type="button"
-                aria-label={t("common.clearSearch")}
-                onClick={() => setQuery("")}
-                className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
-              >
-                <X className="size-4" />
-              </button>
-            </Hint>
-          ) : null}
-        </div>
+        <SearchField
+          className="min-w-40 flex-1"
+          value={query}
+          onValueChange={setQuery}
+          placeholder={t("manageSkins.searchOwn")}
+          aria-label={t("manageSkins.searchOwn")}
+        />
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

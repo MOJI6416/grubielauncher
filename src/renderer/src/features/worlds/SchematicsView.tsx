@@ -17,7 +17,6 @@ import {
   Copy,
   FolderOpen,
   Loader2,
-  Search,
   Trash,
 } from "@/components/icons";
 import { toast } from "sonner";
@@ -29,7 +28,6 @@ import {
 } from "@/types/Schematic";
 import { Version } from "@renderer/classes/Version";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   DropdownMenu,
@@ -63,6 +61,7 @@ import { countFeature } from "@renderer/features/usage/usage";
 import { MaterialsList } from "./schematic3d/MaterialsList";
 import { useBlockInfo } from "./schematic3d/blockInfo";
 import { useSchematicThumbnail } from "./schematic3d/thumbnails";
+import { SearchField } from "@renderer/components/SearchField";
 
 const api = window.api;
 
@@ -201,15 +200,13 @@ export function SchematicsView({
       <div className="flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
         {header}
 
-        <div className="relative">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
-          <Input
-            value={query}
-            className="h-8 pl-8 text-body"
-            placeholder={t("schematics.search")}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </div>
+        <SearchField
+          inputClassName="text-body"
+          value={query}
+          placeholder={t("schematics.search")}
+          aria-label={t("schematics.search")}
+          onValueChange={setQuery}
+        />
 
         <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
           {status === "loading" ? (

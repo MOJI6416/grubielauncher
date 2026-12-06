@@ -334,6 +334,43 @@ export async function mrModpackToModpack(
   };
 }
 
+const CF_LOADER_NAMES: Partial<Record<ModLoaderType, Loader>> = {
+  [ModLoaderType.Forge]: "forge",
+  [ModLoaderType.Fabric]: "fabric",
+  [ModLoaderType.Quilt]: "quilt",
+  [ModLoaderType.NeoForge]: "neoforge",
+};
+
+const CATALOG_LOADERS: ReadonlySet<string> = new Set(
+  Object.values(CF_LOADER_NAMES),
+);
+
+function cfModLoaders(mod: IMod): string[] | undefined {
+  const raw = mod as IMod & { loaders?: unknown };
+  const ids = Array.isArray(raw.loaders)
+    ? raw.loaders
+    : mod.latestFilesIndexes?.map((index) => index.modLoader);
+  if (!ids) return undefined;
+  const names = ids
+    .map((id) => CF_LOADER_NAMES[id as ModLoaderType])
+    .filter((name): name is Loader => Boolean(name));
+  return [...new Set(names)];
+}
+
+function mrProjectLoaders(project: {
+  loaders?: unknown;
+  categories?: unknown;
+}): string[] | undefined {
+  const source = Array.isArray(project.loaders)
+    ? project.loaders
+    : project.categories;
+  if (!Array.isArray(source)) return undefined;
+  return source.filter(
+    (item): item is string =>
+      typeof item === "string" && CATALOG_LOADERS.has(item),
+  );
+}
+
 export function loaderToCfLoader(loader: Loader | ServerCore): ModLoaderType {
   if (loader == "fabric" || loader == "legacy-fabric")
     return ModLoaderType.Fabric;
@@ -369,6 +406,7 @@ export function cfModToProject(mod: IMod): IProject {
     ...(author
       ? { author: { id: String(author.id), name: author.name } }
       : {}),
+    loaders: cfModLoaders(mod),
   };
 }
 
@@ -426,6 +464,7 @@ export function mrProjectToProject(
     ...(typeof raw.author === "string" && raw.author
       ? { author: { id: raw.author, name: raw.author } }
       : {}),
+    loaders: mrProjectLoaders(raw),
   };
 }
 

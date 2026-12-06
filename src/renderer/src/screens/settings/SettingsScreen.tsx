@@ -15,12 +15,10 @@ import {
   RotateCcw,
   Search,
   TriangleAlert,
-  X,
   type IconComponent,
 } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Empty,
   EmptyContent,
@@ -84,6 +82,7 @@ import {
 } from "@renderer/features/settings/settingsFocus";
 import { useSlidingIndicator } from "@renderer/utilities/useSlidingIndicator";
 import { SlidingIndicator } from "@renderer/components/SlidingIndicator";
+import { SearchField } from "@renderer/components/SearchField";
 
 export function SettingsScreen({
   section,
@@ -312,35 +311,16 @@ export function SettingsScreen({
                 <RotateCcw />
               </Button>
             </Hint>
-            <div className="relative w-64">
-              <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
-              <Input
-                ref={searchRef}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape" && query) {
-                    event.stopPropagation();
-                    setQuery("");
-                  }
-                }}
-                placeholder={t("settings.search.placeholder")}
-                aria-label={t("settings.search.placeholder")}
-                className="h-8 pr-7 pl-8 text-sm"
-              />
-              {query && (
-                <Hint content={t("settings.search.clear")}>
-                  <button
-                    type="button"
-                    onClick={() => setQuery("")}
-                    aria-label={t("settings.search.clear")}
-                    className="absolute top-1/2 right-2 flex size-4 -translate-y-1/2 items-center justify-center rounded text-faint hover:text-foreground"
-                  >
-                    <X className="size-3.5" />
-                  </button>
-                </Hint>
-              )}
-            </div>
+            <SearchField
+              ref={searchRef}
+              className="w-64"
+              inputClassName="text-sm"
+              value={query}
+              onValueChange={setQuery}
+              clearLabel={t("settings.search.clear")}
+              placeholder={t("settings.search.placeholder")}
+              aria-label={t("settings.search.placeholder")}
+            />
           </>
         }
       />

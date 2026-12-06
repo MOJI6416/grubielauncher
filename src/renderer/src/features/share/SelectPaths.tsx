@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Hint } from "@renderer/components/Hint";
 import { ListSkeleton } from "@renderer/components/ListSkeleton";
@@ -23,7 +22,6 @@ import {
   Loader2,
   Lock,
   PackageCheck,
-  Search,
   X,
 } from "@/components/icons";
 import {
@@ -69,6 +67,7 @@ import {
   unselectShareFolderPath,
   type BlockedShareReason,
 } from "@renderer/utilities/selectPaths";
+import { SearchField } from "@renderer/components/SearchField";
 
 const api = window.api;
 
@@ -717,30 +716,18 @@ export function SelectPathsPanel({
           ))}
         </nav>
 
-        <div className="relative shrink-0">
-          <Search className="pointer-events-none absolute top-1/2 left-2 size-3 -translate-y-1/2 text-faint" />
-          <Input
-            ref={searchRef}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={handleSearchKeyDown}
-            placeholder={t("selectPaths.search")}
-            aria-label={t("selectPaths.search")}
-            className="h-7 w-32 rounded-md pr-6 pl-6 text-xs shadow-none"
-          />
-          {query && (
-            <Hint content={t("selectPaths.clearSearch")}>
-              <button
-                type="button"
-                aria-label={t("selectPaths.clearSearch")}
-                className="absolute top-1/2 right-1 flex size-4 -translate-y-1/2 items-center justify-center rounded text-faint transition-colors hover:text-foreground"
-                onClick={() => setQuery("")}
-              >
-                <X className="size-3" />
-              </button>
-            </Hint>
-          )}
-        </div>
+        <SearchField
+          ref={searchRef}
+          size="sm"
+          className="w-32 shrink-0"
+          inputClassName="rounded-md shadow-none"
+          value={query}
+          onValueChange={setQuery}
+          onKeyDown={handleSearchKeyDown}
+          clearLabel={t("selectPaths.clearSearch")}
+          placeholder={t("selectPaths.search")}
+          aria-label={t("selectPaths.search")}
+        />
 
         {selectAllButton}
       </div>

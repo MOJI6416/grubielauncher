@@ -1030,6 +1030,7 @@
     "identifyLink": "Vincular ({{count}})",
     "identifyLinked": "Mods que recibirán actualizaciones: {{count}}",
     "catalogLoader": "Cargador para buscar",
+    "allLoaders": "Todos",
     "catalogLoaderHint": "Mods para otro cargador, como mods de Fabric para Sinytra Connector",
     "connectorHint": "Los mods de Fabric funcionan en {{loader}} solo con Sinytra Connector",
     "connectorFind": "Buscar Connector",
@@ -5461,6 +5462,7 @@
     "forward": "Adelante",
     "searchHint": "Búsqueda y comandos",
     "now": "Ahora",
+    "sidebarResize": "Ancho de la barra lateral",
     "nav": {
       "instances": "Instancias",
       "newInstance": "Nueva instancia",
@@ -6989,6 +6991,7 @@
         "topbar": "Barra superior"
       },
       "info": "Marcas",
+      "tooltip": "Sugerencias",
       "ownColors": "Colores propios",
       "ownColorsDescription": "Marque para elegir el color usted mismo; si no, se toma de la base",
       "ownColor": "Color propio: {{name}}",

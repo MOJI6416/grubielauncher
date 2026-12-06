@@ -4,6 +4,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useRef,
 } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
@@ -79,6 +80,10 @@ import {
   useFriendsByServer,
 } from "@renderer/features/friends/ServerFriends";
 import { friendsOn } from "@renderer/features/friends/friendsOnServers";
+import {
+  ClearSearchButton,
+  clearsOnEscape,
+} from "@renderer/components/SearchField";
 
 const api = window.api;
 
@@ -108,6 +113,7 @@ export function ServerDiscovery({
   const friendsByServer = useFriendsByServer();
 
   const [rawQuery, setRawQuery] = useState(initialServer?.name ?? "");
+  const searchRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(initialServer?.name ?? "");
   const [type, setType] = useState<DiscoveryType>(
     instance ? "compatible" : "all",
@@ -306,27 +312,37 @@ export function ServerDiscovery({
       <div className="flex h-9 min-w-0 shrink-0 items-center gap-2">
         {leading}
 
-        <label className="flex h-9 w-full min-w-28 flex-1 items-center gap-2 rounded-lg bg-surface-2 px-3 focus-within:ring-2 focus-within:ring-ring">
+        <label
+          className={cn(
+            "flex h-9 w-full min-w-28 flex-1 items-center gap-2 rounded-lg bg-surface-2 pl-3 focus-within:ring-2 focus-within:ring-ring",
+            rawQuery && !isBusy ? "pr-1" : "pr-3",
+          )}
+        >
           {discovery.isLoading ? (
             <Loader2 className="size-4 shrink-0 animate-spin text-faint" />
           ) : (
             <Search className="size-4 shrink-0 text-faint" />
           )}
           <input
+            ref={searchRef}
             value={rawQuery}
             disabled={isBusy}
             placeholder={t("servers.discover.search")}
             aria-label={t("servers.discover.search")}
             className="h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-faint disabled:opacity-50"
             onChange={(event) => setRawQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape" && rawQuery) {
-                event.preventDefault();
-                event.stopPropagation();
-                setRawQuery("");
-              }
-            }}
+            onKeyDown={(event) =>
+              clearsOnEscape(event, rawQuery, () => setRawQuery(""))
+            }
           />
+          {rawQuery && !isBusy && (
+            <ClearSearchButton
+              onClear={() => {
+                setRawQuery("");
+                searchRef.current?.focus();
+              }}
+            />
+          )}
         </label>
 
         <Select

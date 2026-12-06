@@ -53,6 +53,7 @@ import {
 } from "@renderer/agent/store";
 import type { AgentChatSummary } from "@/types/Agent";
 import { filterChats, groupChats } from "./chatGroups";
+import { SearchField } from "@renderer/components/SearchField";
 
 function ChatMenuItems({
   menu,
@@ -162,16 +163,13 @@ export function AgentHistoryRail({
         </Button>
 
         {chats.length > 4 && (
-          <div className="relative">
-            <Search className="absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-faint" />
-            <Input
-              value={query}
-              placeholder={t("agent.searchChats")}
-              aria-label={t("agent.searchChats")}
-              className="h-7 pl-7 text-xs"
-              onChange={(event) => setQuery(event.target.value)}
-            />
-          </div>
+          <SearchField
+            size="sm"
+            value={query}
+            placeholder={t("agent.searchChats")}
+            aria-label={t("agent.searchChats")}
+            onValueChange={setQuery}
+          />
         )}
 
         {syncFailed && chats.length > 0 && (
@@ -208,7 +206,7 @@ export function AgentHistoryRail({
               <RemovalList sourceKeys={chatKeys}>
                 {bucket.chats.map((chat) => {
                   const isCurrent = chat.id === currentId;
-                  const moreLabel = `${t("common.more")} — ${chat.title}`;
+                  const moreLabel = `${t("common.more")} · ${chat.title}`;
 
                   return (
                     <RemovalItem key={chat.id} itemKey={chat.id}>

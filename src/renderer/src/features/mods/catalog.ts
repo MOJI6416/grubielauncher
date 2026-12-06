@@ -11,6 +11,7 @@ export interface CatalogRequest {
   filters: string[];
   gameVersion: string | undefined;
   loader: Loader | undefined;
+  loaders?: Loader[];
   author?: string;
 }
 
@@ -22,7 +23,9 @@ export function requestSignature(request: CatalogRequest): string {
     request.sort,
     [...request.filters].sort().join("+"),
     request.gameVersion ?? "",
-    request.loader ?? "",
+    request.loaders?.length
+      ? request.loaders.join("+")
+      : (request.loader ?? ""),
     request.author ?? "",
   ].join("|");
 }

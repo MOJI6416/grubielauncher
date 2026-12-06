@@ -1,16 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import {
-  Check,
-  RefreshCw,
-  Search,
-  TriangleAlert,
-  UserRound,
-} from "@/components/icons";
+import { Check, RefreshCw, TriangleAlert, UserRound } from "@/components/icons";
 import type { ILocalAccount } from "@/types/Account";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import {
   Empty,
@@ -61,6 +54,7 @@ import { loadAccounts } from "./loadAccounts";
 import { useAccountsController } from "./useAccountsController";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
 import { MOD_KEY } from "@renderer/utilities/platform";
+import { SearchField } from "@renderer/components/SearchField";
 
 const SEARCH_THRESHOLD = 6;
 
@@ -272,16 +266,12 @@ export function AccountsPanel() {
               </div>
 
               {accounts.length > SEARCH_THRESHOLD && (
-                <div className="relative min-w-0">
-                  <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
-                  <Input
-                    value={query}
-                    className="h-8 pl-8"
-                    placeholder={t("common.search")}
-                    aria-label={t("common.search")}
-                    onChange={(event) => setQuery(event.target.value)}
-                  />
-                </div>
+                <SearchField
+                  value={query}
+                  placeholder={t("common.search")}
+                  aria-label={t("common.search")}
+                  onValueChange={setQuery}
+                />
               )}
 
               <div className="max-h-[13.5rem] overflow-x-hidden overflow-y-auto">

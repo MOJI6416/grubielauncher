@@ -36,6 +36,11 @@ describe("requestSignature", () => {
     expect(requestSignature(request({ sort: "downloads" }))).not.toBe(base);
     expect(requestSignature(request({ gameVersion: "1.21.5" }))).not.toBe(base);
     expect(requestSignature(request({ loader: "forge" }))).not.toBe(base);
+    expect(
+      requestSignature(
+        request({ loader: "neoforge", loaders: ["neoforge", "fabric"] }),
+      ),
+    ).not.toBe(requestSignature(request({ loader: "neoforge" })));
     expect(requestSignature(request({ filters: ["a"] }))).not.toBe(base);
     expect(requestSignature(request({ author: "jellysquid3" }))).not.toBe(base);
   });

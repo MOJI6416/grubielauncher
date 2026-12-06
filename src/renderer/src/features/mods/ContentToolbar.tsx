@@ -51,7 +51,11 @@ import { Hint } from "@renderer/components/Hint";
 import { LoaderLabel } from "@renderer/components/Loaders";
 import { AskAgentButton } from "@renderer/features/agent/AskAgentButton";
 import { ContentEntry } from "./entries";
-import { catalogLoaderHintKey } from "./catalogLoader";
+import {
+  ALL_LOADERS,
+  catalogLoaderHintKey,
+  type CatalogLoaderChoice,
+} from "./catalogLoader";
 import {
   LIBRARY_FACETS,
   LIBRARY_SORTS,
@@ -77,9 +81,13 @@ import type { IFilterGroup } from "@/types/ModManager";
 import type { UpdateCheckResult } from "./useUpdateCheck";
 import { ContentProviderIcon } from "@renderer/components/ContentProviderIcon";
 import { formatNumber } from "@renderer/utilities/numbers";
+import {
+  ClearSearchButton,
+  clearsOnEscape,
+} from "@renderer/components/SearchField";
 
 export interface ContentToolbarProps {
-  browseLoader: Loader | undefined;
+  browseLoader: CatalogLoaderChoice | undefined;
   canApplySet: boolean;
   canBrowse: boolean;
   canEdit: boolean;
@@ -106,7 +114,7 @@ export interface ContentToolbarProps {
   librarySort: LibrarySort;
   listBusy: boolean;
   loader: Loader | undefined;
-  loaderOptions: Loader[];
+  loaderOptions: CatalogLoaderChoice[];
   meta: { sorts: string[]; filters: IFilterGroup[]; isReady: boolean };
   openSets: (kind: "save" | "apply" | "import") => void;
   pickLocalFiles: () => Promise<void>;
@@ -118,7 +126,7 @@ export interface ContentToolbarProps {
   browseScope: Scope;
   searchRef: RefObject<HTMLInputElement | null>;
   setCatalogFilters: Dispatch<SetStateAction<string[]>>;
-  setCatalogLoader: Dispatch<SetStateAction<Loader | null>>;
+  setCatalogLoader: Dispatch<SetStateAction<CatalogLoaderChoice | null>>;
   setCatalogSort: Dispatch<SetStateAction<string>>;
   setFilterQuery: Dispatch<SetStateAction<string>>;
   setHideLibraries: Dispatch<SetStateAction<boolean>>;
@@ -441,14 +449,18 @@ export function ContentToolbar({
           aria-label={searchLabel}
           className="h-full min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-faint"
           onChange={(event) => setRawQuery(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && rawQuery) {
-              event.preventDefault();
-              event.stopPropagation();
-              setRawQuery("");
-            }
-          }}
+          onKeyDown={(event) =>
+            clearsOnEscape(event, rawQuery, () => setRawQuery(""))
+          }
         />
+        {rawQuery && (
+          <ClearSearchButton
+            onClear={() => {
+              setRawQuery("");
+              searchRef.current?.focus();
+            }}
+          />
+        )}
         <Popover onOpenChange={(open) => !open && setFilterQuery("")}>
           <Hint
             content={
@@ -519,7 +531,7 @@ export function ContentToolbar({
           <div className="shrink-0">
             <Select
               value={browseLoader ?? loaderOptions[0]}
-              onValueChange={(value: Loader) =>
+              onValueChange={(value: CatalogLoaderChoice) =>
                 setCatalogLoader(value === loader ? null : value)
               }
             >
@@ -532,7 +544,11 @@ export function ContentToolbar({
               <SelectContent>
                 {loaderOptions.map((item) => (
                   <SelectItem key={item} value={item}>
-                    <LoaderLabel loader={item} />
+                    {item === ALL_LOADERS ? (
+                      t("modManager.allLoaders")
+                    ) : (
+                      <LoaderLabel loader={item} />
+                    )}
                   </SelectItem>
                 ))}
               </SelectContent>

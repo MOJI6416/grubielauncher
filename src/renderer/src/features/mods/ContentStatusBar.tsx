@@ -26,6 +26,7 @@ import { ContentEntry } from "./entries";
 import type { CatalogFilterChip, DuplicateMarks, LibraryFacet } from "./filters";
 import type { UpdateCheckResult } from "./useUpdateCheck";
 import { StatusLine } from "./StatusLine";
+import type { CatalogLoaderChoice } from "./catalogLoader";
 import {
   ContentMenuItems,
   type ContentAction,
@@ -62,7 +63,7 @@ export interface ContentStatusBarProps {
   selection: Set<string>;
   selectionActions: ReturnType<typeof installedContentActions>;
   onMenuAction: (action: ContentAction) => void;
-  setCatalogLoader: Dispatch<SetStateAction<Loader | null>>;
+  setCatalogLoader: Dispatch<SetStateAction<CatalogLoaderChoice | null>>;
   setLibraryFacets: Dispatch<SetStateAction<LibraryFacet[]>>;
   setQuery: Dispatch<SetStateAction<string>>;
   setRawQuery: Dispatch<SetStateAction<string>>;
@@ -255,7 +256,7 @@ export function ContentStatusBar({
             </StatusLine>
           ) : bar === "updates" ? (
             <StatusLine
-              icon={<CircleArrowUp className="text-warning" />}
+              icon={<CircleArrowUp className="text-success" />}
               text={t("modManager.availableUpdates", { count: updatableCount })}
             >
               {!libraryFacets.includes("update") && (

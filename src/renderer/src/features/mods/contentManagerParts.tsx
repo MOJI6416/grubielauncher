@@ -5,6 +5,7 @@ import {
   ProjectType,
   Provider,
 } from "@/types/ModManager";
+import type { Loader } from "@/types/Loader";
 import { ContentEntry } from "./entries";
 
 export const PROJECT_TYPE_ICONS: Partial<Record<ProjectType, typeof Puzzle>> = {
@@ -26,4 +27,5 @@ export interface DetailState {
   isLoading: boolean;
   error: boolean;
   depsError: boolean;
+  loader?: Loader;
 }

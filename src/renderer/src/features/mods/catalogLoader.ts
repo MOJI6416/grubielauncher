@@ -23,6 +23,45 @@ export function catalogLoaderOptions(
   return [];
 }
 
+export const ALL_LOADERS = "all";
+
+export type CatalogLoaderChoice = Loader | typeof ALL_LOADERS;
+
+export function catalogLoaderChoices(
+  instanceLoader: Loader | undefined,
+  projectType: ProjectType,
+): CatalogLoaderChoice[] {
+  const options = catalogLoaderOptions(instanceLoader, projectType);
+  if (options.length < 2 || instanceLoader === "legacy-fabric") return options;
+  return [...options, ALL_LOADERS];
+}
+
+export function projectLoaderOrder(
+  projectLoaders: string[] | undefined,
+  instanceLoader: Loader | undefined,
+  options: Loader[],
+): Loader[] {
+  const ordered = [
+    ...options.filter((item) => item === instanceLoader),
+    ...options.filter((item) => item !== instanceLoader),
+  ];
+  if (!projectLoaders?.length) return ordered;
+  const known = ordered.filter((item) => projectLoaders.includes(item));
+  return known.length > 0 ? known : ordered;
+}
+
+export function foreignCatalogLoader(
+  projectLoaders: string[] | undefined,
+  instanceLoader: Loader | undefined,
+  options: Loader[],
+): Loader | undefined {
+  if (!projectLoaders?.length || !instanceLoader) return undefined;
+  if (projectLoaders.includes(instanceLoader)) return undefined;
+  return options.find(
+    (item) => item !== instanceLoader && projectLoaders.includes(item),
+  );
+}
+
 export function catalogLoaderHintKey(
   instanceLoader: Loader | undefined,
 ): string {

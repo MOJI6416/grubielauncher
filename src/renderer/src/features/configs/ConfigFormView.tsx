@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CodeXml, RotateCcw, Search, SearchX } from "@/components/icons";
+import { CodeXml, RotateCcw, SearchX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -30,6 +30,7 @@ import {
   stripHintBrackets,
   writeField,
 } from "./document";
+import { SearchField } from "@renderer/components/SearchField";
 
 type FieldWrite = (
   field: ConfigField,
@@ -297,23 +298,14 @@ export function ConfigFormView({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex shrink-0 items-center gap-3 border-b border-border px-4 py-2">
-        <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-faint" />
-          <Input
-            value={query}
-            placeholder={t("configs.form.search")}
-            aria-label={t("configs.form.search")}
-            className="h-8 pl-8 text-body"
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape" && query) {
-                event.preventDefault();
-                event.stopPropagation();
-                setQuery("");
-              }
-            }}
-          />
-        </div>
+        <SearchField
+          className="flex-1"
+          inputClassName="text-body"
+          value={query}
+          placeholder={t("configs.form.search")}
+          aria-label={t("configs.form.search")}
+          onValueChange={setQuery}
+        />
         <span className="shrink-0 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
           {needle
             ? `${visible.length}/${views.length}`
