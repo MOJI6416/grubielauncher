@@ -251,7 +251,7 @@ export function LauncherImportBody({
           </h2>
           <p className="min-w-0 truncate text-body text-muted-foreground">{t("launcherImport.copyNote")}</p>
         </header>
-        <ScrollArea className="min-h-0 flex-1 rounded-xl bg-surface-2">
+        <ScrollArea className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
           <div className="grid gap-0.5 p-1.5">
             {job.items.map((item) => (
               <div key={item.id} className="grid gap-1">
@@ -301,14 +301,14 @@ export function LauncherImportBody({
     return (
       <div className="flex min-h-0 flex-1 flex-col gap-3">
         {header}
-        <ListSkeleton rows={7} rowClassName="h-12" iconClassName="size-8 rounded-lg" className="rounded-xl bg-surface-2 p-1.5" />
+        <ListSkeleton rows={7} rowClassName="h-12" iconClassName="size-8 rounded-lg" className="surface-lit rounded-xl bg-surface-2 p-1.5" />
       </div>
     );
   }
 
   if (wizard.instances.length === 0) {
     return (
-      <Empty className="min-h-0 flex-1 gap-5 rounded-xl bg-surface-2">
+      <Empty className="surface-lit min-h-0 flex-1 gap-5 rounded-xl bg-surface-2">
         <EmptyHeader>
           <EmptyTitle>{t("launcherImport.emptyTitle")}</EmptyTitle>
           <EmptyDescription className="max-w-md">{t("launcherImport.emptyDescription")}</EmptyDescription>
@@ -338,7 +338,7 @@ export function LauncherImportBody({
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       {header}
-      <ScrollArea className="min-h-0 flex-1 rounded-xl bg-surface-2">
+      <ScrollArea className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
         <div className="grid gap-2 p-1.5">
           {wizard.groups.map((group) => {
             const state = groupState(wizard.selected, group);

@@ -41,7 +41,7 @@ export function AboutCard({
   );
 
   return (
-    <div className="flex shrink-0 items-center gap-3 rounded-xl bg-surface-2 px-4 py-3">
+    <div className="surface-lit flex shrink-0 items-center gap-3 rounded-xl bg-surface-2 px-4 py-3">
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-foreground">Grubie Launcher</p>
         <p className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">

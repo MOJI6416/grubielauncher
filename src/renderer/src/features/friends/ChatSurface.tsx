@@ -1030,7 +1030,7 @@ function ChatSurfaceComponent({
   return (
     <section
       data-file-drop-zone={canAttachImage ? "" : undefined}
-      className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2"
+      className="surface-lit flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2"
       onDragEnter={handleDragEnter}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}

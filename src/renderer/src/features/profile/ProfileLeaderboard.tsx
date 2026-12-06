@@ -1,7 +1,14 @@
 import { useMemo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { Crown, Heart, RefreshCw } from "@/components/icons";
+import {
+  Crown,
+  Globe,
+  Heart,
+  RefreshCw,
+  Users,
+  type IconComponent,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
@@ -108,6 +115,7 @@ export function ProfileLeaderboard({
   return (
     <div className="grid h-full min-h-0 grid-cols-2 gap-3">
       <BoardPanel
+        icon={Users}
         title={t("leaderboard.scope.friends")}
         hint={t("leaderboard.friendsHint")}
         rows={friendRows}
@@ -126,6 +134,7 @@ export function ProfileLeaderboard({
       />
 
       <BoardPanel
+        icon={Globe}
         title={t("leaderboard.scope.global")}
         hint={t("leaderboard.globalHint")}
         rows={globalRows}
@@ -158,6 +167,7 @@ export function ProfileLeaderboard({
 }
 
 function BoardPanel({
+  icon,
   title,
   hint,
   rows,
@@ -170,6 +180,7 @@ function BoardPanel({
   unavailable,
   onOpen,
 }: {
+  icon: IconComponent;
   title: string;
   hint: string;
   rows: LeaderRow[];
@@ -184,6 +195,7 @@ function BoardPanel({
 }) {
   return (
     <Panel
+      icon={icon}
       title={title}
       action={
         <>

@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function ScreenFallback({ rows = 6 }: { rows?: number }) {
   return (
-    <section className="flex h-full min-h-0 flex-col gap-3 overflow-hidden rounded-xl border border-border bg-card p-4">
+    <section className="surface-lit flex h-full min-h-0 flex-col gap-3 overflow-hidden rounded-xl bg-surface-2 p-4">
       <div className="flex shrink-0 items-center gap-2">
         <Skeleton className="h-9 w-40 rounded-lg" />
         <Skeleton className="h-9 w-28 rounded-lg" />

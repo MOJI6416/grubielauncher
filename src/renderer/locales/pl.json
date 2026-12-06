@@ -7362,7 +7362,6 @@
     },
     "settingsHint": "takie same w każdej instancji",
     "autoConnect": "Łącz nowe instancje",
-    "autoConnectDescription": "Nowa instancja od razu dostaje wspólne ustawienia",
     "connectedCount": "Instancje ze wspólnymi ustawieniami: {{connected}} z {{total}}",
     "connectRest_one": "Połącz jeszcze {{count}}",
     "connectRest_few": "Połącz jeszcze {{count}}",

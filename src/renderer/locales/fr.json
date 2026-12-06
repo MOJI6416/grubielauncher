@@ -7297,7 +7297,6 @@
     },
     "settingsHint": "identiques dans chaque instance",
     "autoConnect": "Connecter les nouvelles instances",
-    "autoConnectDescription": "Une nouvelle instance reçoit tout de suite les paramètres partagés",
     "connectedCount": "Instances aux paramètres partagés : {{connected}} sur {{total}}",
     "connectRest_one": "Connecter {{count}} de plus",
     "connectRest_many": "Connecter {{count}} de plus",

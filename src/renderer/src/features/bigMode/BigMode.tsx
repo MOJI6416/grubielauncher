@@ -195,7 +195,7 @@ export function BigMode() {
             Grubie Launcher
           </span>
           {account && (
-            <span className="ml-auto flex min-w-0 items-center gap-3 rounded-xl bg-surface-2 py-1.5 pr-4 pl-1.5">
+            <span className="surface-lit ml-auto flex min-w-0 items-center gap-3 rounded-xl bg-surface-2 py-1.5 pr-4 pl-1.5">
               <AccountHead account={account} size={36} className="rounded-lg" />
               <Hint content={account.nickname} variant="text" truncatedOnly>
                 <span className="max-w-64 truncate text-lg font-medium text-foreground">
@@ -207,7 +207,7 @@ export function BigMode() {
         </header>
 
         {selected ? (
-          <section className="flex min-h-0 flex-1 items-center gap-10 rounded-xl bg-surface-2 px-10 py-8">
+          <section className="surface-lit flex min-h-0 flex-1 items-center gap-10 rounded-xl bg-surface-2 px-10 py-8">
             <InstanceCover
               image={selected.version.image}
               folder={selected.versionPath}
@@ -314,7 +314,7 @@ export function BigMode() {
             </div>
           </section>
         ) : (
-          <section className="flex min-h-0 flex-1 flex-col items-center justify-center gap-5 rounded-xl bg-surface-2 p-10 text-center">
+          <section className="surface-lit flex min-h-0 flex-1 flex-col items-center justify-center gap-5 rounded-xl bg-surface-2 p-10 text-center">
             <PackagePlus className="size-16 text-faint" />
             <p className="font-display text-4xl font-semibold text-foreground">
               {t("bigMode.emptyTitle")}

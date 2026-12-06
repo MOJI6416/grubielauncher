@@ -106,7 +106,6 @@ export function OverlayToastsSetting({
       entry="overlayToasts"
       htmlFor="settings-overlay-toasts"
       title={t("settings.overlayToasts")}
-      hint={t("settings.voiceOverlayDescription")}
       query={query}
       changed={changed}
       onReset={onReset}

@@ -7293,7 +7293,6 @@
     },
     "settingsHint": "iguais em todas as instâncias",
     "autoConnect": "Conectar novas instâncias",
-    "autoConnectDescription": "Uma nova instância já recebe as configurações compartilhadas",
     "connectedCount": "Instâncias com configurações compartilhadas: {{connected}} de {{total}}",
     "connectRest_one": "Conectar mais {{count}}",
     "connectRest_many": "Conectar mais {{count}}",

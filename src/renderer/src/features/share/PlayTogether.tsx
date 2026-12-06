@@ -12,6 +12,10 @@ import {
   Square,
   UserX,
   Users,
+  Send,
+  Earth,
+  UserCheck,
+  DoorOpen,
 } from "@/components/icons";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -564,7 +568,7 @@ export function PlayTogether() {
 
   if (!canCurrentAccountManageShare(shareOwnerAccountKey, selectedAccount)) {
     return (
-      <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
+      <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <UserX />
@@ -873,6 +877,7 @@ export function PlayTogether() {
         </Panel>
 
         <Panel
+          icon={DoorOpen}
           title={t("share.panel.access.title")}
           className="min-h-0 shrink"
           bodyClassName="flex flex-col gap-2 overflow-y-auto px-4 pb-3"
@@ -953,6 +958,7 @@ export function PlayTogether() {
       <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
         {accessMode === "invite" && (
           <Panel
+            icon={UserCheck}
             title={t("share.panel.members.title")}
             action={
               <span className="text-xs text-faint tabular-nums">
@@ -981,6 +987,7 @@ export function PlayTogether() {
 
         {showGuests && (
           <Panel
+            icon={Earth}
             title={t("share.panel.guests.title")}
             action={
               <span className="text-xs whitespace-nowrap text-faint tabular-nums">
@@ -1015,6 +1022,7 @@ export function PlayTogether() {
         )}
 
         <Panel
+          icon={Send}
           title={t("share.panel.invite.title")}
           action={
             friends.length > 6 ? (

@@ -27,7 +27,7 @@ export function MilestoneNewsCard({
         countFeature("whatsNew.open");
         void openWhatsNew();
       }}
-      className="group flex h-14 w-full shrink-0 items-center gap-3 rounded-xl bg-surface-2 px-4 text-left outline-none transition-colors not-disabled:hover:bg-surface-3 focus-visible:ring-3 focus-visible:ring-ring/40"
+      className="surface-lit group flex h-14 w-full shrink-0 items-center gap-3 rounded-xl bg-surface-2 px-4 text-left outline-none transition-colors not-disabled:hover:bg-surface-3 focus-visible:ring-3 focus-visible:ring-ring/40"
     >
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="flex min-w-0 items-center gap-2">

@@ -11,6 +11,8 @@ import {
   Trash2,
   TriangleAlert,
   UserRound,
+  ListChecks,
+  CircleArrowUp,
 } from "@/components/icons";
 import type { AccountType, ILocalAccount } from "@/types/Account";
 import { Button } from "@/components/ui/button";
@@ -337,7 +339,10 @@ export function AccountDetail({
       </div>
 
       <section className="grid gap-2">
-        <h3 className="text-sm font-semibold">{t("accounts.capabilities")}</h3>
+        <h3 className="flex items-center gap-2 text-sm font-semibold">
+          <ListChecks className="size-4 shrink-0 text-muted-foreground" />
+          {t("accounts.capabilities")}
+        </h3>
         <div className="grid grid-cols-2 gap-x-4 gap-y-1">
           {providerFeatures(account.type).map((feature) => (
             <span
@@ -367,7 +372,8 @@ export function AccountDetail({
 
       {account.type === "plain" && (
         <section className="grid gap-2 rounded-xl bg-surface-3 p-3">
-          <h3 className="text-sm font-semibold">
+          <h3 className="flex items-center gap-2 text-sm font-semibold">
+            <CircleArrowUp className="size-4 shrink-0 text-muted-foreground" />
             {t("accounts.upgradeTitle")}
           </h3>
           <p className="text-xs text-muted-foreground">

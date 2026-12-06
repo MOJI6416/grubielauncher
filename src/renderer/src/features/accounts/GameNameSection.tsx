@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { ExternalLink, PenLine, RotateCcw } from "@/components/icons";
+import {
+  ExternalLink,
+  PenLine,
+  RotateCcw,
+  UserRound,
+} from "@/components/icons";
 import type { ILocalAccount } from "@/types/Account";
 import type { INicknameStatus, NicknameChangeResult } from "@/types/Nickname";
 import { Button } from "@/components/ui/button";
@@ -43,7 +48,8 @@ export function GameNameSection({
 
     return (
       <section className="grid gap-2 rounded-xl bg-surface-3 p-3">
-        <h3 className="text-sm font-semibold">
+        <h3 className="flex items-center gap-2 text-sm font-semibold">
+          <UserRound className="size-4 shrink-0 text-muted-foreground" />
           {t("accounts.gameName.title")}
         </h3>
         <p className="text-xs text-muted-foreground">
@@ -184,6 +190,7 @@ function CustomNameControls({
   return (
     <section className="grid gap-2 rounded-xl bg-surface-3 p-3">
       <div className="flex min-w-0 items-center gap-2">
+        <UserRound className="size-4 shrink-0 text-muted-foreground" />
         <Hint
           content={t("accounts.gameName.title")}
           variant="text"

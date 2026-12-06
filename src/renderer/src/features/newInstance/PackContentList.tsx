@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { Package, ShieldQuestion } from "@/components/icons";
+import {
+  Package,
+  ShieldQuestion,
+  type IconComponent,
+} from "@/components/icons";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
@@ -47,6 +51,7 @@ export function filterPackContent(
 
 export function PackContentList({
   title,
+  icon: Icon,
   items,
   isLoading,
   emptyText,
@@ -56,6 +61,7 @@ export function PackContentList({
   className,
 }: {
   title: string;
+  icon?: IconComponent;
   items: PackContentItem[];
   isLoading?: boolean;
   emptyText: string;
@@ -119,6 +125,7 @@ export function PackContentList({
       )}
     >
       <header className="flex h-10 shrink-0 items-center gap-2 px-3">
+        {Icon && <Icon className="size-4 shrink-0 text-muted-foreground" />}
         {optionalCount > 0 || unknownCount > 0 ? (
           <SegmentedControl<View>
             value={activeView}

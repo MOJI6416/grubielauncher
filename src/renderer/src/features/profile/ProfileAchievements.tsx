@@ -169,7 +169,7 @@ export function ProfileAchievements({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
-      <div className="flex shrink-0 items-center gap-3 rounded-xl bg-surface-2 px-3 py-2.5">
+      <div className="surface-lit flex shrink-0 items-center gap-3 rounded-xl bg-surface-2 px-3 py-2.5">
         <CompletionRing value={summary.completion} />
         <div className="min-w-0 flex-1">
           <Hint
@@ -324,7 +324,7 @@ export function ProfileAchievements({
       {isOwner && <ServerProgressNote />}
 
       {(statsFailed || statsPartial) && (
-        <div className="flex shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3 py-2">
+        <div className="surface-lit flex shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3 py-2">
           <TriangleAlert className="size-4 shrink-0 text-warning" />
           <p className="min-w-0 flex-1 text-xs leading-4 text-muted-foreground">
             {statsFailed
@@ -352,7 +352,7 @@ export function ProfileAchievements({
             {Array.from({ length: 8 }, (_, index) => (
               <div
                 key={index}
-                className="flex h-16 min-w-0 items-center gap-2.5 rounded-xl bg-surface-2 p-2.5"
+                className="surface-lit flex h-16 min-w-0 items-center gap-2.5 rounded-xl bg-surface-2 p-2.5"
               >
                 <Skeleton className="size-10 shrink-0 rounded-lg" />
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -363,7 +363,7 @@ export function ProfileAchievements({
             ))}
           </div>
         ) : visible.length === 0 ? (
-          <Empty className="h-40 flex-none rounded-xl bg-surface-2">
+          <Empty className="surface-lit h-40 flex-none rounded-xl bg-surface-2">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 {isFiltered ? <SearchX /> : <Trophy />}
@@ -395,7 +395,7 @@ export function ProfileAchievements({
       </div>
 
       {isFiltered && !isLoading && (
-        <div className="flex h-9 shrink-0 items-center gap-3 rounded-xl bg-surface-2 pr-1 pl-3">
+        <div className="surface-lit flex h-9 shrink-0 items-center gap-3 rounded-xl bg-surface-2 pr-1 pl-3">
           <Hint
             content={t("achievements.filtered", {
               shown: formatNumber(visible.length),
@@ -546,7 +546,7 @@ export function AchievementCard({
 
   return (
     <div
-      className={`flex min-w-0 gap-2.5 rounded-xl p-2.5 transition-colors ${
+      className={`surface-lit flex min-w-0 gap-2.5 rounded-xl p-2.5 transition-colors ${
         row.unlocked ? "bg-surface-2" : "bg-surface-1"
       }`}
     >

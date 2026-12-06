@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
+import { MonitorCog } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import type { SharedOverview } from "@/types/SharedSettings";
@@ -129,13 +130,13 @@ export function SharedSettingsGroup({ query }: { query: string }) {
     <SettingsGroup
       entry="sharedGameSettings"
       title={t("settings.index.sharedGameSettings.title")}
+      icon={MonitorCog}
       hint={t("sharedSettings.settingsHint")}
       lockedReason={lockedReason}
     >
       <SettingRow
         htmlFor="settings-shared-auto"
         title={t("sharedSettings.autoConnect")}
-        hint={t("sharedSettings.autoConnectDescription")}
         query={query}
         control={
           <Switch

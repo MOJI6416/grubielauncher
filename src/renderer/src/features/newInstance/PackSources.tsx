@@ -9,6 +9,8 @@ import {
   Signal,
   TriangleAlert,
   Users,
+  Server,
+  PackageCheck,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -101,7 +103,7 @@ export function FileSource({
   const { t } = useTranslation();
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-5 rounded-xl bg-surface-2 p-6">
+    <div className="surface-lit flex min-h-0 flex-1 flex-col items-center justify-center gap-5 rounded-xl bg-surface-2 p-6">
       <FolderInput className="size-8 text-faint" />
       <p className="max-w-md text-center text-sm text-muted-foreground">
         {t("addVersion.help.fromFile.2")}
@@ -214,6 +216,7 @@ export function CodeSource({
 
       {(own.items.length > 0 || own.isLoading) && (
         <Panel
+          icon={PackageCheck}
           title={t("newInstance.ownPacks")}
           action={
             own.isLoading && (
@@ -340,7 +343,7 @@ export function ServerSource({
       )}
 
       {probe.status === "online" && (
-        <div className="flex w-full max-w-2xl shrink-0 flex-col gap-3 rounded-xl bg-surface-2 p-4">
+        <div className="surface-lit flex w-full max-w-2xl shrink-0 flex-col gap-3 rounded-xl bg-surface-2 p-4">
           <div className="flex min-w-0 items-center gap-3">
             {probe.favicon ? (
               <ServerFavicon icon={probe.favicon} size={28} />
@@ -397,6 +400,7 @@ export function ServerSource({
 
       {known.length > 0 && probe.status === "idle" && (
         <Panel
+          icon={Server}
           title={t("newInstance.server.known")}
           className="max-w-2xl"
           bodyClassName="overflow-y-auto px-2 pb-2"

@@ -341,7 +341,7 @@ export function RequestsPanel({
 
   if (total === 0) {
     return (
-      <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
+      <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <Inbox />

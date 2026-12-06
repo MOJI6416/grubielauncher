@@ -20,7 +20,7 @@ export function GroupsOverview({
 }) {
   if (voiceRooms.length === 0) {
     return (
-      <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
+      <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <Headphones />
@@ -35,6 +35,7 @@ export function GroupsOverview({
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       <Panel
+        icon={Headphones}
         title={t("friends.hub.voice")}
         className="min-h-0 shrink"
         bodyClassName="overflow-y-auto px-2 pb-2"

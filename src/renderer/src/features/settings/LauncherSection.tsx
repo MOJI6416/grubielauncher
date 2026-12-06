@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ChevronRight } from "@/components/icons";
+import { ChevronRight, Users } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import type { TSettings } from "@/types/Settings";
 import { ErrorLogActions, ErrorLogView } from "@renderer/components/ErrorLog";
@@ -75,7 +75,7 @@ export function LauncherSection({
       <SupportSection {...props} />
 
       {(visible("links") || visible("releaseHistory")) && (
-        <SettingsGroup title={t("settings.about.communityTitle")}>
+        <SettingsGroup icon={Users} title={t("settings.about.communityTitle")}>
           {visible("releaseHistory") && (
             <SettingRow
               entry="releaseHistory"

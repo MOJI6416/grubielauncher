@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { ChevronDown, SlidersHorizontal } from "@/components/icons";
+import {
+  ChevronDown,
+  SlidersHorizontal,
+  Rocket,
+  Terminal,
+  Gamepad2,
+  Earth,
+} from "@/components/icons";
 import { Switch } from "@/components/ui/switch";
 import {
   Select,
@@ -75,6 +82,7 @@ export function GameSection({
   return (
     <div className="flex flex-col gap-4">
       <SettingsGroup
+        icon={Rocket}
         title={t("settings.game.launchTitle")}
         lockedReason={lockedReason}
       >
@@ -162,6 +170,7 @@ export function GameSection({
           visible("launchEnv") ||
           visible("launchHooks")) && (
           <SettingsGroup
+            icon={Terminal}
             entry="linuxTools wrapperCommand launchEnv launchHooks"
             title={t("launchSettings.linux.title")}
             hint={t("launchSettings.linux.hint")}
@@ -179,7 +188,10 @@ export function GameSection({
         )}
 
       {visible("gameWindow") && (
-        <SettingsGroup title={t("settings.game.duringGameTitle")}>
+        <SettingsGroup
+          icon={Gamepad2}
+          title={t("settings.game.duringGameTitle")}
+        >
           <GameWindowRow
             settings={settings}
             commit={commit}
@@ -193,7 +205,7 @@ export function GameSection({
       {visible("java") && <JavaSettingsGroup query={query} />}
 
       {(visible("autoWorldBackup") || visible("worldBackupKeep")) && (
-        <SettingsGroup title={t("settings.game.worldsTitle")}>
+        <SettingsGroup icon={Earth} title={t("settings.game.worldsTitle")}>
           {visible("autoWorldBackup") && (
             <SettingRow
               entry="autoWorldBackup"
@@ -249,7 +261,10 @@ export function GameSection({
       {visible("sharedGameSettings") && <SharedSettingsGroup query={query} />}
 
       {overriding.length > 0 && visible("memory") && (
-        <SettingsGroup title={t("settings.game.overridesTitle")}>
+        <SettingsGroup
+          icon={SlidersHorizontal}
+          title={t("settings.game.overridesTitle")}
+        >
           {shownOverrides.map((version) => (
             <button
               key={instanceKey(version)}

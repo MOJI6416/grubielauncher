@@ -222,7 +222,7 @@ export function CommunityBrowser({
         />
       </div>
 
-      <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-surface-1">
+      <section className="surface-lit flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
         <div
           onScroll={onScroll}
           className="min-h-0 flex-1 overflow-y-auto p-1.5"

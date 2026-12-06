@@ -42,7 +42,7 @@ export function WardrobeScreen({ view }: { view?: WardrobeView }) {
     return (
       <div className="flex h-full min-h-0 flex-col gap-3">
         <PageHeader title={t("shell.nav.wardrobe")} />
-        <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2 px-8">
+        <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2 px-8">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <CloudOff />

@@ -1,7 +1,15 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { ChevronRight, Star, TriangleAlert, Trophy } from "@/components/icons";
+import {
+  ChevronRight,
+  Star,
+  TriangleAlert,
+  Trophy,
+  LayoutGrid,
+  Earth,
+  Target,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Empty, EmptyContent, EmptyDescription } from "@/components/ui/empty";
@@ -116,6 +124,7 @@ export function ProfileOverview({
     return (
       <div className="flex h-full min-h-0 flex-col gap-3">
         <Panel
+          icon={Star}
           title={t("profile.showcase")}
           className="shrink-0"
           bodyClassName="grid grid-cols-6 gap-2 px-4 pb-4"
@@ -132,6 +141,7 @@ export function ProfileOverview({
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
       <Panel
+        icon={Star}
         title={t("profile.showcase")}
         action={
           <MoreLink
@@ -254,6 +264,7 @@ function ChasePanel({
 
   return (
     <Panel
+      icon={Target}
       title={t("profile.almostThere")}
       action={
         <MoreLink
@@ -371,6 +382,7 @@ function WorldStatsPanel({
 
   return (
     <Panel
+      icon={Earth}
       title={t("profile.worldStats")}
       className="shrink-0"
       bodyClassName="px-4 pb-4"
@@ -498,6 +510,7 @@ function CategoryPanel({
 
   return (
     <Panel
+      icon={LayoutGrid}
       title={t("profile.categories")}
       className={className}
       bodyClassName={PANEL_BODY}
@@ -562,6 +575,7 @@ function CollectionPanel({
 
   return (
     <Panel
+      icon={Trophy}
       title={t("profile.collection")}
       className="shrink-0"
       bodyClassName="grid grid-cols-4 gap-1.5 px-4 pb-4"

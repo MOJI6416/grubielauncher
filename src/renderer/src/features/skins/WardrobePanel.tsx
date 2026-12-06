@@ -793,7 +793,7 @@ export function WardrobePanel({
 
       <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_300px]">
         {list.length === 0 ? (
-          <Empty className="min-h-0 rounded-xl bg-surface-2">
+          <Empty className="surface-lit min-h-0 rounded-xl bg-surface-2">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <Shirt />
@@ -823,7 +823,7 @@ export function WardrobePanel({
             ) : null}
           </Empty>
         ) : (
-          <ScrollArea className="min-h-0 rounded-xl bg-surface-2">
+          <ScrollArea className="surface-lit min-h-0 rounded-xl bg-surface-2">
             <div
               role="listbox"
               aria-label={t("manageSkins.tabMine")}
@@ -868,7 +868,7 @@ export function WardrobePanel({
         )}
 
         <SkinStage
-          className="min-h-0"
+          className="surface-lit min-h-0"
           skinUrl={selected?.url}
           capeUrl={selectedCape?.url}
           model={selected?.model ?? "auto"}
@@ -896,8 +896,9 @@ export function WardrobePanel({
           }
         />
 
-        <div className="flex min-h-0 flex-col gap-2 overflow-hidden rounded-xl bg-surface-2 p-3">
+        <div className="surface-lit flex min-h-0 flex-col gap-2 overflow-hidden rounded-xl bg-surface-2 p-3">
           <div className="flex min-w-0 items-center gap-1">
+            <Shirt className="mr-1 size-4 shrink-0 text-muted-foreground" />
             {renameValue === null ? (
               <>
                 <Hint

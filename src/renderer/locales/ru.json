@@ -7340,7 +7340,6 @@
     },
     "settingsHint": "одни для всех сборок",
     "autoConnect": "Подключать новые сборки",
-    "autoConnectDescription": "Новая сборка сразу получает общие настройки",
     "connectedCount": "Сборок с общими настройками: {{connected}} из {{total}}",
     "connectRest_one": "Подключить ещё {{count}}",
     "connectRest_few": "Подключить ещё {{count}}",

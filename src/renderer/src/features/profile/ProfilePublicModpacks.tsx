@@ -68,6 +68,7 @@ export function ProfilePublicModpacks({
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
       <Panel
+        icon={Boxes}
         title={t("profile.publicModpacks", { nickname })}
         className="flex-1"
         bodyClassName="flex min-h-0 flex-col px-4 pb-4"

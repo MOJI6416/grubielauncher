@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { Loader2, Wifi } from "@/components/icons";
+import { Loader2, Wifi, Download, Puzzle, Network } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -93,7 +93,7 @@ export function DownloadsSection({
       {(visible("connectivityCheck") ||
         visible("downloadSource") ||
         visible("downloadLimit")) && (
-        <SettingsGroup title={t("settings.sections.downloads")}>
+        <SettingsGroup icon={Download} title={t("settings.sections.downloads")}>
           {visible("connectivityCheck") && (
             <SettingRow
               entry="connectivityCheck"
@@ -185,7 +185,10 @@ export function DownloadsSection({
       )}
 
       {(visible("modUpdateChannel") || visible("catalogLinks")) && (
-        <SettingsGroup title={t("settings.downloads.contentTitle")}>
+        <SettingsGroup
+          icon={Puzzle}
+          title={t("settings.downloads.contentTitle")}
+        >
           {visible("modUpdateChannel") && (
             <SettingRow
               entry="modUpdateChannel"
@@ -254,6 +257,7 @@ export function DownloadsSection({
 
       {visible("mirrorRouting") && (
         <SettingsGroup
+          icon={Network}
           entry="mirrorRouting"
           title={t("settings.downloads.routingTitle")}
         >

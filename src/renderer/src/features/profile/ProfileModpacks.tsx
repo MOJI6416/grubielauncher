@@ -17,6 +17,9 @@ import {
   Share2,
   ShieldAlert,
   Trash2,
+  Info,
+  Package,
+  PackageCheck,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -140,7 +143,7 @@ export function ProfileModpacks({ user }: { user: IUser }) {
     <>
       <div className="flex h-full min-h-0 flex-col gap-3">
         {user.publishBanned && (
-          <div className="flex shrink-0 items-start gap-2 rounded-xl bg-surface-2 px-3 py-2 text-xs text-warning">
+          <div className="surface-lit flex shrink-0 items-start gap-2 rounded-xl bg-surface-2 px-3 py-2 text-xs text-warning">
             <ShieldAlert className="mt-px size-4 shrink-0 text-warning" />
             <div className="grid min-w-0 gap-0.5">
               <p className="min-w-0">
@@ -163,6 +166,7 @@ export function ProfileModpacks({ user }: { user: IUser }) {
         )}
 
         <Panel
+          icon={PackageCheck}
           title={t("ownModpacks.published", {
             value: isListKnown ? formatNumber(list.length) : "—",
           })}
@@ -318,6 +322,7 @@ function UnpublishedPanel({
 
   return (
     <Panel
+      icon={Package}
       title={t("ownModpacks.notPublished")}
       className="flex-auto"
       bodyClassName="flex min-h-0 flex-col px-4 pb-4"
@@ -377,6 +382,7 @@ function PublishingHints() {
 
   return (
     <Panel
+      icon={Info}
       title={t("ownModpacks.helpTitle")}
       className="shrink-0"
       bodyClassName="grid grid-cols-3 gap-2 px-4 pb-4"

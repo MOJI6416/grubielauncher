@@ -7,6 +7,8 @@ import {
   FolderOpen,
   LifeBuoy,
   TriangleAlert,
+  MessageSquareReply,
+  Ticket,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -101,7 +103,7 @@ export function SupportSection({
         visible("errorLog") ||
         visible("verboseJournal") ||
         visible("devMode")) && (
-        <SettingsGroup title={t("settings.sections.support")}>
+        <SettingsGroup icon={LifeBuoy} title={t("settings.sections.support")}>
           {visible("supportReport") && (
             <SettingRow
               entry="supportReport"
@@ -221,6 +223,7 @@ export function SupportSection({
 
       {visible("supportReport") && replies && replies.length > 0 && (
         <SettingsGroup
+          icon={MessageSquareReply}
           entry="supportReport"
           title={t("settings.supportSection.repliesTitle")}
         >
@@ -242,6 +245,7 @@ export function SupportSection({
 
       {visible("supportReport") && history.length > 0 && (
         <SettingsGroup
+          icon={Ticket}
           entry="supportReport"
           title={t("settings.supportSection.historyTitle")}
         >

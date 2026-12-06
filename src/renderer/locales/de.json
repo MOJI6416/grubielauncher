@@ -7229,7 +7229,6 @@
     },
     "settingsHint": "gleich in jeder Instanz",
     "autoConnect": "Neue Instanzen verbinden",
-    "autoConnectDescription": "Eine neue Instanz bekommt sofort die gemeinsamen Einstellungen",
     "connectedCount": "Instanzen mit gemeinsamen Einstellungen: {{connected}} von {{total}}",
     "connectRest_one": "{{count}} weitere verbinden",
     "connectRest_other": "{{count}} weitere verbinden",
