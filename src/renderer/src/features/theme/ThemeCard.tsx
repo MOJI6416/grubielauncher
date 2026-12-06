@@ -8,7 +8,9 @@ import {
   Link2,
   Pencil,
   Trash2,
+  TriangleAlert,
   Upload,
+  Wrench,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -26,9 +28,10 @@ import {
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
 import { cn } from "@/lib/utils";
-import { BUILT_IN_THEMES, type ThemeDefinition } from "@/shared/themes";
+import { BUILT_IN_THEMES, contrastReport, type ThemeDefinition } from "@/shared/themes";
 import { Hint } from "@renderer/components/Hint";
 import { ThemeMiniature } from "./ThemeMiniature";
+import { usePictureCheck } from "./pictureSample";
 
 export function themeName(
   theme: ThemeDefinition,
@@ -69,6 +72,7 @@ export function ThemeTraits({
 
 interface ThemeMenuActions {
   onEdit: () => void;
+  onFix: () => void;
   onDuplicate: () => void;
   onDelete: () => void;
   onExport: () => void;
@@ -80,11 +84,13 @@ function ThemeMenuItems({
   menu,
   theme,
   isBuiltIn,
+  blocked,
   actions,
 }: {
   menu: "dropdown" | "context";
   theme: ThemeDefinition;
   isBuiltIn: boolean;
+  blocked: string | null;
   actions: ThemeMenuActions;
 }) {
   const { t } = useTranslation();
@@ -94,6 +100,12 @@ function ThemeMenuItems({
 
   return (
     <>
+      {blocked && (
+        <Item onSelect={actions.onFix}>
+          <Wrench />
+          <span>{t("theme.card.fix")}</span>
+        </Item>
+      )}
       {!isBuiltIn && (
         <Item onSelect={actions.onEdit}>
           <Pencil />
@@ -116,10 +128,18 @@ function ThemeMenuItems({
             <span>{t("theme.transfer.copyCode")}</span>
           </Item>
           {!theme.galleryId && (
-            <Item onSelect={actions.onPublish}>
-              <Upload />
-              <span>{t("theme.gallery.publish")}</span>
-            </Item>
+            <>
+              <Item disabled={!!blocked} onSelect={actions.onPublish}>
+                <Upload />
+                <span>{t("theme.gallery.publish")}</span>
+              </Item>
+              {blocked && (
+                <p className="flex items-center gap-1.5 px-2 pb-1.5 text-xs text-warning">
+                  <TriangleAlert className="size-3.5 shrink-0" />
+                  {blocked}
+                </p>
+              )}
+            </>
           )}
           <Separator />
           <Item variant="destructive" onSelect={actions.onDelete}>
@@ -152,6 +172,16 @@ export function ThemeCard({
   const name = themeName(theme, t);
   const moreLabel = `${t("common.more")} — ${name}`;
   const modeLabel = t(`theme.editor.modes.${theme.mode}`);
+  const picture = usePictureCheck(theme, accent);
+  const unreadable =
+    !isBuiltIn &&
+    (contrastReport(theme, accent).some((check) => check.level === "fail") ||
+      picture?.level === "fail");
+  const blocked = unreadable
+    ? picture?.raise
+      ? t("theme.editor.raise", { control: t(`theme.editor.${picture.raise}`) })
+      : t("theme.card.unreadable")
+    : null;
 
   return (
     <ContextMenu>
@@ -188,9 +218,25 @@ export function ThemeCard({
                 </Hint>
               </div>
               <div className="flex min-w-0 items-center gap-1.5 text-xs text-faint">
-                <Hint content={modeLabel} variant="text" truncatedOnly>
-                  <span className="truncate">{modeLabel}</span>
-                </Hint>
+                {unreadable ? (
+                  <Hint content={t("theme.card.fix")}>
+                    <button
+                      type="button"
+                      className="flex min-w-0 items-center gap-1 rounded-sm text-warning hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        actions.onFix();
+                      }}
+                    >
+                      <TriangleAlert className="size-3 shrink-0" />
+                      <span className="truncate">{t("theme.card.unreadable")}</span>
+                    </button>
+                  </Hint>
+                ) : (
+                  <Hint content={modeLabel} variant="text" truncatedOnly>
+                    <span className="truncate">{modeLabel}</span>
+                  </Hint>
+                )}
                 <ThemeTraits theme={theme} />
               </div>
             </div>
@@ -218,6 +264,7 @@ export function ThemeCard({
                   menu="dropdown"
                   theme={theme}
                   isBuiltIn={isBuiltIn}
+                  blocked={blocked}
                   actions={actions}
                 />
               </DropdownMenuContent>
@@ -230,6 +277,7 @@ export function ThemeCard({
           menu="context"
           theme={theme}
           isBuiltIn={isBuiltIn}
+          blocked={blocked}
           actions={actions}
         />
       </ContextMenuContent>

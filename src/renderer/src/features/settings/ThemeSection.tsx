@@ -3,17 +3,30 @@ import { getDefaultStore, useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
   Check,
+  ChevronDown,
   ChevronRight,
   ClipboardPaste,
   FolderOpen,
   Images,
-  Pencil,
   Plus,
   SwatchBook,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
-import { ACCENT_IDS, ACCENTS, DEFAULT_ACCENT, isAccentId } from "@/shared/accents";
+import {
+  ACCENT_IDS,
+  ACCENTS,
+  DEFAULT_ACCENT,
+  isAccentId,
+  type AccentId,
+} from "@/shared/accents";
 import {
   BUILT_IN_THEMES,
   DEFAULT_THEME_ID,
@@ -62,6 +75,21 @@ import type { SettingsEntryId } from "./catalog";
 import { countFeature } from "@renderer/features/usage/usage";
 
 const THEMES_ROUTE: Route = { name: "settings", section: "appearance" };
+
+type AccentOption = AccentId | "theme";
+
+function scrollIntoPanel(element: HTMLElement | null): void {
+  let scroller = element?.parentElement ?? null;
+  while (scroller && !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)) {
+    scroller = scroller.parentElement;
+  }
+  if (!element || !scroller) return;
+  const offset = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+  scroller.scrollTo({
+    top: element.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - offset,
+    behavior: isMotionReduced() ? "auto" : "smooth",
+  });
+}
 const GALLERY_ROUTE: Route = {
   name: "settings",
   section: "appearance",
@@ -102,7 +130,12 @@ export function ThemeSection({
     !!draft && (!savedDraft || JSON.stringify(savedDraft) !== JSON.stringify(draft));
   const pendingNavigation = useAtomValue(pendingNavigationAtom);
   const allThemes = [...BUILT_IN_THEMES, ...userThemes];
-  const accentFocus = radioFocusIndex(ACCENT_IDS, accentId);
+  const themeAccent = active.colors.accent;
+  const neutralTheme = themeAccent ? { ...active, colors: { ...active.colors, accent: null } } : active;
+  const accentOptions: AccentOption[] = themeAccent ? ["theme", ...ACCENT_IDS] : [...ACCENT_IDS];
+  const accentChoice: AccentOption =
+    themeAccent && settings.accentOverride !== active.id ? "theme" : accentId;
+  const accentFocus = radioFocusIndex(accentOptions, accentChoice);
   const themeFocus = radioFocusIndex(
     allThemes.map((theme) => theme.id),
     active.id,
@@ -129,10 +162,7 @@ export function ThemeSection({
       isFirstMode.current = false;
       return;
     }
-    rootRef.current?.scrollIntoView({
-      block: "start",
-      behavior: isMotionReduced() ? "auto" : "smooth",
-    });
+    scrollIntoPanel(rootRef.current);
   }, [mode]);
 
   const startFrom = (base: ThemeDefinition, name: string) => {
@@ -153,8 +183,18 @@ export function ThemeSection({
   const select = (theme: ThemeDefinition) => {
     if (theme.id !== settings.themeId) {
       countFeature("theme.select");
-      commit({ themeId: theme.id });
+      commit({ themeId: theme.id, accentOverride: "" });
     }
+  };
+
+  const chooseAccent = (option: AccentOption) => {
+    if (option === "theme") {
+      if (accentChoice === "theme") return;
+      countFeature("theme.accentFromTheme");
+      commit({ accentOverride: "" });
+      return;
+    }
+    commit({ accent: option, accentOverride: themeAccent ? active.id : "" });
   };
 
   const save = async () => {
@@ -308,6 +348,10 @@ export function ThemeSection({
                       tabIndex={index === themeFocus ? 0 : -1}
                       onSelect={() => select(theme)}
                       onEdit={() => setDraft({ ...theme, colors: { ...theme.colors } })}
+                      onFix={() => {
+                        countFeature("theme.fix");
+                        setDraft({ ...theme, colors: { ...theme.colors } });
+                      }}
                       onDuplicate={() =>
                         startFrom(theme, t("theme.copyName", { name: themeName(theme, t) }))
                       }
@@ -320,22 +364,49 @@ export function ThemeSection({
                 })}
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => startFrom(active, t("theme.newName"))}
-                >
-                  <Plus />
-                  {t("theme.newTheme")}
-                </Button>
-                <Button variant="outline" size="sm" onClick={() => void importThemeFromFile()}>
-                  <FolderOpen />
-                  {t("theme.transfer.openFile")}
-                </Button>
-                <Button variant="outline" size="sm" onClick={() => setCodeOpen(true)}>
-                  <ClipboardPaste />
-                  {t("theme.transfer.pasteCode")}
-                </Button>
+                <div className="flex shrink-0 items-center">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="rounded-r-none border-r-0"
+                    onClick={() => startFrom(active, t("theme.newName"))}
+                  >
+                    <Plus />
+                    {t("theme.transfer.add")}
+                  </Button>
+                  <DropdownMenu>
+                    <Hint content={t("home.newMenu")}>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="outline"
+                          size="icon-sm"
+                          className="rounded-l-none"
+                          aria-label={t("home.newMenu")}
+                        >
+                          <ChevronDown />
+                        </Button>
+                      </DropdownMenuTrigger>
+                    </Hint>
+                    <DropdownMenuContent align="start" className="min-w-44">
+                      <DropdownMenuItem onSelect={() => startFrom(active, t("theme.newName"))}>
+                        <Plus />
+                        <span>{t("theme.addMenu.new")}</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => void importThemeFromFile()}>
+                        <FolderOpen />
+                        <span>{t("theme.addMenu.file")}</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => setCodeOpen(true)}>
+                        <ClipboardPaste />
+                        <span>{t("theme.addMenu.code")}</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => navigate(GALLERY_ROUTE)}>
+                        <Images />
+                        <span>{t("theme.addMenu.gallery")}</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
                 <HelpHint content={t("theme.transfer.dropHint")} />
               </div>
             </SettingRow>
@@ -345,81 +416,53 @@ export function ThemeSection({
             <SettingRow
               entry="accent"
               title={t("settings.interface.accent")}
-              hint={
-                active.colors.accent
-                  ? t("theme.accentByTheme", { name: themeName(active, t) })
-                  : undefined
-              }
               query={query}
               changed={isChanged("accent")}
               onReset={() => reset("accent")}
               control={
-                active.colors.accent ? (
-                  <div className="flex items-center gap-2">
-                    {!BUILT_IN_THEMES.includes(active) && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setDraft({ ...active, colors: { ...active.colors } })}
-                      >
-                        <Pencil />
-                        {t("theme.edit")}
-                      </Button>
-                    )}
-                    <span className="flex items-center gap-1.5 text-xs text-faint">
-                      <span
-                        aria-hidden
-                        className="size-3 shrink-0 rounded-sm ring-1 ring-border"
-                        style={{ backgroundColor: active.colors.accent }}
-                      />
-                      <span className="font-mono">
-                        {active.colors.accent.toUpperCase()}
-                      </span>
-                    </span>
-                  </div>
-                ) : (
-                  <div
-                    role="radiogroup"
-                    aria-label={t("settings.interface.accent")}
-                    onKeyDown={(event) =>
-                      onRadioKeyDown(event, ACCENT_IDS, accentId, (id) =>
-                        commit({ accent: id }),
-                      )
-                    }
-                    className="flex items-center gap-1.5"
-                  >
-                    {ACCENT_IDS.map((id, index) => {
-                      const isActive = settings.accent === id;
-                      const swatch = themePalette(active, ACCENTS[id].primary);
-                      return (
-                        <Hint key={id} content={t(`settings.interface.accents.${id}`)}>
-                          <button
-                            type="button"
-                            role="radio"
-                            aria-checked={isActive}
-                            tabIndex={index === accentFocus ? 0 : -1}
-                            aria-label={t(`settings.interface.accents.${id}`)}
-                            onClick={() => commit({ accent: id })}
-                            style={{ backgroundColor: swatch.primary }}
-                            className="flex size-7 items-center justify-center rounded-full ring-offset-2 ring-offset-surface-2 transition-shadow hover:ring-2 hover:ring-border aria-checked:ring-2 aria-checked:ring-foreground/70 focus-visible:ring-2 focus-visible:ring-foreground focus-visible:outline-none"
-                          >
-                            {isActive && (
-                              <Check
-                                className="size-3.5"
-                                style={{
-                                  color:
-                                    swatch.primary === ACCENTS[id].primary
-                                      ? ACCENTS[id].foreground
-                                      : swatch.primaryText,
-                                }}
-                              />
-                            )}
-                          </button>
-                        </Hint>
-                      );
-                    })}
-                  </div>
-                )
+                <div
+                  role="radiogroup"
+                  aria-label={t("settings.interface.accent")}
+                  onKeyDown={(event) =>
+                    onRadioKeyDown(event, accentOptions, accentChoice, chooseAccent)
+                  }
+                  className="flex items-center gap-1.5"
+                >
+                  {accentOptions.map((option, index) => {
+                    const isActive = option === accentChoice;
+                    const swatch =
+                      option === "theme"
+                        ? themePalette(active, accent)
+                        : themePalette(neutralTheme, ACCENTS[option].primary);
+                    const label =
+                      option === "theme"
+                        ? t("theme.accentFromTheme")
+                        : t(`settings.interface.accents.${option}`);
+                    const mark =
+                      option !== "theme" && swatch.primary === ACCENTS[option].primary
+                        ? ACCENTS[option].foreground
+                        : swatch.primaryText;
+                    return (
+                      <Hint key={option} content={label}>
+                        <button
+                          type="button"
+                          role="radio"
+                          aria-checked={isActive}
+                          tabIndex={index === accentFocus ? 0 : -1}
+                          aria-label={label}
+                          onClick={() => chooseAccent(option)}
+                          style={{ backgroundColor: swatch.primary }}
+                          className={cn(
+                            "flex size-7 items-center justify-center rounded-full ring-offset-2 ring-offset-surface-2 transition-shadow hover:ring-2 hover:ring-border aria-checked:ring-2 aria-checked:ring-foreground/70 focus-visible:ring-2 focus-visible:ring-foreground focus-visible:outline-none",
+                            option === "theme" && "mr-1.5",
+                          )}
+                        >
+                          {isActive && <Check className="size-3.5" style={{ color: mark }} />}
+                        </button>
+                      </Hint>
+                    );
+                  })}
+                </div>
               }
             />
           )}

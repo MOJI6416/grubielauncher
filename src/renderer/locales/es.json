@@ -6943,13 +6943,19 @@
     "title": "Tema de la interfaz",
     "newTheme": "Tema nuevo",
     "newName": "Mi tema",
+    "accentFromTheme": "Como en el tema",
+    "addMenu": {
+      "new": "Nueva",
+      "file": "Desde archivo",
+      "code": "Desde código",
+      "gallery": "Desde la galería"
+    },
     "copyName": "{{name}} (copia)",
     "edit": "Editar",
     "duplicate": "Hacer una copia",
     "delete": "Eliminar tema",
     "saved": "Tema «{{name}}» guardado",
     "limit": "Puedes guardar hasta {{count}} temas",
-    "accentByTheme": "El tema «{{name}}» define el acento: desmarque «Acento» en su editor",
     "command": "Tema: {{name}}",
     "builtIn": {
       "grubie": "Grubie",
@@ -6957,13 +6963,13 @@
       "light": "Claro"
     },
     "card": {
-      "ownAccent": "Color de acento propio del tema"
+      "ownAccent": "Color de acento propio del tema",
+      "unreadable": "Difícil de leer",
+      "fix": "Arreglar"
     },
     "editor": {
       "livePreview": "los cambios se ven al instante en todo el launcher hasta que guardes o canceles",
       "name": "Nombre",
-      "mode": "Base",
-      "modeDescription": "Colores de estado oscuros o claros: éxito, avisos, errores",
       "modes": {
         "dark": "Oscuro",
         "light": "Claro"
@@ -6982,7 +6988,8 @@
       "blur": "Desenfoque",
       "panelOpacity": "Opacidad de paneles",
       "readability": "Legibilidad",
-      "readabilityDescription": "Se comprueba sin la imagen: oscurecer mantiene el texto legible encima",
+      "readabilityDescription": "También se comprueba sobre la imagen: en sus partes más claras y más oscuras",
+      "raise": "Sube «{{control}}»",
       "blocked": "Corrige los puntos en rojo: con estos colores el texto no se lee",
       "save": "Guardar tema",
       "fit": "Colocación",
@@ -7005,8 +7012,8 @@
       },
       "info": "Marcas",
       "tooltip": "Sugerencias",
-      "ownColors": "Colores propios",
-      "ownColorsDescription": "Marque para elegir el color usted mismo; si no, se toma de la base",
+      "fineTuning": "Ajuste fino",
+      "ownColorsDescription": "Márcalo para elegir el color tú mismo; si no, se calcula a partir de los colores principales",
       "ownColor": "Color propio: {{name}}",
       "unsaved": "Hay cambios sin guardar"
     },
@@ -7019,13 +7026,12 @@
       "accentText": "Texto del botón",
       "sidebar": "Texto en la barra lateral",
       "topbar": "Texto en la barra superior",
-      "info": "Marcas en paneles"
+      "info": "Marcas en paneles",
+      "picture": "Texto sobre la imagen"
     },
     "transfer": {
       "export": "Guardar en archivo",
       "copyCode": "Copiar código",
-      "openFile": "Abrir archivo de tema",
-      "pasteCode": "Pegar código",
       "dropHint": "o suelta un archivo .grubietheme en la ventana",
       "pasteTitle": "Pegar código de tema",
       "pasteDescription": "Un código lleva solo los colores; la imagen de fondo viaja en el archivo del tema",

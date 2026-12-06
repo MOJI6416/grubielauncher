@@ -7012,13 +7012,19 @@
     "title": "Motyw interfejsu",
     "newTheme": "Nowy motyw",
     "newName": "Mój motyw",
+    "accentFromTheme": "Jak w motywie",
+    "addMenu": {
+      "new": "Nowy",
+      "file": "Z pliku",
+      "code": "Z kodu",
+      "gallery": "Z galerii"
+    },
     "copyName": "{{name}} — kopia",
     "edit": "Edytuj",
     "duplicate": "Utwórz kopię",
     "delete": "Usuń motyw",
     "saved": "Zapisano motyw „{{name}}”",
     "limit": "Możesz zapisać do {{count}} motywów",
-    "accentByTheme": "Akcent ustala motyw „{{name}}” — odznacz „Akcent” w jego edytorze",
     "command": "Motyw: {{name}}",
     "builtIn": {
       "grubie": "Grubie",
@@ -7026,13 +7032,13 @@
       "light": "Jasny"
     },
     "card": {
-      "ownAccent": "Własny kolor akcentu motywu"
+      "ownAccent": "Własny kolor akcentu motywu",
+      "unreadable": "Słabo czytelny",
+      "fix": "Popraw"
     },
     "editor": {
       "livePreview": "zmiany od razu widać w całym launcherze, dopóki nie zapiszesz lub nie anulujesz",
       "name": "Nazwa",
-      "mode": "Podstawa",
-      "modeDescription": "Ciemne lub jasne kolory stanów: sukces, ostrzeżenia, błędy",
       "modes": {
         "dark": "Ciemny",
         "light": "Jasny"
@@ -7051,7 +7057,8 @@
       "blur": "Rozmycie",
       "panelOpacity": "Krycie paneli",
       "readability": "Czytelność",
-      "readabilityDescription": "Sprawdzane bez obrazu: przyciemnienie utrzymuje czytelność tekstu na nim",
+      "readabilityDescription": "Sprawdzane także na obrazie: w jego najjaśniejszych i najciemniejszych miejscach",
+      "raise": "Zwiększ „{{control}}”",
       "blocked": "Popraw czerwone punkty: z tymi kolorami tekstu nie da się przeczytać",
       "save": "Zapisz motyw",
       "fit": "Ułożenie",
@@ -7074,8 +7081,8 @@
       },
       "info": "Oznaczenia",
       "tooltip": "Podpowiedzi",
-      "ownColors": "Własne kolory",
-      "ownColorsDescription": "Zaznacz, aby samodzielnie ustawić kolor, inaczej pochodzi z bazy",
+      "fineTuning": "Dostrajanie",
+      "ownColorsDescription": "Zaznacz, aby samodzielnie ustawić kolor, w przeciwnym razie zostanie dobrany z kolorów głównych",
       "ownColor": "Własny kolor: {{name}}",
       "unsaved": "Niezapisane zmiany"
     },
@@ -7088,13 +7095,12 @@
       "accentText": "Napis na przycisku",
       "sidebar": "Tekst na pasku bocznym",
       "topbar": "Tekst na górnym pasku",
-      "info": "Oznaczenia na panelach"
+      "info": "Oznaczenia na panelach",
+      "picture": "Tekst na obrazie"
     },
     "transfer": {
       "export": "Zapisz do pliku",
       "copyCode": "Kopiuj kod",
-      "openFile": "Otwórz plik motywu",
-      "pasteCode": "Wklej kod",
       "dropHint": "albo przeciągnij plik .grubietheme do okna",
       "pasteTitle": "Wklej kod motywu",
       "pasteDescription": "Kod przenosi tylko kolory, obraz tła przekazuje się plikiem motywu",

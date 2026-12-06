@@ -217,6 +217,8 @@ export const USAGE_FEATURES = [
   "theme.importFile",
   "theme.importCode",
   "theme.export",
+  "theme.fix",
+  "theme.accentFromTheme",
   "feature.layoutEdit",
   "feature.streamerMode",
   "agent.send",

@@ -178,7 +178,7 @@ export const SETTINGS_ENTRIES: SettingsEntryDef[] = [
   { id: "catalogLinks", section: "downloads", keys: ["catalogLinks"] },
   { id: "mirrorRouting", section: "downloads", keys: [] },
   { id: "theme", section: "appearance", keys: ["themeId"] },
-  { id: "accent", section: "appearance", keys: ["accent"] },
+  { id: "accent", section: "appearance", keys: ["accent", "accentOverride"] },
   { id: "language", section: "appearance", keys: ["lang"], neutral: true },
   { id: "uiScale", section: "appearance", keys: ["uiScale"] },
   { id: "highContrast", section: "appearance", keys: ["highContrast"] },

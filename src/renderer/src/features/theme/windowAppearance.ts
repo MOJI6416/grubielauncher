@@ -8,6 +8,7 @@ import {
   BUILT_IN_THEMES,
   findTheme,
   normalizeThemesFile,
+  withAccentChoice,
 } from "@/shared/themes";
 import { applyThemeVariables } from "./applyTheme";
 
@@ -27,7 +28,7 @@ export async function applyWindowAppearance(): Promise<string | null> {
       await api.path.join(launcher, "settings.json"),
     );
     const systemLocale = await api.other.getLocale();
-    const { lang, accent, themeId, highContrast } = normalizeSettings(
+    const { lang, accent, themeId, highContrast, accentOverride } = normalizeSettings(
       raw,
       matchLanguage(systemLocale) ?? i18n.language,
     );
@@ -41,7 +42,7 @@ export async function applyWindowAppearance(): Promise<string | null> {
         ).themes;
 
     applyThemeVariables(
-      { ...findTheme(themeId, userThemes), backdrop: null },
+      { ...withAccentChoice(findTheme(themeId, userThemes), accentOverride), backdrop: null },
       accent,
       highContrast,
     );

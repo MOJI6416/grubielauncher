@@ -2,6 +2,7 @@ import { atom, getDefaultStore, useAtomValue } from "jotai";
 import {
   findTheme,
   normalizeThemesFile,
+  withAccentChoice,
   type ThemeDefinition,
 } from "@/shared/themes";
 import { pathsAtom, settingsAtom } from "@renderer/stores/atoms";
@@ -22,7 +23,8 @@ export const themeDraftAtom = atom<ThemeDefinition | null>(null);
 export const activeThemeAtom = atom((get) => {
   const draft = get(themeDraftAtom);
   if (draft) return draft;
-  return findTheme(get(settingsAtom).themeId, get(userThemesAtom));
+  const settings = get(settingsAtom);
+  return withAccentChoice(findTheme(settings.themeId, get(userThemesAtom)), settings.accentOverride);
 });
 
 export function useActiveTheme(): ThemeDefinition {
