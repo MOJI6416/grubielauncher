@@ -174,7 +174,7 @@ export function FriendPresenceCard({
         <Hint content={t("friends.chat")}>
           <Button
             size="icon-sm"
-            variant="ghost"
+            variant="outline"
             className="size-7"
             aria-label={t("friends.chat")}
             onClick={write}

@@ -254,13 +254,13 @@ export function AgentScreen({
       title={t("agent.title")}
       actions={
         <>
-          <Button variant="ghost" size="sm" onClick={openProviders}>
+          <Button variant="outline" size="sm" onClick={openProviders}>
             <KeyRound />
             {t("agent.providers.title")}
           </Button>
           <Hint content={t("agent.rail.toggle")}>
             <Button
-              variant="ghost"
+              variant="outline"
               size="icon-sm"
               aria-label={t("agent.rail.toggle")}
               aria-pressed={isRailOpen}

@@ -407,7 +407,7 @@ export function ScreenshotEditor({
                 ]}
               />
               <Button
-                variant="ghost"
+                variant="outline"
                 size="sm"
                 disabled={!bitmap || isBusy}
                 onClick={hideDebug}
@@ -418,7 +418,7 @@ export function ScreenshotEditor({
               <div className="ml-auto flex items-center gap-1">
                 <Hint content={t("screenshots.editor.undo")}>
                   <Button
-                    variant="ghost"
+                    variant="outline"
                     size="icon-sm"
                     aria-label={t("screenshots.editor.undo")}
                     disabled={!hasEdits || isBusy}
@@ -429,7 +429,7 @@ export function ScreenshotEditor({
                 </Hint>
                 <Hint content={t("screenshots.editor.reset")}>
                   <Button
-                    variant="ghost"
+                    variant="outline"
                     size="icon-sm"
                     aria-label={t("screenshots.editor.reset")}
                     disabled={!hasEdits || isBusy}

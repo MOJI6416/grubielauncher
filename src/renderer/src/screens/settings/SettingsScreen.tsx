@@ -283,7 +283,7 @@ export function SettingsScreen({
         actions={
           <>
             <Button
-              variant="ghost"
+              variant="outline"
               size="sm"
               aria-pressed={onlyChanged}
               disabled={changedIds.length === 0}
@@ -301,7 +301,7 @@ export function SettingsScreen({
             </Button>
             <Hint content={t("settings.resetAll")}>
               <Button
-                variant="ghost"
+                variant="outline"
                 size="icon-sm"
                 className="text-muted-foreground"
                 aria-label={t("settings.resetAll")}
