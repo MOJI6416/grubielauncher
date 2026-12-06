@@ -1,6 +1,5 @@
-import { Dispatch, useEffect, useMemo, useRef, useState } from "react";
+import { Dispatch, useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import {
   CircleCheck,
   Gauge,
@@ -25,38 +24,16 @@ import {
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { HelpHint } from "@renderer/components/layout/HelpHint";
-import { countFeature } from "@renderer/features/usage/usage";
 import { takeNewInstancePreset } from "@renderer/features/instances/newInstance";
 import type {
   NewInstanceAction,
   NewInstanceState,
 } from "@renderer/features/newInstance/state";
 import { useOptiFineBuilds, useOptiFineStored } from "./useOptiFineBuilds";
-import { hasSodiumIris, resolveSodiumIris } from "./optifineActions";
 
 const NONE = "none";
 
-function useSwitchToSodiumIris(dispatch: Dispatch<NewInstanceAction>) {
-  const { t } = useTranslation();
-  const [isResolving, setIsResolving] = useState(false);
-
-  const run = (minecraft: string) => {
-    dispatch({ type: "applyLoaderPreset", loader: "fabric", minecraft });
-    setIsResolving(true);
-    resolveSodiumIris(minecraft, "fabric")
-      .then((mods) => {
-        if (mods.length === 0) throw new Error("nothing resolved");
-        dispatch({ type: "setMods", mods });
-      })
-      .catch(() => toast.error(t("optifine.create.sodiumFailed")))
-      .finally(() => setIsResolving(false));
-  };
-
-  return { run, isResolving };
-}
-
 export function useNewInstancePreset(dispatch: Dispatch<NewInstanceAction>) {
-  const { run } = useSwitchToSodiumIris(dispatch);
   const appliedRef = useRef(false);
 
   useEffect(() => {
@@ -65,10 +42,6 @@ export function useNewInstancePreset(dispatch: Dispatch<NewInstanceAction>) {
 
     const preset = takeNewInstancePreset();
     if (!preset) return;
-    if (preset.sodiumIris && preset.loader === "fabric") {
-      run(preset.minecraft);
-      return;
-    }
     dispatch({
       type: "applyLoaderPreset",
       loader: preset.loader,
@@ -106,7 +79,6 @@ export function OptiFineCreateRow({
   const minecraft = state.minecraftVersion?.id;
   const offer = minecraft ? optifineOffer(minecraft, state.loader) : null;
   const catalog = useOptiFineBuilds(minecraft, offer === "optifine");
-  const sodium = useSwitchToSodiumIris(dispatch);
 
   const builds = useMemo(
     () =>
@@ -118,54 +90,7 @@ export function OptiFineCreateRow({
   const selected = builds.find((build) => build.file === state.optifine?.file);
   const stored = useOptiFineStored(state.optifine);
 
-  if (!minecraft) return null;
-
-  if (offer === "sodium") {
-    return (
-      <Cell>
-        <Hint content={t("optifine.sodium.better")} variant="text" truncatedOnly>
-          <span className="min-w-0 truncate text-body text-foreground">
-            {t("optifine.sodium.better")}
-          </span>
-        </Hint>
-        <HelpHint content={t("optifine.sodium.why")} />
-        <Button
-          type="button"
-          size="xs"
-          variant="outline"
-          className="ml-auto shrink-0"
-          disabled={sodium.isResolving}
-          onClick={() => {
-            countFeature("optifine.sodium");
-            sodium.run(minecraft);
-          }}
-        >
-          {sodium.isResolving && <Loader2 className="animate-spin" />}
-          {t("optifine.sodium.action")}
-        </Button>
-      </Cell>
-    );
-  }
-
-  if (offer !== "optifine") {
-    if (state.loader === "fabric" && hasSodiumIris(state.mods)) {
-      return (
-        <div className={CELL}>
-          <CircleCheck className="size-4 shrink-0 text-success" />
-          <Hint
-            content={t("optifine.create.sodiumAdded")}
-            variant="text"
-            truncatedOnly
-          >
-            <span className="min-w-0 truncate text-body text-muted-foreground">
-              {t("optifine.create.sodiumAdded")}
-            </span>
-          </Hint>
-        </div>
-      );
-    }
-    return null;
-  }
+  if (!minecraft || offer !== "optifine") return null;
 
   const fit =
     selected && state.loader === "forge"

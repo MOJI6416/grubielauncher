@@ -7614,11 +7614,6 @@
       "add": "Installieren",
       "change": "Ändern"
     },
-    "sodium": {
-      "better": "Auf dieser Version ist Sodium + Iris besser",
-      "why": "Auf neuen Versionen verträgt sich OptiFine schlecht mit Mods, Sodium ist schneller und Iris nutzt dieselben Shader.",
-      "action": "Zu Sodium wechseln"
-    },
     "list": {
       "title": "OptiFine-Versionen",
       "siteFailed": "Die OptiFine-Website ist nicht erreichbar",
@@ -7679,9 +7674,7 @@
       "none": "Nicht installieren",
       "stored": "Datei bereits heruntergeladen",
       "willDownload": "Wird beim Erstellen von der offiziellen Website optifine.net heruntergeladen",
-      "skipped": "Die Instanz wurde ohne OptiFine erstellt – fügen Sie es später in den Instanzeinstellungen hinzu.",
-      "sodiumAdded": "Sodium und Iris werden installiert",
-      "sodiumFailed": "Sodium und Iris wurden für diese Version nicht gefunden"
+      "skipped": "Die Instanz wurde ohne OptiFine erstellt – fügen Sie es später in den Instanzeinstellungen hinzu."
     }
   },
   "companion": {

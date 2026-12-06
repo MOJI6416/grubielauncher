@@ -7780,11 +7780,6 @@
       "add": "Установить",
       "change": "Изменить"
     },
-    "sodium": {
-      "better": "На этой версии лучше Sodium + Iris",
-      "why": "На новых версиях OptiFine мешает модам, а Sodium быстрее и Iris берёт те же шейдеры.",
-      "action": "Перейти на Sodium"
-    },
     "list": {
       "title": "Версии OptiFine",
       "siteFailed": "Сайт OptiFine недоступен",
@@ -7845,9 +7840,7 @@
       "none": "Не ставить",
       "stored": "Файл уже скачан",
       "willDownload": "Скачается с официального сайта optifine.net при создании",
-      "skipped": "Сборка создана без OptiFine — поставьте его позже в настройках сборки.",
-      "sodiumAdded": "Sodium и Iris будут установлены",
-      "sodiumFailed": "Не удалось подобрать Sodium и Iris для этой версии"
+      "skipped": "Сборка создана без OptiFine — поставьте его позже в настройках сборки."
     }
   },
   "companion": {
