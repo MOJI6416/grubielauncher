@@ -69,6 +69,8 @@ import {
   refusedFileList,
   resolvePublishErrorCode,
   summarizePublish,
+  countChangedMods,
+  initialPublishDescription,
   uploadStagePercent,
   type PublishErrorCode,
   type PublishFieldId,
@@ -143,9 +145,13 @@ export function Share({
   );
   const [isPublishBanned, setIsPublishBanned] = useState(false);
   const [publishBanReason, setPublishBanReason] = useState("");
-  const [description, setDescription] = useState(
-    () =>
-      modpack?.conf.description ?? selectedVersion?.version.description ?? "",
+  const [description, setDescription] = useState(() =>
+    initialPublishDescription({
+      mode: shareType,
+      diff: diffenceUpdateData,
+      published: modpack?.conf.description,
+      local: selectedVersion?.version.description,
+    }),
   );
 
   const [paths, setPaths] = useState<string[]>([]);
@@ -578,6 +584,13 @@ export function Share({
       case "name":
         return selectedVersion?.version.name || "";
       case "mods":
+        if (shareType === "update") {
+          const changed = countChangedMods(
+            modpack?.conf.loader.mods ?? [],
+            selectedVersion?.version.loader.mods ?? [],
+          );
+          return changed > 0 ? String(changed) : "";
+        }
         return String(
           countContent(selectedVersion?.version.loader.mods) +
             countJarMods(selectedVersion?.version),

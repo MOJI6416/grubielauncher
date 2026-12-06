@@ -1,4 +1,5 @@
 import type { IModpackRefusal, ModpackRefusalCode } from "@/types/Backend";
+import { ProjectType, type ILocalProject } from "@/types/ModManager";
 
 export type PublishFieldId =
   | "name"
@@ -466,4 +467,56 @@ export function orphanedPublishUploads({
 }): string[] {
   if (isRemoteCommitted) return [];
   return [otherUrl, imageUrl].filter((url): url is string => !!url);
+}
+
+const comparableMod = (mod: ILocalProject) =>
+  mod.projectType !== ProjectType.PLUGIN &&
+  mod.projectType !== ProjectType.WORLD;
+
+const modKey = (mod: ILocalProject) => `${mod.provider}#${mod.id}`;
+
+const modSignature = (mod: ILocalProject) =>
+  [
+    mod.projectType,
+    mod.version?.id ?? "",
+    (mod.version?.files ?? [])
+      .map((file) => `${file.filename}:${file.sha1}:${file.disabled ? 1 : 0}`)
+      .sort()
+      .join("|"),
+    mod.pinned ? 1 : 0,
+  ].join("#");
+
+export function countChangedMods(
+  published: readonly ILocalProject[],
+  local: readonly ILocalProject[],
+): number {
+  const before = new Map(
+    published
+      .filter(comparableMod)
+      .map((mod) => [modKey(mod), modSignature(mod)]),
+  );
+  const after = new Map(
+    local.filter(comparableMod).map((mod) => [modKey(mod), modSignature(mod)]),
+  );
+  let changed = 0;
+  for (const [key, signature] of after)
+    if (before.get(key) !== signature) changed++;
+  for (const key of before.keys()) if (!after.has(key)) changed++;
+  return changed;
+}
+
+export function initialPublishDescription({
+  mode,
+  diff,
+  published,
+  local,
+}: {
+  mode: PublishMode;
+  diff: string;
+  published?: string;
+  local?: string;
+}): string {
+  if (mode === "update" && diff.includes("description") && local?.trim())
+    return local;
+  return published ?? local ?? "";
 }
