@@ -6720,7 +6720,6 @@
     "source": "Tekstury Minecrafta {{version}}",
     "noGame": "Brak tekstur gry",
     "noGameHint": "Zainstaluj dowolną wersję Minecrafta, a logo pojawią się tutaj.",
-    "placeholder": "Najedź na obrazek lub rzuć kością",
     "random": "Losuj",
     "randomHint": "Rzuć kością: losowy obrazek i tło",
     "fromFile": "Własny plik…",

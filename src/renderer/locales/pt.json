@@ -6651,7 +6651,6 @@
     "source": "Texturas do Minecraft {{version}}",
     "noGame": "Sem texturas do jogo",
     "noGameHint": "Instale qualquer versão do Minecraft e os logos vão aparecer aqui.",
-    "placeholder": "Passe o mouse sobre uma imagem ou role o dado",
     "random": "Aleatório",
     "randomHint": "Role o dado: uma imagem e um fundo aleatórios",
     "fromFile": "Seu arquivo…",
