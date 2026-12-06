@@ -455,7 +455,7 @@ export function InstanceStatisticsPanel({
                     {days.map((day) => (
                       <Hint
                         key={day.day}
-                        content={`${formatDay(new Date(`${day.day}T00:00:00`))} — ${format(day.seconds)}`}
+                        content={`${formatDay(new Date(`${day.day}T00:00:00`))} · ${format(day.seconds)}`}
                       >
                         <span
                           className={cn(
@@ -484,7 +484,7 @@ export function InstanceStatisticsPanel({
                     {hours.map((value, hour) => (
                       <Hint
                         key={hour}
-                        content={`${hour}:00 — ${format(value)}`}
+                        content={`${hour}:00 · ${format(value)}`}
                       >
                         <span
                           className={cn(

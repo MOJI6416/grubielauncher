@@ -303,7 +303,7 @@ export function StorageSection({
               {slices.map((slice) => (
                 <Hint
                   key={slice.id}
-                  content={`${t(`settings.storage.categories.${slice.id}`)} — ${bytes(slice.size)}`}
+                  content={`${t(`settings.storage.categories.${slice.id}`)} · ${bytes(slice.size)}`}
                 >
                   <span
                     className={cn("h-full", CATEGORY_COLOR[slice.id])}

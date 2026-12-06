@@ -26,6 +26,10 @@ const EXPLANATORY_WORDS = new Set([
 const WORD_SPLIT = /[_\-\s]+|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/;
 
 const PLACEHOLDER = /\{\{[^}]*\}\}/g;
+const LONG_DASH = /\s[—–]\s|—/;
+const TOOLTIP_NAME = /hint|tooltip/i;
+const HINT_CONTENT = /<Hint\b[^>]*?\bcontent=\{\s*t\(\s*(["'`])([A-Za-z0-9_.-]+)\1/g;
+const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/;
 const QUOTED = /«[^»]*»|“[^”]*”|„[^“”]*[“”]/g;
 const SENTENCE_BREAK = /[.!?…]\s+\p{Lu}/gu;
 
@@ -80,9 +84,12 @@ export function sectionOf(key) {
   return key.split(".")[0];
 }
 
+function keyName(key) {
+  return key.split(".").findLast((segment) => !/^\d+$/.test(segment)) ?? "";
+}
+
 export function isExplanatoryKey(key) {
-  const segments = key.split(".");
-  const name = segments.findLast((segment) => !/^\d+$/.test(segment)) ?? "";
+  const name = keyName(key);
 
   return name
     .split(WORD_SPLIT)
@@ -115,6 +122,24 @@ export function jargonHits(text) {
     (hit) =>
       !JARGON_ACCEPTED.some((stem) => hit.toLowerCase().startsWith(stem)),
   );
+}
+
+export function hasLongDash(text) {
+  return LONG_DASH.test(text);
+}
+
+export function hintContentKeys(source) {
+  return [...source.matchAll(HINT_CONTENT)].map((match) => match[2]);
+}
+
+export function isTooltipKey(key, hintKeys = new Set()) {
+  return TOOLTIP_NAME.test(keyName(key)) || hintKeys.has(key.replace(PLURAL_SUFFIX, ""));
+}
+
+export function tooltipDashes(bundle, hintKeys = new Set()) {
+  return flattenStrings(bundle)
+    .filter((entry) => isTooltipKey(entry.key, hintKeys) && hasLongDash(entry.value))
+    .map((entry) => entry.key);
 }
 
 export function measureEntry({ key, value }) {

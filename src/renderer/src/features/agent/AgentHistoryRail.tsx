@@ -206,7 +206,7 @@ export function AgentHistoryRail({
               <RemovalList sourceKeys={chatKeys}>
                 {bucket.chats.map((chat) => {
                   const isCurrent = chat.id === currentId;
-                  const moreLabel = `${t("common.more")} — ${chat.title}`;
+                  const moreLabel = `${t("common.more")} · ${chat.title}`;
 
                   return (
                     <RemovalItem key={chat.id} itemKey={chat.id}>

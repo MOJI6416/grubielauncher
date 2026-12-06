@@ -500,7 +500,7 @@ export function InstanceResourcesView({
             {measured.map((session) => (
               <Hint
                 key={session.id}
-                content={`${formatDay(new Date(session.endedAt))} — ${seconds(session.resources.loadSec)}`}
+                content={`${formatDay(new Date(session.endedAt))} · ${seconds(session.resources.loadSec)}`}
               >
                 <span
                   className={cn(

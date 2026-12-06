@@ -332,7 +332,7 @@ function ActivityPanel({
         {activity.days.map((day) => (
           <Hint
             key={day.day}
-            content={`${formatDay(new Date(`${day.day}T00:00:00`))} — ${
+            content={`${formatDay(new Date(`${day.day}T00:00:00`))} · ${
               day.seconds > 0 ? formatDuration(day.seconds) : "0"
             }`}
           >

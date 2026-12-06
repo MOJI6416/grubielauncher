@@ -266,7 +266,7 @@ function MyPublications({ token }: { token: string }) {
               <span aria-hidden className={cn("size-1.5 rounded-full", STATUS_TONE[item.status])} />
               {t(`theme.gallery.status.${item.status}`)}
             </span>
-            <Hint content={`${t("theme.gallery.unpublish")} — ${item.name}`}>
+            <Hint content={`${t("theme.gallery.unpublish")} · ${item.name}`}>
               <Button
                 variant="ghost"
                 size="icon-sm"

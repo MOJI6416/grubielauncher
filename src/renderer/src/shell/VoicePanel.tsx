@@ -111,7 +111,7 @@ function VoiceMiniPanel({ session }: { session: IVoiceSessionState }) {
       side={hintSide ?? "top"}
       content={
         micIssueTitle
-          ? `${t(micIssueTitle)} — ${t("voice.micRetry")}`
+          ? `${t(micIssueTitle)} · ${t("voice.micRetry")}`
           : session.isMicMuted
             ? t("voice.unmute")
             : t("voice.mute")

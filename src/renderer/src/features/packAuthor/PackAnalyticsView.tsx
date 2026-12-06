@@ -221,7 +221,7 @@ function AnalyticsBody({ analytics }: { analytics: IModpackAnalytics }) {
               return (
                 <Hint
                   key={day.day}
-                  content={`${formatDay(utcDay(day.day))} — ${format(value)}`}
+                  content={`${formatDay(utcDay(day.day))} · ${format(value)}`}
                 >
                   <span
                     className={cn(

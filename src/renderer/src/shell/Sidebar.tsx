@@ -137,7 +137,7 @@ function NavRow({
   } = config;
   const tooltip = collapsed
     ? disabled && hint
-      ? `${label} — ${hint}`
+      ? `${label} · ${hint}`
       : badgeNote
         ? `${label} · ${badgeNote}`
         : label
