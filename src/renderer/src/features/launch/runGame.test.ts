@@ -16,6 +16,7 @@ const readyJava = {
 const javaPrepare = vi.fn(async (): Promise<any> => ({ ok: true, java: readyJava }));
 const getModpack = vi.fn(async (): Promise<any> => ({ status: "success", data: null }));
 const availableMemory = vi.fn(async (): Promise<number | null> => null);
+const totalmem = vi.fn(async (): Promise<number> => 0);
 
 beforeAll(() => {
   (globalThis as any).localStorage = {
@@ -37,7 +38,7 @@ beforeAll(() => {
       backend: { getModpack },
       events: { onConsoleMessage: () => () => {} },
       java: { prepare: javaPrepare },
-      os: { availableMemory },
+      os: { availableMemory, totalmem },
     },
   };
 });
@@ -143,6 +144,8 @@ describe("runGame", () => {
     getModpack.mockImplementation(async () => ({ status: "success", data: null }));
     availableMemory.mockReset();
     availableMemory.mockImplementation(async () => null);
+    totalmem.mockReset();
+    totalmem.mockImplementation(async () => 0);
   });
 
   it("asks before starting when less memory is free than the game gets", async () => {
@@ -165,6 +168,29 @@ describe("runGame", () => {
 
     await runGame({ version: instance as any, skipMemoryCheck: true });
     expect(instance.run).toHaveBeenCalledTimes(1);
+  });
+
+  it("offers a fitting amount on a PC that cannot hold the allocation", async () => {
+    const { runGame, atoms, launchAtoms, store } = await load();
+    store.set(launchAtoms.launchMemoryWarningAtom, null);
+    store.set(atoms.settingsAtom, {
+      ...store.get(atoms.settingsAtom),
+      xmx: 2048,
+    });
+    availableMemory.mockImplementation(async () => 470 * 1024 * 1024);
+    totalmem.mockImplementation(async () => 2560 * 1024 * 1024);
+    const instance = fakeInstance();
+
+    await runGame({ version: instance as any });
+
+    expect(instance.run).not.toHaveBeenCalled();
+    expect(store.get(launchAtoms.launchMemoryWarningAtom)?.shortfall).toEqual({
+      allocatedMb: 2048,
+      availableMb: 470,
+      totalMb: 2560,
+      lowFree: true,
+      fitMb: 1024,
+    });
   });
 
   it("starts with another account without switching the selected one", async () => {

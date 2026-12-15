@@ -7,7 +7,6 @@ import { IConsole } from "@/types/Console";
 import { IServer } from "@/types/ServersList";
 import { diffModpackProjects } from "@/shared/modpackDiff";
 import { resolveInstanceSettings } from "@/shared/instanceSettings";
-import { memoryShortfall } from "@/shared/memoryCheck";
 import { isLaunchRefusal } from "@/shared/launchCommand";
 import {
   accountIdentity,
@@ -64,6 +63,8 @@ import {
 } from "./launchProgress";
 import { checkOrnitheGeneration } from "./ornitheGeneration";
 import { checkJarUrlName } from "./jarUrlName";
+import { launchMemoryShortfall } from "./launchMemory";
+import { toTotalMemoryMb } from "@renderer/features/settings/memory";
 import { prepareJavaForLaunch } from "@renderer/features/java/javaLaunch";
 import type { RunGameParams } from "./types";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
@@ -350,10 +351,14 @@ export async function runGame(params: RunGameParams): Promise<void> {
       launchVersion.version.overrides,
     );
     if (!params.skipMemoryCheck) {
-      const shortfall = memoryShortfall({
+      const [availableBytes, totalBytes] = await Promise.all([
+        api.os.availableMemory().catch(ignoreFailure),
+        api.os.totalmem().catch(ignoreFailure),
+      ]);
+      const shortfall = launchMemoryShortfall({
         allocatedMb: launchSettings.xmx,
-        availableBytes:
-          (await api.os.availableMemory().catch(ignoreFailure)) ?? null,
+        availableBytes: availableBytes ?? null,
+        totalMb: toTotalMemoryMb(totalBytes ?? 0),
       });
       if (shortfall) {
         uiJournal.warn("launch", "free memory is below the allocation", {

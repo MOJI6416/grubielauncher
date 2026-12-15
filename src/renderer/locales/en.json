@@ -1820,6 +1820,7 @@
       "overridesTitle": "Instances with their own settings",
       "overridesOther": "Java",
       "freeNow": "Only {{free}} GB free of {{allocated}} for the game — close programs or lower the memory.",
+      "freeNowLow": "Only {{free}} GB free of {{allocated}} for the game — close your browser and other programs.",
       "overridesMore_other": "{{count}} more instances",
       "overridesMore_one": "{{count}} more instance",
       "duringGameTitle": "While playing"
@@ -6536,6 +6537,8 @@
     "silent": "The game process has not written anything for a long time. Send a report — it shows where the launch stopped.",
     "quiet": "The game stopped writing to the log. Send a report — it shows where the launch stopped.",
     "auth": "The game stopped at sign-in, before Minecraft started. This is usually caused by a VPN, proxy, DPI-bypass tool (Zapret, GoodbyeDPI) or antivirus: turn them off while playing or add grubielauncher.com and javaw.exe to their exclusions. If that doesn't help, send a report.",
+    "memory": "Not enough memory, so the launch is very slow — wait or close other programs.",
+    "dependencies": "FoxLoader is slowly downloading its files — wait or restart the game, downloaded files are kept.",
     "report": "Send report"
   },
   "jarMods": {
@@ -7099,7 +7102,10 @@
     "title": "Launch with low memory?",
     "text": "{{free}} GB is free but the game is given {{allocated}} GB — it will freeze.",
     "hint": "Close other programs or lower the instance memory.",
-    "playAnyway": "Launch"
+    "lowFree": "Only {{free}} GB of memory is free — close your browser and other programs before launching.",
+    "overLimit": "This computer has {{total}} GB of memory — the game can get at most {{limit}} GB.",
+    "playAnyway": "Launch",
+    "playWithLimit": "Launch with {{limit}} GB"
   },
   "playAs": {
     "menu": "Launch with account…",

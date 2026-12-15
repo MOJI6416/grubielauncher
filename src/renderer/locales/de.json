@@ -1820,6 +1820,7 @@
       "overridesTitle": "Instanzen mit eigenen Einstellungen",
       "overridesOther": "Java",
       "freeNow": "Nur {{free}} von {{allocated}} GB fürs Spiel frei – schließen Sie Programme oder verringern Sie den Speicher.",
+      "freeNowLow": "Nur {{free}} von {{allocated}} GB fürs Spiel frei – schließen Sie den Browser und andere Programme.",
       "overridesMore_other": "{{count}} weitere Instanzen",
       "overridesMore_one": "{{count}} weitere Instanz",
       "duringGameTitle": "Während des Spiels"
@@ -6536,6 +6537,8 @@
     "silent": "Der Spielprozess hat lange nichts geschrieben. Senden Sie einen Bericht – er zeigt, wo der Start hängen geblieben ist.",
     "quiet": "Das Spiel schreibt nicht mehr ins Log. Senden Sie einen Bericht – er zeigt, wo der Start hängen geblieben ist.",
     "auth": "Das Spiel ist bei der Anmeldung stehen geblieben, bevor Minecraft gestartet ist. Meist liegt das an einem VPN, Proxy, DPI-Umgehungstool (Zapret, GoodbyeDPI) oder Virenscanner: Schalten Sie diese beim Spielen ab oder fügen Sie grubielauncher.com und javaw.exe zu ihren Ausnahmen hinzu. Wenn das nicht hilft, senden Sie einen Bericht.",
+    "memory": "Zu wenig Speicher, der Start läuft sehr langsam – warten Sie oder schließen Sie andere Programme.",
+    "dependencies": "FoxLoader lädt seine Dateien langsam nach – warten Sie oder starten Sie das Spiel neu, Geladenes bleibt erhalten.",
     "report": "Bericht senden"
   },
   "jarMods": {
@@ -7099,7 +7102,10 @@
     "title": "Trotz wenig Speicher starten?",
     "text": "Frei sind {{free}} GB, dem Spiel sind {{allocated}} GB zugewiesen – es wird hängen.",
     "hint": "Schließen Sie andere Programme oder verringern Sie den Speicher der Instanz.",
-    "playAnyway": "Starten"
+    "lowFree": "Nur {{free}} GB Speicher sind frei – schließen Sie vor dem Start den Browser und andere Programme.",
+    "overLimit": "Dieser Computer hat {{total}} GB Speicher – dem Spiel können höchstens {{limit}} GB zugewiesen werden.",
+    "playAnyway": "Starten",
+    "playWithLimit": "Mit {{limit}} GB starten"
   },
   "playAs": {
     "menu": "Mit Konto starten…",

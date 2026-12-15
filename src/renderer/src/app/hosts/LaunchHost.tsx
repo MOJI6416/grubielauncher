@@ -20,7 +20,7 @@ import {
   playAsVersionAtom,
 } from "@renderer/features/launch/atoms";
 import { PlayAsDialog } from "@renderer/features/launch/PlayAsDialog";
-import { formatGigabytes } from "@renderer/features/settings/memory";
+import { LaunchMemoryDialog } from "@renderer/features/launch/LaunchMemoryDialog";
 import { readInstanceServers } from "@renderer/features/instances/instanceServers";
 import { serversLostBySync } from "@renderer/features/instances/updateSummary";
 import { LazyBlockedMods } from "@renderer/features/launch/lazyDialogs";
@@ -114,33 +114,10 @@ export function LaunchHost() {
   return (
     <>
       {memoryWarning && (
-        <Confirmation
+        <LaunchMemoryDialog
+          params={memoryWarning.params}
+          shortfall={memoryWarning.shortfall}
           onClose={() => setMemoryWarning(null)}
-          title={t("launchMemory.title")}
-          content={[
-            {
-              color: "warning",
-              text: t("launchMemory.text", {
-                free: formatGigabytes(memoryWarning.shortfall.availableMb),
-                allocated: formatGigabytes(memoryWarning.shortfall.allocatedMb),
-              }),
-            },
-            { text: t("launchMemory.hint") },
-          ]}
-          buttons={[
-            {
-              text: t("common.cancel"),
-              onClick: () => setMemoryWarning(null),
-            },
-            {
-              text: t("launchMemory.playAnyway"),
-              color: "primary",
-              onClick: async () => {
-                setMemoryWarning(null);
-                await runGame({ ...memoryWarning.params, skipMemoryCheck: true });
-              },
-            },
-          ]}
         />
       )}
 

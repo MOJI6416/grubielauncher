@@ -97,6 +97,8 @@ import { prepareGpuPreference } from "../utilities/gpuPreference";
 import { detectLinuxLaunchTools } from "../utilities/linuxLaunchTools";
 import { runLaunchHook, type LaunchHookContext } from "../utilities/launchHooks";
 import { childProcessEnv } from "../utilities/childEnv";
+import { availableMemoryBytes } from "../utilities/systemMemory";
+import { memoryShortfall } from "@/shared/memoryCheck";
 import { sessionNickname } from "@/shared/sessionNickname";
 import { instanceJavaMajor, mcVersionToJavaMajor } from "@/shared/javaVersions";
 import { archiveWorldStatsSafely } from "../utilities/worlds";
@@ -2348,6 +2350,13 @@ export class Version {
       };
 
       const launchCommand = [...(linux?.prefix ?? []), ...command];
+      const memoryShort = memoryShortfall({
+        allocatedMb: settings.xmx,
+        availableBytes: await availableMemoryBytes().catch(() => null),
+      });
+      if (memoryShort) {
+        span.warn("free memory is below the allocation", { ...memoryShort });
+      }
 
       try {
         runGame(
@@ -2394,6 +2403,7 @@ export class Version {
           span,
           launchEnv,
           onExit,
+          { memoryShort: memoryShort !== null },
         );
       } catch (error) {
         await gpu.release?.();

@@ -1820,6 +1820,7 @@
       "overridesTitle": "Kendi ayarları olan kurulumlar",
       "overridesOther": "Java",
       "freeNow": "Oyuna ayrılan {{allocated}} GB’ın yalnızca {{free}} GB’ı boş — diğer programları kapatın veya belleği azaltın.",
+      "freeNowLow": "Oyuna ayrılan {{allocated}} GB’ın yalnızca {{free}} GB’ı boş — tarayıcıyı ve diğer programları kapatın.",
       "overridesMore_other": "{{count}} kurulum daha",
       "overridesMore_one": "{{count}} kurulum daha",
       "duringGameTitle": "Oyun sırasında"
@@ -6536,6 +6537,8 @@
     "silent": "Oyun işlemi uzun süredir hiçbir şey yazmadı. Rapor gönderin — başlatmanın nerede durduğunu gösterir.",
     "quiet": "Oyun günlüğe yazmayı bıraktı. Rapor gönderin — başlatmanın nerede durduğunu gösterir.",
     "auth": "Oyun, Minecraft başlamadan önce girişte durdu. Bunun nedeni genellikle bir VPN, proxy, DPI atlatma aracı (Zapret, GoodbyeDPI) veya antivirüstür: oynarken onları kapatın ya da grubielauncher.com ve javaw.exe’yi istisnalarına ekleyin. Bu işe yaramazsa rapor gönderin.",
+    "memory": "Bellek yetersiz, başlatma çok yavaş ilerliyor — bekleyin veya diğer programları kapatın.",
+    "dependencies": "FoxLoader dosyalarını yavaş indiriyor — bekleyin veya oyunu yeniden başlatın, inenler korunur.",
     "report": "Rapor gönder"
   },
   "jarMods": {
@@ -7099,7 +7102,10 @@
     "title": "Düşük bellekle başlatılsın mı?",
     "text": "{{free}} GB boş, oyuna {{allocated}} GB ayrıldı — oyun donacak.",
     "hint": "Diğer programları kapatın veya kurulumun belleğini azaltın.",
-    "playAnyway": "Başlat"
+    "lowFree": "Yalnızca {{free}} GB bellek boş — başlatmadan önce tarayıcıyı ve diğer programları kapatın.",
+    "overLimit": "Bu bilgisayarda {{total}} GB bellek var — oyuna en fazla {{limit}} GB ayrılabilir.",
+    "playAnyway": "Başlat",
+    "playWithLimit": "{{limit}} GB ile başlat"
   },
   "playAs": {
     "menu": "Hesapla başlat…",

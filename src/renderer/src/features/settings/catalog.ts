@@ -290,25 +290,34 @@ function isEqual(a: unknown, b: unknown): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
-export function isKeyChanged(settings: TSettings, key: SettingsKey): boolean {
-  return !isEqual(settings[key], DEFAULT_SETTINGS[key]);
+export function isKeyChanged(
+  settings: TSettings,
+  key: SettingsKey,
+  defaults: TSettings = DEFAULT_SETTINGS,
+): boolean {
+  return !isEqual(settings[key], defaults[key]);
 }
 
-export function changedEntryIds(settings: TSettings): SettingsEntryId[] {
+export function changedEntryIds(
+  settings: TSettings,
+  defaults: TSettings = DEFAULT_SETTINGS,
+): SettingsEntryId[] {
   return SETTINGS_ENTRIES.filter(
     (entry) =>
-      !entry.neutral && entry.keys.some((key) => isKeyChanged(settings, key)),
+      !entry.neutral &&
+      entry.keys.some((key) => isKeyChanged(settings, key, defaults)),
   ).map((entry) => entry.id);
 }
 
 export function changedCountBySection(
   settings: TSettings,
+  defaults: TSettings = DEFAULT_SETTINGS,
 ): Record<SettingsSectionId, number> {
   const counts = Object.fromEntries(
     SETTINGS_SECTIONS.map((section) => [section, 0]),
   ) as Record<SettingsSectionId, number>;
 
-  for (const id of changedEntryIds(settings)) {
+  for (const id of changedEntryIds(settings, defaults)) {
     counts[entrySection(id)] += 1;
   }
 
@@ -318,6 +327,7 @@ export function changedCountBySection(
 export function defaultsPatch(
   settings: TSettings,
   ids: SettingsEntryId[],
+  defaults: TSettings = DEFAULT_SETTINGS,
 ): Partial<TSettings> {
   const patch: Partial<TSettings> = {};
 
@@ -326,8 +336,8 @@ export function defaultsPatch(
     if (!entry || entry.neutral) continue;
 
     for (const key of entry.keys) {
-      if (!isKeyChanged(settings, key)) continue;
-      Object.assign(patch, { [key]: DEFAULT_SETTINGS[key] });
+      if (!isKeyChanged(settings, key, defaults)) continue;
+      Object.assign(patch, { [key]: defaults[key] });
     }
   }
 

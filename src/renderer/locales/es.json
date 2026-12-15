@@ -1843,6 +1843,7 @@
       "overridesTitle": "Instancias con configuración propia",
       "overridesOther": "Java",
       "freeNow": "Solo hay {{free}} GB libres de los {{allocated}} GB del juego: cierre otros programas o reduzca la memoria.",
+      "freeNowLow": "Solo hay {{free}} GB libres de los {{allocated}} GB del juego: cierre el navegador y otros programas.",
       "overridesMore_other": "{{count}} instancias más",
       "overridesMore_one": "{{count}} instancia más",
       "overridesMore_many": "{{count}} instancias más",
@@ -6600,6 +6601,8 @@
     "silent": "El proceso del juego lleva mucho tiempo sin escribir nada. Envíe un informe: muestra dónde se detuvo el inicio.",
     "quiet": "El juego dejó de escribir en el registro. Envíe un informe: muestra dónde se detuvo el inicio.",
     "auth": "El juego se detuvo en el inicio de sesión, antes de que arrancara Minecraft. Suele deberse a una VPN, un proxy, una herramienta para evadir DPI (Zapret, GoodbyeDPI) o un antivirus: desactívelos mientras juega o agregue grubielauncher.com y javaw.exe a sus exclusiones. Si no ayuda, envíe un informe.",
+    "memory": "Falta memoria y el inicio va muy lento: espere o cierre otros programas.",
+    "dependencies": "FoxLoader está descargando sus archivos muy despacio: espere o reinicie el juego, lo descargado se conserva.",
     "report": "Enviar informe"
   },
   "jarMods": {
@@ -7163,7 +7166,10 @@
     "title": "¿Iniciar con poca memoria?",
     "text": "Hay {{free}} GB libres y el juego tiene {{allocated}} GB asignados: se congelará.",
     "hint": "Cierre otros programas o reduzca la memoria de la instancia.",
-    "playAnyway": "Iniciar"
+    "lowFree": "Solo hay {{free}} GB de memoria libres: cierre el navegador y otros programas antes de iniciar.",
+    "overLimit": "Este equipo tiene {{total}} GB de memoria: al juego se le pueden asignar como máximo {{limit}} GB.",
+    "playAnyway": "Iniciar",
+    "playWithLimit": "Iniciar con {{limit}} GB"
   },
   "playAs": {
     "menu": "Iniciar con cuenta…",

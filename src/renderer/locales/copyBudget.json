@@ -288,7 +288,7 @@
     "multiSentence": 0
   },
   "launchMemory": {
-    "chars": 170,
+    "chars": 360,
     "explanatory": 1,
     "long": 0,
     "multiSentence": 0
@@ -306,7 +306,7 @@
     "multiSentence": 0
   },
   "launchStall": {
-    "chars": 498,
+    "chars": 674,
     "explanatory": 0,
     "long": 3,
     "multiSentence": 3
@@ -528,7 +528,7 @@
     "multiSentence": 1
   },
   "settings": {
-    "chars": 11200,
+    "chars": 11285,
     "explanatory": 39,
     "long": 0,
     "multiSentence": 0
@@ -708,7 +708,7 @@
     "multiSentence": 5
   },
   "_total": {
-    "chars": 168823,
+    "chars": 169274,
     "explanatory": 682,
     "long": 4,
     "multiSentence": 52

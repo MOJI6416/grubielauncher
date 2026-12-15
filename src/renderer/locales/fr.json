@@ -1843,6 +1843,7 @@
       "overridesTitle": "Instances avec leurs propres paramètres",
       "overridesOther": "Java",
       "freeNow": "Seuls {{free}} Go libres sur les {{allocated}} Go du jeu — fermez d’autres programmes ou réduisez la mémoire.",
+      "freeNowLow": "Seuls {{free}} Go libres sur les {{allocated}} Go du jeu — fermez le navigateur et les autres programmes.",
       "overridesMore_one": "{{count}} autre instance",
       "overridesMore_other": "{{count}} autres instances",
       "overridesMore_many": "{{count}} autres instances",
@@ -6604,6 +6605,8 @@
     "silent": "Le processus du jeu n’a rien écrit depuis longtemps. Envoyez un rapport — il montre où le lancement s’est arrêté.",
     "quiet": "Le jeu a cessé d’écrire dans le journal. Envoyez un rapport — il montre où le lancement s’est arrêté.",
     "auth": "Le jeu s’est arrêté à la connexion, avant le démarrage de Minecraft. C’est généralement dû à un VPN, un proxy, un outil de contournement du DPI (Zapret, GoodbyeDPI) ou un antivirus : désactivez-les pendant que vous jouez ou ajoutez grubielauncher.com et javaw.exe à leurs exclusions. Si cela ne suffit pas, envoyez un rapport.",
+    "memory": "Mémoire insuffisante, le lancement est très lent — patientez ou fermez d’autres programmes.",
+    "dependencies": "FoxLoader télécharge ses fichiers lentement — patientez ou relancez le jeu, ce qui est téléchargé est conservé.",
     "report": "Envoyer un rapport"
   },
   "jarMods": {
@@ -7167,7 +7170,10 @@
     "title": "Lancer avec peu de mémoire ?",
     "text": "{{free}} Go sont libres, mais le jeu dispose de {{allocated}} Go — il va se figer.",
     "hint": "Fermez d’autres programmes ou réduisez la mémoire de l’instance.",
-    "playAnyway": "Lancer"
+    "lowFree": "Seulement {{free}} Go de mémoire libres — fermez le navigateur et les autres programmes avant de lancer.",
+    "overLimit": "Cet ordinateur a {{total}} Go de mémoire — le jeu peut en recevoir au plus {{limit}} Go.",
+    "playAnyway": "Lancer",
+    "playWithLimit": "Lancer avec {{limit}} Go"
   },
   "playAs": {
     "menu": "Lancer avec le compte…",

@@ -1864,6 +1864,7 @@
       "overridesTitle": "Instancje z własnymi ustawieniami",
       "overridesOther": "Java",
       "freeNow": "Wolne jest tylko {{free}} z {{allocated}} GB przydzielonych grze — zamknij inne programy albo zmniejsz pamięć.",
+      "freeNowLow": "Wolne jest tylko {{free}} z {{allocated}} GB przydzielonych grze — zamknij przeglądarkę i inne programy.",
       "overridesMore_many": "Jeszcze {{count}} instancji",
       "overridesMore_one": "Jeszcze {{count}} instancja",
       "overridesMore_few": "Jeszcze {{count}} instancje",
@@ -6669,6 +6670,8 @@
     "silent": "Proces gry od dawna niczego nie zapisał. Wyślij raport — pokaże, gdzie uruchamianie się zatrzymało.",
     "quiet": "Gra przestała pisać do logu. Wyślij raport — pokaże, gdzie uruchamianie się zatrzymało.",
     "auth": "Gra zatrzymała się na logowaniu, zanim Minecraft się uruchomił. Zwykle powoduje to VPN, proxy, narzędzie do omijania DPI (Zapret, GoodbyeDPI) lub antywirus: wyłącz je na czas gry albo dodaj grubielauncher.com i javaw.exe do ich wyjątków. Jeśli to nie pomoże, wyślij raport.",
+    "memory": "Brakuje pamięci, uruchamianie idzie bardzo wolno — poczekaj lub zamknij inne programy.",
+    "dependencies": "FoxLoader powoli pobiera swoje pliki — poczekaj lub uruchom grę ponownie, pobrane pliki zostaną zachowane.",
     "report": "Wyślij raport"
   },
   "jarMods": {
@@ -7232,7 +7235,10 @@
     "title": "Uruchomić przy braku pamięci?",
     "text": "Wolne jest {{free}} GB, a grze przydzielono {{allocated}} GB — będzie się zacinać.",
     "hint": "Zamknij inne programy lub zmniejsz pamięć instancji.",
-    "playAnyway": "Uruchom"
+    "lowFree": "Wolne jest tylko {{free}} GB pamięci — zamknij przeglądarkę i inne programy przed uruchomieniem.",
+    "overLimit": "Ten komputer ma {{total}} GB pamięci — grze można przydzielić najwyżej {{limit}} GB.",
+    "playAnyway": "Uruchom",
+    "playWithLimit": "Uruchom z {{limit}} GB"
   },
   "playAs": {
     "menu": "Uruchom z konta…",

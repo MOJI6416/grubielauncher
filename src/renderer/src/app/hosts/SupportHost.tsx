@@ -22,6 +22,10 @@ import {
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { lazyWithPreload } from "@renderer/utilities/lazyPreload";
 import { uiJournal } from "@renderer/utilities/journal";
+import {
+  launchStallToast,
+  launchStallToastId,
+} from "@renderer/features/launch/launchStall";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 
 const api = window.api;
@@ -119,29 +123,37 @@ export function SupportHost() {
   }, [token, friendSocket, setReplies, tRef]);
 
   useEffect(() => {
-    return api.events.onLaunchStalled((payload) => {
+    const offStalled = api.events.onLaunchStalled((payload) => {
       uiJournal.warn("launch", "launch stall shown to the player", {
         ...payload,
       });
+      const stall = launchStallToast(payload);
       toast.warning(
         tRef.current("launchStall.title", { version: payload.versionName }),
         {
-          id: `launch-stall-${payload.versionName}-${payload.instance}`,
-          description: tRef.current(
-            payload.hint === "auth"
-              ? "launchStall.auth"
-              : payload.outLines > 0
-                ? "launchStall.quiet"
-                : "launchStall.silent",
-          ),
+          id: launchStallToastId(payload.versionName, payload.instance),
+          description: tRef.current(stall.descriptionKey),
           duration: 30000,
-          action: {
-            label: tRef.current("launchStall.report"),
-            onClick: () => openSupportReport("stall", payload.versionName),
-          },
+          action: stall.report
+            ? {
+                label: tRef.current("launchStall.report"),
+                onClick: () =>
+                  openSupportReport("stall", payload.versionName),
+              }
+            : undefined,
         },
       );
     });
+    const offResumed = api.events.onLaunchResumed((payload) => {
+      uiJournal.info("launch", "launch stall cleared: the game wrote output", {
+        ...payload,
+      });
+      toast.dismiss(launchStallToastId(payload.versionName, payload.instance));
+    });
+    return () => {
+      offStalled();
+      offResumed();
+    };
   }, [tRef]);
 
   useEffect(() => {

@@ -1,3 +1,4 @@
+import type { LaunchStallHint } from "@/types/Journal";
 import { journal, type JournalSpan } from "./journal";
 
 export interface LaunchStallInfo {
@@ -9,16 +10,30 @@ export interface LaunchStallInfo {
   tail: string[];
 }
 
-export function launchStallHint(info: LaunchStallInfo): "auth" | undefined {
-  if (info.outLines > 0) return undefined;
+export interface LaunchStallContext {
+  memoryShort?: boolean;
+}
+
+const FOXLOADER_DEPENDENCY_LINE =
+  /\[STDOUT\s*\]\s+Loaded\s+[^\s:]+:[^\s:]+:\S+\s+->\s/;
+
+export function launchStallHint(
+  info: LaunchStallInfo,
+  context: LaunchStallContext = {},
+): LaunchStallHint | undefined {
   const last = info.tail[info.tail.length - 1] ?? "";
-  return last.startsWith("[authlib-injector]") ? "auth" : undefined;
+  if (FOXLOADER_DEPENDENCY_LINE.test(last)) return "dependencies";
+  if (info.outLines === 0 && last.startsWith("[authlib-injector]")) {
+    return "auth";
+  }
+  return context.memoryShort ? "memory" : undefined;
 }
 
 export interface LaunchWatchOptions {
   span: JournalSpan;
   isAlive: () => boolean;
   onStall?: (info: LaunchStallInfo) => void;
+  onResume?: () => void;
   now?: () => number;
   silentAfterMs?: number;
   stallAfterMs?: number;
@@ -47,6 +62,7 @@ export class LaunchWatch {
   private tail: string[] = [];
   private silentReported = false;
   private stallReported = false;
+  private resumeReported = false;
   private finished = false;
   private timer: NodeJS.Timeout | null = null;
 
@@ -92,6 +108,15 @@ export class LaunchWatch {
         stream,
         afterMs: at - this.spawnedAt,
       });
+    }
+    if (this.stallReported && !this.resumeReported) {
+      this.resumeReported = true;
+      this.span.step("output after the stall", {
+        stream,
+        afterMs: at - this.spawnedAt,
+        quietMs: at - (this.lastOutputAt ?? this.spawnedAt),
+      });
+      this.options.onResume?.();
     }
     this.lastOutputAt = at;
 

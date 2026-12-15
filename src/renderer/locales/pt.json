@@ -1843,6 +1843,7 @@
       "overridesTitle": "Instâncias com configurações próprias",
       "overridesOther": "Java",
       "freeNow": "Só {{free}} GB livres dos {{allocated}} GB dados ao jogo — feche outros programas ou diminua a memória.",
+      "freeNowLow": "Só {{free}} GB livres dos {{allocated}} GB dados ao jogo — feche o navegador e outros programas.",
       "overridesMore_one": "Mais {{count}} instância",
       "overridesMore_other": "Mais {{count}} instâncias",
       "overridesMore_many": "Mais {{count}} instâncias",
@@ -6600,6 +6601,8 @@
     "silent": "O processo do jogo não escreve nada há muito tempo. Envie um relatório — ele mostra onde a inicialização parou.",
     "quiet": "O jogo parou de escrever no log. Envie um relatório — ele mostra onde a inicialização parou.",
     "auth": "O jogo parou no login, antes de o Minecraft iniciar. Geralmente a causa é uma VPN, um proxy, uma ferramenta para contornar DPI (Zapret, GoodbyeDPI) ou um antivírus: desative-os enquanto joga ou adicione grubielauncher.com e javaw.exe às exclusões deles. Se não ajudar, envie um relatório.",
+    "memory": "Falta memória, a inicialização está muito lenta — aguarde ou feche outros programas.",
+    "dependencies": "O FoxLoader está baixando seus arquivos devagar — aguarde ou reinicie o jogo, o que já foi baixado é mantido.",
     "report": "Enviar relatório"
   },
   "jarMods": {
@@ -7163,7 +7166,10 @@
     "title": "Iniciar com pouca memória?",
     "text": "Há {{free}} GB livres, mas o jogo tem {{allocated}} GB alocados — ele vai travar.",
     "hint": "Feche outros programas ou reduza a memória da instância.",
-    "playAnyway": "Iniciar"
+    "lowFree": "Só há {{free}} GB de memória livres — feche o navegador e outros programas antes de iniciar.",
+    "overLimit": "Este computador tem {{total}} GB de memória — o jogo pode receber no máximo {{limit}} GB.",
+    "playAnyway": "Iniciar",
+    "playWithLimit": "Iniciar com {{limit}} GB"
   },
   "playAs": {
     "menu": "Iniciar com a conta…",

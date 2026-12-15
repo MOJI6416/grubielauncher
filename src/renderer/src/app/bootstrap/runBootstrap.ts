@@ -33,13 +33,21 @@ import {
 } from "./bootstrapPlan";
 import { migrateInstanceConfs } from "./migrateInstanceConfs";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
+import { uiJournal } from "@renderer/utilities/journal";
+import {
+  fitDefaultMemory,
+  toTotalMemoryMb,
+} from "@renderer/features/settings/memory";
 import { sweepParked } from "@renderer/utilities/removeWithUndo";
 
 const api = window.api;
 
 async function loadSettings(launcherPath: string): Promise<TSettings> {
   const store = getDefaultStore();
-  const systemLocale: string = await api.other.getLocale();
+  const [systemLocale, totalBytes] = await Promise.all([
+    api.other.getLocale(),
+    api.os.totalmem().catch(ignoreFailure),
+  ]);
   const settingsConfPath = await api.path.join(launcherPath, "settings.json");
 
   let rawData: Partial<TSettings> | null = null;
@@ -51,11 +59,23 @@ async function loadSettings(launcherPath: string): Promise<TSettings> {
     }
   }
 
-  const data = normalizeSettings(
+  const normalized = normalizeSettings(
     rawData,
     resolveBootstrapLanguage(systemLocale, i18n.language),
   );
-  if (rawData === null) {
+  const totalMb = toTotalMemoryMb(totalBytes ?? 0);
+  const data = {
+    ...normalized,
+    xmx: fitDefaultMemory(normalized.xmx, totalMb),
+  };
+  if (data.xmx !== normalized.xmx) {
+    uiJournal.info("settings", "default memory fitted to this computer", {
+      from: normalized.xmx,
+      to: data.xmx,
+      totalMb,
+    });
+  }
+  if (rawData === null || data.xmx !== normalized.xmx) {
     await api.fs.writeJSON(settingsConfPath, data);
   }
 
