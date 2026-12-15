@@ -158,6 +158,7 @@ import {
   BTA_VANILLA_JAR,
   shipsOwnClientJar,
 } from "@/shared/btaLoader";
+import { foxLoaderRuntimeFiles } from "@/shared/foxLoader";
 import {
   applyBabricLayer,
   hasBabricLayer,
@@ -168,7 +169,9 @@ import {
   applyFoxLoaderLayer,
   assertFoxLoaderBuild,
   FOXLOADER_JVM_ARGUMENTS,
+  foxLoaderRuntimeDownloads,
   hasFoxLoaderLayer,
+  missingFoxLoaderRuntime,
 } from "./foxLoader";
 import {
   assertCleanroomBuild,
@@ -1083,6 +1086,8 @@ export class Version {
           await fs.remove(tempPath).catch(() => {});
         }
       }
+    } else if (this.version.loader.name === "foxloader") {
+      downloadItems.push(...this.foxLoaderRuntime());
     }
 
     if (isDownloadClient) {
@@ -2051,6 +2056,26 @@ export class Version {
     return flags;
   }
 
+  private foxLoaderRuntime(): DownloadItem[] {
+    if (this.version.loader.name !== "foxloader") return [];
+
+    return foxLoaderRuntimeDownloads(
+      path.join(this.minecraftPath, "libraries"),
+      foxLoaderRuntimeFiles(this.version.loader.version?.id),
+    );
+  }
+
+  private async ensureFoxLoaderRuntime() {
+    const missing = await missingFoxLoaderRuntime(this.foxLoaderRuntime());
+    if (missing.length === 0) return;
+
+    try {
+      await this.downloader.downloadFiles(missing);
+    } catch (error) {
+      console.warn("[version:run] could not download FoxLoader libraries:", error);
+    }
+  }
+
   private async ensureLwjglAgent() {
     if (!this.needsLwjglAgent()) return;
     if (await hasLwjglAgent(this.minecraftPath)) return;
@@ -2211,6 +2236,7 @@ export class Version {
 
       await this.ensureJarModAsm();
       await this.ensureLwjglAgent();
+      await this.ensureFoxLoaderRuntime();
       const companionEnv = await prepareCompanionLaunch(
         this.versionPath,
         this.version,
