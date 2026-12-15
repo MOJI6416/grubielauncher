@@ -109,6 +109,32 @@ describe("analyzeGameCrash on real report shapes", () => {
     expect(analysis?.ruleId).toBe("auth_server_unreachable");
   });
 
+  it("reads the end of the game output when nothing was left on disk", async () => {
+    await fs.remove(path.join(versionPath, "logs"));
+    const analysis = await analyzeGameCrash(
+      versionPath,
+      1,
+      "",
+      [
+        "[STDERR ] java.lang.RuntimeException: Cannot download net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7",
+        "[STDERR ] \tat com.fox2code.foxloader.launcher.ClientMain.main(ClientMain.java:32)",
+        "[STDERR ] Caused by: java.net.SocketTimeoutException: Read timed out",
+      ].join("\n"),
+    );
+    expect(analysis?.ruleId).toBe("loader_download_failed");
+  });
+
+  it("reads FoxLoader's log next to the game folder", async () => {
+    await fs.remove(path.join(versionPath, "logs"));
+    await fs.writeFile(
+      path.join(versionPath, "latest.log"),
+      "java.lang.OutOfMemoryError: Java heap space\n",
+    );
+    const analysis = await analyzeGameCrash(versionPath, 1);
+    expect(analysis).not.toBeNull();
+    await fs.remove(path.join(versionPath, "latest.log"));
+  });
+
   it("blames a mod built for a newer Java and finds it in the log when the report has no name", async () => {
     await fs.writeJSON(path.join(versionPath, "version.json"), {
       version: { id: "1.21.1" },

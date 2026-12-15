@@ -181,6 +181,47 @@ describe("classifyError", () => {
     ).toBe(true);
   });
 
+  // GRB-YCRF-0VPP, GRB-N13S-61KF: the headers said 200, then the body was cut
+  // off. That is a dropped connection, not a rejected request.
+  it("treats a body cut off after a success as a dropped connection", () => {
+    const streamAborted = classifyError({
+      isAxiosError: true,
+      code: "ERR_BAD_RESPONSE",
+      message: "stream has been aborted",
+      config: { url: "https://cdn.grubielauncher.com/themes/a.zip" },
+      response: { status: 200 },
+    });
+    expect(streamAborted.cause).toBe("reset");
+    expect(streamAborted.side).toBe("network");
+    expect(streamAborted.code).not.toContain("400");
+
+    const reset = classifyError({
+      isAxiosError: true,
+      code: "ECONNRESET",
+      message: "aborted",
+      config: { url: "https://api.grubielauncher.com/yggdrasil" },
+      response: { status: 200 },
+    });
+    expect(reset.cause).toBe("reset");
+  });
+
+  it("asks a read again when its body was cut off, never a write", () => {
+    const cutOff = (method: string) => ({
+      isAxiosError: true,
+      code: "ECONNRESET",
+      message: "aborted",
+      config: { url: "https://api.grubielauncher.com/yggdrasil", method },
+      response: { status: 200 },
+    });
+    expect(isTransientNetworkFailure(cutOff("get"))).toBe(true);
+    expect(isTransientNetworkFailure(cutOff("post"))).toBe(false);
+    expect(
+      isTransientNetworkFailure(
+        axiosError(503, "https://api.grubielauncher.com/yggdrasil"),
+      ),
+    ).toBe(false);
+  });
+
   it("honours an explicit side from the context", () => {
     const info = classifyError(new Error("boom"), { side: "elyby" });
 

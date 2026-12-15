@@ -9,15 +9,26 @@ const MOD_LOADING_FAILED =
 const SHUTDOWN_STARTED = /\]:\s*Stopping!$/;
 const LAUNCH_ERROR = /^\[authlib-injector\] \[ERROR\] /;
 const MAX_LAUNCH_ERRORS = 20;
+const MAX_TAIL_LINES = 80;
 
 export class GameExitTrace {
   modLoadingFailed = false;
   shutdownStarted = false;
   readonly launchErrors: string[] = [];
+  private readonly tailLines: string[] = [];
 
   constructor(readonly startedAt: number = Date.now()) {}
 
+  // The last lines the game printed, for the crash analysis when the game
+  // left no log on disk to read.
+  get tail(): string {
+    return this.tailLines.join("\n");
+  }
+
   line(text: string): void {
+    this.tailLines.push(text);
+    if (this.tailLines.length > MAX_TAIL_LINES) this.tailLines.shift();
+
     if (!this.modLoadingFailed && MOD_LOADING_FAILED.test(text)) {
       this.modLoadingFailed = true;
     }
@@ -90,6 +101,7 @@ export async function reportGameExit(exit: GameExit): Promise<void> {
     versionPath,
     code,
     trace.launchErrors.join("\n"),
+    trace.tail,
   ).catch((error) => {
     console.error(
       `[crash] could not analyse the crash of ${versionName}:`,

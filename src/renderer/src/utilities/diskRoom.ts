@@ -37,7 +37,7 @@ export function describeNotEnoughSpace(room: DiskRoom): string {
 
   return i18n.t("diskRoom.description", {
     drive: room.drive,
-    needed: formatBytes(room.neededBytes, units, 1),
+    needed: formatBytes(room.requiredBytes ?? room.neededBytes, units, 1),
     free: formatBytes(free, units, 1),
   });
 }

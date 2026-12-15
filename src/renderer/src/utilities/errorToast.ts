@@ -38,6 +38,7 @@ export function showErrorToast(
   copyLabel: string,
   toastId?: string | number,
   technical?: string,
+  action?: { label: string; onClick: () => void },
 ) {
   const fullDetails = [details, technical].filter(Boolean).join("\n\n");
   recordError(title, fullDetails || undefined);
@@ -50,15 +51,17 @@ export function showErrorToast(
         : details
       : undefined,
     duration: 12000,
-    ...(fullDetails && copyLabel
-      ? {
-          action: {
-            label: copyLabel,
-            onClick: () => {
-              void copyWithFeedback(`${title}\n${fullDetails}`);
+    ...(action
+      ? { action }
+      : fullDetails && copyLabel
+        ? {
+            action: {
+              label: copyLabel,
+              onClick: () => {
+                void copyWithFeedback(`${title}\n${fullDetails}`);
+              },
             },
-          },
-        }
-      : {}),
+          }
+        : {}),
   });
 }

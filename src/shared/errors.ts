@@ -285,6 +285,12 @@ function causeFromMessage(message: string): FailureCause | undefined {
   ) {
     return "cancelled";
   }
+  // The connection dropped after the server had started to answer: Node says
+  // "aborted", axios "stream has been aborted". A network failure, whatever
+  // status the headers carried.
+  if (text === "aborted" || text.includes("stream has been aborted")) {
+    return "reset";
+  }
   if (text.includes("checksum mismatch")) return "checksum";
   if (text.includes("manual download required") || text.includes("blocked::")) {
     return "blockedMod";
@@ -368,7 +374,7 @@ export function classifyError(
   } else if (errno && DISK_ERRNO[errno]) {
     cause = DISK_ERRNO[errno];
     side = "disk";
-  } else if (status !== undefined) {
+  } else if (status !== undefined && status >= 400) {
     cause = causeFromStatus(status);
     side = side || "external";
     if (cause === "unauthorized" && side === "curseforge") {
@@ -378,7 +384,7 @@ export function classifyError(
     const guessed = causeFromMessage(message);
     if (guessed) {
       cause = guessed;
-      if (guessed === "offline") side = "network";
+      if (guessed === "offline" || guessed === "reset") side = "network";
       if (guessed === "javaMissing" || guessed === "rosettaMissing") {
         side = "game";
       }
@@ -418,9 +424,20 @@ const RETRYABLE_NETWORK_CAUSES: ReadonlySet<FailureCause> = new Set([
 ]);
 
 export function isTransientNetworkFailure(error: unknown): boolean {
-  const status = (error as { response?: { status?: unknown } } | null)?.response
-    ?.status;
-  if (typeof status === "number") return false;
+  const failed = error as {
+    response?: { status?: unknown };
+    config?: { method?: unknown };
+  } | null;
+  const status = failed?.response?.status;
+  if (typeof status === "number") {
+    // A status means the server answered. Only a success whose body was cut
+    // off mid-way is a network failure (GRB-Y515-BEV6: 200, then ECONNRESET
+    // eight seconds later), and only a read may be asked again: a POST the
+    // server already carried out must not run twice.
+    if (status < 200 || status >= 300) return false;
+    const method = String(failed?.config?.method || "get").toLowerCase();
+    if (method !== "get" && method !== "head") return false;
+  }
 
   return RETRYABLE_NETWORK_CAUSES.has(classifyError(error).cause);
 }

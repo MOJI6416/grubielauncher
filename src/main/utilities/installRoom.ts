@@ -1,7 +1,7 @@
 import path from "path";
 import type { DiskRoom } from "@/types/DiskRoom";
 import { measureTree, nearestExistingDir } from "./dataMove";
-import { getFreeBytes, hasRoomFor } from "./diskSpace";
+import { FREE_SPACE_MARGIN_BYTES, getFreeBytes, hasRoomFor } from "./diskSpace";
 
 export async function checkInstallRoom(
   target: string,
@@ -18,6 +18,7 @@ export async function checkInstallRoom(
     ok: hasRoomFor(freeBytes, neededBytes),
     freeBytes,
     neededBytes,
+    requiredBytes: neededBytes + FREE_SPACE_MARGIN_BYTES,
     drive: path.parse(anchor).root || anchor,
   };
 }

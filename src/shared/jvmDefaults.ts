@@ -19,11 +19,33 @@ export const OPTIMIZED_GC_FLAGS = [
   "-XX:MaxTenuringThreshold=1",
 ];
 
+// Below this much memory left to the system the whole heap cannot be claimed
+// up front: the same margin the memory slider calls "tight".
+export const PRETOUCH_MIN_HEADROOM_MB = 3072;
+const PRETOUCH_FLAG = "-XX:+AlwaysPreTouch";
+
+// The optimized set claims the whole heap before Minecraft prints a line
+// (-Xms = -Xmx plus AlwaysPreTouch). On a PC with little memory that means
+// paging gigabytes out first: GRB-YME7-RCQ1, 2.5 GB total and a 2 GB heap,
+// sat silent for 170 s. There the heap grows as needed instead; the rest of
+// the GC flags stay.
+export function skipsHeapPreTouch(xmx: number, totalMb?: number): boolean {
+  return !!totalMb && totalMb > 0 && totalMb - xmx < PRETOUCH_MIN_HEADROOM_MB;
+}
+
 export function buildMemoryArguments(
   xmx: number,
   optimizedJvm: boolean,
+  totalMb?: number,
 ): string[] {
   if (optimizedJvm) {
+    if (skipsHeapPreTouch(xmx, totalMb)) {
+      return [
+        "-Xms1G",
+        `-Xmx${xmx}M`,
+        ...OPTIMIZED_GC_FLAGS.filter((flag) => flag !== PRETOUCH_FLAG),
+      ];
+    }
     return [`-Xms${xmx}M`, `-Xmx${xmx}M`, ...OPTIMIZED_GC_FLAGS];
   }
 

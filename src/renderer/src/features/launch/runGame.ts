@@ -33,6 +33,7 @@ import {
   isAccountSessionRefreshError,
 } from "@renderer/utilities/accountSession";
 import { showErrorToast } from "@renderer/utilities/errorToast";
+import { openAccounts } from "@renderer/features/accounts/addAccountRequest";
 import {
   consumeRecentFailure,
   showFailureToast,
@@ -471,10 +472,15 @@ export async function runGame(params: RunGameParams): Promise<void> {
       ms: since(),
     });
     if (isAccountSessionRefreshError(err)) {
+      // The way out is signing in again, so that is the button: with only
+      // «Copy» a player pressed Play eight times over (GRB-N13S-61KF).
       showErrorToast(
         t("accounts.sessionExpired"),
         t("accounts.sessionExpiredHint"),
         t("common.copy"),
+        undefined,
+        undefined,
+        { label: t("accounts.signInAgain"), onClick: openAccounts },
       );
     } else {
       showFailureToast(t("app.startupError"), err);

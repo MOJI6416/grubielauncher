@@ -3,6 +3,7 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 import { gzip } from "zlib";
+import { redactSecrets } from "@/shared/logSanitizer";
 import { promisify } from "util";
 import { randomUUID } from "crypto";
 import {
@@ -67,7 +68,13 @@ const LOADER_LOGS = [
   "ModLoader.txt",
   "ForgeModLoader-client-0.log",
   path.join("logs", "fml-client-latest.log"),
+  // FoxLoader (ReIndev) writes its log next to the game folder.
+  "latest.log",
 ];
+// What authlib-injector did before Minecraft started: the only trace of a
+// launch that hangs on the account server (GRB-N13S-61KF). Its requests can
+// carry tokens, so it goes through the same redaction as the journal.
+const AUTHLIB_LOG = "authlib-injector.log";
 const MAX_GAME_OUTPUTS = 2;
 const MAX_SERVERS = 2;
 
@@ -243,14 +250,19 @@ export async function collectAttachments(
 ): Promise<SupportBundleAttachment[]> {
   const attachments: SupportBundleAttachment[] = [];
 
-  const add = async (filePath: string, name: string, limit: number) => {
+  const add = async (
+    filePath: string,
+    name: string,
+    limit: number,
+    redact = false,
+  ) => {
     const tail = await readFileTail(filePath, limit);
     if (!tail) return;
     attachments.push({
       name: `${label}/${name}`,
       size: tail.size,
       truncated: tail.truncated,
-      text: tail.text,
+      text: redact ? redactSecrets(tail.text) : tail.text,
     });
   };
 
@@ -272,6 +284,7 @@ export async function collectAttachments(
   for (const name of LOADER_LOGS) {
     await add(path.join(versionPath, name), name.replace(/\\/g, "/"), ATTACHMENT_LIMITS.loaderLog);
   }
+  await add(path.join(versionPath, AUTHLIB_LOG), AUTHLIB_LOG, ATTACHMENT_LIMITS.loaderLog, true);
 
   const outputs = outputDir ? await findGameOutputFiles(outputDir, versionPath) : [];
   for (const [index, output] of outputs.slice(0, MAX_GAME_OUTPUTS).entries()) {

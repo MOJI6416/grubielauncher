@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildMemoryArguments,
   COMPACT_OBJECT_HEADERS_FLAG,
   lwjglVersionOf,
   needsLwjglUnsafeAgent,
   runtimeJvmFlags,
+  skipsHeapPreTouch,
 } from "./jvmDefaults";
 
 describe("runtimeJvmFlags", () => {
@@ -48,5 +50,31 @@ describe("lwjgl-unsafe-agent", () => {
     expect(needsLwjglUnsafeAgent({ javaMajor: 25, lwjglVersion: "3.4.3" })).toBe(false);
     expect(needsLwjglUnsafeAgent({ javaMajor: 21, lwjglVersion: "3.4.1" })).toBe(false);
     expect(needsLwjglUnsafeAgent({ javaMajor: 25, lwjglVersion: null })).toBe(false);
+  });
+});
+
+describe("buildMemoryArguments", () => {
+  it("claims the whole heap up front when memory is plentiful", () => {
+    const args = buildMemoryArguments(4096, true, 16384);
+    expect(args.slice(0, 2)).toEqual(["-Xms4096M", "-Xmx4096M"]);
+    expect(args).toContain("-XX:+AlwaysPreTouch");
+  });
+
+  // GRB-YME7-RCQ1: 2.5 GB total, a 2 GB heap, 170 s of silence before the
+  // first line while Windows paged the pre-touched heap out.
+  it("lets the heap grow on a PC with little memory", () => {
+    const args = buildMemoryArguments(2048, true, 2560);
+    expect(args.slice(0, 2)).toEqual(["-Xms1G", "-Xmx2048M"]);
+    expect(args).not.toContain("-XX:+AlwaysPreTouch");
+    expect(args).toContain("-XX:+UseG1GC");
+    expect(skipsHeapPreTouch(2048, 2560)).toBe(true);
+  });
+
+  it("keeps the old behaviour when the total is unknown", () => {
+    expect(buildMemoryArguments(2048, true)).toContain("-XX:+AlwaysPreTouch");
+    expect(buildMemoryArguments(2048, false, 2560)).toEqual([
+      "-Xms1G",
+      "-Xmx2048M",
+    ]);
   });
 });

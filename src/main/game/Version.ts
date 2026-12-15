@@ -17,6 +17,7 @@ import { readDefaultOptions, withOption } from "./defaultOptions";
 import { IFabricManifest } from "@/types/IFabricManifest";
 import { IInstallProfile } from "@/types/IInstallProfile";
 import { DownloadItem } from "@/types/Downloader";
+import os from "os";
 import path from "path";
 import fs from "fs-extra";
 import pLimit from "p-limit";
@@ -42,6 +43,7 @@ import { ProjectType } from "@/types/ModManager";
 import { getAuthlibCached, syncAuthlibLibrary } from "../utilities/authlib";
 import {
   AUTHLIB_PREFETCHED_PROPERTY,
+  fallbackAuthlibUrl,
   resolveAuthlibServer,
 } from "../utilities/authlibServer";
 import { getDataRoot } from "../utilities/dataRoot";
@@ -165,6 +167,7 @@ import {
 import {
   applyFoxLoaderLayer,
   assertFoxLoaderBuild,
+  FOXLOADER_JVM_ARGUMENTS,
   hasFoxLoaderLayer,
 } from "./foxLoader";
 import {
@@ -1799,7 +1802,9 @@ export class Version {
           account.type,
           path.join(launcherPath, "minecraft", "libraries", authlib.path),
           false,
-          authServer?.url ?? customServer,
+          authServer?.url ??
+            customServer ??
+            fallbackAuthlibUrl(account.type),
         ),
       );
     }
@@ -1821,8 +1826,17 @@ export class Version {
       game.push(...graphicsBackendArguments(this.graphicsLaunch()));
     }
 
-    jvm.push(...buildMemoryArguments(settings.xmx, settings.optimizedJvm));
+    jvm.push(
+      ...buildMemoryArguments(
+        settings.xmx,
+        settings.optimizedJvm,
+        Math.floor(os.totalmem() / (1024 * 1024)),
+      ),
+    );
     jvm.push(...(await this.runtimeJvmArguments()));
+    if (this.version.loader.name === "foxloader") {
+      jvm.push(...FOXLOADER_JVM_ARGUMENTS);
+    }
 
     if (process.platform === "win32") {
       jvm.push(

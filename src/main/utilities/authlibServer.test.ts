@@ -1,7 +1,19 @@
+import fs from "fs";
+import os from "os";
+import path from "path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const getYggdrasilMetadataMock = vi.fn();
 const axiosGetMock = vi.fn();
+const userData = fs.mkdtempSync(path.join(os.tmpdir(), "authlib-cache-"));
+
+vi.mock("electron", () => ({
+  app: { getPath: () => userData },
+}));
+
+vi.mock("./apiHost", () => ({
+  getApiBaseUrl: () => "https://api.grubielauncher.com",
+}));
 
 vi.mock("../services/Backend", () => ({
   Backend: class {
@@ -13,7 +25,12 @@ vi.mock("axios", () => ({
   default: { get: (...args: unknown[]) => axiosGetMock(...args) },
 }));
 
-import { encodeAuthlibMetadata, resolveAuthlibServer } from "./authlibServer";
+import {
+  encodeAuthlibMetadata,
+  fallbackAuthlibUrl,
+  resetAuthlibCacheForTests,
+  resolveAuthlibServer,
+} from "./authlibServer";
 
 const metadata = {
   meta: { serverName: "Grubie Launcher" },
@@ -44,6 +61,8 @@ describe("resolveAuthlibServer", () => {
     getYggdrasilMetadataMock.mockReset();
     axiosGetMock.mockReset();
     vi.spyOn(console, "warn").mockImplementation(() => {});
+    fs.rmSync(path.join(userData, "authlib-metadata.json"), { force: true });
+    resetAuthlibCacheForTests();
   });
 
   it("uses the Grubie API host that answered, including the direct route", async () => {
@@ -111,5 +130,61 @@ describe("resolveAuthlibServer", () => {
   it("returns null when Ely.by is unreachable", async () => {
     axiosGetMock.mockRejectedValue(new Error("ETIMEDOUT"));
     expect(await resolveAuthlibServer("elyby")).toBeNull();
+  });
+
+  // GRB-Y515-BEV6, GRB-N13S-61KF: a network blip at launch left the agent with
+  // nothing prefetched, and authlib-injector hung the game for good.
+  it("falls back to the last good metadata when the server does not answer", async () => {
+    getYggdrasilMetadataMock.mockResolvedValueOnce({
+      baseUrl: "https://direct.grubielauncher.com",
+      metadata,
+    });
+    await resolveAuthlibServer("discord");
+
+    getYggdrasilMetadataMock.mockResolvedValueOnce(null);
+    const server = await resolveAuthlibServer("discord");
+
+    expect(server?.url).toBe("https://api.grubielauncher.com/yggdrasil");
+    expect(server && decode(server.prefetched)).toEqual(metadata);
+  });
+
+  it("keeps the copy on disk for the next launcher session", async () => {
+    axiosGetMock.mockResolvedValueOnce({ data: metadata });
+    await resolveAuthlibServer("elyby");
+
+    resetAuthlibCacheForTests();
+    axiosGetMock.mockRejectedValueOnce(new Error("ETIMEDOUT"));
+    const server = await resolveAuthlibServer("elyby");
+
+    expect(server?.url).toBe("https://account.ely.by/api/authlib-injector");
+    expect(server && decode(server.prefetched)).toEqual(metadata);
+  });
+
+  it("does not hand one custom server's copy to another", async () => {
+    axiosGetMock.mockResolvedValueOnce({ data: metadata });
+    await resolveAuthlibServer("yggdrasil", "https://a.example.com/api");
+
+    axiosGetMock.mockRejectedValueOnce(new Error("ETIMEDOUT"));
+    expect(
+      await resolveAuthlibServer("yggdrasil", "https://b.example.com/api"),
+    ).toBeNull();
+  });
+
+  it("ignores a broken copy on disk", async () => {
+    fs.writeFileSync(path.join(userData, "authlib-metadata.json"), "{oops");
+    getYggdrasilMetadataMock.mockResolvedValue(null);
+    expect(await resolveAuthlibServer("discord")).toBeNull();
+  });
+});
+
+describe("fallbackAuthlibUrl", () => {
+  it("sends Grubie accounts to the API, not the site root", () => {
+    expect(fallbackAuthlibUrl("discord")).toBe(
+      "https://api.grubielauncher.com/yggdrasil",
+    );
+  });
+
+  it("leaves other servers to their own defaults", () => {
+    expect(fallbackAuthlibUrl("elyby")).toBeUndefined();
   });
 });

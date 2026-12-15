@@ -24,6 +24,9 @@ describe("checkInstallRoom", () => {
     );
 
     expect(room.neededBytes).toBe(1500);
+    // The player is told what has to be free, margin included: «needs 0 B»
+    // next to 218 MB free made no sense (GRB-Y515-BEV6).
+    expect(room.requiredBytes).toBe(1500 + FREE_SPACE_MARGIN_BYTES);
     expect(room.drive).toBe(path.parse(root).root);
     expect(room.ok).toBe(
       room.freeBytes === null || room.freeBytes >= 1500 + FREE_SPACE_MARGIN_BYTES,

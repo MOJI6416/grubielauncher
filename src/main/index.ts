@@ -1,5 +1,6 @@
 import "./portableBoot";
 import "./journal/bootstrap";
+import "./utilities/networkDefaults";
 import { app, crashReporter, Menu, net, protocol, session } from "electron";
 import { electronApp, optimizer, is } from "@electron-toolkit/utils";
 import { pathToFileURL } from "url";
@@ -152,7 +153,14 @@ const CSP_POLICY = [
 
 const CSP_REPORT_ONLY_POLICY = "require-trusted-types-for 'script'";
 
-const CDN_CORS_HOST = "cdn.grubielauncher.com";
+// Image hosts the renderer reads pixels from (fetch, crossOrigin canvas):
+// our CDN, and CurseForge's, whose modpack logos are saved with a new
+// instance and tint the background — without the header both failed on CORS
+// (GRB-S52D-E6CH, GRB-MMAB-6TVN).
+const CORS_IMAGE_HOSTS = new Set([
+  "cdn.grubielauncher.com",
+  "media.forgecdn.net",
+]);
 
 const APP_MEDIA_TYPES_BY_EXTENSION = new Map<string, string>([
   [".png", "image/png"],
@@ -181,7 +189,7 @@ function setupContentSecurityPolicy() {
     };
 
     try {
-      if (new URL(details.url).hostname === CDN_CORS_HOST) {
+      if (CORS_IMAGE_HOSTS.has(new URL(details.url).hostname)) {
         for (const key of Object.keys(responseHeaders)) {
           if (key.toLowerCase() === "access-control-allow-origin") {
             delete responseHeaders[key];
