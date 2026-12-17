@@ -142,6 +142,48 @@ describe("computeCleanup with a Java chosen by hand", () => {
   });
 });
 
+describe("computeCleanup of FoxLoader libraries", () => {
+  it("keeps the runtime FoxLoader loads by itself, which no manifest lists", async () => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "storage-foxloader-"));
+    const versionsPath = path.join(root, "versions");
+    const librariesPath = path.join(root, "libraries");
+    const javaDir = path.join(root, "java");
+    const lwjgl = "org/lwjgl/lwjgl/lwjgl/2.9.0/lwjgl-2.9.0.jar";
+    const reindev = "net/silveros/reindev-slim/2.9_03/reindev-slim-2.9_03.jar";
+    const mixin = "net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar";
+    const stale = "net/silveros/reindev-slim/2.9_02/reindev-slim-2.9_02.jar";
+
+    await fs.ensureDir(javaDir);
+    for (const file of [lwjgl, reindev, mixin, stale]) {
+      await fs.outputFile(path.join(librariesPath, file), "jar");
+    }
+    await fs.outputJSON(path.join(versionsPath, "Beta", "b1.7.3.json"), {
+      id: "2.0-alpha40",
+      mainClass: "com.fox2code.foxloader.launcher.ClientMain",
+      libraries: [
+        {
+          name: "org.lwjgl.lwjgl:lwjgl:2.9.0",
+          downloads: { artifact: { path: lwjgl } },
+        },
+      ],
+    });
+
+    const cleanup = await computeCleanup(versionsPath, librariesPath, javaDir);
+    expect(cleanup.libraries.count).toBe(1);
+
+    await fs.outputJSON(path.join(versionsPath, "Beta", "b1.7.3.json"), {
+      id: "2.0-alpha39",
+      mainClass: "com.fox2code.foxloader.launcher.ClientMain",
+      libraries: [],
+    });
+
+    const unknown = await computeCleanup(versionsPath, librariesPath, javaDir);
+    expect(unknown.libraries.count).toBe(4);
+
+    await fs.remove(root);
+  });
+});
+
 describe("cleanupStorage of world backups", () => {
   const ALIVE = "11111111-1111-4111-8111-111111111111";
   const STRANDED = "22222222-2222-4222-8222-222222222222";

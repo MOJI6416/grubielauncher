@@ -10,6 +10,11 @@ import type {
   StorageClearResult,
 
 } from "@/types/Storage";
+import {
+  FOXLOADER_MAIN_CLASS,
+  foxLoaderLibraryPath,
+  foxLoaderRuntimeFiles,
+} from "@/shared/foxLoader";
 import { getLauncherPaths } from "./other";
 import { archiveWorldStatsSafely } from "./worlds";
 import {
@@ -353,6 +358,11 @@ async function scanManifests(versionsPath: string): Promise<ManifestScan> {
           if (typeof lib?.name === "string") {
             const maven = mavenToRelPath(lib.name);
             if (maven) inUseLibs.add(normLib(maven));
+          }
+        }
+        if (data.mainClass === FOXLOADER_MAIN_CLASS) {
+          for (const file of foxLoaderRuntimeFiles(data.id)) {
+            inUseLibs.add(normLib(foxLoaderLibraryPath(file.name)));
           }
         }
       }

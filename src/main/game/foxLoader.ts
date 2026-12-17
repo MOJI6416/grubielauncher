@@ -1,6 +1,14 @@
+import path from "path";
+import fs from "fs-extra";
+import type { DownloadItem } from "@/types/Downloader";
 import type { IVersionManifest } from "@/types/IVersionManifest";
 import type { LoaderVersion } from "@/types/VersionsService";
-import { FOXLOADER_MAIN_CLASS, foxLoaderJarVersion } from "@/shared/foxLoader";
+import {
+  FOXLOADER_MAIN_CLASS,
+  foxLoaderJarVersion,
+  foxLoaderLibraryPath,
+  type FoxLoaderRuntimeFile,
+} from "@/shared/foxLoader";
 
 const LAUNCHWRAPPER_LIBRARIES =
   /^(?:net\.minecraft:launchwrapper|net\.sf\.jopt-simple:jopt-simple|org\.ow2\.asm:asm-all):/;
@@ -45,4 +53,30 @@ export function hasFoxLoaderLayer(
   return (
     manifest?.mainClass === FOXLOADER_MAIN_CLASS && manifest.id === loaderVersionId
   );
+}
+
+export function foxLoaderRuntimeDownloads(
+  librariesPath: string,
+  files: readonly FoxLoaderRuntimeFile[],
+): DownloadItem[] {
+  return files.map((file) => ({
+    url: file.url,
+    destination: path.join(librariesPath, ...foxLoaderLibraryPath(file.name).split("/")),
+    checksum: file.sha256,
+    checksumType: "sha256",
+    size: file.size,
+    group: "libraries",
+  }));
+}
+
+export async function missingFoxLoaderRuntime(
+  items: DownloadItem[],
+): Promise<DownloadItem[]> {
+  const present = await Promise.all(
+    items.map(async (item) => {
+      const stats = await fs.stat(item.destination).catch(() => null);
+      return stats?.isFile() === true && stats.size === item.size;
+    }),
+  );
+  return items.filter((_, index) => !present[index]);
 }
