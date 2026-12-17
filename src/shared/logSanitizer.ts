@@ -153,7 +153,8 @@ function normalizeForDedupe(line: string): string {
     .trim();
 }
 
-export function compactLog(text: string, maxChars: number): string {
+// Drops debug noise and lines repeated more than a few times, keeping order.
+export function compactLines(text: string): string {
   const kept: string[] = [];
   const seen = new Map<string, number>();
 
@@ -169,13 +170,33 @@ export function compactLog(text: string, maxChars: number): string {
     kept.push(line.trimEnd());
   }
 
-  const joined = kept.join("\n");
-  if (joined.length <= maxChars) return joined;
+  return kept.join("\n");
+}
 
-  const tail = joined.slice(-maxChars);
+// The last maxChars characters, starting on a whole line.
+export function clipTail(text: string, maxChars: number): string {
+  if (maxChars <= 0) return "";
+  if (text.length <= maxChars) return text;
+
+  const tail = text.slice(-maxChars);
   const newlineIndex = tail.indexOf("\n");
 
   return newlineIndex === -1 ? tail : tail.slice(newlineIndex + 1);
+}
+
+// The first maxChars characters, ending on a whole line.
+export function clipHead(text: string, maxChars: number): string {
+  if (maxChars <= 0) return "";
+  if (text.length <= maxChars) return text;
+
+  const head = text.slice(0, maxChars);
+  const newlineIndex = head.lastIndexOf("\n");
+
+  return newlineIndex <= 0 ? head : head.slice(0, newlineIndex);
+}
+
+export function compactLog(text: string, maxChars: number): string {
+  return clipTail(compactLines(text), maxChars);
 }
 
 export function prepareLogForAnalysis(

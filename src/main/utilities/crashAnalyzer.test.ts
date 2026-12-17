@@ -40,10 +40,13 @@ vi.mock("./crashMappings", () => ({
   readableCrashText: async (_versionPath: string, text: string) => text,
 }));
 
+import { BUILT_IN_CRASH_RULES } from "./crashRules";
 import { analyzeGameCrash } from "./crashAnalyzer";
 
 const versionPath = path.join(TMP, "version");
-const OOM_PATTERN = "java\\.lang\\.OutOfMemoryError";
+const OOM_PATTERN = BUILT_IN_CRASH_RULES.find(
+  (rule) => rule.id === "out_of_memory",
+)?.pattern;
 const ACCESS_VIOLATION = -1073741819;
 
 interface Job {
@@ -249,5 +252,129 @@ describe("analyzeGameCrash", () => {
     expect(second?.ruleId).toBe("out_of_memory");
     expect(jobCounts).toHaveLength(3);
     expect(jobCounts[2]).toBeLessThan(jobCounts[0]);
+  });
+});
+
+describe("analyzeGameCrash reads what this launch left", () => {
+  beforeEach(() => {
+    runCrashRegexJobs.mockImplementation(async (text: string, jobs) =>
+      runInProcess(text, jobs),
+    );
+  });
+
+  async function age(filePath: string, msAgo: number) {
+    const when = new Date(Date.now() - msAgo);
+    await fs.utimes(filePath, when, when);
+  }
+
+  it("skips a latest.log left over from an earlier run", async () => {
+    const log = path.join(versionPath, "logs", "latest.log");
+    await age(log, 60 * 60 * 1000);
+    const analysis = await analyzeGameCrash(
+      versionPath,
+      1,
+      undefined,
+      undefined,
+      Date.now() - 1000,
+    );
+    expect(analysis).toBeNull();
+  });
+
+  it("reads the JVM's own failure from the output even with a log on disk", async () => {
+    await fs.writeFile(
+      path.join(versionPath, "logs", "latest.log"),
+      "[main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.20.1\n",
+    );
+    const analysis = await analyzeGameCrash(
+      versionPath,
+      1,
+      undefined,
+      [
+        "Error: Could not find or load main class net.fabricmc.loader.impl.launch.knot.KnotClient",
+        "Caused by: java.lang.ClassNotFoundException: net.fabricmc.loader.impl.launch.knot.KnotClient",
+      ].join("\n"),
+    );
+    expect(analysis?.ruleId).toBe("corrupted_files");
+  });
+
+  it("reads the problematic frame from this launch's hs_err file", async () => {
+    await fs.writeFile(
+      path.join(versionPath, "logs", "latest.log"),
+      "[Render thread/INFO]: Backend library: LWJGL version 3.3.3\n",
+    );
+    await fs.writeFile(
+      path.join(versionPath, "hs_err_pid4242.log"),
+      [
+        "#",
+        "# A fatal error has been detected by the Java Runtime Environment:",
+        "#",
+        "#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffb1c2a3b40, pid=4242, tid=17",
+        "#",
+        "# Problematic frame:",
+        "# C  [atio6axx.dll+0x1a3b40]",
+        "",
+        "x".repeat(40 * 1024),
+      ].join("\n"),
+    );
+    const analysis = await analyzeGameCrash(
+      versionPath,
+      ACCESS_VIOLATION,
+      undefined,
+      undefined,
+      Date.now() - 1000,
+    );
+    expect(analysis?.ruleId).toBe("gpu_driver_crash");
+  });
+
+  it("leaves an hs_err file from an earlier run alone", async () => {
+    await fs.writeFile(
+      path.join(versionPath, "logs", "latest.log"),
+      "[Render thread/INFO]: Backend library: LWJGL version 3.3.3\n",
+    );
+    const dump = path.join(versionPath, "hs_err_pid17.log");
+    await fs.writeFile(dump, "# Problematic frame:\n# C  [atio6axx.dll+0x1a3b40]\n");
+    await age(dump, 60 * 60 * 1000);
+    const analysis = await analyzeGameCrash(
+      versionPath,
+      ACCESS_VIOLATION,
+      undefined,
+      undefined,
+      Date.now() - 1000,
+    );
+    expect(analysis?.ruleId).toBe("native_crash");
+  });
+
+  it("adds the loader's reasons from latest.log to a mod loading report", async () => {
+    await fs.ensureDir(path.join(versionPath, "crash-reports"));
+    await fs.writeFile(
+      path.join(versionPath, "crash-reports", "crash-2026-12-01_10.00.00-fml.txt"),
+      "---- Minecraft Crash Report ----\nDescription: Mod loading failures have occurred; consult the issue messages for more details\n\nnet.neoforged.neoforge.logging.CrashReportExtender$ModLoadingCrashException: Mod loading has failed\n",
+    );
+    await fs.writeFile(
+      path.join(versionPath, "logs", "latest.log"),
+      "[main/ERROR] [net.neoforged.fml.loading.ModSorter/LOADING]: Missing or unsupported mandatory dependencies:\n\tMod ID: 'veil', Requested by: 'sable', Expected range: '[4.5.3,)', Actual version: '[MISSING]'\n",
+    );
+    const analysis = await analyzeGameCrash(versionPath, 1);
+    expect(analysis?.ruleId).toBe("forge_missing_dep");
+    expect(analysis?.culprits).toContain("veil");
+  });
+
+  it("reads both ends of a crash report too large to read whole", async () => {
+    await fs.ensureDir(path.join(versionPath, "crash-reports"));
+    const frame = "\tat com.example.loop.Recursion.call(Recursion.java:12)\n";
+    await fs.writeFile(
+      path.join(versionPath, "crash-reports", "crash-2026-12-01_11.00.00-client.txt"),
+      [
+        "---- Minecraft Crash Report ----",
+        "Description: Unexpected error",
+        "",
+        "java.lang.StackOverflowError: null",
+        frame.repeat(Math.ceil((600 * 1024) / frame.length)),
+        "-- System Details --",
+        "\tFabric Mods: ",
+      ].join("\n"),
+    );
+    const analysis = await analyzeGameCrash(versionPath, 1);
+    expect(analysis?.ruleId).toBe("stack_overflow");
   });
 });

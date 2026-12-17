@@ -102,6 +102,7 @@ export async function reportGameExit(exit: GameExit): Promise<void> {
     code,
     trace.launchErrors.join("\n"),
     trace.tail,
+    trace.startedAt,
   ).catch((error) => {
     console.error(
       `[crash] could not analyse the crash of ${versionName}:`,

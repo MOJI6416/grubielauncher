@@ -173,3 +173,21 @@ describe("duplicate mods", () => {
     ).toEqual([]);
   });
 });
+
+describe("planCrashFixes for a mod the loader names", () => {
+  it("offers to disable the mod that failed to load", () => {
+    expect(
+      planCrashFixes({ ...base, ruleId: "mod_failed_to_load", culprits: ["create"] }),
+    ).toEqual([{ kind: "disableMod", title: "Create" }]);
+  });
+
+  it("offers to disable a file made for another loader", () => {
+    expect(
+      planCrashFixes({
+        ...base,
+        ruleId: "incompatible_mod_file",
+        culprits: ["create-1.20.1.jar"],
+      }),
+    ).toEqual([{ kind: "disableMod", title: "Create" }]);
+  });
+});

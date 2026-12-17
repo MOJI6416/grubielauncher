@@ -7,14 +7,18 @@ import { IVersionConf } from "@/types/IVersion";
 import { TSettings } from "@/types/Settings";
 import { mcVersionToJavaMajor } from "@/shared/javaVersions";
 import { resolveJava } from "../game/javaRuntimes";
-import { findRecentCrashReport, readCrashSource } from "./crashAnalyzer";
+import {
+  findRecentCrashReport,
+  readCrashReportSource,
+  readCrashSource,
+  readCrashSourceHead,
+} from "./crashAnalyzer";
 import { getConsoleOutput } from "./consoleBuffer";
-import { prepareLogForAnalysis } from "@/shared/logSanitizer";
+import { buildAiLogExcerpt } from "@/shared/aiLogExcerpt";
 import { getLauncherPaths } from "./other";
 
 const MAX_LOG_CHARS = 40000;
-const MAX_DEBUG_CHARS = 12000;
-const MAX_DUMP_CHARS = 8000;
+const DUMP_HEAD_BYTES = 64 * 1024;
 const RECENT_SOURCE_MAX_AGE_MS = 10 * 60 * 1000;
 const MAX_MODS = 400;
 const MOD_EXTENSIONS = [".jar", ".jar.disabled", ".disabled"];
@@ -189,10 +193,13 @@ export async function buildLogAnalysisRequest(
   const latest = await readCrashSource(
     path.join(versionPath, "logs", "latest.log"),
   );
-  const report = reportPath ? await readCrashSource(reportPath) : null;
+  const report = reportPath ? await readCrashReportSource(reportPath) : null;
 
   const dumpPath = await findRecentJvmDump(versionPath);
-  const rawDump = dumpPath ? await readCrashSource(dumpPath) : null;
+  // The cause is at the top of the dump, the memory maps fill the rest.
+  const rawDump = dumpPath
+    ? await readCrashSourceHead(dumpPath, DUMP_HEAD_BYTES)
+    : null;
   const dump = rawDump ? trimJvmDump(rawDump) : null;
 
   const consoleOutput =
@@ -209,16 +216,17 @@ export async function buildLogAnalysisRequest(
     ? await readCrashSource(path.join(versionPath, "logs", "debug.log"))
     : null;
 
-  const parts = [
-    latest,
-    debugTail ? debugTail.slice(-MAX_DEBUG_CHARS) : null,
-    consoleOutput ? `--- Launcher console output ---\n${consoleOutput}` : null,
-    dump ? dump.slice(0, MAX_DUMP_CHARS) : null,
-    report,
-  ];
-
-  const source = parts.filter(Boolean).join("\n");
-  if (!source.trim()) return null;
+  const log = buildAiLogExcerpt(
+    {
+      latestLog: latest,
+      debugLog: debugTail,
+      consoleOutput,
+      jvmDump: dump,
+      crashReport: report,
+    },
+    { maxChars: MAX_LOG_CHARS, nickname: options.nickname },
+  );
+  if (!log.trim()) return null;
 
   const [conf, mods, settings] = await Promise.all([
     readVersionConf(versionPath),
@@ -243,10 +251,7 @@ export async function buildLogAnalysisRequest(
 
   const request: IAiLogRequest = {
     id: randomUUID(),
-    log: prepareLogForAnalysis(source, {
-      maxChars: MAX_LOG_CHARS,
-      nickname: options.nickname,
-    }),
+    log,
     context,
     reportPath,
   };
