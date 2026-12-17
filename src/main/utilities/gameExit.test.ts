@@ -71,6 +71,7 @@ describe("reportGameExit", () => {
       0,
       "",
       trace.tail,
+      trace.startedAt,
     );
     expect(send).toHaveBeenCalledWith(
       "crashAnalysis",
@@ -173,6 +174,7 @@ describe("reportGameExit", () => {
       1,
       error,
       `[authlib-injector] [INFO] Authentication server: https://ely.by\n${error}`,
+      expect.any(Number),
     );
   });
 
