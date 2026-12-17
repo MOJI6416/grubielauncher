@@ -37,7 +37,7 @@ import { formatBytes } from "@renderer/utilities/file";
 import { holdBusy } from "@renderer/utilities/busy";
 import { progressPercent } from "@renderer/utilities/archiveProgress";
 import { showFailureToast } from "@renderer/utilities/failures";
-import { toast } from "sonner";
+import { splitFirstSentence, toast } from "@renderer/utilities/toast";
 import { backupFreshness } from "./worldFacts";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
 import { formatDuration } from "@renderer/utilities/duration";
@@ -139,9 +139,15 @@ export function WorldBackupsTab({
   }, [load]);
 
   const reportError = (code: WorldBackupErrorCode, title: string) => {
+    const { head, tail } = splitFirstSentence(
+      code === "failed"
+        ? t("worldBackups.failedHint")
+        : t(`worldBackups.errors.${code}`),
+    );
     showFailureToast(title, undefined, {
       channels: ["worlds:"],
-      fallbackDescription: t(`worldBackups.errors.${code}`),
+      fallbackDescription: head,
+      details: tail,
     });
   };
 
@@ -161,7 +167,7 @@ export function WorldBackupsTab({
         reportError(result?.error ?? "failed", t("worldBackups.createError"));
     } catch (error) {
       showFailureToast(t("worldBackups.createError"), error, {
-        fallbackDescription: t("worldBackups.errors.failed"),
+        fallbackDescription: t("worldBackups.failedHint"),
       });
     } finally {
       await load();
@@ -188,7 +194,6 @@ export function WorldBackupsTab({
           const preservedPath = result.preservedPath;
           toast.warning(t("worldBackups.restoredNoSafety"), {
             description: t("worldBackups.restoredNoSafetyHint"),
-            duration: 15000,
             action: {
               label: t("worlds.openFolder"),
               onClick: () => void api.shell.openPath(preservedPath),
@@ -208,7 +213,7 @@ export function WorldBackupsTab({
       }
     } catch (error) {
       showFailureToast(t("worldBackups.restoreError"), error, {
-        fallbackDescription: t("worldBackups.errors.failed"),
+        fallbackDescription: t("worldBackups.failedHint"),
       });
     } finally {
       await load();
@@ -227,7 +232,7 @@ export function WorldBackupsTab({
         reportError(result?.error ?? "failed", t("worldBackups.deleteError"));
     } catch (error) {
       showFailureToast(t("worldBackups.deleteError"), error, {
-        fallbackDescription: t("worldBackups.errors.failed"),
+        fallbackDescription: t("worldBackups.failedHint"),
       });
     } finally {
       await load();
@@ -247,7 +252,7 @@ export function WorldBackupsTab({
         reportError(result?.error ?? "failed", t("worldBackups.deleteError"));
     } catch (error) {
       showFailureToast(t("worldBackups.deleteError"), error, {
-        fallbackDescription: t("worldBackups.errors.failed"),
+        fallbackDescription: t("worldBackups.failedHint"),
       });
     } finally {
       await load();

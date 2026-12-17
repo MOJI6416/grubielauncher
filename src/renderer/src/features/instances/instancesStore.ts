@@ -40,10 +40,11 @@ export async function hydrateInstancesFile(launcherPath: string): Promise<void> 
     isFileReadable = false;
     loaded = EMPTY_INSTANCES_FILE;
 
-    showFailureToast(i18n.t("versions.organizeLoadFailed"), error, {
+    showFailureToast(i18n.t("versions.organizeReadFailed"), error, {
       channels: ["fs:readJSON"],
       toastId: "instances-file-read",
       fallbackDescription: i18n.t("versions.organizeLoadFailedHint"),
+      details: i18n.t("versions.organizeLoadFailedDetails"),
     });
   }
 
@@ -62,12 +63,11 @@ export async function hydrateInstancesFile(launcherPath: string): Promise<void> 
 
 function writeFile(file: InstancesFile): boolean {
   if (!filePath || !isFileReadable) {
-    showErrorToast(
-      i18n.t("versions.organizeSaveFailed"),
-      i18n.t("versions.organizeLoadFailedHint"),
-      i18n.t("common.copy"),
-      "instances-file-write",
-    );
+    showErrorToast(i18n.t("versions.organizeSaveFailed"), {
+      description: i18n.t("versions.organizeLoadFailedHint"),
+      details: i18n.t("versions.organizeLoadFailedDetails"),
+      id: "instances-file-write",
+    });
     return false;
   }
 

@@ -1,5 +1,5 @@
 import { getDefaultStore } from "jotai";
-import { toast } from "sonner";
+import { splitFirstSentence, toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { IServer } from "@/types/ServersList";
 import {
@@ -80,14 +80,17 @@ export async function joinFriendWorld(
   const t0 = i18n.t.bind(i18n);
 
   if (!params.versionCode) {
-    toast.warning(t0("friends.friendBuildNotPublished"));
+    toast.warning(t0("friends.joinFlow.notPublished"), {
+      subject: params.hostNickname,
+      description: t0("friends.joinFlow.notPublishedHint"),
+    });
     return;
   }
 
   joinInFlight = true;
-  const toastId = toast.loading(
-    t0("friends.joinFlow.connecting", { nickname: params.hostNickname }),
-  );
+  const toastId = toast.progress(t0("friends.joinFlow.connecting"), {
+    subject: params.hostNickname,
+  });
 
   let ownServers: IServer[] = [];
 
@@ -118,7 +121,10 @@ export async function joinFriendWorld(
             { toastId },
           )
         ) {
-          toast.error(t0("share.errors.joinShareNotFound"), { id: toastId });
+          toast.error(t0("friends.joinFlow.packNotFound"), {
+            id: toastId,
+            subject: params.hostNickname,
+          });
         }
         return;
       }
@@ -135,7 +141,10 @@ export async function joinFriendWorld(
           }, 400);
         },
       });
-      toast.info(t0("friends.joinFlow.installFirst"), { id: toastId });
+      toast.info(t0("friends.joinFlow.installFirst"), {
+        id: toastId,
+        description: t0("friends.joinFlow.continuesHint"),
+      });
       return;
     }
 
@@ -144,7 +153,10 @@ export async function joinFriendWorld(
       modpackData.data &&
       (modpackData.data.build ?? 0) > (version.version.build ?? 0)
     ) {
-      toast.loading(t0("friends.joinFlow.syncing"), { id: toastId });
+      toast.progress(t0("friends.joinFlow.syncing"), {
+        id: toastId,
+        subject: version.version.name,
+      });
 
       const localServers = await readInstanceServers(version.versionPath);
       const serversLocal = localServers ?? [];
@@ -163,6 +175,7 @@ export async function joinFriendWorld(
       if (!restored || localServers === null) {
         showFailureToast(t0("friends.joinFlow.ownServersLost"), undefined, {
           channels: ["servers:write", "servers:read"],
+          fallbackDescription: t0("friends.joinFlow.ownServersLostHint"),
         });
       }
 
@@ -178,7 +191,9 @@ export async function joinFriendWorld(
         store.set(blockedModsResumeAtom, {
           run: async (resolved) => {
             if (!resolved) {
-              toast.info(t0("friends.joinFlow.blockedCancelled"));
+              toast.info(t0("friends.joinFlow.blockedCancelled"), {
+                description: t0("friends.joinFlow.blockedCancelledHint"),
+              });
               return;
             }
 
@@ -191,7 +206,10 @@ export async function joinFriendWorld(
           },
         });
         store.set(blockedModsOpenAtom, true);
-        toast.warning(t0("friends.joinFlow.blockedMods"), { id: toastId });
+        toast.warning(t0("friends.joinFlow.blockedMods"), {
+          id: toastId,
+          description: t0("friends.joinFlow.continuesHint"),
+        });
         return;
       }
     }
@@ -200,12 +218,16 @@ export async function joinFriendWorld(
     if (params.slug) {
       const result = await api.share.connectToFriendShare(params.slug);
       if (!result.ok || !result.data) {
-        showErrorToast(
+        const { head, tail } = splitFirstSentence(
           getShareErrorText(t0, result.error),
-          getShareErrorDetails(t0, result.error),
-          t0("common.copy"),
-          toastId,
         );
+        showErrorToast(head, {
+          details:
+            [tail, getShareErrorDetails(t0, result.error)]
+              .filter(Boolean)
+              .join("\n") || undefined,
+          id: toastId,
+        });
         return;
       }
 
@@ -228,7 +250,11 @@ export async function joinFriendWorld(
     }
 
     if (!address) {
-      toast.error(t0("friends.friendNoJoinTarget"), { id: toastId });
+      toast.error(t0("friends.friendNoJoinTarget"), {
+        id: toastId,
+        subject: params.hostNickname,
+        description: t0("friends.friendNoJoinTargetHint"),
+      });
       return;
     }
     countFeature(params.slug ? "share.join" : "friends.joinServer");
@@ -273,11 +299,12 @@ export async function joinFriendWorld(
     };
 
     const reportServerEntryFailure = () => {
-      showFailureToast(
-        t0("friends.joinFlow.serverEntryFailed", { address }),
-        undefined,
-        { channels: ["servers:write", "servers:read"], toastId },
-      );
+      showFailureToast(t0("friends.joinFlow.serverEntryFailed"), undefined, {
+        channels: ["servers:write", "servers:read"],
+        toastId,
+        subject: address,
+        fallbackDescription: t0("friends.joinFlow.serverEntryFailedHint"),
+      });
     };
 
     if (instanceRunning) {
@@ -305,16 +332,16 @@ export async function joinFriendWorld(
             .catch(ignoreFailure)
         : false;
       if (joinedInGame) {
-        toast.success(
-          t0("companion.joining", { nickname: params.hostNickname }),
-          { id: toastId },
-        );
+        toast.success(t0("companion.joining"), {
+          id: toastId,
+          subject: params.hostNickname,
+        });
         return;
       }
 
       toast.success(t0("friends.joinFlow.alreadyRunning"), {
         id: toastId,
-        duration: 10000,
+        description: t0("friends.joinFlow.openMultiplayerHint"),
       });
       return;
     }
@@ -324,10 +351,11 @@ export async function joinFriendWorld(
       .catch(ignoreFailure);
 
     if (quickPlaySupported) {
-      toast.success(
-        t0("friends.joinFlow.launching", { nickname: params.hostNickname }),
-        { id: toastId },
-      );
+      toast.success(t0("friends.joinFlow.launching"), {
+        id: toastId,
+        subject: params.hostNickname,
+        description: t0("friends.joinFlow.launchingHint"),
+      });
       await runGame({
         version,
         skipUpdate: true,
@@ -339,7 +367,8 @@ export async function joinFriendWorld(
     if (await writeServerEntry()) {
       toast.success(t0("friends.joinFlow.addedToServers"), {
         id: toastId,
-        duration: 10000,
+        subject: params.hostNickname,
+        description: t0("friends.joinFlow.openMultiplayerHint"),
       });
     } else {
       reportServerEntryFailure();
@@ -349,7 +378,10 @@ export async function joinFriendWorld(
   } catch (error) {
     console.error("[joinFriendWorld] failed:", error);
     if (!reportShareSyncInterruption(error)) {
-      showFailureToast(i18n.t("friends.joinFlow.failed"), error, { toastId });
+      showFailureToast(i18n.t("friends.joinFlow.failed"), error, {
+        toastId,
+        subject: params.hostNickname,
+      });
     } else {
       toast.dismiss(toastId);
     }

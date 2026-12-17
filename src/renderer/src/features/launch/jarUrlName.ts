@@ -1,5 +1,5 @@
 import { getDefaultStore } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import type { Version } from "@renderer/classes/Version";
 import { isProfileLoader } from "@/shared/profileLoaders";
@@ -33,8 +33,8 @@ export function checkJarUrlName(version: Version): boolean {
 
   const t = i18n.t.bind(i18n);
   toast.error(t("app.jarUrlNameTitle"), {
+    subject: name,
     description: t("app.jarUrlNameHint"),
-    duration: 30000,
     action: {
       label: t("common.rename"),
       onClick: () => {

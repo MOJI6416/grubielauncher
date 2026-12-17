@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   AlertTriangle,
   Boxes,
@@ -121,16 +121,19 @@ export function ProfileModpacks({ user }: { user: IUser }) {
 
       if (!result) {
         showFailureToast(t("ownModpacks.deleteError"), undefined, {
+          subject: pending.conf.name,
           channels: ["backend:deleteModpack"],
         });
         return;
       }
 
       countFeature("modpack.unpublish");
-      toast.success(t("ownModpacks.deleted"));
+      toast.success(t("ownModpacks.deleted"), { subject: pending.conf.name });
       await modpacks.refetch();
     } catch (error) {
-      showFailureToast(t("ownModpacks.deleteError"), error);
+      showFailureToast(t("ownModpacks.deleteError"), error, {
+        subject: pending.conf.name,
+      });
     } finally {
       setDeleting(false);
       setPending(null);

@@ -1,5 +1,5 @@
 import { getDefaultStore } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import type { Version } from "@renderer/classes/Version";
 import {
@@ -11,7 +11,7 @@ import { accountAtom, settingsAtom } from "@renderer/stores/atoms";
 import { showErrorToast } from "@renderer/utilities/errorToast";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { uiJournal } from "@renderer/utilities/journal";
-import { localizeLoaderChangeError } from "@renderer/utilities/version";
+import { loaderChangeErrorKey } from "@renderer/features/instances/loaderUpdate";
 import { bumpInstanceDataRevision } from "@renderer/features/instances/instanceRevision";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 
@@ -72,18 +72,20 @@ function reportMismatch(
   };
 
   if (check.compatible.length > 0 || check.target === null) {
-    showErrorToast(
-      t("loaderUpdate.ornithe.mixedTitle"),
-      t("loaderUpdate.ornithe.mixedHint", params),
-      t("common.copy"),
-    );
+    showErrorToast(t("loaderUpdate.ornithe.mixedTitle"), {
+      subject: version.version.name,
+      description: t("loaderUpdate.ornithe.mixedHint", params),
+      details: t("loaderUpdate.ornithe.modsDetails", params),
+    });
     return;
   }
 
   const targetId = ornitheSwitchTarget(currentId, check.target);
   toast.error(t("loaderUpdate.ornithe.title"), {
+    subject: version.version.name,
     description: t("loaderUpdate.ornithe.switchHint", params),
-    duration: 30000,
+    details: t("loaderUpdate.ornithe.modsDetails", params),
+    duration: Infinity,
     action: {
       label: t("loaderUpdate.ornithe.switchAction", params),
       onClick: () => void switchGeneration(version, targetId, relaunch),
@@ -102,22 +104,26 @@ async function switchGeneration(
   if (!account || !settings) return;
 
   const t = i18n.t.bind(i18n);
-  const toastId = toast.loading(
-    t("loaderUpdate.ornithe.switching", { version: targetId }),
-  );
+  const toastId = toast.progress(t("loaderUpdate.ornithe.switching"), {
+    subject: targetId,
+  });
 
   try {
     const next = await version.changeLoader(account, settings, targetId);
     bumpInstanceDataRevision();
-    toast.success(t("loaderUpdate.done", { version: next.id }), {
+    toast.success(t("loaderUpdate.done"), {
       id: toastId,
+      subject: next.id,
     });
     relaunch();
   } catch (error) {
     toast.dismiss(toastId);
-    showFailureToast(
-      t("loaderUpdate.failed"),
-      localizeLoaderChangeError(error),
-    );
+    const messageKey = loaderChangeErrorKey(error);
+    showFailureToast(t("loaderUpdate.failed"), error, {
+      subject: targetId,
+      fallbackDescription: messageKey
+        ? t(`loaderUpdate.errorHints.${messageKey.split(".").pop()}`)
+        : undefined,
+    });
   }
 }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import type { Socket } from "socket.io-client";
 import type { ShareState } from "@/types/Share";
 import type { IUpdateStatus } from "@/types/IFriend";
@@ -55,7 +55,9 @@ export function useGameInvite({
 
     const timer = window.setTimeout(() => {
       setSentInvites(0);
-      toast.warning(t("friends.operationErrors.timeout"));
+      toast.warning(t("friends.inviteErrors.unknown"), {
+        description: t("friends.toastErrors.timeout"),
+      });
     }, ANSWER_TIMEOUT_MS);
 
     return () => window.clearTimeout(timer);
@@ -83,7 +85,9 @@ export function useGameInvite({
       if (!socket) return;
 
       if (!socket.connected) {
-        toast.warning(t("friends.operationErrors.offline"));
+        toast.warning(t("friends.inviteErrors.unknown"), {
+          description: t("friends.toastErrors.offline"),
+        });
         return;
       }
 

@@ -8,7 +8,7 @@ vi.mock("@renderer/i18n", () => ({
   default: { t: (key: string) => key },
 }));
 
-vi.mock("sonner", () => ({
+vi.mock("@renderer/utilities/toast", () => ({
   toast: {
     warning: vi.fn(),
     error: vi.fn(),
@@ -200,7 +200,7 @@ describe("a sync that stops half way", () => {
     expect((error as any).isCancelled).toBe(true);
 
     const { reportShareSyncInterruption } = await import("./version");
-    const { toast } = await import("sonner");
+    const { toast } = await import("@renderer/utilities/toast");
 
     expect(reportShareSyncInterruption(error)).toBe(true);
     expect(toast.warning).toHaveBeenCalledWith(

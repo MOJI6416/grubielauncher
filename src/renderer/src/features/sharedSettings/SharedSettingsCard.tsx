@@ -86,7 +86,7 @@ export function SharedSettingsCard({
 
   const configure = async (
     choice: SharedInstanceChoice,
-    toastTitle?: string,
+    undo?: { title: string; subject?: string; description?: string },
   ): Promise<void> => {
     const previous = status;
     setBusy(true);
@@ -95,9 +95,11 @@ export function SharedSettingsCard({
       if (!next) throw new Error("shared settings were not changed");
       knownStatuses.set(statusKey, next);
       setStatus(next);
-      if (toastTitle && previous) {
-        showUndoToast(toastTitle, () =>
-          configure({ connected: previous.connected, off: previous.off }),
+      if (undo && previous) {
+        showUndoToast(
+          undo.title,
+          () => configure({ connected: previous.connected, off: previous.off }),
+          { subject: undo.subject, description: undo.description },
         );
       }
     } catch (error) {
@@ -117,9 +119,10 @@ export function SharedSettingsCard({
       : [...status.off, group];
     void configure(
       { connected: true, off },
-      t(on ? "sharedSettings.groupOn" : "sharedSettings.groupOff", {
-        group: groupName(group),
-      }),
+      {
+        title: t(on ? "sharedSettings.groupOn" : "sharedSettings.groupOff"),
+        subject: groupName(group),
+      },
     );
   };
 
@@ -142,7 +145,10 @@ export function SharedSettingsCard({
               countFeature("sharedSettings.disconnect");
               void configure(
                 { connected: false, off: status?.off ?? [] },
-                t("sharedSettings.disconnected"),
+                {
+                  title: t("sharedSettings.disconnected"),
+                  description: t("sharedSettings.disconnectedHint"),
+                },
               );
             }}
           >
@@ -219,7 +225,7 @@ export function SharedSettingsCard({
               countFeature("sharedSettings.connect");
               void configure(
                 { connected: true, off: [] },
-                t("sharedSettings.connected"),
+                { title: t("sharedSettings.connected") },
               );
             }}
           >

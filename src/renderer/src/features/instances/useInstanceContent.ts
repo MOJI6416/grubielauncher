@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import type { ILocalProject } from "@/types/ModManager";
 import type { IServerConf } from "@/types/Server";
 import type { TSettings } from "@/types/Settings";
@@ -221,11 +221,16 @@ export function useInstanceContent({
       } catch (error) {
         const message = error instanceof Error ? error.message : "";
         if (message === VERSION_INSTALL_CANCELLED) {
-          toast(translate("modManager.applyCancelled"));
+          toast.info(translate("modManager.applyCancelled"), {
+            description: translate("modManager.applyCancelledHint"),
+          });
         } else if (message === BLOCKED_SKIPPED) {
-          toast.warning(translate("modManager.applyBlockedSkipped"));
+          toast.warning(translate("modManager.applyBlockedSkipped"), {
+            description: translate("modManager.applyBlockedSkippedHint"),
+          });
         } else {
           showFailureToast(commit.failTitle, error, {
+            subject: commit.subject,
             channels: ["mods:check", "mods:syncLive", "version:save", "fs:"],
           });
         }
@@ -262,13 +267,23 @@ export function useInstanceContent({
 
       if (undo) {
         showUndoToast(commit.title, undo, {
+          subject: commit.subject,
           description: commit.description,
+          details: commit.details,
           tone: commit.tone,
         });
       } else if (commit.tone === "warning") {
-        toast.warning(commit.title, { description: commit.description });
+        toast.warning(commit.title, {
+          subject: commit.subject,
+          description: commit.description,
+          details: commit.details,
+        });
       } else {
-        toast.success(commit.title, { description: commit.description });
+        toast.success(commit.title, {
+          subject: commit.subject,
+          description: commit.description,
+          details: commit.details,
+        });
       }
 
       return true;

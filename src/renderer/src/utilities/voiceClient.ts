@@ -1,5 +1,5 @@
 import { getDefaultStore } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import type {
   ConnectionQuality,
   LocalAudioTrack,
@@ -213,7 +213,9 @@ function handleDenoiseFailure(reason: string) {
   noiseSuppressionFailed = true;
   console.error("[Voice] Noise suppression disabled:", reason);
   uiJournal.warn("voice", "noise suppression failed", { reason });
-  toast.error(i18n.t("voice.noiseSuppressionFailed"), { duration: 8000 });
+  toast.error(i18n.t("voice.noiseSuppressionFailed"), {
+    description: i18n.t("voice.noiseSuppressionFailedHint"),
+  });
   void syncVoiceProcessing();
 }
 
@@ -231,7 +233,9 @@ async function handleProcessingFailure(reason: string) {
 
   console.error("[Voice] Microphone processing disabled:", reason);
   uiJournal.warn("voice", "processing failed", { reason });
-  toast.error(i18n.t("voice.processingFailed"), { duration: 8000 });
+  toast.error(i18n.t("voice.processingFailed"), {
+    description: i18n.t("voice.processingFailedHint"),
+  });
 }
 
 async function syncVoiceProcessing() {
@@ -301,7 +305,9 @@ async function syncPtt() {
 
       if (!pttHookFailureReported) {
         pttHookFailureReported = true;
-        toast.error(i18n.t("voice.pttUnavailable"), { duration: 8000 });
+        toast.error(i18n.t("voice.pttUnavailable"), {
+          description: i18n.t("voice.pttUnavailableHint"),
+        });
       }
     } else {
       pttHookFailureReported = false;
@@ -1055,7 +1061,13 @@ async function handleDeviceChange() {
           ? "voice.inputDeviceGone"
           : "voice.outputDeviceGone",
       ),
-      { duration: 8000 },
+      {
+        description: i18n.t(
+          kind === "audioinput"
+            ? "voice.inputDeviceGoneHint"
+            : "voice.outputDeviceGoneHint",
+        ),
+      },
     );
   }
 }

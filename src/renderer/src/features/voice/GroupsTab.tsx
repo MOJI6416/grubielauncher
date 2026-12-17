@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   BellOff,
   KeyRound,
@@ -333,7 +333,7 @@ export function GroupsTab({
       if (!ok) {
         showFailureToast(t("groups.loadFailed"), undefined, {
           channels: ["backend:groupsList"],
-          fallbackDescription: t("groups.loadFailedHint"),
+          fallbackDescription: t("groups.checkConnection"),
         });
       }
     } finally {
@@ -381,7 +381,7 @@ export function GroupsTab({
     void loadGroups();
     openGroup(group._id);
     countFeature("groups.create");
-    toast.success(t("groups.created", { name: group.name }));
+    toast.success(t("groups.created"), { subject: group.name });
   };
 
   const handleJoinByCode = async () => {
@@ -405,12 +405,12 @@ export function GroupsTab({
     void loadGroups();
 
     if (memberBefore.includes(group._id)) {
-      toast.info(t("groups.alreadyJoined", { group: group.name }));
+      toast.info(t("groups.alreadyJoined"), { subject: group.name });
       openGroup(group._id);
       return;
     }
 
-    toast.success(t("groups.joined", { group: group.name }));
+    toast.success(t("groups.joined"), { subject: group.name });
   };
 
   const toggleMute = (group: IGroup) => {

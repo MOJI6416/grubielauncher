@@ -1,5 +1,5 @@
 import { getDefaultStore } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { ACCENTS, DEFAULT_ACCENT, isAccentId } from "@/shared/accents";
 import {
@@ -36,7 +36,10 @@ export async function addTheme(theme: ThemeDefinition): Promise<boolean> {
     return false;
   }
   if (!isThemeReadable(theme, currentAccent())) {
-    toast.error(i18n.t("theme.transfer.unreadable"));
+    toast.error(i18n.t("theme.transfer.unreadable"), {
+      subject: theme.name,
+      description: i18n.t("theme.transfer.unreadableHint"),
+    });
     return false;
   }
   if (!(await saveUserThemes([...themes, theme]))) {
@@ -51,7 +54,7 @@ export async function addTheme(theme: ThemeDefinition): Promise<boolean> {
       channels: ["fs:writeJSON"],
     }),
   );
-  toast.success(i18n.t("theme.transfer.imported", { name: theme.name }));
+  toast.success(i18n.t("theme.transfer.imported"), { subject: theme.name });
   return true;
 }
 
@@ -94,10 +97,15 @@ export async function exportThemeToFile(theme: ThemeDefinition): Promise<void> {
       themeManifest(theme),
       theme.backdrop?.path ?? null,
     );
-    if (result === "saved") toast.success(i18n.t("theme.transfer.exported", { name: theme.name }));
-    if (result === "failed") toast.error(i18n.t("theme.transfer.exportFailed"));
+    if (result === "saved") {
+      toast.success(i18n.t("theme.transfer.exported"), { subject: theme.name });
+    }
+    if (result === "failed") {
+      toast.error(i18n.t("theme.transfer.exportFailed"), { subject: theme.name });
+    }
   } catch (error) {
     showFailureToast(i18n.t("theme.transfer.exportFailed"), error, {
+      subject: theme.name,
       channels: ["theme:export"],
     });
   }
@@ -106,5 +114,9 @@ export async function exportThemeToFile(theme: ThemeDefinition): Promise<void> {
 export async function copyThemeCode(theme: ThemeDefinition): Promise<void> {
   countFeature("theme.export");
   if (!(await copyWithFeedback(encodeThemeCode(theme)))) return;
-  if (theme.backdrop) toast.info(i18n.t("theme.transfer.codeNoPicture"));
+  if (theme.backdrop) {
+    toast.info(i18n.t("theme.transfer.codeNoPicture"), {
+      description: i18n.t("theme.transfer.codeNoPictureHint"),
+    });
+  }
 }

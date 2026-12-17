@@ -1,7 +1,7 @@
 import { useCallback, useEffect } from "react";
 import { atom, getDefaultStore, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import type { JavaRuntimeInfo, JavaRuntimeList } from "@/shared/javaRuntime";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { countFeature } from "@renderer/features/usage/usage";
@@ -58,18 +58,25 @@ export function useJavaRuntimes() {
     if (result.ok) {
       countFeature("java.add");
       storeList(result.list);
-      toast.success(
-        t("java.added", {
-          name: [result.runtime.vendor, result.runtime.version]
-            .filter(Boolean)
-            .join(" "),
-        }),
-      );
+      toast.success(t("java.added"), {
+        subject: [result.runtime.vendor, result.runtime.version]
+          .filter(Boolean)
+          .join(" "),
+      });
       return result.runtime;
     }
 
     if (result.reason !== "cancelled") {
-      toast.error(t(`java.addFailed.${result.reason}`));
+      toast.error(t("java.addFailed.failed"), {
+        description:
+          result.reason === "failed"
+            ? undefined
+            : t(`java.addFailed.${result.reason}`),
+        details:
+          result.reason === "not_java"
+            ? t("java.addFailed.notJavaDetails")
+            : undefined,
+      });
     }
     return null;
   }, [t]);
@@ -86,7 +93,9 @@ export function useJavaRuntimes() {
         return true;
       }
 
-      toast.error(t("java.defaultFailed"));
+      toast.error(t("java.defaultFailed"), {
+        description: t("java.defaultFailedHint"),
+      });
       void loadJavaRuntimes(true);
       return false;
     },

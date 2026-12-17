@@ -67,10 +67,14 @@ export function AgentContextRail({
     const grant = parseGrantKey(key);
     revokeAlways(key);
     setGrants(listGrants());
-    showUndoToast(t("agent.rail.revoked", { name: label }), () => {
-      grantAlways(grant.name, grant.scope);
-      setGrants(listGrants());
-    });
+    showUndoToast(
+      t("agent.rail.revoked"),
+      () => {
+        grantAlways(grant.name, grant.scope);
+        setGrants(listGrants());
+      },
+      { subject: label },
+    );
   };
 
   return (

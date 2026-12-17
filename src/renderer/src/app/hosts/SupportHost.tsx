@@ -1,7 +1,6 @@
 import { Suspense, useEffect } from "react";
 import { getDefaultStore, useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import type { SupportReply } from "@/types/Journal";
 import { navigate } from "@renderer/navigation/navigate";
 import { currentRouteAtom } from "@renderer/navigation/store";
@@ -21,6 +20,11 @@ import {
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { lazyWithPreload } from "@renderer/utilities/lazyPreload";
 import { uiJournal } from "@renderer/utilities/journal";
+import { toast } from "@renderer/utilities/toast";
+import {
+  launchStallToast,
+  launchStallToastId,
+} from "@renderer/features/launch/launchStall";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 
 const api = window.api;
@@ -55,9 +59,7 @@ export function SupportHost() {
     let cancelled = false;
 
     const announce = (reply: SupportReply, live: boolean) => {
-      const title = tRef.current("supportReply.title", {
-        code: reply.code.replace(/-/g, "\u2011"),
-      });
+      const title = tRef.current("supportReply.title");
       const preview =
         reply.reply.length > REPLY_PREVIEW
           ? `${reply.reply.slice(0, REPLY_PREVIEW).trimEnd()}…`
@@ -67,8 +69,9 @@ export function SupportHost() {
         code: reply.code,
         live,
       });
-      toast(title, {
+      toast.info(title, {
         id: `support-reply-${reply.code}`,
+        subject: reply.code,
         description: preview,
         duration: 30000,
         action: {
@@ -118,29 +121,35 @@ export function SupportHost() {
   }, [token, friendSocket, setReplies, tRef]);
 
   useEffect(() => {
-    return api.events.onLaunchStalled((payload) => {
+    const offStalled = api.events.onLaunchStalled((payload) => {
       uiJournal.warn("launch", "launch stall shown to the player", {
         ...payload,
       });
-      toast.warning(
-        tRef.current("launchStall.title", { version: payload.versionName }),
-        {
-          id: `launch-stall-${payload.versionName}-${payload.instance}`,
-          description: tRef.current(
-            payload.hint === "auth"
-              ? "launchStall.auth"
-              : payload.outLines > 0
-                ? "launchStall.quiet"
-                : "launchStall.silent",
-          ),
-          duration: 30000,
-          action: {
-            label: tRef.current("launchStall.report"),
-            onClick: () => openSupportReport("stall", payload.versionName),
-          },
-        },
-      );
+      const stall = launchStallToast(payload);
+      toast.warning(tRef.current("launchStall.title"), {
+        id: launchStallToastId(payload.versionName, payload.instance),
+        subject: payload.versionName,
+        description: tRef.current(stall.descriptionKey),
+        details: stall.detailsKey ? tRef.current(stall.detailsKey) : undefined,
+        duration: 30000,
+        action: stall.report
+          ? {
+              label: tRef.current("launchStall.report"),
+              onClick: () => openSupportReport("stall", payload.versionName),
+            }
+          : undefined,
+      });
     });
+    const offResumed = api.events.onLaunchResumed((payload) => {
+      uiJournal.info("launch", "launch stall cleared: the game wrote output", {
+        ...payload,
+      });
+      toast.dismiss(launchStallToastId(payload.versionName, payload.instance));
+    });
+    return () => {
+      offStalled();
+      offResumed();
+    };
   }, [tRef]);
 
   useEffect(() => {

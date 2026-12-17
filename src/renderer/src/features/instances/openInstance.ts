@@ -1,5 +1,5 @@
 import { getDefaultStore } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { IServer } from "@/types/ServersList";
 import { ILocalAccount, IAuth } from "@/types/Account";
 import { Version } from "@renderer/classes/Version";
@@ -90,13 +90,11 @@ async function resolveDiffence(
     store.set(versionsAtom, (previous) => [...previous]);
     forgetInstanceUpdates(instanceKey(instance));
 
-    toast.warning(
-      i18n.t("versions.shareGone", { name: instance.version.name }),
-      {
-        id: `share-gone-${shareCode}`,
-        description: i18n.t("versions.shareGoneHint"),
-      },
-    );
+    toast.warning(i18n.t("versions.shareGone"), {
+      id: `share-gone-${shareCode}`,
+      subject: instance.version.name,
+      description: i18n.t("versions.shareGoneHint"),
+    });
 
     return null;
   }

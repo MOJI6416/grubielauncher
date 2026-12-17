@@ -226,10 +226,15 @@ export function MemoryControl({
         <p className="flex items-start gap-1.5 text-xs leading-snug text-warning">
           <TriangleAlert className="mt-px size-3.5 shrink-0" />
           <span>
-            {t("settings.game.freeNow", {
-              free: formatGigabytesFixed(shortfall.availableMb),
-              allocated: formatGigabytesFixed(shortfall.allocatedMb),
-            })}
+            {t(
+              shortfall.availableMb < MEMORY_MIN_MB
+                ? "settings.game.freeNowLow"
+                : "settings.game.freeNow",
+              {
+                free: formatGigabytesFixed(shortfall.availableMb),
+                allocated: formatGigabytesFixed(shortfall.allocatedMb),
+              },
+            )}
           </span>
         </p>
       ) : (

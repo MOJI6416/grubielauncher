@@ -14,7 +14,7 @@ import {
   UserX,
   X,
 } from "@/components/icons";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -200,7 +200,11 @@ export function ServerPlayersPanel({
       : snapshot.gamerules;
   }, [ruleQuery, snapshot.gamerules]);
 
-  const run = async (action: ServerAdminAction, done?: string) => {
+  const run = async (
+    action: ServerAdminAction,
+    done?: string,
+    subject?: string,
+  ) => {
     countFeature("server.players");
     setBusy(true);
     try {
@@ -211,7 +215,7 @@ export function ServerPlayersPanel({
         });
         return false;
       }
-      if (done) toast.success(done);
+      if (done) toast.success(done, { subject });
       return true;
     } finally {
       setBusy(false);
@@ -220,9 +224,13 @@ export function ServerPlayersPanel({
 
   const ban = async (name: string) => {
     if (!(await run({ type: "ban", name }))) return;
-    showUndoToast(t("serverAdmin.banned", { name }), () => {
-      void run({ type: "pardon", name });
-    });
+    showUndoToast(
+      t("serverAdmin.banned"),
+      () => {
+        void run({ type: "pardon", name });
+      },
+      { subject: name },
+    );
   };
 
   const addToAllowlist = async () => {
@@ -329,7 +337,8 @@ export function ServerPlayersPanel({
                               name: player.name,
                               message: t("serverAdmin.kickMessage"),
                             },
-                            t("serverAdmin.kicked", { name: player.name }),
+                            t("serverAdmin.kicked"),
+                            player.name,
                           )
                         }
                       >

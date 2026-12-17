@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Loader2, TriangleAlert } from "@/components/icons";
 import {
   accountAtom,
@@ -126,7 +126,7 @@ export function WebLoginPrompt() {
     countFeature("accounts.webLogin");
     const token = chosenAccount?.accessToken;
     if (!token) {
-      toast.error(t("webLogin.noAccount"));
+      toast.error(t("webLogin.noAccountTitle"));
       close();
       return;
     }

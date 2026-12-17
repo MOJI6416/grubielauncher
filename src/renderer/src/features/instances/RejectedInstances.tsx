@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Check, Folder, Loader2, TriangleAlert, X } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -90,7 +90,9 @@ function RejectedRow({
       const target = await api.path.join(paths.minecraft, "versions", folder);
       await api.shell.openPath(target);
     } catch (error) {
-      showFailureToast(t("versions.rejected.openFailed"), error);
+      showFailureToast(t("versions.rejected.openFailed"), error, {
+        subject: folder,
+      });
     }
   };
 
@@ -104,11 +106,12 @@ function RejectedRow({
     setBusy(true);
     try {
       await renameRejectedFolder(paths.minecraft, folder, name);
-      toast.success(t("versions.renamed", { name }));
+      toast.success(t("versions.renamed"), { subject: name });
       setDraft(null);
       await reloadInstanceLibrary();
     } catch (error) {
       showFailureToast(t("versions.renameError"), error, {
+        subject: folder,
         channels: ["fs:rename", "fs:writeJSON"],
       });
     } finally {

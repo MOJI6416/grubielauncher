@@ -1,5 +1,5 @@
 import { getDefaultStore } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { settingsAtom } from "@renderer/stores/atoms";
 import { patchSettings } from "@renderer/utilities/persistSettings";
@@ -35,7 +35,7 @@ export function readUiScaleShortcut(event: KeyboardEvent): UiScaleShortcut | nul
 }
 
 function announce(scale: number): void {
-  toast(i18n.t("settings.interface.uiScaleToast", { value: formatUiScale(scale) }), {
+  toast.info(i18n.t("settings.interface.uiScaleToast", { value: formatUiScale(scale) }), {
     id: TOAST_ID,
     action:
       scale === DEFAULT_UI_SCALE

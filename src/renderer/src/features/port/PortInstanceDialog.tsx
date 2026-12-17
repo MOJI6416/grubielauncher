@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   ArrowRightLeft,
   CircleAlert,
@@ -196,7 +196,7 @@ export function PortInstanceDialog({
     const portTarget = { minecraftVersion, loader };
     onClose();
 
-    const toastId = toast.loading(t("port.creating", { name: portName }));
+    const toastId = toast.progress(t("port.creating"), { subject: portName });
 
     void runPort(source, portTarget, items, {
       name: portName,
@@ -204,17 +204,27 @@ export function PortInstanceDialog({
       copyWorlds,
     })
       .then(({ instance, blocked, copyFailed }) => {
-        const notes = [
+        const blockedNote =
           blocked.length > 0
-            ? t("port.blocked", { names: blocked.join(", ") })
+            ? t("port.blocked", { count: blocked.length })
+            : undefined;
+        const copyNote = copyFailed ? t("port.copyFailed") : undefined;
+        const details = [
+          blocked.length > 0
+            ? t("port.blockedDetails", { names: blocked.join(", ") })
             : "",
-          copyFailed ? t("port.copyFailed") : "",
-        ].filter(Boolean);
+          blockedNote && copyNote ? copyNote : "",
+        ]
+          .filter(Boolean)
+          .join("\n");
 
         countFeature("manage.port");
-        toast.success(t("port.created", { name: instance.version.name }), {
+        const show = blockedNote || copyNote ? toast.warning : toast.success;
+        show(t("port.created"), {
           id: toastId,
-          description: notes.length > 0 ? notes.join(" ") : undefined,
+          subject: instance.version.name,
+          description: blockedNote ?? copyNote,
+          details: details || undefined,
         });
         navigate({ name: "instance", id: instanceKey(instance) });
       })
@@ -223,9 +233,15 @@ export function PortInstanceDialog({
         if (message === VERSION_INSTALL_CANCELLED) {
           toast.info(t("newInstance.installCancelled"), { id: toastId });
         } else if (message === INSTANCE_FOLDER_EXISTS) {
-          toast.error(t("newInstance.name.folderTaken"), { id: toastId });
+          toast.error(t("newInstance.name.folderTakenTitle"), {
+            id: toastId,
+            subject: portName,
+          });
         } else if (message === PORT_VERSION_FAILED) {
-          toast.error(t("port.versionFailed"), { id: toastId });
+          toast.error(t("port.versionFailed"), {
+            id: toastId,
+            subject: `Minecraft ${portTarget.minecraftVersion}`,
+          });
         } else {
           showFailureToast(t("versions.installError"), error, { toastId });
         }

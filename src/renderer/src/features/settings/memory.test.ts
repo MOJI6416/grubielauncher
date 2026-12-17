@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
+import { DEFAULT_SETTINGS } from "@/types/Settings";
 import {
   activePresetId,
   clampMemory,
+  defaultMemoryMb,
+  fitDefaultMemory,
   formatGigabytes,
   formatGigabytesFixed,
+  machineDefaults,
   maxMemoryMb,
   memoryAdvice,
   memoryPresets,
@@ -50,6 +54,44 @@ describe("clampMemory", () => {
   it("clamps to the floor", () => {
     expect(clampMemory(16, 16384)).toBe(1024);
     expect(clampMemory(Number.NaN, 16384)).toBe(1024);
+  });
+});
+
+describe("defaultMemoryMb", () => {
+  it("keeps 2 GB where the machine has room for it", () => {
+    expect(defaultMemoryMb(8192)).toBe(2048);
+    expect(defaultMemoryMb(0)).toBe(2048);
+  });
+
+  it("stays under the machine ceiling on a small PC", () => {
+    expect(defaultMemoryMb(2560)).toBe(1024);
+    expect(defaultMemoryMb(3584)).toBe(1536);
+  });
+});
+
+describe("fitDefaultMemory", () => {
+  it("lowers the untouched 2 GB default on a 2.5 GB PC", () => {
+    expect(fitDefaultMemory(2048, 2560)).toBe(1024);
+  });
+
+  it("keeps the default where it fits", () => {
+    expect(fitDefaultMemory(2048, 16384)).toBe(2048);
+    expect(fitDefaultMemory(2048, 0)).toBe(2048);
+  });
+
+  it("never touches a value the player picked", () => {
+    expect(fitDefaultMemory(1536, 2560)).toBe(1536);
+    expect(fitDefaultMemory(3072, 2560)).toBe(3072);
+  });
+});
+
+describe("machineDefaults", () => {
+  it("returns the shipped defaults where 2 GB fits", () => {
+    expect(machineDefaults(16384)).toBe(DEFAULT_SETTINGS);
+  });
+
+  it("only changes the memory on a small PC", () => {
+    expect(machineDefaults(2560)).toEqual({ ...DEFAULT_SETTINGS, xmx: 1024 });
   });
 });
 

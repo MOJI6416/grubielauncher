@@ -1,5 +1,5 @@
 import { atom, getDefaultStore } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import type { ForeignInstanceSummary, ForeignImportPlan, ImportPart } from "@/types/LauncherImport";
 import type { InstanceSettingsOverrides } from "@/shared/instanceSettings";
@@ -324,7 +324,9 @@ function announce(job: ImportJob | null): void {
   const done = job.items.filter((item) => item.status === "done").length;
   const failed = job.items.filter((item) => item.status === "failed").length;
   if (failed > 0) {
-    toast.warning(t("launcherImport.result.partial", { count: done, failed }));
+    toast.warning(t("launcherImport.result.partialTitle"), {
+      description: t("launcherImport.result.partial", { count: done, failed }),
+    });
   } else if (done > 0) {
     toast.success(t("launcherImport.result.done", { count: done }));
   }

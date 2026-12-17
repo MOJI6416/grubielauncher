@@ -19,7 +19,7 @@ import {
   TriangleAlert,
   Undo2,
 } from "@/components/icons";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -513,7 +513,6 @@ export function ConfigsPanel({
       if (wasChangedOnDisk) {
         toast.warning(t("configs.saved"), {
           description: t("configs.savedOverExternal"),
-          duration: 10000,
         });
         return;
       }

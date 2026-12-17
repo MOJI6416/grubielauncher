@@ -66,7 +66,12 @@ describe("reportGameExit", () => {
 
     const send = await exit(0, trace);
 
-    expect(analyzeGameCrash).toHaveBeenCalledWith(versionPath, 0, "");
+    expect(analyzeGameCrash).toHaveBeenCalledWith(
+      versionPath,
+      0,
+      "",
+      trace.tail,
+    );
     expect(send).toHaveBeenCalledWith(
       "crashAnalysis",
       "NeoForge 1.21.1",
@@ -163,7 +168,20 @@ describe("reportGameExit", () => {
         error,
       ]),
     );
-    expect(analyzeGameCrash).toHaveBeenCalledWith(versionPath, 1, error);
+    expect(analyzeGameCrash).toHaveBeenCalledWith(
+      versionPath,
+      1,
+      error,
+      `[authlib-injector] [INFO] Authentication server: https://ely.by\n${error}`,
+    );
+  });
+
+  it("keeps only the last lines of the output for the analysis", () => {
+    const lines = Array.from({ length: 100 }, (_, index) => `line ${index}`);
+    const tail = traceOf(lines).tail.split("\n");
+    expect(tail).toHaveLength(80);
+    expect(tail[0]).toBe("line 20");
+    expect(tail.at(-1)).toBe("line 99");
   });
 });
 

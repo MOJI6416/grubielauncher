@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   CircleAlert,
   Download,
@@ -87,7 +87,10 @@ function ImportCollectionView({
       }
       const items = projectsAsSetItems(collection.projects);
       if (items.length === 0) {
-        toast.warning(t("modSets.collectionEmpty"));
+        toast.warning(t("modSets.collectionEmpty"), {
+          subject: collection.name || undefined,
+          description: t("modSets.collectionEmptyHint"),
+        });
         return;
       }
       const set = await saveSetItems(
@@ -102,7 +105,8 @@ function ImportCollectionView({
       }
       countFeature("modSets.collection");
       toast.success(
-        t("modSets.collectionImported", { name: set.name, count: items.length }),
+        t("modSets.collectionImported", { count: items.length }),
+        { subject: set.name },
       );
       onImported(set.id);
     } catch (error) {
@@ -186,7 +190,7 @@ function SaveSetView({
       });
       return;
     }
-    toast.success(t("modSets.saved", { name: set.name }));
+    toast.success(t("modSets.saved"), { subject: set.name });
     onClose();
   };
 
@@ -301,11 +305,14 @@ function ApplySetView({
     }
 
     showUndoToast(
-      t("modSets.deleted", {
-        name: isFavoritesSet(removed) ? t("modSets.favorites") : removed.name,
-      }),
+      t("modSets.deleted"),
       async () => {
         if (!(await restoreModSet(removed, index))) saveFailed();
+      },
+      {
+        subject: isFavoritesSet(removed)
+          ? t("modSets.favorites")
+          : removed.name,
       },
     );
   };

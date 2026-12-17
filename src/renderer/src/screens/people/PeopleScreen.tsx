@@ -8,7 +8,7 @@ import {
 } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -191,7 +191,13 @@ export function PeopleScreen({
   const [removeTargetId, setRemoveTargetId] = useState<string | null>(null);
   const reportMsFailure = useCallback(
     (error: MsFriendsError | null) => {
-      if (error) toast.error(t(`friends.microsoft.errors.${error}`));
+      if (error) {
+        toast.error(t(`friends.microsoft.errors.${error}`), {
+          description:
+            t(`friends.microsoft.errorHints.${error}`, { defaultValue: "" }) ||
+            undefined,
+        });
+      }
       return !error;
     },
     [t],
@@ -387,7 +393,9 @@ export function PeopleScreen({
         pendingFriendRequest,
       ];
       goToSection("friends");
-      toast.warning(t("friends.requestQueued"));
+      toast.warning(t("friends.requestQueued"), {
+        description: t("friends.serverOffline"),
+      });
       return;
     }
 
@@ -461,7 +469,9 @@ export function PeopleScreen({
 
       const versionCode = entry.presence.joinVersionCode;
       if (!versionCode) {
-        toast.warning(t("friends.friendBuildNotPublished"));
+        toast.warning(t("friends.buildNotPublished"), {
+          description: t("friends.buildNotPublishedHint"),
+        });
         return;
       }
 
@@ -595,7 +605,7 @@ export function PeopleScreen({
       }
 
       void loadGroups();
-      toast.success(t("groups.joined", { group: joined.name }));
+      toast.success(t("groups.joined"), { subject: joined.name });
     },
     [account?.accessToken, t],
   );
@@ -668,7 +678,9 @@ export function PeopleScreen({
             void msFriends.act("remove", { profileId }).then(reportMsFailure),
           onSend: async (name) => {
             const ok = reportMsFailure(await msFriends.act("add", { name }));
-            if (ok) toast.success(t("friends.microsoft.sent", { name }));
+            if (ok) {
+              toast.success(t("friends.microsoft.sent"), { subject: name });
+            }
             return ok;
           },
         }

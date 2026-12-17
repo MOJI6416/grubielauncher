@@ -26,7 +26,7 @@ import {
 } from "@/components/icons";
 import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Hint } from "@renderer/components/Hint";
@@ -322,6 +322,7 @@ export function BlockedMods({
         if (!ok) {
           showFailureToast(t("blockedMods.substituteFailed"), undefined, {
             channels: ["modManager:", "service:", "file:download"],
+            subject: project.title,
             fallbackDescription: t("blockedMods.substituteFailedHint"),
           });
           return;
@@ -333,11 +334,12 @@ export function BlockedMods({
           ),
         );
         setSubstituteFor(null);
-        toast.success(
-          t("blockedMods.substituteSuccess", { title: project.title }),
-        );
+        toast.success(t("blockedMods.substituteSuccess"), {
+          subject: project.title,
+        });
       } catch (error) {
         showFailureToast(t("blockedMods.substituteFailed"), error, {
+          subject: project.title,
           fallbackDescription: t("blockedMods.substituteFailedHint"),
         });
       } finally {

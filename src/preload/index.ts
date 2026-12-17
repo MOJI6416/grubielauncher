@@ -7,6 +7,7 @@ import { IServer } from "@/types/ServersList";
 import type {
   JournalStatus,
   JournalUiEntry,
+  LaunchResumedPayload,
   LaunchStalledPayload,
   SupportReply,
   SupportReportHistoryItem,
@@ -1817,6 +1818,9 @@ export interface IElectronAPI {
     onLaunchStalled: (
       callback: (payload: LaunchStalledPayload) => void,
     ) => () => void;
+    onLaunchResumed: (
+      callback: (payload: LaunchResumedPayload) => void,
+    ) => () => void;
     onUpdateFailed: (
       callback: (payload: UpdateFailedPayload) => void,
     ) => () => void;
@@ -3419,6 +3423,14 @@ export const api: IElectronAPI = {
       };
       ipcRenderer.on("launchStalled", listener);
       return () => ipcRenderer.off("launchStalled", listener);
+    },
+
+    onLaunchResumed: (callback: (payload: LaunchResumedPayload) => void) => {
+      const listener = (_event, payload: LaunchResumedPayload) => {
+        callback(payload);
+      };
+      ipcRenderer.on("launchResumed", listener);
+      return () => ipcRenderer.off("launchResumed", listener);
     },
 
     onUpdateFailed: (callback: (payload: UpdateFailedPayload) => void) => {

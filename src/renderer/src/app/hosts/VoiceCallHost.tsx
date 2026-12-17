@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { getDefaultStore, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   INITIAL_VOICE_CALL,
   IVoiceCallPeer,
@@ -107,17 +107,19 @@ export function VoiceCallHost() {
       const nickname = current.peer?.nickname || "";
       if (current.status === "outgoing") {
         if (data.reason === "declined") {
-          toast(tRef.current("voiceCall.declined", { nickname }));
+          toast.info(tRef.current("voiceCall.declined"), { subject: nickname });
         } else if (data.reason === "timeout") {
-          toast(tRef.current("voiceCall.noAnswer", { nickname }));
+          toast.info(tRef.current("voiceCall.noAnswer"), { subject: nickname });
         } else if (data.reason === "error") {
           toast.error(tRef.current("voiceCall.error"));
         }
       } else {
         if (data.reason === "cancelled") {
-          toast(tRef.current("voiceCall.cancelledByPeer", { nickname }));
+          toast.info(tRef.current("voiceCall.cancelledByPeer"), {
+            subject: nickname,
+          });
         } else if (data.reason === "timeout") {
-          toast(tRef.current("voiceCall.missed", { nickname }));
+          toast.info(tRef.current("voiceCall.missed"), { subject: nickname });
         } else if (data.reason === "error") {
           toast.error(tRef.current("voiceCall.error"));
         }
@@ -129,7 +131,9 @@ export function VoiceCallHost() {
       setVoiceCall(INITIAL_VOICE_CALL);
 
       if (data?.code === "busy") {
-        toast.error(tRef.current("voiceCall.busy"));
+        toast.error(tRef.current("voiceCall.busy"), {
+          description: tRef.current("voiceCall.busyHint"),
+        });
       } else if (data?.code === "recipient_offline") {
         toast.error(tRef.current("voiceCall.offline"));
       } else if (data?.code === "too_soon") {
@@ -137,11 +141,11 @@ export function VoiceCallHost() {
       } else if (data?.code === "rate_limited") {
         toast.warning(tRef.current("voiceCall.rateLimited"));
       } else {
-        showErrorToast(
-          tRef.current("voiceCall.error"),
-          tRef.current("errors.serverCode", { code: data?.code || "unknown" }),
-          tRef.current("common.copy"),
-        );
+        showErrorToast(tRef.current("voiceCall.error"), {
+          details: tRef.current("errors.serverCode", {
+            code: data?.code || "unknown",
+          }),
+        });
       }
     };
 

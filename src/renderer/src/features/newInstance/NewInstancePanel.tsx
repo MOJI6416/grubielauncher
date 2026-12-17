@@ -9,7 +9,7 @@ import {
 } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   HardDriveDownload,
   Loader2,
@@ -458,7 +458,7 @@ export function NewInstancePanel({
 
         if (resolution.versionMissing) toast.error(t("versions.notFound"));
         if (resolution.catalogFailed) {
-          showFailureToast(t("versions.listLoadError"), undefined, {
+          showFailureToast(t("versions.listLoadFailed"), undefined, {
             channels: ["versions:getList"],
           });
         }
@@ -735,7 +735,9 @@ export function NewInstancePanel({
           gameVersions.length > 0 &&
           !state.versions.some((item) => gameVersions.includes(item.id))
         ) {
-          toast.warning(t("newInstance.server.versionMissing"));
+          toast.warning(t("newInstance.server.versionMissing"), {
+            description: t("newInstance.server.versionMissingHint"),
+          });
         }
         return;
       }
@@ -834,7 +836,11 @@ export function NewInstancePanel({
     });
 
     if (entry) dispatch({ type: "selectVersion", version: entry });
-    else toast.warning(t("newInstance.server.versionMissing"));
+    else {
+      toast.warning(t("newInstance.server.versionMissing"), {
+        description: t("newInstance.server.versionMissingHint"),
+      });
+    }
   }, [probe.probe, state.versions, t]);
 
   const contentSummary = useMemo(
@@ -1024,10 +1030,13 @@ export function NewInstancePanel({
 
         if (extraFilesFailed) {
           toast.warning(t("newInstance.extraFilesFailed"), {
+            subject: instance.version.name,
             description: t("newInstance.extraFilesFailedHint"),
           });
         } else {
-          toast.success(t("versions.added"));
+          toast.success(t("versions.added"), {
+            subject: instance.version.name,
+          });
         }
 
         successCallback?.();
@@ -1044,9 +1053,11 @@ export function NewInstancePanel({
         if (message === VERSION_INSTALL_CANCELLED) {
           toast.info(t("newInstance.installCancelled"));
         } else if (message === INSTANCE_FOLDER_EXISTS) {
-          toast.error(t("newInstance.name.folderTaken"));
+          toast.error(t("newInstance.name.folderTakenTitle"), {
+            subject: state.name.trim(),
+          });
         } else if (message === INSTANCE_CONTENT_FAILED) {
-          showFailureToast(t("newInstance.contentFailed"), undefined, {
+          showFailureToast(t("newInstance.contentFailedTitle"), undefined, {
             channels: ["fs:copy", "fs:ensure", "fs:writeFile", "servers:write"],
             fallbackDescription: t("newInstance.contentFailedHint"),
           });

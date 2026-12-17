@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useAtomValue } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { settingsAtom } from "@renderer/stores/atoms";
 import { goBack } from "@renderer/navigation/navigate";
@@ -51,7 +51,7 @@ function offerBigMode(): void {
     return;
   }
   if (isBigModeOpen()) return;
-  toast(i18n.t("gamepad.connected"), {
+  toast.info(i18n.t("gamepad.connected"), {
     id: "gamepad-connected",
     description: i18n.t("gamepad.connectedDescription"),
     action: {

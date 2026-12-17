@@ -162,11 +162,18 @@ export interface SupportBundle {
   crashDumps?: Array<{ name: string; size: number; modifiedAt: string }>;
 }
 
+export type LaunchStallHint = "auth" | "memory" | "dependencies";
+
 export interface LaunchStalledPayload {
   versionName: string;
   instance: number;
   afterMs: number;
   alive: boolean;
   outLines: number;
-  hint?: "auth";
+  hint?: LaunchStallHint;
+}
+
+export interface LaunchResumedPayload {
+  versionName: string;
+  instance: number;
 }

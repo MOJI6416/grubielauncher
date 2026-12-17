@@ -120,6 +120,41 @@ describe("LaunchWatch", () => {
     });
   });
 
+  it("reports the first output after a stall once", () => {
+    const { span, calls } = fakeSpan();
+    let now = 0;
+    const onStall = vi.fn();
+    const onResume = vi.fn();
+    const watch = new LaunchWatch({
+      span,
+      isAlive: () => true,
+      onStall,
+      onResume,
+      now: () => now,
+      tickMs: 0,
+    });
+
+    watch.spawned(1);
+    watch.line("out", "Loading");
+    expect(onResume).not.toHaveBeenCalled();
+
+    now = 170_000;
+    watch.check();
+    expect(onStall).toHaveBeenCalledTimes(1);
+
+    now = 175_000;
+    watch.line("out", "Setting user: DANIK");
+    watch.line("out", "Backend library: LWJGL");
+    expect(onResume).toHaveBeenCalledTimes(1);
+    expect(calls).toContainEqual(
+      expect.objectContaining({
+        kind: "step",
+        name: "output after the stall",
+        data: expect.objectContaining({ afterMs: 175_000, quietMs: 175_000 }),
+      }),
+    );
+  });
+
   it("fails the span with the tail when the game exits before it is ready", () => {
     const { span, calls } = fakeSpan();
     const watch = new LaunchWatch({
@@ -160,6 +195,44 @@ describe("launchStallHint", () => {
           "[authlib-injector] [INFO] Version: 1.2.8",
           "[authlib-injector] [INFO] Authentication server: https://grubielauncher.com",
         ]),
+      ),
+    ).toBe("auth");
+  });
+
+  it("points at FoxLoader downloads when its last line is a loaded library", () => {
+    expect(
+      launchStallHint(
+        stall(13, [
+          "[authlib-injector] [INFO] Version: 1.2.8",
+          "[16:45:16] [STDOUT ] Loaded io.github.llamalad7:mixinextras-common:0.5.5 -> C:\\Users\\Rjufhl\\AppData\\Roaming\\.grubielauncher\\minecraft\\libraries\\io\\github\\llamalad7\\mixinextras-common\\0.5.5\\mixinextras-common-0.5.5.jar",
+        ]),
+        { memoryShort: true },
+      ),
+    ).toBe("dependencies");
+  });
+
+  it("does not take other Loaded lines for a FoxLoader download", () => {
+    expect(
+      launchStallHint(stall(40, ["[main/INFO]: Loaded 312 recipes"])),
+    ).toBeUndefined();
+  });
+
+  it("blames memory when less was free than the game got at launch", () => {
+    expect(
+      launchStallHint(stall(0, []), { memoryShort: true }),
+    ).toBe("memory");
+    expect(
+      launchStallHint(stall(25, ["[Render thread/INFO]: Reloading ResourceManager"]), {
+        memoryShort: true,
+      }),
+    ).toBe("memory");
+  });
+
+  it("keeps the sign-in hint ahead of memory", () => {
+    expect(
+      launchStallHint(
+        stall(0, ["[authlib-injector] [INFO] Fetching metadata"]),
+        { memoryShort: true },
       ),
     ).toBe("auth");
   });

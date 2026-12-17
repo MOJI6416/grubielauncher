@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { INews, ISponsoredNewsAd } from "@/types/News";
 import type { ILauncherReleaseNote } from "@/types/LauncherRelease";
@@ -195,7 +195,7 @@ export function useNewsFeed() {
         setLoadMoreFailed(true);
         showFailureToast(t("news.loadFailed"), undefined, {
           channels: ["backend:getLauncherReleases"],
-          fallbackDescription: t("news.loadFailedSource"),
+          fallbackDescription: t("news.loadFailedHint"),
         });
         return;
       }
@@ -219,7 +219,7 @@ export function useNewsFeed() {
       setLoadMoreFailed(true);
       showFailureToast(t("news.loadFailed"), error, {
         channels: ["backend:getLauncherReleases"],
-        fallbackDescription: t("news.loadFailedSource"),
+        fallbackDescription: t("news.loadFailedHint"),
       });
     } finally {
       if (reqIdRef.current === reqId) {
@@ -252,7 +252,7 @@ export function useNewsFeed() {
         setLoadMoreFailed(true);
         showFailureToast(t("news.loadFailed"), undefined, {
           channels: ["backend:getNewsPage"],
-          fallbackDescription: t("news.loadFailedSource"),
+          fallbackDescription: t("news.loadFailedHint"),
         });
         return;
       }
@@ -272,7 +272,7 @@ export function useNewsFeed() {
       setLoadMoreFailed(true);
       showFailureToast(t("news.loadFailed"), error, {
         channels: ["backend:getNewsPage"],
-        fallbackDescription: t("news.loadFailedSource"),
+        fallbackDescription: t("news.loadFailedHint"),
       });
     } finally {
       if (reqIdRef.current === reqId) {
@@ -337,7 +337,7 @@ export function useNewsFeed() {
       );
       setSponsoredAd((current) => (current?.id === ad.id ? null : current));
 
-      toast(t("app.adHidden"), {
+      toast.success(t("app.adHidden"), {
         action: {
           label: t("app.restoreAd"),
           onClick: () => {

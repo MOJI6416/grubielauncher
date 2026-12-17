@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { uploadChatImage } from "@renderer/utilities/chatUpload";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { uploadFailure } from "./uploadFailure";
@@ -48,7 +48,7 @@ export function useChatImageUpload({
 
         if (error instanceof Error && error.message === "upload_timeout") {
           toast.warning(t("friends.chatImageUploadError"), {
-            description: t("friends.operationErrors.timeout"),
+            description: t("friends.toastErrors.timeout"),
           });
           return false;
         }

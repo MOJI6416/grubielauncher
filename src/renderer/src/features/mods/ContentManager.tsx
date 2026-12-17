@@ -10,7 +10,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { FilePlus2 } from "@/components/icons";
 import {
   DependencyType,
@@ -345,13 +345,13 @@ export function ContentManager({
   const [pendingRemoved, setPendingRemoved] = useState<ILocalProject[]>([]);
 
   const doneTitle = useCallback(
-    (action: DoneAction, items: ILocalProject[]) =>
-      t(`modManager.done.${action}`, {
-        items:
-          items.length === 1
-            ? displayTitle(items[0].title)
-            : t(`modManager.count.${countKey(items)}`, { count: items.length }),
-      }),
+    (action: DoneAction, items: ILocalProject[]) => ({
+      title: t(`modManager.done.${action}`),
+      subject:
+        items.length === 1
+          ? displayTitle(items[0].title)
+          : t(`modManager.count.${countKey(items)}`, { count: items.length }),
+    }),
     [t],
   );
 
@@ -402,6 +402,18 @@ export function ContentManager({
           ? t("modManager.runningLocked")
           : undefined,
     [isBisecting, isLocked, t],
+  );
+  const warnLocked = useCallback(
+    (type: ProjectType) => {
+      if (isBisecting && type === ProjectType.MOD) {
+        toast.warning(t("bisect.lockedTitle"), {
+          description: t("bisect.lockedHint"),
+        });
+      } else {
+        toast.warning(t("modManager.runningLocked"));
+      }
+    },
+    [isBisecting, t],
   );
 
   const visibleProviders = useMemo(
@@ -1440,7 +1452,7 @@ export function ContentManager({
             if (plan.rootMissingVersion) {
               showFailureToast(t("modManager.notFoundMod"), undefined, {
                 channels: ["modManager:", "service:"],
-                fallbackDescription: t("modManager.notFoundModHint"),
+                fallbackDescription: t("modManager.notFoundModReason"),
               });
             } else {
               toast.warning(t("modManager.alreadyInstalled"));
@@ -1479,11 +1491,12 @@ export function ContentManager({
         ].filter(Boolean);
 
         void commitMods(next, {
-          title: doneTitle(
+          ...doneTitle(
             isUpdate ? "updated" : "installed",
             added.slice(0, 1),
           ),
-          description: notes.length > 0 ? notes.join("\n") : undefined,
+          description: notes[0],
+          details: notes.slice(1).join("\n") || undefined,
           tone:
             skippedDepsRef.current ||
             unresolvedDepsRef.current ||
@@ -1509,7 +1522,7 @@ export function ContentManager({
       } catch (error) {
         showFailureToast(t("modManager.notFoundMod"), error, {
           channels: ["modManager:", "service:"],
-          fallbackDescription: t("modManager.notFoundModHint"),
+          fallbackDescription: t("modManager.notFoundModReason"),
         });
       } finally {
         setBusyKey(null);
@@ -1569,7 +1582,7 @@ export function ContentManager({
       void commitMods(
         mods.filter((item) => !keys.has(entryKey(item.provider, item.id))),
         {
-          title: doneTitle("removed", plan.remove),
+          ...doneTitle("removed", plan.remove),
           description:
             dependents.length > 0
               ? t("modManager.deletedBreaksDependents", {
@@ -1745,7 +1758,7 @@ export function ContentManager({
       void commitMods(
         mods.filter((item) => !keys.has(entryKey(item.provider, item.id))),
         {
-          title: doneTitle("removed", removed),
+          ...doneTitle("removed", removed),
           failTitle: t("modManager.failed.remove"),
         },
       );
@@ -1795,7 +1808,7 @@ export function ContentManager({
       }
 
       if (updates.size === 0) {
-        toast.warning(t("modManager.noAvailableUpdates"));
+        toast.info(t("modManager.noAvailableUpdates"));
         return;
       }
 
@@ -1805,7 +1818,7 @@ export function ContentManager({
         setLibraryFacets((prev) => prev.filter((facet) => facet !== "update"));
       }
       void commitMods(result.mods, {
-        title: doneTitle(
+        ...doneTitle(
           "updated",
           result.mods.filter((item) =>
             updates.has(entryKey(item.provider, item.id)),
@@ -1975,7 +1988,7 @@ export function ContentManager({
             };
           }),
           {
-            title: doneTitle(
+            ...doneTitle(
               enabled ? "enabled" : "disabled",
               toggled.filter((mod) =>
                 requestedKeys.has(entryKey(mod.provider, mod.id)),
@@ -2033,7 +2046,7 @@ export function ContentManager({
       if (!entry.installed) return;
       forgetRemoved(entry.installed);
       void commitMods([...mods, entry.installed], {
-        title: doneTitle("restored", [entry.installed]),
+        ...doneTitle("restored", [entry.installed]),
         failTitle: t("modManager.failed.install"),
         restoreFromTrash: true,
       });
@@ -2052,7 +2065,7 @@ export function ContentManager({
       },
     ) => {
       if (lockedHint) {
-        toast.warning(lockedHint);
+        warnLocked(projectType);
         return;
       }
 
@@ -2119,17 +2132,12 @@ export function ContentManager({
       const kept = collected.filter((item) => !elsewhere.includes(item));
 
       if (elsewhere.length > 0) {
-        toast(
-          t("modManager.worldsTabFiles"),
-          onOpenWorlds
-            ? {
-                action: {
-                  label: t("modManager.openWorlds"),
-                  onClick: onOpenWorlds,
-                },
-              }
+        toast.info(t("modManager.worldsTabFiles"), {
+          description: t("modManager.worldsTabFilesHint"),
+          action: onOpenWorlds
+            ? { label: t("modManager.openWorlds"), onClick: onOpenWorlds }
             : undefined,
-        );
+        });
       }
 
       if (kept.length === 0) {
@@ -2140,7 +2148,7 @@ export function ContentManager({
       setImporting(kept);
       setIsImportOpen(true);
     },
-    [lockedHint, mods, onOpenWorlds, projectType, t],
+    [lockedHint, mods, onOpenWorlds, projectType, t, warnLocked],
   );
 
   const canUseTrash =
@@ -2270,7 +2278,9 @@ export function ContentManager({
               channels: ["service:modrinth", "service:curseforge"],
             });
           } else {
-            toast.info(t("modManager.identifyNone"));
+            toast.info(t("modManager.identifyNone"), {
+              description: t("modManager.identifyNoneHint"),
+            });
           }
           return;
         }
@@ -2420,7 +2430,9 @@ export function ContentManager({
       const cleared = results.filter(Boolean).length;
 
       if (cleared < files.length) {
-        toast.warning(t("modManager.trashClearFailed"));
+        toast.warning(t("modManager.trashClearFailed"), {
+          description: t("modManager.trashClearFailedHint"),
+        });
       } else {
         toast.success(t("modManager.trashCleared", { count: cleared }));
       }
@@ -2460,7 +2472,9 @@ export function ContentManager({
   const dropFiles = useCallback(
     async (files: File[]) => {
       if (!canEdit) {
-        toast.warning(t("modManager.dropReadOnly"));
+        toast.warning(t("modManager.dropReadOnlyTitle"), {
+          description: t("modManager.dropReadOnlyHint"),
+        });
         return;
       }
 
@@ -2757,7 +2771,9 @@ export function ContentManager({
       if (!link) return false;
       countFeature("mods.catalogLink");
       if (!isOnline) {
-        toast.warning(t("modManager.linkOffline"));
+        toast.warning(t("modManager.linkOffline"), {
+          description: t("errors.cause.offline"),
+        });
         return true;
       }
 
@@ -2767,6 +2783,7 @@ export function ContentManager({
       if (!project) {
         showFailureToast(t("modManager.linkNotFound"), undefined, {
           channels: ["modManager:resolveLink"],
+          fallbackDescription: t("modManager.linkNotFoundHint"),
         });
         return true;
       }
@@ -2780,7 +2797,7 @@ export function ContentManager({
       }
 
       if (WORLDS_TAB_TYPES.has(project.projectType)) {
-        toast(
+        toast.info(
           t("modManager.worldsTabLink", {
             type: t(`modManager.projectTypes.${project.projectType}`),
           }),
@@ -2797,17 +2814,17 @@ export function ContentManager({
       }
 
       const target = project.provider as Scope;
-      const lockedLink = lockedHintFor(project.projectType);
-      if (lockedLink && project.projectType === ProjectType.MOD) {
-        toast.warning(lockedLink);
+      if (
+        lockedHintFor(project.projectType) &&
+        project.projectType === ProjectType.MOD
+      ) {
+        warnLocked(project.projectType);
         return true;
       }
       if (!canBrowse || !typesForScope(target).includes(project.projectType)) {
-        toast.warning(
-          t("modManager.linkWrongType", {
-            type: t(`modManager.projectTypes.${project.projectType}`),
-          }),
-        );
+        toast.warning(t("modManager.linkWrongType"), {
+          subject: t(`modManager.projectTypes.${project.projectType}`),
+        });
         return true;
       }
 
@@ -2836,6 +2853,7 @@ export function ContentManager({
       scope,
       t,
       typesForScope,
+      warnLocked,
     ],
   );
 
@@ -2868,6 +2886,7 @@ export function ContentManager({
     async (
       change: Parameters<typeof updateGroups>[0],
       message?: string,
+      subject?: string,
     ) => {
       if (!(await updateGroups(change))) {
         showFailureToast(t("modGroups.saveFailed"), undefined, {
@@ -2875,7 +2894,7 @@ export function ContentManager({
         });
         return false;
       }
-      if (message) toast.success(message);
+      if (message) toast.success(message, { subject });
       return true;
     },
     [t, updateGroups],
@@ -2893,7 +2912,7 @@ export function ContentManager({
 
       if (!(await saveGroups((file) => removeGroup(file, id)))) return;
 
-      showUndoToast(t("modGroups.deleted", { name }), () =>
+      showUndoToast(t("modGroups.deleted"), () =>
         void saveGroups((file) => {
           if (file.groups.some((item) => item.id === id)) return file;
           const groups = [...file.groups];
@@ -2904,6 +2923,7 @@ export function ContentManager({
           }
           return { ...file, groups, members: restored };
         }),
+        { subject: name, description: t("modGroups.deletedHint") },
       );
     },
     [modGroups.groups, saveGroups, t],
@@ -2924,7 +2944,8 @@ export function ContentManager({
             entries.map((entry) => entry.key),
             groupId,
           ),
-        t("modGroups.moved", { name, count: entries.length }),
+        t("modGroups.moved", { count: entries.length }),
+        name,
       );
       setSelection(new Set());
     },
@@ -3159,7 +3180,8 @@ export function ContentManager({
     const { keys } = groupDialog;
     void saveGroups(
       (file) => assignToGroup(addGroup(file, name, id), keys, id),
-      t("modGroups.moved", { name, count: keys.length }),
+      t("modGroups.moved", { count: keys.length }),
+      name,
     );
     setSelection(new Set());
   };
@@ -3191,6 +3213,7 @@ export function ContentManager({
       if (!project) {
         showFailureToast(t("modManager.shaderLoader.notFoundSource"), undefined, {
           channels: ["modManager:resolveLink"],
+          fallbackDescription: t("modManager.shaderLoader.notFoundSourceHint"),
         });
         return;
       }
@@ -3255,7 +3278,7 @@ export function ContentManager({
       ];
 
       void commitMods([...latestModsRef.current, ...added], {
-        title: doneTitle(mode === "restore" ? "restored" : "added", added),
+        ...doneTitle(mode === "restore" ? "restored" : "added", added),
         description:
           elsewhere.length > 0
             ? t("modManager.addedElsewhere", { types: elsewhere.join(", ") })
@@ -3576,7 +3599,11 @@ export function ContentManager({
             event.preventDefault();
             if (href) {
               void openPastedLink(href).then((handled) => {
-                if (!handled) toast.warning(t("modManager.linkUnsupported"));
+                if (!handled) {
+                  toast.warning(t("modManager.linkUnsupported"), {
+                    description: t("modManager.linkUnsupportedHint"),
+                  });
+                }
               });
             }
             return;

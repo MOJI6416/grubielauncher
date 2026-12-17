@@ -1,9 +1,9 @@
 import { ReactNode, useCallback, useEffect, useState } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
 import { cn } from "@/lib/utils";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
-import { agentBlockReason, blockReasonKey } from "@renderer/navigation/access";
+import { agentBlockReason } from "@renderer/navigation/access";
 import { accountAtom, settingsAtom } from "@renderer/stores/atoms";
 import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
@@ -63,7 +63,13 @@ export function Shell({
           getDefaultStore().get(accountAtom)?.type,
         );
         if (blocked) {
-          toast.info(i18n.t(blockReasonKey(blocked)));
+          toast.info(i18n.t("agent.blocked.toastTitle"), {
+            description: i18n.t(
+              blocked === "noAccount"
+                ? "agent.blocked.noAccountHint"
+                : "agent.blocked.offlineAccountHint",
+            ),
+          });
           return;
         }
 

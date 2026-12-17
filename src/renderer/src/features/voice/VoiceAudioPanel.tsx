@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 import type { TSettings } from "@/types/Settings";
 import { settingsAtom } from "@renderer/stores/atoms";
 import { patchSettings } from "@renderer/utilities/persistSettings";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { showFailureToast } from "@renderer/utilities/failures";
 import {
   DeviceSelect,
@@ -89,7 +89,6 @@ export function VoiceAudioPanel() {
       if (result?.reason === "permission") {
         toast.error(t("voice.pttPermission"), {
           description: t("voice.pttPermissionHint"),
-          duration: 15000,
           action: {
             label: t("voice.micOpenSettings"),
             onClick: () => void api.os.openPrivacySettings("accessibility"),
@@ -100,7 +99,7 @@ export function VoiceAudioPanel() {
       if (result?.reason === "unavailable") {
         toast.error(t("voice.pttUnavailable"), {
           description: t("settings.voicePttCaptureUnavailable"),
-          duration: 8000,
+          details: t("settings.voicePttCaptureUnavailableDetails"),
         });
         return;
       }

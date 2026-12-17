@@ -1,17 +1,13 @@
 import { type ReactNode, Suspense, useEffect, useState } from "react";
 import { useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { currentRouteAtom } from "@renderer/navigation/store";
 import { screenKey } from "@renderer/navigation/routes";
 import { isMorphing } from "@renderer/utilities/viewTransition";
 import { cn } from "@/lib/utils";
 import { navigate } from "@renderer/navigation/navigate";
-import {
-  isRouteAllowed,
-  routeBlockReason,
-  routeBlockedKey,
-} from "@renderer/navigation/access";
+import { isRouteAllowed, routeBlockReason } from "@renderer/navigation/access";
 import {
   accountAtom,
   selectedVersionAtom,
@@ -99,7 +95,11 @@ function RouteScreen({
     if (!blocked) return;
 
     navigate({ name: "home" }, { force: true, replace: true });
-    toast.info(t(routeBlockedKey(blocked)));
+    toast.info(
+      blocked === "noAccount"
+        ? t("app.routeBlocked.noAccountTitle")
+        : t("app.routeBlocked.offlineAccountTitle"),
+    );
   }, [route, account, t]);
 
   useEffect(() => {

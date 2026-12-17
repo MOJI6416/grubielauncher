@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { getDefaultStore, useAtomValue } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { friendSocketAtom, versionsAtom } from "@renderer/stores/atoms";
 import { navigate } from "@renderer/navigation/navigate";
 import { instanceKey } from "@renderer/features/instances/selectors";
@@ -65,13 +65,16 @@ export function ModpackInfectedHost() {
         );
       const name = notice.name || instance?.version.name || "";
       playSound("error");
-      toast.error(tRef.current("modpackScan.unlisted", { name }), {
+      toast.error(tRef.current("modpackScan.unlisted"), {
         id: `modpack-infected-${notice.modpackId}`,
+        subject: name || undefined,
         description: tRef.current("modpackScan.unlistedHint", {
-          files: notice.files.map((item) => item.file).join(", "),
           count: notice.files.length,
         }),
-        duration: 60000,
+        details: tRef.current("modpackScan.unlistedDetails", {
+          files: notice.files.map((item) => item.file).join(", "),
+        }),
+        duration: Infinity,
         ...(instance
           ? {
               action: {

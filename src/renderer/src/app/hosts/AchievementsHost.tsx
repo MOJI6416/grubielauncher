@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Trophy } from "@/components/icons";
 import type { CompanionSession } from "@/shared/companion";
 import {
@@ -122,8 +122,9 @@ export function AchievementsHost() {
       for (const def of defs) {
         const name = tRef.current(`achievements.items.${def.id}.name`);
         const title = tRef.current("achievements.unlockedToast", { name });
-        toast.success(title, {
+        toast.success(tRef.current("achievements.unlockedTitle"), {
           id: `achievement:${def.id}`,
+          subject: name,
           icon: <Trophy className="size-4 text-info" />,
         });
         if (!session) continue;

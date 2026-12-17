@@ -44,6 +44,7 @@ import {
 } from "@renderer/features/settings/search";
 import { useSettingsWriter } from "@renderer/features/settings/useSettingsWriter";
 import { useSystemFacts } from "@renderer/features/settings/useSystemFacts";
+import { machineDefaults } from "@renderer/features/settings/memory";
 import { GameSection } from "@renderer/features/settings/GameSection";
 import { DownloadsSection } from "@renderer/features/settings/DownloadsSection";
 import { AppearanceSection } from "@renderer/features/settings/AppearanceSection";
@@ -122,11 +123,15 @@ export function SettingsScreen({
     [t],
   );
 
-  const changedIds = useMemo(() => changedEntryIds(settings), [settings]);
+  const defaults = useMemo(() => machineDefaults(totalMemoryMb), [totalMemoryMb]);
+  const changedIds = useMemo(
+    () => changedEntryIds(settings, defaults),
+    [settings, defaults],
+  );
   const changedSet = useMemo(() => new Set(changedIds), [changedIds]);
   const changedCounts = useMemo(
-    () => changedCountBySection(settings),
-    [settings],
+    () => changedCountBySection(settings, defaults),
+    [settings, defaults],
   );
 
   const result = useMemo(
@@ -228,11 +233,11 @@ export function SettingsScreen({
     !isFiltering || matchedIds.has(id);
   const isChanged = (id: SettingsEntryId) => changedSet.has(id);
   const reset = (id: SettingsEntryId) => {
-    void commit(defaultsPatch(settings, [id]));
+    void commit(defaultsPatch(settings, [id], defaults));
   };
 
   const resetAll = () => {
-    const patch = defaultsPatch(settings, changedIds);
+    const patch = defaultsPatch(settings, changedIds, defaults);
     const previous = Object.fromEntries(
       Object.keys(patch).map((key) => [key, settings[key as keyof typeof settings]]),
     ) as Partial<typeof settings>;

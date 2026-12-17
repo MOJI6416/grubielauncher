@@ -405,25 +405,28 @@ export function InstanceLibrary({
     const snapshot = removed as RemovedGroup | null;
     if (!snapshot) return;
 
-    showUndoToast(t("versions.groups.removed", { name }), () =>
-      updateInstancesFile((file) => {
-        if (file.groups.some((group) => group.id === snapshot.group.id)) {
-          return file;
-        }
+    showUndoToast(
+      t("versions.groups.removed"),
+      () =>
+        updateInstancesFile((file) => {
+          if (file.groups.some((group) => group.id === snapshot.group.id)) {
+            return file;
+          }
 
-        const claimed = new Set(file.groups.flatMap((group) => group.keys));
-        const groups = [...file.groups];
-        groups.splice(Math.min(snapshot.index, groups.length), 0, {
-          ...snapshot.group,
-          keys: snapshot.group.keys.filter((key) => !claimed.has(key)),
-        });
-        const next = { ...file, groups };
+          const claimed = new Set(file.groups.flatMap((group) => group.keys));
+          const groups = [...file.groups];
+          groups.splice(Math.min(snapshot.index, groups.length), 0, {
+            ...snapshot.group,
+            keys: snapshot.group.keys.filter((key) => !claimed.has(key)),
+          });
+          const next = { ...file, groups };
 
-        return snapshot.ungroupedCollapsed !==
-          (next.ungroupedCollapsed === true)
-          ? toggleUngrouped(next)
-          : next;
-      }),
+          return snapshot.ungroupedCollapsed !==
+            (next.ungroupedCollapsed === true)
+            ? toggleUngrouped(next)
+            : next;
+        }),
+      { subject: name },
     );
   };
 

@@ -1,5 +1,5 @@
 import { getDefaultStore } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import {
   back,
@@ -14,13 +14,18 @@ import {
 } from "./history";
 import { accountAtom } from "@renderer/stores/atoms";
 import { isNavigationBlocked } from "./guards";
-import { routeBlockReason, routeBlockedKey } from "./access";
+import { routeBlockReason, type RouteBlockReason } from "./access";
 import {
   currentRouteAtom,
   historyAtom,
   pendingNavigationAtom,
 } from "./store";
 import { Route, isSameRoute } from "./routes";
+
+const BLOCKED_TITLE_KEYS: Record<RouteBlockReason, string> = {
+  noAccount: "app.routeBlocked.noAccountTitle",
+  offlineAccount: "app.routeBlocked.offlineAccountTitle",
+};
 
 export interface NavigateOptions {
   force?: boolean;
@@ -53,7 +58,7 @@ export function navigate(route: Route, options: NavigateOptions = {}): boolean {
 
   const blocked = blockReasonFor(route);
   if (blocked) {
-    toast.info(i18n.t(routeBlockedKey(blocked)), {
+    toast.info(i18n.t(BLOCKED_TITLE_KEYS[blocked]), {
       id: `route-blocked-${blocked}`,
     });
     return false;

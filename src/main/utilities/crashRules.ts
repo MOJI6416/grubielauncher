@@ -306,6 +306,30 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
     },
   },
   {
+    // FoxLoader (ReIndev) downloads its own libraries and the game on the
+    // first start; a dropped or stalled transfer ends the launch with this
+    // (GRB-YCRF-0VPP). Files already downloaded are kept, so another start
+    // carries on from where it stopped.
+    id: "loader_download_failed",
+    priority: 96,
+    allPatterns: [
+      "RuntimeException: Cannot download [\\w.\\-]+:[\\w.\\-]+:\\S+",
+      "Caused by: (?:java\\.net\\.(?:SocketTimeoutException|UnknownHostException|ConnectException|SocketException|NoRouteToHostException)|javax\\.net\\.ssl\\.SSL\\w*Exception)",
+    ],
+    flags: "",
+    messages: {
+      en: "FoxLoader could not download its files on the first start: the connection dropped. Start the game again, the files already downloaded are kept. If it fails again, check your internet connection or turn on a VPN for the first start.",
+      ru: "FoxLoader не смог скачать свои файлы при первом запуске: оборвалось соединение. Запустите игру ещё раз, уже скачанные файлы сохраняются. Если снова не выйдет, проверьте интернет или включите VPN на время первого запуска.",
+      uk: "FoxLoader не зміг завантажити свої файли під час першого запуску: обірвалося з’єднання. Запустіть гру ще раз, уже завантажені файли зберігаються. Якщо знову не вийде, перевірте інтернет або ввімкніть VPN на час першого запуску.",
+      de: "FoxLoader konnte beim ersten Start seine Dateien nicht herunterladen: Die Verbindung brach ab. Starten Sie das Spiel erneut, bereits heruntergeladene Dateien bleiben erhalten. Klappt es wieder nicht, prüfen Sie die Internetverbindung oder schalten Sie für den ersten Start ein VPN ein.",
+      es: "FoxLoader no pudo descargar sus archivos en el primer inicio: se cortó la conexión. Vuelva a iniciar el juego, los archivos ya descargados se conservan. Si vuelve a fallar, compruebe la conexión a internet o active una VPN para el primer inicio.",
+      fr: "FoxLoader n’a pas pu télécharger ses fichiers au premier lancement : la connexion a été coupée. Relancez le jeu, les fichiers déjà téléchargés sont conservés. Si cela échoue encore, vérifiez la connexion Internet ou activez un VPN pour le premier lancement.",
+      pl: "FoxLoader nie mógł pobrać swoich plików przy pierwszym uruchomieniu: połączenie zostało przerwane. Uruchom grę ponownie, pobrane już pliki zostają. Jeśli znów się nie uda, sprawdź połączenie z internetem albo włącz VPN na czas pierwszego uruchomienia.",
+      pt: "O FoxLoader não conseguiu baixar seus arquivos na primeira inicialização: a conexão caiu. Inicie o jogo novamente, os arquivos já baixados são mantidos. Se falhar de novo, verifique a conexão com a internet ou ative uma VPN para a primeira inicialização.",
+      tr: "FoxLoader ilk açılışta kendi dosyalarını indiremedi: bağlantı koptu. Oyunu yeniden başlatın, indirilmiş dosyalar korunur. Yine olmazsa internet bağlantınızı kontrol edin veya ilk açılış için VPN'i açın.",
+    },
+  },
+  {
     id: "auth_server_unreachable",
     priority: 97,
     pattern: "\\[authlib-injector\\] \\[ERROR\\] Failed to fetch metadata",

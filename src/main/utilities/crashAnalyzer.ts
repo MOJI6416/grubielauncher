@@ -236,6 +236,7 @@ export async function analyzeGameCrash(
   versionPath: string,
   exitCode?: number,
   launchOutput?: string,
+  outputTail?: string,
 ): Promise<CrashAnalysisPayload | null> {
   const reportPath = await findRecentCrashReport(versionPath);
 
@@ -247,6 +248,15 @@ export async function analyzeGameCrash(
   if (!text) {
     text = await readCrashSource(path.join(versionPath, "logs", "latest.log"));
   }
+  // FoxLoader (ReIndev) keeps its log next to the game folder, not in logs/.
+  if (!text) {
+    text = await readCrashSource(path.join(versionPath, "latest.log"));
+  }
+  // Nothing on disk (old versions, or a loader that died before writing its
+  // log): the end of what the game printed is all there is to read
+  // (GRB-YCRF-0VPP showed «could not recognise the cause» over a plain
+  // "Cannot download … Read timed out").
+  if (!text && outputTail) text = outputTail;
 
   if (text) text = await readableCrashText(versionPath, text);
   if (launchOutput) text = text ? `${text}\n${launchOutput}` : launchOutput;

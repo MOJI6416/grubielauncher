@@ -72,7 +72,9 @@ describe("showFailureToast", () => {
       fallbackDescription: "Rename the build",
     });
 
-    expect(shown[0]?.[1]).toBe("Rename the build");
+    expect((shown[0]?.[1] as { description?: string })?.description).toBe(
+      "Rename the build",
+    );
     expect(consumeRecentFailure({ channels: ["fs:"] })?.code).toBe(
       "DISK-MISSING",
     );
@@ -94,7 +96,7 @@ describe("showFailureToast", () => {
     });
 
     expect(info).toBeNull();
-    expect(shown[0]?.[1]).toBe("Try again");
+    expect((shown[0]?.[1] as { description?: string })?.description).toBe("Try again");
     expect(consumeRecentFailure({})).toBeNull();
     expect(consumeRecentFailure({ channels: ["fs:"] })?.code).toBe(
       "DISK-DENIED",
@@ -110,7 +112,8 @@ describe("showFailureToast", () => {
       { description: "Missing: java-utils.jar" },
     );
 
-    expect(shown[0]?.[1]).toBe("Missing: java-utils.jar");
-    expect(String(shown[0]?.[4])).toContain("java-utils.jar");
+    const options = shown[0]?.[1] as { description?: string; technical?: string };
+    expect(options.description).toBe("Missing: java-utils.jar");
+    expect(String(options.technical)).toContain("java-utils.jar");
   });
 });

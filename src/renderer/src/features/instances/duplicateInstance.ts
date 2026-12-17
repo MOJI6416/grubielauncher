@@ -1,6 +1,6 @@
 import { getDefaultStore } from "jotai";
-import { toast } from "sonner";
 import i18n from "@renderer/i18n";
+import { toast } from "@renderer/utilities/toast";
 import { Version } from "@renderer/classes/Version";
 import { accountAtom, versionsAtom } from "@renderer/stores/atoms";
 import { claimUnownedInstances } from "@renderer/utilities/version";
@@ -40,15 +40,16 @@ export async function duplicateInstance(source: Version): Promise<void> {
 
   if (!targetName) {
     showFailureToast(t("versions.duplicateError"), null, {
+      subject: sourceName,
       fallbackDescription: t("versions.duplicateErrorHint"),
     });
     return;
   }
 
   isDuplicating = true;
-  const toastId = toast.loading(
-    t("versions.duplicating", { name: sourceName }),
-  );
+  const toastId = toast.progress(t("versions.duplicating"), {
+    subject: sourceName,
+  });
 
   try {
     const conf = await api.version.duplicate(sourceName, targetName);
@@ -61,6 +62,7 @@ export async function duplicateInstance(source: Version): Promise<void> {
       ) {
         showFailureToast(t("versions.duplicateError"), null, {
           toastId,
+          subject: sourceName,
           fallbackDescription: t("versions.duplicateErrorHint"),
         });
       }
@@ -74,14 +76,18 @@ export async function duplicateInstance(source: Version): Promise<void> {
     store.set(versionsAtom, [...store.get(versionsAtom), instance]);
 
     countFeature("manage.duplicate");
-    toast.success(t("versions.duplicated", { name: conf.name }), {
+    toast.success(t("versions.duplicated"), {
       id: toastId,
-      description: t("versions.duplicatedHint"),
+      subject: conf.name,
+      details: t("versions.duplicatedHint"),
     });
 
     navigate({ name: "instance", id: instanceKey(instance) });
   } catch (error) {
-    showFailureToast(t("versions.duplicateError"), error, { toastId });
+    showFailureToast(t("versions.duplicateError"), error, {
+      toastId,
+      subject: sourceName,
+    });
   } finally {
     isDuplicating = false;
   }

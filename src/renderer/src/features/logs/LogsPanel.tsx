@@ -394,6 +394,7 @@ export function LogsPanel({
       await api.game.closeGame(liveConsole.versionName, liveConsole.instance);
     } catch (error) {
       showFailureToast(t("logs.stopFailed"), error, {
+        subject: liveConsole.versionName,
         channels: ["game:closeGame"],
       });
     }

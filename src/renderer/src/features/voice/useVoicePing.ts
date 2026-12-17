@@ -1,18 +1,39 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import type { Socket } from "socket.io-client";
 import { countFeature } from "@renderer/features/usage/usage";
 
 const PING_TIMEOUT_MS = 15000;
 
+export function operationErrorReason(
+  t: (key: string) => string,
+  code: string | undefined,
+): string | undefined {
+  if (!code || code === "unknown") return undefined;
+  const key = `friends.toastErrors.${code}`;
+  const message = t(key);
+  return message === key ? undefined : message;
+}
+
+export function inviteErrorReason(
+  t: (key: string) => string,
+  code: string | undefined,
+): string | undefined {
+  if (code === "offline" || code === "timeout") {
+    return t(`friends.toastErrors.${code}`);
+  }
+  if (!code || code === "unknown") return undefined;
+  const key = `friends.inviteErrors.${code}`;
+  const message = t(key);
+  return message === key ? undefined : message;
+}
+
 export function operationErrorMessage(
   t: (key: string) => string,
   code: string | undefined,
 ): string {
-  const key = `friends.operationErrors.${code || "unknown"}`;
-  const message = t(key);
-  return message === key ? t("friends.operationErrors.unknown") : message;
+  return operationErrorReason(t, code) ?? t("friends.toastErrors.unknown");
 }
 
 export function useVoicePing(socket: Socket | null | undefined) {
@@ -65,14 +86,18 @@ export function useVoicePing(socket: Socket | null | undefined) {
       if (!recipientId) return;
 
       settle(recipientId);
-      toast.warning(operationErrorMessage(t, error.code));
+      toast.warning(t("groups.voicePingFailed"), {
+        description: operationErrorReason(t, error.code),
+      });
     };
 
     const onDisconnect = () => {
       const waiting = [...timersRef.current.keys()];
       if (waiting.length === 0) return;
       for (const recipientId of waiting) settle(recipientId);
-      toast.warning(t("friends.operationErrors.offline"));
+      toast.warning(t("groups.voicePingFailed"), {
+        description: t("friends.toastErrors.offline"),
+      });
     };
 
     socket.on("groupVoicePingResult", onResult);
@@ -91,7 +116,9 @@ export function useVoicePing(socket: Socket | null | undefined) {
       if (!socket || !recipientId || !groupId) return;
       countFeature("groups.ping");
       if (!socket.connected) {
-        toast.warning(t("friends.operationErrors.offline"));
+        toast.warning(t("groups.voicePingFailed"), {
+          description: t("friends.toastErrors.offline"),
+        });
         return;
       }
       if (timersRef.current.has(recipientId)) return;
@@ -102,7 +129,9 @@ export function useVoicePing(socket: Socket | null | undefined) {
         recipientId,
         window.setTimeout(() => {
           settle(recipientId);
-          toast.warning(t("friends.operationErrors.timeout"));
+          toast.warning(t("groups.voicePingFailed"), {
+            description: t("friends.toastErrors.timeout"),
+          });
         }, PING_TIMEOUT_MS),
       );
     },

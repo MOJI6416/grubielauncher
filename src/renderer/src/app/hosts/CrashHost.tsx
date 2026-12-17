@@ -1,7 +1,6 @@
 import { Suspense, useEffect } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import {
   aiCrashKey,
   aiCrashOpenKeyAtom,
@@ -12,6 +11,7 @@ import { recordError } from "@renderer/utilities/errorToast";
 import { lazyWithPreload } from "@renderer/utilities/lazyPreload";
 import { playSound } from "@renderer/utilities/sounds";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
+import { splitFirstSentence, toast } from "@renderer/utilities/toast";
 import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
@@ -46,8 +46,8 @@ export function CrashHost() {
           .filter(Boolean)
           .join("\n");
 
-        const title = tRef.current("crash.title", { version: versionName });
-        recordError(title, details);
+        const title = tRef.current("crash.title");
+        recordError(`${title}: ${versionName}`, details);
 
         setCrashAnalyses((prev) => ({
           ...prev,
@@ -57,10 +57,19 @@ export function CrashHost() {
           },
         }));
 
+        const { head, tail } = splitFirstSentence(message);
         playSound("error");
         toast.error(title, {
-          description: details,
-          duration: 15000,
+          subject: versionName,
+          description: head,
+          details: [
+            tail,
+            analysis.culprits.length > 0
+              ? `${tRef.current("crash.culprits")}: ${analysis.culprits.join(", ")}`
+              : "",
+          ]
+            .filter(Boolean)
+            .join("\n"),
           ...(analysis.reportPath
             ? {
                 action: {
@@ -76,9 +85,7 @@ export function CrashHost() {
     );
 
     const unsubscribeUnresolved = api.events.onCrashUnresolved((payload) => {
-      const title = tRef.current("crash.title", {
-        version: payload.versionName,
-      });
+      const title = tRef.current("crash.title");
       const details = tRef.current("aiCrash.unresolvedDetails");
       const key = aiCrashKey(payload.versionName, payload.instance);
 
@@ -87,10 +94,11 @@ export function CrashHost() {
         [key]: { crash: payload, analysis: null, time: Date.now() },
       }));
 
-      recordError(title, details, key);
+      recordError(`${title}: ${payload.versionName}`, details, key);
 
       playSound("error");
       toast.error(title, {
+        subject: payload.versionName,
         description: details,
         duration: 30000,
         action: {

@@ -9,8 +9,8 @@ vi.mock("@renderer/i18n", () => ({
   default: { t: (key: string) => key },
 }));
 
-vi.mock("sonner", () => ({
-  toast: { loading: () => "toast", success: () => undefined },
+vi.mock("@renderer/utilities/toast", () => ({
+  toast: { progress: () => "toast", success: () => undefined },
 }));
 
 vi.mock("@renderer/utilities/failures", () => ({

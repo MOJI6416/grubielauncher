@@ -3,7 +3,9 @@ import type { ModrinthDownloadReason } from "@/shared/modrinthDownloadMeta";
 
 export interface ContentCommit {
   title: string;
+  subject?: string;
   description?: string;
+  details?: string;
   tone?: "success" | "warning";
   failTitle: string;
   sync?: boolean;

@@ -32,7 +32,7 @@ import { settingsAtom } from "@renderer/stores/atoms";
 import { toFileUrl } from "@renderer/utilities/exportVersion";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { DatapackOption } from "./useWorldsData";
 import { splitDatapacks } from "./worldFacts";
 import { removeWithUndo } from "@renderer/utilities/removeWithUndo";
@@ -166,7 +166,7 @@ export function WorldDatapacksTab({
         target: api.path.join(world.path, "datapacks", filename),
         parkDir: api.path.join(world.path, "..", ".."),
         title: t("worlds.datapackRemoved"),
-        description: titleOf(filename) ?? filename,
+        subject: titleOf(filename) ?? filename,
         failTitle: t("worlds.datapackRemoveError"),
         onRemoved: () =>
           onChange(
@@ -202,17 +202,21 @@ export function WorldDatapacksTab({
         onChange([...latestDatapacks.current, outcome.name]);
         setInstalledIds((previous) => new Set([...previous, project.id]));
         toast.success(t("worlds.datapackAdded"), {
-          description: displayTitle(project.title),
+          subject: displayTitle(project.title),
         });
       } else if (outcome.status === "already") {
         setInstalledIds((previous) => new Set([...previous, project.id]));
-        toast(t("worldCatalog.alreadyInWorld"));
+        toast.info(t("worldCatalog.alreadyInWorld"), {
+          subject: displayTitle(project.title),
+        });
       } else if (outcome.status === "noVersion") {
-        toast.warning(
-          t("worldCatalog.noVersion", { version: version.version.version.id }),
-        );
+        toast.warning(t("worldCatalog.noVersion"), {
+          subject: version.version.version.id,
+        });
       } else if (outcome.status === "blocked") {
         toast.warning(t("worldCatalog.blocked"), {
+          subject: displayTitle(project.title),
+          description: t("worldCatalog.blockedHint"),
           action: {
             label: t("worldCatalog.openPage"),
             onClick: () =>

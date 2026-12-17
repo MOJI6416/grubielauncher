@@ -51,6 +51,7 @@ export async function removeWithUndo({
   target,
   parkDir,
   title,
+  subject,
   description,
   failTitle,
   failDescription,
@@ -60,6 +61,7 @@ export async function removeWithUndo({
   target: string;
   parkDir: string;
   title: string;
+  subject?: string;
   description?: string;
   failTitle: string;
   failDescription?: string;
@@ -70,6 +72,7 @@ export async function removeWithUndo({
   const fail = (error?: unknown) =>
     showFailureToast(failTitle, error, {
       channels: ["fs:rename", "fs:ensure", "shell:trashItem"],
+      subject,
       fallbackDescription: failDescription,
     });
 
@@ -117,7 +120,7 @@ export async function removeWithUndo({
 
       onRestored();
     },
-    { description },
+    { subject, description },
   );
 
   return true;

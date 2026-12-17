@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { splitFirstSentence, toast } from "@renderer/utilities/toast";
 import { Loader2, Send, Trash2 } from "@/components/icons";
 import type { IModpackAnnouncement, IModpackChannel } from "@/types/Backend";
 import { Button } from "@/components/ui/button";
@@ -239,7 +239,9 @@ export function PackChannelDialog({
       }
       if (!result.ok && result.code !== "http_404") {
         showFailureToast(t("packAuthor.errors.removeFailed"), undefined, {
-          fallbackDescription: t(channelErrorKey(result.code)),
+          fallbackDescription: splitFirstSentence(
+            t(channelErrorKey(result.code)),
+          ).head,
         });
         return;
       }

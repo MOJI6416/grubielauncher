@@ -11,7 +11,7 @@
     "save": "Сохранить",
     "copied": "Скопировано в буфер обмена",
     "copyFailed": "Не удалось скопировать в буфер обмена",
-    "copyFailedHint": "Буфер обмена занят или текст слишком велик: повторите или скопируйте из файла.",
+    "copyFailedHint": "Буфер обмена занят или текст слишком велик",
     "openFolder": "Расположение",
     "edit": "Изменить",
     "reversible": "Это действие можно отменить",
@@ -50,18 +50,18 @@
   },
   "accounts": {
     "added": "Аккаунт добавлен",
-    "deleted": "Аккаунт удален",
+    "deleted": "Аккаунт удалён",
     "addAccount": "Добавить аккаунт",
     "accounts": "Аккаунты",
     "microsoft": "Microsoft",
     "elyby": "Ely.by",
     "nickname": "Никнейм",
     "sessionExpired": "Сессия аккаунта истекла",
-    "sessionExpiredHint": "Войдите в аккаунт заново.",
+    "sessionExpiredHint": "Войдите в аккаунт заново",
     "staleSession": {
-      "providerDown": "Серверы входа {{provider}} не отвечают",
+      "providerDown": "Серверы входа не отвечают",
       "serviceDown": "Не удалось связаться с сервером входа",
-      "hint": "Игра запущена, но серверы с проверкой аккаунта могут не пустить, пока вход не заработает."
+      "hint": "Игра запущена, но серверы могут не пустить"
     },
     "oauthTimeLeft": "Осталось времени на вход: {{time}}",
     "discord": "Discord",
@@ -83,7 +83,7 @@
     "signInAgain": "Войти снова",
     "sessionRenewed": "Сессия продлена",
     "sessionRenewFailed": "Не удалось продлить сессию",
-    "saveFailedHint": "Проверьте свободное место на диске и повторите.",
+    "saveFailedHint": "Проверьте свободное место на диске",
     "addFailed": "Аккаунт не добавлен",
     "removeFailed": "Аккаунт не удалён",
     "switchFailed": "Не удалось переключить аккаунт",
@@ -207,8 +207,8 @@
       "offlineServersWarning": "На серверах со входом через /login прогресс привязан к нику — там вы начнёте заново.",
       "restartGame": "Игра уже запущена — новый ник заработает после её перезапуска.",
       "save": "Сменить ник",
-      "changed": "Ник изменён на {{nickname}}",
-      "resetDone": "Ник снова {{nickname}}",
+      "changed": "Ник изменён",
+      "resetDone": "Ник возвращён",
       "saveFailed": "Не удалось сохранить аккаунт",
       "status": {
         "checking": "Проверяем…",
@@ -231,9 +231,13 @@
         "launcher_only": "Ник меняется только из лаунчера — войдите в аккаунт заново и повторите.",
         "rate_limited": "Слишком много попыток — подождите немного.",
         "failed": "Не удалось сменить ник — попробуйте ещё раз.",
-        "providerTaken": "Ник из {{provider}} сейчас занят другим игроком — выберите другой."
+        "providerTaken": "Ник из {{provider}} сейчас занят другим игроком"
       },
-      "resetQuestion": "Вернуть ник из {{provider}}?"
+      "resetQuestion": "Вернуть ник из {{provider}}?",
+      "restartGameHint": "Перезапустите игру, чтобы ник сменился",
+      "resetFailed": "Не удалось вернуть ник",
+      "signInAgain": "Войдите в аккаунт заново",
+      "tooManyAttempts": "Слишком много попыток, подождите"
     },
     "littleskin": "LittleSkin",
     "littleskinForm": {
@@ -290,12 +294,12 @@
     "removeLoss": "Лаунчер забудет этот вход — чтобы вернуть аккаунт, войдите в него снова."
   },
   "serverManager": {
-    "logoEdited": "Логотип изменен",
+    "logoEdited": "Логотип изменён",
     "logoEditError": "Не удалось сохранить логотип",
-    "deleted": "Сервер удален",
+    "deleted": "Сервер удалён",
     "configNotFound": "Конфигурационный файл сервера не найден",
-    "deleteError": "Ошибка удаления сервера",
-    "deleteErrorHint": "Папку сервера не удалось удалить. Остановите сервер и повторите.",
+    "deleteError": "Не удалось удалить сервер",
+    "deleteErrorHint": "Остановите сервер и удалите снова",
     "start": "Запустить сервер",
     "stop": "Остановить сервер",
     "stateStopped": "Выключен",
@@ -303,18 +307,18 @@
     "stateRunning": "В сети",
     "stateStopping": "Останавливается",
     "runError": "Не удалось управлять сервером",
-    "runErrorJavaUnavailable": "Не нашлась Java для сервера. Проверьте соединение и переустановите файлы сервера.",
-    "runErrorNotManaged": "Этот сервер запущен вне лаунчера. Закройте его процесс Java в диспетчере задач.",
+    "runErrorJavaUnavailable": "Java не найдена, переустановите файлы сервера",
+    "runErrorNotManaged": "Сервер запущен вне лаунчера, закройте его в диспетчере задач",
     "syncFailed": "Не удалось скопировать файлы на сервер",
     "syncAfterRestart": "Применится после перезапуска сервера",
-    "runErrorMissing": "Скрипт запуска сервера не найден. Переустановите сервер.",
-    "runErrorNotRunning": "Сервер не запущен.",
-    "runErrorUnreadable": "Лаунчер не может прочитать скрипт запуска сервера. Переустановите файлы сервера.",
-    "runErrorAlreadyRunning": "Этот сервер уже запущен.",
-    "runErrorStartFailed": "Сервер не запустился. Переустановите файлы сервера и попробуйте снова.",
-    "runErrorStopFailed": "Лаунчер не смог остановить сервер.",
-    "commandErrorFailed": "Лаунчер не смог отправить команду серверу.",
-    "commandErrorEmpty": "Команда пустая.",
+    "runErrorMissing": "Файл запуска не найден, переустановите файлы сервера",
+    "runErrorNotRunning": "Сервер не запущен",
+    "runErrorUnreadable": "Файл запуска не читается, переустановите файлы сервера",
+    "runErrorAlreadyRunning": "Сервер уже запущен",
+    "runErrorStartFailed": "Сервер не запустился, переустановите его файлы",
+    "runErrorStopFailed": "Лаунчер не смог остановить сервер",
+    "commandErrorFailed": "Перезапустите сервер и отправьте команду снова",
+    "commandErrorEmpty": "Команда пустая",
     "repairTitle": "Сервер не запускается",
     "repairHint": "Java, ядро и скрипты запуска скачаются заново. Мир, настройки и моды останутся.",
     "repair": "Переустановить файлы сервера",
@@ -344,8 +348,8 @@
     "forceStopHint": "Завершить процесс сервера. Мир может остаться несохранённым.",
     "foreignTitle": "Сервер запущен не этим лаунчером",
     "foreignHint": "Мир сервера держит другой процесс Java. Закройте его в диспетчере задач и проверьте снова.",
-    "savePartial": "Не сохранено: {{parts}}",
-    "savePartialHint": "Остальное записано. Закройте программы, которые держат папку сервера, и примените снова.",
+    "savePartial": "Не удалось сохранить",
+    "savePartialHint": "Закройте программы, которые держат папку сервера",
     "partProperties": "свойства сервера",
     "partRecord": "запись о сервере",
     "settingsUnreadable": "Не удалось прочитать server.properties",
@@ -353,7 +357,7 @@
     "closeHint": "Мир сохранится, игроки отключатся.",
     "closeStopAndQuit": "Остановить и закрыть",
     "applyAfterRestart": "применится после перезапуска сервера",
-    "runErrorChosenJava": "Java, выбранная для сервера, недоступна — выберите другую в настройках сервера.",
+    "runErrorChosenJava": "Выбранная Java недоступна, смените её в настройках",
     "viewLabel": "Раздел сервера",
     "closeQuestion": "Остановить сервер и закрыть лаунчер?",
     "addressFriends": "Для друзей",
@@ -362,7 +366,9 @@
     "friendsOpen": "Открыт: управление в «Играть вместе»",
     "friendsStarting": "Открываем…",
     "friendsError": "Не удалось открыть сервер друзьям",
-    "friendsBusy": "Сейчас открыт другой мир. Закройте его в «Играть вместе», чтобы открыть сервер."
+    "friendsBusy": "Сейчас открыт другой мир",
+    "friendsBusyHint": "Закройте его в «Играть вместе», чтобы открыть сервер",
+    "savePartialDetails": "Остальные настройки записаны. Закройте эти программы и примените снова."
   },
   "serverSettings": {
     "description": "Описание",
@@ -412,12 +418,13 @@
     "approve": "Разрешить",
     "decline": "Отклонить",
     "noAccount": "Нет активного аккаунта для входа.",
-    "approved": "Вход на сайте выполнен.",
-    "failed": "Не удалось войти на сайте.",
-    "failedHint": "Сервер Grubie не подтвердил вход: попробуйте ещё раз.",
-    "declineFailed": "Не удалось отклонить вход.",
-    "declineFailedHint": "Закройте страницу входа на сайте: запрос там может остаться активным.",
-    "selectAccount": "Аккаунт для входа"
+    "approved": "Вход на сайте выполнен",
+    "failed": "Не удалось войти на сайте",
+    "failedHint": "Сервер Grubie не подтвердил вход",
+    "declineFailed": "Не удалось отклонить вход",
+    "declineFailedHint": "Закройте страницу входа на сайте",
+    "selectAccount": "Аккаунт для входа",
+    "noAccountTitle": "Нет аккаунта для входа"
   },
   "donor": {
     "badge": "Донатер"
@@ -458,7 +465,9 @@
     "reopen": "Открыть ссылку снова",
     "timeLeft": "Осталось времени",
     "linkNotConfirmed": "Доступ не подтверждён — откройте ссылку снова или начните заново.",
-    "needsAccount": "Чтобы управлять подключениями, войдите в аккаунт Grubie Launcher."
+    "needsAccount": "Чтобы управлять подключениями, войдите в аккаунт Grubie Launcher.",
+    "linkNotConfirmedToast": "Доступ не подтвердили в браузере",
+    "linkTimeoutToast": "Подключение не подтвердили вовремя"
   },
   "friends": {
     "you": "Вы",
@@ -475,12 +484,12 @@
     "join": "Присоединиться",
     "notificationEnabled": "Уведомления включены",
     "notificationDisabled": "Уведомления выключены",
-    "muteSaveError": "Не удалось сохранить настройку уведомлений",
+    "muteSaveError": "Не удалось сохранить уведомления",
     "enableNotifications": "Включить уведомления",
     "disableNotifications": "Выключить уведомления",
     "noFriends": "Нет друзей",
     "requestSent": "Запрос отправлен",
-    "requestQueued": "Нет связи с сервером Grubie — отправим запрос, как только соединение вернётся",
+    "requestQueued": "Запрос будет отправлен позже",
     "noRequests": "Нет запросов",
     "friendId": "Код друга",
     "send": "Отправить",
@@ -489,7 +498,7 @@
     "friendCode": "Ваш код",
     "friendCodeUnavailable": "Код друга пока недоступен.",
     "friendCodeReset": "Код друга сброшен",
-    "friendCodeSaveError": "Не удалось обновить настройки кода друга.",
+    "friendCodeSaveError": "Не удалось обновить код друга",
     "resetFriendCode": "Сбросить код",
     "resetFriendCodeConfirm": "Старый код перестанет работать — новым друзьям понадобится новый.",
     "friendRequestsEnabledTitle": "Разрешить запросы в друзья",
@@ -560,10 +569,9 @@
     "chatReply": "Ответить",
     "invite": "Пригласить",
     "inviteSent": "Приглашение отправлено",
-    "inviteNotifiedTelegram": "Друга нет в лаунчере — мы написали ему в Telegram.",
+    "inviteNotifiedTelegram": "Приглашение отправлено в Telegram",
     "openSharePanel": "Открыть доступ",
-    "friendBuildNotPublished": "Сборка друга не опубликована, поэтому лаунчер не сможет подготовить такие же файлы игры.",
-    "friendNoJoinTarget": "Друг сейчас в игре, но не на сервере и не открыл мир для друзей.",
+    "friendNoJoinTarget": "Некуда подключиться",
     "gameInviteTitle": "Приглашение в игру",
     "gameInviteJoin": "Присоединиться",
     "gameInviteServerBody": "{{nickname}} приглашает вас в сборку {{version}} на сервер {{address}}.",
@@ -594,35 +602,44 @@
       "shareStartingDescription": "Дождитесь статуса «Доступ открыт», затем отправьте приглашение ещё раз."
     },
     "inviteErrors": {
-      "invalid_recipient": "Выберите друга онлайн, чтобы пригласить его.",
-      "invalid_target": "Лаунчер не понял, куда пригласить друга.",
-      "not_in_game": "Сначала запустите опубликованную сборку.",
-      "unpublished_version": "Сначала опубликуйте эту сборку.",
-      "user_not_found": "Пользователь не найден.",
-      "not_friend": "Приглашать можно только друзей.",
-      "recipient_offline": "Приглашать можно только друзей онлайн.",
-      "not_joinable": "Сначала зайдите на сервер или откройте мир для друзей.",
-      "rate_limited": "Слишком много приглашений подряд — немного подождите.",
-      "unknown": "Не удалось отправить приглашение."
+      "invalid_recipient": "Выберите друга, который сейчас в сети",
+      "invalid_target": "Лаунчер не понял, куда пригласить друга",
+      "not_in_game": "Сначала запустите опубликованную сборку",
+      "unpublished_version": "Сначала опубликуйте эту сборку",
+      "user_not_found": "Пользователь не найден",
+      "not_friend": "Приглашать можно только друзей",
+      "recipient_offline": "Друг сейчас не в сети",
+      "not_joinable": "Сначала зайдите на сервер или откройте мир",
+      "rate_limited": "Слишком много приглашений, подождите немного",
+      "unknown": "Не удалось отправить приглашение"
     },
-    "worldOpened": "{{nickname}} открыл мир — можно присоединиться!",
+    "worldOpened": "Друг открыл мир",
     "joinFlow": {
       "playAction": "Играть",
-      "connecting": "Подключаемся к миру {{nickname}}…",
-      "installFirst": "Сначала установим сборку друга — после установки подключение продолжится автоматически",
+      "connecting": "Подключаемся к миру друга…",
+      "installFirst": "Сначала установите сборку друга",
       "syncing": "Обновляем сборку до версии хоста…",
-      "blockedMods": "Часть модов нужно скачать вручную — потом подключение продолжится само.",
-      "blockedCancelled": "Подключение отменено — моды, которые нужны сборке друга, не скачаны.",
-      "launching": "Запускаем игру — вы автоматически попадёте в мир {{nickname}}",
-      "addedToServers": "Мир добавлен первым в список серверов — зайдите в «Сетевая игра» и выберите его",
+      "blockedMods": "Часть модов нужно скачать вручную",
+      "blockedCancelled": "Подключение отменено",
+      "launching": "Запускаем игру",
+      "addedToServers": "Мир добавлен в список серверов",
       "serverEntryName": "Мир {{nickname}}",
-      "serverEntryFailed": "Мир друга не добавлен в список серверов — подключитесь вручную по адресу {{address}}",
-      "ownServersLost": "Ваши серверы этой сборки не восстановились — в списке только серверы друга.",
+      "serverEntryFailed": "Мир не добавлен в список серверов",
+      "ownServersLost": "Ваши серверы не восстановлены",
       "openFriends": "Друзья",
-      "alreadyRunning": "Игра уже запущена — мир добавлен первым в список серверов, откройте «Сетевая игра»",
-      "failed": "Не удалось подключиться к миру друга"
+      "alreadyRunning": "Игра уже запущена",
+      "failed": "Не удалось подключиться к миру друга",
+      "notPublished": "Сборка друга не опубликована",
+      "notPublishedHint": "Попросите друга опубликовать сборку",
+      "packNotFound": "Сборка друга не найдена",
+      "continuesHint": "Потом подключение продолжится само",
+      "blockedCancelledHint": "Моды для сборки друга не скачаны",
+      "launchingHint": "Вы сразу попадёте в мир друга",
+      "openMultiplayerHint": "Откройте «Сетевая игра»: мир первый в списке",
+      "serverEntryFailedHint": "Подключитесь по этому адресу вручную",
+      "ownServersLostHint": "В списке остались только серверы друга"
     },
-    "deepLinkNoAccount": "Войдите в аккаунт, чтобы отправить запрос в друзья",
+    "deepLinkNoAccount": "Запрос в друзья не отправлен",
     "cancelRequest": "Отменить запрос",
     "sharedWorld": "Общий мир",
     "chatImageBlocked": "Изображение размещено вне лаунчера и не показывается",
@@ -651,7 +668,7 @@
     "chatEmpty": "Переписки ещё нет",
     "chatEmptyHint": "Напишите первым: {{nickname}} получит уведомление.",
     "chatHistoryStart": "Начало переписки",
-    "chatQuoteMissing": "Это сообщение ещё не загружено — прокрутите переписку выше",
+    "chatQuoteMissing": "Сообщение ещё не загружено",
     "chatQuoteGone": "Этого сообщения больше нет в переписке",
     "chatUnreadDivider": "Новые сообщения",
     "chatSending": "Отправляется",
@@ -669,8 +686,8 @@
     "acceptRequest": "Принять запрос",
     "declineRequest": "Отклонить запрос",
     "chatSticker": "Стикер",
-    "chatImageTooLarge": "Пропущены изображения больше 16 МБ: {{count}}",
-    "chatImagesLimit": "За раз можно прикрепить не больше {{count}} изображений",
+    "chatImageTooLarge": "Пропущено изображений: {{count}}",
+    "chatImagesLimit": "Не больше {{count}} изображений за раз",
     "chatReactionMore": "{{names}} и ещё {{count}}",
     "chatCopyText": "Копировать текст",
     "chatOpenImage": "Открыть изображение",
@@ -714,16 +731,21 @@
       "incoming": "Заявки Microsoft",
       "addHint": "Друг увидит заявку в Minecraft 26.2 и новее или в своём лаунчере.",
       "namePlaceholder": "Ник в Minecraft",
-      "sent": "Заявка для {{name}} отправлена",
+      "sent": "Заявка отправлена",
       "errors": {
-        "not_microsoft": "Друзья Microsoft доступны только с аккаунтом Microsoft",
-        "expired": "Вход Microsoft устарел — войдите в аккаунт заново",
-        "forbidden": "Microsoft не разрешает друзей этому аккаунту — проверьте настройки приватности Xbox",
-        "rate_limited": "Microsoft просит подождать — повторите через минуту",
-        "unavailable": "Сервис друзей Microsoft не отвечает — повторите позже",
+        "not_microsoft": "Нужен аккаунт Microsoft",
+        "expired": "Вход Microsoft устарел",
+        "forbidden": "Microsoft не разрешает друзей",
+        "rate_limited": "Microsoft просит подождать",
+        "unavailable": "Друзья Microsoft не отвечают",
         "unknown_profile": "Такого игрока Minecraft нет",
         "cannot_add_self": "Себя добавить нельзя",
         "invalid": "Microsoft не принял заявку"
+      },
+      "errorHints": {
+        "expired": "Войдите в аккаунт заново",
+        "forbidden": "Проверьте настройки приватности Xbox",
+        "rate_limited": "Повторите через минуту"
       }
     },
     "here": {
@@ -765,7 +787,39 @@
       "download": "Скачается сборка «{{name}}»",
       "worldOf": "Мир {{nickname}}",
       "theirBuild": "Сборка друга"
-    }
+    },
+    "toastErrors": {
+      "invalid_user": "Проверьте код друга",
+      "already_friends": "Этот игрок уже в друзьях",
+      "request_exists": "Запрос уже отправлен",
+      "request_not_found": "Запрос больше не актуален",
+      "not_allowed": "Нет прав на это действие",
+      "friend_requests_disabled": "Игрок не принимает запросы в друзья",
+      "invalid_message": "Сообщение пустое или некорректное",
+      "message_not_found": "Этого сообщения больше нет",
+      "user_not_found": "Пользователь не найден",
+      "not_friend": "Сначала добавьте игрока в друзья",
+      "not_member": "Вы больше не в этой группе",
+      "offline": "Нет связи с сервером Grubie",
+      "timeout": "Сервер Grubie не ответил",
+      "rate_limited": "Слишком часто, подождите немного",
+      "unknown": "Не удалось выполнить действие",
+      "not_in_voice": "Вы не в голосовой комнате группы",
+      "recipient_not_member": "Этого игрока больше нет в группе",
+      "invalid_recipient": "Не удалось определить получателя",
+      "server_error": "Сбой на сервере Grubie",
+      "voice_unavailable": "Голосовой сервер недоступен",
+      "voice_disabled": "Голосовая связь сейчас отключена"
+    },
+    "inviteNotifiedTelegramHint": "Друга нет в лаунчере",
+    "friendNoJoinTargetHint": "Друг в игре, но не на сервере и не открыл мир",
+    "deepLinkNoAccountHint": "Войдите в аккаунт",
+    "chatQuoteMissingHint": "Прокрутите переписку выше",
+    "chatImageTooLargeHint": "Предел 16 МБ на изображение",
+    "serverOffline": "Нет связи с сервером Grubie",
+    "buildNotPublished": "Сборка друга не опубликована",
+    "buildNotPublishedHint": "Лаунчер не сможет подготовить те же файлы",
+    "friendCodeUnavailableTitle": "Код друга пока недоступен"
   },
   "modManager": {
     "title": "Мод-менеджер",
@@ -805,7 +859,7 @@
     },
     "deleted": "Мод удалён",
     "requiredBy": "Требуется для",
-    "deleteTitle": "Удаление модов",
+    "deleteTitle": "Не удалось удалить моды",
     "alsoRemoves": "Также удалит неиспользуемые зависимости",
     "notFoundMod": "Мод не найден",
     "dependenciesFailed": "Не удалось загрузить зависимости",
@@ -822,7 +876,7 @@
     "trashClearTitle": "Очистить «Недавно удалено»?",
     "trashClearConfirm": "Файлы ({{count}}) удалятся с диска насовсем, восстановить их будет нельзя.",
     "trashCleared": "Удалено насовсем: {{count}}",
-    "trashClearFailed": "Часть файлов удалить не удалось — возможно, они открыты в игре",
+    "trashClearFailed": "Не все файлы удалены",
     "trashHide": "Скрыть",
     "trashReasons": {
       "updated": "Заменён обновлением",
@@ -887,8 +941,8 @@
       "alpha": "Альфа"
     },
     "notFoundModHint": "CurseForge или Modrinth не отдали файлы мода: повторите позже.",
-    "notModpackHint": "В архиве нет модпака: скачайте файл заново или выберите другую версию.",
-    "toggleErrorHint": "Закройте игру и проверьте, не блокирует ли файл антивирус.",
+    "notModpackHint": "В архиве нет модпака: скачайте файл заново",
+    "toggleErrorHint": "Закройте игру или проверьте антивирус",
     "availableUpdates_one": "Доступно {{count}} обновление мода",
     "availableUpdates_few": "Доступно {{count}} обновления модов",
     "availableUpdates_many": "Доступно {{count}} обновлений модов",
@@ -1004,7 +1058,7 @@
     "foreignHint": "Добавьте их в сборку, чтобы они обновлялись и попадали в публикацию",
     "foreignAdd": "Добавить в сборку",
     "foreignTrash": "В корзину",
-    "foreignTrashed": "Перемещено в «Недавно удалено»: {{count}}",
+    "foreignTrashed": "Убрано в «Недавно удалено»: {{count}}",
     "foreignTrashFailed": "Не все файлы удалось переместить",
     "duplicateHint": "Лишняя копия: этот мод уже есть в сборке другой записью",
     "duplicateReviewHint": "Оставьте одну копию: мод стоит с CurseForge и с Modrinth разными файлами",
@@ -1021,7 +1075,7 @@
     "identifyFound": "{{found}} из {{total}}",
     "identifyNotFound": "Не найдено: {{count}} — останутся локальными файлами.",
     "identifyUnavailable": "{{providers}} не ответил — часть модов могла не попасть в список.",
-    "identifyNone": "Ни один локальный мод не найден на CurseForge и Modrinth",
+    "identifyNone": "Совпадений не найдено",
     "identifyFailed": "Не удалось проверить моды на сайтах",
     "identifyLink": "Связать ({{count}})",
     "identifyLinked": "Моды будут обновляться: {{count}}",
@@ -1038,7 +1092,8 @@
       "missing": "Шейдерам нужен {{loader}} — его нет в этой сборке",
       "unsupported": "Шейдеры в этой сборке не заработают: нужен Iris или Oculus",
       "install": "Установить {{loader}}",
-      "notFoundSource": "Modrinth не отвечает — страница мода не открылась"
+      "notFoundSource": "Страница мода не открылась",
+      "notFoundSourceHint": "Modrinth не отвечает"
     },
     "source": "Источник",
     "addFromDisk": "Файлы с диска…",
@@ -1047,13 +1102,13 @@
     "deletedWithDependencies": "Вместе с ними удалены неиспользуемые зависимости: {{names}}",
     "deletedBreaksDependents": "От удалённого зависят {{names}} — игра может не запуститься.",
     "done": {
-      "installed": "Установлено: {{items}}",
-      "added": "Добавлено: {{items}}",
-      "restored": "Восстановлено: {{items}}",
-      "removed": "Удалено: {{items}}",
-      "updated": "Обновлено: {{items}}",
-      "enabled": "Включено: {{items}}",
-      "disabled": "Выключено: {{items}}",
+      "installed": "Установлено",
+      "added": "Добавлено",
+      "restored": "Восстановлено",
+      "removed": "Удалено",
+      "updated": "Обновлено",
+      "enabled": "Включено",
+      "disabled": "Выключено",
       "withDependencies": "Вместе с зависимостями: {{names}}"
     },
     "failed": {
@@ -1064,8 +1119,8 @@
     },
     "undone": "Изменение отменено",
     "undoFailed": "Не удалось отменить изменение",
-    "applyCancelled": "Установка отменена — сборка осталась как была",
-    "applyBlockedSkipped": "Мод не установлен: его файл нужно скачать вручную",
+    "applyCancelled": "Установка отменена",
+    "applyBlockedSkipped": "Мод не установлен",
     "dropReadOnly": "Эту сборку нельзя менять — файлы не добавлены",
     "runningLocked": "Изменить моды можно после выхода из игры",
     "categoriesExplain": "Категории приходят с Modrinth и CurseForge",
@@ -1119,14 +1174,14 @@
         "alpha": "+ Альфа"
       }
     },
-    "linkOffline": "Нет подключения к интернету — ссылку не открыть",
-    "linkNotFound": "По этой ссылке ничего не нашлось на Modrinth и CurseForge",
-    "linkWrongType": "{{type}} нельзя установить в эту сборку",
-    "linkUnsupported": "Это не ссылка на страницу Modrinth или CurseForge",
+    "linkOffline": "Не удалось открыть ссылку",
+    "linkNotFound": "По ссылке ничего не нашлось",
+    "linkWrongType": "Нельзя установить в эту сборку",
+    "linkUnsupported": "Ссылка не поддерживается",
     "favoriteAdd": "В избранное",
     "favoriteRemove": "Убрать из избранного",
-    "favoriteAdded": "«{{title}}» в избранном",
-    "favoriteRemoved": "«{{title}}» убран из избранного",
+    "favoriteAdded": "Добавлено в избранное",
+    "favoriteRemoved": "Убрано из избранного",
     "installElsewhere": "В другую сборку",
     "origin": {
       "pack": "из сборки",
@@ -1149,8 +1204,8 @@
       "none": "Связей с другими модами нет"
     },
     "modpackDownloadFailed": "Не удалось скачать модпак",
-    "modpackDownloadFailedHint": "{{source}} не отдал архив модпака: проверьте подключение и повторите.",
-    "worldsTabFiles": "Миры и датапаки ставятся во вкладке «Миры»",
+    "modpackDownloadFailedHint": "{{source}} не отдал архив модпака",
+    "worldsTabFiles": "Миры и датапаки не добавлены",
     "worldsTabLink": "{{type}} ставятся во вкладке «Миры»",
     "conflict": {
       "title": "Оставить одну версию",
@@ -1192,7 +1247,17 @@
     "showFile": "Показать в папке",
     "catalog": "Каталог",
     "switchTo": "Перейти на {{version}}",
-    "addWays": "Другие способы"
+    "addWays": "Другие способы",
+    "notFoundModReason": "CurseForge или Modrinth не отдали файлы",
+    "worldsTabFilesHint": "Установите их на вкладке «Миры»",
+    "identifyNoneHint": "Этих модов нет на CurseForge и Modrinth",
+    "trashClearFailedHint": "Возможно, они открыты в игре",
+    "dropReadOnlyTitle": "Файлы не добавлены",
+    "dropReadOnlyHint": "Эту сборку нельзя менять",
+    "linkNotFoundHint": "Ни на Modrinth, ни на CurseForge",
+    "linkUnsupportedHint": "Нужна страница Modrinth или CurseForge",
+    "applyCancelledHint": "Сборка осталась как была",
+    "applyBlockedSkippedHint": "Его файл нужно скачать вручную"
   },
   "nav": {
     "play": "Играть"
@@ -1208,20 +1273,20 @@
       "notFound": "Сборка не найдена",
       "browsePublic": "Публичные сборки",
       "loadError": "Не удалось загрузить сборку с сервера",
-      "timeoutHint": "Сервер Grubie не ответил вовремя: проверьте интернет и повторите.",
-      "loadErrorHint": "Сервер Grubie не отдал сборку: проверьте интернет и повторите."
+      "timeoutHint": "Сервер Grubie не ответил вовремя",
+      "loadErrorHint": "Сервер Grubie не отдал сборку"
     },
     "fromFile": {
       "error": "Не удалось распознать файл",
       "loaderVersionMissing": "Модпак не указал версию загрузчика — выберите её вручную.",
       "loaderVersionNotFound": "Версия загрузчика из модпака не найдена — выберите её вручную.",
-      "errorUnsupported": "Подходят .mrpack, zip-сборки CurseForge и экспорт Grubie, Prism или MultiMC."
+      "errorUnsupported": "Нужен .mrpack, zip CurseForge или экспорт лаунчера"
     },
     "dropTitle": "Отпустите файл",
     "dropDescription": "Сборка .mrpack или .zip либо файл темы",
     "dropUnsupported": "Нужен файл .mrpack или .zip",
     "dropNoAccount": "Сначала выберите аккаунт",
-    "dropNoPath": "Файл недоступен — сохраните его на диск",
+    "dropNoPath": "Файл недоступен",
     "preview": {
       "title": "Будет создано",
       "content": "Контент",
@@ -1239,7 +1304,8 @@
       "fromFile": {
         "2": "Файл можно просто перетащить в окно лаунчера — импорт начнётся сам."
       }
-    }
+    },
+    "dropNoPathHint": "Сохраните его на диск и перетащите снова"
   },
   "servers": {
     "title": "Серверы",
@@ -1249,7 +1315,7 @@
     "noServers": "Нет серверов",
     "quickConnect": "Заходить при запуске",
     "added": "Сервер добавлен",
-    "deleted": "Сервер удален",
+    "deleted": "Сервер удалён",
     "adding": "Новый сервер",
     "editing": "Изменение сервера",
     "copyAddress": "Скопировать адрес",
@@ -1355,7 +1421,7 @@
       "createInstance": "Сборка под сервер",
       "pick": "Выбрать сервер",
       "packFailed": "Не удалось получить модпак сервера",
-      "packFailedHint": "Modrinth не отдал файл модпака. Повторите позже.",
+      "packFailedHint": "Modrinth не отдал файл модпака",
       "regions": {
         "us_east": "США, восток",
         "us_west": "США, запад",
@@ -1429,11 +1495,11 @@
   },
   "voice": {
     "title": "Голосовой чат",
-    "noiseSuppressionFailed": "Шумоподавление не сработало и было отключено",
-    "processingFailed": "Обработка микрофона не запустилась и была отключена",
+    "noiseSuppressionFailed": "Шумоподавление не сработало",
+    "processingFailed": "Обработка микрофона не запустилась",
     "micTestGateHint": "Отметка на шкале показывает порог: всё, что тише, собеседники не услышат",
     "micLevelDb": "{{value}} дБ",
-    "pttUnavailable": "Горячая клавиша рации недоступна — микрофон остаётся включённым",
+    "pttUnavailable": "Клавиша рации недоступна",
     "volume": "Громкость",
     "connected": "В звонке",
     "connecting": "Подключение…",
@@ -1482,8 +1548,8 @@
     "micFailedHint": "Вы в комнате в режиме прослушивания.",
     "micTestSilent": "До микрофона не доходит звук",
     "deviceGoneHint": "Сохранённое устройство пропало, используется системное.",
-    "inputDeviceGone": "Микрофон отключён — перешли на системный",
-    "outputDeviceGone": "Устройство вывода отключено — перешли на системное",
+    "inputDeviceGone": "Микрофон отключён",
+    "outputDeviceGone": "Устройство вывода отключено",
     "errorNoToken": "Сервер не выдал доступ к голосу",
     "errorRejected": "Голосовой сервер отклонил подключение",
     "errorUnreachable": "Голосовой сервер недоступен",
@@ -1495,9 +1561,14 @@
     "speakingCount_few": "говорят {{count}}",
     "speakingCount_many": "говорят {{count}}",
     "deviceSwitchFailed": "Не удалось переключить устройство",
-    "pttPermission": "Разрешите Grubie Launcher универсальный доступ",
-    "pttPermissionHint": "Включите Grubie Launcher в «Универсальном доступе» macOS и назначьте клавишу снова.",
-    "allSettings": "Все настройки голоса"
+    "pttPermission": "Нужен «Универсальный доступ» в macOS",
+    "pttPermissionHint": "Включите в нём Grubie Launcher и назначьте клавишу снова",
+    "allSettings": "Все настройки голоса",
+    "pttUnavailableHint": "Микрофон остаётся включённым",
+    "noiseSuppressionFailedHint": "Звонок продолжается без него",
+    "processingFailedHint": "Звонок продолжается без неё",
+    "inputDeviceGoneHint": "Включён системный микрофон",
+    "outputDeviceGoneHint": "Включено системное устройство"
   },
   "groups": {
     "tab": "Группы",
@@ -1529,7 +1600,7 @@
     "invitedBy": "Приглашает {{nickname}}",
     "accept": "Принять",
     "decline": "Отклонить",
-    "joined": "Вы вступили в группу «{{group}}»",
+    "joined": "Вы вступили в группу",
     "codeNotFound": "Группа с таким кодом не найдена",
     "joinCodeError": "Не удалось присоединиться к группе",
     "loadFailed": "Не удалось загрузить группы",
@@ -1544,7 +1615,7 @@
     "unban": "Разблокировать",
     "bannedToast": "Вы заблокированы в этой группе",
     "fullToast": "Группа заполнена",
-    "rateLimitedToast": "Слишком много попыток — подождите минуту",
+    "rateLimitedToast": "Слишком много попыток, подождите минуту",
     "muteNotifications": "Отключить уведомления",
     "unmuteNotifications": "Включить уведомления",
     "transferOwner": "Передать владение",
@@ -1561,7 +1632,7 @@
     "nothingFound": "Ничего не найдено",
     "nothingFoundHint": "Попробуйте другое название или код приглашения.",
     "createHint": "Код приглашения появится сразу: отправьте его друзьям.",
-    "created": "Группа «{{name}}» создана",
+    "created": "Группа создана",
     "joinByCodeHint": "Введите код, который прислал друг.",
     "manage": "Настройки группы",
     "groupActions": "Действия с группой",
@@ -1573,7 +1644,7 @@
     "youAreMember": "Вы участник",
     "inviteCode": "Код приглашения",
     "inviteSentShort": "Отправлено",
-    "inviteTimeout": "{{nickname}} — сервер Grubie не ответил, пригласите снова",
+    "inviteTimeout": "Не удалось пригласить в группу",
     "membersCount_one": "{{count}} участник",
     "membersCount_few": "{{count}} участника",
     "membersCount_many": "{{count}} участников",
@@ -1594,7 +1665,7 @@
     "banApplied": "Игрок заблокирован в группе",
     "renameHint": "Новое название увидят все участники группы.",
     "inviteHint": "Приглашение придёт в лаунчер: друг войдёт в группу одним нажатием.",
-    "alreadyJoined": "Вы уже в группе «{{group}}»",
+    "alreadyJoined": "Вы уже в этой группе",
     "noGameInviteRecipients": "Звать некого: в группе нет ваших друзей",
     "inviteSending": "Отправляем…",
     "voicePinging": "Зовём…",
@@ -1612,7 +1683,11 @@
       "choose": "Выбрать сборку группы",
       "noChoices": "Опубликуйте сборку, чтобы привязать её к группе",
       "clear": "Убрать сборку"
-    }
+    },
+    "voicePingFailed": "Не удалось позвать в голос",
+    "gameInvitesFailed": "Не удалось позвать в игру",
+    "voicePingFrom": "Зовёт {{nickname}}",
+    "checkConnection": "Проверьте связь с сервером Grubie"
   },
   "voiceCall": {
     "start": "Позвонить",
@@ -1621,11 +1696,11 @@
     "accept": "Принять",
     "decline": "Отклонить",
     "cancel": "Отменить",
-    "declined": "{{nickname}} отклонил звонок",
-    "noAnswer": "{{nickname}} не отвечает",
-    "missed": "Пропущенный звонок от {{nickname}}",
-    "cancelledByPeer": "{{nickname}} отменил звонок",
-    "busy": "Линия занята — уже есть активный звонок",
+    "declined": "Звонок отклонён",
+    "noAnswer": "Нет ответа",
+    "missed": "Пропущенный звонок",
+    "cancelledByPeer": "Звонок отменён",
+    "busy": "Линия занята",
     "offline": "Игрок не в сети",
     "error": "Не удалось выполнить звонок",
     "tooSoon": "Позвоните чуть позже",
@@ -1633,15 +1708,17 @@
     "notificationTitle": "Входящий звонок",
     "notificationBody": "{{nickname}} звонит вам",
     "peerPlaying": "Играет в {{version}}",
-    "willLeaveRoom": "Вы выйдете из «{{room}}»"
+    "willLeaveRoom": "Вы выйдете из «{{room}}»",
+    "busyHint": "Уже идёт другой звонок"
   },
   "groupInvite": {
     "title": "Приглашение в группу",
     "body": "{{nickname}} приглашает вас в группу «{{group}}»",
     "accept": "Принять",
-    "joined": "Вы вступили в группу «{{group}}»",
+    "joined": "Вы вступили в группу",
     "gone": "Приглашение устарело",
-    "acceptFailed": "Не удалось принять приглашение"
+    "acceptFailed": "Не удалось принять приглашение",
+    "from": "От {{nickname}}"
   },
   "settings": {
     "title": "Настройки",
@@ -1783,18 +1860,18 @@
         "appData": "Временные файлы",
         "other": "Прочее"
       },
-      "actionFailedHint": "Часть файлов не удалилась: они заняты игрой или защищены.",
+      "actionFailedHint": "Часть файлов занята игрой или защищена",
       "cleanupInstancesConfirmTitle": "Убрать папки нерабочих сборок в корзину?",
       "cleanupInstancesConfirmBody": "Лаунчер не может открыть эти папки, они уедут в корзину: {{names}}.",
       "cleanupInstancesData": "Осторожно: в {{names}} лежат миры или сервер.",
-      "cleanupInstancesKept": "Оставили на месте, корзина их не приняла: {{names}}",
+      "cleanupInstancesKept": "Корзина не приняла часть папок",
       "cleanupBackupsConfirmTitle": "Удалить осиротевшие резервные копии?",
       "cleanupBackupsConfirmBody": "Удалятся копии удалённых и переименованных миров, копии остальных останутся.",
       "dedupeConfirmTitle": "Объединить одинаковые файлы?",
       "dedupeConfirmBody": "Одинаковые моды, ресурспаки и шейдеры займут место один раз, сборки не изменятся.",
       "dedupeConfirm": "Объединить",
       "dedupeSaved": "Общие файлы сборок уже экономят {{size}}",
-      "dedupeUnsupported": "Диск не поддерживает общие файлы, часть осталась копиями.",
+      "dedupeUnsupported": "Часть файлов осталась копиями",
       "categoriesTitle": "Что занимает место",
       "reclaimTitle": "Освободить место",
       "nothingToClean": "Чистить нечего — папка в порядке",
@@ -1812,10 +1889,14 @@
       "restCount_few": "и ещё {{count}} сборки",
       "offerCount_many": "{{count}} объектов",
       "offerCount_one": "{{count}} объект",
-      "offerCount_few": "{{count}} объекта"
+      "offerCount_few": "{{count}} объекта",
+      "busyToast": "Очистка сейчас недоступна",
+      "busyHint": "Идёт установка или запущена игра",
+      "dedupeUnsupportedHint": "Диск не поддерживает общие файлы",
+      "cleanupInstancesKeptHint": "Они остались на месте"
     },
     "devModeDescription": "Сообщает о каждой ошибке интерфейса и добавляет в меню сборки команду запуска",
-    "voiceMicTestErrorHint": "Проверьте разрешения {{os}} и выбранное устройство.",
+    "voiceMicTestErrorHint": "Проверьте разрешения {{os}} и выбранное устройство",
     "autoWorldBackup": "Автоматические резервные копии миров",
     "worldBackupKeep": "Хранить резервных копий",
     "worldBackupKeepDescription": "Сколько автокопий хранить на мир; ручные не удаляются",
@@ -1858,6 +1939,7 @@
       "overridesTitle": "Сборки со своими настройками",
       "overridesOther": "Java",
       "freeNow": "Свободно {{free}} ГБ из {{allocated}} для игры — закройте программы или уменьшите память.",
+      "freeNowLow": "Свободно {{free}} ГБ из {{allocated}} для игры — закройте браузер и другие программы.",
       "overridesMore_many": "Ещё {{count}} сборок",
       "overridesMore_one": "Ещё {{count}} сборка",
       "overridesMore_few": "Ещё {{count}} сборки",
@@ -1879,7 +1961,8 @@
       "updateChannel": "Обновления модов",
       "catalogLinks": "Открывать ссылки Modrinth и CurseForge в Grubie",
       "catalogLinksDescription": "Кнопки «Install» на modrinth.com и curseforge.com откроют Grubie",
-      "catalogLinksFailed": "Система не дала Grubie открывать эти ссылки"
+      "catalogLinksFailed": "Не удалось настроить ссылки",
+      "catalogLinksFailedHint": "Система не дала Grubie их открывать"
     },
     "interface": {
       "groups": {
@@ -2313,8 +2396,8 @@
         "keywords": "сборки боковая панель сколько лимит количество скрытые вернуть"
       }
     },
-    "voicePttCaptureTimeout": "Клавиша не нажата — сочетание осталось прежним.",
-    "voicePttCaptureUnavailable": "Лаунчер не видит глобальные клавиши — проверьте антивирус и перезапустите лаунчер.",
+    "voicePttCaptureTimeout": "Клавиша не нажата, сочетание прежнее",
+    "voicePttCaptureUnavailable": "Проверьте антивирус и перезапустите лаунчер",
     "agentChatSync": "Синхронизировать переписку с ассистентом",
     "accountSync": "Синхронизировать через аккаунт Grubie",
     "accountSyncDescription": "Темы, «Мои скины» и настройки лаунчера, кроме памяти, Java и папок",
@@ -2376,7 +2459,7 @@
       "repliesTitle": "Ответы поддержки",
       "errorLogCount": "Записей: {{n}} · последняя {{time}}"
     },
-    "resetAllDone": "Настройки возвращены к значениям по умолчанию",
+    "resetAllDone": "Настройки сброшены",
     "directConnect": "Прямое соединение с друзьями",
     "directConnectDescription": "«Играть вместе» идёт напрямую, мимо сервера Grubie: пинг ниже, но друг видит ваш IP",
     "overlayToasts": "Уведомления поверх игры",
@@ -2388,11 +2471,12 @@
     },
     "links": {
       "agent": "Открыть ассистента"
-    }
+    },
+    "voicePttCaptureUnavailableDetails": "Лаунчер не видит глобальные клавиши, поэтому микрофон остаётся включённым."
   },
   "skinView": {
     "title": "Просмотр скина",
-    "error": "Ошибка загрузки скина"
+    "error": "Не удалось загрузить скин"
   },
   "versions": {
     "added": "Сборка добавлена",
@@ -2401,11 +2485,11 @@
     "duplicate": "Скопировать сборку",
     "port": "Перенести на другую версию…",
     "copyName": "{{name}} — копия",
-    "duplicating": "Копирование сборки «{{name}}»…",
-    "duplicated": "Создана копия «{{name}}»",
+    "duplicating": "Копируем сборку",
+    "duplicated": "Копия создана",
     "duplicatedHint": "Копия не получает обновления публикации, и её можно опубликовать отдельно.",
     "duplicateError": "Не удалось скопировать сборку",
-    "duplicateErrorHint": "Проверьте свободное место на диске и попробуйте ещё раз.",
+    "duplicateErrorHint": "Проверьте свободное место на диске",
     "shortcutCreated": "Ярлык создан на рабочем столе",
     "shortcutFailed": "Не удалось создать ярлык",
     "launchNotFound": "Сборка для запуска не найдена",
@@ -2445,9 +2529,9 @@
     "discardChanges": "Не сохранять",
     "closeAnyway": "Закрыть без сохранения",
     "deleted": "Сборка удалена",
-    "deletedHint": "Корзина системы не приняла папку, поэтому она стёрта безвозвратно.",
+    "deletedHint": "Корзина не приняла папку, она стёрта навсегда",
     "trashed": "Сборка перемещена в корзину",
-    "trashedHint": "Папка лежит в корзине системы, пока вы её не очистите.",
+    "trashedHint": "Её можно вернуть из корзины системы",
     "updateAheadHint": "Публикация с этого компьютера заменит более новую версию на сервере.",
     "hostChanged": "Хост изменил сборку",
     "runWithoutUpdating": "Запустить без обновления",
@@ -2456,16 +2540,16 @@
     "notSavedHint": "Изменения сборки не сохранены. Если закрыть, они пропадут.",
     "updateError": "Не удалось обновить сборку",
     "integrityOk": "Целостность сборки проверена",
-    "integrityError": "Ошибка проверки целостности",
+    "integrityError": "Не удалось проверить целостность",
     "installError": "Не удалось установить сборку",
     "checkIntegrity": "Проверить целостность",
-    "renameError": "Ошибка переименования",
+    "renameError": "Не удалось переименовать сборку",
     "serversSaveError": "Не удалось сохранить список серверов",
-    "serversSaveErrorHint": "Проверьте, что файл servers.dat сборки читается и не занят запущенной игрой.",
+    "serversSaveErrorHint": "Закройте игру: она может держать файл servers.dat",
     "logoSaveError": "Не удалось сохранить логотип",
-    "organizeSaveFailed": "Не удалось сохранить теги, группы и порядок",
+    "organizeSaveFailed": "Не удалось сохранить группы и теги",
     "organizeLoadFailed": "Не удалось прочитать теги, группы и порядок",
-    "organizeLoadFailedHint": "instances.json повреждён или занят, группы и теги заблокированы: перезапустите лаунчер.",
+    "organizeLoadFailedHint": "Перезапустите лаунчер",
     "publishError": "Не удалось опубликовать сборку",
     "deleteError": "Не удалось удалить сборку",
     "createingServer": "Создание сервера",
@@ -2481,7 +2565,7 @@
     "copyShareLink": "Нажмите, чтобы скопировать ссылку",
     "syncReplacesFiles": "Ваши правки конфигов и миров пропадут",
     "syncInterrupted": "Синхронизация не завершена",
-    "syncInterruptedHint": "Часть файлов уже заменена: проверьте целостность сборки.",
+    "syncInterruptedHint": "Часть файлов заменена, проверьте целостность сборки",
     "syncServers": {
       "hint": "Список серверов заменится списком хоста. Эти адреса добавили вы, они пропадут:",
       "unknownHint": "Не удалось прочитать список серверов. После синхронизации останутся только адреса хоста.",
@@ -2496,8 +2580,8 @@
     "shareOtherFiles": "Другие файлы",
     "updateLogo": "Логотип",
     "versionShareDel": "Снять с публикации",
-    "shareGone": "Публикация удалена: {{name}}",
-    "shareGoneHint": "Сборка осталась на этом компьютере: её можно опубликовать заново.",
+    "shareGone": "Публикация удалена",
+    "shareGoneHint": "Сборка осталась, её можно опубликовать заново",
     "ownerTooltip": "Владелец: {{nickname}}",
     "ownerUpdatesHint": "Сборка {{nickname}}, обновления приходят от автора",
     "searchPlaceholder": "Найти сборку",
@@ -2540,11 +2624,11 @@
     "eulaLink": "лицензионное соглашение Minecraft",
     "listLoadError": "Не удалось получить список версий Minecraft",
     "loaderListLoadError": "Не удалось получить список версий загрузчика",
-    "serverCoreLoadError": "Не удалось получить список серверных ядер",
-    "modpackGoneHint": "Сервер отвечает, что этой сборки больше нет: её удалили или сняли с публикации.",
-    "modpackUnavailableHint": "Попробуйте позже: сервер Grubie не ответил, опубликованная сборка не тронута.",
-    "deleteErrorHint": "Закройте игру и повторите: файлы могут быть заняты игрой или антивирусом.",
-    "deleteBusyHint": "Дождитесь окончания и повторите: лаунчер занят другой установкой или удалением.",
+    "serverCoreLoadError": "Не удалось загрузить ядра сервера",
+    "modpackGoneHint": "Сборку удалили или сняли с публикации",
+    "modpackUnavailableHint": "Сервер Grubie не ответил, сборка не тронута",
+    "deleteErrorHint": "Файлы заняты игрой или антивирусом",
+    "deleteBusyHint": "Дождитесь конца другой установки или удаления",
     "groups": {
       "create": "Новая группа",
       "placeholder": "Название группы",
@@ -2556,7 +2640,7 @@
       "rename": "Переименовать группу",
       "moveUp": "Переместить выше",
       "moveDown": "Переместить ниже",
-      "removed": "Группа «{{name}}» удалена"
+      "removed": "Группа удалена"
     },
     "deleteInstance": "Удалить сборку",
     "serverInstall": "Установить сервер",
@@ -2583,7 +2667,7 @@
     },
     "runCommand": "Команда запуска",
     "runCommandError": "Не удалось собрать команду запуска",
-    "runCommandErrorHint": "Проверьте целостность и повторите: сборка может быть не установлена или Java не найдена.",
+    "runCommandErrorHint": "Проверьте целостность: нет файлов сборки или Java",
     "resetConfirm": {
       "title": "Отменить несохранённые изменения?",
       "body": "Потеряются: {{kinds}}."
@@ -2592,7 +2676,7 @@
     "repairHint": "Файлов игры нет: лаунчер скачает их заново.",
     "integrityHint": "Докачает недостающие и испорченные файлы игры и модов",
     "integrityBlocked": {
-      "noAccount": "Выберите аккаунт, чтобы проверить файлы.",
+      "noAccount": "Выберите аккаунт, чтобы проверить файлы",
       "offline": "Нужен интернет: файлы докачиваются с серверов.",
       "running": "Закройте игру, прежде чем проверять файлы."
     },
@@ -2625,7 +2709,7 @@
       "delete": "Удалить",
       "deleted": "Скриншот удалён",
       "deleteFailed": "Не удалось удалить скриншот",
-      "deletedHint": "Файл уйдёт в корзину системы.",
+      "deletedHint": "Файл уйдёт в корзину системы",
       "loadFailed": "Не удалось открыть скриншоты"
     },
     "tabsLabel": "Разделы сборки",
@@ -2666,9 +2750,9 @@
       "confirm": "Удалить копию",
       "menu": "Удалить свою копию",
       "trashed": "Копия перемещена в корзину",
-      "trashedHint": "Папка останется в корзине до её очистки, публикация не тронута.",
+      "trashedHint": "Публикация осталась на месте",
       "deleted": "Копия удалена",
-      "deletedHint": "Корзина не приняла папку, поэтому она стёрта безвозвратно, а публикация осталась.",
+      "deletedHint": "Корзина не приняла папку, публикация осталась",
       "ask": "Удалить свою копию «{{name}}»?"
     },
     "playBlocked": {
@@ -2690,7 +2774,7 @@
       "publishedAhead": "Опубликованная версия новее этой сборки",
       "publishSectionTitle": "Что изменится на сервере"
     },
-    "deleteRemoteErrorHint": "Попробуйте позже: сервер Grubie не снял публикацию, сборка на компьютере цела.",
+    "deleteRemoteErrorHint": "Сервер Grubie не снял публикацию, сборка цела",
     "libraryUnreadable": "Не удалось прочитать список сборок",
     "libraryUnreadableHint": "Сборки на диске не тронуты: проверьте папку versions и диск, затем повторите.",
     "rejected": {
@@ -2715,7 +2799,7 @@
       "body": "Не сохранено: {{kinds}} — игра запустится уже с этими изменениями.",
       "saveAndPlay": "Сохранить и играть"
     },
-    "renamed": "Сборка переименована в «{{name}}»",
+    "renamed": "Сборка переименована",
     "renameApply": "Переименовать",
     "overview": {
       "attention": "Требует внимания",
@@ -2738,7 +2822,10 @@
     },
     "meta": {
       "memory": "{{value}} ГБ памяти"
-    }
+    },
+    "listLoadFailed": "Не удалось загрузить версии Minecraft",
+    "organizeReadFailed": "Не удалось прочитать группы и теги",
+    "organizeLoadFailedDetails": "Файл instances.json повреждён или занят, группы и теги заблокированы"
   },
   "port": {
     "title": "Перенос сборки «{{name}}»",
@@ -2757,11 +2844,11 @@
     "current": "текущая",
     "versionsFailed": "Список версий не загрузился",
     "nothingToCheck": "В сборке нет модов и паков — перенесутся только настройки и миры.",
-    "creating": "Создаём сборку «{{name}}»…",
-    "created": "Сборка «{{name}}» готова",
-    "blocked": "Не скачаны (автор запретил загрузку из лаунчеров на CurseForge): {{names}}.",
-    "copyFailed": "Часть настроек или миров не скопировалась.",
-    "versionFailed": "Не удалось подобрать версию загрузчика под эту версию Minecraft.",
+    "creating": "Создаём сборку…",
+    "created": "Сборка готова",
+    "blocked": "Не скачано модов: {{count}}",
+    "copyFailed": "Часть настроек или миров не скопировалась",
+    "versionFailed": "Нет подходящей версии загрузчика",
     "groups": {
       "updated": "Перенесутся",
       "added": "Добавятся как новые зависимости",
@@ -2770,7 +2857,8 @@
       "missing": "Нет версии под {{target}}",
       "unchecked": "Не удалось проверить — не перенесутся",
       "localMod": "Локальные моды — не перенесутся"
-    }
+    },
+    "blockedDetails": "Автор запретил загрузку из лаунчеров на CurseForge: {{names}}."
   },
   "modSets": {
     "title": "Наборы модов",
@@ -2785,14 +2873,14 @@
     "mergeHint": "Моды добавятся в существующий набор «{{name}}» ({{count}}).",
     "nothingToSave": "Здесь нет модов с Modrinth или CurseForge — сохранять нечего.",
     "save": "Сохранить",
-    "saved": "Набор «{{name}}» сохранён",
+    "saved": "Набор сохранён",
     "saveFailed": "Не удалось сохранить наборы",
     "applyTitle": "Добавить набор",
     "applyDescription": "Версии модов подберутся под {{target}}, зависимости добавятся сами.",
     "empty": "Выделите моды в списке и выберите «В набор»",
     "items": "Модов: {{count}}",
     "delete": "Удалить набор",
-    "deleted": "Набор «{{name}}» удалён",
+    "deleted": "Набор удалён",
     "add": "Добавить ({{count}})",
     "added": "Добавлено из набора: {{count}}",
     "emptySet": "Набор пуст.",
@@ -2820,11 +2908,12 @@
     "collectionInvalid": "Вставьте ссылку вида modrinth.com/collection/…",
     "importAction": "Импортировать",
     "collectionNotFound": "Коллекция не найдена или закрыта",
-    "collectionEmpty": "В коллекции нет модов, ресурспаков, шейдеров или датапаков",
+    "collectionEmpty": "В коллекции нечего сохранить",
     "collectionDefaultName": "Коллекция Modrinth",
-    "collectionImported": "Набор «{{name}}» сохранён, элементов: {{count}}",
-    "collectionFailed": "Не удалось загрузить коллекцию с Modrinth",
-    "favorites": "Избранное"
+    "collectionImported": "Набор сохранён, элементов: {{count}}",
+    "collectionFailed": "Не удалось загрузить коллекцию",
+    "favorites": "Избранное",
+    "collectionEmptyHint": "Нет модов, ресурспаков, шейдеров и датапаков"
   },
   "modGroups": {
     "toGroup": "В группу",
@@ -2838,22 +2927,23 @@
     "create": "Создать",
     "rename": "Переименовать",
     "delete": "Удалить группу",
-    "deleted": "Группа «{{name}}» удалена, моды остались в сборке",
-    "moved": "Перенесено в «{{name}}»: {{count}}",
+    "deleted": "Группа удалена",
+    "moved": "Перенесено в группу: {{count}}",
     "enableAll": "Включить всю группу",
     "disableAll": "Выключить всю группу",
     "expand": "Развернуть группу",
     "collapse": "Свернуть группу",
     "menu": "Действия с группой",
     "saveFailed": "Не удалось сохранить группы",
-    "explain": "Группа — папка в списке, на игру не влияет."
+    "explain": "Группа — папка в списке, на игру не влияет.",
+    "deletedHint": "Моды остались в сборке"
   },
   "app": {
-    "startupError": "Ошибка запуска",
-    "authlibUnavailable": "Модуль входа недоступен — подключитесь к интернету",
-    "authlibDownloadFailed": "Модуль входа не скачался — проверьте подключение",
+    "startupError": "Не удалось запустить игру",
+    "authlibUnavailable": "Модуль входа недоступен",
+    "authlibDownloadFailed": "Модуль входа не скачался",
     "jarUrlNameTitle": "Сборка не запустится: «!» в конце имени",
-    "jarUrlNameHint": "Загрузчик не читает папку с «!» в конце: уберите знак из имени сборки.",
+    "jarUrlNameHint": "Уберите «!» из имени сборки",
     "sponsored": "Реклама",
     "hideAd": "Скрыть рекламу",
     "adHidden": "Реклама скрыта",
@@ -2869,24 +2959,30 @@
     },
     "updateFailed": "Лаунчер не обновился",
     "updateLoopTitle": "Запускается старая версия",
-    "updateLoopHint": "Файл {{path}} открывает старую версию: запустите лаунчер ярлыком или переустановите его.",
+    "updateLoopHint": "Запустите лаунчер ярлыком или переустановите его",
     "updateSignatureTitle": "Обновление не установлено",
-    "updateSignatureHint": "Версия {{version}} без подписи Grubie удалена, а если это повторится, скачайте лаунчер с grubielauncher.com.",
+    "updateSignatureHint": "Версия {{version}} без подписи Grubie удалена",
     "startupNoVersion": "Не выбрана сборка для запуска",
-    "startupNoVersionHint": "Выберите сборку в списке слева или установите новую.",
+    "startupNoVersionHint": "Выберите сборку слева или установите новую",
     "startupNoAccount": "Нет активного аккаунта",
-    "startupNoAccountHint": "Добавьте или выберите аккаунт и попробуйте снова.",
+    "startupNoAccountHint": "Добавьте или выберите аккаунт",
     "startupNoPaths": "Не настроены папки лаунчера",
-    "startupNoPathsHint": "Проверьте пути к лаунчеру и Minecraft в настройках.",
+    "startupNoPathsHint": "Проверьте пути к лаунчеру и Minecraft в настройках",
     "routeBlocked": {
       "noAccount": "Раздел откроется после входа в аккаунт Grubie",
-      "offlineAccount": "Раздел недоступен на офлайн-аккаунте"
+      "offlineAccount": "Раздел недоступен на офлайн-аккаунте",
+      "noAccountTitle": "Нужен вход в аккаунт Grubie",
+      "offlineAccountTitle": "Недоступно на офлайн-аккаунте"
     },
     "initError": "Не удалось запустить лаунчер",
     "locked": {
       "launching": "Недоступно, пока игра запускается.",
       "playing": "Недоступно, пока идёт игра — закройте её, чтобы изменить настройки."
-    }
+    },
+    "updateSignatureDetails": "Если это повторится, скачайте лаунчер с grubielauncher.com.",
+    "updateLoopDetails": "Старую версию открывает файл {{path}}.",
+    "authlibDownloadFailedHint": "Проверьте подключение к интернету",
+    "authlibUnavailableHint": "Подключитесь к интернету"
   },
   "game": {
     "download": "Загрузка"
@@ -2923,9 +3019,10 @@
     "openWorlds": "Каталог",
     "findDatapacks": "Найти в каталоге",
     "alreadyInWorld": "Этот датапак уже есть в мире",
-    "noVersion": "Нет версии для Minecraft {{version}}",
-    "blocked": "Автор разрешил скачивать файл только с сайта CurseForge — откройте страницу проекта",
-    "downloadFailed": "Архив не скачался. Проверьте подключение и попробуйте ещё раз."
+    "noVersion": "Нет версии для Minecraft",
+    "blocked": "Файл доступен только на CurseForge",
+    "downloadFailed": "Архив не скачался, проверьте подключение",
+    "blockedHint": "Автор запретил скачивать его через лаунчеры"
   },
   "schematics": {
     "title": "Схематики",
@@ -2954,14 +3051,14 @@
     "transfer": "Перенести",
     "moveTo": "Переместить в сборку",
     "copyTo": "Копировать в сборку",
-    "moved": "Схематика перемещена в «{{instance}}»",
-    "copied": "Схематика скопирована в «{{instance}}»",
+    "moved": "Схематика перемещена",
+    "copied": "Схематика скопирована",
     "transferError": "Не удалось перенести схематику",
     "transferErrors": {
-      "missing": "Файла больше нет на диске.",
-      "sameInstance": "Схематика уже в этой сборке.",
-      "invalidPath": "Файл лежит вне папок схематик.",
-      "failed": "Проверьте свободное место на диске и попробуйте снова."
+      "missing": "Файла больше нет на диске",
+      "sameInstance": "Схематика уже в этой сборке",
+      "invalidPath": "Файл лежит вне папок схематик",
+      "failed": "Проверьте свободное место на диске"
     },
     "materials": {
       "title": "Материалы",
@@ -3115,7 +3212,7 @@
     "playTime": "Время игры",
     "registered": "Зарегистрирован",
     "friends": "Друзья",
-    "updated": "Аккаунт обновлен",
+    "updated": "Аккаунт обновлён",
     "privacy": "Публичность",
     "publicLeaderboard": "Глобальный рейтинг",
     "publicLeaderboardDescription": "Показывать вас в публичном рейтинге на сайте",
@@ -3264,8 +3361,8 @@
     "btn": "Экспортировать",
     "selectFolder": "Выберите папку для экспорта",
     "nameTaken": "В папке уже есть файл с таким именем — лаунчер добавит дату к новому.",
-    "success": "Сборка успешно экспортирована",
-    "error": "Ошибка экспорта сборки",
+    "success": "Сборка экспортирована",
+    "error": "Не удалось экспортировать сборку",
     "contents": "Серверы, логи, скриншоты и статистика в архив не попадут.",
     "stageCopying": "Копируем файлы сборки",
     "stageArchiving": "Пакуем архив",
@@ -3286,21 +3383,21 @@
     },
     "selectedSize": "Выбрано ≈ {{size}}",
     "mrpackLinks": "ссылками на Modrinth: {{total}}",
-    "successMrpack": "Сборка экспортирована: ссылками на Modrinth — {{linked}}, файлами в архиве — {{packed}}",
+    "successMrpack": "Ссылок на Modrinth: {{linked}}, файлов в архиве: {{packed}}",
     "nothingToPick": "Папок с файлами игры пока нет — в архив попадёт только описание сборки."
   },
   "browser": {
     "search": "Поиск"
   },
   "share": {
-    "limitExceeded": "Архив дополнительных файлов больше 512 МБ",
+    "limitExceeded": "Дополнительные файлы больше 512 МБ",
     "sourceTooLarge": "Выбранные файлы больше 1 ГБ",
-    "sizeUnknown": "Не удалось прочитать размер выбранных файлов",
+    "sizeUnknown": "Не удалось прочитать размер файлов",
     "uploadFailedDescription": "Не удалось загрузить архив",
     "logoFailed": "Не удалось загрузить логотип",
-    "uploadPayloadTooLarge": "Выбранные файлы слишком большие для публикации.",
-    "nameTaken": "У вас уже опубликована сборка «{{name}}»",
-    "nameTakenHint": "Переименуйте сборку или удалите старую в профиле на вкладке «Сборки» и опубликуйте снова.",
+    "uploadPayloadTooLarge": "Файлы слишком большие для публикации",
+    "nameTaken": "Сборка с таким именем уже есть",
+    "nameTakenHint": "Переименуйте сборку или удалите старую в профиле",
     "publishProgress": {
       "starting": "Подготовка публикации",
       "creatingShare": "Создание публикации",
@@ -3315,23 +3412,23 @@
       "error": "Публикация не удалась"
     },
     "publishErrors": {
-      "payloadTooLarge": "Файлы слишком большие для публикации — уберите часть и опубликуйте снова.",
-      "limitExceeded": "Архив дополнительных файлов больше 512 МБ — уберите часть и опубликуйте снова.",
-      "sourceTooLarge": "Выбранные файлы больше 1 ГБ — уберите часть и опубликуйте снова.",
-      "sizeUnknown": "Не удалось прочитать файлы — проверьте, что они не заняты другой программой.",
-      "uploadFailed": "Архив не загрузился на сервер Grubie — попробуйте позже.",
-      "logoFailed": "Логотип сборки не загрузился — попробуйте позже или опубликуйте без него.",
-      "generic": "Не удалось опубликовать сборку — попробуйте позже.",
-      "localMods": "Локальные моды не загрузились — опубликуйте сборку снова.",
+      "payloadTooLarge": "Уберите часть файлов и опубликуйте снова",
+      "limitExceeded": "Уберите часть файлов и опубликуйте снова",
+      "sourceTooLarge": "Уберите часть файлов и опубликуйте снова",
+      "sizeUnknown": "Проверьте, что файлы не заняты другой программой",
+      "uploadFailed": "Архив не дошёл до сервера Grubie",
+      "logoFailed": "Опубликуйте без логотипа или попробуйте позже",
+      "generic": "Попробуйте позже",
+      "localMods": "Проверьте файлы модов и опубликуйте снова",
       "localModsMissing": "В папке сборки нет {{files}} — верните их или удалите эти моды из сборки.",
       "localModsRejected": "Сервер Grubie не принял {{files}} — проверьте подключение и опубликуйте снова.",
-      "infected": "Найден вредоносный код — сборка не опубликована, проверьте компьютер антивирусом.",
+      "infected": "Сборка не опубликована, проверьте компьютер антивирусом",
       "infectedFiles": "В {{files}} вредоносный код — удалите их из сборки и проверьте компьютер антивирусом.",
-      "filesMissing": "Части файлов нет на сервере Grubie — удалите их из сборки, добавьте заново и опубликуйте.",
+      "filesMissing": "Части файлов нет на сервере Grubie: добавьте их заново",
       "filesMissingFiles": "На сервере Grubie нет {{files}} — удалите их из сборки, добавьте заново и опубликуйте.",
-      "scanTooLarge": "Часть файлов слишком большая для проверки, поэтому сборка не опубликована.",
+      "scanTooLarge": "Часть файлов слишком большая для проверки",
       "scanTooLargeFiles": "{{files}} слишком большие для проверки — уберите их из сборки и опубликуйте снова.",
-      "scanUnavailable": "Сервер Grubie не смог проверить файлы — опубликуйте снова через несколько минут."
+      "scanUnavailable": "Опубликуйте снова через несколько минут"
     },
     "title": "Играть вместе",
     "streamDiagnostic": {
@@ -3355,28 +3452,28 @@
       }
     },
     "errors": {
-      "usePublicAddress": "Мир уже доступен по адресу — подключайтесь по нему.",
+      "usePublicAddress": "У мира уже есть адрес. Подключайтесь по нему.",
       "sessionNotOnline": "Мир ещё готовится к подключению.",
-      "activeShareExists": "Для этого аккаунта уже есть активная сессия доступа.",
+      "activeShareExists": "Доступ уже открыт с этого аккаунта.",
       "notFriend": "Подключение доступно только друзьям.",
       "lanNotFound": "Не удалось найти мир, открытый в сеть.",
-      "localPortUnreachable": "Не удалось подключиться к миру на этом устройстве.",
+      "localPortUnreachable": "Мир на этом устройстве недоступен.",
       "shareNotStarted": "Доступ к миру ещё не открыт.",
-      "notAuthenticated": "Чтобы открыть доступ к миру, нужно войти в аккаунт.",
+      "notAuthenticated": "Войдите в аккаунт, чтобы открыть мир.",
       "shareAlreadyRunning": "Доступ к миру уже открыт.",
       "shareBusy": "Доступ к миру уже открывается.",
-      "tunnelAuthFailed": "Не удалось подготовить подключение — откройте доступ снова.",
-      "tunnelAlreadyActive": "Мир открыт из другой сессии — закройте доступ там или повторите позже.",
+      "tunnelAuthFailed": "Подключение не подготовилось. Откройте доступ снова.",
+      "tunnelAlreadyActive": "Мир открыт из другой сессии. Закройте доступ там или повторите позже.",
       "tunnelDisconnected": "Соединение с миром было прервано.",
-      "tunnelHandshakeTimeout": "Сервер доступа не подтвердил подключение — проверьте интернет и повторите.",
+      "tunnelHandshakeTimeout": "Сервер доступа не ответил. Проверьте интернет и повторите.",
       "tunnelProtocolError": "Произошла ошибка при подключении к миру.",
       "joinShareNotFound": "Не удалось найти доступный мир друга.",
       "invalidResponse": "Сервер вернул некорректный ответ.",
       "unknown": "Не удалось открыть доступ к миру.",
-      "tunnelVersionUnsupported": "Версия лаунчера устарела — обновите лаунчер, чтобы снова открывать доступ к миру.",
-      "notInvited": "Хозяин пускает только по приглашению — попросите его добавить вас.",
+      "tunnelVersionUnsupported": "Лаунчер устарел. Обновите его, чтобы открывать доступ к миру.",
+      "notInvited": "Хозяин пускает только по приглашению. Попросите его добавить вас.",
       "removedByHost": "Хозяин убрал вас из этой игры.",
-      "serverNotRunning": "Сервер не запущен — запустите его и откройте доступ снова."
+      "serverNotRunning": "Сервер не запущен. Запустите его и откройте доступ снова."
     },
     "description": {
       "label": "Описание для игроков",
@@ -3402,7 +3499,8 @@
       "stage": {
         "accountUnsupported": {
           "title": "Нужен вход в аккаунт",
-          "description": "С офлайн-ником мир не раздать — войдите через Microsoft, Ely.by, LittleSkin или Discord."
+          "description": "С офлайн-ником мир не раздать — войдите через Microsoft, Ely.by, LittleSkin или Discord.",
+          "hint": "Войдите через Microsoft, Ely.by, LittleSkin или Discord"
         },
         "offline": {
           "title": "Нет связи",
@@ -3490,9 +3588,10 @@
         "unknown": "Неизвестный игрок",
         "connectedFor": "Время в мире",
         "kick": "Выгнать {{name}}",
-        "kicked": "{{name}} выгнан и не сможет вернуться",
+        "kicked": "Игрок выгнан",
         "restore": "Пустить {{name}} обратно",
-        "removed": "Выгнан"
+        "removed": "Выгнан",
+        "kickedHint": "Зайти снова он не сможет"
       },
       "invite": {
         "title": "Пригласить",
@@ -3505,7 +3604,8 @@
         "notFound": "Никого не нашли.",
         "waiting": "Позвать можно, когда доступ откроется.",
         "notOpen": "Откройте доступ, чтобы позвать друзей.",
-        "offlineSocket": "Нет связи с сервисом друзей."
+        "offlineSocket": "Нет связи с сервисом друзей.",
+        "unpublished": "Сначала опубликуйте эту сборку."
       },
       "seats": {
         "title": "Места для гостей",
@@ -3521,8 +3621,8 @@
         "empty": "Добавьте друзей ниже — зайдут только они.",
         "remove": "Убрать {{name}} из списка",
         "playing": "Играет",
-        "removed": "{{name}} больше не в списке",
-        "added": "{{name}} в списке приглашённых",
+        "removed": "Убран из списка приглашённых",
+        "added": "Добавлен в список приглашённых",
         "add": "Добавить",
         "collectHint": "Соберите список заранее: когда откроете доступ, зайдут только эти друзья.",
         "localOnly": "Сервер Grubie ещё не получил список — лаунчер пока не впустит друзей."
@@ -3569,9 +3669,10 @@
       "action": "Опубликовать"
     },
     "refused": {
-      "full": "{{name}} не смог зайти: все места заняты.",
-      "not_invited": "{{name}} не в списке приглашённых — вход закрыт.",
-      "removed": "{{name}} пытался вернуться, но вы его убрали."
+      "full": "Все места заняты",
+      "not_invited": "Его нет в списке приглашённых",
+      "removed": "Вы убрали его из игры",
+      "title": "Игрок не смог зайти"
     },
     "transport": {
       "direct": "Напрямую",
@@ -3582,7 +3683,7 @@
       "relayHint": "Через сервер Grubie: прямое соединение недоступно или выключено"
     },
     "localModsFailed": "Не удалось загрузить локальные моды",
-    "publishInfected": "Сборка не опубликована: найден вредоносный код",
+    "publishInfected": "Найден вредоносный код",
     "publishRefused": "Сборка не опубликована",
     "publishScanUnavailable": "Не удалось проверить файлы сборки",
     "stageShort": {
@@ -3632,10 +3733,10 @@
     "preview": "Предпросмотр",
     "previewHint": "Здесь появится новая текстура",
     "nickNoPreview": "Предпросмотр будет доступен после импорта",
-    "importError": "Не удалось импортировать скин или плащ.",
+    "importError": "Не удалось импортировать скин или плащ",
     "addSkin": "Добавить скин",
     "addCape": "Добавить плащ",
-    "applyError": "Не удалось применить скин или плащ.",
+    "applyError": "Не удалось применить скин или плащ",
     "tabMine": "Мои скины",
     "tabCatalog": "Каталог",
     "catalogEmpty": "Скины не найдены",
@@ -3643,9 +3744,8 @@
     "catalogLoadingMore": "Загружаем ещё…",
     "catalogMoreError": "Не удалось загрузить ещё.",
     "catalogTake": "Добавить к себе",
-    "catalogImported": "Скин добавлен в вашу коллекцию",
     "importedNotShown": "Скин добавлен, но гардероб не обновился",
-    "importedNotShownHint": "Скин уже сохранён: откройте «Мои скины» и нажмите «Повторить».",
+    "importedNotShownHint": "Откройте «Мои скины» и нажмите «Повторить»",
     "source_all": "Все",
     "source_official": "Официальные",
     "source_community": "Сообщество",
@@ -3656,9 +3756,9 @@
     "publishNamePlaceholder": "По нему скин будут находить",
     "publishPending": "Отправлено на модерацию",
     "publishDuplicate": "Такой скин уже есть в каталоге",
-    "publishLimit": "У вас слишком много скинов на модерации",
+    "publishLimit": "Слишком много скинов на модерации",
     "publishError": "Не удалось опубликовать скин",
-    "publishRejected": "Этот скин отклонён: {{reason}}",
+    "publishRejected": "Причина: {{reason}}",
     "publishRejectedNoReason": "Этот скин был отклонён ранее",
     "source_mine": "Мои",
     "statusPending": "На модерации",
@@ -3683,9 +3783,9 @@
     "sort_downloads": "Популярные",
     "resetFilters": "Сбросить поиск и теги",
     "openError": "Не удалось открыть управление скинами",
-    "deepLinkNoAccount": "Выберите аккаунт Microsoft или Discord, чтобы забрать этот скин",
-    "deepLinkPlain": "Офлайн-аккаунтам нельзя применять скины из каталога — войдите через Microsoft или Discord",
-    "deepLinkElyby": "Скины из каталога не применить к аккаунту ely.by — скин меняется на сайте ely.by.",
+    "deepLinkNoAccount": "Скин не применить без аккаунта",
+    "deepLinkPlain": "Скин не применить к офлайн-аккаунту",
+    "deepLinkElyby": "Скин не применить к аккаунту ely.by",
     "elybyReadOnly": "Скин аккаунта ely.by меняется только на сайте ely.by — лаунчер покажет новый сам.",
     "elybyOpenSite": "Открыть ely.by",
     "errors": {
@@ -3705,7 +3805,7 @@
       "community_publish_no_token": "Войдите в аккаунт, чтобы опубликовать в каталоге",
       "community_publish_unsupported_env": "Публикация в каталоге недоступна в этой сборке",
       "skin_not_found": "Скин не найден в библиотеке",
-      "skin_not_selected": "В гардеробе не выбран скин.",
+      "skin_not_selected": "В гардеробе не выбран скин",
       "skin_service_not_available_for_account": "Сервис скинов недоступен для этого аккаунта",
       "skin_cape_remote_id_missing": "У этого плаща нет идентификатора на сервисе, загрузите его заново",
       "pack_skin_url_rejected": "Ссылка на скин из набора отклонена",
@@ -3727,7 +3827,7 @@
     "detectModel": "Определить модель по текстуре",
     "detectFailed": "Не удалось прочитать текстуру",
     "detectSame": "Модель уже совпадает с текстурой",
-    "detectApplied": "Модель изменена на «{{model}}»",
+    "detectApplied": "Модель изменена",
     "appliedNow": "Сейчас на вас этот образ",
     "change_skin": "Скин",
     "change_model": "Модель",
@@ -3781,7 +3881,7 @@
     "nickTitle": "Взять скин другого игрока",
     "selectError": "Не удалось выбрать скин",
     "renameError": "Не удалось переименовать скин",
-    "pasteError": "Не удалось прочитать вставленное изображение",
+    "pasteError": "Не удалось вставить изображение",
     "catalogLoadError": "Не удалось загрузить каталог",
     "catalogLoadErrorHint": "Сервер Grubie не ответил: попробуйте через минуту.",
     "catalogLoadErrorAuth": "Войдите в аккаунт заново, чтобы увидеть опубликованные скины.",
@@ -3794,8 +3894,8 @@
     "littleskinOpenSite": "Открыть littleskin.cn",
     "yggdrasilReadOnly": "Скин этого аккаунта меняется только на сайте его сервера — лаунчер покажет новый сам.",
     "yggdrasilOpenSite": "Открыть сайт сервера",
-    "deepLinkLittleskin": "Скины из каталога не применить к аккаунту LittleSkin — скин меняется на littleskin.cn.",
-    "deepLinkYggdrasil": "Скины из каталога не применить к этому аккаунту — скин меняется на сайте его сервера.",
+    "deepLinkLittleskin": "Скин не применить к аккаунту LittleSkin",
+    "deepLinkYggdrasil": "Скин не применить к этому аккаунту",
     "sourceFilter": "Источник скинов",
     "typeFilter": "Тип",
     "addFrom": "Откуда добавить",
@@ -3803,7 +3903,13 @@
     "deleteCapeQuestion": "Удалить плащ «{{name}}»?",
     "deleteSkinQuestion": "Удалить скин «{{name}}»?",
     "deleteSkinLoss": "Текстура будет убрана из лаунчера вместе с файлом.",
-    "openCatalog": "Открыть каталог"
+    "openCatalog": "Открыть каталог",
+    "deepLinkNoAccountHint": "Выберите аккаунт Microsoft или Discord",
+    "deepLinkPlainHint": "Войдите через Microsoft или Discord",
+    "deepLinkElybyHint": "Скин меняется на сайте ely.by",
+    "deepLinkLittleskinHint": "Скин меняется на сайте littleskin.cn",
+    "deepLinkYggdrasilHint": "Скин меняется на сайте его сервера",
+    "publishLimitHint": "Дождитесь проверки уже отправленных"
   },
   "blockedMods": {
     "title": "Найдены заблокированные моды",
@@ -3814,8 +3920,8 @@
     "defaultFolder": "Папка по умолчанию (всегда отслеживается)",
     "dropHint": "Скачанные файлы можно перетащить в это окно",
     "dropOverlay": "Отпустите файлы, чтобы добавить их",
-    "dropNoMatch": "Ни один из перетащенных файлов не подходит к нужным модам.",
-    "dropPartial": "Некоторые перетащенные файлы не подошли к нужным модам.",
+    "dropNoMatch": "Файлы не подходят к нужным модам",
+    "dropPartial": "Не все файлы подошли к нужным модам",
     "openAll": "Открыть все",
     "files": "Файлы",
     "missing": "Требуется",
@@ -3830,14 +3936,14 @@
     "undoSkip": "Вернуть",
     "substitute": "Найти на Modrinth",
     "substitutedLabel": "Заменён модом с Modrinth",
-    "substituteSuccess": "Заменён на «{{title}}» с Modrinth",
-    "substituteFailed": "На Modrinth не найдено совместимой версии",
+    "substituteSuccess": "Мод заменён версией с Modrinth",
+    "substituteFailed": "Замена недоступна",
     "searchPlaceholder": "Поиск на Modrinth…",
     "search": "Найти",
     "searchEmpty": "На Modrinth ничего не нашлось",
     "searchError": "Modrinth не ответил — проверьте интернет и повторите.",
     "substituteHint": "Найдите замену на Modrinth",
-    "substituteFailedHint": "Замена не скачалась: проверьте интернет или выберите другой мод.",
+    "substituteFailedHint": "На Modrinth нет совместимой версии",
     "progress": "Готово к установке",
     "skipWarning": "Пропущенных модов не будет в сборке — игра может вылететь.",
     "continueWithSkipped": "Продолжить без них",
@@ -3927,8 +4033,8 @@
     "openSaves": "Папка saves",
     "resetIcon": "Сбросить иконку",
     "iconResetError": "Не удалось сбросить иконку мира",
-    "renameError": "Ошибка переименования мира",
-    "renameErrorHint": "Не удалось переименовать папку мира. Закройте игру и повторите.",
+    "renameError": "Не удалось переименовать мир",
+    "renameErrorHint": "Закройте игру и переименуйте снова",
     "duplicate": "Дублировать",
     "duplicated": "Копия мира создана",
     "duplicateError": "Не удалось скопировать мир",
@@ -3937,7 +4043,7 @@
     "exported": "Мир выгружен",
     "exportError": "Не удалось выгрузить мир",
     "import": "Импорт",
-    "imported": "Мир {{name}} импортирован",
+    "imported": "Мир импортирован",
     "importError": "Не удалось импортировать мир",
     "transferErrors": {
       "worldMissing": "Папка мира отсутствует или в ней нет level.dat.",
@@ -4202,14 +4308,14 @@
     "errors": {
       "deleteTitle": "Не удалось удалить чанки",
       "resetTitle": "Не удалось сбросить чанки",
-      "backupTitle": "Не удалось создать резервную копию, ничего не изменено",
-      "worldMissing": "Папка мира отсутствует или в ней нет level.dat.",
-      "versionRunning": "Сначала закройте игру.",
-      "dimensionMissing": "Папки этого измерения больше нет.",
-      "nothingSelected": "Ничего не выделено.",
-      "tooManyChunks": "Слишком много чанков за раз. Выделите меньше и повторите.",
-      "backupFailed": "Резервная копия не создана, поэтому ничего не изменено.",
-      "failed": "Проверьте свободное место на диске и попробуйте снова."
+      "backupTitle": "Копия не создана, чанки не изменены",
+      "worldMissing": "Папка мира пропала или в ней нет level.dat",
+      "versionRunning": "Сначала закройте игру",
+      "dimensionMissing": "Папки этого измерения больше нет",
+      "nothingSelected": "Ничего не выделено",
+      "tooManyChunks": "Слишком много чанков, выделите меньше",
+      "backupFailed": "Копия не создана, поэтому ничего не изменено",
+      "failed": "Проверьте свободное место на диске"
     },
     "worldMissing": "Мир не найден",
     "missingHint": "Папку мира переименовали или удалили."
@@ -4220,9 +4326,9 @@
     "createError": "Не удалось создать резервную копию",
     "restore": "Восстановить",
     "restored": "Мир восстановлен",
-    "restoredSafety": "Прежнее состояние сохранено отдельной резервной копией — её можно вернуть.",
-    "restoredNoSafety": "Мир восстановлен, но без страховочной копии",
-    "restoredNoSafetyHint": "Прежние файлы не удалось заархивировать, они сохранены в папке .grubie-restore.",
+    "restoredSafety": "Прежнее состояние сохранено резервной копией",
+    "restoredNoSafety": "Мир восстановлен без страховочной копии",
+    "restoredNoSafetyHint": "Прежние файлы лежат в папке .grubie-restore",
     "restoreError": "Не удалось восстановить мир",
     "restoreConfirmSafety": "Перед восстановлением лаунчер сохранит текущее состояние отдельной резервной копией.",
     "deleted": "Резервная копия удалена",
@@ -4265,7 +4371,8 @@
     "deleteConfirmDated": "Резервная копия от {{date}} будет стёрта с диска.",
     "restoreQuestion": "Восстановить мир из резервной копии?",
     "deleteQuestion": "Удалить резервную копию?",
-    "preservedDeleteQuestion": "Удалить сохранённые файлы мира?"
+    "preservedDeleteQuestion": "Удалить сохранённые файлы мира?",
+    "failedHint": "Проверьте свободное место на диске"
   },
   "achievements": {
     "title": "Достижения",
@@ -4636,7 +4743,7 @@
       "to": "Куда",
       "summary": "{{time}} · ачивок: {{achievements}}",
       "confirm": "Перенести",
-      "done": "Прогресс {{nickname}} перенесён: новых ачивок — {{achievements}}, время игры +{{time}}",
+      "done": "Прогресс перенесён",
       "errors": {
         "same_account": "Это тот же аккаунт — выберите другой.",
         "nothing_to_transfer": "У {{nickname}} нет ни ачивок, ни часов игры — переносить нечего.",
@@ -4644,9 +4751,11 @@
         "cooldown": "Один из аккаунтов уже участвовал в переносе за последние 30 дней.",
         "cooldownUntil": "Один из аккаунтов недавно участвовал в переносе — следующий возможен с {{date}}.",
         "currentSession": "Не удалось продлить вход в текущий аккаунт — войдите заново и повторите.",
-        "failed": "Сервер Grubie не перенёс прогресс — попробуйте позже."
-      }
-    }
+        "failed": "Не удалось перенести прогресс"
+      },
+      "doneHint": "Новых ачивок: {{achievements}}, время игры +{{time}}"
+    },
+    "unlockedTitle": "Получено достижение"
   },
   "leaderboard": {
     "you": "(вы)",
@@ -4805,9 +4914,9 @@
     "openLogs": "Логи сборки"
   },
   "crash": {
-    "title": "Игра упала: {{version}}",
+    "title": "Игра упала",
     "culprits": "Возможный виновник",
-    "openReport": "Открыть краш-репорт"
+    "openReport": "Краш-репорт"
   },
   "aiCrash": {
     "title": "ИИ-разбор краша",
@@ -4838,7 +4947,7 @@
     "errorNothingSent": "Лог остался на вашем компьютере.",
     "feedbackSent": "Спасибо за отзыв",
     "feedbackFailed": "Не удалось отправить оценку",
-    "unresolvedDetails": "Не удалось распознать причину автоматически.",
+    "unresolvedDetails": "Причину не удалось определить автоматически",
     "confidence": {
       "high": "Высокая уверенность",
       "medium": "Средняя уверенность",
@@ -4887,7 +4996,8 @@
     "partTitle": "Часть интерфейса завершилась с ошибкой"
   },
   "ipcError": {
-    "fileOperation": "Ошибка при работе с файлами"
+    "fileOperation": "Ошибка при работе с файлами",
+    "network": "Не удалось получить данные"
   },
   "news": {
     "loadFailed": "Не удалось загрузить новости",
@@ -4926,13 +5036,14 @@
     "updated": "Обновлено {{value}}",
     "milestoneHint": "Открыть список изменений",
     "sourceFilter": "Источник новостей",
-    "loadFailedSource": "Сервер Grubie не отдал новости: попробуйте ещё раз через минуту."
+    "loadFailedSource": "Сервер Grubie не отдал новости: попробуйте ещё раз через минуту.",
+    "loadFailedHint": "Сервер Grubie не отдал новости"
   },
   "errors": {
     "code": "Код",
     "service": {
       "network": "Сеть",
-      "grubie": "Сервисы Grubie",
+      "grubie": "Сервер Grubie",
       "mirror": "Резервный сервер Grubie",
       "curseforge": "CurseForge",
       "modrinth": "Modrinth",
@@ -4941,73 +5052,73 @@
       "elyby": "Ely.by",
       "microsoft": "Microsoft",
       "discord": "Discord",
-      "disk": "Ваш диск",
+      "disk": "Диск",
       "game": "Игра",
       "launcher": "Лаунчер",
       "unknown": "Сервис",
       "littleskin": "LittleSkin"
     },
     "cause": {
-      "offline": "{{target}} — нет подключения к интернету.",
-      "dns": "{{target}} — не удалось определить адрес сервера.",
-      "refused": "{{target}} — сервер отклонил подключение.",
-      "timeout": "{{target}} — сервер не ответил вовремя.",
-      "reset": "{{target}} — соединение разорвано.",
-      "tls": "{{target}} — не удалось установить защищённое соединение.",
-      "unauthorized": "{{target}} — авторизация не принята (401).",
-      "keyRequired": "{{target}} — перестал отдавать файлы (401), резервный сервер Grubie не помог.",
-      "forbidden": "{{target}} — доступ запрещён (403).",
-      "notFound": "{{target}} — данные не найдены (404).",
-      "rateLimited": "{{target}} — слишком много запросов (429).",
-      "serverError": "{{target}} — ошибка на стороне сервиса ({{status}}).",
-      "badRequest": "{{target}} — запрос отклонён ({{status}}).",
-      "conflict": "{{target}} — конфликт данных (409).",
-      "tooLarge": "{{target}} — файл слишком большой (413).",
-      "downloadFailed": "{{target}} — часть файлов скачать не удалось.",
-      "checksum": "{{target}} — скачанный файл повреждён.",
-      "archive": "Архив повреждён или в неподдерживаемом формате.",
-      "blockedMod": "Автор мода запретил автоматическое скачивание.",
-      "untrusted": "Лаунчер заблокировал недоверенный источник или путь.",
-      "diskFull": "На диске закончилось свободное место.",
-      "accessDenied": "Нет доступа к файлу или папке.",
-      "fileBusy": "Файл занят другой программой.",
-      "fileMissing": "Файл или папка не найдены.",
-      "javaMissing": "Не найдена подходящая версия Java.",
-      "cancelled": "Операция отменена.",
-      "unknown": "Не удалось определить причину ошибки.",
-      "pathPolicy": "Файл находится вне папок, доступных лаунчеру.",
-      "invalidArgument": "Лаунчер отклонил запрос: данные не прошли проверку.",
-      "rosettaMissing": "На этом Mac не установлена Rosetta 2."
+      "offline": "Нет подключения к интернету",
+      "dns": "{{target}}: адрес сервера не найден",
+      "refused": "{{target}}: подключение отклонено",
+      "timeout": "{{target}}: нет ответа",
+      "reset": "{{target}}: соединение разорвано",
+      "tls": "{{target}}: защищённое соединение не установлено",
+      "unauthorized": "{{target}}: вход не принят (401)",
+      "keyRequired": "{{target}}: сервис не отдаёт файлы (401)",
+      "forbidden": "{{target}}: доступ закрыт (403)",
+      "notFound": "{{target}}: данные не найдены (404)",
+      "rateLimited": "{{target}}: слишком много запросов (429)",
+      "serverError": "{{target}}: сбой сервиса ({{status}})",
+      "badRequest": "{{target}}: запрос отклонён ({{status}})",
+      "conflict": "{{target}}: конфликт данных (409)",
+      "tooLarge": "{{target}}: файл слишком большой (413)",
+      "downloadFailed": "{{target}}: часть файлов не скачалась",
+      "checksum": "{{target}}: файл скачался с ошибкой",
+      "archive": "Архив повреждён или не поддерживается",
+      "blockedMod": "Автор мода запретил автоскачивание",
+      "untrusted": "Лаунчер заблокировал недоверенный источник",
+      "diskFull": "На диске закончилось место",
+      "accessDenied": "Нет доступа к файлу или папке",
+      "fileBusy": "Файл занят другой программой",
+      "fileMissing": "Файл или папка не найдены",
+      "javaMissing": "Нет подходящей версии Java",
+      "cancelled": "Операция отменена",
+      "unknown": "Причину определить не удалось",
+      "pathPolicy": "Файл вне папок, доступных лаунчеру",
+      "invalidArgument": "Лаунчер отклонил запрос: данные не прошли проверку",
+      "rosettaMissing": "На этом Mac нет Rosetta 2"
     },
     "hint": {
       "offline": "Проверьте подключение к интернету и повторите.",
       "dns": "Скорее всего, мешает DNS, VPN или блокировка провайдера, а не лаунчер.",
       "refused": "Подключение может блокировать провайдер, антивирус или брандмауэр.",
-      "timeout": "Интернет медленный или сервис перегружен — попробуйте ещё раз.",
+      "timeout": "Интернет медленный или сервис перегружен, попробуйте ещё раз.",
       "reset": "Так бывает при нестабильном интернете или фильтрации трафика провайдером.",
       "tls": "Проверьте дату и время на компьютере, антивирус с проверкой HTTPS и настройки прокси.",
       "unauthorized": "Войдите в аккаунт заново.",
-      "keyRequired": "Ваш аккаунт ни при чём — мы исправим это у себя, попробуйте позже.",
+      "keyRequired": "Аккаунт ни при чём: мы исправим это у себя, попробуйте позже.",
       "forbidden": "Сервис закрыл доступ: файл может быть недоступен в вашем регионе или удалён автором.",
       "notFound": "Похоже, данные удалены на стороне сервиса.",
       "rateLimited": "Подождите пару минут и повторите.",
-      "serverError": "Это сбой на стороне сервиса, а не у вас — попробуйте позже.",
-      "badRequest": "Проверьте введённые данные, а если ошибка повторится — пришлите код в поддержку.",
+      "serverError": "Сбой на стороне сервиса, а не у вас: попробуйте позже.",
+      "badRequest": "Проверьте введённые данные, а если ошибка повторится, пришлите код в поддержку.",
       "conflict": "Обновите данные и повторите.",
       "tooLarge": "Уменьшите размер файла и повторите.",
       "downloadFailed": "Проверьте интернет и повторите: недокачанные файлы будут скачаны заново.",
       "checksum": "Скачайте файл заново: он мог испортиться из-за сети или прокси.",
-      "archive": "Скачайте файл заново — текущий архив прочитать не удалось.",
+      "archive": "Скачайте файл заново: архив не читается.",
       "blockedMod": "Скачайте файл вручную по ссылке в окне заблокированных модов.",
-      "untrusted": "Сработала защита лаунчера — если файл надёжный, пришлите код в поддержку.",
+      "untrusted": "Сработала защита лаунчера: если файл надёжный, пришлите код в поддержку.",
       "diskFull": "Освободите место на диске и повторите.",
       "accessDenied": "Закройте программы, которые держат файл, проверьте антивирус и права на папку.",
       "fileBusy": "Закройте игру или проводник, которые держат файл, и повторите.",
-      "fileMissing": "Проверьте целостность сборки — файлы могли удалить вручную или антивирусом.",
+      "fileMissing": "Проверьте файлы сборки: их могли удалить вручную или антивирусом.",
       "javaMissing": "Выберите Java в настройках сборки или разрешите лаунчеру скачать её.",
-      "unknown": "Скопируйте детали и приложите их к обращению в поддержку.",
+      "unknown": "Скопируйте подробности и приложите их к обращению в поддержку.",
       "pathPolicy": "Откройте файл через диалог выбора файла в лаунчере, чтобы выдать ему доступ.",
-      "invalidArgument": "Сработала защита лаунчера — пришлите код в поддержку.",
+      "invalidArgument": "Сработала защита лаунчера: пришлите код в поддержку.",
       "rosettaMissing": "Запустите игру, и лаунчер предложит установить Rosetta 2."
     },
     "serverCode": "Ответ сервера: {{code}}"
@@ -5033,7 +5144,10 @@
       "noAccountShort": "нужен вход",
       "offlineAccountShort": "не для офлайн-аккаунта",
       "noAccount": "Войдите в аккаунт, чтобы пользоваться ассистентом.",
-      "offlineAccount": "Для ассистента войдите через Microsoft, Discord, Ely.by или LittleSkin."
+      "offlineAccount": "Для ассистента войдите через Microsoft, Discord, Ely.by или LittleSkin.",
+      "toastTitle": "Ассистент недоступен",
+      "noAccountHint": "Войдите в аккаунт",
+      "offlineAccountHint": "Войдите через Microsoft, Discord, Ely.by или LittleSkin"
     },
     "errors": {
       "stepLimit": {
@@ -5301,7 +5415,7 @@
         "internet": "Нужен интернет",
         "account": "Нужен выбранный аккаунт"
       },
-      "revoked": "Разрешение отозвано: {{name}}"
+      "revoked": "Разрешение отозвано"
     },
     "suggestions": {
       "crash": "Почему упала моя сборка?",
@@ -5698,10 +5812,10 @@
     "saved": "Файл сохранён",
     "savedOverExternal": "Версия с диска сохранена в «Копиях файла»",
     "saveFailed": "Не удалось сохранить файл",
-    "saveFailedHint": "Правки остались в редакторе. Закройте игру или программу с этим файлом и сохраните снова.",
-    "backupFailedHint": "Копию сделать не удалось, файл не изменён. Правки остались в редакторе.",
+    "saveFailedHint": "Закройте игру или программу с этим файлом",
+    "backupFailedHint": "Копия не создана, файл не изменён",
     "readFailed": "Не удалось прочитать файл",
-    "readFailedHint": "Закройте игру или программу с этим файлом и повторите",
+    "readFailedHint": "Закройте игру или программу с этим файлом",
     "tooLarge": "Файл слишком большой для редактора",
     "unsaved": "Есть несохранённые изменения",
     "unsavedHint": "Правки в конфиге не сохранены и пропадут",
@@ -5773,7 +5887,7 @@
     },
     "resetDone": "Файл сброшен",
     "resetFailed": "Не удалось сбросить файл",
-    "resetFailedHint": "Закройте игру или программу с этим файлом и повторите",
+    "resetFailedHint": "Закройте игру или программу с этим файлом",
     "restoredFile": "Файл восстановлен",
     "missing": {
       "title": "Файла нет",
@@ -5875,16 +5989,16 @@
     "changelogFailed": "Не удалось загрузить список изменений с {{site}}.",
     "loadFailed": "Не удалось загрузить модпак с {{site}}",
     "loadFailedHint": "Сборка работает как обычно; проверьте подключение и повторите.",
-    "downloadFailedHint": "Новая версия не скачалась с {{site}}: проверьте подключение и повторите.",
+    "downloadFailedHint": "Новая версия не скачалась с {{site}}",
     "downloadsCount": "Скачиваний: {{value}}",
     "upToDate": "У вас последняя версия модпака.",
     "updateTo": "Обновить до {{version}}",
     "switchTo": "Перейти на {{version}}",
     "newInstance": "Новая сборка с {{version}}",
-    "otherGame": "Эта версия для Minecraft {{version}}",
+    "otherGame": "Модпак для другой версии игры",
     "otherGameHint": "Версию игры не сменить: модпак установится новой сборкой, а текущая не изменится.",
-    "otherProject": "Это файл другого модпака: {{title}}",
-    "loaderMissing": "Не нашлась версия загрузчика, которая нужна этой версии модпака.",
+    "otherProject": "Это файл другого модпака",
+    "loaderMissing": "Не найдена нужная версия загрузчика",
     "openSite": "Открыть на {{site}}",
     "copyIds": "Скопировать ID модпака и версии",
     "fromFile": "Из архива",
@@ -5907,7 +6021,9 @@
       "noBase": "Лаунчер не знает, что в сборку пришло из модпака: так бывает с копиями из экспорта.",
       "unsaved": "Сначала сохраните или сбросьте изменения.",
       "running": "Закройте игру, чтобы обновить сборку.",
-      "offline": "Нет подключения к {{site}}."
+      "offline": "Нет подключения к {{site}}.",
+      "noBaseHint": "Неизвестно, какие файлы пришли из модпака",
+      "noBaseDetails": "Так бывает с копиями сборок из экспорта."
     },
     "preview": {
       "title": "Вот что изменит обновление",
@@ -5928,11 +6044,11 @@
       "protected": "Настройки игры, список серверов и миры не трогаем",
       "sameMods": "Список модов не меняется."
     },
-    "done": "Сборка обновлена до {{version}}",
-    "doneHint": "Если что-то пошло не так, верните прошлую версию на вкладке «Модпак».",
-    "doneWithGaps": "Сборка обновлена до {{version}}, но скачались не все файлы",
+    "done": "Сборка обновлена",
+    "doneHint": "Прошлую версию можно вернуть на вкладке «Модпак»",
+    "doneWithGaps": "Сборка обновлена без части файлов",
     "failed": "Не удалось обновить сборку",
-    "failedHint": "Сборка возвращена к версии {{version}}.",
+    "failedHint": "Сборка возвращена к версии {{version}}",
     "rollback": {
       "summary": "Прошлое обновление: {{from}} → {{to}} · {{date}}",
       "action": "Вернуть {{version}}",
@@ -5943,7 +6059,7 @@
       "filesHint_other": "Откат вернёт {{count}} файла из копий, сохранённых перед обновлением:",
       "filesNone": "Сохранять файлы не пришлось — откат вернёт только версию модпака.",
       "removes": "Новых файлов из обновления уберёт: {{count}}",
-      "done": "Сборка возвращена к версии {{version}}",
+      "done": "Сборка возвращена к прошлой версии",
       "failed": "Не удалось вернуть прошлую версию"
     },
     "archive": {
@@ -5961,8 +6077,10 @@
       "howMods": "Моды автора обновятся, а добавленные или выключенные вами останутся как есть.",
       "howConfigs": "Изменённые вами файлы настроек заменятся версией автора, ваши копии сохранятся для отката.",
       "howKept": "Миры, настройки игры и список серверов не трогаем.",
-      "howPreview": "Лаунчер покажет, что изменится, и даст вернуть прошлую версию."
-    }
+      "howPreview": "Лаунчер покажет, что изменится, и даст вернуть прошлую версию.",
+      "badUrlTitle": "Неверная ссылка на модпак"
+    },
+    "otherGameNewInstance": "Установите модпак новой сборкой"
   },
   "mirror": {
     "modes": {
@@ -6218,7 +6336,8 @@
     "rotateLeft": "Повернуть влево",
     "rotateRight": "Повернуть вправо",
     "cropFailed": "Не удалось подготовить изображение",
-    "loadFailed": "Не удалось прочитать файл изображения"
+    "loadFailed": "Не удалось прочитать файл изображения",
+    "cropFailedHint": "Выберите другую картинку"
   },
   "newInstance": {
     "sources": {
@@ -6259,7 +6378,8 @@
       "reserved": "Windows не даст создать папку с таким именем.",
       "tooLong": "Не длиннее {{max}} символов.",
       "taken": "Сборка с таким названием уже есть.",
-      "folderTaken": "Папка с таким названием уже есть в versions."
+      "folderTaken": "Папка с таким названием уже есть в versions.",
+      "folderTakenTitle": "Папка с таким именем уже есть"
     },
     "versionKind": {
       "release": "Релизы",
@@ -6279,9 +6399,10 @@
       "use": "Взять Minecraft {{version}}",
       "unknownVersion": "Сервер не сообщил версию — выберите её сами.",
       "applied": "Быстрый вход: {{address}}",
-      "versionMissing": "Этой версии нет в списке — выберите близкую.",
+      "versionMissing": "Версии сервера нет в списке",
       "known": "Серверы из ваших сборок",
-      "clear": "Убрать сервер"
+      "clear": "Убрать сервер",
+      "versionMissingHint": "Выберите близкую версию"
     },
     "minecraftVersion": "Версия Minecraft",
     "allVersions": "Все версии",
@@ -6319,11 +6440,11 @@
     "cancelConfirmKeep": "Продолжить установку",
     "installCancelled": "Установка отменена",
     "modpackFileRequired": "Файл модпака так и не появился",
-    "modpackFileRequiredHint": "Модпак нельзя пропустить или заменить: скачайте файл вручную и добавьте в окно.",
+    "modpackFileRequiredHint": "Скачайте файл вручную и добавьте его в окно",
     "contentFailed": "Сборка не создана: не удалось записать её файлы",
-    "contentFailedHint": "Проверьте свободное место на диске и повторите.",
-    "extraFilesFailed": "Сборка создана, но скачались не все файлы",
-    "extraFilesFailedHint": "Подробности в журнале ошибок.",
+    "contentFailedHint": "Проверьте свободное место на диске",
+    "extraFilesFailed": "Сборка создана без части файлов",
+    "extraFilesFailedHint": "Подробности в журнале ошибок",
     "modpacksNoneForFilters": "Под выбранные версию и загрузчик модпаков нет — смените фильтры.",
     "modpacksNoneForAuthor": "Других модпаков у этого автора здесь нет — снимите фильтр по автору.",
     "modpacksCatalogEmpty": "{{source}} не прислал модпаки — повторите через минуту.",
@@ -6331,7 +6452,8 @@
     "findVersion": "Найти версию",
     "loaderVersionOf": "Версия {{loader}}",
     "noOwnServer": "без своего сервера",
-    "similarBadge": "уже есть"
+    "similarBadge": "уже есть",
+    "contentFailedTitle": "Не удалось записать файлы сборки"
   },
   "community": {
     "search": "Поиск по названию сборки",
@@ -6446,23 +6568,30 @@
       "unverified": "Новая версия установилась не полностью, поэтому сборка осталась на прежней.",
       "notFound": "Эта версия больше недоступна для вашей версии Minecraft."
     },
-    "done": "Загрузчик переключён на {{version}}",
-    "doneHint": "Версия {{version}} сохранена: вернуть её можно в настройках сборки.",
+    "done": "Загрузчик переключён",
+    "doneHint": "{{version}} можно вернуть в настройках сборки",
     "failed": "Не удалось сменить версию загрузчика",
-    "failedHint": "Сборка осталась на {{version}}.",
-    "cancelled": "Смена версии отменена — сборка не изменилась.",
+    "failedHint": "Сборка осталась на {{version}}",
+    "cancelled": "Смена версии отменена",
     "requirements": {
       "title": "Требования модов",
       "empty": "Ни один мод не ограничивает версию загрузчика"
     },
     "ornithe": {
-      "title": "Моды собраны под другое поколение Ornithe",
-      "switchHint": "{{mods}} под gen{{generation}}, а сборка на gen{{current}}: переключите загрузчик.",
+      "title": "Моды под другое поколение Ornithe",
+      "switchHint": "Сборка на gen{{current}}, а моды под gen{{generation}}",
       "switchAction": "Переключить на gen{{generation}}",
-      "switching": "Переключаем загрузчик на {{version}}…",
+      "switching": "Переключаем загрузчик…",
       "mixedTitle": "Моды под разные поколения Ornithe",
-      "mixedHint": "{{mods}} под gen{{generation}}: удалите их или поставьте версии под gen{{current}}.",
-      "more": "{{list}} и ещё {{count}}"
+      "mixedHint": "Удалите лишние моды или поставьте версии под gen{{current}}",
+      "more": "{{list}} и ещё {{count}}",
+      "modsDetails": "Моды под gen{{generation}}: {{mods}}"
+    },
+    "cancelledHint": "Сборка не изменилась",
+    "errorHints": {
+      "running": "Сначала закройте игру",
+      "unverified": "Новая версия встала не полностью, сборка на прежней",
+      "notFound": "Версия больше недоступна для этого Minecraft"
     }
   },
   "tray": {
@@ -6502,7 +6631,7 @@
     },
     "whatsNew": "Что нового в {{version}}",
     "notesUnavailable": "Список изменений недоступен",
-    "notesUnavailableHint": "Описание ещё не опубликовано, обновить можно и без него.",
+    "notesUnavailableHint": "Описание ещё не готово, обновиться можно и без него",
     "errors": {
       "unknown": "Обновление не скачалось — лаунчер попробует позже.",
       "target": "Сервер обновлений",
@@ -6510,10 +6639,11 @@
       "startAnyway": "Лаунчер запустится на текущей версии."
     },
     "portable": {
-      "title": "Вышла версия {{version}}",
-      "description": "Скачайте новый архив и перенесите в него папку data — сборки и настройки сохранятся.",
+      "title": "Вышла новая версия",
+      "description": "Перенесите папку data в новый архив",
       "download": "Скачать",
-      "hide": "Скрыть"
+      "hide": "Скрыть",
+      "details": "Сборки и настройки хранятся в папке data и сохранятся после переноса."
     }
   },
   "trayPopup": {
@@ -6567,16 +6697,28 @@
       "stillMissing": "Папка всё ещё недоступна.",
       "busy": "Перенос недоступен, пока запущена игра или сервер либо идёт установка.",
       "stale": "Папка изменилась — выберите её ещё раз.",
-      "failed": "Не удалось сменить папку данных."
+      "failed": "Не удалось сменить папку данных"
     },
     "dedupeOffer": {
       "title": "Данные перенесены на другой диск",
-      "description": "Одинаковые файлы сборок стали копиями — объедините их, чтобы вернуть место.",
+      "description": "Одинаковые файлы сборок стали копиями",
       "action": "Объединить",
       "running": "Объединяем одинаковые файлы…"
     },
     "otherDrives": "Другие диски:",
-    "driveHint": "Хранить сборки, Java и миры на диске {{drive}} (свободно {{free}})"
+    "driveHint": "Хранить сборки, Java и миры на диске {{drive}} (свободно {{free}})",
+    "problemHints": {
+      "same": "Данные уже лежат в этой папке",
+      "nested": "Папка внутри текущей папки данных",
+      "notEmpty": "В папке уже есть другие файлы",
+      "readOnly": "Нет прав на запись в эту папку",
+      "space": "Нужно {{size}}, свободно {{free}}",
+      "protected": "Это системная папка или папка лаунчера",
+      "cleanupPending": "Папка ещё очищается после прошлого переноса",
+      "noData": "В папке нет данных Grubie Launcher",
+      "busy": "Идёт игра, сервер или установка",
+      "stale": "Папка изменилась: выберите её ещё раз"
+    }
   },
   "supportReport": {
     "title": "Отчёт для поддержки",
@@ -6615,7 +6757,7 @@
     "send": "Отправить отчёт",
     "retry": "Повторить",
     "saveToFile": "Сохранить в файл",
-    "saved": "Отчёт сохранён — приложите файл к сообщению в поддержку",
+    "saved": "Отчёт сохранён",
     "saveHint": "Если отправка не проходит, сохраните отчёт в файл и приложите его к сообщению в поддержку.",
     "openAction": "Отчёт для поддержки",
     "failed": {
@@ -6626,10 +6768,11 @@
       "tooLarge": "Отчёт слишком большой для сервера Grubie — сохраните его в файл.",
       "rejected": "Сервер Grubie не принял отчёт — сохраните его в файл и отправьте в поддержку."
     },
-    "saveFailed": "Не удалось сохранить отчёт в файл"
+    "saveFailed": "Не удалось сохранить отчёт в файл",
+    "savedHint": "Приложите файл к сообщению в поддержку"
   },
   "supportReply": {
-    "title": "Поддержка ответила на {{code}}",
+    "title": "Поддержка ответила",
     "open": "Открыть"
   },
   "launchStage": {
@@ -6644,11 +6787,16 @@
     "minimizeHint": "Лаунчер свернётся, когда откроется окно игры"
   },
   "launchStall": {
-    "title": "{{version}} слишком долго запускается",
-    "silent": "Процесс игры давно ничего не пишет. Отправьте отчёт — в нём видно, на каком шаге остановился запуск.",
-    "quiet": "Игра перестала писать в лог. Отправьте отчёт — в нём видно, на каком шаге остановился запуск.",
-    "auth": "Игра остановилась на авторизации, ещё до старта Minecraft. Обычно мешает VPN, прокси, обход блокировок (Zapret, GoodbyeDPI) или антивирус: отключите их на время игры или добавьте grubielauncher.com и javaw.exe в исключения. Не помогло — отправьте отчёт.",
-    "report": "Отправить отчёт"
+    "title": "Игра долго запускается",
+    "silent": "Игра давно ничего не пишет",
+    "quiet": "Игра перестала писать в лог",
+    "auth": "Застряла на входе: мешает VPN или антивирус",
+    "memory": "Мало свободной памяти, подождите",
+    "dependencies": "FoxLoader качает файлы, подождите",
+    "report": "Отправить отчёт",
+    "authDetails": "Отключите VPN, прокси, Zapret или GoodbyeDPI на время игры или добавьте grubielauncher.com и javaw.exe в исключения антивируса.",
+    "memoryDetails": "Закройте браузер и другие программы, чтобы запуск пошёл быстрее.",
+    "dependenciesDetails": "Если перезапустить игру, скачанное останется."
   },
   "jarMods": {
     "title": "Minecraft.jar",
@@ -6858,31 +7006,40 @@
     "empty": "Java пока нет — лаунчер сам скачает нужную при первом запуске",
     "groupLauncher": "По версии Java",
     "groupInstalled": "Установленные",
-    "added": "Java добавлена: {{name}}",
+    "added": "Java добавлена",
     "addFailed": {
-      "not_java": "Это не Java: выберите файл java (в Windows — java.exe или javaw.exe) в папке bin",
-      "managed": "Эта Java уже принадлежит лаунчеру — выберите её по номеру версии",
-      "failed": "Не удалось добавить Java"
+      "not_java": "Это не Java, выберите файл java в папке bin",
+      "managed": "Эта Java уже есть в лаунчере, выберите её по версии",
+      "failed": "Не удалось добавить Java",
+      "notJavaDetails": "В Windows это java.exe или javaw.exe"
     },
-    "defaultFailed": "Эта Java больше недоступна — список обновлён",
+    "defaultFailed": "Эта Java больше недоступна",
     "launch": {
       "downloading": "Скачиваем Java {{major}}…",
-      "busy": "Дождитесь окончания установки, затем запустите игру",
+      "busy": "Установка Java ещё идёт",
       "downloadFailed": "Не удалось скачать Java {{major}}",
-      "downloadFailedHint": "Проверьте интернет или выберите установленную Java в настройках сборки.",
+      "downloadFailedHint": "Проверьте интернет или выберите Java в настройках сборки",
       "missing": "Java, выбранная для сборки, не найдена",
       "untrusted": "Java, выбранной для сборки, нет в списке лаунчера",
-      "chosenHint": "Выберите Java заново в настройках сборки или верните автоматический выбор.",
+      "chosenHint": "Выберите Java заново или верните автовыбор",
       "openSettings": "Настройки сборки",
-      "notInstalled": "Java {{major}} не установлена — запустите проверку целостности",
-      "rosettaMissing": "Для этой версии на Apple Silicon нужна Rosetta 2",
-      "rosettaHint": "Установка займёт около минуты и попросит пароль от Mac.",
+      "notInstalled": "Java {{major}} не установлена",
+      "rosettaMissing": "Для этой версии нужна Rosetta 2",
+      "rosettaHint": "Установка займёт минуту и попросит пароль от Mac",
       "installRosetta": "Установить Rosetta",
       "rosettaInstalling": "Устанавливаем Rosetta 2…",
       "rosettaPrompt": "Grubie Launcher хочет установить Rosetta 2, чтобы запускать старые версии Minecraft.",
-      "rosettaInstalled": "Rosetta 2 установлена — запустите игру ещё раз",
-      "rosettaFailed": "Rosetta 2 не установилась — поставьте её в Терминале: softwareupdate --install-rosetta"
-    }
+      "rosettaInstalled": "Rosetta 2 установлена",
+      "rosettaFailed": "Rosetta 2 не установилась",
+      "busyHint": "Запустите игру, когда она закончится",
+      "missingToast": "Выбранная Java не найдена",
+      "untrustedToast": "Выбранной Java нет в списке лаунчера",
+      "notInstalledHint": "Запустите проверку целостности сборки",
+      "rosettaInstalledHint": "Запустите игру ещё раз",
+      "rosettaFailedHint": "Установите её через Терминал",
+      "rosettaFailedDetails": "Команда для Терминала: softwareupdate --install-rosetta"
+    },
+    "defaultFailedHint": "Список обновлён"
   },
   "seasonal": {
     "turnOff": "Выключить оформление",
@@ -6954,7 +7111,7 @@
     "presets": {
       "title": "Готовые наборы",
       "custom": "Сейчас свой вариант: набор заменит его, но это можно отменить",
-      "applied": "Набор «{{name}}» применён",
+      "applied": "Набор интерфейса применён",
       "undo": "Отменить",
       "command": "Набор интерфейса: {{name}}",
       "standard": {
@@ -6971,11 +7128,11 @@
       }
     },
     "resetDone": "Расположение сброшено",
-    "hiddenDone": "Скрыто: «{{name}}»",
+    "hiddenDone": "Скрыто",
     "restore": "Вернуть",
     "reorder": "Переместить «{{name}}»: перетащите или нажмите ↑ ↓",
     "cancelHint": "Отменить правку · Esc",
-    "resetPart": "Сброшено: «{{name}}»",
+    "resetPart": "Сброшено",
     "dock": {
       "hide": "Скрывать список сборок",
       "title": "Сборок в списке",
@@ -7001,7 +7158,7 @@
     "edit": "Изменить",
     "duplicate": "Сделать копию",
     "delete": "Удалить тему",
-    "saved": "Тема «{{name}}» сохранена",
+    "saved": "Тема сохранена",
     "limit": "Можно сохранить до {{count}} тем",
     "command": "Тема: {{name}}",
     "builtIn": {
@@ -7083,13 +7240,15 @@
       "pasteTitle": "Вставить код темы",
       "pasteDescription": "Код переносит только цвета, картинка фона передаётся файлом темы",
       "add": "Добавить тему",
-      "imported": "Тема «{{name}}» добавлена",
-      "exported": "Тема «{{name}}» сохранена в файл",
+      "imported": "Тема добавлена",
+      "exported": "Тема сохранена в файл",
       "exportFailed": "Не удалось сохранить тему в файл",
       "badFile": "Это не файл темы Grubie или он повреждён",
       "badCode": "Код темы не распознан",
-      "unreadable": "Тема не прошла проверку читаемости: с такими цветами текст не прочитать",
-      "codeNoPicture": "Картинка фона не вошла в код — сохраните тему в файл"
+      "unreadable": "Тема не прошла проверку читаемости",
+      "codeNoPicture": "Картинка фона не вошла в код",
+      "unreadableHint": "С такими цветами текст не прочитать",
+      "codeNoPictureHint": "Чтобы передать её, сохраните тему в файл"
     },
     "gallery": {
       "tab": "Галерея",
@@ -7098,8 +7257,8 @@
       "publishBody": "После проверки модератором тему увидят все в галерее и на сайте, автором будет ваш ник.",
       "publishPicture": "Картинка фона будет сжата до 1920×1080.",
       "publishAction": "Опубликовать",
-      "signIn": "Войдите в аккаунт, чтобы публиковать темы в галерею",
-      "published": "Тема «{{name}}» отправлена на проверку",
+      "signIn": "Войдите, чтобы публиковать темы",
+      "published": "Тема отправлена на проверку",
       "publishedHint": "Статус в «Галерее тем», в блоке «Мои публикации»",
       "search": "Поиск тем",
       "modeLabel": "Основа",
@@ -7116,7 +7275,7 @@
       "mine": "Мои публикации",
       "unpublish": "Снять с публикации",
       "unpublishConfirm": "Тема «{{name}}» пропадёт из галереи, но останется у тех, кто её уже установил.",
-      "unpublished": "Тема «{{name}}» снята с публикации",
+      "unpublished": "Тема снята с публикации",
       "installTitle": "Установить тему «{{name}}»?",
       "installBy": "Тема от {{author}} появится среди ваших и сразу включится.",
       "installHint": "Тема появится среди ваших тем и сразу включится.",
@@ -7135,28 +7294,29 @@
         "rejected": "Отклонена"
       },
       "errors": {
-        "bad_picture": "Картинку фона не удалось подготовить: нужна PNG, JPG или WEBP не меньше 360 px",
-        "duplicate": "Такая тема уже есть в галерее или ждёт проверки",
-        "duplicateRejected": "Эту тему уже отклонили — причина ниже",
+        "bad_picture": "Нужна картинка PNG, JPG или WEBP от 360 px",
+        "duplicate": "Такая тема уже есть в галерее",
+        "duplicateRejected": "Эту тему уже отклонили",
         "publish_banned": "Публикация в галерею для вашего аккаунта закрыта",
-        "unreadable": "Тема не прошла проверку читаемости: с такими цветами текст не прочитать",
-        "pending_limit": "На проверке уже 5 ваших тем — дождитесь решения",
+        "unreadable": "С такими цветами текст не прочитать",
+        "pending_limit": "На проверке уже 5 ваших тем: дождитесь решения",
         "name_required": "У темы должно быть название",
-        "offline": "Сервер Grubie не отвечает — проверьте интернет",
+        "offline": "Сервер Grubie не отвечает: проверьте интернет",
         "failed": "Не удалось опубликовать тему",
         "install": "Не удалось установить тему из галереи",
         "unpublish": "Не удалось снять тему с публикации",
         "load": "Галерея тем не загрузилась",
-        "notFound": "Тема не найдена: возможно, автор её удалил",
+        "notFound": "Тема не найдена",
         "mineFailed": "Сервер Grubie не отдал ваши публикации",
         "loadFailed": "Сервер Grubie не отвечает — галерея тем не загрузилась",
-        "installBroken": "Тема пришла неполной или с картинкой не того формата"
+        "installBroken": "Тема пришла неполной или с картинкой не того формата",
+        "notFoundHint": "Возможно, автор её удалил"
       },
       "unpublishQuestion": "Снять тему «{{name}}» с публикации?",
       "open": "Галерея тем",
       "installing": "Устанавливается…"
     },
-    "deleted": "Тема «{{name}}» удалена",
+    "deleted": "Тема удалена",
     "unsavedHint": "Несохранённые правки темы «{{name}}» пропадут."
   },
   "launchSettings": {
@@ -7203,15 +7363,18 @@
     }
   },
   "launchHooks": {
-    "preLaunchFailed": "Команда перед запуском не дала запустить игру",
-    "preLaunchExitCode": "Код выхода {{code}} — исправьте команду в настройках «Запуск в Linux».",
-    "preLaunchTimedOut": "Она не завершилась за 2 минуты."
+    "preLaunchFailed": "Игру остановила команда перед запуском",
+    "preLaunchExitCode": "Код выхода {{code}}: исправьте команду в настройках",
+    "preLaunchTimedOut": "Команда не завершилась за 2 минуты"
   },
   "launchMemory": {
     "title": "Запустить при нехватке памяти?",
     "text": "Свободно {{free}} ГБ, а игре выделено {{allocated}} ГБ — игра будет зависать.",
     "hint": "Закройте другие программы или уменьшите память сборки.",
-    "playAnyway": "Запустить"
+    "lowFree": "Свободно всего {{free}} ГБ памяти — закройте браузер и другие программы перед запуском.",
+    "overLimit": "На компьютере {{total}} ГБ памяти — игре можно выделить не больше {{limit}} ГБ.",
+    "playAnyway": "Запустить",
+    "playWithLimit": "Запустить с {{limit}} ГБ"
   },
   "playAs": {
     "menu": "Запустить от аккаунта…",
@@ -7251,12 +7414,14 @@
     }
   },
   "diskRoom": {
-    "description": "Нужно {{needed}}, на {{drive}} есть {{free}} — освободите место или смените папку данных."
+    "description": "Нужно {{needed}}, на {{drive}} есть {{free}} — освободите место или смените папку данных.",
+    "short": "Нужно {{needed}}, на {{drive}} свободно {{free}}",
+    "hint": "Освободите место или смените папку данных"
   },
   "serverAdmin": {
     "actionFailed": "Сервер не выполнил действие",
-    "banned": "{{name}} забанен",
-    "kicked": "{{name}} выгнан с сервера",
+    "banned": "Игрок забанен",
+    "kicked": "Игрок выгнан с сервера",
     "kickMessage": "Вас выгнал хозяин сервера.",
     "stoppedTitle": "Сервер остановлен",
     "stoppedDescription": "Запустите сервер — здесь появятся игроки, белый список, операторы, баны и правила игры.",
@@ -7313,9 +7478,9 @@
     "offHint": "У сборки свои настройки: при подключении они сохранятся в резервной копии.",
     "pending": "Общие настройки применятся при первом запуске",
     "connected": "Сборка подключена к общим настройкам",
-    "disconnected": "Сборка отключена: вернули её собственные настройки",
-    "groupOn": "{{group}}: теперь общие для всех сборок",
-    "groupOff": "{{group}}: вернули настройки сборки",
+    "disconnected": "Сборка отключена от общих настроек",
+    "groupOn": "Теперь общие для всех сборок",
+    "groupOff": "Вернулись настройки сборки",
     "failed": "Не удалось изменить общие настройки",
     "groups": {
       "controls": "Управление",
@@ -7371,7 +7536,8 @@
       "history_few": "{{count}} команды",
       "history_many": "{{count}} команд",
       "history_other": "{{count}} команды"
-    }
+    },
+    "disconnectedHint": "Вернулись её собственные настройки"
   },
   "launcherImport": {
     "copyNote": "Сборки копируются: в старом лаунчере всё останется на месте.",
@@ -7445,7 +7611,8 @@
       "done_few": "Перенесено {{count}} сборки",
       "done_many": "Перенесено {{count}} сборок",
       "done_other": "Перенесено {{count}} сборки",
-      "partial": "Перенесено: {{count}}, с ошибкой: {{failed}}"
+      "partial": "Перенесено: {{count}}, с ошибкой: {{failed}}",
+      "partialTitle": "Часть сборок не перенеслась"
     },
     "stop": "Остановить",
     "again": "Перенести ещё",
@@ -7486,14 +7653,16 @@
     "notFoundHint": "Попробуйте позже: Modrinth или CurseForge не ответил, или по ссылке ничего нет.",
     "noInstances": "Пока нет сборок, которые можно менять",
     "createInstance": "Новая сборка",
-    "installed": "«{{title}}» установлен в «{{instance}}»",
+    "installed": "Установлено в сборку",
     "withDependencies": "Вместе с зависимостями: {{count}}",
     "openInstance": "Открыть сборку",
-    "blocked": "Автор запретил скачивание — добавьте файл в сборку вручную",
+    "blocked": "Автор запретил скачивание",
     "alreadyThere": "Установлен",
     "running": "Игра запущена",
     "noVersion": "Нет подходящей версии",
-    "install": "Установить"
+    "install": "Установить",
+    "dependenciesMissing": "Нет подходящих зависимостей: {{names}}",
+    "blockedHint": "Добавьте файл в сборку вручную"
   },
   "catalog": {
     "searchPlaceholder": "Поиск или ссылка на Modrinth и CurseForge",
@@ -7651,23 +7820,23 @@
     "restore": "Вернуть всё как было",
     "continue": "Продолжить",
     "locked": "Идёт поиск виновника — моды можно будет менять после выхода из мастера",
-    "reminder": "Поиск виновника в «{{name}}» не закончен",
-    "reminderHint": "Часть модов выключена: продолжите поиск или выйдите из мастера, чтобы вернуть их.",
+    "reminder": "Поиск виновника не закончен",
+    "reminderHint": "Часть модов выключена до конца поиска",
     "finished": "Моды вернулись как были",
-    "finishedDisabled_one": "Моды вернулись как были, виновник выключен",
-    "finishedDisabled_few": "Моды вернулись как были, {{count}} мода выключены",
-    "finishedDisabled_many": "Моды вернулись как были, {{count}} модов выключены",
-    "finishedDisabled_other": "Моды вернулись как были, {{count}} мода выключены",
+    "finishedDisabled_one": "Моды возвращены, виновник выключен",
+    "finishedDisabled_few": "Моды возвращены, {{count}} мода выключены",
+    "finishedDisabled_many": "Моды возвращены, {{count}} модов выключены",
+    "finishedDisabled_other": "Моды возвращены, {{count}} мода выключены",
     "renameFailed_one": "Не удалось переключить {{count}} файл",
     "renameFailed_few": "Не удалось переключить {{count}} файла",
     "renameFailed_many": "Не удалось переключить {{count}} файлов",
     "renameFailed_other": "Не удалось переключить {{count}} файла",
-    "renameFailedHint": "Файл занят другой программой: закройте её и повторите шаг.",
+    "renameFailedHint": "Файл занят другой программой: закройте её и повторите шаг",
     "reason": {
-      "running": "Сначала закройте игру — пока она запущена, файлы модов заняты.",
-      "exists": "Поиск в этой сборке уже идёт.",
-      "missing": "Поиск в этой сборке уже закончен.",
-      "changed": "Папка с модами изменилась — откройте мастер заново."
+      "running": "Закройте игру: файлы модов заняты",
+      "exists": "Поиск в этой сборке уже идёт",
+      "missing": "Поиск в этой сборке уже закончен",
+      "changed": "Папка модов изменилась: откройте мастер заново"
     },
     "how": {
       "title": "Как это работает",
@@ -7756,15 +7925,18 @@
     },
     "entry": {
       "crash": "Найти мод-виновника"
-    }
+    },
+    "lockedTitle": "Идёт поиск виновника",
+    "lockedHint": "Моды можно менять после выхода из мастера"
   },
   "modpackScan": {
-    "unlisted": "Сборка «{{name}}» снята с каталога",
-    "unlistedHint_one": "В файле {{files}} найден вредоносный код: замените мод и опубликуйте сборку снова.",
-    "unlistedHint_few": "В файлах {{files}} найден вредоносный код: замените моды и опубликуйте сборку снова.",
-    "unlistedHint_many": "В файлах {{files}} найден вредоносный код: замените моды и опубликуйте сборку снова.",
-    "unlistedHint_other": "В файлах {{files}} найден вредоносный код: замените моды и опубликуйте сборку снова.",
-    "open": "Открыть сборку"
+    "unlisted": "Сборка снята с каталога",
+    "unlistedHint_one": "Замените заражённый мод и опубликуйте сборку снова",
+    "unlistedHint_few": "Замените заражённые моды и опубликуйте сборку снова",
+    "unlistedHint_many": "Замените заражённые моды и опубликуйте сборку снова",
+    "unlistedHint_other": "Замените заражённые моды и опубликуйте сборку снова",
+    "open": "Открыть сборку",
+    "unlistedDetails": "Вредоносный код найден в файлах: {{files}}"
   },
   "optifine": {
     "title": "OptiFine",
@@ -7817,27 +7989,29 @@
       "busy": "Дождитесь окончания другой установки"
     },
     "toast": {
-      "installed": "OptiFine {{edition}} установлен",
+      "installed": "OptiFine установлен",
       "removed": "OptiFine убран",
       "failed": "Не удалось установить OptiFine",
       "removeFailed": "Не удалось убрать OptiFine",
       "cancelled": "Установка OptiFine отменена",
       "closed": "OptiFine не скачан: страница закрыта",
-      "downloadFailed": "Не удалось скачать OptiFine с optifine.net",
-      "wrongVersion": "Этот файл OptiFine не для Minecraft {{version}}",
+      "downloadFailed": "Не удалось скачать OptiFine",
+      "wrongVersion": "OptiFine для другой версии Minecraft",
       "invalidFile": "Это не файл OptiFine",
-      "importFailed": "Не удалось прочитать файл OptiFine"
+      "importFailed": "Не удалось прочитать файл OptiFine",
+      "wrongVersionHint": "Нужен файл для Minecraft {{version}}"
     },
     "errors": {
-      "fileMissing": "Файл OptiFine пропал с компьютера — установите OptiFine заново в настройках сборки.",
-      "patchFailed": "Установщик OptiFine не смог пропатчить игру — проверьте целостность сборки и повторите.",
-      "invalidFile": "Файл OptiFine повреждён — скачайте его заново."
+      "fileMissing": "Файл OptiFine пропал, установите его заново",
+      "patchFailed": "Установщик OptiFine не смог изменить файлы игры",
+      "invalidFile": "Файл OptiFine повреждён, скачайте его заново"
     },
     "create": {
       "none": "Не ставить",
       "stored": "Файл уже скачан",
       "willDownload": "Скачается с официального сайта optifine.net при создании",
-      "skipped": "Сборка создана без OptiFine — поставьте его позже в настройках сборки."
+      "skipped": "Сборка создана без OptiFine",
+      "skippedHint": "Поставьте его позже в настройках сборки"
     }
   },
   "companion": {
@@ -7846,10 +8020,10 @@
     "hintOff": "Друзья, приглашения, «Играть вместе» и голосовой чат прямо в игре",
     "hintOn": "Версия {{version}}, в игре: клавиша G или кнопка Grubie в меню паузы",
     "toggleFailed": "Не удалось переключить компаньон-мод",
-    "joining": "Подключаемся к миру {{nickname}} прямо в игре",
+    "joining": "Подключаемся прямо в игре",
     "hangTitle": "Игра не отвечает {{seconds}} с",
     "hangMods": "Похоже, дело в моде: {{mods}}",
-    "hangUnknown": "Мод определить не удалось — подробности в журнале лаунчера",
+    "hangUnknown": "Мод не определён, подробности в журнале лаунчера",
     "servers": {
       "none": "Прогресс на серверах считается только с компаньон-модом — включите его в настройках сборки",
       "counted_one": "Учтён прогресс с {{count}} сервера через компаньон-мод",
@@ -7860,7 +8034,7 @@
   },
   "gamepad": {
     "connected": "Геймпад подключён",
-    "connectedDescription": "Крестовина двигает фокус, A — выбрать, B — назад."
+    "connectedDescription": "Крестовина двигает фокус, A выбирает, B назад"
   },
   "bigMode": {
     "name": "Крупный режим",
@@ -7868,5 +8042,9 @@
     "inGame": "Сейчас в игре",
     "emptyTitle": "Сборок пока нет",
     "exit": "Выйти из крупного режима"
+  },
+  "toast": {
+    "region": "Уведомления",
+    "details": "Подробнее"
   }
 }

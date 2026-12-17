@@ -1,10 +1,10 @@
 import { atom } from "jotai";
 import type { FailureInfo } from "@/shared/errors";
-import type { MemoryShortfall } from "@/shared/memoryCheck";
 import type { Version } from "@renderer/classes/Version";
 import type { ModpackDiff } from "@/shared/modpackDiff";
 import type { IServer } from "@/types/ServersList";
 import type { IBlockedMod } from "@renderer/utilities/blockedMods";
+import type { LaunchMemoryShortfall } from "./launchMemory";
 import type { RunGameParams } from "./types";
 
 export const pendingLaunchAtom = atom<RunGameParams | null>(null);
@@ -18,7 +18,7 @@ export const launchCheckFailedAtom = atom<{
 } | null>(null);
 export const launchMemoryWarningAtom = atom<{
   params: RunGameParams;
-  shortfall: MemoryShortfall;
+  shortfall: LaunchMemoryShortfall;
 } | null>(null);
 export const playAsVersionAtom = atom<Version | null>(null);
 export const blockedModsAtom = atom<IBlockedMod[]>([]);

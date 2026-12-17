@@ -17,6 +17,7 @@ import { readDefaultOptions, withOption } from "./defaultOptions";
 import { IFabricManifest } from "@/types/IFabricManifest";
 import { IInstallProfile } from "@/types/IInstallProfile";
 import { DownloadItem } from "@/types/Downloader";
+import os from "os";
 import path from "path";
 import fs from "fs-extra";
 import pLimit from "p-limit";
@@ -42,6 +43,7 @@ import { ProjectType } from "@/types/ModManager";
 import { getAuthlibCached, syncAuthlibLibrary } from "../utilities/authlib";
 import {
   AUTHLIB_PREFETCHED_PROPERTY,
+  fallbackAuthlibUrl,
   resolveAuthlibServer,
 } from "../utilities/authlibServer";
 import { getDataRoot } from "../utilities/dataRoot";
@@ -95,6 +97,8 @@ import { prepareGpuPreference } from "../utilities/gpuPreference";
 import { detectLinuxLaunchTools } from "../utilities/linuxLaunchTools";
 import { runLaunchHook, type LaunchHookContext } from "../utilities/launchHooks";
 import { childProcessEnv } from "../utilities/childEnv";
+import { availableMemoryBytes } from "../utilities/systemMemory";
+import { memoryShortfall } from "@/shared/memoryCheck";
 import { sessionNickname } from "@/shared/sessionNickname";
 import { instanceJavaMajor, mcVersionToJavaMajor } from "@/shared/javaVersions";
 import { archiveWorldStatsSafely } from "../utilities/worlds";
@@ -165,6 +169,7 @@ import {
 import {
   applyFoxLoaderLayer,
   assertFoxLoaderBuild,
+  FOXLOADER_JVM_ARGUMENTS,
   hasFoxLoaderLayer,
 } from "./foxLoader";
 import {
@@ -1799,7 +1804,9 @@ export class Version {
           account.type,
           path.join(launcherPath, "minecraft", "libraries", authlib.path),
           false,
-          authServer?.url ?? customServer,
+          authServer?.url ??
+            customServer ??
+            fallbackAuthlibUrl(account.type),
         ),
       );
     }
@@ -1821,8 +1828,17 @@ export class Version {
       game.push(...graphicsBackendArguments(this.graphicsLaunch()));
     }
 
-    jvm.push(...buildMemoryArguments(settings.xmx, settings.optimizedJvm));
+    jvm.push(
+      ...buildMemoryArguments(
+        settings.xmx,
+        settings.optimizedJvm,
+        Math.floor(os.totalmem() / (1024 * 1024)),
+      ),
+    );
     jvm.push(...(await this.runtimeJvmArguments()));
+    if (this.version.loader.name === "foxloader") {
+      jvm.push(...FOXLOADER_JVM_ARGUMENTS);
+    }
 
     if (process.platform === "win32") {
       jvm.push(
@@ -2334,6 +2350,13 @@ export class Version {
       };
 
       const launchCommand = [...(linux?.prefix ?? []), ...command];
+      const memoryShort = memoryShortfall({
+        allocatedMb: settings.xmx,
+        availableBytes: await availableMemoryBytes().catch(() => null),
+      });
+      if (memoryShort) {
+        span.warn("free memory is below the allocation", { ...memoryShort });
+      }
 
       try {
         runGame(
@@ -2380,6 +2403,7 @@ export class Version {
           span,
           launchEnv,
           onExit,
+          { memoryShort: memoryShort !== null },
         );
       } catch (error) {
         await gpu.release?.();

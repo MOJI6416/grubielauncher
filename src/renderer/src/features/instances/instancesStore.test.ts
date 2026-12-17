@@ -127,7 +127,7 @@ describe("hydrateInstancesFile", () => {
     disk.content = null;
 
     await store.hydrateInstancesFile("C:\\launcher");
-    expect(toasts).toEqual(["versions.organizeLoadFailed"]);
+    expect(toasts).toEqual(["versions.organizeReadFailed"]);
     expect(disk.written).toHaveLength(0);
 
     store.updateInstancesFile((file) => ({ ...file, order: ["C:\\Pack"] }));
@@ -135,7 +135,7 @@ describe("hydrateInstancesFile", () => {
     expect(getDefaultStore().get(store.instancesFileAtom).order).toEqual([]);
     expect(disk.written).toHaveLength(0);
     expect(toasts).toEqual([
-      "versions.organizeLoadFailed",
+      "versions.organizeReadFailed",
       "versions.organizeSaveFailed",
     ]);
   });

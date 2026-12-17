@@ -11,7 +11,11 @@ import { listTcpConnections } from "./tcpConnections";
 import { rpc } from "../rpc";
 import { parseMinecraftServerConnectionLine } from "./gameConnection";
 import { journal, type JournalSpan } from "../journal/journal";
-import { LaunchWatch, launchStallHint } from "../journal/launchWatch";
+import {
+  LaunchWatch,
+  launchStallHint,
+  type LaunchStallContext,
+} from "../journal/launchWatch";
 import { GameOutputLog, gameOutputDir } from "../journal/gameOutputLog";
 import { childProcessEnv } from "./childEnv";
 import {
@@ -488,6 +492,7 @@ export function runGame(
   trace?: JournalSpan,
   extraEnv?: Record<string, string>,
   onExit?: (code: number) => void,
+  stallContext?: LaunchStallContext,
 ) {
   if (gameRuntime.isInstanceBusy(versionName, instance)) {
     throw new Error(
@@ -514,8 +519,11 @@ export function runGame(
         afterMs: info.afterMs,
         alive: info.alive,
         outLines: info.outLines + info.errLines,
-        hint: launchStallHint(info),
+        hint: launchStallHint(info, stallContext),
       });
+    },
+    onResume: () => {
+      safeSend("launchResumed", { versionName, instance });
     },
   });
 

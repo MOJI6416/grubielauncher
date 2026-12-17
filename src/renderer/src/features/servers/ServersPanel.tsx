@@ -16,7 +16,7 @@ import {
   TriangleAlert,
   Zap,
 } from "@/components/icons";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { IServer } from "@/types/ServersList";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";

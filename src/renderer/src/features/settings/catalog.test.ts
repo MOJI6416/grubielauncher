@@ -148,6 +148,16 @@ describe("changedEntryIds", () => {
 });
 
 describe("defaultsPatch", () => {
+  it("resets memory to what fits the machine", () => {
+    const small = settings({ xmx: 1024 });
+    const defaults = settings({ xmx: 1024 });
+
+    expect(changedEntryIds(small, defaults)).toEqual([]);
+    expect(
+      defaultsPatch(settings({ xmx: 4096 }), ["memory"], defaults),
+    ).toEqual({ xmx: 1024 });
+  });
+
   it("only touches keys that actually differ", () => {
     const current = settings({ xmx: 8192, devMode: true });
 

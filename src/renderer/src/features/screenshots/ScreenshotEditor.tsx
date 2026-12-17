@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   Crop,
   EyeOff,
@@ -336,7 +336,7 @@ export function ScreenshotEditor({
       countFeature("screenshots.edit");
       bumpInstanceDataRevision();
       toast.success(t("screenshots.editor.saved"), {
-        description: name,
+        subject: name,
         action: {
           label: t("versions.screenshots.showInFolder"),
           onClick: () => void api.shell.showItemInFolder(target),

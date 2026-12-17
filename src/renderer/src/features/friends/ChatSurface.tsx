@@ -15,7 +15,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   ArrowDown,
   CheckCheck,
@@ -607,12 +607,17 @@ function ChatSurfaceComponent({
     (messageId: string) => {
       const node = nodeRefs.current.get(messageId);
       if (!node) {
-        toast(
+        toast.info(
           t(
             hasMoreHistory
               ? "friends.chatQuoteMissing"
               : "friends.chatQuoteGone",
           ),
+          {
+            description: hasMoreHistory
+              ? t("friends.chatQuoteMissingHint")
+              : undefined,
+          },
         );
         return;
       }
@@ -704,7 +709,10 @@ function ChatSurfaceComponent({
 
       if (pick.notImage > 0) toast.warning(t("friends.chatDropNotImage"));
       if (pick.tooLarge > 0) {
-        toast.warning(t("friends.chatImageTooLarge", { count: pick.tooLarge }));
+        toast.warning(
+          t("friends.chatImageTooLarge", { count: pick.tooLarge }),
+          { description: t("friends.chatImageTooLargeHint") },
+        );
       }
       if (pick.overflow > 0) {
         toast.warning(

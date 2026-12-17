@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtom, useAtomValue } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Loader2, RefreshCw, ShieldAlert } from "@/components/icons";
 import { ICatalogSkin } from "@/types/SkinManager";
 import { Button } from "@/components/ui/button";
@@ -139,6 +139,7 @@ export function ManageSkins({
         if (!imported) {
           showFailureToast(t("manageSkins.importError"), null, {
             channels: ["skins:"],
+            subject: skin.name,
           });
           return;
         }
@@ -150,16 +151,20 @@ export function ManageSkins({
         if (!refreshed) {
           showFailureToast(t("manageSkins.importedNotShown"), null, {
             channels: ["skins:"],
+            subject: skin.name,
             fallbackDescription: t("manageSkins.importedNotShownHint"),
           });
           return;
         }
 
-        toast.success(t("manageSkins.catalogImported"));
+        toast.success(t("manageSkins.imported"), {
+          subject: skin.name,
+        });
         onModeChange("wardrobe");
       } catch (error) {
         showFailureToast(t("manageSkins.importError"), error, {
           channels: ["skins:"],
+          subject: skin.name,
         });
       } finally {
         setIsImporting(false);

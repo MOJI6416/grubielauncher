@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getDefaultStore } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { accountAtom } from "@renderer/stores/atoms";
 import {
   cancelPendingNavigation,
@@ -24,7 +24,7 @@ import {
 } from "./store";
 import { createHistory } from "./history";
 
-vi.mock("sonner", () => ({ toast: { info: vi.fn() } }));
+vi.mock("@renderer/utilities/toast", () => ({ toast: { info: vi.fn() } }));
 
 const store = getDefaultStore();
 

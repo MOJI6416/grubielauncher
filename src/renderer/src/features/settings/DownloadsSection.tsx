@@ -244,7 +244,12 @@ export function DownloadsSection({
                         showFailureToast(
                           t("settings.downloads.catalogLinksFailed"),
                           undefined,
-                          { channels: ["app:setCatalogLinks"] },
+                          {
+                            channels: ["app:setCatalogLinks"],
+                            fallbackDescription: t(
+                              "settings.downloads.catalogLinksFailedHint",
+                            ),
+                          },
                         );
                       });
                   }}

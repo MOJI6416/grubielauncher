@@ -1,3 +1,4 @@
+import { DEFAULT_SETTINGS, type TSettings } from "@/types/Settings";
 import { formatNumber } from "@renderer/utilities/numbers";
 
 export const MEMORY_MIN_MB = 1024;
@@ -53,6 +54,21 @@ export function roundToStep(mb: number): number {
 export function maxMemoryMb(totalMb: number): number {
   if (!totalMb) return MEMORY_FALLBACK_MAX_MB;
   return Math.max(MEMORY_MIN_MB, roundToStep(totalMb - SYSTEM_RESERVE_MB));
+}
+
+export function defaultMemoryMb(totalMb: number): number {
+  return Math.min(DEFAULT_SETTINGS.xmx, maxMemoryMb(totalMb));
+}
+
+export function fitDefaultMemory(xmx: number, totalMb: number): number {
+  return xmx === DEFAULT_SETTINGS.xmx ? defaultMemoryMb(totalMb) : xmx;
+}
+
+export function machineDefaults(totalMb: number): TSettings {
+  const xmx = defaultMemoryMb(totalMb);
+  return xmx === DEFAULT_SETTINGS.xmx
+    ? DEFAULT_SETTINGS
+    : { ...DEFAULT_SETTINGS, xmx };
 }
 
 export function clampMemory(value: number, totalMb: number): number {

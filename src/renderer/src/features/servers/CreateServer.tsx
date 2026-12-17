@@ -51,17 +51,13 @@ import {
   recommendedServerMemory,
   serverMemoryLimit,
 } from "@renderer/features/instances/serverMemory";
-import { classifyError } from "@/shared/errors";
 import {
   VERSION_INSTALL_CANCELLED,
   type VersionInstallStage,
 } from "@/types/InstallationProgress";
 import { SERVER_FILE_STAGES, contentPlan } from "@/shared/installPlan";
-import {
-  describeFailure,
-  showFailureToast,
-} from "@renderer/utilities/failures";
-import { toast } from "sonner";
+import { showFailureToast } from "@renderer/utilities/failures";
+import { toast } from "@renderer/utilities/toast";
 import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
@@ -269,7 +265,9 @@ export function CreateServer({
       }
 
       countFeature("server.create");
-      toast.success(t("versions.serverInstalled"));
+      toast.success(t("versions.serverInstalled"), {
+        subject: selectedVersion.version.name,
+      });
 
       success = true;
     } catch (err) {
@@ -290,12 +288,8 @@ export function CreateServer({
 
       showFailureToast(t("versions.serverInstallError"), err, {
         context,
-        description: cleaned
-          ? [
-              describeFailure(classifyError(err, context)).text,
-              t("versions.serverSetup.cleanedUp"),
-            ].join("\n")
-          : undefined,
+        subject: selectedVersion.version.name,
+        details: cleaned ? t("versions.serverSetup.cleanedUp") : undefined,
       });
     } finally {
       if (isMountedRef.current) setIsLoading(false);

@@ -19,7 +19,7 @@ import {
   Loader2,
   Trash,
 } from "@/components/icons";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   ISchematicDetails,
   ISchematicFile,
@@ -171,7 +171,7 @@ export function SchematicsView({
         target: file.path,
         parkDir: version.versionPath,
         title: t("schematics.deleted"),
-        description: file.fileName,
+        subject: file.fileName,
         failTitle: t("schematics.deleteError"),
         onRemoved: () => onRemoved(file),
         onRestored,
@@ -760,10 +760,8 @@ function TransferMenu({
       }
       countFeature("schematics.transfer");
       toast.success(
-        t(mode === "move" ? "schematics.moved" : "schematics.copied", {
-          instance: target.version.name,
-        }),
-        { description: result.relativePath },
+        t(mode === "move" ? "schematics.moved" : "schematics.copied"),
+        { subject: target.version.name, details: result.relativePath },
       );
       if (mode === "move") onMoved();
     } catch (error) {

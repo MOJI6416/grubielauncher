@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   ExternalLink,
   PenLine,
@@ -8,7 +8,11 @@ import {
   UserRound,
 } from "@/components/icons";
 import type { ILocalAccount } from "@/types/Account";
-import type { INicknameStatus, NicknameChangeResult } from "@/types/Nickname";
+import type {
+  INicknameStatus,
+  NicknameChangeError,
+  NicknameChangeResult,
+} from "@/types/Nickname";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
@@ -25,6 +29,14 @@ import { accountAuthServer } from "./identity";
 import type { AccountsController } from "./useAccountsController";
 
 type ChangeSuccess = Extract<NicknameChangeResult, { ok: true }>;
+
+const RESET_REASONS: Partial<Record<NicknameChangeError, string | null>> = {
+  taken: "accounts.gameName.error.providerTaken",
+  held: "accounts.gameName.error.providerTaken",
+  launcher_only: "accounts.gameName.signInAgain",
+  rate_limited: "accounts.gameName.tooManyAttempts",
+  failed: null,
+};
 
 export function GameNameSection({
   account,
@@ -140,7 +152,10 @@ function CustomNameControls({
 
   const afterChange = (result: ChangeSuccess, message: string) => {
     toast.success(message, {
-      description: isRunning ? t("accounts.gameName.restartGame") : undefined,
+      subject: result.status.nickname,
+      description: isRunning
+        ? t("accounts.gameName.restartGameHint")
+        : undefined,
     });
     return applySession(result);
   };
@@ -152,27 +167,25 @@ function CustomNameControls({
     setResetOpen(false);
 
     if (result?.ok) {
-      await afterChange(
-        result,
-        t("accounts.gameName.resetDone", { nickname: result.status.nickname }),
-      );
+      await afterChange(result, t("accounts.gameName.resetDone"));
       return;
     }
 
     const error = result?.error ?? "failed";
-    toast.error(
-      t(
-        error === "taken" || error === "held"
-          ? "accounts.gameName.error.providerTaken"
-          : `accounts.gameName.error.${error}`,
-        {
-          provider,
-          date: result?.nextChangeAt
-            ? formatDate(new Date(result.nextChangeAt))
-            : "",
-        },
-      ),
-    );
+    const reasonKey =
+      error in RESET_REASONS
+        ? RESET_REASONS[error]
+        : `accounts.gameName.error.${error}`;
+    toast.error(t("accounts.gameName.resetFailed"), {
+      description: reasonKey
+        ? t(reasonKey, {
+            provider,
+            date: result?.nextChangeAt
+              ? formatDate(new Date(result.nextChangeAt))
+              : "",
+          })
+        : undefined,
+    });
   };
 
   const nextChangeAt = status?.nextChangeAt
@@ -285,12 +298,7 @@ function CustomNameControls({
           onClose={() => setDialogOpen(false)}
           onChanged={async (result) => {
             setDialogOpen(false);
-            await afterChange(
-              result,
-              t("accounts.gameName.changed", {
-                nickname: result.status.nickname,
-              }),
-            );
+            await afterChange(result, t("accounts.gameName.changed"));
           }}
         />
       )}

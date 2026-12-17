@@ -1008,6 +1008,19 @@ describe("rules from the November 2026 support reports", () => {
     );
   });
 
+  // GRB-YCRF-0VPP: FoxLoader's own first-start download timed out.
+  it("says FoxLoader could not download its files", () => {
+    const output = [
+      'Exception in thread "main" [16:25:07] [STDERR ] java.lang.RuntimeException: Cannot download net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7',
+      "[16:25:07] [STDERR ] \tat com.fox2code.foxloader.dependencies.DependencyHelper.loadDependencyImpl(DependencyHelper.java:353)",
+      "[16:25:07] [STDERR ] \tat com.fox2code.foxloader.launcher.ClientMain.main(ClientMain.java:32)",
+      "[16:25:07] [STDERR ] Caused by: java.net.SocketTimeoutException: Read timed out",
+    ].join("\n");
+    expect(matchCrashRules(output, undefined, 1)?.ruleId).toBe(
+      "loader_download_failed",
+    );
+  });
+
   it("says Fabric API is missing when every missing id belongs to it", () => {
     const log = [
       "\t - Mod 'Emotecraft' (emotecraft) 3.5.0-b.build.179 requires any version of fabric-command-api-v2, which is missing!",

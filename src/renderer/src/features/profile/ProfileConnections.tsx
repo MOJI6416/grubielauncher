@@ -7,7 +7,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtom, useAtomValue } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { FaDiscord, FaTelegram } from "react-icons/fa";
 import {
   BadgeCheck,
@@ -142,10 +142,11 @@ export function ProfileConnections({
     cause: unknown,
     channels: string[],
     fallback?: string,
+    toastFallback?: string,
   ) => {
     const info = showFailureToast(title, cause, {
       channels,
-      fallbackDescription: fallback,
+      fallbackDescription: toastFallback ?? fallback,
     });
     const described = info ? describeFailure(info) : null;
     const text = described
@@ -198,6 +199,7 @@ export function ProfileConnections({
         cause,
         ["backend:discordLink", "service:auth"],
         t("connections.linkNotConfirmed"),
+        t("connections.linkNotConfirmedToast"),
       );
     } finally {
       if (isCurrent(attempt)) setPending(null);
@@ -255,6 +257,7 @@ export function ProfileConnections({
         cause,
         ["backend:telegramLinkStart", "backend:getUser"],
         t("connections.providerLinkTimeoutHint"),
+        t("connections.linkTimeoutToast"),
       );
     } finally {
       if (isCurrent(attempt)) setPending(null);

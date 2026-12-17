@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { showFailureToast } from "./failures";
 
 export type GroupJoinError =
