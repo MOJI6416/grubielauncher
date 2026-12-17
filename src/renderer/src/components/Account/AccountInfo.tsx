@@ -17,7 +17,6 @@ import {
   lazyWithPreload,
   schedulePreload,
 } from "@renderer/utilities/lazyPreload";
-import { LazyDialogFallback } from "../LazyDialogFallback";
 import { PageHeader } from "@renderer/components/layout/PageHeader";
 import { goBack } from "@renderer/navigation/navigate";
 import { ProfileActions } from "@renderer/features/profile/ProfileActions";
@@ -335,7 +334,7 @@ export default function AccountInfo({
       </div>
 
       {isSkinOpen && (
-        <Suspense fallback={<LazyDialogFallback variant="form" />}>
+        <Suspense fallback={null}>
           <LazySkinView
             skinData={skinData}
             nickname={user.nickname}

@@ -26,3 +26,23 @@ export function resolveProfileSection(
   if (!isOwner && OWNER_ONLY.includes(value)) return null;
   return value;
 }
+
+const OWNER_TABS: ProfileSection[] = [
+  null,
+  "achievements",
+  "leaderboard",
+  "modpacks",
+];
+
+const GUEST_TABS: ProfileSection[] = [null, "modpacks"];
+
+export const PROFILE_TAB_LABEL: Record<string, string> = {
+  overview: "profile.tabs.overview",
+  achievements: "profile.tabs.achievements",
+  leaderboard: "profile.tabs.leaderboard",
+  modpacks: "profile.tabs.modpacks",
+};
+
+export function profileTabs(isOwner: boolean): ProfileSection[] {
+  return isOwner ? OWNER_TABS : GUEST_TABS;
+}

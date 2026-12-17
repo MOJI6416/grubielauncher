@@ -3,7 +3,6 @@ import { getDefaultStore, useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import type { SupportReply } from "@/types/Journal";
-import { LazyDialogFallback } from "@renderer/components/LazyDialogFallback";
 import { navigate } from "@renderer/navigation/navigate";
 import { currentRouteAtom } from "@renderer/navigation/store";
 import {
@@ -163,7 +162,7 @@ export function SupportHost() {
   if (!request) return null;
 
   return (
-    <Suspense fallback={<LazyDialogFallback variant="form" />}>
+    <Suspense fallback={null}>
       <LazySupportReportDialog
         request={request}
         onClose={() => setRequest(null)}

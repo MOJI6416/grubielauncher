@@ -6,10 +6,7 @@ import {
   Boxes,
   EyeOff,
   HardDriveDownload,
-  ListChecks,
   Loader2,
-  PackageCheck,
-  RefreshCw,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,7 +17,6 @@ import {
   EmptyMedia,
 } from "@/components/ui/empty";
 import { Panel } from "@renderer/components/layout/Panel";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { formatNumber } from "@renderer/utilities/numbers";
 import type { IModpack, IModpackCard } from "@/types/Backend";
 import { networkAtom, settingsAtom } from "@renderer/stores/atoms";
@@ -32,6 +28,8 @@ import {
   useInstalledShareCodes,
 } from "@renderer/features/community/installedPacks";
 import { usePackInstall } from "@renderer/features/community/usePackInstall";
+import { InstallHints } from "./ProfileHints";
+import { PackCardsSkeleton } from "./ProfileSkeleton";
 
 export function ProfilePublicModpacks({
   nickname,
@@ -82,11 +80,7 @@ export function ProfilePublicModpacks({
       >
         <div className="-mr-1 min-h-0 flex-1 overflow-y-auto pr-1">
           {isLoading ? (
-            <ListSkeleton
-              rows={4}
-              rowClassName="h-16"
-              iconClassName="size-12 rounded-lg"
-            />
+            <PackCardsSkeleton />
           ) : isHidden ? (
             <PacksEmpty icon={EyeOff} text={t("profile.publicProfileHidden")} />
           ) : !isBackendOnline || isError ? (
@@ -155,31 +149,6 @@ export function ProfilePublicModpacks({
 
       <InstallHints />
     </div>
-  );
-}
-
-function InstallHints() {
-  const { t } = useTranslation();
-  const steps = [
-    { icon: PackageCheck, text: t("profile.publicModpacksHint1") },
-    { icon: RefreshCw, text: t("profile.publicModpacksHint2") },
-    { icon: ListChecks, text: t("profile.publicModpacksHint3") },
-  ];
-
-  return (
-    <Panel className="shrink-0" bodyClassName="grid grid-cols-3 gap-2 p-4">
-      {steps.map((step) => (
-        <div
-          key={step.text}
-          className="flex min-w-0 items-start gap-2 rounded-lg bg-surface-1 p-2"
-        >
-          <step.icon className="mt-0.5 size-3.5 shrink-0 text-faint" />
-          <p className="min-w-0 text-xs leading-snug text-muted-foreground">
-            {step.text}
-          </p>
-        </div>
-      ))}
-    </Panel>
   );
 }
 

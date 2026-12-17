@@ -6,17 +6,14 @@ import {
   CircleCheck,
   CopyX,
   Gamepad2,
-  HelpCircle,
   ListChecks,
   Loader2,
-  MessageSquareReply,
   Pin,
   Play,
   RotateCcw,
   SquareSplitHorizontal,
   TriangleAlert,
   Undo2,
-  type IconComponent,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -31,7 +28,6 @@ import type { Version } from "@renderer/classes/Version";
 import type { RunGameParams } from "@renderer/features/launch/types";
 import { Hint } from "@renderer/components/Hint";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
-import { SectionCard } from "@renderer/features/instances/SectionCard";
 import { instanceKey } from "@renderer/features/instances/selectors";
 import { forgetModFiles, listModFiles } from "@renderer/features/mods/modFiles";
 import { formatDate } from "@renderer/features/mods/format";
@@ -42,6 +38,11 @@ import { showFailureToast } from "@renderer/utilities/failures";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { onRadioKeyDown } from "@renderer/utilities/radioKeys";
 import { BisectFileList, type BisectFileItem } from "./BisectFileList";
+import {
+  BisectHowCard,
+  BisectIntroCard,
+  BisectSkeleton,
+} from "./BisectSkeleton";
 import {
   bisectCandidates,
   fileDependencies,
@@ -75,33 +76,6 @@ interface SetupData {
   candidates: BisectCandidate[];
   dependencies: Record<string, string[]>;
   conflicts: ModIdConflict[];
-}
-
-function HowRow({ icon: Icon, text }: { icon: IconComponent; text: string }) {
-  return (
-    <li className="flex items-start gap-2.5 px-3.5 py-2 text-xs leading-snug">
-      <Icon className="mt-px size-3.5 shrink-0 text-faint" />
-      <span className="min-w-0 text-muted-foreground">{text}</span>
-    </li>
-  );
-}
-
-function HowCard() {
-  const { t } = useTranslation();
-  return (
-    <SectionCard
-      title={t("bisect.how.title")}
-      icon={HelpCircle}
-      className="shrink-0"
-    >
-      <ul className="py-1">
-        <HowRow icon={SquareSplitHorizontal} text={t("bisect.how.split")} />
-        <HowRow icon={Play} text={t("bisect.how.play")} />
-        <HowRow icon={MessageSquareReply} text={t("bisect.how.answer")} />
-        <HowRow icon={RotateCcw} text={t("bisect.how.restore")} />
-      </ul>
-    </SectionCard>
-  );
 }
 
 function StatLine({ label, value }: { label: string; value: string | number }) {
@@ -274,20 +248,14 @@ function SetupView({
     }
   };
 
+  if (!data) return <BisectSkeleton variant="setup" />;
+
   return (
     <div className="grid h-full min-h-0 grid-cols-[minmax(0,1fr)_306px] grid-rows-[minmax(0,1fr)] gap-3">
       <div className="flex min-h-0 flex-col gap-3">
-        <div className="surface-lit shrink-0 rounded-xl bg-surface-2 px-3.5 py-3">
-          <div className="flex items-center gap-2">
-            <SquareSplitHorizontal className="size-4 shrink-0 text-muted-foreground" />
-            <h2 className="text-sm font-semibold">{t("bisect.title")}</h2>
-          </div>
-          <p className="mt-1 text-xs leading-snug text-muted-foreground">
-            {t("bisect.intro")}
-          </p>
-        </div>
+        <BisectIntroCard />
 
-        {data && data.conflicts.length > 0 && (
+        {data.conflicts.length > 0 && (
           <div className="shrink-0 rounded-xl border border-warning/40 bg-surface-2 px-3.5 py-2.5">
             <div className="flex items-center gap-2">
               <CopyX className="size-4 shrink-0 text-warning" />
@@ -373,7 +341,6 @@ function SetupView({
             </>
           }
           items={items}
-          isLoading={!data}
           emptyText={t("bisect.setup.noMods")}
           checkLabel={t("bisect.setup.keepTitle")}
           isChecked={(file) => kept.has(file)}
@@ -389,7 +356,7 @@ function SetupView({
       </div>
 
       <div className="flex min-h-0 flex-col gap-3">
-        <HowCard />
+        <BisectHowCard />
         <section className="surface-lit flex shrink-0 flex-col gap-1.5 rounded-xl bg-surface-2 p-3">
           <StatLine label={t("bisect.setup.suspects")} value={suspects} />
           <StatLine label={t("bisect.setup.kept")} value={kept.size} />
@@ -398,7 +365,7 @@ function SetupView({
             type="button"
             variant="secondary"
             className="mt-1.5 h-9"
-            disabled={!data || !!blocked || isStarting}
+            disabled={!!blocked || isStarting}
             onClick={() => void start()}
           >
             {isStarting ? <Loader2 className="animate-spin" /> : <ListChecks />}
@@ -744,7 +711,7 @@ function SessionView({
       </div>
 
       <div className="flex min-h-0 flex-col gap-3">
-        <HowCard />
+        <BisectHowCard />
         <section className="surface-lit flex shrink-0 flex-col gap-1.5 rounded-xl bg-surface-2 p-3">
           <StatLine
             label={t("bisect.session.started")}
@@ -798,7 +765,7 @@ export function BisectPanel({
   runGame: (params: RunGameParams) => Promise<void>;
 }) {
   const session = useBisectSession(version.versionPath);
-  if (session === undefined) return null;
+  if (session === undefined) return <BisectSkeleton />;
   return session ? (
     <SessionView
       version={version}

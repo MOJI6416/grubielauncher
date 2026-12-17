@@ -23,7 +23,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   VirtualizedSelect,
   VirtualizedSelectOption,
@@ -44,6 +43,7 @@ import { showFailureToast } from "@renderer/utilities/failures";
 import { onRadioKeyDown, radioFocusIndex } from "@renderer/utilities/radioKeys";
 import { countFeature } from "@renderer/features/usage/usage";
 import { useAgentProviders } from "./useAgentProviders";
+import { AgentProvidersSkeleton } from "./AgentProvidersSkeleton";
 
 const api = window.api;
 
@@ -407,10 +407,7 @@ export function AgentProvidersView({
                 </EmptyContent>
               </Empty>
             ) : (
-              <Panel bodyClassName="flex flex-col gap-1 p-2">
-                <Skeleton className="h-14 w-full rounded-xl" />
-                <Skeleton className="h-14 w-full rounded-xl" />
-              </Panel>
+              <AgentProvidersSkeleton />
             )
           ) : form ? (
             <>

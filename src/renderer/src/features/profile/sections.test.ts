@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { parseProfileSection, resolveProfileSection } from "./sections";
+import {
+  parseProfileSection,
+  profileTabs,
+  resolveProfileSection,
+} from "./sections";
 import { isSameRoute, routeKey, screenKey } from "@renderer/navigation/routes";
 
 describe("parseProfileSection", () => {
@@ -35,6 +39,29 @@ describe("resolveProfileSection", () => {
     expect(resolveProfileSection("achievements", true)).toBe("achievements");
     expect(resolveProfileSection("modpacks", true)).toBe("modpacks");
     expect(resolveProfileSection("leaderboard", true)).toBe("leaderboard");
+  });
+});
+
+describe("profileTabs", () => {
+  it("shows every section to the owner, overview first", () => {
+    expect(profileTabs(true)).toEqual([
+      null,
+      "achievements",
+      "leaderboard",
+      "modpacks",
+    ]);
+  });
+
+  it("shows a stranger only the overview and published packs", () => {
+    expect(profileTabs(false)).toEqual([null, "modpacks"]);
+  });
+
+  it("only offers sections a visitor can resolve", () => {
+    for (const isOwner of [true, false]) {
+      for (const tab of profileTabs(isOwner)) {
+        expect(resolveProfileSection(tab, isOwner)).toBe(tab);
+      }
+    }
   });
 });
 

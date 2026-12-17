@@ -47,7 +47,6 @@ import {
 import { Hint } from "@renderer/components/Hint";
 import { HelpHint } from "@renderer/components/layout/HelpHint";
 import { LocalErrorBoundary } from "@renderer/components/LocalErrorBoundary";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
 import { versionsAtom } from "@renderer/stores/atoms";
 import { formatBytes } from "@renderer/utilities/file";
@@ -62,6 +61,8 @@ import { MaterialsList } from "./schematic3d/MaterialsList";
 import { useBlockInfo } from "./schematic3d/blockInfo";
 import { useSchematicThumbnail } from "./schematic3d/thumbnails";
 import { SearchField } from "@renderer/components/SearchField";
+import { cn } from "@/lib/utils";
+import { WorldRowsSkeleton } from "./WorldsSkeleton";
 
 const api = window.api;
 
@@ -210,11 +211,7 @@ export function SchematicsView({
 
         <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
           {status === "loading" ? (
-            <ListSkeleton
-              rows={6}
-              rowClassName="h-13"
-              iconClassName="size-9 rounded-md"
-            />
+            <WorldRowsSkeleton />
           ) : visible.length === 0 ? (
             files.length > 0 && (
               <p className="px-2 py-3 text-body text-muted-foreground">
@@ -336,6 +333,8 @@ export function SchematicsView({
             {t("schematics.openFolder")}
           </Button>
         </Empty>
+      ) : status === "loading" ? (
+        <SchematicDetailSkeleton />
       ) : (
         <div className="h-full rounded-xl bg-surface-2" />
       )}
@@ -488,10 +487,7 @@ function SchematicDetail({
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 px-4 pb-4">
         {result === null ? (
-          <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_16rem] gap-2">
-            <Skeleton className="h-full rounded-xl" />
-            <Skeleton className="h-full rounded-xl" />
-          </div>
+          <SchematicBodySkeleton />
         ) : !details ? (
           <Empty className="h-full rounded-xl bg-surface-1">
             <EmptyHeader>
@@ -520,7 +516,7 @@ function SchematicDetail({
                   </Empty>
                 }
               >
-                <Suspense fallback={<Skeleton className="h-full rounded-xl" />}>
+                <Suspense fallback={<SchematicViewerSkeleton />}>
                   <SchematicViewer
                     file={file}
                     versionPath={version.versionPath}
@@ -544,6 +540,117 @@ function SchematicDetail({
             </div>
           </>
         )}
+      </div>
+    </div>
+  );
+}
+
+const MATERIAL_WIDTHS = ["w-3/5", "w-2/5", "w-1/2", "w-2/3", "w-1/3", "w-1/2"];
+
+function SchematicViewerSkeleton() {
+  const { t } = useTranslation();
+
+  return (
+    <div
+      aria-busy
+      className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-2 overflow-hidden rounded-xl bg-surface-1"
+    >
+      <Skeleton className="size-24 rounded-xl" />
+      <span className="text-xs text-faint">
+        {t("schematics.viewer.loading")}
+      </span>
+    </div>
+  );
+}
+
+function MaterialsSkeleton() {
+  const { t } = useTranslation();
+
+  return (
+    <section className="flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-1">
+      <header className="flex h-10 shrink-0 items-center gap-1.5 pr-1.5 pl-3">
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold">
+          {t("schematics.materials.title")}
+        </span>
+        <Skeleton className="h-2.5 w-12 shrink-0 rounded" />
+        <Skeleton className="size-8 shrink-0 rounded-lg" />
+        <Skeleton className="size-8 shrink-0 rounded-lg" />
+      </header>
+
+      <div className="shrink-0 px-1.5 pb-1">
+        <Skeleton className="h-8 w-full rounded-lg" />
+      </div>
+
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-1">
+        {MATERIAL_WIDTHS.map((width, index) => (
+          <div
+            key={index}
+            className="flex h-10 min-w-0 shrink-0 items-center gap-2 px-1.5"
+          >
+            <Skeleton className="size-5 shrink-0 rounded-sm" />
+            <span className="flex min-w-0 flex-1">
+              <Skeleton className={cn("h-3 rounded", width)} />
+            </span>
+            <Skeleton className="h-2.5 w-10 shrink-0 rounded" />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function SchematicBodySkeleton() {
+  const { t } = useTranslation();
+  const labels = [
+    t("schematics.size"),
+    t("schematics.blocks"),
+    t("schematics.blockTypes"),
+  ];
+
+  return (
+    <>
+      <div className="flex h-5 min-w-0 shrink-0 items-center gap-4 text-body">
+        {labels.map((label) => (
+          <span key={label} className="flex min-w-0 items-center gap-1.5">
+            <span className="shrink-0 text-muted-foreground">{label}</span>
+            <Skeleton className="h-3 w-12 rounded" />
+          </span>
+        ))}
+        <Skeleton className="h-3 w-20 shrink-0 rounded" />
+      </div>
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_16rem] gap-2">
+        <SchematicViewerSkeleton />
+        <MaterialsSkeleton />
+      </div>
+    </>
+  );
+}
+
+function SchematicDetailSkeleton() {
+  return (
+    <div
+      aria-busy
+      className="surface-lit flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2"
+    >
+      <div className="flex shrink-0 items-center gap-3 px-4 pt-4 pb-3">
+        <Skeleton className="size-12 shrink-0 rounded-lg" />
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <div className="flex h-6 items-center">
+            <Skeleton className="h-3.5 w-40 rounded" />
+          </div>
+          <div className="flex h-4 items-center">
+            <Skeleton className="h-2.5 w-56 rounded" />
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <Skeleton className="h-8 w-28 rounded-lg" />
+          <Skeleton className="size-8 rounded-lg" />
+          <Skeleton className="size-8 rounded-lg" />
+        </div>
+      </div>
+
+      <div className="flex min-h-0 flex-1 flex-col gap-3 px-4 pb-4">
+        <SchematicBodySkeleton />
       </div>
     </div>
   );

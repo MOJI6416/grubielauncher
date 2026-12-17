@@ -26,16 +26,11 @@ import { SlidingIndicator } from "@renderer/components/SlidingIndicator";
 import { useSlidingIndicator } from "@renderer/utilities/useSlidingIndicator";
 import { WorldActions, WorldMenuItems } from "./worldActions";
 import { useWorldAdvancements } from "./WorldAdvancements";
+import { WORLD_TABS } from "./WorldsSkeleton";
 
 const api = window.api;
 
-const TABS = [
-  "overview",
-  "stats",
-  "datapacks",
-  "chunks",
-  "backups",
-] as const;
+const TABS = WORLD_TABS;
 
 export type WorldTab = (typeof TABS)[number];
 

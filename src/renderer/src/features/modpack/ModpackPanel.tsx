@@ -20,7 +20,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Skeleton } from "@/components/ui/skeleton";
 import { segmentKeyTarget } from "@renderer/components/SegmentedControl";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
@@ -62,7 +61,10 @@ import { ModpackArchivePanel } from "./ModpackArchivePanel";
 import { ArchiveSourcePopover } from "./ArchiveSourceForm";
 import { ContentProviderIcon } from "@renderer/components/ContentProviderIcon";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
+import {
+  ModpackChangelogSkeleton,
+  ModpackVersionsSkeleton,
+} from "./ModpackSkeleton";
 import { RollbackFiles } from "./RollbackFiles";
 
 const api = window.api;
@@ -409,12 +411,7 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
               baseUrl={projectUrl}
             />
           ) : changelog.status === "loading" || state.isLoading ? (
-            <div aria-hidden className="flex flex-col gap-2 py-1">
-              <Skeleton className="h-3 w-2/5 rounded" />
-              <Skeleton className="h-2.5 w-11/12 rounded" />
-              <Skeleton className="h-2.5 w-3/4 rounded" />
-              <Skeleton className="h-2.5 w-5/6 rounded" />
-            </div>
+            <ModpackChangelogSkeleton />
           ) : changelog.status === "failed" ? (
             <Empty className="gap-2 py-6">
               <EmptyDescription className="text-xs text-faint">
@@ -591,13 +588,7 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
             }
           >
             {state.isLoading && state.versions.length === 0 ? (
-              <ListSkeleton
-                rows={8}
-                lines={1}
-                meta
-                rowClassName="h-10 px-3"
-                iconClassName="hidden"
-              />
+              <ModpackVersionsSkeleton />
             ) : visibleRows.length === 0 ? (
               <Empty className="h-full gap-2 px-3 py-6">
                 <EmptyDescription className="text-xs text-faint">

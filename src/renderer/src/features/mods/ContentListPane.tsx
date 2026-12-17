@@ -71,7 +71,7 @@ import { type DisplayItem, type ModGroup, UNGROUPED_ID } from "./modGroups";
 import { useDragAutoScroll } from "@renderer/utilities/useDragAutoScroll";
 import { ContentDetails, DetailProgress } from "./ContentDetails";
 import { ImportMode } from "./ImportLocalDialog";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
+import { ContentRowsSkeleton } from "./ContentManagerSkeleton";
 import { type DetailState, type Scope } from "./contentManagerParts";
 import { foreignCatalogLoader } from "./catalogLoader";
 import {
@@ -541,7 +541,7 @@ export function ContentListPane({
               })}
             </div>
           ) : listBusy ? (
-            <ListSkeleton rows={10} />
+            <ContentRowsSkeleton variant="catalog" />
           ) : catalog.error && scope !== "library" ? (
             <Empty className="h-full rounded-xl bg-surface-2">
               <EmptyHeader>

@@ -14,6 +14,7 @@ import {
 } from "@renderer/stores/atoms";
 import {
   agentChatsAtom,
+  agentChatsLoadedAtom,
   agentChatAtom,
   agentCurrentChatAtom,
   agentModelAtom,
@@ -127,7 +128,10 @@ export function startNewChat(): string {
 }
 
 export async function refreshChats(): Promise<void> {
-  getDefaultStore().set(agentChatsAtom, await api.agent.chats.list());
+  const chats = await api.agent.chats.list();
+  const store = getDefaultStore();
+  store.set(agentChatsAtom, chats);
+  store.set(agentChatsLoadedAtom, true);
 }
 
 export async function persistCurrentChat(): Promise<void> {

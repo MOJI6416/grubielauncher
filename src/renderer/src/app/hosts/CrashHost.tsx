@@ -2,7 +2,6 @@ import { Suspense, useEffect } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { LazyDialogFallback } from "@renderer/components/LazyDialogFallback";
 import {
   aiCrashKey,
   aiCrashOpenKeyAtom,
@@ -113,7 +112,7 @@ export function CrashHost() {
   if (!openKey || !aiCrashes[openKey]) return null;
 
   return (
-    <Suspense fallback={<LazyDialogFallback variant="form" />}>
+    <Suspense fallback={null}>
       <LazyAiCrashAnalysis
         key={aiCrashes[openKey].time}
         crashKey={openKey}

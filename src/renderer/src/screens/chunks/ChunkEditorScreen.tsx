@@ -9,7 +9,6 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   accountAtom,
   consolesMetaAtom,
@@ -21,6 +20,7 @@ import { isOwnInstance } from "@renderer/utilities/versionPure";
 import { goBack, navigate } from "@renderer/navigation/navigate";
 import { canGoBackAtom } from "@renderer/navigation/store";
 import { ChunkEditor } from "@renderer/features/worlds/chunks/ChunkEditor";
+import { ChunkEditorSkeleton } from "./ChunkEditorSkeleton";
 
 const api = window.api;
 
@@ -88,15 +88,7 @@ export function ChunkEditorScreen({
   };
 
   if (world === undefined) {
-    return (
-      <div
-        aria-busy
-        className="flex h-full min-h-0 flex-col gap-3"
-      >
-        <Skeleton className="h-10 w-72 rounded-lg" />
-        <Skeleton className="min-h-0 flex-1 rounded-xl" />
-      </div>
-    );
+    return <ChunkEditorSkeleton />;
   }
 
   if (!instance || !world) {

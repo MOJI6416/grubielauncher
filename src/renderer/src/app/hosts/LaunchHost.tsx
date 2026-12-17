@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import type { IServer } from "@/types/ServersList";
 import { Mods } from "@renderer/classes/Mods";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
-import { LazyDialogFallback } from "@renderer/components/LazyDialogFallback";
 import { ModpackDiffPanel } from "@renderer/features/instances/ModpackDiffPanel";
 import {
   blockedModsAtom,
@@ -307,7 +306,7 @@ export function LaunchHost() {
       )}
 
       {isBlockedOpen && blockedMods.length > 0 && (
-        <Suspense fallback={<LazyDialogFallback variant="form" />}>
+        <Suspense fallback={null}>
           <LazyBlockedMods
             mods={blockedMods}
             onClose={async (bMods) => {

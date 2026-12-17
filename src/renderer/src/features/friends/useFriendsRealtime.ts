@@ -69,7 +69,9 @@ export function useFriendsRealtime({
 
   const [friends, setFriends] = useAtom(friendsAtom);
   const [requests, setRequests] = useAtom(friendRequestsAtom);
-  const [isInitialLoading, setIsInitialLoading] = useState(false);
+  const [isInitialLoading, setIsInitialLoading] = useState(() =>
+    Boolean(socket),
+  );
   const [listError, setListError] = useState<string | null>(null);
   const [summaryError, setSummaryError] = useState<string | null>(null);
   const [isSummaryPending, setIsSummaryPending] = useState(false);

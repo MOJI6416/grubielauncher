@@ -39,6 +39,7 @@ import {
 } from "./feedModel";
 import { useScreenshotFeed } from "./useScreenshotFeed";
 import { useThumbnail } from "./thumbnails";
+import { ScreenshotGridSkeleton } from "./ScreenshotsSkeleton";
 import { SearchField } from "@renderer/components/SearchField";
 
 const GAP = 12;
@@ -235,16 +236,7 @@ export function ScreenshotFeed({ instance }: { instance?: string }) {
         className="surface-lit min-h-0 flex-1 overflow-y-auto rounded-xl bg-surface-2 p-2"
       >
         {isLoading ? (
-          <div
-            className="grid gap-3"
-            style={{
-              gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-            }}
-          >
-            {Array.from({ length: columns * 3 }).map((_, index) => (
-              <Skeleton key={index} className="aspect-video rounded-lg" />
-            ))}
-          </div>
+          <ScreenshotGridSkeleton />
         ) : total === 0 ? (
           <Empty className="h-full">
             <EmptyHeader>

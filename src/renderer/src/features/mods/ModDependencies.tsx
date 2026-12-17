@@ -165,10 +165,25 @@ export function ModDependencies({
       })}
 
       {isScanning ? (
-        <div aria-hidden className="flex flex-col gap-1.5">
-          <Skeleton className="h-3 w-2/3 rounded" />
-          <Skeleton className="h-3 w-1/2 rounded" />
-        </div>
+        <section aria-hidden className="flex flex-col gap-0.5">
+          <div className="flex h-7 items-center gap-1.5">
+            <Skeleton className="size-4 shrink-0 rounded" />
+            <Skeleton className="h-3 w-24 rounded" />
+          </div>
+          {["w-2/3", "w-1/2"].map((width) => (
+            <div key={width} className="flex h-11 min-w-0 items-center gap-2.5">
+              <Skeleton className="size-8 shrink-0 rounded-lg" />
+              <div className="flex min-w-0 flex-1 flex-col">
+                <div className="flex h-5 items-center">
+                  <Skeleton className={cn("h-2.5 rounded", width)} />
+                </div>
+                <div className="flex h-4 items-center">
+                  <Skeleton className="h-2 w-16 rounded" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </section>
       ) : (
         rows.length === 0 &&
         !error && (

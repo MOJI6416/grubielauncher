@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { useAtomValue } from "jotai";
-import { LazyDialogFallback } from "@renderer/components/LazyDialogFallback";
 import {
   closePortDialog,
   portSourceAtom,
@@ -19,7 +18,7 @@ export function PortHost() {
   if (!source) return null;
 
   return (
-    <Suspense fallback={<LazyDialogFallback variant="form" />}>
+    <Suspense fallback={null}>
       <LazyPortInstanceDialog source={source} onClose={closePortDialog} />
     </Suspense>
   );

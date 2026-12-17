@@ -69,7 +69,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { Hint } from "@renderer/components/Hint";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
+import { ChatMessagesSkeleton } from "./ChatSkeleton";
 import type { MediaViewerItem } from "@renderer/components/mediaViewer/MediaViewer";
 import { cn } from "@/lib/utils";
 import { formatClock } from "@renderer/utilities/date";
@@ -1046,25 +1046,16 @@ function ChatSurfaceComponent({
         )}
 
         <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden px-4 py-3">
-          {isLoadingHistory && entries.length === 0 ? (
+          {isLoadingHistory && entries.length === 0 && !isOffline ? (
+            <ChatMessagesSkeleton />
+          ) : isLoadingHistory && entries.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-              {isOffline ? (
-                <>
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-muted">
-                    <CircleAlert className="size-4 text-warning" />
-                  </span>
-                  <p className="max-w-xs text-xs leading-5 text-muted-foreground">
-                    {t("friends.chatOffline")}
-                  </p>
-                </>
-              ) : (
-                <ListSkeleton
-                  rows={5}
-                  rowClassName="h-14"
-                  iconClassName="size-8 rounded-md"
-                  className="w-full flex-1 justify-end"
-                />
-              )}
+              <span className="flex size-9 items-center justify-center rounded-lg bg-muted">
+                <CircleAlert className="size-4 text-warning" />
+              </span>
+              <p className="max-w-xs text-xs leading-5 text-muted-foreground">
+                {t("friends.chatOffline")}
+              </p>
             </div>
           ) : historyError && entries.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center gap-2 text-center">

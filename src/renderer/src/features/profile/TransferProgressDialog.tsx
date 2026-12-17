@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -65,7 +65,12 @@ export function TransferProgressDialog({
 
   useEffect(() => {
     let cancelled = false;
-    for (const account of candidates) {
+    // The current account too: its own numbers next to the source's are what
+    // shows the direction when both accounts carry the same nickname.
+    const accounts = selectedAccount
+      ? [...candidates, selectedAccount]
+      : candidates;
+    for (const account of accounts) {
       const sub = accountSubject(account);
       if (!sub) continue;
       void api.backend
@@ -85,7 +90,44 @@ export function TransferProgressDialog({
     return () => {
       cancelled = true;
     };
-  }, [candidates]);
+  }, [candidates, selectedAccount]);
+
+  const fromLabelId = useId();
+  const toLabelId = useId();
+
+  const accountLine = (account: ILocalAccount) => {
+    const summary = summaries[accountIdentity(account)];
+    const stats = summary
+      ? t("achievements.transfer.summary", {
+          time: formatDuration(summary.playTime, { empty: "0" }),
+          achievements: formatNumber(summary.achievements),
+        })
+      : null;
+
+    return (
+      <>
+        <AccountHead account={account} size={28} />
+        <span className="grid min-w-0 flex-1">
+          <Hint content={account.nickname} variant="text" truncatedOnly>
+            <span className="truncate text-sm leading-5">
+              {account.nickname}
+            </span>
+          </Hint>
+          <span className="flex min-w-0 items-center gap-1 text-xs leading-4 text-muted-foreground">
+            <ProviderIcon type={account.type} size={12} />
+            <span className="shrink-0">{providerName(account.type, t)}</span>
+            {stats && (
+              <Hint content={stats} variant="text" truncatedOnly>
+                <span className="truncate tabular-nums text-faint">
+                  · {stats}
+                </span>
+              </Hint>
+            )}
+          </span>
+        </span>
+      </>
+    );
+  };
 
   const describeFailure = (
     result: Extract<ProgressTransferResult, { ok: false }>,
@@ -170,11 +212,7 @@ export function TransferProgressDialog({
       title={t("achievements.transfer.title")}
       onClose={onClose}
       content={[
-        {
-          text: t("achievements.transfer.description", {
-            nickname: selectedAccount?.nickname ?? "",
-          }),
-        },
+        { text: t("achievements.transfer.description") },
         {
           text: t("achievements.transfer.consequence"),
           color: "warning",
@@ -189,71 +227,73 @@ export function TransferProgressDialog({
         },
       ]}
     >
-      <div
-        role="radiogroup"
-        aria-label={t("achievements.transfer.from")}
-        className="grid min-w-0 gap-1.5"
-        onKeyDown={(event) =>
-          onRadioKeyDown(event, ids, sourceId, (id) => {
-            setSourceId(id);
-            setError(null);
-          })
-        }
-      >
-        {candidates.map((account, index) => {
-          const id = accountIdentity(account);
-          const isActive = id === sourceId;
-          const summary = summaries[id];
-          const stats = summary
-            ? t("achievements.transfer.summary", {
-                time: formatDuration(summary.playTime, { empty: "0" }),
-                achievements: formatNumber(summary.achievements),
-              })
-            : null;
+      {/* Both ends are spelled out: with the same nickname on Ely.by and
+          Microsoft, "the selected account → rock" alone read either way and
+          players moved their progress off the account they meant to fill. */}
+      <div className="grid min-w-0 gap-1.5">
+        <span
+          id={fromLabelId}
+          className="text-xs font-medium text-muted-foreground"
+        >
+          {t("achievements.transfer.from")}
+        </span>
+        <div
+          role="radiogroup"
+          aria-labelledby={fromLabelId}
+          className="grid min-w-0 gap-1.5"
+          onKeyDown={(event) =>
+            onRadioKeyDown(event, ids, sourceId, (id) => {
+              setSourceId(id);
+              setError(null);
+            })
+          }
+        >
+          {candidates.map((account, index) => {
+            const id = accountIdentity(account);
+            const isActive = id === sourceId;
 
-          return (
-            <button
-              key={id}
-              type="button"
-              role="radio"
-              aria-checked={isActive}
-              tabIndex={index === focus ? 0 : -1}
-              onClick={() => {
-                setSourceId(id);
-                setError(null);
-              }}
-              className={cn(
-                "flex min-w-0 items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                isActive
-                  ? "bg-row-selected"
-                  : "bg-surface-2 hover:bg-surface-3",
-              )}
-            >
-              <AccountHead account={account} size={28} />
-              <span className="grid min-w-0 flex-1">
-                <Hint content={account.nickname} variant="text" truncatedOnly>
-                  <span className="truncate text-sm leading-5">
-                    {account.nickname}
-                  </span>
-                </Hint>
-                <span className="flex min-w-0 items-center gap-1 text-xs leading-4 text-muted-foreground">
-                  <ProviderIcon type={account.type} size={12} />
-                  <span className="shrink-0">
-                    {providerName(account.type, t)}
-                  </span>
-                  {stats && (
-                    <Hint content={stats} variant="text" truncatedOnly>
-                      <span className="truncate tabular-nums text-faint">
-                        · {stats}
-                      </span>
-                    </Hint>
-                  )}
-                </span>
-              </span>
-            </button>
-          );
-        })}
+            return (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={isActive}
+                tabIndex={index === focus ? 0 : -1}
+                onClick={() => {
+                  setSourceId(id);
+                  setError(null);
+                }}
+                className={cn(
+                  "flex min-w-0 items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                  isActive
+                    ? "bg-row-selected"
+                    : "bg-surface-2 hover:bg-surface-3",
+                )}
+              >
+                {accountLine(account)}
+              </button>
+            );
+          })}
+        </div>
       </div>
+
+      {selectedAccount && (
+        <div className="grid min-w-0 gap-1.5">
+          <span
+            id={toLabelId}
+            className="text-xs font-medium text-muted-foreground"
+          >
+            {t("achievements.transfer.to")}
+          </span>
+          <div
+            role="group"
+            aria-labelledby={toLabelId}
+            className="flex min-w-0 items-center gap-2.5 rounded-xl border border-border px-2.5 py-2"
+          >
+            {accountLine(selectedAccount)}
+          </div>
+        </div>
+      )}
 
       {error && (
         <p

@@ -67,14 +67,6 @@ import { formatClock, formatDuration } from "@renderer/utilities/duration";
 
 const HERO_MENU_HIDDEN = new Set(["folder"]);
 
-function MetaDot() {
-  return (
-    <span aria-hidden className="shrink-0 text-faint">
-      ·
-    </span>
-  );
-}
-
 export function HomeHero({
   instance,
   runGame,
@@ -121,8 +113,7 @@ export function HomeHero({
 
   const ownerMark = resolveOwnerMark(instance, account, accounts);
   const modsCount = countMods(instance.version.loader.mods);
-  const instanceTags = tags[key] ?? [];
-  const tagLine = instanceTags.map((tag) => `#${tag}`).join(" ");
+  const tagLine = tags[key]?.map((tag) => `#${tag}`).join(" ");
   const loader = getLoaderInfo(instance.version.loader.name);
   const canPlay = !!account && !isLaunching;
   const isRunningInstance = !!session && !isLaunching;
@@ -135,6 +126,18 @@ export function HomeHero({
     instance.version.lastLaunch,
     statistics,
   );
+  const details = [`${loader.name} ${instance.version.version.id}`];
+  if (modsCount > 0) {
+    details.push(t("modManager.modsCount", { count: modsCount }));
+  }
+  if (!session && !showStats) {
+    details.push(
+      lastLaunchedAt
+        ? t("home.played", { when: formatRelative(lastLaunchedAt) })
+        : t("versions.never"),
+    );
+  }
+  const meta = details.join(" · ");
 
   const figures: StatItem[] = [
     {
@@ -162,7 +165,6 @@ export function HomeHero({
   ];
 
   const statuses = resolveInstanceStatuses({
-    running: !!session,
     installed: instance.hasManifest,
     update: updates[key] ?? (modpackUpdates[key] ? "behind" : undefined),
   });
@@ -202,7 +204,7 @@ export function HomeHero({
 
   return (
     <div className="flex h-full min-w-0 gap-3">
-      <section className="surface-lit flex h-full min-w-0 flex-1 items-center gap-6 overflow-hidden rounded-xl bg-surface-2 px-6">
+      <section className="surface-lit flex h-full min-w-0 flex-1 items-center gap-4 overflow-hidden rounded-xl bg-surface-2 px-4">
         <div className="relative shrink-0">
           <button
             type="button"
@@ -216,7 +218,7 @@ export function HomeHero({
               image={instance.version.image}
               folder={instance.versionPath}
               loader={instance.version.loader.name}
-              className="size-32 rounded-xl"
+              className="size-24 rounded-xl"
             />
           </button>
           {ownerMark && (
@@ -237,23 +239,31 @@ export function HomeHero({
           )}
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-3.5">
-          <div className="flex min-w-0 flex-col gap-1">
-            <h2 className="min-w-0 text-3xl font-bold">
-              <Hint
-                content={instance.version.name}
-                variant="text"
-                truncatedOnly
-              >
-                <button
-                  type="button"
-                  onClick={openInstance}
-                  className="block max-w-full cursor-pointer truncate rounded text-left transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div className="flex min-w-0 flex-col">
+            <div className="flex min-w-0 items-center gap-2">
+              <h2 className="min-w-0 text-2xl font-bold">
+                <Hint
+                  content={instance.version.name}
+                  variant="text"
+                  truncatedOnly
                 >
-                  {instance.version.name}
-                </button>
-              </Hint>
-            </h2>
+                  <button
+                    type="button"
+                    onClick={openInstance}
+                    className="block max-w-full cursor-pointer truncate rounded text-left transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  >
+                    {instance.version.name}
+                  </button>
+                </Hint>
+              </h2>
+              {session && !waiting && (
+                <InstanceStatusChip
+                  kind="running"
+                  detail={formatClock(now - session.startTime)}
+                />
+              )}
+            </div>
 
             {launchHere ? (
               <LaunchStageStrip progress={launchHere} />
@@ -270,177 +280,146 @@ export function HomeHero({
                       onOpen={openInstance}
                     />
                   ) : (
-                    <InstanceStatusChip
-                      key={kind}
-                      kind={kind}
-                      detail={
-                        kind === "running" && session
-                          ? formatClock(now - session.startTime)
-                          : undefined
-                      }
-                    />
+                    <InstanceStatusChip key={kind} kind={kind} />
                   ),
                 )}
-                <span className="flex shrink-0 items-center gap-1.5">
-                  <span
-                    aria-hidden
-                    className={`size-2 shrink-0 rounded-full ${loader.dot}`}
-                  />
-                  {loader.name} {instance.version.version.id}
-                </span>
-                {modsCount > 0 && (
-                  <>
-                    <MetaDot />
-                    <span className="shrink-0">
-                      {t("modManager.modsCount", { count: modsCount })}
-                    </span>
-                  </>
-                )}
-                {!session && !showStats && (
-                  <>
-                    <MetaDot />
-                    <span className="shrink-0">
-                      {lastLaunchedAt
-                        ? t("home.played", {
-                            when: formatRelative(lastLaunchedAt),
-                          })
-                        : t("versions.never")}
-                    </span>
-                  </>
-                )}
-                {instanceTags.length > 0 && (
-                  <>
-                    <MetaDot />
-                    <Hint content={tagLine} variant="text" truncatedOnly>
-                      <span className="min-w-0 truncate text-faint">
-                        {tagLine}
-                      </span>
-                    </Hint>
-                  </>
-                )}
+                <span
+                  aria-hidden
+                  className={`size-2 shrink-0 rounded-full ${loader.dot}`}
+                />
+                <Hint
+                  content={tagLine ? `${meta} · ${tagLine}` : meta}
+                  variant="text"
+                  truncatedOnly
+                >
+                  <span className="truncate">
+                    {meta}
+                    {tagLine && (
+                      <span className="text-faint"> · {tagLine}</span>
+                    )}
+                  </span>
+                </Hint>
               </div>
             )}
           </div>
 
-          {showStats && (
-            <StatGroup items={figures} className="flex-nowrap gap-x-7" />
-          )}
+          {showStats && <StatGroup compact items={figures} />}
+        </div>
 
-          <div className="flex min-w-0 items-center gap-2">
-            {account ? (
-              <LaunchGlow active={waiting}>
-                <Hint
-                  content={
-                    isRunningInstance && canPlay
-                      ? t("versions.playAnotherInstance")
-                      : undefined
-                  }
-                >
-                  <Button
-                    size="lg"
-                    disabled={!canPlay}
-                    className="shrink-0 px-6"
-                    onClick={() => void runGame({ version: instance })}
-                  >
-                    {isLaunching ? (
-                      <Loader2 className="animate-spin" />
-                    ) : (
-                      <Play />
-                    )}
-                    {isRunningInstance
-                      ? t("versions.playAnotherShort")
-                      : t("nav.play")}
-                  </Button>
-                </Hint>
-              </LaunchGlow>
-            ) : (
-              <Button
-                size="lg"
-                className="shrink-0 px-6"
-                onClick={() =>
-                  accounts.length > 0
-                    ? navigate({ name: "accounts" })
-                    : openAddAccount()
+        <div className="grid min-w-32 shrink-0 grid-cols-3 gap-2">
+          {account ? (
+            <LaunchGlow active={waiting} className="col-span-3">
+              <Hint
+                content={
+                  isRunningInstance && canPlay
+                    ? t("versions.playAnotherInstance")
+                    : undefined
                 }
               >
-                <LogIn />
-                {t("accounts.signIn")}
-              </Button>
-            )}
-
-            <Hint content={t("home.settings")}>
-              <Button
-                variant="outline"
-                size="icon-lg"
-                className="shrink-0"
-                aria-label={t("home.settings")}
-                onClick={openSettings}
-              >
-                <SlidersHorizontal />
-              </Button>
-            </Hint>
-
-            <Hint content={t("common.openFolder")}>
-              <Button
-                variant="outline"
-                size="icon-lg"
-                className="shrink-0"
-                aria-label={t("common.openFolder")}
-                onClick={openFolder}
-              >
-                <Folder />
-              </Button>
-            </Hint>
-
-            <DropdownMenu>
-              <Hint content={t("common.more")}>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="icon-lg"
-                    className="shrink-0"
-                    aria-label={t("common.more")}
-                  >
-                    <Ellipsis />
-                  </Button>
-                </DropdownMenuTrigger>
+                <Button
+                  size="lg"
+                  disabled={!canPlay}
+                  className="w-full px-3"
+                  onClick={() => void runGame({ version: instance })}
+                >
+                  {isLaunching ? (
+                    <Loader2 className="animate-spin" />
+                  ) : (
+                    <Play />
+                  )}
+                  {isRunningInstance
+                    ? t("versions.playAnotherShort")
+                    : t("nav.play")}
+                </Button>
               </Hint>
-              <DropdownMenuContent align="start" className="min-w-56">
-                {menuGroups.map((group, index) => (
-                  <div key={group[0]?.id ?? index}>
-                    {index > 0 && <DropdownMenuSeparator />}
-                    {group.map((action) => (
-                      <DropdownMenuItem
-                        key={action.id}
-                        variant={action.destructive ? "destructive" : "default"}
-                        disabled={action.disabled}
-                        onSelect={action.onSelect}
-                      >
-                        <action.icon />
-                        <span>{action.label}</span>
-                      </DropdownMenuItem>
-                    ))}
-                  </div>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+            </LaunchGlow>
+          ) : (
+            <Button
+              size="lg"
+              className="col-span-3 px-3"
+              onClick={() =>
+                accounts.length > 0
+                  ? navigate({ name: "accounts" })
+                  : openAddAccount()
+              }
+            >
+              <LogIn />
+              {t("accounts.signIn")}
+            </Button>
+          )}
 
-            {!account ? (
-              <Hint content={t("home.signInHint")} variant="text" truncatedOnly>
-                <span className="ml-1 min-w-0 truncate text-body text-muted-foreground">
-                  {t("home.signInHint")}
+          <Hint content={t("home.settings")}>
+            <Button
+              variant="outline"
+              size="icon"
+              className="w-full"
+              aria-label={t("home.settings")}
+              onClick={openSettings}
+            >
+              <SlidersHorizontal />
+            </Button>
+          </Hint>
+
+          <Hint content={t("common.openFolder")}>
+            <Button
+              variant="outline"
+              size="icon"
+              className="w-full"
+              aria-label={t("common.openFolder")}
+              onClick={openFolder}
+            >
+              <Folder />
+            </Button>
+          </Hint>
+
+          <DropdownMenu>
+            <Hint content={t("common.more")}>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="w-full"
+                  aria-label={t("common.more")}
+                >
+                  <Ellipsis />
+                </Button>
+              </DropdownMenuTrigger>
+            </Hint>
+            <DropdownMenuContent align="start" className="min-w-56">
+              {menuGroups.map((group, index) => (
+                <div key={group[0]?.id ?? index}>
+                  {index > 0 && <DropdownMenuSeparator />}
+                  {group.map((action) => (
+                    <DropdownMenuItem
+                      key={action.id}
+                      variant={action.destructive ? "destructive" : "default"}
+                      disabled={action.disabled}
+                      onSelect={action.onSelect}
+                    >
+                      <action.icon />
+                      <span>{action.label}</span>
+                    </DropdownMenuItem>
+                  ))}
+                </div>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          {!account ? (
+            <Hint content={t("home.signInHint")} variant="text" truncatedOnly>
+              <span className="col-span-3 max-w-44 truncate text-center text-xs text-muted-foreground">
+                {t("home.signInHint")}
+              </span>
+            </Hint>
+          ) : (
+            !isBackendOnline && (
+              <Hint content={t("home.offlineHint")}>
+                <span className="col-span-3 cursor-default text-center text-xs text-faint">
+                  {t("home.offline")}
                 </span>
               </Hint>
-            ) : (
-              !isBackendOnline && (
-                <Hint content={t("home.offlineHint")}>
-                  <span className="ml-1 shrink-0 cursor-default text-body text-faint">
-                    {t("home.offline")}
-                  </span>
-                </Hint>
-              )
-            )}
-          </div>
+            )
+          )}
         </div>
       </section>
 

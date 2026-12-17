@@ -14,6 +14,7 @@ import {
 } from "@renderer/features/optifine/OptiFineCreateRow";
 import { VersionGrid } from "./VersionGrid";
 import {
+  canShowAllVersions,
   countVersionKinds,
   filterVersionEntries,
   toVersionEntries,
@@ -62,7 +63,7 @@ export function CustomForm({
   );
   const counts = useMemo(() => countVersionKinds(entries), [entries]);
   const hasNoReleases = entries.length > 0 && counts.release === 0;
-  const hasOthers = counts.snapshot + counts.old > 0;
+  const showAllSwitch = canShowAllVersions(state.loader, counts);
 
   const visible = useMemo(
     () =>
@@ -101,7 +102,7 @@ export function CustomForm({
           <span className="min-w-0 flex-1">
             <Label>{t("newInstance.minecraftVersion")}</Label>
           </span>
-          {!hasNoReleases && hasOthers && (
+          {showAllSwitch && (
             <label className="flex shrink-0 cursor-pointer items-center gap-2 text-body text-muted-foreground">
               <Switch
                 checked={state.showSnapshots}

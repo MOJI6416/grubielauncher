@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { IVersion } from "@/types/IVersion";
 import {
+  canShowAllVersions,
   countVersionKinds,
   filterVersionEntries,
   formatReleaseDate,
@@ -90,6 +91,35 @@ describe("countVersionKinds", () => {
       snapshot: 1,
       old: 1,
     });
+  });
+});
+
+describe("canShowAllVersions", () => {
+  const releasesOnly = countVersionKinds(
+    toVersionEntries([version("1.21.4", "release")]),
+  );
+
+  it("offers the switch for vanilla before snapshots are loaded", () => {
+    expect(canShowAllVersions("vanilla", releasesOnly)).toBe(true);
+    expect(canShowAllVersions("vanilla", countVersionKinds([]))).toBe(true);
+  });
+
+  it("offers it for a loader only when its list has something to reveal", () => {
+    expect(canShowAllVersions("fabric", releasesOnly)).toBe(false);
+    expect(
+      canShowAllVersions(
+        "fabric",
+        countVersionKinds(toVersionEntries(catalog)),
+      ),
+    ).toBe(true);
+  });
+
+  it("hides it when a loader has no releases at all", () => {
+    const snapshots = countVersionKinds(
+      toVersionEntries([version("24w44a", "snapshot")]),
+    );
+
+    expect(canShowAllVersions("fabric", snapshots)).toBe(false);
   });
 });
 

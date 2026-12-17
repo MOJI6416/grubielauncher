@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { useAtomValue } from "jotai";
-import { LazyDialogFallback } from "@renderer/components/LazyDialogFallback";
 import {
   closeInstanceDelete,
   instanceToDeleteAtom,
@@ -19,7 +18,7 @@ export function InstanceDeleteHost() {
   if (!instance) return null;
 
   return (
-    <Suspense fallback={<LazyDialogFallback variant="compact" />}>
+    <Suspense fallback={null}>
       <LazyDeleteVersion
         key={instance.versionPath || instance.version.name}
         instance={instance}

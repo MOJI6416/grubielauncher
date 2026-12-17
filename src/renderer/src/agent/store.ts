@@ -8,6 +8,7 @@ export const MAX_STEPS = 24;
 export const agentChatAtom = atom<AgentChatState>(emptyChatState());
 export const agentProvidersAtom = atom<AiProvidersState | null>(null);
 export const agentChatsAtom = atom<AgentChatSummary[]>([]);
+export const agentChatsLoadedAtom = atom(false);
 export const agentCurrentChatAtom = atom<string | null>(null);
 export const agentModelsAtom = atom<Record<string, AiModelInfo[]>>({});
 export const agentModelAtom = atom<string | null>(null);

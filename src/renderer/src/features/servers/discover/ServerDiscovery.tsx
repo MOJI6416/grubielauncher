@@ -400,7 +400,8 @@ export function ServerDiscovery({
             {items.length === 0 && discovery.isLoading && !offlineReason ? (
               <ListSkeleton
                 rows={8}
-                rowClassName="h-14"
+                meta
+                rowClassName="mb-1 h-13 gap-3 pr-3 pl-2"
                 iconClassName="size-9 rounded-lg"
               />
             ) : items.length === 0 ? (

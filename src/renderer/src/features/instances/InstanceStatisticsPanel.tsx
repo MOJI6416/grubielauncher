@@ -35,7 +35,6 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import {
@@ -47,6 +46,7 @@ import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { formatNumber } from "@renderer/utilities/numbers";
 import { readInstanceStatistics } from "./stats";
 import { Panel, StatTiles, type StatTileItem } from "./statisticsParts";
+import { InstanceStatisticsSkeleton } from "./InstanceStatisticsSkeleton";
 import { InstanceResourcesView } from "./InstanceResourcesView";
 import { dailyPlaytime, recentSessions } from "./instanceOverview";
 import { useInstanceDataRevision } from "./instanceRevision";
@@ -181,20 +181,8 @@ export function InstanceStatisticsPanel({
   const days = useMemo(() => dailyPlaytime(sessions, 30), [sessions]);
   const latest = useMemo(() => recentSessions(sessions, 12), [sessions]);
 
-  if (!isLoaded) {
-    return (
-      <div className="flex h-full min-h-0 flex-col gap-3">
-        <div className="grid shrink-0 grid-cols-6 gap-3">
-          {Array.from({ length: 6 }).map((_, index) => (
-            <Skeleton key={index} className="h-16 w-full rounded-xl" />
-          ))}
-        </div>
-        <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
-          <Skeleton className="min-h-0 w-full rounded-xl" />
-          <Skeleton className="min-h-0 w-full rounded-xl" />
-        </div>
-      </div>
-    );
+  if (!isLoaded || !isSessionsLoaded) {
+    return <InstanceStatisticsSkeleton withPlayers={!!authorCode} />;
   }
 
   const shownView: StatisticsView =
@@ -422,23 +410,19 @@ export function InstanceStatisticsPanel({
               >
                 <KeyValue className="px-4 pb-3" items={journal} />
 
-                {isSessionsLoaded ? (
-                  <Empty className="min-h-0 gap-1.5 p-4">
-                    <EmptyHeader className="gap-1">
-                      <EmptyMedia variant="icon" className="mb-1">
-                        <CalendarDays />
-                      </EmptyMedia>
-                      <EmptyTitle className="text-xs">
-                        {t("versionStatistics.noSessions")}
-                      </EmptyTitle>
-                      <EmptyDescription className="max-w-xs text-xs leading-snug text-faint">
-                        {t("versionStatistics.noSessionsHint")}
-                      </EmptyDescription>
-                    </EmptyHeader>
-                  </Empty>
-                ) : (
-                  <Skeleton className="m-3 min-h-0 flex-1 rounded-lg" />
-                )}
+                <Empty className="min-h-0 gap-1.5 p-4">
+                  <EmptyHeader className="gap-1">
+                    <EmptyMedia variant="icon" className="mb-1">
+                      <CalendarDays />
+                    </EmptyMedia>
+                    <EmptyTitle className="text-xs">
+                      {t("versionStatistics.noSessions")}
+                    </EmptyTitle>
+                    <EmptyDescription className="max-w-xs text-xs leading-snug text-faint">
+                      {t("versionStatistics.noSessionsHint")}
+                    </EmptyDescription>
+                  </EmptyHeader>
+                </Empty>
               </Panel>
 
               <Panel

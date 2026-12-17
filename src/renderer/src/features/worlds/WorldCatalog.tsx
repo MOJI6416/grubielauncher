@@ -17,7 +17,6 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { SortMenu } from "@renderer/components/SortMenu";
 import { LoadMoreRow } from "@renderer/components/LoadMoreRow";
@@ -35,6 +34,7 @@ import { showFailureToast } from "@renderer/utilities/failures";
 import { cn } from "@/lib/utils";
 import { WORLD_CATALOG_PROVIDERS } from "./worldCatalogInstall";
 import { SearchField } from "@renderer/components/SearchField";
+import { WorldRowsSkeleton } from "./WorldsSkeleton";
 
 const api = window.api;
 
@@ -171,7 +171,7 @@ export function WorldCatalog({
 
       <div ref={setScroller} className="min-h-0 flex-1 overflow-y-auto">
         {catalog.isLoading || !meta.isReady ? (
-          <ListSkeleton rows={6} rowClassName="h-13" />
+          <WorldRowsSkeleton catalog />
         ) : catalog.error && catalog.items.length === 0 ? (
           <Empty className="h-full rounded-xl bg-surface-1">
             <EmptyHeader>

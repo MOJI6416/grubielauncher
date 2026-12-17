@@ -45,7 +45,6 @@ import {
   versionsAtom,
 } from "@renderer/stores/atoms";
 import { loaders } from "@renderer/components/Loaders";
-import { LazyDialogFallback } from "@renderer/components/LazyDialogFallback";
 import {
   BlockedMods,
   areBlockedModsReady,
@@ -149,6 +148,7 @@ import {
 } from "@renderer/features/launcherImport/LauncherImportView";
 import { countFeature } from "@renderer/features/usage/usage";
 import type { UsageFeature } from "@/shared/usageFeatures";
+import { NEW_INSTANCE_SOURCES } from "./sources";
 
 const api = window.api;
 
@@ -171,15 +171,7 @@ const CREATE_FEATURES: Partial<Record<NewInstanceSource, UsageFeature>> = {
   server: "newInstance.server",
 };
 
-const SOURCES: NewInstanceSource[] = [
-  "custom",
-  "catalog",
-  "community",
-  "code",
-  "file",
-  "launchers",
-  "server",
-];
+const SOURCES = NEW_INSTANCE_SOURCES;
 
 export function NewInstancePanel({
   closeModal,
@@ -1602,7 +1594,7 @@ export function NewInstancePanel({
       </section>
 
       {cropSource && (
-        <Suspense fallback={<LazyDialogFallback variant="form" />}>
+        <Suspense fallback={null}>
           <LazyImageCropper
             title={t("common.editingLogo")}
             image={cropSource}

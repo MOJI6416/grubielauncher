@@ -35,12 +35,18 @@ import { resolveInstanceSettings } from "@/shared/instanceSettings";
 import { parseArgs } from "@renderer/utilities/jvmArguments";
 import { revokePreviousBlobUrl } from "@renderer/utilities/file";
 import { Hint } from "@renderer/components/Hint";
-import { LazyDialogFallback } from "@renderer/components/LazyDialogFallback";
-import { PanelFallback } from "@renderer/components/PanelFallback";
+import { ArgumentsSkeleton } from "@renderer/components/ArgumentsSkeleton";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { BlockedMods } from "@renderer/components/Modals/BlockedMods";
 import { CreateServer } from "@renderer/features/servers/CreateServer";
 import { ServerCreateEmpty } from "@renderer/features/servers/ServerCreateEmpty";
+import { ServerControlSkeleton } from "@renderer/features/servers/ServerControlSkeleton";
+import { ServersSkeleton } from "@renderer/features/servers/ServersSkeleton";
+import { ShareSkeleton } from "@renderer/features/share/ShareSkeleton";
+import { BisectSkeleton } from "@renderer/features/bisect/BisectSkeleton";
+import { LogsSkeleton } from "@renderer/features/logs/LogsSkeleton";
+import { WorldsSkeleton } from "@renderer/features/worlds/WorldsSkeleton";
+import { ContentManagerSkeleton } from "@renderer/features/mods/ContentManagerSkeleton";
 import { isRunningAtom, pathsAtom, versionsAtom } from "@renderer/stores/atoms";
 import { launchProgressAtom } from "@renderer/features/launch/launchProgress";
 import { LaunchGlow } from "@renderer/features/launch/LaunchGlow";
@@ -804,7 +810,14 @@ export function InstanceScreen({
           className="min-h-0 flex-1 overflow-hidden pt-4"
         >
           {share.isShareModal ? (
-            <Suspense fallback={<PanelFallback variant="card" />}>
+            <Suspense
+              fallback={
+                <ShareSkeleton
+                  shareType={share.shareType}
+                  parent={version?.version.name}
+                />
+              }
+            >
               <LazyShare
                 closeModal={() => share.setShareModal(false)}
                 shareType={share.shareType}
@@ -835,7 +848,19 @@ export function InstanceScreen({
               }}
             />
           ) : activeTab === "bisect" && version ? (
-            <Suspense fallback={<PanelFallback variant="rail" />}>
+            <Suspense
+              fallback={
+                <BisectSkeleton
+                  variant={
+                    bisectSession
+                      ? "session"
+                      : bisectSession === null
+                        ? "setup"
+                        : undefined
+                  }
+                />
+              }
+            >
               <LazyBisect
                 version={version}
                 mods={content.mods}
@@ -844,11 +869,11 @@ export function InstanceScreen({
               />
             </Suspense>
           ) : activeTab === "logs" && version ? (
-            <Suspense fallback={<PanelFallback variant="rail" />}>
+            <Suspense fallback={<LogsSkeleton />}>
               <LazyLogs runGame={runGame} />
             </Suspense>
           ) : activeTab === "server" && version && server ? (
-            <Suspense fallback={<PanelFallback variant="stacked" />}>
+            <Suspense fallback={<ServerControlSkeleton />}>
               <LazyServerControl onDelete={() => setServer(undefined)} />
             </Suspense>
           ) : activeTab === "server" && version ? (
@@ -886,7 +911,7 @@ export function InstanceScreen({
                 onBack={() => setActiveTab("settings")}
               />
               <div className="min-h-0 flex-1">
-                <Suspense fallback={<PanelFallback variant="card" />}>
+                <Suspense fallback={<ArgumentsSkeleton />}>
                   <LazyArguments
                     settings={resolved}
                     runArguments={draft.runArguments}
@@ -1063,7 +1088,7 @@ export function InstanceScreen({
             />
           ) : activeTab === "servers" && version ? (
             editor.isServersReady ? (
-              <Suspense fallback={<PanelFallback variant="master-detail" />}>
+              <Suspense fallback={<ServersSkeleton />}>
                 <LazyServersPanel
                   quickConnectIp={editor.quickConnectIp}
                   setQuickConnectIp={(ip) => void editor.setQuickConnectIp(ip)}
@@ -1074,10 +1099,10 @@ export function InstanceScreen({
                 />
               </Suspense>
             ) : (
-              <PanelFallback variant="master-detail" />
+              <ServersSkeleton />
             )
           ) : activeTab === "worlds" && version ? (
-            <Suspense fallback={<PanelFallback variant="rail" />}>
+            <Suspense fallback={<WorldsSkeleton />}>
               <LazyWorlds
                 onClose={(isFull) => {
                   if (isFull && !changes.hasChanges) void closeScreen();
@@ -1088,7 +1113,13 @@ export function InstanceScreen({
               />
             </Suspense>
           ) : activeTab === "content" && version ? (
-            <Suspense fallback={<PanelFallback variant="board" />}>
+            <Suspense
+              fallback={
+                <ContentManagerSkeleton
+                  canManage={!version.version.downloadedVersion}
+                />
+              }
+            >
               <LazyModManager
                 mods={content.mods}
                 commitMods={content.commitMods}
@@ -1203,7 +1234,7 @@ export function InstanceScreen({
       )}
 
       {isOpenExportModal && version && (
-        <Suspense fallback={<LazyDialogFallback variant="compact" />}>
+        <Suspense fallback={null}>
           <LazyExport
             onClose={() => setIsOpenExportModal(false)}
             versionPath={version.versionPath}
@@ -1212,7 +1243,7 @@ export function InstanceScreen({
       )}
 
       {isCropping && (
-        <Suspense fallback={<LazyDialogFallback variant="form" />}>
+        <Suspense fallback={null}>
           <LazyImageCropper
             onClose={() => {
               setIsCropping(false);
@@ -1253,7 +1284,7 @@ export function InstanceScreen({
       )}
 
       {isOpenDel && (
-        <Suspense fallback={<LazyDialogFallback variant="compact" />}>
+        <Suspense fallback={null}>
           <LazyDeleteVersion
             close={(isDeleted?: boolean) => {
               setIsOpenDel(false);

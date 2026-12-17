@@ -1,5 +1,6 @@
 import type { IModpackRefusal, ModpackRefusalCode } from "@/types/Backend";
 import { ProjectType, type ILocalProject } from "@/types/ModManager";
+import { publishFieldIds } from "./publishFields";
 
 export type PublishFieldId =
   | "name"
@@ -48,27 +49,6 @@ export interface PublishAvailabilityInput {
   publishedHasWorld: boolean;
 }
 
-const UPDATE_FIELDS: PublishFieldId[] = [
-  "name",
-  "logo",
-  "mods",
-  "loader",
-  "servers",
-  "options",
-  "arguments",
-  "world",
-  "other",
-];
-
-const NEW_FIELDS: PublishFieldId[] = [
-  "mods",
-  "servers",
-  "options",
-  "arguments",
-  "world",
-  "other",
-];
-
 const DIFF_KEY: Record<PublishFieldId, string> = {
   name: "name",
   logo: "logo",
@@ -98,9 +78,10 @@ export function emptyPublishSelection(): PublishSelection {
 export function getPublishFields(
   input: PublishAvailabilityInput,
 ): PublishField[] {
-  const ids = input.mode === "new" ? NEW_FIELDS : UPDATE_FIELDS;
-
-  return ids.map((id) => ({ id, available: isFieldAvailable(id, input) }));
+  return publishFieldIds(input.mode).map((id) => ({
+    id,
+    available: isFieldAvailable(id, input),
+  }));
 }
 
 function isFieldAvailable(

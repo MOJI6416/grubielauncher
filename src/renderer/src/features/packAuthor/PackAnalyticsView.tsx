@@ -38,6 +38,12 @@ import {
   type StatTileItem,
 } from "@renderer/features/instances/statisticsParts";
 import {
+  BarsSkeleton,
+  DAY_HEIGHTS,
+  StatTilesSkeleton,
+} from "@renderer/features/instances/InstanceStatisticsSkeleton";
+import { SegmentedSkeleton } from "@renderer/components/SegmentedSkeleton";
+import {
   ANALYTICS_DAYS,
   crashLevel,
   crashRate,
@@ -289,24 +295,87 @@ function AnalyticsBody({ analytics }: { analytics: IModpackAnalytics }) {
   );
 }
 
+const BUILD_WIDTHS = ["w-16", "w-20", "w-14", "w-16"];
+
+function PackAnalyticsSkeleton() {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <StatTilesSkeleton
+        items={[
+          { icon: Download, label: t("packAuthor.analytics.installs") },
+          { icon: Users, label: t("packAuthor.analytics.players") },
+          { icon: UserCheck, label: t("packAuthor.analytics.activeWeek") },
+          { icon: Clock, label: t("packAuthor.analytics.playTime") },
+          { icon: Rocket, label: t("packAuthor.analytics.sessions") },
+          { icon: ShieldCheck, label: t("packAuthor.analytics.crashRate") },
+        ]}
+      />
+
+      <div
+        aria-busy
+        className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3"
+      >
+        <Panel
+          title={t("packAuthor.analytics.byDay")}
+          icon={CalendarDays}
+          hint={t("versionStatistics.lastDays", { days: ANALYTICS_DAYS })}
+          bodyClassName="flex flex-col"
+        >
+          <div className="flex shrink-0 justify-end px-3 pt-2">
+            <SegmentedSkeleton
+              items={[
+                { label: t("packAuthor.analytics.players") },
+                { label: t("packAuthor.analytics.installs") },
+                { label: t("packAuthor.analytics.hours") },
+              ]}
+            />
+          </div>
+          <BarsSkeleton
+            heights={DAY_HEIGHTS}
+            className="h-auto min-h-0 flex-1 gap-[3px]"
+          />
+        </Panel>
+
+        <Panel
+          title={t("packAuthor.analytics.byBuild")}
+          icon={ListTree}
+          bodyClassName="flex flex-col overflow-hidden py-1"
+        >
+          {BUILD_WIDTHS.map((width, index) => (
+            <div
+              key={index}
+              className="flex min-w-0 items-center gap-2.5 px-3 py-1.5"
+            >
+              <span className="flex h-5 shrink-0 items-center">
+                <Skeleton className={cn("h-2.5 rounded", width)} />
+              </span>
+              <Skeleton className="h-1.5 min-w-6 flex-1 rounded-full" />
+              <Skeleton className="h-2.5 w-8 shrink-0 rounded" />
+              <span className="flex shrink-0 items-center gap-1">
+                <Users className="size-3 text-faint" />
+                <Skeleton className="h-2.5 w-4 rounded" />
+              </span>
+            </div>
+          ))}
+        </Panel>
+      </div>
+
+      <div className="flex h-4 shrink-0 items-center gap-1.5 text-xs text-faint">
+        <Info className="size-3 shrink-0" />
+        <Skeleton className="h-2.5 w-40 rounded" />
+      </div>
+    </>
+  );
+}
+
 export function PackAnalyticsView({ code }: { code: string }) {
   const { t } = useTranslation();
   const query = usePackAnalytics(code, true);
 
   if (query.isPending && query.fetchStatus !== "idle") {
-    return (
-      <>
-        <div className="grid shrink-0 grid-cols-6 gap-2">
-          {Array.from({ length: 6 }).map((_, index) => (
-            <Skeleton key={index} className="h-12 w-full rounded-xl" />
-          ))}
-        </div>
-        <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_340px] grid-rows-[minmax(0,1fr)] gap-3">
-          <Skeleton className="min-h-0 w-full rounded-xl" />
-          <Skeleton className="min-h-0 w-full rounded-xl" />
-        </div>
-      </>
-    );
+    return <PackAnalyticsSkeleton />;
   }
 
   if (query.data) return <AnalyticsBody analytics={query.data} />;

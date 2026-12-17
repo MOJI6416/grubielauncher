@@ -4,11 +4,9 @@ import { toast } from "sonner";
 import {
   CloudOff,
   Download,
-  Package,
   RefreshCcw,
   SearchX,
 } from "@/components/icons";
-import { PROJECT_TYPE_ICONS } from "@renderer/features/mods/contentManagerParts";
 import { IProject, ProjectType, Provider } from "@/types/ModManager";
 import type { IVersion } from "@/types/IVersion";
 import type { Loader } from "@/types/Loader";
@@ -27,14 +25,11 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { PageHeader } from "@renderer/components/layout/PageHeader";
 import { Hint } from "@renderer/components/Hint";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
-import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { SortMenu } from "@renderer/components/SortMenu";
 import { LoadMoreRow } from "@renderer/components/LoadMoreRow";
-import { ContentProviderIcon } from "@renderer/components/ContentProviderIcon";
+import { CatalogHeader } from "./CatalogHeader";
+import { CatalogListSkeleton } from "./CatalogSkeleton";
 import { LoaderLabel } from "@renderer/components/Loaders";
 import { formatCompactNumber } from "@renderer/utilities/numbers";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
@@ -55,13 +50,6 @@ import { SearchField } from "@renderer/components/SearchField";
 
 const api = window.api;
 
-const PROVIDERS = [Provider.MODRINTH, Provider.CURSEFORGE] as const;
-const TYPES = [
-  ProjectType.MOD,
-  ProjectType.RESOURCEPACK,
-  ProjectType.SHADER,
-  ProjectType.DATAPACK,
-] as const;
 const LOADERS: Loader[] = ["fabric", "neoforge", "forge", "quilt"];
 const ANY = "any";
 
@@ -159,43 +147,12 @@ export function CatalogScreen() {
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
-      <PageHeader
-        title={t("shell.nav.catalog")}
-        actions={
-          <SegmentedControl<Provider>
-            ariaLabel={t("modManager.source")}
-            value={provider}
-            onChange={setProvider}
-            options={PROVIDERS.map((item) => ({
-              value: item,
-              label: item === Provider.MODRINTH ? "Modrinth" : "CurseForge",
-              icon: <ContentProviderIcon provider={item} className="size-4" />,
-            }))}
-          />
-        }
+      <CatalogHeader
+        provider={provider}
+        projectType={projectType}
+        onProviderChange={setProvider}
+        onProjectTypeChange={setProjectType}
       />
-
-      <Tabs
-        value={projectType}
-        onValueChange={(value) => setProjectType(value as ProjectType)}
-        className="shrink-0 gap-0 border-b border-border"
-      >
-        <TabsList
-          variant="line"
-          aria-label={t("modManager.contentType")}
-          className="h-10 gap-0 p-0"
-        >
-          {TYPES.map((type) => {
-            const Icon = PROJECT_TYPE_ICONS[type] ?? Package;
-            return (
-              <TabsTrigger key={type} value={type}>
-                <Icon />
-                {t(`modManager.projectTypes.${type}`)}
-              </TabsTrigger>
-            );
-          })}
-        </TabsList>
-      </Tabs>
 
       <div className="flex shrink-0 items-center gap-2">
         <SearchField
@@ -263,7 +220,7 @@ export function CatalogScreen() {
             </EmptyHeader>
           </Empty>
         ) : catalog.isLoading || !meta.isReady ? (
-          <ListSkeleton rows={9} />
+          <CatalogListSkeleton />
         ) : catalog.error && catalog.items.length === 0 ? (
           <Empty className="h-full">
             <EmptyHeader>

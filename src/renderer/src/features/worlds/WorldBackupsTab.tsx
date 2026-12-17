@@ -27,7 +27,7 @@ import {
 } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
 import { HelpHint } from "@renderer/components/layout/HelpHint";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { Hint } from "@renderer/components/Hint";
@@ -345,7 +345,7 @@ export function WorldBackupsTab({
         )}
 
         {isLoading ? (
-          <ListSkeleton rows={3} />
+          <BackupRowsSkeleton />
         ) : backups.length === 0 && preserved.length === 0 ? (
           <Empty className="min-h-0 flex-1">
             <EmptyHeader>
@@ -602,5 +602,36 @@ export function WorldBackupsTab({
         />
       )}
     </>
+  );
+}
+
+const BACKUP_TITLE_WIDTHS = ["w-28", "w-24", "w-32"];
+
+function BackupRowsSkeleton() {
+  return (
+    <div
+      aria-busy
+      className="-mx-2 flex min-h-0 flex-1 flex-col gap-0.5 overflow-hidden"
+    >
+      {BACKUP_TITLE_WIDTHS.map((width) => (
+        <div
+          key={width}
+          className="flex h-12 min-w-0 shrink-0 items-center gap-3 rounded-lg px-2"
+        >
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex h-5 items-center">
+              <Skeleton className={cn("h-3 rounded", width)} />
+            </div>
+            <div className="flex h-4 items-center">
+              <Skeleton className="h-2.5 w-36 rounded" />
+            </div>
+          </div>
+          <Skeleton className="h-7 w-24 shrink-0 rounded-lg" />
+          <div className="flex size-7 shrink-0 items-center justify-center">
+            <Skeleton className="size-3.5 rounded" />
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }

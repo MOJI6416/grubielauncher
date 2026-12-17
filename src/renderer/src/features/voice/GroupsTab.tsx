@@ -39,7 +39,6 @@ import {
 } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
 import { cn } from "@/lib/utils";
 import type { IGroup } from "@/types/Voice";
@@ -78,6 +77,7 @@ import { parseGroupJoinCode } from "@renderer/utilities/packShare";
 import { canCurrentAccountManageShare } from "@renderer/utilities/shareAccount";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { GroupPanel } from "./GroupPanel";
+import { GroupsListSkeleton } from "./GroupsSkeleton";
 import {
   GroupMenuItems,
   type GroupMenuActions,
@@ -564,6 +564,15 @@ export function GroupsTab({
     );
   }
 
+  if (isInitialLoading && !hasLoadFailed) {
+    return (
+      <>
+        <GroupsListSkeleton />
+        {dialogs}
+      </>
+    );
+  }
+
   return (
     <div className="flex h-full min-h-0 flex-col gap-2">
       {entries.length >= SEARCH_THRESHOLD && (
@@ -577,14 +586,7 @@ export function GroupsTab({
         />
       )}
 
-      {isInitialLoading && !hasLoadFailed ? (
-        <ListSkeleton
-          rows={5}
-          rowClassName="h-13"
-          iconClassName="size-9 rounded-lg"
-          className="min-h-0 flex-1 gap-1.5"
-        />
-      ) : entries.length === 0 ? (
+      {entries.length === 0 ? (
         <Empty className="min-h-0 px-4">
           <EmptyHeader>
             <EmptyMedia

@@ -201,31 +201,36 @@ export function useInstanceContents(
 
 export function useInstanceSessions(
   versionPath: string | undefined,
-): IVersionSession[] {
-  const [sessions, setSessions] = useState<IVersionSession[]>([]);
+): IVersionSession[] | null {
+  const [loaded, setLoaded] = useState<{
+    path: string;
+    sessions: IVersionSession[];
+  } | null>(null);
   const revision = useInstanceDataRevision();
 
   useEffect(() => {
-    if (!versionPath) {
-      setSessions([]);
-      return;
-    }
+    if (!versionPath) return;
 
     let cancelled = false;
+    const settle = (sessions: IVersionSession[]) => {
+      if (!cancelled) setLoaded({ path: versionPath, sessions });
+    };
 
     void (async () => {
       try {
         const path = await api.path.join(versionPath, "sessions.json");
         if (!(await api.fs.pathExists(path))) {
-          if (!cancelled) setSessions([]);
+          settle([]);
           return;
         }
 
-        const loaded = await api.fs.readJSON<IVersionSession[]>(path, "utf-8");
-
-        if (!cancelled && Array.isArray(loaded)) setSessions(loaded);
+        const sessions = await api.fs.readJSON<IVersionSession[]>(
+          path,
+          "utf-8",
+        );
+        settle(Array.isArray(sessions) ? sessions : []);
       } catch {
-        if (!cancelled) setSessions([]);
+        settle([]);
       }
     })();
 
@@ -234,5 +239,6 @@ export function useInstanceSessions(
     };
   }, [versionPath, revision]);
 
-  return sessions;
+  if (!versionPath) return [];
+  return loaded?.path === versionPath ? loaded.sessions : null;
 }

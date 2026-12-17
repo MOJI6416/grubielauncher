@@ -1,15 +1,9 @@
 import type { TFunction } from "i18next";
 import { Headphones } from "@/components/icons";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
 import { Panel } from "@renderer/components/layout/Panel";
 import type { GroupListEntry } from "./groupList";
 import { VoiceRoomRow } from "./VoiceRooms";
+import { GroupsPickEmpty } from "./GroupsSkeleton";
 
 export function GroupsOverview({
   voiceRooms,
@@ -18,19 +12,7 @@ export function GroupsOverview({
   voiceRooms: GroupListEntry[];
   t: TFunction;
 }) {
-  if (voiceRooms.length === 0) {
-    return (
-      <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <Headphones />
-          </EmptyMedia>
-          <EmptyTitle>{t("friends.pickGroup")}</EmptyTitle>
-          <EmptyDescription>{t("friends.pickGroupHint")}</EmptyDescription>
-        </EmptyHeader>
-      </Empty>
-    );
-  }
+  if (voiceRooms.length === 0) return <GroupsPickEmpty />;
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">

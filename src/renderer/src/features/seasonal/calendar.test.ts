@@ -11,14 +11,14 @@ const at = (year: number, month: number, day: number, hour = 12) =>
 
 describe("activeSeasonalEvent", () => {
   it("is quiet outside every event", () => {
-    expect(activeSeasonalEvent(at(2026, 10, 19, 23))).toBeNull();
-    expect(activeSeasonalEvent(at(2026, 11, 4, 0))).toBeNull();
+    expect(activeSeasonalEvent(at(2026, 10, 24, 23))).toBeNull();
+    expect(activeSeasonalEvent(at(2026, 11, 2, 0))).toBeNull();
     expect(activeSeasonalEvent(at(2026, 7, 1))).toBeNull();
   });
 
-  it("covers Halloween from October 20 to November 3 inclusive", () => {
-    expect(activeSeasonalEvent(at(2026, 10, 20, 0))?.id).toBe("halloween");
-    expect(activeSeasonalEvent(at(2026, 11, 3, 23))?.id).toBe("halloween");
+  it("covers Halloween from October 25 to November 1 inclusive", () => {
+    expect(activeSeasonalEvent(at(2026, 10, 25, 0))?.id).toBe("halloween");
+    expect(activeSeasonalEvent(at(2026, 11, 1, 23))?.id).toBe("halloween");
   });
 
   it("marks October 31 as the peak", () => {
@@ -29,15 +29,15 @@ describe("activeSeasonalEvent", () => {
 
   it("reports the last day in the current year", () => {
     expect(activeSeasonalEvent(at(2027, 10, 25))?.endsOn).toEqual(
-      new Date(2027, 10, 3),
+      new Date(2027, 10, 1),
     );
   });
 });
 
 describe("the winter holidays", () => {
-  it("run from December 20 to January 7 inclusive", () => {
-    expect(activeSeasonalEvent(at(2026, 12, 19, 23))).toBeNull();
-    expect(activeSeasonalEvent(at(2026, 12, 20, 0))?.id).toBe("winter");
+  it("run from December 15 to January 7 inclusive", () => {
+    expect(activeSeasonalEvent(at(2026, 12, 14, 23))).toBeNull();
+    expect(activeSeasonalEvent(at(2026, 12, 15, 0))?.id).toBe("winter");
     expect(activeSeasonalEvent(at(2027, 1, 7, 23))?.id).toBe("winter");
     expect(activeSeasonalEvent(at(2027, 1, 8, 0))).toBeNull();
   });
@@ -54,15 +54,15 @@ describe("the winter holidays", () => {
 describe("events across the new year", () => {
   const winter: SeasonalEvent = {
     id: "winter",
-    start: { month: 12, day: 20 },
+    start: { month: 12, day: 15 },
     end: { month: 1, day: 7 },
     peak: { month: 12, day: 31 },
   };
 
   it("stays active on both sides of January 1", () => {
-    expect(isEventActive(winter, at(2026, 12, 20))).toBe(true);
+    expect(isEventActive(winter, at(2026, 12, 15))).toBe(true);
     expect(isEventActive(winter, at(2027, 1, 7))).toBe(true);
-    expect(isEventActive(winter, at(2026, 12, 19))).toBe(false);
+    expect(isEventActive(winter, at(2026, 12, 14))).toBe(false);
     expect(isEventActive(winter, at(2027, 1, 8))).toBe(false);
   });
 
@@ -80,8 +80,8 @@ describe("sameActiveEvent", () => {
   it("treats a new day of the same event as unchanged", () => {
     expect(
       sameActiveEvent(
-        activeSeasonalEvent(at(2026, 10, 21)),
-        activeSeasonalEvent(at(2026, 10, 22)),
+        activeSeasonalEvent(at(2026, 10, 25)),
+        activeSeasonalEvent(at(2026, 10, 26)),
       ),
     ).toBe(true);
   });
@@ -93,7 +93,7 @@ describe("sameActiveEvent", () => {
         activeSeasonalEvent(at(2026, 10, 31)),
       ),
     ).toBe(false);
-    expect(sameActiveEvent(activeSeasonalEvent(at(2026, 11, 3)), null)).toBe(
+    expect(sameActiveEvent(activeSeasonalEvent(at(2026, 11, 1)), null)).toBe(
       false,
     );
   });

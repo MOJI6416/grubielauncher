@@ -520,9 +520,19 @@ export function ThemeGallery({
           </Button>
         </div>
       ) : status === "loading" && items.length === 0 ? (
-        <div className="grid grid-cols-4 gap-2">
+        <div aria-busy className="grid grid-cols-4 gap-2">
           {Array.from({ length: 8 }, (_, index) => (
-            <Skeleton key={index} className="h-48 rounded-xl" />
+            <div
+              key={index}
+              className="surface-lit flex flex-col gap-2 rounded-xl bg-surface-3/60 p-1.5"
+            >
+              <Skeleton className="aspect-video w-full rounded-lg" />
+              <div className="flex flex-col gap-1.5 px-1 py-0.5">
+                <Skeleton className="h-3 w-3/5 rounded" />
+                <Skeleton className="h-2.5 w-2/5 rounded" />
+              </div>
+              <Skeleton className="h-8 w-full rounded-lg" />
+            </div>
           ))}
         </div>
       ) : items.length === 0 ? (

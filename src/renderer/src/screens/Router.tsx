@@ -24,13 +24,20 @@ import {
   instanceMountKey,
   shouldReselectInstance,
 } from "@renderer/features/instances/instanceSelection";
-import { PanelFallback } from "@renderer/components/PanelFallback";
+import { InstanceScreenSkeleton } from "@renderer/features/instances/InstanceScreenSkeleton";
 import { NewsFeedSkeleton } from "@renderer/features/news/NewsFeedSkeleton";
 import type {
   JoinFriendWorldParams,
   RunGameParams,
 } from "@renderer/features/launch/types";
-import { ScreenFallback } from "./ScreenFallback";
+import { WardrobeSkeleton } from "@renderer/features/skins/WardrobeSkeleton";
+import { ScreenshotsSkeleton } from "@renderer/features/screenshots/ScreenshotsSkeleton";
+import { CatalogSkeleton } from "./catalog/CatalogSkeleton";
+import { ChunkEditorSkeleton } from "./chunks/ChunkEditorSkeleton";
+import { NewInstanceSkeleton } from "./instanceNew/NewInstanceSkeleton";
+import { SettingsSkeleton } from "./settings/SettingsSkeleton";
+import { PeopleSkeleton } from "./people/PeopleSkeleton";
+import { AgentSkeleton } from "./agent/AgentSkeleton";
 import {
   LazyAgentScreen,
   LazyCatalogScreen,
@@ -126,7 +133,11 @@ function RouteScreen({
     instanceKey(selectedVersion) === route.id
   ) {
     return (
-      <Suspense fallback={<PanelFallback variant="tabs" />}>
+      <Suspense
+        fallback={
+          <InstanceScreenSkeleton tab={route.tab} version={selectedVersion} />
+        }
+      >
         <LazyInstanceScreen
           key={instanceMountKey(selectedVersion)}
           runGame={runGame}
@@ -137,7 +148,7 @@ function RouteScreen({
 
   if (route.name === "chunks") {
     return (
-      <Suspense fallback={<ScreenFallback />}>
+      <Suspense fallback={<ChunkEditorSkeleton />}>
         <LazyChunkEditorScreen instanceId={route.id} folder={route.world} />
       </Suspense>
     );
@@ -145,7 +156,7 @@ function RouteScreen({
 
   if (route.name === "instance-new") {
     return (
-      <Suspense fallback={<PanelFallback variant="wizard" />}>
+      <Suspense fallback={<NewInstanceSkeleton />}>
         <LazyNewInstanceScreen />
       </Suspense>
     );
@@ -153,7 +164,7 @@ function RouteScreen({
 
   if (route.name === "settings") {
     return (
-      <Suspense fallback={<ScreenFallback />}>
+      <Suspense fallback={<SettingsSkeleton section={route.section} />}>
         <LazySettingsScreen
           section={route.section}
           view={route.view}
@@ -165,7 +176,11 @@ function RouteScreen({
 
   if (route.name === "people") {
     return (
-      <Suspense fallback={<PanelFallback variant="roster" />}>
+      <Suspense
+        fallback={
+          <PeopleSkeleton section={route.section} peerId={route.peerId} />
+        }
+      >
         <LazyPeopleScreen runGame={runGame} joinFriendWorld={joinFriendWorld} />
       </Suspense>
     );
@@ -184,7 +199,7 @@ function RouteScreen({
     isRouteAllowed(route, { accountType: account?.type ?? null })
   ) {
     return (
-      <Suspense fallback={<PanelFallback variant="rail" />}>
+      <Suspense fallback={<AgentSkeleton view={route.view} />}>
         <LazyAgentScreen chatId={route.chatId} view={route.view} />
       </Suspense>
     );
@@ -199,7 +214,13 @@ function RouteScreen({
     isRouteAllowed(route, { accountType: account?.type ?? null })
   ) {
     return (
-      <Suspense fallback={<ScreenFallback />}>
+      <Suspense
+        fallback={
+          <WardrobeSkeleton
+            mode={route.view === "catalog" ? "catalog" : "wardrobe"}
+          />
+        }
+      >
         <LazyWardrobeScreen view={route.view} />
       </Suspense>
     );
@@ -211,7 +232,7 @@ function RouteScreen({
 
   if (route.name === "screenshots") {
     return (
-      <Suspense fallback={<ScreenFallback />}>
+      <Suspense fallback={<ScreenshotsSkeleton />}>
         <LazyScreenshotsScreen instance={route.instance} />
       </Suspense>
     );
@@ -219,7 +240,7 @@ function RouteScreen({
 
   if (route.name === "catalog") {
     return (
-      <Suspense fallback={<ScreenFallback />}>
+      <Suspense fallback={<CatalogSkeleton />}>
         <LazyCatalogScreen />
       </Suspense>
     );

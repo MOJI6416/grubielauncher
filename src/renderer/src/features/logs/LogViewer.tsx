@@ -33,7 +33,6 @@ import {
   problemPositions,
 } from "./logView";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
   EmptyDescription,
@@ -46,6 +45,7 @@ import { streamerActiveAtom } from "@renderer/features/streamer/streamerMode";
 import { settingsAtom } from "@renderer/stores/atoms";
 import { redactText } from "@renderer/features/streamer/redact";
 import { countFeature } from "@renderer/features/usage/usage";
+import { LogLinesSkeleton } from "./LogsSkeleton";
 
 const LEVEL_TEXT: Record<LogLevel, string> = {
   fatal: "text-destructive",
@@ -70,8 +70,6 @@ const LEVEL_BORDER: Record<LogLevel, string> = {
   info: "border-l-transparent",
   debug: "border-l-transparent",
 };
-
-const LOADING_WIDTHS = [72, 58, 84, 46, 66, 90, 52, 78, 61, 70];
 
 export interface LogSource {
   id: string;
@@ -441,15 +439,7 @@ export function LogViewer({
         className="min-h-0 flex-1 overflow-auto bg-surface-1"
       >
         {loading ? (
-          <div aria-busy className="flex flex-col gap-1.5 px-3 py-2">
-            {LOADING_WIDTHS.map((width, index) => (
-              <Skeleton
-                key={index}
-                className="h-3 rounded"
-                style={{ width: `${width}%` }}
-              />
-            ))}
-          </div>
+          <LogLinesSkeleton />
         ) : entries.length === 0 ? (
           <Empty className="h-full border-0 bg-transparent">
             <EmptyHeader>

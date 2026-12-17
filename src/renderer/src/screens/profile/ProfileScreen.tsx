@@ -4,7 +4,6 @@ import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { RefreshCw, UserRound } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
   EmptyContent,
@@ -15,7 +14,11 @@ import {
 } from "@/components/ui/empty";
 import { authDataAtom } from "@renderer/stores/atoms";
 import { goBack, navigate } from "@renderer/navigation/navigate";
-import { parseProfileSection } from "@renderer/features/profile/sections";
+import {
+  parseProfileSection,
+  type ProfileSection,
+} from "@renderer/features/profile/sections";
+import { ProfileSkeleton } from "@renderer/features/profile/ProfileSkeleton";
 import {
   OWN_PROFILE_ID,
   isProfileUnavailableError,
@@ -42,25 +45,29 @@ function ProfileHeader({ isOwn }: { isOwn: boolean }) {
   );
 }
 
-function ProfilePlaceholder({ isOwn }: { isOwn: boolean }) {
-  return (
-    <div aria-busy className="flex h-full min-h-0 flex-col gap-3">
-      <ProfileHeader isOwn={isOwn} />
-      <div className="flex min-h-0 flex-1 gap-4">
-        <div className="surface-lit flex w-72 shrink-0 flex-col items-center gap-3 rounded-xl bg-surface-2 p-4">
-          <Skeleton className="size-[88px] shrink-0 rounded-xl" />
-          <Skeleton className="h-5 w-32 shrink-0 rounded" />
-          <Skeleton className="h-3 w-20 shrink-0 rounded" />
-          <Skeleton className="mt-2 h-9 w-full shrink-0 rounded-lg" />
-          <Skeleton className="min-h-0 w-full flex-1 rounded-lg" />
-        </div>
+function openProfileSection(userId: string, next: ProfileSection) {
+  navigate(
+    next ? { name: "profile", userId, tab: next } : { name: "profile", userId },
+    next ? {} : { replace: true },
+  );
+}
 
-        <div className="flex min-h-0 flex-1 flex-col gap-3">
-          <Skeleton className="h-10 w-64 shrink-0 rounded-lg" />
-          <Skeleton className="min-h-0 w-full flex-1 rounded-xl" />
-        </div>
-      </div>
-    </div>
+function ProfilePlaceholder({
+  isOwn,
+  userId,
+  tab,
+}: {
+  isOwn: boolean;
+  userId: string;
+  tab?: string;
+}) {
+  return (
+    <ProfileSkeleton
+      isOwner={isOwn}
+      section={parseProfileSection(tab)}
+      onBack={isOwn ? undefined : () => goBack()}
+      onSectionChange={(next) => openProfileSection(userId, next)}
+    />
   );
 }
 
@@ -90,7 +97,11 @@ export function ProfileScreen({
 
   const isOwn = userId === OWN_PROFILE_ID || viewerId === userId;
 
-  if (profile.isPending) return <ProfilePlaceholder isOwn={isOwn} />;
+  const placeholder = (
+    <ProfilePlaceholder isOwn={isOwn} userId={userId} tab={tab} />
+  );
+
+  if (profile.isPending) return placeholder;
 
   if (profile.isError || !profile.data) {
     const unavailable = isProfileUnavailableError(profile.error);
@@ -128,7 +139,7 @@ export function ProfileScreen({
   }
 
   return (
-    <Suspense fallback={<ProfilePlaceholder isOwn={isOwn} />}>
+    <Suspense fallback={placeholder}>
       <LazyAccountInfo
         key={`${userId}:${viewerId ?? ""}`}
         user={profile.data}
@@ -143,14 +154,7 @@ export function ProfileScreen({
             queryKey: ["profile", "own-rank"],
           });
         }}
-        onSectionChange={(next) =>
-          navigate(
-            next
-              ? { name: "profile", userId, tab: next }
-              : { name: "profile", userId },
-            next ? {} : { replace: true },
-          )
-        }
+        onSectionChange={(next) => openProfileSection(userId, next)}
       />
     </Suspense>
   );

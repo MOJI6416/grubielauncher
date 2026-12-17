@@ -6,7 +6,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { SearchField } from "@renderer/components/SearchField";
 
 const ROW_HEIGHT = 34;
@@ -23,7 +22,6 @@ export interface BisectFileItem {
 export function BisectFileList({
   header,
   items,
-  isLoading,
   emptyText,
   checkLabel,
   isChecked,
@@ -31,7 +29,6 @@ export function BisectFileList({
 }: {
   header: ReactNode;
   items: BisectFileItem[];
-  isLoading?: boolean;
   emptyText: string;
   checkLabel?: string;
   isChecked?: (file: string) => boolean;
@@ -82,14 +79,7 @@ export function BisectFileList({
         ref={setScrollElement}
         className="min-h-0 flex-1 overflow-y-auto p-1"
       >
-        {isLoading ? (
-          <ListSkeleton
-            rows={8}
-            lines={1}
-            rowClassName="h-[34px]"
-            iconClassName="size-6 rounded-md"
-          />
-        ) : visible.length === 0 ? (
+        {visible.length === 0 ? (
           <Empty className="h-full px-4">
             <EmptyDescription className="text-xs">
               {items.length === 0 ? emptyText : t("bisect.notFound")}

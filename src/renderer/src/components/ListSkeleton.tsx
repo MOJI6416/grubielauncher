@@ -64,31 +64,3 @@ export function ListSkeleton({
     </div>
   );
 }
-
-export function TileSkeleton({
-  tiles = 8,
-  className,
-}: {
-  tiles?: number;
-  className?: string;
-}) {
-  return (
-    <div
-      aria-hidden
-      className={cn(
-        "grid min-h-0 grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] content-start gap-2.5 overflow-hidden",
-        className,
-      )}
-    >
-      {Array.from({ length: tiles }, (_, index) => (
-        <div
-          key={index}
-          className="flex flex-col gap-2 rounded-xl bg-surface-2 p-2"
-        >
-          <Skeleton className="aspect-[4/5] w-full rounded-lg" />
-          <Skeleton className="h-3 w-3/5 rounded" />
-        </div>
-      ))}
-    </div>
-  );
-}

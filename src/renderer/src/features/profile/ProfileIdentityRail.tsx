@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue, useSetAtom } from "jotai";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import {
   hasProviderLogo,
   ProviderIcon as ProviderLogo,
@@ -43,6 +42,7 @@ import { ProfileConnections } from "./ProfileConnections";
 import { playedHours } from "./profileMetrics";
 import { profileRelation } from "./profileRelation";
 import { useMutualFriends } from "./useProfileData";
+import { ProfilePeopleRowsSkeleton } from "./ProfileSkeleton";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 import { openAddFriend } from "@renderer/features/friends/AddFriend";
@@ -472,13 +472,7 @@ function PeopleBlock({
       </header>
 
       {isLoading ? (
-        <ListSkeleton
-          rows={3}
-          lines={1}
-          rowClassName="h-8 gap-2 px-1.5"
-          iconClassName="size-5 rounded"
-          className="flex-1 gap-1"
-        />
+        <ProfilePeopleRowsSkeleton />
       ) : entries.length === 0 ? (
         <div className="flex min-w-0 flex-col items-start gap-2">
           <p className="text-xs text-muted-foreground">{empty}</p>

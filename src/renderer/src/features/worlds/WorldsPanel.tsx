@@ -23,7 +23,6 @@ import { ILocalProject, IProject, ProjectType } from "@/types/ModManager";
 import { ISchematicFile } from "@/types/Schematic";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
-import { PanelFallback } from "@renderer/components/PanelFallback";
 import {
   ContextMenu,
   ContextMenuContent,
@@ -81,6 +80,7 @@ import { installCatalogWorld } from "./worldCatalogInstall";
 import { SchematicsView, useSchematics } from "./SchematicsView";
 import { adoptCatalogWorlds } from "./catalogWorlds";
 import { SearchField } from "@renderer/components/SearchField";
+import { WorldsSkeleton } from "./WorldsSkeleton";
 
 type PanelView = "worlds" | "schematics";
 
@@ -387,7 +387,7 @@ export function Worlds({
   if (!version) return null;
 
   if (status === "loading") {
-    return <PanelFallback variant="rail" />;
+    return <WorldsSkeleton />;
   }
 
   if (status === "error") {

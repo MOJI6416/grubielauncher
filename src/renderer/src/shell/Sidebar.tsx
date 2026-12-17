@@ -50,8 +50,13 @@ import { Route } from "@renderer/navigation/routes";
 import type { RunGameParams } from "@renderer/features/launch/types";
 import {
   LazyAgentScreen,
+  LazyCatalogScreen,
   LazyInstanceScreen,
+  LazyNewsScreen,
+  LazyPeopleScreen,
+  LazyScreenshotsScreen,
   LazySettingsScreen,
+  LazyWardrobeScreen,
 } from "@renderer/screens/lazyScreens";
 import { preloadProfileScreen } from "@renderer/screens/profile/ProfileScreen";
 import { InstanceDock } from "./InstanceDock";
@@ -372,6 +377,7 @@ export function Sidebar({
         ) : undefined,
       badgeNote: peopleNotes.length > 0 ? peopleNotes.join(" · ") : undefined,
       badgeDot: peopleNews > 0 ? "info" : "success",
+      onPreload: () => preload(LazyPeopleScreen.preload),
       onSelect: () => navigate({ name: "people" }),
     },
     wardrobe: {
@@ -380,24 +386,28 @@ export function Sidebar({
       current: isRoute(route, "wardrobe"),
       disabled: wardrobeBlocked !== null,
       hint: wardrobeBlocked ? t(routeBlockedKey(wardrobeBlocked)) : undefined,
+      onPreload: () => preload(LazyWardrobeScreen.preload),
       onSelect: () => navigate({ name: "wardrobe" }),
     },
     screenshots: {
       icon: <Camera className="size-4.5" />,
       label: t("versions.screenshots.title"),
       current: isRoute(route, "screenshots"),
+      onPreload: () => preload(LazyScreenshotsScreen.preload),
       onSelect: () => navigate({ name: "screenshots" }),
     },
     news: {
       icon: <Newspaper className="size-4.5" />,
       label: t("news.title"),
       current: isRoute(route, "news"),
+      onPreload: () => preload(LazyNewsScreen.preload),
       onSelect: () => navigate({ name: "news" }),
     },
     catalog: {
       icon: <Blocks className="size-4.5" />,
       label: t("shell.nav.catalog"),
       current: isRoute(route, "catalog"),
+      onPreload: () => preload(LazyCatalogScreen.preload),
       onSelect: () => {
         countFeature("sidebar.catalog");
         navigate({ name: "catalog" });

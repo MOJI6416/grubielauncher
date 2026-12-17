@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
 import { LoaderIcon, getLoaderInfo } from "@renderer/components/Loaders";
 import { SectionCard } from "./SectionCard";
+import { LoaderVersionLine } from "./LoaderVersionLine";
 
 export function InstanceLoaderCard({
   loader,
@@ -87,17 +88,11 @@ export function InstanceLoaderCard({
         </span>
 
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="flex min-w-0 items-baseline gap-1.5 text-sm">
-            <span className="shrink-0 font-medium">{info.name}</span>
-            <Hint content={currentId} variant="text" truncatedOnly>
-              <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">
-                {currentId ?? "—"}
-              </span>
-            </Hint>
-            <span className="shrink-0 font-mono text-xs text-faint">
-              · {minecraftVersion}
-            </span>
-          </span>
+          <LoaderVersionLine
+            name={info.name}
+            versionId={currentId}
+            minecraftVersion={minecraftVersion}
+          />
           <span className="text-xs">{status}</span>
         </div>
 

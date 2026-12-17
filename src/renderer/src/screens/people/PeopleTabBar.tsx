@@ -1,8 +1,24 @@
+import type { TFunction } from "i18next";
 import { cn } from "@/lib/utils";
 import type { PeopleSection } from "@renderer/navigation/routes";
 import { SlidingIndicator } from "@renderer/components/SlidingIndicator";
 import { useSlidingIndicator } from "@renderer/utilities/useSlidingIndicator";
 import { formatBadge } from "@renderer/features/friends/peopleHub";
+
+export interface PeopleTab {
+  id: PeopleSection;
+  label: string;
+  count?: number;
+}
+
+export function peopleTabs(t: TFunction, requestCount?: number): PeopleTab[] {
+  return [
+    { id: "friends", label: t("friends.title") },
+    { id: "groups", label: t("groups.tab") },
+    { id: "requests", label: t("friends.requests"), count: requestCount },
+    { id: "together", label: t("share.title") },
+  ];
+}
 
 export function PeopleTabBar({
   tabs,
@@ -10,7 +26,7 @@ export function PeopleTabBar({
   label,
   onSelect,
 }: {
-  tabs: Array<{ id: PeopleSection; label: string; count?: number }>;
+  tabs: PeopleTab[];
   active: PeopleSection;
   label: string;
   onSelect: (section: PeopleSection) => void;

@@ -1,5 +1,8 @@
 import type { InstanceTab } from "@renderer/navigation/routes";
 
+export const INSTANCE_TAB_CLASS =
+  "relative flex h-10 shrink-0 items-center gap-1.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
+
 export interface InstanceTabItem {
   id: InstanceTab;
   count?: number;

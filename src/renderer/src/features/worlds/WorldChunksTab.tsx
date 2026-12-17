@@ -19,6 +19,7 @@ import {
 import { HelpHint } from "@renderer/components/layout/HelpHint";
 import { KeyValue } from "@renderer/components/layout/KeyValue";
 import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import { formatBytes } from "@renderer/utilities/file";
 import { formatNumber } from "@renderer/utilities/numbers";
@@ -102,10 +103,21 @@ export function WorldChunksTab({
 
   if (status === "loading") {
     return (
-      <div className="flex flex-col gap-2" aria-busy>
-        <Skeleton className="h-9 w-full rounded-lg" />
-        <Skeleton className="h-16 w-full rounded-xl" />
-        <Skeleton className="h-16 w-full rounded-xl" />
+      <div aria-busy className="flex h-full min-h-0 flex-col gap-3">
+        <div className="flex shrink-0 items-center gap-2">
+          <Skeleton className="h-8 w-40 shrink-0 rounded-lg" />
+          <HelpHint content={t("worldChunks.tabHint")} />
+        </div>
+        <div className="flex min-w-0 flex-col">
+          {["w-20", "w-16", "w-24"].map((width) => (
+            <div key={width} className="flex h-8 min-w-0 items-center gap-4">
+              <Skeleton className={cn("h-3 shrink-0 rounded", width)} />
+              <span className="flex min-w-0 flex-1 justify-end">
+                <Skeleton className="h-3 w-36 rounded" />
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     );
   }

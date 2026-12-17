@@ -109,7 +109,8 @@ export function ContinuePanel({
       icon={History}
       title={t("versions.overview.continue")}
       className={className}
-      bodyClassName="px-2 pb-2"
+      headerClassName="h-8"
+      bodyClassName="px-2 pb-1"
       action={
         allTab ? (
           <Button
@@ -126,8 +127,8 @@ export function ContinuePanel({
     >
       {status === "loading" ? (
         <div className="flex flex-col gap-1 px-2">
-          <Skeleton className="h-10 w-full rounded-lg" />
-          <Skeleton className="h-10 w-full rounded-lg" />
+          <Skeleton className="h-8 w-full rounded-lg" />
+          <Skeleton className="h-8 w-full rounded-lg" />
         </div>
       ) : targets.length === 0 ? (
         <p className="line-clamp-2 px-2 text-body text-muted-foreground">
@@ -173,14 +174,14 @@ export function ContinuePanel({
                     aria-disabled={!destination}
                     onClick={() => activate(target)}
                     className={cn(
-                      "group flex h-11 w-full min-w-0 items-center gap-2.5 rounded-lg px-2 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                      "group flex h-9 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                       destination
                         ? "hover:bg-row-hover"
                         : "cursor-default opacity-60",
                     )}
                   >
                     {target.kind === "world" ? (
-                      <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-3">
+                      <span className="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-3">
                         {icon ? (
                           <img
                             src={icon}
@@ -196,7 +197,7 @@ export function ContinuePanel({
                     ) : (
                       <ServerFavicon
                         icon={ping?.result?.favicon ?? target.icon}
-                        size={32}
+                        size={28}
                         className="rounded-lg"
                       />
                     )}
@@ -214,7 +215,7 @@ export function ContinuePanel({
                           variant="text"
                           truncatedOnly
                         >
-                          <span className="truncate text-sm font-medium text-foreground">
+                          <span className="truncate text-body leading-4 font-medium text-foreground">
                             {target.name}
                           </span>
                         </Hint>

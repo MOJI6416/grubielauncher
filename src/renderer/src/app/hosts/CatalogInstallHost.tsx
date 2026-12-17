@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { useAtomValue } from "jotai";
-import { LazyDialogFallback } from "@renderer/components/LazyDialogFallback";
 import {
   catalogInstallAtom,
   closeCatalogInstall,
@@ -19,7 +18,7 @@ export function CatalogInstallHost() {
   if (!request) return null;
 
   return (
-    <Suspense fallback={<LazyDialogFallback variant="form" />}>
+    <Suspense fallback={null}>
       <LazyInstallToInstanceDialog
         request={request}
         onClose={closeCatalogInstall}

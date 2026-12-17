@@ -128,49 +128,119 @@ function Toggle({
   );
 }
 
-function SectionSkeleton({ rows }: { rows: number[] }) {
+function FieldSkeleton({ label }: { label: string }) {
   return (
-    <section className="surface-lit rounded-xl bg-surface-2">
-      <header className="flex items-center justify-between gap-3 border-b px-3 py-1.5">
-        <span className="flex items-center gap-2">
-          <Skeleton className="size-3.5 rounded" />
-          <Skeleton className="h-2.5 w-24 rounded" />
-        </span>
-        <Skeleton className="h-2.5 w-10 rounded" />
-      </header>
-      <div className="grid gap-2 p-3">
-        {rows.map((height, index) => (
-          <Skeleton
-            key={index}
-            className="w-full rounded-lg"
-            style={{ height }}
-          />
-        ))}
-      </div>
-    </section>
+    <div className="grid min-w-0 gap-1">
+      <span className="truncate text-xs text-muted-foreground">{label}</span>
+      <Skeleton className="h-8 w-full rounded-lg" />
+    </div>
+  );
+}
+
+function ToggleSkeleton({ label }: { label: string }) {
+  return (
+    <div className="flex min-w-0 items-center justify-between gap-2 rounded-lg px-2 py-1 text-xs">
+      <span className="min-w-0 truncate">{label}</span>
+      <Skeleton className="h-[1.15rem] w-8 shrink-0 scale-90 rounded-full" />
+    </div>
   );
 }
 
 function ServerSettingsSkeleton() {
+  const { t } = useTranslation();
+
+  const rules = [
+    t("serverSettings.whitelist"),
+    t("serverSettings.onlineMode"),
+    "PVP",
+    t("serverSettings.enableCommandBlock"),
+    t("serverSettings.allowFlight"),
+    t("serverSettings.forceGamemode"),
+    t("serverSettings.spawnAnimals"),
+    t("serverSettings.spawnMonsters"),
+    t("serverSettings.spawnNPCs"),
+    t("serverSettings.allowNether"),
+  ];
+
   return (
     <div aria-busy className="flex h-full min-h-0 flex-col gap-3">
       <div className="grid min-h-0 flex-1 grid-cols-3 gap-3 overflow-hidden">
         <div className="grid content-start gap-3">
-          <SectionSkeleton rows={[16, 28]} />
-          <SectionSkeleton rows={[44, 44]} />
+          <Section
+            title={t("settings.memory")}
+            icon={<MemoryStick className="size-3.5" />}
+            action={<Skeleton className="h-2.5 w-14 rounded" />}
+          >
+            <div className="flex h-4 items-center">
+              <Skeleton className="h-1.5 w-full rounded-full" />
+            </div>
+            <ToggleSkeleton label={t("versions.aikarFlags")} />
+          </Section>
+
+          <Section
+            title={t("instanceSettings.java.title")}
+            icon={<Coffee className="size-3.5" />}
+          >
+            <Skeleton className="h-8 w-full rounded-lg" />
+            <p className="text-xs text-faint">{t("serverSettings.javaHint")}</p>
+          </Section>
+
+          <Section
+            title={t("serverSettings.sections.connection")}
+            icon={<Network className="size-3.5" />}
+          >
+            <div className="grid grid-cols-[minmax(0,1fr)_6.5rem] gap-2">
+              <FieldSkeleton label="IP" />
+              <FieldSkeleton label={t("serverSettings.port")} />
+            </div>
+            <FieldSkeleton label={t("serverSettings.description")} />
+          </Section>
         </div>
+
         <div className="grid content-start gap-3">
-          <SectionSkeleton rows={[44, 44]} />
-          <SectionSkeleton rows={[44, 44, 44]} />
+          <Section
+            title={t("serverSettings.sections.game")}
+            icon={<Joystick className="size-3.5" />}
+          >
+            <div className="grid grid-cols-2 gap-2">
+              <FieldSkeleton label={t("serverSettings.gameMode")} />
+              <FieldSkeleton label={t("serverSettings.difficulty")} />
+              <FieldSkeleton label={t("serverSettings.maxPlayers")} />
+              <FieldSkeleton label={t("serverSettings.spawnProtection")} />
+            </div>
+          </Section>
+
+          <Section
+            title={t("serverSettings.resourcePack")}
+            icon={<Package className="size-3.5" />}
+            action={
+              <Skeleton className="h-[1.15rem] w-8 scale-90 rounded-full" />
+            }
+          >
+            <FieldSkeleton label="URL" />
+            <FieldSkeleton label={t("serverSettings.requestResourcePack")} />
+          </Section>
         </div>
+
         <div className="grid content-start gap-3">
-          <SectionSkeleton rows={[26, 26, 26, 26, 26, 26, 26, 26, 26, 26]} />
+          <Section
+            title={t("serverSettings.sections.rules")}
+            icon={<Shield className="size-3.5" />}
+          >
+            <div className="grid gap-0.5">
+              {rules.map((label) => (
+                <ToggleSkeleton key={label} label={label} />
+              ))}
+            </div>
+          </Section>
         </div>
       </div>
 
-      <div className="surface-lit flex h-13 shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3">
-        <Skeleton className="h-2.5 w-40 rounded" />
-        <Skeleton className="ml-auto h-8 w-24 rounded-lg" />
+      <div className="surface-lit flex shrink-0 items-center gap-2 rounded-xl bg-surface-2 px-3 py-2">
+        <span className="flex h-4 min-w-0 flex-1 items-center">
+          <Skeleton className="h-2.5 w-40 rounded" />
+        </span>
+        <Skeleton className="h-8 w-24 rounded-lg" />
         <Skeleton className="h-8 w-28 rounded-lg" />
       </div>
     </div>

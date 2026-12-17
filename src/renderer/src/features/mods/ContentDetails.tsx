@@ -77,6 +77,53 @@ import {
 const VERSION_ROW_HEIGHT = 52;
 const TAB_CLASS =
   "min-w-0 gap-1 group-data-[variant=line]/tabs-list:flex-initial group-data-[variant=line]/tabs-list:px-2";
+const VERSION_SKELETON_WIDTHS = [
+  "w-2/3",
+  "w-1/2",
+  "w-3/5",
+  "w-2/5",
+  "w-1/2",
+  "w-2/3",
+  "w-3/5",
+  "w-1/2",
+];
+
+function TextLinesSkeleton({ widths }: { widths: string[] }) {
+  return (
+    <div aria-hidden className="flex flex-col">
+      {widths.map((width, index) => (
+        <div key={index} className="flex h-5 items-center">
+          <Skeleton className={cn("h-2.5 rounded", width)} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function VersionRowsSkeleton() {
+  return (
+    <div aria-hidden className="h-full min-h-0 overflow-hidden px-2 py-2">
+      {VERSION_SKELETON_WIDTHS.map((width, index) => (
+        <div
+          key={index}
+          className="px-1"
+          style={{ height: `${VERSION_ROW_HEIGHT}px` }}
+        >
+          <div className="flex h-12 w-full min-w-0 items-center gap-2 rounded-lg px-2">
+            <div className="flex min-w-0 flex-1 flex-col">
+              <div className="flex h-5 items-center">
+                <Skeleton className={cn("h-2.5 rounded", width)} />
+              </div>
+              <div className="flex h-4 items-center">
+                <Skeleton className="h-2 w-24 rounded" />
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function releaseTypeClass(type: VersionReleaseType | undefined): string {
   if (type === "beta") return "text-warning";
@@ -536,14 +583,7 @@ export function ContentDetails({
         </Hint>
       </header>
 
-      {isLoading ? (
-        <div aria-hidden className="flex flex-1 flex-col gap-3 overflow-hidden px-4">
-          <Skeleton className="h-3 w-11/12 rounded" />
-          <Skeleton className="h-3 w-4/5 rounded" />
-          <Skeleton className="h-9 w-full rounded-lg" />
-          <Skeleton className="h-32 w-full shrink-0 rounded-lg" />
-        </div>
-      ) : error ? (
+      {!isLoading && error ? (
         <Empty className="flex-1 gap-3 px-6">
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -559,15 +599,31 @@ export function ContentDetails({
       ) : (
         <>
           <div className="flex shrink-0 flex-col gap-3 px-4 pb-3">
-            {description && (
-              <Hint content={description} variant="text" truncatedOnly>
-                <p className="line-clamp-2 text-body text-muted-foreground select-text [overflow-wrap:anywhere]">
-                  {description}
-                </p>
-              </Hint>
+            {isLoading && !description ? (
+              <TextLinesSkeleton widths={["w-11/12", "w-3/5"]} />
+            ) : (
+              description && (
+                <Hint content={description} variant="text" truncatedOnly>
+                  <p className="line-clamp-2 text-body text-muted-foreground select-text [overflow-wrap:anywhere]">
+                    {description}
+                  </p>
+                </Hint>
+              )
             )}
 
-            {canEdit && (
+            {canEdit && isLoading && (
+              <div aria-hidden className="flex items-center gap-2">
+                <Skeleton className="h-9 min-w-0 flex-1 rounded-lg" />
+                {canToggle && (
+                  <Skeleton className="mx-1 h-[1.15rem] w-8 shrink-0 rounded-full" />
+                )}
+                {isInstalled && !isModpacks && !entry.pendingRemoved && (
+                  <Skeleton className="size-9 shrink-0 rounded-lg" />
+                )}
+              </div>
+            )}
+
+            {canEdit && !isLoading && (
               <div className="flex items-center gap-2">
                 {primary ? (
                   <Hint content={lockedHint} wrapperClassName="min-w-0 flex-1">
@@ -738,11 +794,9 @@ export function ContentDetails({
                   <Collapse show={changelogOpen}>
                     <div className="max-h-40 overflow-y-auto pt-1.5">
                       {changelog.status === "loading" ? (
-                        <div aria-hidden className="flex flex-col gap-1.5 py-1">
-                          <Skeleton className="h-2.5 w-11/12 rounded" />
-                          <Skeleton className="h-2.5 w-3/4 rounded" />
-                          <Skeleton className="h-2.5 w-5/6 rounded" />
-                        </div>
+                        <TextLinesSkeleton
+                          widths={["w-11/12", "w-3/4", "w-5/6"]}
+                        />
                       ) : (
                         <ProjectBody
                           key={`changelog-${changelog.key}-${changelogText.isTranslated}`}
@@ -753,6 +807,20 @@ export function ContentDetails({
                       )}
                     </div>
                   </Collapse>
+                </section>
+              )}
+
+              {isLoading && !body && (
+                <section aria-hidden className="flex flex-col gap-1.5">
+                  <div className="flex min-h-6 items-center gap-1">
+                    <AlignLeft className="size-4 shrink-0 text-muted-foreground" />
+                    <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
+                      {t("common.description")}
+                    </h3>
+                  </div>
+                  <TextLinesSkeleton
+                    widths={["w-full", "w-11/12", "w-5/6", "w-full", "w-2/3"]}
+                  />
                 </section>
               )}
 
@@ -796,7 +864,9 @@ export function ContentDetails({
               value="versions"
               className="min-h-0 flex-1 overflow-hidden"
             >
-              {versions.length === 0 ? (
+              {isLoading && versions.length === 0 ? (
+                <VersionRowsSkeleton />
+              ) : versions.length === 0 ? (
                 <p className="px-4 py-6 text-center text-body text-muted-foreground">
                   {t("common.notFound")}
                 </p>
@@ -817,7 +887,7 @@ export function ContentDetails({
             >
               <ModDependencies
                 rows={dependencyList}
-                isScanning={relationsScanning}
+                isScanning={relationsScanning || isLoading}
                 error={depsError}
                 disabled={isBusy}
                 onRetry={onRetry}

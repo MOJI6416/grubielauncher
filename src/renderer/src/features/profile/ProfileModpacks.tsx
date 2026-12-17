@@ -5,7 +5,6 @@ import { toast } from "sonner";
 import {
   AlertTriangle,
   Boxes,
-  CalendarClock,
   ChevronRight,
   Download,
   EyeOff,
@@ -14,10 +13,8 @@ import {
   Loader2,
   PackagePlus,
   RefreshCw,
-  Share2,
   ShieldAlert,
   Trash2,
-  Info,
   Package,
   PackageCheck,
 } from "@/components/icons";
@@ -36,7 +33,6 @@ import {
   EmptyHeader,
   EmptyMedia,
 } from "@/components/ui/empty";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
 import { formatNumber } from "@renderer/utilities/numbers";
 import { IModpack } from "@/types/Backend";
@@ -54,6 +50,8 @@ import { Hint } from "@renderer/components/Hint";
 import { Panel } from "@renderer/components/layout/Panel";
 import { useOwnModpacks } from "./useProfileData";
 import { packShareCode, publishedShareCodes } from "./ownPacks";
+import { PublishingHints } from "./ProfileHints";
+import { ModpackRowsSkeleton } from "./ProfileSkeleton";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { countFeature } from "@renderer/features/usage/usage";
 
@@ -197,11 +195,7 @@ export function ProfileModpacks({ user }: { user: IUser }) {
         >
           <div className="-mr-1 max-h-52 min-h-0 overflow-y-auto pr-1">
             {isLoading ? (
-              <ListSkeleton
-                rows={3}
-                rowClassName="h-14"
-                iconClassName="size-10 rounded-lg"
-              />
+              <ModpackRowsSkeleton />
             ) : !isBackendOnline ? (
               <PacksEmpty
                 icon={AlertTriangle}
@@ -368,36 +362,6 @@ function UnpublishedPanel({
           ))}
         </div>
       )}
-    </Panel>
-  );
-}
-
-function PublishingHints() {
-  const { t } = useTranslation();
-  const steps = [
-    { icon: Share2, text: t("ownModpacks.helpStep1") },
-    { icon: Link2, text: t("ownModpacks.helpStep2") },
-    { icon: CalendarClock, text: t("ownModpacks.helpStep3") },
-  ];
-
-  return (
-    <Panel
-      icon={Info}
-      title={t("ownModpacks.helpTitle")}
-      className="shrink-0"
-      bodyClassName="grid grid-cols-3 gap-2 px-4 pb-4"
-    >
-      {steps.map((step, index) => (
-        <div
-          key={index}
-          className="flex min-w-0 items-start gap-2 rounded-lg bg-surface-1 p-2"
-        >
-          <step.icon className="mt-0.5 size-3.5 shrink-0 text-faint" />
-          <p className="min-w-0 text-xs leading-snug text-muted-foreground">
-            {step.text}
-          </p>
-        </div>
-      ))}
     </Panel>
   );
 }

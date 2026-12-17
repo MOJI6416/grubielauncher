@@ -48,12 +48,14 @@ import {
 import { leaveRunningChat } from "@renderer/agent/loop";
 import {
   agentChatsAtom,
+  agentChatsLoadedAtom,
   agentCurrentChatAtom,
   agentSyncFailedAtom,
 } from "@renderer/agent/store";
 import type { AgentChatSummary } from "@/types/Agent";
 import { filterChats, groupChats } from "./chatGroups";
 import { SearchField } from "@renderer/components/SearchField";
+import { ChatListSkeleton } from "./ChatListSkeleton";
 
 function ChatMenuItems({
   menu,
@@ -99,6 +101,7 @@ export function AgentHistoryRail({
 }) {
   const { t } = useTranslation();
   const chats = useAtomValue(agentChatsAtom);
+  const isLoaded = useAtomValue(agentChatsLoadedAtom);
   const currentId = useAtomValue(agentCurrentChatAtom);
   const syncFailed = useAtomValue(agentSyncFailedAtom);
   const [query, setQuery] = useState("");
@@ -185,7 +188,9 @@ export function AgentHistoryRail({
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
-        {buckets.length === 0 ? (
+        {!isLoaded ? (
+          <ChatListSkeleton />
+        ) : buckets.length === 0 ? (
           <Empty className="p-3">
             <EmptyHeader>
               <EmptyMedia variant="icon">

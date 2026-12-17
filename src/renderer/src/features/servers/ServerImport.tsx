@@ -136,13 +136,17 @@ export function ServerImport({
             {[0, 1, 2, 3].map((row) => (
               <div
                 key={row}
-                className="flex min-w-0 items-center gap-2.5 px-2 py-1.5"
+                className="flex min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5"
               >
-                <Skeleton className="size-4 shrink-0 rounded" />
-                <Skeleton className="size-7 shrink-0 rounded-md" />
-                <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                  <Skeleton className="h-3 w-32 rounded" />
-                  <Skeleton className="h-2.5 w-24 rounded" />
+                <Skeleton className="size-4 shrink-0 rounded-[4px]" />
+                <Skeleton className="size-7 shrink-0 rounded-lg" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex h-5 items-center">
+                    <Skeleton className="h-3 w-32 rounded" />
+                  </div>
+                  <div className="flex h-4 items-center">
+                    <Skeleton className="h-2.5 w-24 rounded" />
+                  </div>
                 </div>
                 <Skeleton className="h-2.5 w-16 shrink-0 rounded" />
               </div>

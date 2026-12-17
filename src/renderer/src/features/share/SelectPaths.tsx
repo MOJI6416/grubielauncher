@@ -751,8 +751,9 @@ export function SelectPathsPanel({
                   <ListSkeleton
                     rows={6}
                     lines={1}
-                    rowClassName="h-8"
-                    iconClassName="size-4 rounded"
+                    meta
+                    rowClassName="mb-px h-8 rounded-md"
+                    iconClassName="size-4 rounded-[4px]"
                   />
                 ) : (
                   <div

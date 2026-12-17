@@ -69,7 +69,7 @@ import {
   toCatalogParams,
 } from "./catalogQuery";
 import { useEntranceWave } from "@renderer/utilities/useEntranceWave";
-import { TileSkeleton } from "@renderer/components/ListSkeleton";
+import { SkinCatalogGridSkeleton } from "./WardrobeSkeleton";
 import { formatCompactNumber, formatNumber } from "@renderer/utilities/numbers";
 
 const api = window.api;
@@ -587,7 +587,7 @@ export function CatalogPanel({
       <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="surface-lit flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-surface-2">
           {isLoading && items.length === 0 ? (
-            <TileSkeleton className="flex-1 p-2.5" />
+            <SkinCatalogGridSkeleton />
           ) : items.length === 0 ? (
             <Empty className="min-h-0 flex-1">
               <EmptyHeader>

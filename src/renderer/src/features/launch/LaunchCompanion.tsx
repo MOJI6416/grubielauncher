@@ -111,7 +111,7 @@ export function LaunchCompanion({
                 capeUrl={skin.cape}
                 animation="run"
                 width={240}
-                height={150}
+                height={100}
                 fillContainer
                 paused={!visible}
                 onReady={poseRunner}

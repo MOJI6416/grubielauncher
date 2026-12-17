@@ -13,10 +13,11 @@ import { useSlidingIndicator } from "@renderer/utilities/useSlidingIndicator";
 import { SlidingIndicator } from "@renderer/components/SlidingIndicator";
 import { countFeature } from "@renderer/features/usage/usage";
 import { formatNumber } from "@renderer/utilities/numbers";
-import { fitInstanceTabs, type InstanceTabItem } from "./instanceTabs";
-
-const TAB =
-  "relative flex h-10 shrink-0 items-center gap-1.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
+import {
+  fitInstanceTabs,
+  INSTANCE_TAB_CLASS as TAB,
+  type InstanceTabItem,
+} from "./instanceTabs";
 
 function AlertDot() {
   return <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-warning" />;

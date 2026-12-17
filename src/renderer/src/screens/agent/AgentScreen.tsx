@@ -12,7 +12,6 @@ import {
   Sparkles,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
   EmptyContent,
@@ -74,6 +73,7 @@ import {
 } from "@renderer/features/agent/builtinStatus";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { countFeature } from "@renderer/features/usage/usage";
+import { AgentBodySkeleton } from "./AgentSkeleton";
 
 const api = window.api;
 
@@ -310,10 +310,7 @@ export function AgentScreen({
     return (
       <div className="flex h-full min-h-0 flex-col gap-3">
         {header}
-        <div className="flex min-h-0 flex-1 gap-3">
-          <Skeleton className="h-full w-52 rounded-xl" />
-          <Skeleton className="h-full flex-1 rounded-xl" />
-        </div>
+        <AgentBodySkeleton />
       </div>
     );
   }

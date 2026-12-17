@@ -26,7 +26,7 @@ import {
 } from "@renderer/features/layout/useLayout";
 import { HomeLayoutBar } from "@renderer/features/layout/HomeLayoutBar";
 
-const HERO_HEIGHT = 208;
+const HERO_HEIGHT = 144;
 
 function HeroPlaceholder() {
   const { t } = useTranslation();

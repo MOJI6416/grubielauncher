@@ -64,8 +64,12 @@ import {
   useInstanceSessions,
 } from "./useInstanceInsights";
 import { instanceKey } from "./selectors";
-
-const ACTIVITY_DAYS = 30;
+import {
+  ACTIVITY_DAYS,
+  ActivityBodySkeleton,
+  ContinueRowsSkeleton,
+  ScreenshotThumbsSkeleton,
+} from "./InstanceOverviewSkeleton";
 
 function ContinuePanel({
   instance,
@@ -155,10 +159,7 @@ function ContinuePanel({
       }
     >
       {status === "loading" ? (
-        <div className="flex flex-col gap-2">
-          <Skeleton className="h-10 w-full rounded-lg" />
-          <Skeleton className="h-10 w-full rounded-lg" />
-        </div>
+        <ContinueRowsSkeleton />
       ) : targets.length === 0 ? (
         <p className="flex h-11 items-center text-body text-muted-foreground">
           {t("versions.overview.continueEmpty")}
@@ -298,7 +299,7 @@ function ActivityPanel({
   const { t } = useTranslation();
   const sessions = useInstanceSessions(instance.versionPath);
   const activity = useMemo(
-    () => activityWindow(sessions, ACTIVITY_DAYS),
+    () => activityWindow(sessions ?? [], ACTIVITY_DAYS),
     [sessions],
   );
   const peak = Math.max(1, ...activity.days.map((day) => day.seconds));
@@ -324,58 +325,65 @@ function ActivityPanel({
         ) : undefined
       }
     >
-      <StatGroup
-        items={[
-          {
-            id: "time",
-            label: t("versionStatistics.playTime"),
-            value: activity.seconds > 0 ? formatDuration(activity.seconds) : "0",
-          },
-          {
-            id: "launches",
-            label: t("home.stats.launches"),
-            value: formatNumber(activity.launches),
-          },
-          {
-            id: "average",
-            label: t("versionStatistics.averageSession"),
-            value:
-              activity.average > 0 ? formatDuration(activity.average) : "—",
-          },
-          {
-            id: "crashes",
-            label: t("versionStatistics.crashes"),
-            value: formatNumber(activity.crashes),
-          },
-        ]}
-      />
-      <div
-        aria-hidden
-        className="grid min-h-10 flex-1 grid-cols-[repeat(30,minmax(0,1fr))] items-end gap-1"
-      >
-        {activity.days.map((day) => (
-          <Hint
-            key={day.day}
-            content={`${formatDay(new Date(`${day.day}T00:00:00`))} · ${
-              day.seconds > 0 ? formatDuration(day.seconds) : "0"
-            }`}
+      {sessions === null ? (
+        <ActivityBodySkeleton />
+      ) : (
+        <>
+          <StatGroup
+            items={[
+              {
+                id: "time",
+                label: t("versionStatistics.playTime"),
+                value:
+                  activity.seconds > 0 ? formatDuration(activity.seconds) : "0",
+              },
+              {
+                id: "launches",
+                label: t("home.stats.launches"),
+                value: formatNumber(activity.launches),
+              },
+              {
+                id: "average",
+                label: t("versionStatistics.averageSession"),
+                value:
+                  activity.average > 0 ? formatDuration(activity.average) : "—",
+              },
+              {
+                id: "crashes",
+                label: t("versionStatistics.crashes"),
+                value: formatNumber(activity.crashes),
+              },
+            ]}
+          />
+          <div
+            aria-hidden
+            className="grid min-h-10 flex-1 grid-cols-[repeat(30,minmax(0,1fr))] items-end gap-1"
           >
-            <span
-              className={cn(
-                "block min-h-1 rounded-sm",
-                day.seconds === 0
-                  ? "bg-surface-3"
-                  : day.day === todayKey
-                    ? "bg-chart-2"
-                    : "bg-chart-2/75",
-              )}
-              style={{
-                height: `${Math.max(4, (day.seconds / peak) * 100)}%`,
-              }}
-            />
-          </Hint>
-        ))}
-      </div>
+            {activity.days.map((day) => (
+              <Hint
+                key={day.day}
+                content={`${formatDay(new Date(`${day.day}T00:00:00`))} · ${
+                  day.seconds > 0 ? formatDuration(day.seconds) : "0"
+                }`}
+              >
+                <span
+                  className={cn(
+                    "block min-h-1 rounded-sm",
+                    day.seconds === 0
+                      ? "bg-surface-3"
+                      : day.day === todayKey
+                        ? "bg-chart-2"
+                        : "bg-chart-2/75",
+                  )}
+                  style={{
+                    height: `${Math.max(4, (day.seconds / peak) * 100)}%`,
+                  }}
+                />
+              </Hint>
+            ))}
+          </div>
+        </>
+      )}
     </Panel>
   );
 }
@@ -453,20 +461,20 @@ function ScreenshotStrip({
         </Button>
       }
     >
-      {screenshots === null
-        ? [0, 1, 2].map((index) => (
-            <Skeleton key={index} className="aspect-video min-w-0 rounded-lg" />
-          ))
-        : screenshots.map((shot) => (
-            <ShotThumb
-              key={shot.path}
-              shot={shot}
-              onOpen={() => {
-                countFeature("screenshots.view");
-                setViewing(shot.path);
-              }}
-            />
-          ))}
+      {screenshots === null ? (
+        <ScreenshotThumbsSkeleton />
+      ) : (
+        screenshots.map((shot) => (
+          <ShotThumb
+            key={shot.path}
+            shot={shot}
+            onOpen={() => {
+              countFeature("screenshots.view");
+              setViewing(shot.path);
+            }}
+          />
+        ))
+      )}
       {viewing && (
         <ScreenshotViewer
           folder={folder}

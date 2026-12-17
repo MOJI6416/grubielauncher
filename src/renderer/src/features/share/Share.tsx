@@ -78,6 +78,7 @@ import {
   type PublishStage,
   type PublishSummaryItem,
 } from "@renderer/features/share/publishPlan";
+import { PUBLISH_FIELD_LABEL_KEYS } from "@renderer/features/share/publishFields";
 
 import { countContent } from "@renderer/features/instances/contentCounts";
 import { applyJarModSet, countJarMods, jarModSetOf } from "@/shared/jarMods";
@@ -530,26 +531,7 @@ export function Share({
   );
 
   function fieldLabel(id: PublishFieldId) {
-    switch (id) {
-      case "name":
-        return t("versions.updateName");
-      case "logo":
-        return t("versions.updateLogo");
-      case "loader":
-        return t("versions.updateLoader");
-      case "mods":
-        return t("versions.shareMods");
-      case "servers":
-        return t("versions.shareServers");
-      case "options":
-        return t("versions.shareGameSettings");
-      case "arguments":
-        return t("versions.shareArguments");
-      case "world":
-        return t("versions.shareWorld");
-      default:
-        return t("versions.shareOtherFiles");
-    }
+    return t(PUBLISH_FIELD_LABEL_KEYS[id]);
   }
 
   function partLabel(item: PublishSummaryItem): string {

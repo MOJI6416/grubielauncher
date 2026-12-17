@@ -1,4 +1,5 @@
 import type { IVersion } from "@/types/IVersion";
+import type { Loader } from "@/types/Loader";
 
 export type VersionKind = "release" | "snapshot" | "old";
 
@@ -48,6 +49,17 @@ export function countVersionKinds(
   for (const entry of entries) counts[entry.kind] += 1;
 
   return counts;
+}
+
+// The vanilla catalog comes without snapshots and old alpha/beta until this
+// switch asks for them, so for vanilla the switch can't wait for them to appear.
+export function canShowAllVersions(
+  loader: Loader,
+  counts: Record<VersionKind, number>,
+): boolean {
+  if (loader === "vanilla") return true;
+
+  return counts.release > 0 && counts.snapshot + counts.old > 0;
 }
 
 export function filterVersionEntries(

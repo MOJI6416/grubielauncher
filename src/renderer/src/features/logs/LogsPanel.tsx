@@ -45,6 +45,7 @@ import type { RunGameParams } from "@renderer/features/launch/types";
 import { CrashCard, CrashTone } from "./CrashCard";
 import { LogSource, LogViewer, visibleLogText } from "./LogViewer";
 import { RunRail } from "./RunRail";
+import { LogsSkeleton } from "./LogsSkeleton";
 import {
   LogEntry,
   collapseRepeats,
@@ -418,6 +419,8 @@ export function LogsPanel({
   }, [runGame, version, relaunchServer]);
 
   if (!version) return null;
+
+  if (loading && runs.length === 0) return <LogsSkeleton />;
 
   if (!loading && runs.length === 0) {
     return (

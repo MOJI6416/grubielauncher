@@ -3,7 +3,6 @@ import type { TFunction } from "i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { SearchX } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
   EmptyHeader,
@@ -26,17 +25,14 @@ import {
   type FriendSort,
 } from "./friendsList";
 import { SearchField } from "@renderer/components/SearchField";
+import {
+  FRIEND_FILTERS,
+  FRIEND_FILTER_LABEL,
+  FriendsListSkeleton,
+} from "./FriendsSkeleton";
 
 const SECTION_HEIGHT = 28;
 const ROW_HEIGHT = 52;
-
-const FILTERS: FriendFilter[] = ["all", "online", "unread"];
-
-const FILTER_LABEL: Record<FriendFilter, string> = {
-  all: "friends.filterAll",
-  online: "friends.filterOnline",
-  unread: "friends.filterUnread",
-};
 
 const SECTION_LABEL = {
   playing: "friends.playing",
@@ -180,6 +176,8 @@ export function FriendsListPanel({
     [actions, activeFriendId, onQueryChange, query],
   );
 
+  if (isLoading) return <FriendsListSkeleton filter={filter} />;
+
   return (
     <Panel
       className="w-[300px] shrink-0"
@@ -201,9 +199,9 @@ export function FriendsListPanel({
         <SegmentedControl
           value={filter}
           ariaLabel={t("friends.filterLabel")}
-          options={FILTERS.map((value) => ({
+          options={FRIEND_FILTERS.map((value) => ({
             value,
-            label: t(FILTER_LABEL[value]),
+            label: t(FRIEND_FILTER_LABEL[value]),
           }))}
           onChange={onFilterChange}
           className="min-w-0 shrink"
@@ -219,32 +217,7 @@ export function FriendsListPanel({
         />
       </div>
 
-      {isLoading ? (
-        <div
-          aria-busy
-          className="flex min-h-0 flex-1 flex-col overflow-hidden px-0.5"
-        >
-          {[3, 4].map((count, group) => (
-            <div key={group} className="flex shrink-0 flex-col">
-              <div className="flex h-7 shrink-0 items-center gap-1.5 px-2">
-                <Skeleton className="h-2.5 w-16 rounded" />
-              </div>
-              {Array.from({ length: count }).map((_, index) => (
-                <div
-                  key={index}
-                  className="flex h-13 shrink-0 items-center gap-3 px-2"
-                >
-                  <Skeleton className="size-9 shrink-0 rounded-lg" />
-                  <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                    <Skeleton className="h-3 w-24 rounded" />
-                    <Skeleton className="h-2.5 w-32 rounded" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      ) : panelRows.length === 0 ? (
+      {panelRows.length === 0 ? (
         <Empty className="min-h-0 gap-3 px-4">
           <EmptyHeader>
             <EmptyMedia variant="icon">

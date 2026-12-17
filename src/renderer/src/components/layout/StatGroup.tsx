@@ -26,13 +26,23 @@ function deltaTone({ value, better = "lower" }: StatDelta) {
 
 export function StatGroup({
   items,
+  compact = false,
   className,
 }: {
   items: StatItem[];
+  compact?: boolean;
   className?: string;
 }) {
   return (
-    <dl className={cn("flex min-w-0 flex-wrap gap-x-8 gap-y-3", className)}>
+    <dl
+      className={cn(
+        "min-w-0",
+        compact
+          ? "grid grid-flow-col auto-cols-[minmax(0,max-content)] items-start gap-x-4"
+          : "flex flex-wrap gap-x-8 gap-y-3",
+        className,
+      )}
+    >
       {items.map((item) => {
         const text =
           typeof item.value === "string" || typeof item.value === "number"
@@ -46,13 +56,20 @@ export function StatGroup({
           >
             <dt className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
               <Hint content={item.label} variant="text" truncatedOnly>
-                <span className="truncate">{item.label}</span>
+                <span className={compact ? "line-clamp-2" : "truncate"}>
+                  {item.label}
+                </span>
               </Hint>
               {item.hint && <HelpHint content={item.hint} />}
             </dt>
             <dd className="flex min-w-0 items-baseline gap-1.5 whitespace-nowrap">
               <Hint content={text} variant="text" truncatedOnly>
-                <span className="truncate text-xl font-semibold text-foreground tabular-nums">
+                <span
+                  className={cn(
+                    "truncate font-semibold text-foreground tabular-nums",
+                    compact ? "text-base" : "text-xl",
+                  )}
+                >
                   {item.value}
                 </span>
               </Hint>

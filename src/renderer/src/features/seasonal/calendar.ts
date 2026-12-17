@@ -21,13 +21,13 @@ export interface ActiveSeasonalEvent {
 export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   {
     id: "halloween",
-    start: { month: 10, day: 20 },
-    end: { month: 11, day: 3 },
+    start: { month: 10, day: 25 },
+    end: { month: 11, day: 1 },
     peak: { month: 10, day: 31 },
   },
   {
     id: "winter",
-    start: { month: 12, day: 20 },
+    start: { month: 12, day: 15 },
     end: { month: 1, day: 7 },
     peak: { month: 12, day: 31 },
   },

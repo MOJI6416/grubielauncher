@@ -9,9 +9,27 @@ import {
 import { Empty, EmptyDescription } from "@/components/ui/empty";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
+
+const OPTION_WIDTHS = ["w-3/5", "w-2/5", "w-1/2", "w-2/3", "w-1/3"];
+
+function FilterOptionsSkeleton() {
+  return (
+    <div aria-hidden className="mb-1">
+      <div className="flex h-6 items-center px-2">
+        <Skeleton className="h-2.5 w-20 rounded" />
+      </div>
+      {OPTION_WIDTHS.map((width) => (
+        <div key={width} className="flex h-8 items-center gap-2 px-2">
+          <Skeleton className="size-4 shrink-0 rounded-[4px]" />
+          <Skeleton className={cn("h-2.5 rounded", width)} />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export interface FilterOption {
   key: string;
@@ -137,12 +155,7 @@ export function FilterOptionList({
         className="min-h-0 flex-1 overflow-y-auto p-1.5"
       >
         {isLoading ? (
-          <ListSkeleton
-            rows={5}
-            lines={1}
-            rowClassName="h-8"
-            iconClassName="size-4 rounded"
-          />
+          <FilterOptionsSkeleton />
         ) : visible.length === 0 ? (
           <Empty className="gap-2 px-2 py-6">
             <EmptyDescription className="text-xs">{emptyText}</EmptyDescription>

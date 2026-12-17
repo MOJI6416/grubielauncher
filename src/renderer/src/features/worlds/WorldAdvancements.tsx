@@ -8,6 +8,7 @@ import { Trophy } from "@/components/icons";
 import { Hint } from "@renderer/components/Hint";
 import { WorldSubSection } from "./WorldSubSection";
 import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 import { accountAtom } from "@renderer/stores/atoms";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { formatNumber } from "@renderer/utilities/numbers";
@@ -126,7 +127,26 @@ export function AdvancementsBreakdown({
   const titleOf = useGroupTitle(mods);
 
   if (state.status === "loading") {
-    return <Skeleton className="h-24 shrink-0 rounded-xl" />;
+    return (
+      <WorldSubSection
+        title={t("worldAdvancements.title")}
+        icon={Trophy}
+        className="shrink-0"
+        action={<Skeleton className="h-2.5 w-24 rounded" />}
+      >
+        {["w-24", "w-32"].map((width) => (
+          <div key={width} className="flex h-5 min-w-0 items-center gap-3">
+            <span className="flex w-40 shrink-0 items-center">
+              <Skeleton className={cn("h-3 rounded", width)} />
+            </span>
+            <Skeleton className="h-1.5 min-w-0 flex-1 rounded-full" />
+            <span className="flex w-20 shrink-0 justify-end">
+              <Skeleton className="h-2.5 w-14 rounded" />
+            </span>
+          </div>
+        ))}
+      </WorldSubSection>
+    );
   }
 
   const data = state.data;

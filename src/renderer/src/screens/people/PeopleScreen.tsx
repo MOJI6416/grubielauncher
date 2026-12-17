@@ -72,12 +72,12 @@ import {
   lazyWithPreload,
   schedulePreload,
 } from "@renderer/utilities/lazyPreload";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { PageHeader } from "@renderer/components/layout/PageHeader";
 import { Panel } from "@renderer/components/layout/Panel";
 import { GroupsTab } from "@renderer/features/voice/GroupsTab";
 import { ConversationPanel } from "@renderer/features/friends/ConversationPanel";
+import { ChatSkeleton } from "@renderer/features/friends/ChatSkeleton";
 import { FriendsListPanel } from "@renderer/features/friends/FriendsListPanel";
 import { PeopleStartPanel } from "@renderer/features/friends/PeopleStartPanel";
 import { RequestsPanel } from "@renderer/features/friends/RequestsPanel";
@@ -118,7 +118,8 @@ import { shareGuestLinksAtom } from "@renderer/features/share/guestLinks";
 import { openPlayTogether } from "@renderer/features/share/togetherRoute";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 import { countFeature } from "@renderer/features/usage/usage";
-import { PeopleTabBar } from "./PeopleTabBar";
+import { PeopleTabBar, peopleTabs } from "./PeopleTabBar";
+import { TogetherSkeleton } from "./PeopleSkeleton";
 
 const api = window.api;
 
@@ -646,12 +647,7 @@ export function PeopleScreen({
   const requestsBadge =
     incoming.length + groupInvites.length + msIncomingCount;
 
-  const tabs: Array<{ id: PeopleSection; label: string; count?: number }> = [
-    { id: "friends", label: t("friends.title") },
-    { id: "groups", label: t("groups.tab") },
-    { id: "requests", label: t("friends.requests"), count: requestsBadge },
-    { id: "together", label: t("share.title") },
-  ];
+  const tabs = peopleTabs(t, requestsBadge);
 
   const addFriendProps: AddFriendFormProps = {
     lookupValue,
@@ -683,6 +679,7 @@ export function PeopleScreen({
 
   const openAddFriendForm = () => setAddFriendOpen(true);
 
+  const isFriendsLoading = realtime.isInitialLoading && friends.length === 0;
   const isListVisible =
     friends.length > 0 || realtime.isInitialLoading || msVisible.length > 0;
 
@@ -709,12 +706,6 @@ export function PeopleScreen({
     (!account?.accessToken ||
       groupsLoadFailed ||
       groupsSettledFor === accountKey);
-
-  const panelFallback = (
-    <Panel className="flex-1 p-3">
-      <ListSkeleton rows={6} rowClassName="h-13" iconClassName="size-9 rounded-lg" />
-    </Panel>
-  );
 
   return (
     <>
@@ -755,7 +746,7 @@ export function PeopleScreen({
 
         <div role="tabpanel" className="flex min-h-0 flex-1 gap-4">
           {section === "together" ? (
-            <Suspense fallback={panelFallback}>
+            <Suspense fallback={<TogetherSkeleton />}>
               <LazyPlayTogether />
             </Suspense>
           ) : section === "requests" ? (
@@ -798,7 +789,7 @@ export function PeopleScreen({
               </Panel>
 
               {chatGroup ? (
-                <Suspense fallback={panelFallback}>
+                <Suspense fallback={<ChatSkeleton variant="group" />}>
                   <LazyGroupChat
                     group={chatGroup}
                     onPlayModpack={handlePlayModpack}
@@ -817,7 +808,7 @@ export function PeopleScreen({
                   query={query}
                   filter={prefs.filter}
                   sort={prefs.sort}
-                  isLoading={realtime.isInitialLoading && friends.length === 0}
+                  isLoading={isFriendsLoading}
                   activeFriendId={routePeerId}
                   isGameRunning={isRunning}
                   isCallBusy={voiceCall.status !== "idle"}
@@ -881,12 +872,14 @@ export function PeopleScreen({
                   onAcceptGroupInvite={handleAcceptChatGroupInvite}
                   t={t}
                 />
+              ) : routePeerId && isFriendsLoading ? (
+                <ChatSkeleton />
               ) : (
                 <PeopleStartPanel
                   entries={fullList.entries}
                   hasFriends={friends.length > 0}
                   isSignedOut={linkState === "signedOut"}
-                  isLoading={realtime.isInitialLoading && friends.length === 0}
+                  isLoading={isFriendsLoading}
                   listError={realtime.listError}
                   onReloadFriends={realtime.reloadFriends}
                   onSignIn={() => navigate({ name: "accounts" })}

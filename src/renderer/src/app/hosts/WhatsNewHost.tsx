@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { useAtomValue } from "jotai";
-import { LazyDialogFallback } from "@renderer/components/LazyDialogFallback";
 import {
   dismissWhatsNew,
   whatsNewAtom,
@@ -19,7 +18,7 @@ export function WhatsNewHost() {
   if (!whatsNew) return null;
 
   return (
-    <Suspense fallback={<LazyDialogFallback variant="form" />}>
+    <Suspense fallback={null}>
       <LazyWhatsNewModal
         release={whatsNew.release}
         version={whatsNew.version}

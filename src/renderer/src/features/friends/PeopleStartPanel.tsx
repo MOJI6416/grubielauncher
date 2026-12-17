@@ -24,7 +24,6 @@ import {
 import { cn } from "@/lib/utils";
 import type { Version } from "@renderer/classes/Version";
 import { Hint } from "@renderer/components/Hint";
-import { ListSkeleton } from "@renderer/components/ListSkeleton";
 import { Panel } from "@renderer/components/layout/Panel";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 import { maskValue } from "@renderer/features/streamer/redact";
@@ -34,6 +33,7 @@ import type { FriendEntry } from "./friendsList";
 import { formatBadge, friendPlaces, type FriendPlace } from "./peopleHub";
 import { joinBlockReason } from "./presence";
 import { FriendHeads } from "./ServerFriends";
+import { PeopleStartSkeleton } from "./FriendsSkeleton";
 
 interface PeopleStartPanelProps {
   entries: FriendEntry[];
@@ -180,6 +180,8 @@ export function PeopleStartPanel({
     );
   }
 
+  if (isLoading && !hasActivity) return <PeopleStartSkeleton />;
+
   const requestsLink =
     requestCount > 0 ? (
       <Button
@@ -224,11 +226,7 @@ export function PeopleStartPanel({
         <div className="-mb-2 flex shrink-0 justify-end">{requestsLink}</div>
       )}
 
-      {isLoading && !hasActivity ? (
-        <Panel className="flex-1" bodyClassName="p-2">
-          <ListSkeleton rows={4} rowClassName="h-13" iconClassName="size-9 rounded-lg" />
-        </Panel>
-      ) : !hasActivity ? (
+      {!hasActivity ? (
         <Empty className={EMPTY}>
           <EmptyHeader>
             <EmptyMedia variant="icon">

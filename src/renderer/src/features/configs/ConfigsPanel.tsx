@@ -42,7 +42,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import type { ILocalProject } from "@/types/ModManager";
 import { Hint } from "@renderer/components/Hint";
@@ -51,6 +50,7 @@ import { showFailureToast } from "@renderer/utilities/failures";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { showUndoToast } from "@renderer/utilities/undoToast";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
+import { ConfigEditorSkeleton, ConfigsSkeleton } from "./ConfigsSkeleton";
 import { registerNavigationBlocker } from "@renderer/navigation/guards";
 import { formatDate } from "@renderer/utilities/date";
 import { formatBytes } from "@renderer/utilities/file";
@@ -167,20 +167,6 @@ function withoutKey<T>(record: Record<string, T>, key: string) {
   const next = { ...record };
   delete next[key];
   return next;
-}
-
-function EditorSkeleton() {
-  return (
-    <div aria-busy className="flex min-h-0 flex-1 flex-col gap-2 p-3">
-      {[9, 6, 11, 7, 4, 10, 8, 5].map((width, index) => (
-        <Skeleton
-          key={index}
-          className="h-3 shrink-0 rounded"
-          style={{ width: `${width * 8}%` }}
-        />
-      ))}
-    </div>
-  );
 }
 
 export function ConfigsPanel({
@@ -716,23 +702,7 @@ export function ConfigsPanel({
   }, []);
 
   if (allEntries === null) {
-    return (
-      <div className="grid h-full min-h-0 grid-cols-[minmax(0,15rem)_minmax(0,1fr)] gap-4">
-        <div className="surface-lit flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
-          <Skeleton className="h-8 w-full shrink-0 rounded-lg" />
-          {Array.from({ length: 6 }).map((_, index) => (
-            <Skeleton key={index} className="h-8 w-full shrink-0 rounded-lg" />
-          ))}
-        </div>
-        <div className="surface-lit flex min-h-0 flex-col rounded-xl bg-surface-2">
-          <div className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
-            <Skeleton className="h-3 w-48 rounded" />
-            <Skeleton className="ml-auto h-7 w-24 rounded-lg" />
-          </div>
-          <EditorSkeleton />
-        </div>
-      </div>
-    );
+    return <ConfigsSkeleton />;
   }
 
   if (!allEntries.length) {
@@ -801,7 +771,7 @@ export function ConfigsPanel({
       );
     }
 
-    if (isReading) return <EditorSkeleton />;
+    if (isReading) return <ConfigEditorSkeleton />;
 
     if (view?.kind === "changes") {
       return (

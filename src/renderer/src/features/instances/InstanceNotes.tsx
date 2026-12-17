@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TriangleAlert } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Hint } from "@renderer/components/Hint";
+import { NotesLinesSkeleton } from "./InstanceOverviewSkeleton";
 
 const api = window.api;
 
@@ -144,12 +144,7 @@ export function InstanceNotes({ versionPath }: { versionPath: string }) {
         className="size-full resize-none bg-transparent px-3 py-2 text-xs leading-relaxed text-foreground outline-none placeholder:text-faint disabled:opacity-60"
       />
 
-      {!loaded && (
-        <div className="pointer-events-none absolute inset-0 flex flex-col gap-2 px-3 py-2.5">
-          <Skeleton className="h-2.5 w-2/3 rounded" />
-          <Skeleton className="h-2.5 w-5/12 rounded" />
-        </div>
-      )}
+      {!loaded && <NotesLinesSkeleton />}
 
       {loaded && loadFailed && (
         <div className="absolute inset-0 flex flex-col items-start gap-1.5 px-3 py-2.5">

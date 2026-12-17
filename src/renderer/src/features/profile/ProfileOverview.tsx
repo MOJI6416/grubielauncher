@@ -11,7 +11,6 @@ import {
   Target,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Empty, EmptyContent, EmptyDescription } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
 import { Panel } from "@renderer/components/layout/Panel";
@@ -46,6 +45,7 @@ import {
   reachPercentParts,
 } from "./profileMetrics";
 import { formatDuration } from "@renderer/utilities/duration";
+import { ChaseRowsSkeleton, WorldStatsSkeleton } from "./ProfileSkeleton";
 
 const SHOWCASE_SLOTS = 6;
 const GUEST_SHOWCASE_SLOTS = 12;
@@ -275,7 +275,7 @@ function ChasePanel({
       bodyClassName={PANEL_BODY}
     >
       {isLoading ? (
-        <PanelLoader />
+        <ChaseRowsSkeleton />
       ) : hasFailed ? (
         <PanelEmpty text={t("profile.worldStatsFailed")} />
       ) : rows.length === 0 ? (
@@ -403,14 +403,7 @@ function WorldStatsPanel({
       }
     >
       {isLoading ? (
-        <div aria-busy className="grid h-28 gap-2">
-          <div className="grid grid-cols-4 gap-1.5">
-            {Array.from({ length: 4 }, (_, index) => (
-              <Skeleton key={index} className="h-12 rounded-lg" />
-            ))}
-          </div>
-          <Skeleton className="h-11 rounded-lg" />
-        </div>
+        <WorldStatsSkeleton />
       ) : hasFailed ? (
         <Empty className="h-28 flex-none gap-2 px-4 py-2">
           <EmptyDescription className="text-xs">
@@ -600,19 +593,6 @@ function CollectionPanel({
         </Hint>
       ))}
     </Panel>
-  );
-}
-
-function PanelLoader() {
-  return (
-    <div
-      aria-busy
-      className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden"
-    >
-      {Array.from({ length: 4 }, (_, index) => (
-        <Skeleton key={index} className="h-14 shrink-0 rounded-lg" />
-      ))}
-    </div>
   );
 }
 

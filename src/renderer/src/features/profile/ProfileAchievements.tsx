@@ -11,7 +11,6 @@ import {
   TriangleAlert,
 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
   EmptyContent,
@@ -59,6 +58,7 @@ import { ServerProgressNote } from "@renderer/features/companion/ServerProgressN
 import { accountAtom, accountsAtom } from "@renderer/stores/atoms";
 import { transferCandidates } from "./progressTransfer";
 import { TransferProgressDialog } from "./TransferProgressDialog";
+import { AchievementCardsSkeleton } from "./ProfileSkeleton";
 import { SearchField } from "@renderer/components/SearchField";
 
 const api = window.api;
@@ -347,21 +347,7 @@ export function ProfileAchievements({
 
       <div className="-mr-1 min-h-0 flex-1 overflow-y-auto pr-1">
         {isLoading ? (
-          <div aria-busy className="grid grid-cols-2 gap-2">
-            <span className="sr-only">{t("achievements.loading")}</span>
-            {Array.from({ length: 8 }, (_, index) => (
-              <div
-                key={index}
-                className="surface-lit flex h-16 min-w-0 items-center gap-2.5 rounded-xl bg-surface-2 p-2.5"
-              >
-                <Skeleton className="size-10 shrink-0 rounded-lg" />
-                <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                  <Skeleton className="h-3 w-2/5 rounded" />
-                  <Skeleton className="h-2.5 w-3/5 rounded" />
-                </div>
-              </div>
-            ))}
-          </div>
+          <AchievementCardsSkeleton isOwner={isOwner} />
         ) : visible.length === 0 ? (
           <Empty className="surface-lit h-40 flex-none rounded-xl bg-surface-2">
             <EmptyHeader>

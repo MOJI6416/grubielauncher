@@ -12,6 +12,7 @@ import type { IVersionConf } from "@/types/IVersion";
 import { ProjectType, type ILocalProject } from "@/types/ModManager";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Dialog,
   DialogBody,
@@ -631,7 +632,8 @@ export function Export({
                 <ListSkeleton
                   rows={5}
                   lines={1}
-                  rowClassName="h-8"
+                  meta
+                  rowClassName="h-9 gap-3"
                   iconClassName="size-4 rounded-[4px]"
                 />
               ) : visibleItems.length === 0 ? (
@@ -691,7 +693,11 @@ export function Export({
               )}
             </div>
 
-            {items !== null && (
+            {items === null ? (
+              <div className="flex h-4 items-center px-1">
+                <Skeleton className="h-2.5 w-32 rounded" />
+              </div>
+            ) : (
               <p className="px-1 text-xs text-faint tabular-nums">
                 {[
                   t("export.selectedSize", {
