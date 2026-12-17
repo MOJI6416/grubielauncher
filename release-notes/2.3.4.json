@@ -1,0 +1,174 @@
+{
+  "version": "2.3.4",
+  "isMilestone": false,
+  "links": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "setting:seasonalDecor"
+  ],
+  "en": {
+    "subtitle": "Compact notifications, smoother screen loading, sharper crash analysis and steadier starts on modest PCs.",
+    "highlights": [
+      "Improved notifications: a short title and one line of text, the rest opens under “Details”, and repeats show a counter instead of piling up.",
+      "Improved screen loading: each screen shows one placeholder shaped like its content, without blinking, and dialogs no longer open twice.",
+      "Improved crash analysis: the launcher recognizes many more causes, such as lack of memory, a graphics driver crash or a mod for another loader, and raises fewer false alarms.",
+      "Improved “AI crash analysis”: it reads the error itself and its causes, not just the end of the log, so its answers are more accurate.",
+      "Improved launching on PCs with little memory: the default memory never exceeds what the PC allows, “Java optimization” no longer takes it all at once, and the warning offers a launch that fits.",
+      "“Holiday decorations” now start on December 15, so the New Year snow is already falling."
+    ],
+    "fixes": [
+      "The game no longer hangs before it starts when the account’s sign-in server is slow to answer, and ReIndev with FoxLoader no longer hangs on its first start.",
+      "Sign-in and downloads no longer fail within a second on slow connections without IPv6, and an answer cut off midway is requested again instead of being reported as rejected.",
+      "The notification that the game is taking too long to start now goes away as soon as the game responds.",
+      "In “New instance”, vanilla Minecraft has the “All versions” switch again, for snapshots and old alpha and beta versions.",
+      "The out of disk space message shows how much has to be free, and the “Account session expired” notification has a “Sign in again” button."
+    ]
+  },
+  "ru": {
+    "subtitle": "Компактные уведомления, плавная загрузка экранов, более точный разбор крашей и надёжный запуск на слабых ПК.",
+    "highlights": [
+      "Улучшены уведомления: короткий заголовок и одна строка текста, остальное открывается по «Подробнее», а повторы показываются счётчиком вместо стопки.",
+      "Улучшена загрузка экранов: на каждом экране одна заглушка в форме его содержимого, без мигания, а диалоги больше не открываются дважды.",
+      "Улучшен разбор крашей: лаунчер узнаёт гораздо больше причин, например нехватку памяти, сбой драйвера видеокарты или мод для другого загрузчика, и реже ошибается.",
+      "Улучшен «ИИ-разбор краша»: он читает саму ошибку и её причины, а не только конец лога, поэтому отвечает точнее.",
+      "Улучшен запуск на ПК с малым объёмом памяти: память по умолчанию не больше, чем позволяет ПК, «Оптимизация Java» не занимает её сразу, а предупреждение предлагает подходящий запуск.",
+      "«Праздничное оформление» теперь начинается с 15 декабря, так что новогодний снег уже идёт."
+    ],
+    "fixes": [
+      "Игра больше не зависает перед стартом, когда сервер входа аккаунта медленно отвечает, а ReIndev с FoxLoader больше не зависает при первом запуске.",
+      "Вход и загрузки больше не обрываются за секунду на медленном интернете без IPv6, а оборванный ответ запрашивается снова вместо ошибки «запрос отклонён».",
+      "Уведомление о слишком долгом запуске игры теперь пропадает, как только игра отвечает.",
+      "В «Новой сборке» у ванильного Minecraft снова есть переключатель «Все версии» для снапшотов и старых альф и бет.",
+      "Сообщение о нехватке места на диске показывает, сколько должно быть свободно, а в уведомлении «Сессия аккаунта истекла» есть кнопка «Войти снова»."
+    ]
+  },
+  "uk": {
+    "subtitle": "Компактні сповіщення, плавне завантаження екранів, точніший розбір збоїв і надійний запуск на слабких ПК.",
+    "highlights": [
+      "Покращено сповіщення: короткий заголовок і один рядок тексту, решта відкривається за «Докладніше», а повтори показуються лічильником замість стосу.",
+      "Покращено завантаження екранів: на кожному екрані одна заглушка у формі його вмісту, без блимання, а діалоги більше не відкриваються двічі.",
+      "Покращено розбір збоїв: лаунчер розпізнає набагато більше причин, наприклад нестачу пам’яті, збій драйвера відеокарти чи мод для іншого завантажувача, і рідше помиляється.",
+      "Покращено «ШІ-розбір збою»: він читає саму помилку та її причини, а не лише кінець логу, тож відповідає точніше.",
+      "Покращено запуск на ПК з малим обсягом пам’яті: пам’ять за замовчуванням не більша, ніж дозволяє ПК, «Оптимізація Java» не займає її одразу, а попередження пропонує відповідний запуск.",
+      "«Святкове оформлення» тепер починається з 15 грудня, тож новорічний сніг уже падає."
+    ],
+    "fixes": [
+      "Гра більше не зависає перед стартом, коли сервер входу акаунта повільно відповідає, а ReIndev із FoxLoader більше не зависає під час першого запуску.",
+      "Вхід і завантаження більше не обриваються за секунду на повільному інтернеті без IPv6, а обірвана відповідь запитується знову замість помилки «запит відхилено».",
+      "Сповіщення про надто довгий запуск гри тепер зникає, щойно гра відповідає.",
+      "У «Новій збірці» ванільний Minecraft знову має перемикач «Усі версії» для снапшотів і старих альф та бет.",
+      "Повідомлення про нестачу місця на диску показує, скільки має бути вільно, а в сповіщенні «Сесія акаунта закінчилася» є кнопка «Увійти знову»."
+    ]
+  },
+  "de": {
+    "subtitle": "Kompakte Benachrichtigungen, ruhigeres Laden, genauere Absturzanalyse und stabilere Starts auf schwächeren PCs.",
+    "highlights": [
+      "Benachrichtigungen sind jetzt kompakt: ein kurzer Titel und eine Zeile Text, der Rest öffnet sich unter „Details“, und Wiederholungen zeigen einen Zähler statt eines Stapels.",
+      "Bildschirme laden ruhiger: Jeder zeigt einen Platzhalter in der Form seines Inhalts, ohne Flackern, und Dialoge öffnen sich nicht mehr zweimal.",
+      "Die Absturzanalyse erkennt jetzt viel mehr Ursachen, etwa zu wenig Arbeitsspeicher, einen Absturz des Grafikkartentreibers oder eine Mod für einen anderen Loader, und schlägt seltener falschen Alarm.",
+      "Die „KI-Absturzanalyse“ liest jetzt den Fehler selbst und seine Ursachen, nicht nur das Ende des Logs, und antwortet dadurch genauer.",
+      "Auf PCs mit wenig Arbeitsspeicher startet das Spiel zuverlässiger: Der Standardwert passt zum PC, die „Java-Optimierung“ belegt nicht mehr alles sofort, und die Warnung bietet einen passenden Start an.",
+      "Die „Festtagsdekoration“ beginnt jetzt am 15. Dezember – der Neujahrsschnee fällt also schon."
+    ],
+    "fixes": [
+      "Das Spiel hängt vor dem Start nicht mehr, wenn der Anmeldeserver des Kontos langsam antwortet, und ReIndev mit FoxLoader hängt beim ersten Start nicht mehr.",
+      "Anmeldung und Downloads brechen bei langsamen Verbindungen ohne IPv6 nicht mehr nach einer Sekunde ab, und eine abgebrochene Antwort wird erneut angefragt, statt als abgelehnt zu gelten.",
+      "Die Benachrichtigung, dass der Spielstart zu lange dauert, verschwindet jetzt, sobald das Spiel reagiert.",
+      "In „Neue Instanz“ hat Vanilla-Minecraft wieder den Schalter „Alle Versionen“ für Snapshots und alte Alpha- und Beta-Versionen.",
+      "Die Meldung über zu wenig Speicherplatz zeigt, wie viel frei sein muss, und die Benachrichtigung „Kontositzung abgelaufen“ hat die Schaltfläche „Erneut anmelden“."
+    ]
+  },
+  "es": {
+    "subtitle": "Notificaciones compactas, carga de pantallas más fluida, análisis de fallos más preciso e inicios más estables en computadoras modestas.",
+    "highlights": [
+      "Se mejoraron las notificaciones: un título corto y una línea de texto, el resto se abre en «Detalles» y las repeticiones muestran un contador en lugar de apilarse.",
+      "Se mejoró la carga de pantallas: cada una muestra un marcador con la forma de su contenido, sin parpadeos, y los diálogos ya no se abren dos veces.",
+      "Se mejoró el análisis de fallos: el launcher reconoce muchas más causas, como falta de memoria, un fallo del controlador de la tarjeta gráfica o un mod para otro cargador, y da menos falsas alarmas.",
+      "Se mejoró el «Análisis del fallo con IA»: ahora lee el error y sus causas, no solo el final del registro, y responde con más precisión.",
+      "Se mejoró el inicio en computadoras con poca memoria: la memoria predeterminada no supera lo que permite el equipo, la «Optimización de Java» ya no la reserva de golpe y el aviso ofrece un inicio adecuado.",
+      "La «Decoración festiva» ahora empieza el 15 de diciembre, así que la nieve de Año Nuevo ya está cayendo."
+    ],
+    "fixes": [
+      "El juego ya no se congela antes de iniciar cuando el servidor de inicio de sesión de la cuenta tarda en responder, y ReIndev con FoxLoader ya no se congela en su primer inicio.",
+      "El inicio de sesión y las descargas ya no fallan en un segundo con conexiones lentas sin IPv6, y una respuesta cortada se vuelve a pedir en lugar de darse por rechazada.",
+      "La notificación de que el juego tarda demasiado en iniciar ahora desaparece en cuanto el juego responde.",
+      "En «Nueva instancia», Minecraft vanilla vuelve a tener el interruptor «Todas las versiones» para snapshots y versiones alfa y beta antiguas.",
+      "El mensaje de falta de espacio en disco muestra cuánto debe quedar libre, y la notificación «La sesión de la cuenta caducó» tiene el botón «Volver a iniciar sesión»."
+    ]
+  },
+  "fr": {
+    "subtitle": "Notifications compactes, écrans qui se chargent sans à-coups, analyse des plantages plus précise et démarrages plus fiables sur les PC modestes.",
+    "highlights": [
+      "Notifications améliorées : un titre court et une ligne de texte, le reste s’ouvre sous « Détails », et les répétitions affichent un compteur au lieu de s’empiler.",
+      "Chargement des écrans amélioré : chacun affiche un espace réservé à la forme de son contenu, sans clignotement, et les dialogues ne s’ouvrent plus deux fois.",
+      "Analyse des plantages améliorée : le launcher reconnaît bien plus de causes, comme le manque de mémoire, un plantage du pilote de la carte graphique ou un mod pour un autre chargeur, avec moins de fausses alertes.",
+      "« Analyse du plantage par IA » améliorée : elle lit l’erreur et ses causes, pas seulement la fin du journal, et répond plus précisément.",
+      "Démarrage amélioré sur les PC avec peu de mémoire : la mémoire par défaut ne dépasse plus ce que permet le PC, l’« Optimisation de Java » ne la réserve plus d’un coup et l’avertissement propose un lancement adapté.",
+      "Les « Décorations de fête » commencent désormais le 15 décembre, la neige du Nouvel An tombe donc déjà."
+    ],
+    "fixes": [
+      "Le jeu ne se bloque plus avant le démarrage quand le serveur de connexion du compte répond lentement, et ReIndev avec FoxLoader ne se bloque plus au premier lancement.",
+      "La connexion et les téléchargements n’échouent plus en une seconde sur les connexions lentes sans IPv6, et une réponse coupée est redemandée au lieu d’être considérée comme refusée.",
+      "La notification indiquant que le jeu met trop de temps à démarrer disparaît dès que le jeu répond.",
+      "Dans « Nouvelle instance », Minecraft vanilla a de nouveau l’interrupteur « Toutes les versions » pour les snapshots et les anciennes versions alpha et bêta.",
+      "Le message de manque d’espace disque indique combien doit rester libre, et la notification « Session du compte expirée » a un bouton « Se reconnecter »."
+    ]
+  },
+  "pl": {
+    "subtitle": "Kompaktowe powiadomienia, płynniejsze ładowanie ekranów, dokładniejsza analiza awarii i pewniejsze uruchamianie na słabszych komputerach.",
+    "highlights": [
+      "Ulepszono powiadomienia: krótki tytuł i jedna linia tekstu, reszta otwiera się pod „Szczegóły”, a powtórzenia pokazuje licznik zamiast stosu.",
+      "Ulepszono ładowanie ekranów: każdy pokazuje jeden szkielet w kształcie swojej zawartości, bez migania, a okna dialogowe nie otwierają się już dwa razy.",
+      "Ulepszono analizę awarii: launcher rozpoznaje znacznie więcej przyczyn, np. brak pamięci, awarię sterownika karty graficznej czy mod dla innego loadera, i rzadziej podnosi fałszywy alarm.",
+      "Ulepszono „Analizę awarii przez AI”: czyta sam błąd i jego przyczyny, a nie tylko koniec logu, więc odpowiada dokładniej.",
+      "Ulepszono uruchamianie na komputerach z małą ilością pamięci: domyślna pamięć nie przekracza tego, na co pozwala komputer, „Optymalizacja Javy” nie zajmuje jej od razu, a ostrzeżenie proponuje pasujący start.",
+      "„Świąteczne dekoracje” zaczynają się teraz 15 grudnia, więc noworoczny śnieg już pada."
+    ],
+    "fixes": [
+      "Gra nie zawiesza się już przed startem, gdy serwer logowania konta wolno odpowiada, a ReIndev z FoxLoaderem nie zawiesza się już przy pierwszym uruchomieniu.",
+      "Logowanie i pobieranie nie przerywają się już po sekundzie na wolnych łączach bez IPv6, a urwana odpowiedź jest pobierana ponownie, zamiast być uznana za odrzuconą.",
+      "Powiadomienie, że gra uruchamia się zbyt długo, znika teraz, gdy tylko gra odpowie.",
+      "W „Nowej instancji” vanilla Minecraft znów ma przełącznik „Wszystkie wersje” dla snapshotów i starych wersji alfa i beta.",
+      "Komunikat o braku miejsca na dysku pokazuje, ile musi być wolne, a powiadomienie „Sesja konta wygasła” ma przycisk „Zaloguj się ponownie”."
+    ]
+  },
+  "pt": {
+    "subtitle": "Notificações compactas, telas que carregam sem piscar, análise de crash mais precisa e inícios mais estáveis em PCs modestos.",
+    "highlights": [
+      "Melhoradas as notificações: título curto e uma linha de texto, o resto abre em “Detalhes”, e repetições mostram um contador em vez de se acumularem.",
+      "Melhorado o carregamento das telas: cada uma mostra um esqueleto no formato do seu conteúdo, sem piscar, e as caixas de diálogo não abrem mais duas vezes.",
+      "Melhorada a análise de crash: o launcher reconhece muito mais causas, como falta de memória, um crash do driver da placa de vídeo ou um mod para outro loader, com menos alarmes falsos.",
+      "Melhorada a “Análise de crash com IA”: ela lê o erro e suas causas, não só o fim do log, e responde com mais precisão.",
+      "Melhorado o início em PCs com pouca memória: a memória padrão não passa do que o PC permite, a “Otimização do Java” não reserva tudo de uma vez e o aviso oferece um início adequado.",
+      "A “Decoração de feriados” agora começa em 15 de dezembro, então a neve de Ano-Novo já está caindo."
+    ],
+    "fixes": [
+      "O jogo não trava mais antes de iniciar quando o servidor de login da conta demora a responder, e o ReIndev com FoxLoader não trava mais no primeiro início.",
+      "Login e downloads não falham mais em um segundo em conexões lentas sem IPv6, e uma resposta cortada é pedida de novo em vez de ser tratada como recusada.",
+      "A notificação de que o jogo está demorando para iniciar agora some assim que o jogo responde.",
+      "Em “Nova instância”, o Minecraft vanilla voltou a ter a opção “Todas as versões” para snapshots e versões alfa e beta antigas.",
+      "A mensagem de falta de espaço em disco mostra quanto precisa ficar livre, e a notificação “A sessão da conta expirou” tem o botão “Entrar de novo”."
+    ]
+  },
+  "tr": {
+    "subtitle": "Kompakt bildirimler, daha akıcı ekran yüklemesi, daha isabetli çökme analizi ve düşük donanımlı bilgisayarlarda daha sağlam başlatma.",
+    "highlights": [
+      "Bildirimler geliştirildi: kısa bir başlık ve tek satır metin var, gerisi “Ayrıntılar” altında açılıyor ve tekrarlar yığılmak yerine sayaçla gösteriliyor.",
+      "Ekran yüklemesi geliştirildi: her ekran içeriğinin biçiminde tek bir yer tutucu gösteriyor, titreme olmuyor ve pencereler artık iki kez açılmıyor.",
+      "Çökme analizi geliştirildi: başlatıcı yetersiz bellek, ekran kartı sürücüsü çökmesi veya başka bir yükleyici için mod gibi çok daha fazla nedeni tanıyor ve daha az yanlış alarm veriyor.",
+      "“Yapay zekâ ile çökme analizi” geliştirildi: artık günlüğün yalnızca sonunu değil, hatanın kendisini ve nedenlerini okuyor, bu yüzden daha isabetli yanıt veriyor.",
+      "Az belleğe sahip bilgisayarlarda başlatma geliştirildi: varsayılan bellek bilgisayarın izin verdiğini aşmıyor, “Java optimizasyonu” belleği hemen ayırmıyor ve uyarı uygun bir başlatma öneriyor.",
+      "“Bayram süslemeleri” artık 15 Aralık’ta başlıyor, yani yılbaşı karı şimdiden yağıyor."
+    ],
+    "fixes": [
+      "Hesabın giriş sunucusu yavaş yanıt verdiğinde oyun artık başlamadan önce takılmıyor, FoxLoader’lı ReIndev de ilk başlatmada artık takılmıyor.",
+      "IPv6 olmayan yavaş bağlantılarda giriş ve indirmeler artık bir saniyede başarısız olmuyor, yarıda kesilen bir yanıt ise reddedilmiş sayılmak yerine yeniden isteniyor.",
+      "Oyunun başlamasının çok uzun sürdüğünü söyleyen bildirim artık oyun yanıt verir vermez kayboluyor.",
+      "“Yeni kurulum” ekranında vanilla Minecraft’ta ön izlemeler ve eski alfa ve beta sürümleri için “Tüm sürümler” anahtarı yeniden bulunuyor.",
+      "Disk alanı yetersiz mesajı ne kadar alanın boş olması gerektiğini gösteriyor, “Hesap oturumunun süresi doldu” bildiriminde de “Yeniden giriş yap” düğmesi bulunuyor."
+    ]
+  }
+}
