@@ -98,10 +98,14 @@ describe("matchCrashRules", () => {
     expect(match?.culprits).toContain("sodium-fabric-0.5.8.jar");
   });
 
-  it("still detects a missing class as corrupted files", () => {
+  it("calls a missing game library class corrupted files, not a missing mod class", () => {
     expect(
-      matchCrashRules("java.lang.NoClassDefFoundError: net/foo/Bar")?.ruleId,
+      matchCrashRules("java.lang.NoClassDefFoundError: org/lwjgl/opengl/GL11")
+        ?.ruleId,
     ).toBe("corrupted_files");
+    expect(
+      matchCrashRules("java.lang.NoClassDefFoundError: net/foo/Bar"),
+    ).toBeNull();
   });
 
   it("detects incompatible mods with the culprit mod", () => {
@@ -949,17 +953,20 @@ describe("rules from the November 2026 support reports", () => {
     expect(matchCrashRules(log)).toBeNull();
   });
 
-  it("still takes a class missing at the start of an exception for corrupted files", () => {
+  // In the labelled crash corpus a mod class missing at the start of an
+  // exception was a missing dependency or a mod for another game version, and
+  // "Check integrity" fixes neither; only LWJGL classes point at broken files.
+  it("takes only a missing LWJGL class at the start of an exception for corrupted files", () => {
     expect(
       matchCrashRules(
-        "java.lang.RuntimeException: boom\nCaused by: java.lang.ClassNotFoundException: net.foo.Bar",
+        "java.lang.RuntimeException: boom\nCaused by: java.lang.ClassNotFoundException: org.lwjgl.glfw.GLFW",
       )?.ruleId,
     ).toBe("corrupted_files");
     expect(
       matchCrashRules(
         'Exception in thread "main" java.lang.NoClassDefFoundError: net/foo/Bar',
-      )?.ruleId,
-    ).toBe("corrupted_files");
+      ),
+    ).toBeNull();
   });
 
   it("explains the Windows not-responding exit code in both spellings", () => {
@@ -990,10 +997,17 @@ describe("rules from the November 2026 support reports", () => {
     ).toBe("out_of_memory");
   });
 
-  it("reads ModernFix's watchdog wording", () => {
+  // ModernFix's watchdog only logs a thread dump and lets the game go on; in
+  // the crash corpus the game then ended for another reason or not at all.
+  it("leaves ModernFix's watchdog warning to the rules for the real failure", () => {
     expect(
       matchCrashRules(
         "[13:25:19] [ModernFix integrated server watchdog/ERROR] [or.em.mo.wo.IntegratedWatchdog/]: A single server tick has taken 125233, more than 40000 milliseconds",
+      ),
+    ).toBeNull();
+    expect(
+      matchCrashRules(
+        "[Server Watchdog/FATAL]: A single server tick took 60.00 seconds (should be max 0.05)",
       )?.ruleId,
     ).toBe("watchdog");
   });
@@ -1097,5 +1111,248 @@ describe("rules from the November 2026 support reports", () => {
         ?.ruleId,
     ).toBe("unsupported_java");
     expect(matchCrashRules(NEWER_CLASS)?.ruleId).toBe("unsupported_java");
+  });
+});
+
+// Shapes taken from public logs in the crash corpus (GitHub issues, HMCL and
+// aternos codex test logs), cut to the lines the rules read.
+describe("rules checked against the crash corpus", () => {
+  const rule = (text: string, exitCode?: number) =>
+    matchCrashRules(text, undefined, exitCode)?.ruleId ?? null;
+
+  it("calls a missing loader main class damaged files", () => {
+    expect(
+      rule(
+        [
+          "Error: Could not find or load main class net.fabricmc.loader.impl.launch.knot.KnotClient",
+          "Caused by: java.lang.ClassNotFoundException: net.fabricmc.loader.impl.launch.knot.KnotClient",
+        ].join("\n"),
+        1,
+      ),
+    ).toBe("corrupted_files");
+  });
+
+  it("leaves the OutOfMemoryErrors a larger heap does not fix to other rules", () => {
+    expect(rule("java.lang.OutOfMemoryError: Java heap space")).toBe(
+      "out_of_memory",
+    );
+    expect(rule("java.lang.OutOfMemoryError: GC overhead limit exceeded")).toBe(
+      "out_of_memory",
+    );
+    for (const kind of [
+      "Metaspace",
+      "Requested array size exceeds VM limit",
+      "unable to create native thread: possibly out of memory",
+    ]) {
+      expect(rule(`java.lang.OutOfMemoryError: ${kind}`)).not.toBe(
+        "out_of_memory",
+      );
+    }
+  });
+
+  it("says the heap could not be reserved before the game started", () => {
+    expect(
+      rule(
+        "Error occurred during initialization of VM\nCould not reserve enough space for 4194304KB object heap",
+        1,
+      ),
+    ).toBe("jvm_heap_reserve");
+  });
+
+  it("says the computer itself ran out of memory", () => {
+    expect(
+      rule(
+        "# There is insufficient memory for the Java Runtime Environment to continue.\n# Native memory allocation (mmap) failed to map 65536 bytes for committing reserved memory.",
+        1,
+      ),
+    ).toBe("native_memory_exhausted");
+  });
+
+  it("blames the graphics driver for a crash in its frame", () => {
+    expect(
+      rule(
+        [
+          "# EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffb1c2a3b40, pid=1234, tid=5678",
+          "# Problematic frame:",
+          "# C  [atio6axx.dll+0x1a3b40]",
+        ].join("\n"),
+        -1073741819,
+      ),
+    ).toBe("gpu_driver_crash");
+  });
+
+  it("names a crash inside macOS's own libraries", () => {
+    expect(
+      rule(
+        [
+          "# A fatal error has been detected by the Java Runtime Environment:",
+          "#  SIGSEGV (0xb) at pc=0x00007fff6c4a4e9d, pid=812, tid=775",
+          "# Problematic frame:",
+          "# C  [libobjc.A.dylib+0x6e9d]  objc_msgSend+0x1d",
+        ].join("\n"),
+        134,
+      ),
+    ).toBe("macos_native_crash");
+  });
+
+  it("reads the JVM's fatal error banner as a native crash on any system", () => {
+    expect(
+      rule(
+        "# A fatal error has been detected by the Java Runtime Environment:\n#  SIGSEGV (0xb) at pc=0x00007f3a, pid=1, tid=2",
+        134,
+      ),
+    ).toBe("native_crash");
+  });
+
+  it("says a held F3+C is not a crash", () => {
+    expect(rule("Description: Manually triggered debug crash")).toBe(
+      "manual_debug_crash",
+    );
+  });
+
+  it("asks for UniMixins when a 1.7.10 mod needs Mixin", () => {
+    expect(
+      rule(
+        "java.lang.ClassNotFoundException: org.spongepowered.asm.launch.MixinTweaker",
+      ),
+    ).toBe("mixin_bootstrap_missing");
+  });
+
+  it("names a file of another loader in the mods folder", () => {
+    const match = matchCrashRules(
+      "File sodium-fabric-0.5.8+mc1.20.1.jar is a Fabric mod and cannot be loaded",
+    );
+    expect(match?.ruleId).toBe("incompatible_mod_file");
+  });
+
+  it("does not stop on a jar Connector skips", () => {
+    expect(
+      rule(
+        "[main/WARN] [ModFile/]: Skipping jar. File sodium-fabric-0.5.8.jar is a Fabric mod and cannot be loaded",
+      ),
+    ).not.toBe("incompatible_mod_file");
+  });
+
+  it("names the mod NeoForge says failed to load", () => {
+    expect(
+      rule(
+        "Mod loading failed:\n\tCreate (create) has failed to load correctly\n\tjava.lang.NullPointerException",
+      ),
+    ).toBe("mod_failed_to_load");
+  });
+
+  it("does not blame NeoForge when it names itself", () => {
+    expect(
+      rule("Failed to create mod instance. ModID: neoforge, class net.neoforged.neoforge.common.NeoForgeMod"),
+    ).not.toBe("mod_failed_to_load");
+  });
+
+  it("hands a mod that failed because of a fatal mixin to the mixin rule", () => {
+    expect(
+      rule(
+        [
+          "\tSodium (sodium) has failed to load correctly",
+          "org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered",
+          "Caused by: org.spongepowered.asm.mixin.injection.throwables.InjectionError: Critical injection failure: Redirector foo in sodium.mixins.json:WorldRendererMixin from mod sodium failed injection check",
+        ].join("\n"),
+      ),
+    ).toBe("mixin_error");
+  });
+
+  it("ignores optional mixins skipped with a warning", () => {
+    expect(
+      rule(
+        "[main/WARN] [mixin/]: Mixin apply for mod create_sa failed create_sa.mixins.json:ExampleMixin: InvalidMixinException The target was not found",
+      ),
+    ).toBeNull();
+  });
+
+  it("reads Fabric's own words for an incompatible mod set", () => {
+    expect(
+      rule(
+        "net.fabricmc.loader.impl.FormattedException: Mod resolution encountered an incompatible mod set!",
+      ),
+    ).toBe("mod_resolution");
+  });
+
+  it("calls a mod for another game version a resolution problem, not a missing mod", () => {
+    expect(
+      rule(
+        "Could not find required mod: examplemod requires {minecraft @ [1.20.1]}",
+      ),
+    ).not.toBe("fabric_missing_dep");
+  });
+
+  it("does not call NeoForge's ASM banner an unsupported Java", () => {
+    expect(
+      rule(
+        "[main/INFO] [EARLYDISPLAY/]: Detected ASM Supports Java : Up to Java 28 (class file version 72.0)",
+      ),
+    ).toBeNull();
+  });
+
+  it("reads a player's tick as a ticking crash", () => {
+    expect(rule("Description: Ticking player\n\njava.lang.NullPointerException")).toMatch(
+      /^ticking_/,
+    );
+  });
+
+  it("does not call Forge 1.12's notice about vanilla registries a missing mod", () => {
+    expect(
+      rule("This world was saved with mod minecraft which appears to be missing, things may not work well"),
+    ).toBeNull();
+  });
+
+  it("leaves a Realms session error and a server's refusal alone", () => {
+    expect(
+      rule(
+        [
+          "[Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: Invalid session id",
+          "com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'Invalid session id'",
+        ].join("\n"),
+      ),
+    ).not.toBe("auth_invalid_session");
+    expect(
+      rule(
+        [
+          "Disconnecting Steve (/127.0.0.1:5000): Failed to verify username!",
+          "Steve (/127.0.0.1:5000) lost connection: Failed to verify username!",
+        ].join("\n"),
+      ),
+    ).not.toBe("auth_invalid_session");
+  });
+
+  it("takes only a crash in the Vulkan backend for Vulkan, not its fallback probe", () => {
+    expect(
+      rule(
+        "\tat com.example.renderpearl.backend.vulkan.VulkanBackend.loadLibrary(VulkanBackend.java:52)",
+      ),
+    ).not.toBe("vulkan_startup");
+    expect(rule("[mvk-warn] VK_ERROR_FEATURE_NOT_PRESENT: geometry shaders")).not.toBe(
+      "vulkan_startup",
+    );
+  });
+});
+
+describe("rules checked against the crash corpus: shapes found after the first pass", () => {
+  it("reads a problematic frame behind a launcher's timestamp", () => {
+    expect(
+      matchCrashRules(
+        "[03/08/2024 21:23:42 PM] # Problematic frame:\n[03/08/2024 21:23:42 PM] # C  [atio6axx.dll+0x1b2c3d]",
+        undefined,
+        -1073741819,
+      )?.ruleId,
+    ).toBe("gpu_driver_crash");
+  });
+
+  it("asks for more memory when a mod failed because the heap ran out", () => {
+    expect(
+      matchCrashRules(
+        [
+          "net.minecraftforge.fml.common.LoaderExceptionModCrash: Caught exception from Astral Sorcery (astralsorcery)",
+          "Caused by: java.lang.OutOfMemoryError: Java heap space",
+        ].join("\n"),
+      )?.ruleId,
+    ).toBe("out_of_memory");
   });
 });

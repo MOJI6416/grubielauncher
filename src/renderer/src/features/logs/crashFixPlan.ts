@@ -34,6 +34,8 @@ const DISABLE_RULES = new Set([
   "mod_resolution",
   "ticking_player_mod",
   "mod_newer_java",
+  "mod_failed_to_load",
+  "incompatible_mod_file",
 ]);
 
 export const VULKAN_RULE_ID = "vulkan_startup";

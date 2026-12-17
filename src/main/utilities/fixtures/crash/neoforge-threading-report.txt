@@ -1,0 +1,118 @@
+---- Minecraft Crash Report ----
+// You're mean.
+
+Time: 2024-12-30 01:03:56
+Description: Accessing LegacyRandomSource from multiple threads
+
+java.lang.IllegalStateException: Accessing LegacyRandomSource from multiple threads
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.ThreadingDetector.makeThreadingException(ThreadingDetector.java:84) ~[client-1.21.1-20240808.144430-srg.jar%23578!/:?] {re:mixin,re:classloading,pl:mixin:APP:cupboard.mixins.json:ThreadingDetectorMixin from mod cupboard,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.levelgen.LegacyRandomSource.next(LegacyRandomSource.java:49) ~[client-1.21.1-20240808.144430-srg.jar%23578!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.levelgen.BitRandomSource.nextLong(BitRandomSource.java:43) ~[client-1.21.1-20240808.144430-srg.jar%23578!/:?] {re:classloading,re:mixin}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.resources.model.WeightedBakedModel.getRenderTypes(WeightedBakedModel.java:1070) ~[client-1.21.1-20240808.144430-srg.jar%23578!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:fusion.mixins.json:WeightedBakedModelMixin from mod fusion,pl:mixin:APP:sodium-neoforge.mixins.json:features.model.WeightedBakedModelMixin from mod sodium,pl:mixin:APP:fabric-renderer-api-v1.mixins.json:client.WeightedBakedModelMixin from mod fabric_renderer_api_v1,pl:mixin:APP:framedblocks.mixin.json:client.AccessorWeightedBakedModel from mod framedblocks,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/mekanism@10.7.8/mekanism.common.block.transmitter.BlockTransmitter.handler$dig000$mekanismcovers$wrapOcclusion(BlockTransmitter.java:1037) ~[Mekanism-1.21.1-10.7.8.70.jar%23800!/:10.7.8] {re:mixin,re:classloading,pl:mixin:A}
+	at TRANSFORMER/mekanism@10.7.8/mekanism.common.block.transmitter.BlockTransmitter.getOcclusionShape(BlockTransmitter.java:103) ~[Mekanism-1.21.1-10.7.8.70.jar%23800!/:10.7.8] {re:mixin,re:classloading,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getOcclusionShape(MixinBlockStateBase.java:532) ~[client-1.21.1-20240808.144430-srg.jar%23578!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:bugfix.chunk_deadlock.BlockStateBaseMixin from mod modernfix,pl:mixin:APP:mixins.iris.json:MixinBlockStateBehavior from mod iris,pl:mixin:APP:modernfix-common.mixins.json:perf.reduce_blockstate_cache_rebuilds.BlockStateBaseMixin from mod modernfix,pl:mixin:APP:supplementaries-common.mixins.json:BlockBehaviourPlanterMixin from mod supplementaries,pl:mixin:APP:xycraft_core.mixins.json:BlockBehaviourEventMixin from mod xycraft_core,pl:mixin:APP:ferritecore.blockstatecache.mixin.json:BlockStateBaseMixin from mod ferritecore,pl:mixin:APP:framedblocks.mixin.json:MixinBlockStateBase from mod framedblocks,pl:mixin:APP:mekanismcovers.mixins.json:BlockStateBaseMixin from mod mekanismcovers,pl:mixin:APP:immersiveengineering.mixins.json:coremods.AbstractBlockStateMixin from mod immersiveengineering,pl:mixin:APP:mixins.integrateddynamics.json:MixinBlockStateBase from mod integrateddynamics,pl:mixin:APP:ars_nouveau.mixins.json:redstone.RedstoneLevelMixin from mod ars_nouveau,pl:mixin:APP:kubejs.mixins.json:BlockStateBaseMixin from mod kubejs,pl:mixin:APP:modern_industrialization.mixins.json:BlockStateBaseMixin from mod modern_industrialization,pl:mixin:APP:expandability-common.mixins.json:fluidcollision.BlockStateBaseMixin from mod expandability,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getFaceOcclusionShape(MixinBlockStateBase.java:528) ~[client-1.21.1-20240808.144430-srg.jar%23578!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:bugfix.chunk_deadlock.BlockStateBaseMixin from mod modernfix,pl:mixin:APP:mixins.iris.json:MixinBlockStateBehavior from mod iris,pl:mixin:APP:modernfix-common.mixins.json:perf.reduce_blockstate_cache_rebuilds.BlockStateBaseMixin from mod modernfix,pl:mixin:APP:supplementaries-common.mixins.json:BlockBehaviourPlanterMixin from mod supplementaries,pl:mixin:APP:xycraft_core.mixins.json:BlockBehaviourEventMixin from mod xycraft_core,pl:mixin:APP:ferritecore.blockstatecache.mixin.json:BlockStateBaseMixin from mod ferritecore,pl:mixin:APP:framedblocks.mixin.json:MixinBlockStateBase from mod framedblocks,pl:mixin:APP:mekanismcovers.mixins.json:BlockStateBaseMixin from mod mekanismcovers,pl:mixin:APP:immersiveengineering.mixins.json:coremods.AbstractBlockStateMixin from mod immersiveengineering,pl:mixin:APP:mixins.integrateddynamics.json:MixinBlockStateBase from mod integrateddynamics,pl:mixin:APP:ars_nouveau.mixins.json:redstone.RedstoneLevelMixin from mod ars_nouveau,pl:mixin:APP:kubejs.mixins.json:BlockStateBaseMixin from mod kubejs,pl:mixin:APP:modern_industrialization.mixins.json:BlockStateBaseMixin from mod modern_industrialization,pl:mixin:APP:expandability-common.mixins.json:fluidcollision.BlockStateBaseMixin from mod expandability,pl:mixin:A}
+	at TRANSFORMER/sodium@0.6.5+mc1.21.1/net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockOcclusionCache.shouldDrawSide(BlockOcclusionCache.java:60) ~[sodium-neoforge-0.6.5+mc1.21.1.jar%23912!/:?] {re:classloading}
+	at TRANSFORMER/sodium@0.6.5+mc1.21.1/net.caffeinemc.mods.sodium.client.render.frapi.render.AbstractBlockRenderContext.isFaceCulled(AbstractBlockRenderContext.java:145) ~[sodium-neoforge-0.6.5+mc1.21.1.jar%23912!/:?] {re:mixin,re:classloading,pl:mixin:APP:sodium-neoforge.mixins.json:platform.neoforge.AbstractBlockRenderContextMixin from mod sodium,pl:mixin:A}
+	at TRANSFORMER/sodium@0.6.5+mc1.21.1/net.caffeinemc.mods.sodium.client.render.frapi.render.AbstractBlockRenderContext.bufferDefaultModel(AbstractBlockRenderContext.java:234) ~[sodium-neoforge-0.6.5+mc1.21.1.jar%23912!/:?] {re:mixin,re:classloading,pl:mixin:APP:sodium-neoforge.mixins.json:platform.neoforge.AbstractBlockRenderContextMixin from mod sodium,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.resources.model.BakedModel.emitBlockQuads(BakedModel.java:521) ~[client-1.21.1-20240808.144430-srg.jar%23578!/:?] {re:mixin,pl:runtimedistcleaner:A,re:classloading,pl:mixin:APP:sodium-common.mixins.json:features.render.frapi.BakedModelMixin from mod sodium,pl:mixin:APP:fabric-renderer-api-v1.mixins.json:client.BakedModelMixin from mod fabric_renderer_api_v1,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/sodium@0.6.5+mc1.21.1/net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer.renderModel(BlockRenderer.java:105) ~[sodium-neoforge-0.6.5+mc1.21.1.jar%23912!/:?] {re:mixin,re:classloading,pl:mixin:APP:mixins.iris.compat.sodium.json:MixinBlockRenderer from mod iris,pl:mixin:A}
+	at TRANSFORMER/sodium@0.6.5+mc1.21.1/net.caffeinemc.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderMeshingTask.execute(ChunkBuilderMeshingTask.java:112) ~[sodium-neoforge-0.6.5+mc1.21.1.jar%23912!/:?] {re:mixin,re:computing_frames,re:classloading,pl:mixin:APP:mixins.iris.compat.sodium.json:MixinChunkMeshBuildTask from mod iris,pl:mixin:A}
+	at TRANSFORMER/sodium@0.6.5+mc1.21.1/net.caffeinemc.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderMeshingTask.execute(ChunkBuilderMeshingTask.java:50) ~[sodium-neoforge-0.6.5+mc1.21.1.jar%23912!/:?] {re:mixin,re:computing_frames,re:classloading,pl:mixin:APP:mixins.iris.compat.sodium.json:MixinChunkMeshBuildTask from mod iris,pl:mixin:A}
+	at TRANSFORMER/sodium@0.6.5+mc1.21.1/net.caffeinemc.mods.sodium.client.render.chunk.compile.executor.ChunkJobTyped.execute(ChunkJobTyped.java:45) ~[sodium-neoforge-0.6.5+mc1.21.1.jar%23912!/:?] {re:classloading}
+	at TRANSFORMER/sodium@0.6.5+mc1.21.1/net.caffeinemc.mods.sodium.client.render.chunk.compile.executor.ChunkBuilder$WorkerRunnable.run(ChunkBuilder.java:213) ~[sodium-neoforge-0.6.5+mc1.21.1.jar%23912!/:?] {re:classloading}
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[?:?] {re:mixin}
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Render thread
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.ThreadingDetector.makeThreadingException(ThreadingDetector.java:84) ~[client-1.21.1-20240808.144430-srg.jar%23578!/:?] {re:mixin,re:classloading,pl:mixin:APP:cupboard.mixins.json:ThreadingDetectorMixin from mod cupboard,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.levelgen.LegacyRandomSource.next(LegacyRandomSource.java:49) ~[client-1.21.1-20240808.144430-srg.jar%23578!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.levelgen.BitRandomSource.nextLong(BitRandomSource.java:43) ~[client-1.21.1-20240808.144430-srg.jar%23578!/:?] {re:classloading,re:mixin}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.resources.model.WeightedBakedModel.getRenderTypes(WeightedBakedModel.java:1070) ~[client-1.21.1-20240808.144430-srg.jar%23578!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:fusion.mixins.json:WeightedBakedModelMixin from mod fusion,pl:mixin:APP:sodium-neoforge.mixins.json:features.model.WeightedBakedModelMixin from mod sodium,pl:mixin:APP:fabric-renderer-api-v1.mixins.json:client.WeightedBakedModelMixin from mod fabric_renderer_api_v1,pl:mixin:APP:framedblocks.mixin.json:client.AccessorWeightedBakedModel from mod framedblocks,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/mekanism@10.7.8/mekanism.common.block.transmitter.BlockTransmitter.handler$dig000$mekanismcovers$wrapOcclusion(BlockTransmitter.java:1037) ~[Mekanism-1.21.1-10.7.8.70.jar%23800!/:10.7.8] {re:mixin,re:classloading,pl:mixin:A}
+	at TRANSFORMER/mekanism@10.7.8/mekanism.common.block.transmitter.BlockTransmitter.getOcclusionShape(BlockTransmitter.java:103) ~[Mekanism-1.21.1-10.7.8.70.jar%23800!/:10.7.8] {re:mixin,re:classloading,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getOcclusionShape(MixinBlockStateBase.java:532) ~[client-1.21.1-20240808.144430-srg.jar%23578!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:bugfix.chunk_deadlock.BlockStateBaseMixin from mod modernfix,pl:mixin:APP:mixins.iris.json:MixinBlockStateBehavior from mod iris,pl:mixin:APP:modernfix-common.mixins.json:perf.reduce_blockstate_cache_rebuilds.BlockStateBaseMixin from mod modernfix,pl:mixin:APP:supplementaries-common.mixins.json:BlockBehaviourPlanterMixin from mod supplementaries,pl:mixin:APP:xycraft_core.mixins.json:BlockBehaviourEventMixin from mod xycraft_core,pl:mixin:APP:ferritecore.blockstatecache.mixin.json:BlockStateBaseMixin from mod ferritecore,pl:mixin:APP:framedblocks.mixin.json:MixinBlockStateBase from mod framedblocks,pl:mixin:APP:mekanismcovers.mixins.json:BlockStateBaseMixin from mod mekanismcovers,pl:mixin:APP:immersiveengineering.mixins.json:coremods.AbstractBlockStateMixin from mod immersiveengineering,pl:mixin:APP:mixins.integrateddynamics.json:MixinBlockStateBase from mod integrateddynamics,pl:mixin:APP:ars_nouveau.mixins.json:redstone.RedstoneLevelMixin from mod ars_nouveau,pl:mixin:APP:kubejs.mixins.json:BlockStateBaseMixin from mod kubejs,pl:mixin:APP:modern_industrialization.mixins.json:BlockStateBaseMixin from mod modern_industrialization,pl:mixin:APP:expandability-common.mixins.json:fluidcollision.BlockStateBaseMixin from mod expandability,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getFaceOcclusionShape(MixinBlockStateBase.java:528) ~[client-1.21.1-20240808.144430-srg.jar%23578!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:bugfix.chunk_deadlock.BlockStateBaseMixin from mod modernfix,pl:mixin:APP:mixins.iris.json:MixinBlockStateBehavior from mod iris,pl:mixin:APP:modernfix-common.mixins.json:perf.reduce_blockstate_cache_rebuilds.BlockStateBaseMixin from mod modernfix,pl:mixin:APP:supplementaries-common.mixins.json:BlockBehaviourPlanterMixin from mod supplementaries,pl:mixin:APP:xycraft_core.mixins.json:BlockBehaviourEventMixin from mod xycraft_core,pl:mixin:APP:ferritecore.blockstatecache.mixin.json:BlockStateBaseMixin from mod ferritecore,pl:mixin:APP:framedblocks.mixin.json:MixinBlockStateBase from mod framedblocks,pl:mixin:APP:mekanismcovers.mixins.json:BlockStateBaseMixin from mod mekanismcovers,pl:mixin:APP:immersiveengineering.mixins.json:coremods.AbstractBlockStateMixin from mod immersiveengineering,pl:mixin:APP:mixins.integrateddynamics.json:MixinBlockStateBase from mod integrateddynamics,pl:mixin:APP:ars_nouveau.mixins.json:redstone.RedstoneLevelMixin from mod ars_nouveau,pl:mixin:APP:kubejs.mixins.json:BlockStateBaseMixin from mod kubejs,pl:mixin:APP:modern_industrialization.mixins.json:BlockStateBaseMixin from mod modern_industrialization,pl:mixin:APP:expandability-common.mixins.json:fluidcollision.BlockStateBaseMixin from mod expandability,pl:mixin:A}
+	at TRANSFORMER/sodium@0.6.5+mc1.21.1/net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockOcclusionCache.shouldDrawSide(BlockOcclusionCache.java:60) ~[sodium-neoforge-0.6.5+mc1.21.1.jar%23912!/:?] {re:classloading}
+	at TRANSFORMER/sodium@0.6.5+mc1.21.1/net.caffeinemc.mods.sodium.client.render.frapi.render.AbstractBlockRenderContext.isFaceCulled(AbstractBlockRenderContext.java:145) ~[sodium-neoforge-0.6.5+mc1.21.1.jar%23912!/:?] {re:mixin,re:classloading,pl:mixin:APP:sodium-neoforge.mixins.json:platform.neoforge.AbstractBlockRenderContextMixin from mod sodium,pl:mixin:A}
+	at TRANSFORMER/sodium@0.6.5+mc1.21.1/net.caffeinemc.mods.sodium.client.render.frapi.render.AbstractBlockRenderContext.bufferDefaultModel(AbstractBlockRenderContext.java:234) ~[sodium-neoforge-0.6.5+mc1.21.1.jar%23912!/:?] {re:mixin,re:classloading,pl:mixin:APP:sodium-neoforge.mixins.json:platform.neoforge.AbstractBlockRenderContextMixin from mod sodium,pl:mixin:A}
+-- Thread dumps --
+Details:
+	Thread dumps: ForkJoinPool.commonPool-worker-17: 
+	at java.base/jdk.internal.misc.Unsafe.park(Native Method)
+	at java.base/java.util.concurrent.locks.LockSupport.park(LockSupport.java:371)
+	at java.base/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:1893)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1809)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+Thread-15: 
+	at java.base/sun.nio.ch.Net.accept(Native Method)
+	at java.base/sun.nio.ch.NioSocketImpl.accept(NioSocketImpl.java:748)
+	at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:698)
+	at java.base/java.net.ServerSocket.platformImplAccept(ServerSocket.java:663)
+	at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:639)
+	at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:585)
+	at java.base/java.net.ServerSocket.accept(ServerSocket.java:543)
+	at LAYER PLUGIN/tiny.java.server.build._6@1.0.0-build.6/dev.latvian.apps.tinyserver.HTTPServer.run(HTTPServer.java:142)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Netty Server IO #0: 
+	at java.base/sun.nio.ch.WEPoll.wait(Native Method)
+	at java.base/sun.nio.ch.WEPollSelectorImpl.doSelect(WEPollSelectorImpl.java:114)
+	at java.base/sun.nio.ch.SelectorImpl.lockAndDoSelect(SelectorImpl.java:130)
+	at java.base/sun.nio.ch.SelectorImpl.select(SelectorImpl.java:147)
+	at MC-BOOTSTRAP/io.netty.transport@4.1.97.Final/io.netty.channel.nio.SelectedSelectionKeySetSelector.select(SelectedSelectionKeySetSelector.java:68)
+	at MC-BOOTSTRAP/io.netty.transport@4.1.97.Final/io.netty.channel.nio.NioEventLoop.select(NioEventLoop.java:879)
+	at MC-BOOTSTRAP/io.netty.transport@4.1.97.Final/io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:526)
+	at MC-BOOTSTRAP/io.netty.common@4.1.97.Final/io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:997)
+	at MC-BOOTSTRAP/io.netty.common@4.1.97.Final/io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Worker-ResourceReload-5: 
+	at java.base/jdk.internal.misc.Unsafe.park(Native Method)
+	at java.base/java.util.concurrent.locks.LockSupport.park(LockSupport.java:371)
+	at java.base/java.util.concurrent.ForkJoinPool.awaitWork(ForkJoinPool.java:1893)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1809)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+spark-worker-pool-1-thread-1: 
+	at java.base/jdk.internal.misc.Unsafe.park(Native Method)
+	at java.base/java.util.concurrent.locks.LockSupport.park(LockSupport.java:371)
+	at java.base/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:519)
+	at java.base/java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3780)
+-- Affected level --
+Details:
+	All players: 1 total; [LocalPlayer['PmanAce'/1271, l='ClientLevel', x=639.27, y=67.94, z=-673.85]]
+	Chunk stats: 1521, 1021
+	Level dimension: minecraft:overworld
+	Level spawn location: World: (0,69,0), Section: (at 0,5,0 in 0,4,0; chunk contains blocks 0,-64,0 to 15,319,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,319,511)
+	Level time: 9907261 game time, 12391276 day time
+	Server brand: neoforge
+	Server type: Integrated singleplayer server
+	Tracked entity count: 128
+-- System Details --
+Details:
+	Minecraft Version: 1.21.1
+	Minecraft Version ID: 1.21.1
+	Java Version: 21.0.3, Microsoft
+	Identifier: AuthenticAMD Family 23 Model 1 Stepping 1
+	Microarchitecture: Zen
+	Frequency (GHz): 3.60
+	Mod List: 
+		accelerated-decay-neoforge-21.0.0.jar             |Accelerated Decay             |accelerateddecay              |21.0.0              |Manifest: NOSIGNATURE
+		actuallyadditions-1.3.12+mc1.21.1.jar             |Actually Additions            |actuallyadditions             |1.3.12              |Manifest: NOSIGNATURE
+		additional_lights-neoforge-1.21-2.1.9.jar         |Additional Lights             |additional_lights             |2.1.9               |Manifest: NOSIGNATURE
+		curios-neoforge-9.1.4+1.21.0.jar                  |Adorned API                   |curios                        |9.1.4+1.21.0        |Manifest: NOSIGNATURE
+		advanced_ae-1.1.16-1.21.1.jar                     |Advanced AE                   |advanced_ae                   |1.1.16-1.21.1       |Manifest: NOSIGNATURE
+		ae2importexportcard-1.21-1.4.0.jar                |AE2 Import Export Card        |ae2importexportcard           |1.21-1.4.0          |Manifest: NOSIGNATURE
+		ae2jeiintegration-1.2.0.jar                       |AE2 JEI Integration           |ae2jeiintegration             |1.2.0               |Manifest: NOSIGNATURE
+		ae2ct-1.21.1-1.0.5.jar                            |AE2:Crafting Tree             |ae2ct                         |1.21.1-1.0.5        |Manifest: NOSIGNATURE
+		AE2NetworkAnalyzer-1.21-2.0.1-neoforge.jar        |AE2NetworkAnalyzer            |ae2netanalyser                |1.21-2.0.1-neoforge |Manifest: NOSIGNATURE
+		ae2wtlib-19.1.7.jar                               |AE2WTLib                      |ae2wtlib                      |19.1.7              |Manifest: NOSIGNATURE
+		de.mari_023.ae2wtlib_api-19.1.7.jar               |AE2WTLib API                  |ae2wtlib_api                  |19.1.7              |Manifest: NOSIGNATURE
+		aeinfinitybooster-neoforge-1.21-1.0.1.38.jar      |AEInfinityBooster             |aeinfinitybooster             |1.21-1.0.1.38       |Manifest: NOSIGNATURE
+	Crash Report UUID: 00000000-0000-0000-0000-000000000000
+	FML: 4.0.34
+	NeoForge: 21.1.91

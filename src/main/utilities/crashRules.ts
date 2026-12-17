@@ -20,6 +20,47 @@ export const FABRIC_API_MISSING_RULE_ID = "fabric_api_missing";
 export const TICKING_PLAYER_MOD_RULE_ID = "ticking_player_mod";
 export const MOD_NEWER_JAVA_RULE_ID = "mod_newer_java";
 
+export const JVM_HEAP_RESERVE_RULE_ID = "jvm_heap_reserve";
+export const NATIVE_MEMORY_RULE_ID = "native_memory_exhausted";
+export const GPU_DRIVER_CRASH_RULE_ID = "gpu_driver_crash";
+export const INCOMPATIBLE_MOD_FILE_RULE_ID = "incompatible_mod_file";
+export const MOD_FAILED_TO_LOAD_RULE_ID = "mod_failed_to_load";
+
+// "File mods\x.jar is a Fabric mod", "Invalid mod file found …/x.jar",
+// "Mod candidate x.jar contains a corrupt … toml".
+const INCOMPATIBLE_MOD_FILE_CULPRIT =
+  "(?:File (?:mods[\\\\/])?|Invalid mod file found \\S*?[\\\\/]|Mod candidate )([^\\s\\\\/:]+\\.jar)";
+
+const INCOMPATIBLE_MOD_FILE_MESSAGES: CrashRuleMessages = {
+  en: "A file in the mods folder is not a mod for this loader or Minecraft version (for example a Fabric mod in a Forge instance), or it is broken. Remove it, or install the version made for your loader and Minecraft version in the mod manager.",
+  ru: "Файл в папке mods — не мод для этого загрузчика или версии игры (например, мод Fabric в сборке Forge) либо он повреждён. Удалите его или поставьте в мод-менеджере версию для вашего загрузчика и версии Minecraft.",
+  uk: "Файл у теці mods — не мод для цього завантажувача або версії гри (наприклад, мод Fabric у збірці Forge) або він пошкоджений. Видаліть його або встановіть у мод-менеджері версію для вашого завантажувача й версії Minecraft.",
+  de: "Eine Datei im Mods-Ordner ist kein Mod für diesen Loader oder diese Minecraft-Version (zum Beispiel ein Fabric-Mod in einer Forge-Instanz) oder sie ist beschädigt. Entfernen Sie sie oder installieren Sie im Mod-Manager die Version für Ihren Loader und Ihre Minecraft-Version.",
+  es: "Un archivo de la carpeta de mods no es un mod para este cargador o versión de Minecraft (por ejemplo, un mod de Fabric en una instancia de Forge) o está dañado. Elimínelo o instale en el gestor de mods la versión para su cargador y versión de Minecraft.",
+  fr: "Un fichier du dossier des mods n’est pas un mod pour ce loader ou cette version de Minecraft (par exemple un mod Fabric dans une instance Forge), ou il est endommagé. Supprimez-le, ou installez dans le gestionnaire de mods la version prévue pour votre loader et votre version de Minecraft.",
+  pl: "Plik w folderze mods nie jest modem dla tego loadera lub tej wersji Minecrafta (na przykład mod Fabric w instancji Forge) albo jest uszkodzony. Usuń go albo zainstaluj w menedżerze modów wersję dla swojego loadera i wersji Minecrafta.",
+  pt: "Um arquivo na pasta de mods não é um mod para este loader ou versão do Minecraft (por exemplo, um mod Fabric numa instância Forge) ou está danificado. Remova-o ou instale no gerenciador de mods a versão para o seu loader e versão do Minecraft.",
+  tr: "Mods klasöründeki bir dosya bu yükleyici veya Minecraft sürümü için bir mod değil (örneğin Forge kurulumunda bir Fabric modu) ya da bozuk. Dosyayı kaldırın veya mod yöneticisinden yükleyicinize ve Minecraft sürümünüze uygun sürümü kurun.",
+};
+
+// The mod id the loader names: "-- Mod loading issue for: create --",
+// "Create (create) has failed to load correctly", "provided by 'modmenu'",
+// "ModID: wotw,", "Caught exception from Better PvP (xaerobetterpvp)".
+const MOD_FAILED_TO_LOAD_CULPRIT =
+  "(?:Mod loading issue for: |provided by '|ModID: |\\()([a-z][a-z0-9_.-]*)(?= --|'|,|\\) (?:has |encountered |не |містить |konnte |hat |n.a |a des |no se |tiene |зіткн)|\\)\\s*$)";
+
+const MOD_FAILED_TO_LOAD_MESSAGES: CrashRuleMessages = {
+  en: "A mod crashed while the game was loading. Usually it does not match the versions of other mods or of the loader. Update the mod named below (and the library mods it uses), or turn it off.",
+  ru: "Мод упал при загрузке игры. Обычно он не подходит к версиям других модов или загрузчика. Обновите указанный ниже мод (и библиотеки, которые он использует) или отключите его.",
+  uk: "Мод впав під час завантаження гри. Зазвичай він не підходить до версій інших модів або завантажувача. Оновіть указаний нижче мод (і бібліотеки, які він використовує) або вимкніть його.",
+  de: "Ein Mod ist beim Laden des Spiels abgestürzt. Meist passt er nicht zu den Versionen anderer Mods oder des Loaders. Aktualisieren Sie den unten genannten Mod (und die Bibliotheks-Mods, die er nutzt) oder deaktivieren Sie ihn.",
+  es: "Un mod falló mientras se cargaba el juego. Normalmente no coincide con las versiones de otros mods o del cargador. Actualice el mod indicado abajo (y los mods de bibliotecas que usa) o desactívelo.",
+  fr: "Un mod a planté pendant le chargement du jeu. En général, il ne correspond pas aux versions des autres mods ou du loader. Mettez à jour le mod indiqué ci-dessous (et les mods de bibliothèque qu’il utilise), ou désactivez-le.",
+  pl: "Mod uległ awarii podczas ładowania gry. Zwykle nie pasuje do wersji innych modów lub loadera. Zaktualizuj mod wskazany poniżej (i mody-biblioteki, z których korzysta) albo go wyłącz.",
+  pt: "Um mod travou enquanto o jogo carregava. Normalmente ele não combina com as versões de outros mods ou do loader. Atualize o mod indicado abaixo (e os mods de biblioteca que ele usa) ou desative-o.",
+  tr: "Bir mod oyun yüklenirken çöktü. Genellikle diğer modların veya yükleyicinin sürümleriyle uyuşmaz. Aşağıda belirtilen modu (ve kullandığı kütüphane modlarını) güncelleyin ya da devre dışı bırakın.",
+};
+
 export const VULKAN_STARTUP_RULE_ID = "vulkan_startup";
 
 export const VULKAN_STARTUP_MESSAGES: CrashRuleMessages = {
@@ -39,7 +80,11 @@ const VULKAN_IN_USE =
 const BACKEND_REPORTED = /Using graphics backend\s|Graphics backend forced to\s/i;
 const STARTED_CLEANLY_FALSE = /^startedCleanly:false\s*$/m;
 const PREFERS_VULKAN = /^preferredGraphicsBackend:"?vulkan"?\s*$/m;
-const OUTRANKED_BY_VULKAN_STARTUP = new Set(["native_crash", "gl_error"]);
+const OUTRANKED_BY_VULKAN_STARTUP = new Set([
+  "native_crash",
+  "gl_error",
+  GPU_DRIVER_CRASH_RULE_ID,
+]);
 
 export function isVulkanStartupCrash(input: {
   optionsText: string | null;
@@ -65,7 +110,10 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
   {
     id: "out_of_memory",
     priority: 74,
-    pattern: "java\\.lang\\.OutOfMemoryError",
+    // A huge array, a buffer resize overflow, the thread stack and metaspace
+    // also throw OutOfMemoryError, and a larger heap fixes none of them.
+    pattern:
+      "java\\.lang\\.OutOfMemoryError(?!: (?:Requested array size|Failed to resize buffer|Out of stack space|Metaspace|unable to create))",
     messages: {
       en: "The game ran out of memory. Increase the memory limit in the launcher settings.",
       ru: "Игре не хватило оперативной памяти. Увеличьте лимит памяти в настройках лаунчера.",
@@ -80,9 +128,9 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
   },
   {
     id: UNSUPPORTED_JAVA_RULE_ID,
-    priority: 80,
+    priority: 86,
     pattern:
-      "UnsupportedClassVersionError|requires the use of Java|class file version",
+      "UnsupportedClassVersionError|requires the use of Java|more recent version of the Java Runtime|Unsupported major\\.minor version|Current Java is \\d+ but we require|cannot be cast to (?:class )?java\\.net\\.URLClassLoader|Unsafe\\.defineAnonymousClass|NoSuchFieldException: ucp|cannot access class sun\\.security\\.util|compatibility level JAVA_\\d+ could not be set|(?:main class|Hauptklasse) @\\S*args\\.txt|requires version \\d+ [^\\n]{0,80}?\\(java\\), but",
     messages: {
       en: "This Minecraft version needs a different Java. Run “Check integrity” — the launcher will install the right one.",
       ru: "Этой версии игры нужна другая Java. Запустите «Проверку целостности» — лаунчер установит нужную.",
@@ -99,7 +147,7 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
     id: "optifine_conflict",
     priority: 95,
     allPatterns: [
-      "OptiFine",
+      "OptiFineTransformationService|\\[OptiFine\\]|xf:OptiFine|OptiFine_\\d|Service failed to load OptiFine|net\\.optifine\\.",
       "MixinApplyError|InvalidMixinException|Mixin apply for mod|Mixin transformation of",
     ],
     flags: "",
@@ -137,7 +185,7 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
     id: "fabric_missing_dep",
     priority: 86,
     pattern:
-      "which is missing|Unmet dependency listing|requires (any )?version .* of (mod )?[\\w-]+",
+      "requires (?:any |version )[^\\n]{0,200}?, which is missing|depends on mod \\{[^\\n]{0,120}?\\}, which is missing|Could not find required mod: [\\w.-]+ requires \\{(?!minecraft @)|Module [\\w.-]+ not found, required by|Could not find adapter '",
     culpritPattern: "Mod '([^']+)'",
     messages: {
       en: "A mod needs another mod that isn’t installed (missing dependency). Open the mod manager and install the required dependency, or remove the mod that needs it.",
@@ -154,8 +202,9 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
   {
     id: "forge_missing_dep",
     priority: 88,
-    pattern: "Missing or unsupported mandatory dependencies",
-    culpritPattern: "Mod ID: '?([\\w-]+)'?",
+    pattern:
+      "Missing (?:or unsupported )?mandatory dependencies|MissingModsException|requires mods \\[[^\\]\\n]{0,200}\\] to be available|needs language provider|does not wish to run in Minecraft version",
+    culpritPattern: "(?:Mod ID: '?|MissingModsException: Mod )([\\w-]+)",
     messages: {
       en: "A mod is missing a required dependency or needs a different version of one. Open the mod manager and install/update the dependency for the affected mod.",
       ru: "Моду не хватает обязательной зависимости или нужна другая её версия. Откройте мод-менеджер и установите/обновите зависимость для затронутого мода.",
@@ -171,9 +220,13 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
   {
     id: NEOFORGE_DEP_VERSION_RULE_ID,
     priority: 89,
+    // FML prints this in the player's language and wraps the ids in colour
+    // codes: "Failure message: Мод §ecreate§r требует §6flywheel§r".
     pattern:
-      "(?:Failure message|Error during pre-loading phase): Mod [\\w.-]+ requires ",
-    culpritPattern: "Mod (\\S+) requires",
+      "(?:Failure message: |Error during pre-loading phase: |\\]: |^\\s*)(?:El |Le )?(?:Mod|Мод|mod) [§\\w.-]+ (?:requires|требует|вимагає|benötigt|requiere|requiert|only supports|поддерживает только|підтримує тільки|unterstützt nur|solo es compatible con|ne prend en charge que) ",
+    flags: "im",
+    culpritPattern:
+      "(?:Mod|Мод|mod) (?:§[0-9a-or])?([\\w.-]+?)(?:§r)? (?:requires|требует|вимагає|benötigt|requiere|requiert|only supports|поддерживает только|підтримує тільки|unterstützt nur|solo es compatible con|ne prend en charge que) ",
     messages: {
       en: "A mod needs a different version of a dependency, or the dependency is missing. Install the version it asks for, or remove one of the conflicting mods in the mod manager.",
       ru: "Моду нужна другая версия зависимости или её нет в сборке. Поставьте нужную версию зависимости или удалите один из конфликтующих модов в мод-менеджере.",
@@ -190,8 +243,8 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
     id: "mixin_error",
     priority: 35,
     pattern:
-      "MixinApplyError|InvalidMixinException|Mixin apply for mod [\\w-]+ failed|Mixin transformation of",
-    culpritPattern: "(?:Mixin apply for mod|from mod) ([\\w-]+)",
+      "MixinApplyError|Caused by: [\\w.$]*InvalidMixinException|(?:FATAL|ERROR)\\][^\\n]{0,40}?Mixin apply for mod [\\w-]+ failed|Mixin transformation of [\\w.$/]+ failed|Critical injection failure|MixinTransformerError|Mixin apply failed [\\w.-]+\\.json|Error parsing or using Mixin config",
+    culpritPattern: "(?:Mixin apply for mod|from mod|for mod) ([\\w-]+)",
     messages: {
       en: "A mod is incompatible with this game version or with another mod. Update or disable it.",
       ru: "Мод несовместим с этой версией игры или с другим модом. Обновите или отключите его.",
@@ -207,7 +260,8 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
   {
     id: "mod_resolution",
     priority: 84,
-    pattern: "ModResolutionException|Incompatible mods found",
+    pattern:
+      "ModResolutionException|Incompatible mods found|Mod resolution (?:failed|encountered an incompatible mod set)|is incompatible with [^\\n]{0,80}?mod '|but only the wrong version is present|NEG_HARD_DEP",
     culpritPattern: "Mod '([^']+)'",
     messages: {
       en: "Some installed mods can’t work together (incompatible versions or a conflict). Update the affected mods to matching versions, or remove one of them in the mod manager.",
@@ -225,7 +279,7 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
     id: "ticking_entity",
     priority: 45,
     pattern:
-      "Ticking entity|Ticking block entity|Entity being ticked|Exception ticking world|Exception in server tick loop",
+      "Ticking entity|Ticking block entity|Ticking player|Entity being ticked",
     culpritPattern: "Entity Type: ([\\w:-]+)",
     messages: {
       en: "A corrupted entity or block in the world is crashing the game (“ticking entity”). Usually a mod bug — try updating mods; in singleplayer, restoring a world backup helps.",
@@ -259,7 +313,7 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
     id: "missing_registries",
     priority: 82,
     pattern:
-      "MissingMappingsException|Missing required registries|holder is not present|Unknown registry",
+      "MissingMappingsException|Missing required registries|detected missing registry entries|missing entries in this save|This world was saved with mod (?!minecraft )[\\w.-]+ which appears to be missing",
     messages: {
       en: "The world contains blocks/items from mods that are no longer installed. Re-add the removed mods or use a world backup.",
       ru: "В мире есть блоки/предметы модов, которых больше нет в сборке. Верните удалённые моды или восстановите мир из бэкапа.",
@@ -275,7 +329,8 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
   {
     id: "watchdog",
     priority: 45,
-    pattern: "ServerHangWatchdog|A single server tick (?:took|has taken)",
+    pattern:
+      "ServerHangWatchdog|ServerWatchdog detected|single server tick took [\\d.]+ seconds",
     messages: {
       en: "The game froze on a heavy tick and was killed by the watchdog. Usually an overloaded mod, a chunk with too many entities, or heavy redstone.",
       ru: "Игра зависла на тяжёлом тике и была остановлена watchdog'ом. Обычно виноват перегруженный мод, чанк с кучей сущностей или тяжёлая редстоун-схема.",
@@ -292,7 +347,7 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
     id: "auth_invalid_session",
     priority: 70,
     pattern:
-      "Invalid session|Failed to verify username|Authentication servers are down|Не удалось проверить имя пользователя",
+      "(?<!against Realms server: |with message ')Invalid session|(?<!\\): |lost connection: )Failed to verify username|Authentication servers are down|Не удалось проверить имя пользователя",
     messages: {
       en: "The game session expired. Re-select your account in the launcher (or re-login) and start the game again.",
       ru: "Игровая сессия устарела. Перевыберите аккаунт в лаунчере (или перезайдите в него) и запустите игру снова.",
@@ -349,7 +404,8 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
   {
     id: VULKAN_STARTUP_RULE_ID,
     priority: 67,
-    pattern: "renderpearl\\.backend\\.vulkan\\.|VK_ERROR_[A-Z_]{3,}",
+    pattern:
+      "\\bat \\S{0,60}?renderpearl\\.backend\\.vulkan\\.(?!VulkanBackend\\.loadLibrary|VulkanInstance\\.<init>)|(?<!mvk-warn\\] )VK_ERROR_[A-Z_]{3,}|client API set to GLFW_NO_API|vkCreate\\w+SurfaceKHR failed",
     flags: "",
     messages: VULKAN_STARTUP_MESSAGES,
   },
@@ -357,7 +413,7 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
     id: "gl_error",
     priority: 66,
     pattern:
-      "GLFW error|Failed to create display|does not appear to support OpenGL|Couldn't set pixel format|ail to create window",
+      "Failed to create display|does not appear to support OpenGL|Couldn't set pixel format|ail to create window|Pixel format not accelerated|Failed to create backend OpenGL|Could not make context current|Couldn't find matching (?:GLX visual|EGL config)|Failed to create (?:a GLFW window|(?:the )?OpenGL context)|GLFW error 6554[2-5]: (?!Vulkan)",
     messages: {
       en: "Graphics driver problem. Update your GPU driver and try again.",
       ru: "Проблема с видеодрайвером. Обновите драйвер видеокарты и попробуйте снова.",
@@ -424,7 +480,7 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
     id: "world_corrupt",
     priority: 72,
     pattern:
-      "ChunkIoLoadFailure|Failed to load level|Corrupted chunk|RegionFile .* corrupt",
+      "ChunkIoLoadFailure|Failed to load level(?! data or datapacks)|Corrupted chunk|RegionFile .* corrupt",
     messages: {
       en: "The world save looks corrupted. Restore the world from a backup; mods that touch world generation are the usual cause.",
       ru: "Сохранение мира повреждено. Восстановите мир из бэкапа; обычно виноваты моды, меняющие генерацию мира.",
@@ -439,10 +495,12 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
   },
   {
     id: "corrupted_files",
-    priority: 68,
+    priority: 85,
     pattern:
-      'Invalid or corrupt jarfile|error in opening zip file|Unexpected end of ZLIB input stream|zip END header not found|zip file is empty|Could not find or load main class|^\\s*(?:Caused by: |Exception in thread "[^"\\n]*" )?java\\.lang\\.(?:NoClassDefFoundError|ClassNotFoundException)',
-    flags: "im",
+      'Invalid or corrupt jarfile|error in opening zip file|end of ZLIB input stream|zip END header not found|zip file is empty|failed to read properly|Error analyzing |Could not find or load main class|Hauptklasse \\S+ konnte nicht|загрузить основной класс|launch target fmlclient|Missing minecraft resource|Invalid paths argument|SHA1 digest error|Failed to locate library: lwjgl|find net/minecraft/client/Minecraft\\.class|(?:NoClassDefFoundError|ClassNotFoundException): org[/.]lwjgl[/.]',
+    // A missing class of a mod is a missing dependency or a mod made for
+    // another version, which checking integrity cannot fix; a missing LWJGL
+    // class means the game's own libraries are damaged.
     culpritPattern: "(?:corrupt jarfile|opening zip file)\\s+\\S*?([^\\s/\\\\:]+\\.jar)",
     messages: {
       en: "A game or mod file is damaged and won’t open (corrupted .jar/archive). If a file is named below, delete and re-download that mod; otherwise run “Check integrity” in the version settings to restore game files.",
@@ -454,6 +512,172 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
       pl: "Plik gry lub moda jest uszkodzony i nie daje się otworzyć (uszkodzony .jar lub archiwum). Jeśli poniżej podano plik, usuń ten mod i pobierz go ponownie; w przeciwnym razie uruchom „Sprawdź integralność” w ustawieniach wersji, aby przywrócić pliki gry.",
       pt: "Um arquivo do jogo ou de um mod está danificado e não abre (.jar ou arquivo compactado corrompido). Se um arquivo aparecer abaixo, apague esse mod e baixe-o de novo; caso contrário, execute “Verificar integridade” nas configurações da versão para restaurar os arquivos do jogo.",
       tr: "Bir oyun veya mod dosyası hasarlı ve açılmıyor (bozuk .jar/arşiv). Aşağıda bir dosya adı varsa o modu silip yeniden indirin; yoksa oyun dosyalarını geri yüklemek için sürüm ayarlarında “Bütünlüğü denetle” işlemini çalıştırın.",
+    },
+  },
+  {
+    // F3+C held for ten seconds: the player asked for this crash.
+    id: "manual_debug_crash",
+    priority: 99,
+    pattern: "Manually triggered debug crash",
+    flags: "",
+    messages: {
+      en: "This is not an error: the game was closed on purpose with the debug key combination (F3+C held for 10 seconds). Just start the game again.",
+      ru: "Это не ошибка: игру закрыли намеренно сочетанием отладочных клавиш (F3+C, удержание 10 секунд). Просто запустите игру снова.",
+      uk: "Це не помилка: гру закрили навмисно комбінацією клавіш налагодження (F3+C, утримання 10 секунд). Просто запустіть гру знову.",
+      de: "Das ist kein Fehler: Das Spiel wurde absichtlich mit der Debug-Tastenkombination beendet (F3+C 10 Sekunden lang gedrückt). Starten Sie das Spiel einfach erneut.",
+      es: "No es un error: el juego se cerró a propósito con la combinación de teclas de depuración (F3+C mantenidas 10 segundos). Simplemente vuelva a iniciar el juego.",
+      fr: "Ce n’est pas une erreur : le jeu a été fermé volontairement avec la combinaison de touches de débogage (F3+C maintenues 10 secondes). Relancez simplement le jeu.",
+      pl: "To nie błąd: gra została zamknięta celowo kombinacją klawiszy debugowania (F3+C przytrzymane przez 10 sekund). Po prostu uruchom grę ponownie.",
+      pt: "Isto não é um erro: o jogo foi fechado de propósito com a combinação de teclas de depuração (F3+C seguradas por 10 segundos). Basta iniciar o jogo de novo.",
+      tr: "Bu bir hata değil: oyun hata ayıklama tuş birleşimiyle bilerek kapatıldı (F3+C 10 saniye basılı tutuldu). Oyunu yeniden başlatmanız yeterli.",
+    },
+  },
+  {
+    // The JVM could not set aside the heap, so nothing of the game ran.
+    id: JVM_HEAP_RESERVE_RULE_ID,
+    priority: 98,
+    pattern:
+      "Could not reserve enough space for (?:\\d+KB )?object heap|Invalid (?:maximum|initial) heap size|Initial heap size set to a larger value than the maximum heap size|exceeds the maximum representable size",
+    messages: {
+      en: "Java could not set aside the memory given to the game, so the game did not start. Lower the memory limit in the launcher settings. If you chose Java by hand, set it back to automatic: a 32-bit Java cannot use more than about 1.5 GB.",
+      ru: "Java не смогла выделить игре заданный объём памяти, и игра не запустилась. Уменьшите лимит памяти в настройках лаунчера. Если Java выбрана вручную, верните автоматический выбор: 32-битная Java не может использовать больше примерно 1,5 ГБ.",
+      uk: "Java не змогла виділити грі заданий обсяг пам'яті, і гра не запустилася. Зменште ліміт пам'яті в налаштуваннях лаунчера. Якщо Java вибрано вручну, поверніть автоматичний вибір: 32-бітна Java не може використовувати більше приблизно 1,5 ГБ.",
+      de: "Java konnte den für das Spiel eingestellten Arbeitsspeicher nicht reservieren, daher startete das Spiel nicht. Verringern Sie das Speicherlimit in den Launcher-Einstellungen. Wenn Sie Java manuell gewählt haben, stellen Sie es wieder auf automatisch: Ein 32-Bit-Java kann höchstens etwa 1,5 GB nutzen.",
+      es: "Java no pudo reservar la memoria asignada al juego, así que el juego no se inició. Reduzca el límite de memoria en la configuración del launcher. Si eligió Java a mano, vuelva a ponerlo en automático: un Java de 32 bits no puede usar más de unos 1,5 GB.",
+      fr: "Java n’a pas pu réserver la mémoire attribuée au jeu, qui n’a donc pas démarré. Réduisez la limite de mémoire dans les paramètres du launcher. Si vous avez choisi Java manuellement, remettez-le en automatique : un Java 32 bits ne peut pas utiliser plus d’environ 1,5 Go.",
+      pl: "Java nie mogła zarezerwować pamięci przydzielonej grze, więc gra się nie uruchomiła. Zmniejsz limit pamięci w ustawieniach launchera. Jeśli Java została wybrana ręcznie, przywróć wybór automatyczny: 32-bitowa Java nie może użyć więcej niż około 1,5 GB.",
+      pt: "O Java não conseguiu reservar a memória definida para o jogo, então o jogo não iniciou. Diminua o limite de memória nas configurações do launcher. Se você escolheu o Java manualmente, volte para o automático: um Java de 32 bits não usa mais que cerca de 1,5 GB.",
+      tr: "Java oyuna ayrılan belleği ayıramadı, bu yüzden oyun başlamadı. Başlatıcı ayarlarından bellek sınırını düşürün. Java'yı elle seçtiyseniz otomatik seçime geri dönün: 32 bit Java yaklaşık 1,5 GB'tan fazlasını kullanamaz.",
+    },
+  },
+  {
+    // The computer, not the game's heap, ran out of memory (hs_err header).
+    id: NATIVE_MEMORY_RULE_ID,
+    priority: 92,
+    pattern:
+      "insufficient memory for the Java Runtime Environment|Native memory allocation \\((?:mmap|malloc)\\) failed|OutOfMemoryError: unable to create (?:new )?native thread",
+    messages: {
+      en: "The computer ran out of free memory, so Java could not get more. Close other programs (browser, Discord). If the game’s memory limit is close to all of the computer’s RAM, lower it in the launcher settings. On Windows, make sure the page file is turned on.",
+      ru: "Компьютеру не хватило свободной памяти, и Java не смогла получить больше. Закройте другие программы (браузер, Discord). Если лимит памяти игры почти равен всей памяти компьютера, уменьшите его в настройках лаунчера. В Windows проверьте, что включён файл подкачки.",
+      uk: "Комп'ютеру забракло вільної пам'яті, і Java не змогла отримати більше. Закрийте інші програми (браузер, Discord). Якщо ліміт пам'яті гри майже дорівнює всій пам'яті комп'ютера, зменште його в налаштуваннях лаунчера. У Windows перевірте, що файл підкачки ввімкнено.",
+      de: "Dem Computer ist der freie Arbeitsspeicher ausgegangen, daher konnte Java keinen weiteren bekommen. Schließen Sie andere Programme (Browser, Discord). Liegt das Speicherlimit des Spiels nahe am gesamten Arbeitsspeicher des Computers, verringern Sie es in den Launcher-Einstellungen. Prüfen Sie unter Windows, dass die Auslagerungsdatei aktiviert ist.",
+      es: "El equipo se quedó sin memoria libre y Java no pudo obtener más. Cierre otros programas (navegador, Discord). Si el límite de memoria del juego está cerca de toda la RAM del equipo, redúzcalo en la configuración del launcher. En Windows, compruebe que el archivo de paginación esté activado.",
+      fr: "L’ordinateur n’avait plus de mémoire libre et Java n’a pas pu en obtenir davantage. Fermez les autres programmes (navigateur, Discord). Si la limite de mémoire du jeu est proche de toute la RAM de l’ordinateur, réduisez-la dans les paramètres du launcher. Sous Windows, vérifiez que le fichier d’échange est activé.",
+      pl: "Komputerowi zabrakło wolnej pamięci i Java nie mogła dostać więcej. Zamknij inne programy (przeglądarkę, Discord). Jeśli limit pamięci gry jest bliski całej pamięci RAM komputera, zmniejsz go w ustawieniach launchera. W Windows sprawdź, czy plik stronicowania jest włączony.",
+      pt: "O computador ficou sem memória livre e o Java não conseguiu obter mais. Feche outros programas (navegador, Discord). Se o limite de memória do jogo estiver perto de toda a RAM do computador, diminua-o nas configurações do launcher. No Windows, verifique se o arquivo de paginação está ativado.",
+      tr: "Bilgisayarın boş belleği bitti, bu yüzden Java daha fazla bellek alamadı. Diğer programları (tarayıcı, Discord) kapatın. Oyunun bellek sınırı bilgisayarın toplam RAM'ine yakınsa başlatıcı ayarlarından düşürün. Windows'ta sayfa dosyasının açık olduğundan emin olun.",
+    },
+  },
+  {
+    // A mod's manifest asks LaunchWrapper for the Mixin tweaker, and no
+    // mod in a 1.7.10 or 1.12.2 instance ships it.
+    id: "mixin_bootstrap_missing",
+    priority: 85,
+    pattern:
+      "ClassNotFoundException: org\\.spongepowered\\.asm\\.launch\\.Mixin(?:Tweaker|Bootstrap)",
+    flags: "",
+    messages: {
+      en: "A mod needs the Mixin library, which this Forge instance does not have. Install a Mixin loader mod from the mod manager: UniMixins for 1.7.10 or MixinBooter for 1.12.2.",
+      ru: "Моду нужна библиотека Mixin, которой нет в этой сборке Forge. Установите загрузчик Mixin из мод-менеджера: UniMixins для 1.7.10 или MixinBooter для 1.12.2.",
+      uk: "Моду потрібна бібліотека Mixin, якої немає в цій збірці Forge. Встановіть завантажувач Mixin із мод-менеджера: UniMixins для 1.7.10 або MixinBooter для 1.12.2.",
+      de: "Ein Mod braucht die Mixin-Bibliothek, die dieser Forge-Instanz fehlt. Installieren Sie im Mod-Manager einen Mixin-Loader: UniMixins für 1.7.10 oder MixinBooter für 1.12.2.",
+      es: "Un mod necesita la biblioteca Mixin, que esta instancia de Forge no tiene. Instale un cargador de Mixin desde el gestor de mods: UniMixins para 1.7.10 o MixinBooter para 1.12.2.",
+      fr: "Un mod a besoin de la bibliothèque Mixin, absente de cette instance Forge. Installez un chargeur Mixin depuis le gestionnaire de mods : UniMixins pour 1.7.10 ou MixinBooter pour 1.12.2.",
+      pl: "Mod wymaga biblioteki Mixin, której nie ma w tej instancji Forge. Zainstaluj w menedżerze modów loader Mixin: UniMixins dla 1.7.10 albo MixinBooter dla 1.12.2.",
+      pt: "Um mod precisa da biblioteca Mixin, que esta instância do Forge não tem. Instale um carregador de Mixin pelo gerenciador de mods: UniMixins para 1.7.10 ou MixinBooter para 1.12.2.",
+      tr: "Bir mod, bu Forge kurulumunda olmayan Mixin kütüphanesine ihtiyaç duyuyor. Mod yöneticisinden bir Mixin yükleyici kurun: 1.7.10 için UniMixins, 1.12.2 için MixinBooter.",
+    },
+  },
+  {
+    // The "Problematic frame" of the JVM's fatal error log sits in a
+    // graphics driver: atio6axx (AMD), nvoglv64 (NVIDIA), ig*icd64 (Intel),
+    // a Mesa *_dri.so or a macOS GL driver bundle.
+    id: GPU_DRIVER_CRASH_RULE_ID,
+    priority: 75,
+    pattern:
+      "^(?:\\[[^\\]\\n]{1,40}\\] )?# +C +\\[(?:atio6axx|atioglxx|amdxx(?:32|64)|amdvlk(?:32|64)|nvoglv(?:32|64)|nvwgf2umx|ig\\w{1,12}icd(?:32|64)|igxelp\\w*|ig4dev\\w*|libnvidia-\\w+|libEGL_nvidia|\\w+_dri\\.so|libGLProgrammability|GLEngine|AMDRadeon\\w*|AppleIntel\\w*|libGFXShared)",
+    flags: "im",
+    messages: {
+      en: "The game crashed inside the graphics card driver. Update the GPU driver from the AMD, NVIDIA or Intel website (a clean install helps). If it keeps crashing, turn off shaders and try without graphics mods.",
+      ru: "Игра упала внутри драйвера видеокарты. Обновите драйвер с сайта AMD, NVIDIA или Intel (лучше чистой установкой). Если падения продолжатся, отключите шейдеры и попробуйте без графических модов.",
+      uk: "Гра впала всередині драйвера відеокарти. Оновіть драйвер із сайту AMD, NVIDIA або Intel (краще чистим встановленням). Якщо падіння триватимуть, вимкніть шейдери й спробуйте без графічних модів.",
+      de: "Das Spiel ist im Grafikkartentreiber abgestürzt. Aktualisieren Sie den Treiber von der Website von AMD, NVIDIA oder Intel (am besten als Neuinstallation). Stürzt es weiter ab, schalten Sie Shader aus und testen Sie ohne Grafik-Mods.",
+      es: "El juego se cerró dentro del controlador de la tarjeta gráfica. Actualice el controlador desde la web de AMD, NVIDIA o Intel (mejor con una instalación limpia). Si sigue fallando, desactive los shaders y pruebe sin mods gráficos.",
+      fr: "Le jeu a planté dans le pilote de la carte graphique. Mettez à jour le pilote depuis le site d’AMD, NVIDIA ou Intel (de préférence en installation propre). Si le plantage continue, désactivez les shaders et essayez sans mods graphiques.",
+      pl: "Gra uległa awarii w sterowniku karty graficznej. Zaktualizuj sterownik ze strony AMD, NVIDIA lub Intel (najlepiej czystą instalacją). Jeśli awarie się powtarzają, wyłącz shadery i spróbuj bez modów graficznych.",
+      pt: "O jogo travou dentro do driver da placa de vídeo. Atualize o driver pelo site da AMD, NVIDIA ou Intel (de preferência com instalação limpa). Se continuar travando, desative os shaders e teste sem mods gráficos.",
+      tr: "Oyun ekran kartı sürücüsünün içinde çöktü. Sürücüyü AMD, NVIDIA veya Intel sitesinden güncelleyin (temiz kurulum daha iyi olur). Çökmeler sürerse gölgelendiricileri kapatıp grafik modları olmadan deneyin.",
+    },
+  },
+  {
+    // A file in mods/ the loader refuses outright: made for another loader,
+    // for another Forge, or with broken metadata.
+    id: INCOMPATIBLE_MOD_FILE_RULE_ID,
+    priority: 87,
+    pattern:
+      "(?<!Skipping jar\\. )File \\S[^\\n]{0,200}? is an? (?:Fabric|Quilt|LiteLoader|Bukkit)[ -]mod and cannot be loaded|Found (?:§.)?\\d+ incompatible Fabric mod|Invalid mod file found|not a valid mod file|is for an old version of Minecraft Forge|Extracted mod jars found|contains a corrupt or misconfigured toml|Invalid modId found|Missing License Information in |mods\\.toml missing metadata for modid|Error reading fabric\\.mod\\.json file|Mods share ID with builtin mod|has mods that were not found",
+    culpritPattern: INCOMPATIBLE_MOD_FILE_CULPRIT,
+    messages: INCOMPATIBLE_MOD_FILE_MESSAGES,
+  },
+  {
+    // The same verdict as printed by FML in the player's language.
+    id: INCOMPATIBLE_MOD_FILE_RULE_ID,
+    priority: 87,
+    pattern:
+      "является модом Fabric и не может быть загружен|є Fabric модом і не може бути завантаженим|ist eine Fabric-Mod und kann nicht geladen werden|est un mod Fabric et ne peut pas être chargé|es un mod de Fabric y no se puede cargar",
+    culpritPattern: INCOMPATIBLE_MOD_FILE_CULPRIT,
+    messages: INCOMPATIBLE_MOD_FILE_MESSAGES,
+  },
+  {
+    // The loader names a mod that threw while it was being set up: its
+    // constructor, an entrypoint, an event handler or a class it loads.
+    id: MOD_FAILED_TO_LOAD_RULE_ID,
+    priority: 83,
+    pattern:
+      "has failed to load correctly|has class loading errors|encountered an error (?:while dispatching|during the \\w+ event phase)|Failed to create mod instance\\. ModID: (?!neoforge,|forge,|minecraft,)|Could not execute entrypoint stage '\\w+' due to errors|Exception while loading entries for entrypoint|Failed to register automatic subscribers\\. ModID: (?!neoforge\\b|forge\\b|minecraft\\b)|-- Mod loading issue for: [\\w.-]+ --",
+    culpritPattern: MOD_FAILED_TO_LOAD_CULPRIT,
+    culpritFlags: "gim",
+    messages: MOD_FAILED_TO_LOAD_MESSAGES,
+  },
+  {
+    // The same verdict in Forge 1.12 and older, and "has failed to load
+    // correctly" as printed by FML in the player's language.
+    id: MOD_FAILED_TO_LOAD_RULE_ID,
+    priority: 83,
+    pattern:
+      "Caught exception from |Failed to load new mod instance|Fatal errors were detected during the transition|не удалось правильно загрузить|не вдалося завантажити належним чином|konnte nicht korrekt geladen werden|n.a pas réussi à se charger correctement|no se ha cargado correctamente",
+    culpritPattern: MOD_FAILED_TO_LOAD_CULPRIT,
+    culpritFlags: "gim",
+    messages: MOD_FAILED_TO_LOAD_MESSAGES,
+  },
+  {
+    // FML's class loading and event errors in the player's language.
+    id: MOD_FAILED_TO_LOAD_RULE_ID,
+    priority: 83,
+    pattern:
+      "содержит ошибки при загрузке классов|містить помилки при завантаженні класів|hat Fehler beim Laden der Klasse|a des erreurs de chargement de classes|tiene errores de carga de clase|зіткнулася з помилкою при диспетчеризації події",
+    culpritPattern: MOD_FAILED_TO_LOAD_CULPRIT,
+    culpritFlags: "gim",
+    messages: MOD_FAILED_TO_LOAD_MESSAGES,
+  },
+  {
+    // The "Problematic frame" of the JVM's fatal error log is in macOS itself:
+    // objc_msgSend in libobjc, AppKit or HIToolbox, reached from an old Java
+    // build, LWJGL or a mod with native code.
+    id: "macos_native_crash",
+    priority: 74,
+    pattern: "^(?:\\[[^\\]\\n]{1,40}\\] )?# +C +\\[(?:libobjc\\.A\\.dylib|AppKit|HIToolbox)",
+    flags: "im",
+    messages: {
+      en: "The game crashed inside a macOS system library (libobjc). This usually comes from an old Java build or a mod that calls macOS directly, such as CocoaInput. Set Java back to automatic in the instance settings; if it keeps crashing, remove such mods.",
+      ru: "Игра упала внутри системной библиотеки macOS (libobjc). Обычно причина в старой сборке Java или в моде, который обращается к macOS напрямую, например CocoaInput. Верните автоматический выбор Java в настройках сборки; если падения продолжатся, удалите такие моды.",
+      uk: "Гра впала всередині системної бібліотеки macOS (libobjc). Зазвичай причина в старій збірці Java або в моді, який звертається до macOS напряму, наприклад CocoaInput. Поверніть автоматичний вибір Java в налаштуваннях збірки; якщо падіння триватимуть, видаліть такі моди.",
+      de: "Das Spiel ist in einer Systembibliothek von macOS (libobjc) abgestürzt. Meist liegt es an einem alten Java-Build oder an einem Mod, der macOS direkt aufruft, etwa CocoaInput. Stellen Sie Java in den Instanzeinstellungen wieder auf automatisch; stürzt es weiter ab, entfernen Sie solche Mods.",
+      es: "El juego se cerró dentro de una biblioteca del sistema de macOS (libobjc). Suele deberse a una versión antigua de Java o a un mod que llama directamente a macOS, como CocoaInput. Vuelva a poner Java en automático en la configuración de la instancia; si sigue fallando, elimine esos mods.",
+      fr: "Le jeu a planté dans une bibliothèque système de macOS (libobjc). Cela vient en général d’une ancienne version de Java ou d’un mod qui appelle macOS directement, comme CocoaInput. Remettez Java en automatique dans les paramètres de l’instance ; si le plantage continue, supprimez ces mods.",
+      pl: "Gra uległa awarii w bibliotece systemowej macOS (libobjc). Zwykle przyczyną jest stara wersja Javy albo mod, który wywołuje macOS bezpośrednio, np. CocoaInput. Przywróć automatyczny wybór Javy w ustawieniach instancji; jeśli awarie się powtarzają, usuń takie mody.",
+      pt: "O jogo travou dentro de uma biblioteca do sistema macOS (libobjc). Geralmente a causa é uma versão antiga do Java ou um mod que chama o macOS diretamente, como o CocoaInput. Volte o Java para automático nas configurações da instância; se continuar travando, remova esses mods.",
+      tr: "Oyun bir macOS sistem kütüphanesinin (libobjc) içinde çöktü. Bu genellikle eski bir Java sürümünden ya da CocoaInput gibi macOS'u doğrudan çağıran bir moddan kaynaklanır. Kurulum ayarlarından Java seçimini yeniden otomatik yapın; çökmeler sürerse bu tür modları kaldırın.",
     },
   },
   {
@@ -475,6 +699,7 @@ export const BUILT_IN_CRASH_RULES: CrashRule[] = [
   {
     id: "native_crash",
     priority: 20,
+    pattern: "A fatal error has been detected by the Java Runtime Environment",
     exitCodes: [-1073741819, 3221225477, -1073740791, 3221226505],
     messages: {
       en: "The game crashed at the system level. Most often: outdated GPU driver or overlays (Discord, OBS, GeForce Experience). Update the driver and disable overlays.",
@@ -1641,8 +1866,12 @@ const MOD_NEWER_JAVA_MESSAGES: CrashRuleMessages = {
   tr: "Bir mod, bu kurulumun kullandığından daha yeni bir Java ve Minecraft sürümü için derlenmiş. Mod yöneticisinden modun Minecraft sürümünüze uygun sürümünü kurun veya modu kaldırın.",
 };
 
-const FABRIC_MISSING_ID = /of (?:mod )?([\w.+-]+), which is missing/g;
-const FABRIC_API_ID = /^fabric-api$|^fabric-[a-z0-9-]+-v\d+$/i;
+// "requires any version of fabric-api, which is missing", and the older
+// "requires {fabric @ [*]}" and "{depends fabric-api @ [*]}".
+const FABRIC_MISSING_ID =
+  /(?:of (?:mod )?|requires \{|depends on mod \{|\{depends )([\w.+-]+)(?:, which is missing| @)/g;
+// "fabric" is what Fabric API was called before 1.19.
+const FABRIC_API_ID = /^fabric(?:-api)?$|^fabric-[a-z0-9-]+-v\d+$/i;
 const PLAYER_ENTITY_TYPE = "minecraft:player";
 const TRANSFORMER_FRAME = /\bat TRANSFORMER\/([a-z][a-z0-9_]*)@/g;
 const CORE_MOD_ID = /^(?:minecraft|neoforge|forge|fml\w*|fabric\w*)$/;
@@ -1652,6 +1881,11 @@ const MIXIN_PLUGIN_OUTGROWN =
 const CLASS_FILE_VERSIONS =
   /class file version (\d+)(?:\.\d+)?\), this version of the Java Runtime only recognizes class file versions up to (\d+)/;
 const CLASS_FILE_JAVA_OFFSET = 44;
+// Fabric checks a mod's Java requirement itself: "Mod 'Foo' (foo) 1.0
+// requires version 21 or later of 'OpenJDK 64-Bit Server VM' (java), but only
+// the wrong version is present: 17!"
+const FABRIC_JAVA_REQUIREMENT =
+  /Mod '[^'\n]*' \(([\w.+-]+)\)[^\n]*? requires version \d+[^\n]*?\(java\), but only the wrong version is present: (\d+)/;
 
 export interface CrashMatchContext {
   requiredJavaMajor?: number;
@@ -1678,8 +1912,11 @@ function playerCrashStart(text: string): number {
 
 function modBuiltForNewerJava(text: string, requiredJavaMajor: number): boolean {
   const match = CLASS_FILE_VERSIONS.exec(text);
-  if (!match) return false;
-  return Number(match[2]) - CLASS_FILE_JAVA_OFFSET >= requiredJavaMajor;
+  if (match) {
+    return Number(match[2]) - CLASS_FILE_JAVA_OFFSET >= requiredJavaMajor;
+  }
+  const fabric = FABRIC_JAVA_REQUIREMENT.exec(text);
+  return !!fabric && Number(fabric[2]) >= requiredJavaMajor;
 }
 
 export function newerJavaModCulprit(text: string): string | null {
@@ -1689,9 +1926,21 @@ export function newerJavaModCulprit(text: string): string | null {
   const mixinPlugin = MIXIN_PLUGIN_OUTGROWN.exec(text)?.[1];
   if (mixinPlugin) return mixinPlugin;
 
+  const fabricMod = FABRIC_JAVA_REQUIREMENT.exec(text)?.[1];
+  if (fabricMod) return fabricMod;
+
   const error = text.search(CLASS_FILE_VERSIONS);
   return error === -1 ? null : firstModFrame(text, error);
 }
+
+// A fatal Mixin failure that surfaced while the loader was setting a mod up:
+// the mixin's owner, not the mod being set up, is what to update or remove.
+const FATAL_MIXIN_FAILURE =
+  /MixinApplyError|Critical injection failure|MixinTransformerError|Mixin transformation of [\w.$/]+ failed/;
+const MIXIN_RULE_ID = "mixin_error";
+const OUT_OF_MEMORY_RULE_ID = "out_of_memory";
+const HEAP_EXHAUSTED =
+  /java\.lang\.OutOfMemoryError(?:: (?:Java heap space|GC overhead limit exceeded|Direct buffer memory))?\s*$/m;
 
 export function refineCrashMatch(
   match: CrashMatch | null,
@@ -1710,6 +1959,25 @@ export function refineCrashMatch(
       };
     }
     return match;
+  }
+
+  if (match.ruleId === MOD_FAILED_TO_LOAD_RULE_ID) {
+    // The mod only failed because of something with its own rule: a fatal
+    // mixin, or the heap running out while it was being set up.
+    const cause = FATAL_MIXIN_FAILURE.test(text)
+      ? MIXIN_RULE_ID
+      : HEAP_EXHAUSTED.test(text)
+        ? OUT_OF_MEMORY_RULE_ID
+        : null;
+    const rule = cause
+      ? BUILT_IN_CRASH_RULES.find((entry) => entry.id === cause)
+      : undefined;
+    if (!rule) return match;
+    return {
+      ruleId: rule.id,
+      messages: rule.messages,
+      culprits: extractCulprits(rule, text),
+    };
   }
 
   if (match.ruleId === "ticking_entity") {
