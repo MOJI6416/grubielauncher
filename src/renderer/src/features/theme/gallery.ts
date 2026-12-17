@@ -1,5 +1,5 @@
 import { atom, getDefaultStore } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { accountAtom } from "@renderer/stores/atoms";
 import { patchSettings } from "@renderer/utilities/persistSettings";
@@ -103,14 +103,18 @@ export async function publishTheme(theme: ThemeDefinition): Promise<boolean> {
       ? ((await prepareGalleryImages(theme.backdrop.path).catch(ignoreFailure)) ?? null)
       : null;
     if (theme.backdrop && !images) {
-      toast.error(i18n.t("theme.gallery.errors.bad_picture"));
+      toast.error(i18n.t("theme.gallery.errors.failed"), {
+        subject: theme.name,
+        description: i18n.t("theme.gallery.errors.bad_picture"),
+      });
       return false;
     }
 
     const result = await api.theme.publish(token, publishPayload(theme), images);
     if (result.ok) {
       getDefaultStore().set(myPublicationsVersionAtom, (value) => value + 1);
-      toast.success(i18n.t("theme.gallery.published", { name: theme.name }), {
+      toast.success(i18n.t("theme.gallery.published"), {
+        subject: theme.name,
         description: i18n.t("theme.gallery.publishedHint"),
       });
       return true;
@@ -121,14 +125,21 @@ export async function publishTheme(theme: ThemeDefinition): Promise<boolean> {
         result.dupStatus === "rejected"
           ? i18n.t("theme.gallery.errors.duplicateRejected")
           : i18n.t("theme.gallery.errors.duplicate"),
-        { description: result.reason ?? undefined },
+        { subject: theme.name, description: result.reason ?? undefined },
       );
       return false;
     }
-    toast.error(i18n.t(`theme.gallery.errors.${result.error}`));
+    toast.error(i18n.t("theme.gallery.errors.failed"), {
+      subject: theme.name,
+      description:
+        result.error === "failed"
+          ? undefined
+          : i18n.t(`theme.gallery.errors.${result.error}`),
+    });
     return false;
   } catch (error) {
     showFailureToast(i18n.t("theme.gallery.errors.failed"), error, {
+      subject: theme.name,
       channels: ["theme:publish"],
     });
     return false;
@@ -159,6 +170,7 @@ export async function installGalleryTheme(item: GalleryTheme): Promise<boolean> 
       : null;
     if (!theme) {
       showFailureToast(i18n.t("theme.gallery.errors.install"), undefined, {
+        subject: item.name,
         channels: ["theme:galleryInstall"],
         fallbackDescription: i18n.t("theme.gallery.errors.installBroken"),
       });
@@ -167,6 +179,7 @@ export async function installGalleryTheme(item: GalleryTheme): Promise<boolean> 
     return await addTheme(theme);
   } catch (error) {
     showFailureToast(i18n.t("theme.gallery.errors.install"), error, {
+      subject: item.name,
       channels: ["theme:galleryInstall"],
     });
     return false;

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   CloudOff,
   Download,
@@ -105,7 +105,9 @@ export function CatalogScreen() {
         .catch(ignoreFailure)
         .then((project) => {
           if (!project) {
-            toast.warning(t("modManager.linkNotFound"));
+            toast.warning(t("modManager.linkNotFound"), {
+              description: t("modManager.linkNotFoundHint"),
+            });
             return;
           }
           openCatalogInstall(

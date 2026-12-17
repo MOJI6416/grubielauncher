@@ -26,11 +26,36 @@ export default tseslint.config(
     }
   },
   {
+    files: ['src/renderer/src/**/*.{ts,tsx}'],
+    ignores: ['src/renderer/src/utilities/toast.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'sonner',
+              message:
+                'show toasts through @renderer/utilities/toast; sonner is only the engine behind it'
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     files: ['src/renderer/src/features/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': [
         'error',
         {
+          paths: [
+            {
+              name: 'sonner',
+              message:
+                'show toasts through @renderer/utilities/toast; sonner is only the engine behind it'
+            }
+          ],
           patterns: [
             {
               group: ['**/screens/*', '@renderer/screens/*'],
@@ -48,6 +73,13 @@ export default tseslint.config(
       'no-restricted-imports': [
         'error',
         {
+          paths: [
+            {
+              name: 'sonner',
+              message:
+                'show toasts through @renderer/utilities/toast; sonner is only the engine behind it'
+            }
+          ],
           patterns: [
             {
               group: ['@renderer/screens/*'],
@@ -65,6 +97,13 @@ export default tseslint.config(
       'no-restricted-imports': [
         'error',
         {
+          paths: [
+            {
+              name: 'sonner',
+              message:
+                'show toasts through @renderer/utilities/toast; sonner is only the engine behind it'
+            }
+          ],
           patterns: [
             {
               group: [

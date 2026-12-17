@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import type {
   DataLocationInfo,
   DataLocationPlan,
@@ -36,6 +36,11 @@ export function useDataLocationChooser() {
   const [plan, setPlan] = useState<ReadyDataPlan | null>(null);
   const [applying, setApplying] = useState(false);
 
+  const sizes = (target: { bytes?: number; freeBytes?: number | null }) => ({
+    size: bytes(target.bytes ?? 0),
+    free: bytes(target.freeBytes ?? 0),
+  });
+
   useEffect(() => {
     void api.dataLocation.get().then(setInfo).catch(ignoreFailure);
     void api.dataLocation.drives().then(setDrives).catch(ignoreFailure);
@@ -54,12 +59,13 @@ export function useDataLocationChooser() {
       if (!next) return;
 
       if (next.kind === "error") {
-        toast.error(
-          t(`dataLocation.problems.${next.problem}`, {
-            size: bytes(next.bytes ?? 0),
-            free: bytes(next.freeBytes ?? 0),
-          }),
-        );
+        toast.error(t("dataLocation.problems.failed"), {
+          description: t(
+            `dataLocation.problemHints.${next.problem}`,
+            sizes(next),
+          ),
+          details: next.target,
+        });
         return;
       }
 
@@ -85,7 +91,15 @@ export function useDataLocationChooser() {
     try {
       const result = await api.dataLocation.apply(plan.kind);
       if (result.ok) return;
-      toast.error(t(`dataLocation.problems.${result.problem}`));
+      toast.error(t("dataLocation.problems.failed"), {
+        description:
+          result.problem === "failed"
+            ? undefined
+            : t(
+                `dataLocation.problemHints.${result.problem}`,
+                sizes(plan.kind === "move" ? plan : {}),
+              ),
+      });
     } catch (error) {
       showFailureToast(t("dataLocation.problems.failed"), error, {
         channels: ["dataLocation:apply"],

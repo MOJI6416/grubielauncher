@@ -54,7 +54,7 @@ import { confirmPendingNavigation } from "@renderer/navigation/navigate";
 import { pendingNavigationAtom } from "@renderer/navigation/store";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { formatBytes } from "@renderer/utilities/file";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { PageHeader } from "@renderer/components/layout/PageHeader";
 import { ChunkMap, ChunkPoint, ChunkTool, ClickModifiers } from "./ChunkMap";
 import { ChunkInspector, DetailsStatus } from "./ChunkInspector";

@@ -29,7 +29,7 @@ import {
 } from "@/components/icons";
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 
 import { showFailureToast } from "@renderer/utilities/failures";
 import { formatBytes } from "@renderer/utilities/file";
@@ -134,6 +134,7 @@ export function DeleteVersion({
 
         if (!isRemoteDeleted) {
           showFailureToast(t("versions.deleteError"), undefined, {
+            subject: version.version.name,
             channels: ["backend:deleteModpack"],
             fallbackDescription: t("versions.deleteRemoteErrorHint"),
           });
@@ -170,6 +171,7 @@ export function DeleteVersion({
       );
 
       toast.success(result.trashed ? t(copy.trashedKey) : t(copy.deletedKey), {
+        subject: version.version.name,
         description: result.trashed
           ? t(copy.trashedHintKey)
           : t(copy.deletedHintKey),
@@ -183,6 +185,7 @@ export function DeleteVersion({
         error instanceof Error && error.message === VERSION_DELETE_BUSY;
 
       showFailureToast(t("versions.deleteError"), error, {
+        subject: version.version.name,
         fallbackDescription: isBusy
           ? t("versions.deleteBusyHint")
           : t("versions.deleteErrorHint"),

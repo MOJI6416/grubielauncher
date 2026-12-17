@@ -17,7 +17,7 @@ import {
   Tag,
   Trash,
 } from "@/components/icons";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { getDefaultStore } from "jotai";
 import type { TFunction } from "i18next";
 import type { ILocalAccount } from "@/types/Account";
@@ -104,7 +104,7 @@ export async function createDesktopShortcut(
 
     showFailureToast(t("versions.shortcutFailed"), undefined, {
       channels: ["shortcut:create"],
-      fallbackDescription: result?.error,
+      details: result?.error,
     });
   } catch (error) {
     showFailureToast(t("versions.shortcutFailed"), error);

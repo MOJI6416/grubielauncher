@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import type { IModpack } from "@/types/Backend";
 import { accountAtom } from "@renderer/stores/atoms";
 import {

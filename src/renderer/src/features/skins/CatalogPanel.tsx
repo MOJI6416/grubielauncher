@@ -8,7 +8,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   Download,
   ExternalLink,

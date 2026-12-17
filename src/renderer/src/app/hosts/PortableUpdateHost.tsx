@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { useLauncherRuntime } from "@renderer/app/launcherRuntime";
 import {
@@ -63,10 +63,12 @@ export function PortableUpdateHost() {
         void rememberClosed(launcherPath, version).catch(ignoreFailure);
       };
 
-      toast.info(tRef.current("appUpdate.portable.title", { version }), {
+      toast.info(tRef.current("appUpdate.portable.title"), {
         id: TOAST_ID,
         duration: Infinity,
+        subject: version,
         description: tRef.current("appUpdate.portable.description"),
+        details: tRef.current("appUpdate.portable.details"),
         action: {
           label: tRef.current("appUpdate.portable.download"),
           onClick: () => {

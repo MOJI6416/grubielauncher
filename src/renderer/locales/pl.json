@@ -11,7 +11,7 @@
     "save": "Zapisz",
     "copied": "Skopiowano do schowka",
     "copyFailed": "Nie udało się skopiować do schowka",
-    "copyFailedHint": "Schowek jest zajęty albo tekst za duży: spróbuj ponownie lub skopiuj z pliku.",
+    "copyFailedHint": "Schowek jest zajęty albo tekst za duży",
     "openFolder": "Lokalizacja",
     "edit": "Edytuj",
     "reversible": "Można to cofnąć",
@@ -57,11 +57,11 @@
     "elyby": "Ely.by",
     "nickname": "Nick",
     "sessionExpired": "Sesja konta wygasła",
-    "sessionExpiredHint": "Zaloguj się ponownie.",
+    "sessionExpiredHint": "Zaloguj się na konto ponownie",
     "staleSession": {
-      "providerDown": "Serwery logowania w serwisie {{provider}} nie odpowiadają",
+      "providerDown": "Serwery logowania nie odpowiadają",
       "serviceDown": "Nie udało się połączyć z serwerem logowania",
-      "hint": "Gra działa, ale serwery weryfikujące konta mogą cię nie wpuścić, dopóki logowanie nie zacznie działać."
+      "hint": "Gra się uruchomiła, ale serwery mogą cię nie wpuścić"
     },
     "oauthTimeLeft": "Czas na zalogowanie: {{time}}",
     "discord": "Discord",
@@ -83,7 +83,7 @@
     "signInAgain": "Zaloguj się ponownie",
     "sessionRenewed": "Sesja odnowiona",
     "sessionRenewFailed": "Nie udało się odnowić sesji",
-    "saveFailedHint": "Sprawdź wolne miejsce na dysku i spróbuj ponownie.",
+    "saveFailedHint": "Sprawdź wolne miejsce na dysku",
     "addFailed": "Nie dodano konta",
     "removeFailed": "Nie usunięto konta",
     "switchFailed": "Nie udało się przełączyć konta",
@@ -207,8 +207,8 @@
       "offlineServersWarning": "Na serwerach z logowaniem przez /login postęp jest powiązany z nickiem — tam zaczniesz od nowa.",
       "restartGame": "Gra działa — nowy nick zacznie obowiązywać po jej ponownym uruchomieniu.",
       "save": "Zmień nick",
-      "changed": "Zmieniono nick na {{nickname}}",
-      "resetDone": "Nick znów brzmi {{nickname}}",
+      "changed": "Zmieniono nick",
+      "resetDone": "Przywrócono nick",
       "saveFailed": "Nie udało się zapisać konta",
       "status": {
         "checking": "Sprawdzanie…",
@@ -231,9 +231,13 @@
         "launcher_only": "Nick można zmienić tylko w launcherze — zaloguj się ponownie i spróbuj jeszcze raz.",
         "rate_limited": "Za dużo prób — odczekaj chwilę.",
         "failed": "Nie udało się zmienić nicku — spróbuj ponownie.",
-        "providerTaken": "Nick z serwisu {{provider}} ma teraz inny gracz — wybierz inny."
+        "providerTaken": "Nick z {{provider}} jest teraz zajęty"
       },
-      "resetQuestion": "Przywrócić nick z konta {{provider}}?"
+      "resetQuestion": "Przywrócić nick z konta {{provider}}?",
+      "restartGameHint": "Uruchom grę ponownie, aby użyć nowego nicku",
+      "resetFailed": "Nie udało się przywrócić nicku",
+      "signInAgain": "Zaloguj się na konto ponownie",
+      "tooManyAttempts": "Za dużo prób, chwilę poczekaj"
     },
     "littleskin": "LittleSkin",
     "littleskinForm": {
@@ -294,8 +298,8 @@
     "logoEditError": "Nie udało się zapisać logo",
     "deleted": "Usunięto serwer",
     "configNotFound": "Nie znaleziono pliku konfiguracji serwera",
-    "deleteError": "Błąd usuwania serwera",
-    "deleteErrorHint": "Nie udało się usunąć folderu serwera. Zatrzymaj serwer i spróbuj ponownie.",
+    "deleteError": "Nie udało się usunąć serwera",
+    "deleteErrorHint": "Zatrzymaj serwer i usuń go ponownie",
     "start": "Uruchom serwer",
     "stop": "Zatrzymaj serwer",
     "stateStopped": "Zatrzymany",
@@ -303,18 +307,18 @@
     "stateRunning": "Online",
     "stateStopping": "Zatrzymywanie",
     "runError": "Nie udało się sterować serwerem",
-    "runErrorJavaUnavailable": "Nie znaleziono Javy dla serwera. Sprawdź połączenie i zainstaluj ponownie pliki serwera.",
-    "runErrorNotManaged": "Ten serwer został uruchomiony poza launcherem. Zamknij jego proces Java w menedżerze zadań.",
+    "runErrorJavaUnavailable": "Nie znaleziono Javy, zainstaluj pliki serwera ponownie",
+    "runErrorNotManaged": "Serwer działa poza launcherem, zamknij go w Menedżerze zadań",
     "syncFailed": "Nie udało się skopiować plików na serwer",
     "syncAfterRestart": "Zadziała po restarcie serwera",
-    "runErrorMissing": "Brakuje skryptu startowego serwera. Zainstaluj serwer ponownie.",
-    "runErrorNotRunning": "Serwer nie działa.",
-    "runErrorUnreadable": "Launcher nie może odczytać skryptu startowego serwera. Zainstaluj ponownie pliki serwera.",
-    "runErrorAlreadyRunning": "Ten serwer już działa.",
-    "runErrorStartFailed": "Nie udało się uruchomić serwera. Zainstaluj ponownie pliki serwera i spróbuj jeszcze raz.",
-    "runErrorStopFailed": "Launcher nie zdołał zatrzymać serwera.",
-    "commandErrorFailed": "Launcher nie zdołał wysłać polecenia do serwera.",
-    "commandErrorEmpty": "Polecenie jest puste.",
+    "runErrorMissing": "Brak pliku startowego, zainstaluj pliki serwera ponownie",
+    "runErrorNotRunning": "Serwer nie działa",
+    "runErrorUnreadable": "Nie można odczytać pliku startowego, zainstaluj pliki serwera ponownie",
+    "runErrorAlreadyRunning": "Serwer już działa",
+    "runErrorStartFailed": "Serwer się nie uruchomił, zainstaluj jego pliki ponownie",
+    "runErrorStopFailed": "Launcher nie zdołał zatrzymać serwera",
+    "commandErrorFailed": "Uruchom serwer ponownie i wyślij polecenie jeszcze raz",
+    "commandErrorEmpty": "Polecenie jest puste",
     "repairTitle": "Nie można uruchomić serwera",
     "repairHint": "Java, rdzeń i skrypty startowe pobiorą się od nowa. Świat, ustawienia i mody zostaną.",
     "repair": "Przeinstaluj pliki serwera",
@@ -344,8 +348,8 @@
     "forceStopHint": "Zabij proces serwera. Świat może pozostać niezapisany.",
     "foreignTitle": "Tego serwera nie uruchomił launcher",
     "foreignHint": "Świat serwera trzyma inny proces Java. Zamknij go w menedżerze zadań i sprawdź ponownie.",
-    "savePartial": "Nie zapisano: {{parts}}",
-    "savePartialHint": "Reszta zapisana. Zamknij programy blokujące folder serwera i zastosuj ponownie.",
+    "savePartial": "Nie udało się zapisać",
+    "savePartialHint": "Zamknij programy, które blokują folder serwera",
     "partProperties": "właściwości serwera",
     "partRecord": "wpis serwera",
     "settingsUnreadable": "Nie udało się odczytać server.properties",
@@ -353,7 +357,7 @@
     "closeHint": "Świat się zapisze, gracze zostaną rozłączeni.",
     "closeStopAndQuit": "Zatrzymaj i zamknij",
     "applyAfterRestart": "zadziała po ponownym uruchomieniu serwera",
-    "runErrorChosenJava": "Java wybrana dla tego serwera jest niedostępna — wybierz inną w ustawieniach serwera.",
+    "runErrorChosenJava": "Wybrana Java jest niedostępna, zmień ją w ustawieniach",
     "viewLabel": "Sekcja serwera",
     "closeQuestion": "Zatrzymać serwer i zamknąć launcher?",
     "addressFriends": "Dla znajomych",
@@ -362,7 +366,9 @@
     "friendsOpen": "Otwarty (zarządzaj w „Grajcie razem”)",
     "friendsStarting": "Otwieranie…",
     "friendsError": "Nie udało się otworzyć serwera znajomym",
-    "friendsBusy": "Teraz otwarty jest inny świat. Zamknij go w „Grajcie razem”, aby otworzyć serwer."
+    "friendsBusy": "Otwarty jest teraz inny świat",
+    "friendsBusyHint": "Zamknij go w „Grajcie razem”, aby otworzyć serwer",
+    "savePartialDetails": "Pozostałe ustawienia zapisano. Zamknij te programy i zastosuj je ponownie."
   },
   "serverSettings": {
     "description": "Opis",
@@ -412,12 +418,13 @@
     "approve": "Zezwól",
     "decline": "Odrzuć",
     "noAccount": "Brak aktywnego konta do zalogowania.",
-    "approved": "Zalogowano na stronie.",
-    "failed": "Nie udało się zalogować na stronie.",
-    "failedHint": "Serwer Grubie nie potwierdził logowania: spróbuj ponownie.",
-    "declineFailed": "Nie udało się odrzucić logowania.",
-    "declineFailedHint": "Żądanie na stronie może pozostać aktywne: zamknij tam stronę logowania.",
-    "selectAccount": "Konto do zalogowania"
+    "approved": "Zalogowano na stronie",
+    "failed": "Nie udało się zalogować na stronie",
+    "failedHint": "Serwer Grubie nie potwierdził logowania",
+    "declineFailed": "Nie udało się odrzucić logowania",
+    "declineFailedHint": "Zamknij stronę logowania w witrynie",
+    "selectAccount": "Konto do zalogowania",
+    "noAccountTitle": "Brak konta do zalogowania"
   },
   "donor": {
     "badge": "Darczyńca"
@@ -458,7 +465,9 @@
     "reopen": "Otwórz link ponownie",
     "timeLeft": "Pozostały czas",
     "linkNotConfirmed": "Dostęp nie został potwierdzony — otwórz link ponownie lub zacznij od nowa.",
-    "needsAccount": "Zaloguj się na konto Grubie Launcher, aby zarządzać połączeniami."
+    "needsAccount": "Zaloguj się na konto Grubie Launcher, aby zarządzać połączeniami.",
+    "linkNotConfirmedToast": "Nie potwierdzono dostępu w przeglądarce",
+    "linkTimeoutToast": "Nie potwierdzono połączenia na czas"
   },
   "friends": {
     "you": "Ty",
@@ -475,12 +484,12 @@
     "join": "Dołącz",
     "notificationEnabled": "Powiadomienia włączone",
     "notificationDisabled": "Powiadomienia wyłączone",
-    "muteSaveError": "Nie udało się zapisać ustawienia powiadomień",
+    "muteSaveError": "Nie udało się zapisać powiadomień",
     "enableNotifications": "Włącz powiadomienia",
     "disableNotifications": "Wyłącz powiadomienia",
     "noFriends": "Brak znajomych",
     "requestSent": "Wysłano zaproszenie",
-    "requestQueued": "Brak połączenia z serwerem Grubie — wyślemy zaproszenie, gdy połączenie wróci",
+    "requestQueued": "Zaproszenie zostanie wysłane później",
     "noRequests": "Brak zaproszeń",
     "friendId": "Kod znajomego",
     "send": "Wyślij",
@@ -489,7 +498,7 @@
     "friendCode": "Twój kod",
     "friendCodeUnavailable": "Kod znajomego nie jest jeszcze dostępny.",
     "friendCodeReset": "Zresetowano kod znajomego",
-    "friendCodeSaveError": "Nie udało się zaktualizować ustawień kodu znajomego.",
+    "friendCodeSaveError": "Nie udało się zmienić kodu znajomego",
     "resetFriendCode": "Resetuj kod",
     "resetFriendCodeConfirm": "Stary kod przestanie działać — nowi znajomi będą potrzebować nowego.",
     "friendRequestsEnabledTitle": "Zezwalaj na zaproszenia do znajomych",
@@ -560,10 +569,9 @@
     "chatReply": "Odpowiedz",
     "invite": "Zaproś",
     "inviteSent": "Wysłano zaproszenie",
-    "inviteNotifiedTelegram": "Znajomego nie ma — powiadomiliśmy go na Telegramie.",
+    "inviteNotifiedTelegram": "Zaproszenie wysłano na Telegramie",
     "openSharePanel": "Otwórz dostęp",
-    "friendBuildNotPublished": "Instancja znajomego nie jest opublikowana, więc launcher nie może przygotować tych samych plików gry.",
-    "friendNoJoinTarget": "Znajomy jest w grze, ale nie na serwerze i nie otworzył świata dla znajomych.",
+    "friendNoJoinTarget": "Nie ma dokąd dołączyć",
     "gameInviteTitle": "Zaproszenie do gry",
     "gameInviteJoin": "Dołącz",
     "gameInviteServerBody": "{{nickname}} zaprasza do {{version}} na serwer {{address}}.",
@@ -594,35 +602,44 @@
       "shareStartingDescription": "Poczekaj, aż stan dostępu zmieni się na „Dostęp otwarty”, i wyślij zaproszenie ponownie."
     },
     "inviteErrors": {
-      "invalid_recipient": "Wybierz znajomego online, którego chcesz zaprosić.",
-      "invalid_target": "Launcher nie rozpoznał, dokąd zaprosić znajomego.",
-      "not_in_game": "Najpierw uruchom opublikowaną instancję.",
-      "unpublished_version": "Najpierw opublikuj tę instancję.",
-      "user_not_found": "Nie znaleziono użytkownika.",
-      "not_friend": "Zapraszać można tylko znajomych.",
-      "recipient_offline": "Zapraszać można tylko znajomych online.",
-      "not_joinable": "Najpierw dołącz do serwera lub otwórz świat dla znajomych.",
-      "rate_limited": "Za dużo zaproszeń naraz — odczekaj chwilę.",
-      "unknown": "Nie udało się wysłać zaproszenia."
+      "invalid_recipient": "Wybierz znajomego, który jest online",
+      "invalid_target": "Launcher nie wie, dokąd zaprosić",
+      "not_in_game": "Najpierw uruchom opublikowaną instancję",
+      "unpublished_version": "Najpierw opublikuj tę instancję",
+      "user_not_found": "Nie znaleziono użytkownika",
+      "not_friend": "Zapraszać można tylko znajomych",
+      "recipient_offline": "Znajomy jest teraz offline",
+      "not_joinable": "Najpierw dołącz do serwera lub otwórz świat",
+      "rate_limited": "Za dużo zaproszeń, chwilę poczekaj",
+      "unknown": "Nie udało się wysłać zaproszenia"
     },
-    "worldOpened": "{{nickname}} otwiera świat — można dołączyć!",
+    "worldOpened": "Znajomy otworzył świat",
     "joinFlow": {
       "playAction": "Graj",
-      "connecting": "Łączenie ze światem gracza {{nickname}}…",
-      "installFirst": "Najpierw instalowanie instancji znajomego — dołączanie potem będzie kontynuowane automatycznie",
+      "connecting": "Dołączanie do świata znajomego…",
+      "installFirst": "Najpierw zainstaluj instancję znajomego",
       "syncing": "Aktualizowanie instancji do wersji hosta…",
-      "blockedMods": "Część modów trzeba pobrać ręcznie — potem dołączanie ruszy samo.",
-      "blockedCancelled": "Anulowano dołączanie — nie pobrano modów potrzebnych instancji znajomego.",
-      "launching": "Uruchamianie gry — dołączenie do świata gracza {{nickname}} nastąpi automatycznie",
-      "addedToServers": "Świat przypięto na górze listy serwerów — otwórz „Tryb wieloosobowy” i wybierz go",
+      "blockedMods": "Część modów trzeba pobrać ręcznie",
+      "blockedCancelled": "Anulowano dołączanie",
+      "launching": "Uruchamianie gry",
+      "addedToServers": "Świat dodano do listy serwerów",
       "serverEntryName": "Świat gracza {{nickname}}",
-      "serverEntryFailed": "Świat znajomego nie został dodany do listy serwerów — połącz się ręcznie z {{address}}",
-      "ownServersLost": "Twoich serwerów tej paczki nie przywrócono — na liście są tylko serwery znajomego.",
+      "serverEntryFailed": "Nie dodano świata do listy serwerów",
+      "ownServersLost": "Twoje serwery nie zostały przywrócone",
       "openFriends": "Znajomi",
-      "alreadyRunning": "Gra już działa — świat przypięto na liście serwerów, otwórz „Tryb wieloosobowy”",
-      "failed": "Nie udało się dołączyć do świata znajomego"
+      "alreadyRunning": "Gra już działa",
+      "failed": "Nie udało się dołączyć do świata znajomego",
+      "notPublished": "Instancji znajomego nie opublikowano",
+      "notPublishedHint": "Poproś znajomego o jej opublikowanie",
+      "packNotFound": "Nie znaleziono instancji znajomego",
+      "continuesHint": "Potem dołączanie ruszy samo",
+      "blockedCancelledHint": "Nie pobrano modów instancji znajomego",
+      "launchingHint": "Od razu trafisz do świata znajomego",
+      "openMultiplayerHint": "Otwórz „Tryb wieloosobowy”: świat jest pierwszy na liście",
+      "serverEntryFailedHint": "Połącz się pod tym adresem ręcznie",
+      "ownServersLostHint": "Na liście zostały tylko serwery znajomego"
     },
-    "deepLinkNoAccount": "Zaloguj się na konto, aby wysłać zaproszenie do znajomych",
+    "deepLinkNoAccount": "Nie wysłano zaproszenia do znajomych",
     "cancelRequest": "Anuluj zaproszenie",
     "sharedWorld": "Wspólny świat",
     "chatImageBlocked": "Obraz jest hostowany poza launcherem i nie jest wyświetlany",
@@ -651,7 +668,7 @@
     "chatEmpty": "Brak wiadomości",
     "chatEmptyHint": "Zacznij rozmowę: {{nickname}} dostanie powiadomienie.",
     "chatHistoryStart": "Początek rozmowy",
-    "chatQuoteMissing": "Ta wiadomość nie jest jeszcze wczytana — przewiń rozmowę w górę",
+    "chatQuoteMissing": "Wiadomość nie jest jeszcze wczytana",
     "chatQuoteGone": "Tej wiadomości nie ma już w rozmowie",
     "chatUnreadDivider": "Nowe wiadomości",
     "chatSending": "Wysyłanie",
@@ -669,8 +686,8 @@
     "acceptRequest": "Przyjmij zaproszenie",
     "declineRequest": "Odrzuć zaproszenie",
     "chatSticker": "Naklejka",
-    "chatImageTooLarge": "Pominięto obrazy większe niż 16 MB: {{count}}",
-    "chatImagesLimit": "Naraz można dołączyć do {{count}} obrazów",
+    "chatImageTooLarge": "Pominięto obrazów: {{count}}",
+    "chatImagesLimit": "Naraz najwyżej {{count}} obrazów",
     "chatReactionMore": "{{names}} i jeszcze {{count}}",
     "chatCopyText": "Kopiuj tekst",
     "chatOpenImage": "Otwórz obraz",
@@ -714,16 +731,21 @@
       "incoming": "Zaproszenia Microsoft",
       "addHint": "Znajomy zobaczy zaproszenie w Minecraft 26.2 lub nowszym albo w swoim launcherze.",
       "namePlaceholder": "Nick w Minecraft",
-      "sent": "Wysłano zaproszenie do {{name}}",
+      "sent": "Wysłano zaproszenie",
       "errors": {
-        "not_microsoft": "Znajomi Microsoft wymagają konta Microsoft",
-        "expired": "Logowanie Microsoft wygasło — zaloguj się na konto ponownie",
-        "forbidden": "Microsoft nie pozwala na znajomych na tym koncie — sprawdź ustawienia prywatności Xbox",
-        "rate_limited": "Microsoft prosi o chwilę cierpliwości — spróbuj ponownie za minutę",
-        "unavailable": "Usługa znajomych Microsoft nie odpowiada — spróbuj później",
+        "not_microsoft": "Potrzebne jest konto Microsoft",
+        "expired": "Logowanie Microsoft wygasło",
+        "forbidden": "Microsoft nie zezwala na znajomych",
+        "rate_limited": "Microsoft prosi o chwilę cierpliwości",
+        "unavailable": "Znajomi Microsoft nie odpowiadają",
         "unknown_profile": "Nie ma gracza Minecraft o tym nicku",
         "cannot_add_self": "Nie możesz dodać samego siebie",
         "invalid": "Microsoft nie przyjął zaproszenia"
+      },
+      "errorHints": {
+        "expired": "Zaloguj się na konto ponownie",
+        "forbidden": "Sprawdź ustawienia prywatności Xbox",
+        "rate_limited": "Spróbuj ponownie za minutę"
       }
     },
     "here": {
@@ -765,7 +787,39 @@
       "download": "„{{name}}” zostanie pobrana",
       "worldOf": "Świat gracza {{nickname}}",
       "theirBuild": "Instancja znajomego"
-    }
+    },
+    "toastErrors": {
+      "invalid_user": "Sprawdź kod znajomego",
+      "already_friends": "Ten gracz jest już twoim znajomym",
+      "request_exists": "Zaproszenie już wysłano",
+      "request_not_found": "Zaproszenie jest już nieaktualne",
+      "not_allowed": "Nie masz uprawnień do tej czynności",
+      "friend_requests_disabled": "Ten gracz nie przyjmuje zaproszeń",
+      "invalid_message": "Wiadomość jest pusta lub nieprawidłowa",
+      "message_not_found": "Tej wiadomości już nie ma",
+      "user_not_found": "Nie znaleziono użytkownika",
+      "not_friend": "Najpierw dodaj gracza do znajomych",
+      "not_member": "Nie jesteś już w tej grupie",
+      "offline": "Brak połączenia z serwerem Grubie",
+      "timeout": "Serwer Grubie nie odpowiedział",
+      "rate_limited": "Za często, chwilę poczekaj",
+      "unknown": "Nie udało się wykonać czynności",
+      "not_in_voice": "Nie jesteś w głosowym pokoju grupy",
+      "recipient_not_member": "Tego gracza nie ma już w grupie",
+      "invalid_recipient": "Nie udało się ustalić odbiorcy",
+      "server_error": "Awaria serwera Grubie",
+      "voice_unavailable": "Serwer głosowy jest niedostępny",
+      "voice_disabled": "Rozmowy głosowe są teraz wyłączone"
+    },
+    "inviteNotifiedTelegramHint": "Znajomego nie ma w launcherze",
+    "friendNoJoinTargetHint": "Znajomy jest w grze, ale nie na serwerze ani w otwartym świecie",
+    "deepLinkNoAccountHint": "Zaloguj się na konto",
+    "chatQuoteMissingHint": "Przewiń rozmowę wyżej",
+    "chatImageTooLargeHint": "Limit to 16 MB na obraz",
+    "serverOffline": "Brak połączenia z serwerem Grubie",
+    "buildNotPublished": "Instancji znajomego nie opublikowano",
+    "buildNotPublishedHint": "Launcher nie przygotuje takich samych plików",
+    "friendCodeUnavailableTitle": "Kod znajomego jest jeszcze niedostępny"
   },
   "modManager": {
     "title": "Menedżer modów",
@@ -806,7 +860,7 @@
     },
     "deleted": "Usunięto mod",
     "requiredBy": "Wymagany przez",
-    "deleteTitle": "Usuń mody",
+    "deleteTitle": "Nie udało się usunąć modów",
     "alsoRemoves": "Usuwa też nieużywane zależności",
     "notFoundMod": "Nie znaleziono moda",
     "dependenciesFailed": "Nie udało się wczytać zależności",
@@ -823,7 +877,7 @@
     "trashClearTitle": "Opróżnić „Ostatnio usunięte”?",
     "trashClearConfirm": "Pliki ({{count}}) zostaną trwale usunięte z dysku i nie będzie można ich przywrócić.",
     "trashCleared": "Trwale usunięto: {{count}}",
-    "trashClearFailed": "Nie udało się usunąć części plików — gra może je nadal mieć otwarte",
+    "trashClearFailed": "Nie usunięto wszystkich plików",
     "trashHide": "Ukryj",
     "trashReasons": {
       "updated": "Zastąpiony aktualizacją",
@@ -889,8 +943,8 @@
       "alpha": "Alfa"
     },
     "notFoundModHint": "CurseForge lub Modrinth nie zwrócił plików moda: spróbuj później.",
-    "notModpackHint": "W archiwum nie ma modpacka: pobierz je ponownie lub wybierz inną wersję.",
-    "toggleErrorHint": "Zamknij grę i sprawdź, czy antywirus nie blokuje pliku.",
+    "notModpackHint": "W archiwum nie ma modpacka, pobierz plik ponownie",
+    "toggleErrorHint": "Zamknij grę lub sprawdź antywirus",
     "availableUpdates_one": "Dostępna aktualizacja dla {{count}} moda",
     "availableUpdates_few": "Dostępne aktualizacje dla {{count}} modów",
     "availableUpdates_many": "Dostępne aktualizacje dla {{count}} modów",
@@ -1006,7 +1060,7 @@
     "foreignHint": "Dodaj je do instancji, aby dostawały aktualizacje i trafiały do publikacji",
     "foreignAdd": "Dodaj do instancji",
     "foreignTrash": "Przenieś do kosza",
-    "foreignTrashed": "Przeniesiono do ostatnio usuniętych: {{count}}",
+    "foreignTrashed": "Do usuniętych przeniesiono: {{count}}",
     "foreignTrashFailed": "Nie udało się przenieść części plików",
     "duplicateHint": "Ten mod jest już w instancji jako inny wpis: ta kopia jest zbędna",
     "duplicateReviewHint": "Mod jest zainstalowany z CurseForge i Modrinth jako różne pliki: zostaw jedną kopię",
@@ -1023,7 +1077,7 @@
     "identifyFound": "{{found}} z {{total}}",
     "identifyNotFound": "Nie znaleziono: {{count}} — pozostaną plikami lokalnymi.",
     "identifyUnavailable": "{{providers}} nie odpowiada — części modów może brakować na liście.",
-    "identifyNone": "Żadnego z lokalnych modów nie znaleziono na CurseForge ani Modrinth",
+    "identifyNone": "Nie znaleziono dopasowań",
     "identifyFailed": "Nie udało się wyszukać modów",
     "identifyLink": "Powiąż ({{count}})",
     "identifyLinked": "Mody będą aktualizowane: {{count}}",
@@ -1040,7 +1094,8 @@
       "missing": "Shadery potrzebują {{loader}} — nie ma go w tej instancji",
       "unsupported": "Shadery nie zadziałają w tej instancji: potrzebny jest Iris lub Oculus",
       "install": "Zainstaluj {{loader}}",
-      "notFoundSource": "Modrinth nie odpowiada — strona moda się nie otworzyła"
+      "notFoundSource": "Nie otworzyła się strona moda",
+      "notFoundSourceHint": "Modrinth nie odpowiada"
     },
     "source": "Źródło",
     "addFromDisk": "Pliki z dysku…",
@@ -1049,13 +1104,13 @@
     "deletedWithDependencies": "Usunięto też nieużywane zależności: {{names}}",
     "deletedBreaksDependents": "Od usuniętego zależą {{names}} — gra może się nie uruchomić.",
     "done": {
-      "installed": "Zainstalowano: {{items}}",
-      "added": "Dodano: {{items}}",
-      "restored": "Przywrócono: {{items}}",
-      "removed": "Usunięto: {{items}}",
-      "updated": "Zaktualizowano: {{items}}",
-      "enabled": "Włączono: {{items}}",
-      "disabled": "Wyłączono: {{items}}",
+      "installed": "Zainstalowano",
+      "added": "Dodano",
+      "restored": "Przywrócono",
+      "removed": "Usunięto",
+      "updated": "Zaktualizowano",
+      "enabled": "Włączono",
+      "disabled": "Wyłączono",
       "withDependencies": "Razem z zależnościami: {{names}}"
     },
     "failed": {
@@ -1066,8 +1121,8 @@
     },
     "undone": "Zmiana cofnięta",
     "undoFailed": "Nie udało się cofnąć zmiany",
-    "applyCancelled": "Instalacja anulowana — instancja bez zmian",
-    "applyBlockedSkipped": "Mod nie został zainstalowany: jego plik trzeba pobrać ręcznie",
+    "applyCancelled": "Anulowano instalację",
+    "applyBlockedSkipped": "Nie zainstalowano moda",
     "dropReadOnly": "Tej instancji nie można zmieniać — pliki nie zostały dodane",
     "runningLocked": "Mody można zmienić po zamknięciu gry",
     "categoriesExplain": "Kategorie pochodzą z Modrinth i CurseForge",
@@ -1121,14 +1176,14 @@
         "alpha": "+ Alfa"
       }
     },
-    "linkOffline": "Brak połączenia z internetem — nie można otworzyć linku",
-    "linkNotFound": "Pod tym linkiem nic nie znaleziono na Modrinth ani CurseForge",
-    "linkWrongType": "{{type}}: nie można zainstalować w tej instancji",
-    "linkUnsupported": "To nie jest link do strony Modrinth ani CurseForge",
+    "linkOffline": "Nie udało się otworzyć linku",
+    "linkNotFound": "Pod tym linkiem nic nie znaleziono",
+    "linkWrongType": "Nie można zainstalować w tej instancji",
+    "linkUnsupported": "Ten link nie jest obsługiwany",
     "favoriteAdd": "Dodaj do ulubionych",
     "favoriteRemove": "Usuń z ulubionych",
-    "favoriteAdded": "{{title}} dodano do ulubionych",
-    "favoriteRemoved": "{{title}} usunięto z ulubionych",
+    "favoriteAdded": "Dodano do ulubionych",
+    "favoriteRemoved": "Usunięto z ulubionych",
     "installElsewhere": "Do innej instancji",
     "origin": {
       "pack": "z modpacka",
@@ -1151,9 +1206,9 @@
       "none": "Brak powiązań z innymi modami"
     },
     "modpackDownloadFailed": "Nie udało się pobrać modpacka",
-    "modpackDownloadFailedHint": "{{source}} nie przesłał archiwum modpacka: sprawdź połączenie i spróbuj ponownie.",
-    "worldsTabFiles": "Światy i paczki danych instaluje się w karcie „Światy”",
-    "worldsTabLink": "{{type}}: instaluje się je w karcie „Światy”",
+    "modpackDownloadFailedHint": "{{source}} nie przesłał archiwum modpacka",
+    "worldsTabFiles": "Nie dodano światów ani paczek danych",
+    "worldsTabLink": "{{type}} instaluje się w karcie „Światy”",
     "conflict": {
       "title": "Zostaw jedną wersję",
       "text": "Pozostałe wersje trafią do „Ostatnio usunięte”.",
@@ -1173,7 +1228,7 @@
       "done_few": "{{count}} zbędne kopie w koszu",
       "done_many": "{{count}} zbędnych kopii w koszu",
       "done_other": "{{count}} zbędnej kopii w koszu",
-      "doneHint": "Można je przywrócić z kosza na dole biblioteki",
+      "doneHint": "Przywrócisz je z kosza na dole biblioteki",
       "failed": "Nie udało się usunąć kopii"
     },
     "fromDisk": "Z dysku",
@@ -1194,7 +1249,17 @@
     "showFile": "Pokaż w folderze",
     "catalog": "Katalog",
     "switchTo": "Przełącz na {{version}}",
-    "addWays": "Inne sposoby"
+    "addWays": "Inne sposoby",
+    "notFoundModReason": "CurseForge ani Modrinth nie zwróciły plików",
+    "worldsTabFilesHint": "Zainstaluj je w karcie „Światy”",
+    "identifyNoneHint": "Tych modów nie ma na CurseForge ani Modrinth",
+    "trashClearFailedHint": "Może są otwarte w grze",
+    "dropReadOnlyTitle": "Nie dodano plików",
+    "dropReadOnlyHint": "Tej instancji nie można zmieniać",
+    "linkNotFoundHint": "Ani na Modrinth, ani na CurseForge",
+    "linkUnsupportedHint": "Podaj link do strony Modrinth lub CurseForge",
+    "applyCancelledHint": "Instancja pozostała bez zmian",
+    "applyBlockedSkippedHint": "Jego plik trzeba pobrać ręcznie"
   },
   "nav": {
     "play": "Graj"
@@ -1209,21 +1274,21 @@
       "find": "Znajdź",
       "notFound": "Nie znaleziono instancji",
       "browsePublic": "Publiczne instancje",
-      "loadError": "Nie udało się wczytać modpacka z serwera",
-      "timeoutHint": "Serwer Grubie nie odpowiedział na czas: sprawdź połączenie i spróbuj ponownie.",
-      "loadErrorHint": "Serwer Grubie nie zwrócił instancji: sprawdź połączenie i spróbuj ponownie."
+      "loadError": "Nie udało się wczytać instancji",
+      "timeoutHint": "Serwer Grubie nie odpowiedział na czas",
+      "loadErrorHint": "Serwer Grubie nie zwrócił instancji"
     },
     "fromFile": {
       "error": "Nie rozpoznano pliku",
       "loaderVersionMissing": "Modpack nie podaje wersji loadera — wybierz ją ręcznie.",
       "loaderVersionNotFound": "Nie znaleziono wersji loadera z modpacka — wybierz ją ręcznie.",
-      "errorUnsupported": "Obsługiwane: .mrpack, paczki zip z CurseForge oraz eksporty z Grubie, Prism lub MultiMC."
+      "errorUnsupported": "Użyj .mrpack, zip z CurseForge lub eksportu launchera"
     },
     "dropTitle": "Upuść plik",
     "dropDescription": "Instancja .mrpack lub .zip albo plik motywu",
     "dropUnsupported": "Potrzebny plik .mrpack lub .zip",
     "dropNoAccount": "Najpierw wybierz konto",
-    "dropNoPath": "Plik niedostępny — zapisz go na dysku",
+    "dropNoPath": "Plik jest niedostępny",
     "preview": {
       "title": "Zostanie utworzone",
       "content": "Zawartość",
@@ -1241,7 +1306,8 @@
       "fromFile": {
         "2": "Plik można po prostu upuścić na okno launchera — import zacznie się sam."
       }
-    }
+    },
+    "dropNoPathHint": "Zapisz go na dysku i przeciągnij ponownie"
   },
   "servers": {
     "title": "Serwery",
@@ -1357,7 +1423,7 @@
       "createInstance": "Utwórz instancję",
       "pick": "Użyj tego serwera",
       "packFailed": "Nie udało się pobrać modpacka serwera",
-      "packFailedHint": "Modrinth nie zwrócił pliku modpacka. Spróbuj ponownie później.",
+      "packFailedHint": "Modrinth nie zwrócił pliku modpacka",
       "regions": {
         "us_east": "USA Wschód",
         "us_west": "USA Zachód",
@@ -1431,11 +1497,11 @@
   },
   "voice": {
     "title": "Czat głosowy",
-    "noiseSuppressionFailed": "Tłumienie szumów nie zadziałało i zostało wyłączone",
-    "processingFailed": "Przetwarzanie mikrofonu nie uruchomiło się i zostało wyłączone",
+    "noiseSuppressionFailed": "Tłumienie szumów nie zadziałało",
+    "processingFailed": "Przetwarzanie mikrofonu nie ruszyło",
     "micTestGateHint": "Znacznik na mierniku to próg: wszystko ciszej nie jest wysyłane",
     "micLevelDb": "{{value}} dB",
-    "pttUnavailable": "Skrót „naciśnij, aby mówić” jest niedostępny — mikrofon pozostaje otwarty",
+    "pttUnavailable": "Klawisz rozmowy jest niedostępny",
     "volume": "Głośność",
     "connected": "W rozmowie",
     "connecting": "Łączenie…",
@@ -1486,8 +1552,8 @@
     "micFailedHint": "Jesteś w pokoju w trybie tylko do słuchania.",
     "micTestSilent": "Do mikrofonu nie dociera żaden dźwięk",
     "deviceGoneHint": "Zapisanego urządzenia już nie ma, używane jest systemowe.",
-    "inputDeviceGone": "Odłączono mikrofon — przełączono na systemowy",
-    "outputDeviceGone": "Odłączono wyjście audio — przełączono na systemowe",
+    "inputDeviceGone": "Mikrofon odłączony",
+    "outputDeviceGone": "Wyjście audio odłączone",
     "errorNoToken": "Serwer nie przyznał dostępu do czatu głosowego",
     "errorRejected": "Serwer głosowy odrzucił połączenie",
     "errorUnreachable": "Serwer głosowy jest nieosiągalny",
@@ -1500,9 +1566,14 @@
     "speakingCount_many": "Mówi {{count}} osób",
     "speakingCount_other": "Mówi {{count}} osoby",
     "deviceSwitchFailed": "Nie udało się przełączyć urządzenia",
-    "pttPermission": "Zezwól Grubie Launcher na dostęp w Dostępności",
-    "pttPermissionHint": "Włącz Grubie Launcher w „Dostępności” macOS i przypisz klawisz ponownie.",
-    "allSettings": "Wszystkie ustawienia głosu"
+    "pttPermission": "Wymagany dostęp do ułatwień w macOS",
+    "pttPermissionHint": "Włącz tam Grubie Launcher i ustaw klawisz ponownie",
+    "allSettings": "Wszystkie ustawienia głosu",
+    "pttUnavailableHint": "Mikrofon pozostaje włączony",
+    "noiseSuppressionFailedHint": "Rozmowa trwa bez niego",
+    "processingFailedHint": "Rozmowa trwa bez niego",
+    "inputDeviceGoneHint": "Włączono mikrofon systemowy",
+    "outputDeviceGoneHint": "Włączono urządzenie systemowe"
   },
   "groups": {
     "tab": "Grupy",
@@ -1534,7 +1605,7 @@
     "invitedBy": "Zaprasza: {{nickname}}",
     "accept": "Przyjmij",
     "decline": "Odrzuć",
-    "joined": "Dołączono do grupy „{{group}}”",
+    "joined": "Dołączono do grupy",
     "codeNotFound": "Nie znaleziono grupy z tym kodem",
     "joinCodeError": "Nie udało się dołączyć do grupy",
     "loadFailed": "Nie udało się wczytać grup",
@@ -1549,7 +1620,7 @@
     "unban": "Odbanuj",
     "bannedToast": "Zbanowano Cię w tej grupie",
     "fullToast": "Ta grupa jest pełna",
-    "rateLimitedToast": "Za dużo prób — odczekaj minutę",
+    "rateLimitedToast": "Za dużo prób, poczekaj minutę",
     "muteNotifications": "Wycisz powiadomienia",
     "unmuteNotifications": "Włącz powiadomienia",
     "transferOwner": "Przekaż własność",
@@ -1566,7 +1637,7 @@
     "nothingFound": "Nic nie znaleziono",
     "nothingFoundHint": "Spróbuj innej nazwy lub kodu zaproszenia.",
     "createHint": "Kod zaproszenia pojawi się od razu: przekaż go znajomym.",
-    "created": "Utworzono grupę „{{name}}”",
+    "created": "Utworzono grupę",
     "joinByCodeHint": "Wpisz kod otrzymany od znajomego.",
     "manage": "Ustawienia grupy",
     "groupActions": "Czynności grupy",
@@ -1578,7 +1649,7 @@
     "youAreMember": "Twoja rola: członek",
     "inviteCode": "Kod zaproszenia",
     "inviteSentShort": "Wysłano",
-    "inviteTimeout": "{{nickname}} — serwer Grubie nie odpowiedział, zaproś ponownie",
+    "inviteTimeout": "Nie udało się zaprosić do grupy",
     "membersCount_one": "{{count}} członek",
     "membersCount_few": "{{count}} członków",
     "membersCount_many": "{{count}} członków",
@@ -1600,8 +1671,8 @@
     "banApplied": "Zbanowano gracza w grupie",
     "renameHint": "Nową nazwę zobaczą wszyscy w grupie.",
     "inviteHint": "Zaproszenie przyjdzie w launcherze: jedno kliknięcie i znajomy jest w grupie.",
-    "alreadyJoined": "Już jesteś w „{{group}}”",
-    "noGameInviteRecipients": "Nie ma kogo zaprosić: w tej grupie nie ma Twoich znajomych",
+    "alreadyJoined": "Już jesteś w tej grupie",
+    "noGameInviteRecipients": "Nie ma kogo zaprosić do gry",
     "inviteSending": "Wysyłanie…",
     "voicePinging": "Wzywanie…",
     "deleteQuestion": "Usunąć grupę „{{name}}”?",
@@ -1618,7 +1689,11 @@
       "choose": "Wybierz modpack grupy",
       "noChoices": "Opublikuj modpack, aby powiązać go z grupą",
       "clear": "Usuń modpack"
-    }
+    },
+    "voicePingFailed": "Nie udało się zawołać na rozmowę",
+    "gameInvitesFailed": "Nie udało się zaprosić do gry",
+    "voicePingFrom": "{{nickname}} cię woła",
+    "checkConnection": "Sprawdź połączenie z serwerem Grubie"
   },
   "voiceCall": {
     "start": "Zadzwoń",
@@ -1627,11 +1702,11 @@
     "accept": "Odbierz",
     "decline": "Odrzuć",
     "cancel": "Anuluj",
-    "declined": "{{nickname}} odrzuca połączenie",
-    "noAnswer": "{{nickname}} nie odbiera",
-    "missed": "Nieodebrane połączenie od {{nickname}}",
-    "cancelledByPeer": "{{nickname}} anuluje połączenie",
-    "busy": "Linia zajęta — trwa już inne połączenie",
+    "declined": "Odrzucono połączenie",
+    "noAnswer": "Brak odpowiedzi",
+    "missed": "Nieodebrane połączenie",
+    "cancelledByPeer": "Anulowano połączenie",
+    "busy": "Linia zajęta",
     "offline": "Ten gracz jest offline",
     "error": "Błąd połączenia",
     "tooSoon": "Zadzwoń trochę później",
@@ -1639,15 +1714,17 @@
     "notificationTitle": "Połączenie przychodzące",
     "notificationBody": "{{nickname}} dzwoni",
     "peerPlaying": "Gra w {{version}}",
-    "willLeaveRoom": "Opuścisz „{{room}}”"
+    "willLeaveRoom": "Opuścisz „{{room}}”",
+    "busyHint": "Trwa już inna rozmowa"
   },
   "groupInvite": {
     "title": "Zaproszenie do grupy",
     "body": "{{nickname}} zaprasza do grupy „{{group}}”",
     "accept": "Przyjmij",
-    "joined": "Dołączono do grupy „{{group}}”",
+    "joined": "Dołączono do grupy",
     "gone": "Zaproszenie wygasło",
-    "acceptFailed": "Nie udało się przyjąć zaproszenia"
+    "acceptFailed": "Nie udało się przyjąć zaproszenia",
+    "from": "Od {{nickname}}"
   },
   "settings": {
     "title": "Ustawienia",
@@ -1789,18 +1866,18 @@
         "appData": "Pliki tymczasowe",
         "other": "Inne"
       },
-      "actionFailedHint": "Część plików jest używana przez grę lub chroniona: nie udało się ich usunąć.",
+      "actionFailedHint": "Część plików jest używana przez grę lub chroniona",
       "cleanupInstancesConfirmTitle": "Przenieść uszkodzone foldery instancji do kosza?",
       "cleanupInstancesConfirmBody": "Launcher nie może otworzyć tych folderów, więc trafią do kosza: {{names}}.",
       "cleanupInstancesData": "Uwaga: {{names}} zawierają światy lub serwer.",
-      "cleanupInstancesKept": "Pozostawiono na miejscu, kosz ich nie przyjął: {{names}}",
+      "cleanupInstancesKept": "Kosz nie przyjął części folderów",
       "cleanupBackupsConfirmTitle": "Usunąć osierocone kopie zapasowe?",
       "cleanupBackupsConfirmBody": "Usuwa kopie usuniętych i przemianowanych światów, pozostałe zostają.",
       "dedupeConfirmTitle": "Połączyć identyczne pliki?",
       "dedupeConfirmBody": "Takie same mody, paczki zasobów i shadery zajmą miejsce tylko raz, a instancje się nie zmienią.",
       "dedupeConfirm": "Połącz",
       "dedupeSaved": "Wspólne pliki instancji oszczędzają już {{size}}",
-      "dedupeUnsupported": "Dysk nie obsługuje wspólnych plików, więc część pozostała kopiami.",
+      "dedupeUnsupported": "Część plików pozostała kopiami",
       "categoriesTitle": "Co zajmuje miejsce",
       "reclaimTitle": "Zwolnij miejsce",
       "nothingToClean": "Nie ma czego czyścić — w folderze jest porządek",
@@ -1818,10 +1895,14 @@
       "restCount_few": "i jeszcze {{count}} instancje",
       "offerCount_many": "{{count}} elementów",
       "offerCount_one": "{{count}} element",
-      "offerCount_few": "{{count}} elementy"
+      "offerCount_few": "{{count}} elementy",
+      "busyToast": "Czyszczenie jest teraz niedostępne",
+      "busyHint": "Trwa instalacja lub działa gra",
+      "dedupeUnsupportedHint": "Dysk nie obsługuje wspólnych plików",
+      "cleanupInstancesKeptHint": "Pozostały na miejscu"
     },
     "devModeDescription": "Zgłasza każdy błąd interfejsu i dodaje do menu instancji polecenie uruchomienia",
-    "voiceMicTestErrorHint": "Sprawdź uprawnienia {{os}} i wybrane urządzenie.",
+    "voiceMicTestErrorHint": "Sprawdź uprawnienia {{os}} i wybrane urządzenie",
     "autoWorldBackup": "Automatyczne kopie zapasowe światów",
     "worldBackupKeep": "Przechowuj kopie",
     "worldBackupKeepDescription": "Ile automatycznych kopii przechowywać na świat; ręczne nie są usuwane",
@@ -1886,7 +1967,8 @@
       "updateChannel": "Aktualizacje modów",
       "catalogLinks": "Otwieraj linki Modrinth i CurseForge w Grubie",
       "catalogLinksDescription": "Przyciski „Install” na modrinth.com i curseforge.com otworzą Grubie",
-      "catalogLinksFailed": "System nie pozwolił Grubie otwierać tych linków"
+      "catalogLinksFailed": "Nie udało się skonfigurować linków",
+      "catalogLinksFailedHint": "System nie pozwolił Grubie ich otwierać"
     },
     "interface": {
       "groups": {
@@ -2320,8 +2402,8 @@
         "keywords": "instancje panel boczny ile limit liczba ukryte pokaż"
       }
     },
-    "voicePttCaptureTimeout": "Nie naciśnięto żadnego klawisza — skrót się nie zmienił.",
-    "voicePttCaptureUnavailable": "Launcher nie widzi klawiszy globalnych — sprawdź antywirus i uruchom launcher ponownie.",
+    "voicePttCaptureTimeout": "Nie naciśnięto klawisza, skrót bez zmian",
+    "voicePttCaptureUnavailable": "Sprawdź antywirus i uruchom launcher ponownie",
     "agentChatSync": "Synchronizacja czatów asystenta",
     "accountSync": "Synchronizacja przez konto Grubie",
     "accountSyncDescription": "Motywy, „Moje skiny” i ustawienia launchera poza pamięcią, Javą i folderami",
@@ -2383,7 +2465,7 @@
       "repliesTitle": "Odpowiedzi pomocy technicznej",
       "errorLogCount": "Wpisy: {{n}} · ostatni {{time}}"
     },
-    "resetAllDone": "Przywrócono ustawienia domyślne",
+    "resetAllDone": "Ustawienia zresetowane",
     "directConnect": "Bezpośrednie połączenie ze znajomymi",
     "directConnectDescription": "„Grajcie razem” idzie bezpośrednio, z pominięciem Grubie: niższy ping, ale znajomy widzi Twoje IP",
     "overlayToasts": "Powiadomienia nad grą",
@@ -2395,11 +2477,12 @@
     },
     "links": {
       "agent": "Otwórz asystenta"
-    }
+    },
+    "voicePttCaptureUnavailableDetails": "Launcher nie widzi klawiszy globalnych, więc mikrofon pozostaje włączony."
   },
   "skinView": {
     "title": "Podgląd skina",
-    "error": "Błąd ładowania skina"
+    "error": "Nie udało się wczytać skina"
   },
   "versions": {
     "added": "Dodano instancję",
@@ -2408,11 +2491,11 @@
     "duplicate": "Duplikuj instancję",
     "port": "Przenieś na inną wersję…",
     "copyName": "{{name}} — kopia",
-    "duplicating": "Kopiowanie „{{name}}”…",
-    "duplicated": "Utworzono kopię „{{name}}”",
+    "duplicating": "Kopiowanie instancji",
+    "duplicated": "Utworzono kopię",
     "duplicatedHint": "Kopia nie dostaje aktualizacji publikacji i można ją opublikować osobno.",
     "duplicateError": "Nie udało się skopiować instancji",
-    "duplicateErrorHint": "Sprawdź wolne miejsce na dysku i spróbuj ponownie.",
+    "duplicateErrorHint": "Sprawdź wolne miejsce na dysku",
     "shortcutCreated": "Utworzono skrót na pulpicie",
     "shortcutFailed": "Nie udało się utworzyć skrótu",
     "launchNotFound": "Nie znaleziono instancji do uruchomienia",
@@ -2452,9 +2535,9 @@
     "discardChanges": "Odrzuć zmiany",
     "closeAnyway": "Zamknij bez zapisywania",
     "deleted": "Usunięto instancję",
-    "deletedHint": "Kosz systemowy nie przyjął folderu, więc został usunięty na zawsze.",
+    "deletedHint": "Kosz nie przyjął folderu, usunięto go na stałe",
     "trashed": "Przeniesiono instancję do kosza",
-    "trashedHint": "Folder pozostanie w koszu systemowym, dopóki go nie opróżnisz.",
+    "trashedHint": "Możesz ją przywrócić z kosza systemowego",
     "updateAheadHint": "Publikacja z tego komputera zastąpi nowszą wersję na serwerze.",
     "hostChanged": "Host zmienił instancję",
     "runWithoutUpdating": "Uruchom bez aktualizacji",
@@ -2463,16 +2546,16 @@
     "notSavedHint": "Zmiany instancji nie są zapisane. Zamknięcie je odrzuci.",
     "updateError": "Nie udało się zaktualizować instancji",
     "integrityOk": "Integralność instancji potwierdzona",
-    "integrityError": "Błąd sprawdzania integralności",
+    "integrityError": "Nie udało się sprawdzić integralności",
     "installError": "Nie udało się zainstalować instancji",
     "checkIntegrity": "Sprawdź integralność",
-    "renameError": "Błąd zmiany nazwy",
+    "renameError": "Nie udało się zmienić nazwy instancji",
     "serversSaveError": "Nie udało się zapisać listy serwerów",
-    "serversSaveErrorHint": "Sprawdź, czy plik servers.dat instancji daje się odczytać i nie jest zablokowany przez działającą grę.",
+    "serversSaveErrorHint": "Zamknij grę, może blokować servers.dat",
     "logoSaveError": "Nie udało się zapisać logo",
-    "organizeSaveFailed": "Nie udało się zapisać tagów, grup i kolejności",
+    "organizeSaveFailed": "Nie udało się zapisać grup i tagów",
     "organizeLoadFailed": "Nie udało się odczytać tagów, grup i kolejności",
-    "organizeLoadFailedHint": "instances.json jest uszkodzony lub zajęty, więc grupy i tagi są zablokowane: uruchom launcher ponownie.",
+    "organizeLoadFailedHint": "Uruchom launcher ponownie",
     "publishError": "Nie udało się opublikować instancji",
     "deleteError": "Nie udało się usunąć instancji",
     "createingServer": "Tworzenie serwera",
@@ -2490,7 +2573,7 @@
     "ownerUpdatesHint": "Instancja {{nickname}}, aktualizacje przychodzą od autora",
     "syncReplacesFiles": "Twoje zmiany w konfiguracjach i światach przepadną",
     "syncInterrupted": "Synchronizacja nie została ukończona",
-    "syncInterruptedHint": "Część plików została już zastąpiona: sprawdź integralność instancji.",
+    "syncInterruptedHint": "Część plików zastąpiono, sprawdź integralność instancji",
     "syncServers": {
       "hint": "Lista serwerów zostanie zastąpiona listą hosta. Te Twoje wpisy znikną:",
       "unknownHint": "Nie udało się odczytać listy serwerów. Po synchronizacji zostaną tylko adresy hosta.",
@@ -2505,8 +2588,8 @@
     "shareOtherFiles": "Inne pliki",
     "updateLogo": "Logo",
     "versionShareDel": "Wycofaj publikację",
-    "shareGone": "Usunięto publikację: {{name}}",
-    "shareGoneHint": "Instancja została na tym komputerze i można ją opublikować ponownie.",
+    "shareGone": "Usunięto publikację",
+    "shareGoneHint": "Instancja została i można ją opublikować ponownie",
     "searchPlaceholder": "Znajdź instancję",
     "create": "Nowa instancja",
     "never": "Nigdy nie uruchomiono",
@@ -2547,11 +2630,11 @@
     "eulaLink": "EULA Minecrafta",
     "listLoadError": "Nie udało się wczytać listy wersji Minecrafta",
     "loaderListLoadError": "Nie udało się wczytać listy wersji loadera",
-    "serverCoreLoadError": "Nie udało się wczytać listy rdzeni serwera",
-    "modpackGoneHint": "Serwer podaje, że ta paczka już nie istnieje: została usunięta lub wycofana z publikacji.",
-    "modpackUnavailableHint": "Serwer Grubie nie odpowiedział, a opublikowana instancja jest nietknięta: spróbuj później.",
-    "deleteErrorHint": "Pliki mogą być zajęte przez grę lub antywirusa: zamknij grę i spróbuj ponownie.",
-    "deleteBusyHint": "Launcher jest zajęty inną instalacją lub usuwaniem: poczekaj, aż skończy, i spróbuj ponownie.",
+    "serverCoreLoadError": "Nie udało się wczytać rdzeni serwera",
+    "modpackGoneHint": "Instancję usunięto lub wycofano z publikacji",
+    "modpackUnavailableHint": "Serwer Grubie nie odpowiedział, instancja bez zmian",
+    "deleteErrorHint": "Pliki blokuje gra lub antywirus",
+    "deleteBusyHint": "Poczekaj na koniec innej instalacji lub usuwania",
     "groups": {
       "create": "Nowa grupa",
       "placeholder": "Nazwa grupy",
@@ -2563,7 +2646,7 @@
       "rename": "Zmień nazwę grupy",
       "moveUp": "Przesuń w górę",
       "moveDown": "Przesuń w dół",
-      "removed": "Usunięto grupę „{{name}}”"
+      "removed": "Usunięto grupę"
     },
     "deleteInstance": "Usuń instancję",
     "serverInstall": "Zainstaluj serwer",
@@ -2590,7 +2673,7 @@
     },
     "runCommand": "Polecenie uruchomienia",
     "runCommandError": "Nie udało się zbudować polecenia uruchomienia",
-    "runCommandErrorHint": "Instancja może nie być zainstalowana albo brakuje Javy: sprawdź integralność i spróbuj ponownie.",
+    "runCommandErrorHint": "Sprawdź integralność: brak plików instancji lub Javy",
     "resetConfirm": {
       "title": "Odrzucić niezapisane zmiany?",
       "body": "Przepadnie: {{kinds}}."
@@ -2599,7 +2682,7 @@
     "repairHint": "Brakuje plików gry: zostaną pobrane ponownie.",
     "integrityHint": "Pobiera ponownie brakujące i uszkodzone pliki gry i modów",
     "integrityBlocked": {
-      "noAccount": "Wybierz konto, aby sprawdzić pliki.",
+      "noAccount": "Wybierz konto, aby sprawdzić pliki",
       "offline": "Do pobrania brakujących plików potrzebne jest połączenie z internetem.",
       "running": "Zamknij grę przed sprawdzeniem plików."
     },
@@ -2632,7 +2715,7 @@
       "delete": "Usuń",
       "deleted": "Usunięto zrzut ekranu",
       "deleteFailed": "Nie udało się usunąć zrzutu ekranu",
-      "deletedHint": "Plik trafi do kosza systemowego.",
+      "deletedHint": "Plik trafi do kosza systemowego",
       "loadFailed": "Nie udało się otworzyć zrzutów ekranu"
     },
     "tabsLabel": "Sekcje instancji",
@@ -2673,9 +2756,9 @@
       "confirm": "Usuń kopię",
       "menu": "Usuń moją kopię",
       "trashed": "Przeniesiono kopię do kosza",
-      "trashedHint": "Folder zostanie w koszu, dopóki go nie opróżnisz, a publikacja jest nietknięta.",
+      "trashedHint": "Publikacja pozostała na miejscu",
       "deleted": "Usunięto kopię",
-      "deletedHint": "Kosz nie przyjął folderu, więc usunięto go na zawsze, a publikacja została.",
+      "deletedHint": "Kosz nie przyjął folderu, publikacja pozostała",
       "ask": "Usunąć swoją kopię „{{name}}”?"
     },
     "playBlocked": {
@@ -2697,7 +2780,7 @@
       "publishedAhead": "Opublikowana wersja jest nowsza niż ta instancja",
       "publishSectionTitle": "Co zmieni się na serwerze"
     },
-    "deleteRemoteErrorHint": "Serwer Grubie nie zdjął publikacji, a instancja na komputerze jest cała: spróbuj później.",
+    "deleteRemoteErrorHint": "Serwer Grubie nie zdjął publikacji, instancja jest cała",
     "libraryUnreadable": "Nie udało się odczytać listy instancji",
     "libraryUnreadableHint": "Instancje są nadal na dysku: sprawdź folder versions i dysk, a potem spróbuj ponownie.",
     "rejected": {
@@ -2722,7 +2805,7 @@
       "body": "Niezapisane: {{kinds}} — gra uruchomi się już z tymi zmianami.",
       "saveAndPlay": "Zapisz i graj"
     },
-    "renamed": "Zmieniono nazwę instancji na „{{name}}”",
+    "renamed": "Zmieniono nazwę instancji",
     "renameApply": "Zmień nazwę",
     "overview": {
       "attention": "Wymaga uwagi",
@@ -2745,7 +2828,10 @@
     },
     "meta": {
       "memory": "{{value}} GB RAM"
-    }
+    },
+    "listLoadFailed": "Nie udało się wczytać wersji Minecrafta",
+    "organizeReadFailed": "Nie udało się odczytać grup i tagów",
+    "organizeLoadFailedDetails": "Plik instances.json jest uszkodzony lub zajęty, więc grupy i tagi są zablokowane"
   },
   "port": {
     "title": "Przenoszenie „{{name}}”",
@@ -2764,11 +2850,11 @@
     "current": "obecna",
     "versionsFailed": "Lista wersji się nie wczytała",
     "nothingToCheck": "Instancja nie ma modów ani paczek — przeniesione zostaną tylko ustawienia i światy.",
-    "creating": "Tworzenie „{{name}}”…",
-    "created": "„{{name}}” jest gotowa",
-    "blocked": "Nie pobrano (autor zabrania pobierania przez launchery na CurseForge): {{names}}.",
-    "copyFailed": "Części ustawień lub światów nie skopiowano.",
-    "versionFailed": "Nie znaleziono wersji loadera dla tej wersji Minecrafta.",
+    "creating": "Tworzenie instancji…",
+    "created": "Instancja gotowa",
+    "blocked": "Niepobrane mody: {{count}}",
+    "copyFailed": "Nie skopiowano części ustawień lub światów",
+    "versionFailed": "Brak pasującej wersji loadera",
     "groups": {
       "updated": "Zostaną przeniesione",
       "added": "Zostaną dodane jako nowe zależności",
@@ -2777,7 +2863,8 @@
       "missing": "Brak wersji dla {{target}}",
       "unchecked": "Nie udało się sprawdzić — nie zostaną przeniesione",
       "localMod": "Mody lokalne — nie zostaną przeniesione"
-    }
+    },
+    "blockedDetails": "Autor zabronił pobierania przez launchery na CurseForge: {{names}}."
   },
   "modSets": {
     "title": "Zestawy modów",
@@ -2792,14 +2879,14 @@
     "mergeHint": "Zestaw „{{name}}” już istnieje: mody zostaną do niego dodane ({{count}}).",
     "nothingToSave": "Nie ma tu modów z Modrinth ani CurseForge do zapisania.",
     "save": "Zapisz",
-    "saved": "Zapisano zestaw „{{name}}”",
+    "saved": "Zapisano zestaw",
     "saveFailed": "Nie udało się zapisać zestawów",
     "applyTitle": "Dodaj zestaw",
     "applyDescription": "Wersje modów zostaną dobrane pod {{target}}, zależności dodadzą się same.",
     "empty": "Zaznacz mody na liście i wybierz „Do zestawu”",
     "items": "Mody: {{count}}",
     "delete": "Usuń zestaw",
-    "deleted": "Usunięto zestaw „{{name}}”",
+    "deleted": "Usunięto zestaw",
     "add": "Dodaj ({{count}})",
     "added": "Dodano z zestawu: {{count}}",
     "emptySet": "Zestaw jest pusty.",
@@ -2827,11 +2914,12 @@
     "collectionInvalid": "Wklej link w postaci modrinth.com/collection/…",
     "importAction": "Importuj",
     "collectionNotFound": "Nie znaleziono kolekcji lub jest prywatna",
-    "collectionEmpty": "Kolekcja nie zawiera modów, paczek zasobów, shaderów ani paczek danych",
+    "collectionEmpty": "W kolekcji nie ma nic do zapisania",
     "collectionDefaultName": "Kolekcja Modrinth",
-    "collectionImported": "Zapisano zestaw „{{name}}”, elementów: {{count}}",
-    "collectionFailed": "Nie udało się wczytać kolekcji z Modrinth",
-    "favorites": "Ulubione"
+    "collectionImported": "Zapisano zestaw, elementów: {{count}}",
+    "collectionFailed": "Nie udało się wczytać kolekcji",
+    "favorites": "Ulubione",
+    "collectionEmptyHint": "Brak modów, paczek zasobów, shaderów i paczek danych"
   },
   "modGroups": {
     "toGroup": "Do grupy",
@@ -2845,22 +2933,23 @@
     "create": "Utwórz",
     "rename": "Zmień nazwę",
     "delete": "Usuń grupę",
-    "deleted": "Usunięto grupę „{{name}}”, jej mody zostały w instancji",
-    "moved": "Przeniesiono do „{{name}}”: {{count}}",
+    "deleted": "Usunięto grupę",
+    "moved": "Przeniesiono do grupy: {{count}}",
     "enableAll": "Włącz całą grupę",
     "disableAll": "Wyłącz całą grupę",
     "expand": "Rozwiń grupę",
     "collapse": "Zwiń grupę",
     "menu": "Działania z grupą",
     "saveFailed": "Nie udało się zapisać grup",
-    "explain": "Grupa to folder na liście modów, nie wpływa na grę."
+    "explain": "Grupa to folder na liście modów, nie wpływa na grę.",
+    "deletedHint": "Mody pozostały w instancji"
   },
   "app": {
-    "startupError": "Błąd uruchamiania",
-    "authlibUnavailable": "Moduł logowania niedostępny — połącz się z internetem",
-    "authlibDownloadFailed": "Moduł logowania się nie pobrał — sprawdź połączenie",
+    "startupError": "Nie udało się uruchomić gry",
+    "authlibUnavailable": "Moduł logowania jest niedostępny",
+    "authlibDownloadFailed": "Nie pobrano modułu logowania",
     "jarUrlNameTitle": "Nie uruchomi się: „!” na końcu nazwy",
-    "jarUrlNameHint": "Loader nie czyta folderu z „!” na końcu: usuń ten znak z nazwy instancji.",
+    "jarUrlNameHint": "Usuń „!” z nazwy instancji",
     "sponsored": "Reklama",
     "hideAd": "Ukryj reklamę",
     "adHidden": "Reklama ukryta",
@@ -2876,24 +2965,30 @@
     },
     "updateFailed": "Launcher się nie zaktualizował",
     "updateLoopTitle": "Uruchamia się stara wersja",
-    "updateLoopHint": "{{path}} otwiera starą wersję: uruchom launcher ze skrótu lub zainstaluj go ponownie.",
+    "updateLoopHint": "Uruchom launcher ze skrótu lub zainstaluj go ponownie",
     "updateSignatureTitle": "Aktualizacja nie została zainstalowana",
-    "updateSignatureHint": "Wersja {{version}} bez podpisu Grubie została usunięta: jeśli to się powtórzy, pobierz launcher z grubielauncher.com.",
+    "updateSignatureHint": "Usunięto wersję {{version}} bez podpisu Grubie",
     "startupNoVersion": "Nie wybrano instancji do uruchomienia",
-    "startupNoVersionHint": "Wybierz instancję na liście po lewej lub zainstaluj nową.",
+    "startupNoVersionHint": "Wybierz instancję po lewej lub zainstaluj nową",
     "startupNoAccount": "Brak aktywnego konta",
-    "startupNoAccountHint": "Dodaj lub wybierz konto i spróbuj ponownie.",
+    "startupNoAccountHint": "Dodaj lub wybierz konto",
     "startupNoPaths": "Foldery launchera nie są skonfigurowane",
-    "startupNoPathsHint": "Sprawdź ścieżki launchera i Minecrafta w ustawieniach.",
+    "startupNoPathsHint": "Sprawdź ścieżki launchera i Minecrafta w ustawieniach",
     "routeBlocked": {
       "noAccount": "Ta sekcja otworzy się po zalogowaniu na konto Grubie",
-      "offlineAccount": "Ta sekcja nie jest dostępna na koncie offline"
+      "offlineAccount": "Ta sekcja nie jest dostępna na koncie offline",
+      "noAccountTitle": "Zaloguj się na konto Grubie",
+      "offlineAccountTitle": "Niedostępne na koncie offline"
     },
     "initError": "Nie udało się uruchomić launchera",
     "locked": {
       "launching": "Niedostępne podczas uruchamiania gry.",
       "playing": "Niedostępne, gdy gra jest uruchomiona — zamknij ją, aby zmienić ustawienia."
-    }
+    },
+    "updateSignatureDetails": "Jeśli to się powtórzy, pobierz launcher z grubielauncher.com.",
+    "updateLoopDetails": "Starą wersję otwiera plik {{path}}.",
+    "authlibDownloadFailedHint": "Sprawdź połączenie z internetem",
+    "authlibUnavailableHint": "Połącz się z internetem"
   },
   "game": {
     "download": "Pobierz"
@@ -2930,9 +3025,10 @@
     "openWorlds": "Katalog",
     "findDatapacks": "Szukaj w katalogu",
     "alreadyInWorld": "Ta paczka danych jest już w świecie",
-    "noVersion": "Brak wersji dla Minecraft {{version}}",
-    "blocked": "Autor pozwala pobierać plik tylko ze strony CurseForge — otwórz stronę projektu",
-    "downloadFailed": "Archiwum się nie pobrało. Sprawdź połączenie i spróbuj ponownie."
+    "noVersion": "Brak wersji dla Minecrafta",
+    "blocked": "Plik jest tylko na CurseForge",
+    "downloadFailed": "Nie pobrano archiwum, sprawdź połączenie",
+    "blockedHint": "Autor zablokował pobieranie przez launchery"
   },
   "schematics": {
     "title": "Schematy",
@@ -2961,14 +3057,14 @@
     "transfer": "Przenieś",
     "moveTo": "Przenieś do instancji",
     "copyTo": "Kopiuj do instancji",
-    "moved": "Przeniesiono schemat do „{{instance}}”",
-    "copied": "Skopiowano schemat do „{{instance}}”",
+    "moved": "Przeniesiono schemat",
+    "copied": "Skopiowano schemat",
     "transferError": "Nie udało się przenieść schematu",
     "transferErrors": {
-      "missing": "Pliku nie ma już na dysku.",
-      "sameInstance": "Schemat jest już w tej instancji.",
-      "invalidPath": "Plik leży poza folderami schematów.",
-      "failed": "Sprawdź wolne miejsce na dysku i spróbuj ponownie."
+      "missing": "Pliku nie ma już na dysku",
+      "sameInstance": "Schemat jest już w tej instancji",
+      "invalidPath": "Plik leży poza folderami schematów",
+      "failed": "Sprawdź wolne miejsce na dysku"
     },
     "materials": {
       "title": "Materiały",
@@ -3277,7 +3373,7 @@
     "selectFolder": "Wybierz folder do eksportu",
     "nameTaken": "W folderze jest już plik o tej nazwie — launcher doda do nowego datę.",
     "success": "Wyeksportowano instancję",
-    "error": "Błąd eksportu instancji",
+    "error": "Nie udało się wyeksportować instancji",
     "contents": "Serwery, logi, zrzuty ekranu i statystyki nie trafią do archiwum.",
     "stageCopying": "Kopiowanie plików instancji",
     "stageArchiving": "Pakowanie archiwum",
@@ -3298,21 +3394,21 @@
     },
     "selectedSize": "Wybrano ≈ {{size}}",
     "mrpackLinks": "linkami do Modrinth: {{total}}",
-    "successMrpack": "Instancja wyeksportowana: linkami do Modrinth — {{linked}}, plikami w archiwum — {{packed}}",
+    "successMrpack": "Linków do Modrinth: {{linked}}, plików w archiwum: {{packed}}",
     "nothingToPick": "Nie ma jeszcze folderów gry, więc archiwum będzie zawierać tylko opis instancji."
   },
   "browser": {
     "search": "Szukaj"
   },
   "share": {
-    "limitExceeded": "Archiwum dodatkowych plików jest większe niż 512 MB",
-    "sourceTooLarge": "Wybrane pliki zajmują ponad 1 GB.",
-    "sizeUnknown": "Nie udało się odczytać rozmiaru wybranych plików.",
+    "limitExceeded": "Dodatkowe pliki ważą ponad 512 MB",
+    "sourceTooLarge": "Wybrane pliki ważą ponad 1 GB",
+    "sizeUnknown": "Nie udało się odczytać rozmiaru plików",
     "uploadFailedDescription": "Nie udało się przesłać archiwum",
     "logoFailed": "Nie udało się przesłać logo",
-    "uploadPayloadTooLarge": "Wybrane pliki są za duże do publikacji.",
-    "nameTaken": "Masz już opublikowany modpack o nazwie „{{name}}”",
-    "nameTakenHint": "Zmień nazwę tego modpacka lub usuń stary w profilu w zakładce „Modpacki”, a potem opublikuj ponownie.",
+    "uploadPayloadTooLarge": "Pliki są za duże do publikacji",
+    "nameTaken": "Masz już instancję o tej nazwie",
+    "nameTakenHint": "Zmień jej nazwę lub usuń starą w profilu",
     "publishProgress": {
       "starting": "Przygotowywanie przesyłania",
       "creatingShare": "Tworzenie udostępnienia",
@@ -3327,23 +3423,23 @@
       "error": "Błąd publikacji"
     },
     "publishErrors": {
-      "payloadTooLarge": "Pliki są za duże do publikacji — usuń część i opublikuj ponownie.",
-      "limitExceeded": "Archiwum dodatkowych plików przekracza 512 MB — usuń część i opublikuj ponownie.",
-      "sourceTooLarge": "Wybrane pliki zajmują ponad 1 GB — usuń część i opublikuj ponownie.",
-      "sizeUnknown": "Nie udało się odczytać plików — sprawdź, czy są na miejscu i nie blokuje ich inny program.",
-      "uploadFailed": "Archiwum nie trafiło na serwer Grubie — spróbuj później.",
-      "logoFailed": "Logo instancji się nie przesłało — spróbuj później albo opublikuj bez niego.",
-      "generic": "Nie udało się opublikować instancji — spróbuj później.",
-      "localMods": "Lokalne mody się nie przesłały — opublikuj ponownie.",
+      "payloadTooLarge": "Usuń część plików i opublikuj ponownie",
+      "limitExceeded": "Usuń część plików i opublikuj ponownie",
+      "sourceTooLarge": "Usuń część plików i opublikuj ponownie",
+      "sizeUnknown": "Sprawdź, czy żaden program nie blokuje plików",
+      "uploadFailed": "Archiwum nie dotarło na serwer Grubie",
+      "logoFailed": "Opublikuj bez logo lub spróbuj później",
+      "generic": "Spróbuj ponownie później",
+      "localMods": "Sprawdź pliki modów i opublikuj ponownie",
       "localModsMissing": "W folderze instancji brakuje {{files}} — przywróć je albo usuń te mody z instancji.",
       "localModsRejected": "Serwer Grubie nie przyjął {{files}} — sprawdź połączenie i opublikuj ponownie.",
-      "infected": "Wykryto złośliwy kod — instancja nie została opublikowana, sprawdź komputer antywirusem.",
+      "infected": "Nie opublikowano: przeskanuj komputer antywirusem",
       "infectedFiles": "W {{files}} wykryto złośliwy kod — usuń je z instancji i sprawdź komputer antywirusem.",
-      "filesMissing": "Części plików brakuje na serwerze Grubie — usuń je z instancji, dodaj ponownie i opublikuj.",
+      "filesMissing": "Części plików brakuje na serwerze Grubie, dodaj je ponownie",
       "filesMissingFiles": "Na serwerze Grubie brakuje {{files}} — usuń je z instancji, dodaj ponownie i opublikuj.",
-      "scanTooLarge": "Niektóre pliki są za duże, by je sprawdzić, dlatego instancja nie została opublikowana.",
+      "scanTooLarge": "Część plików jest za duża do sprawdzenia",
       "scanTooLargeFiles": "{{files}} są za duże do sprawdzenia — usuń je z instancji i opublikuj ponownie.",
-      "scanUnavailable": "Serwer Grubie nie mógł sprawdzić plików — opublikuj ponownie za kilka minut."
+      "scanUnavailable": "Opublikuj ponownie za kilka minut"
     },
     "title": "Grajcie razem",
     "streamDiagnostic": {
@@ -3367,28 +3463,28 @@
       }
     },
     "errors": {
-      "usePublicAddress": "Ten świat ma już adres — połącz się przez niego.",
+      "usePublicAddress": "Świat ma już adres. Połącz się przez niego.",
       "sessionNotOnline": "Świat jest jeszcze przygotowywany.",
-      "activeShareExists": "Dla tego konta jest już aktywna sesja dostępu.",
+      "activeShareExists": "Dostęp jest już otwarty z tego konta.",
       "notFriend": "Połączyć się mogą tylko znajomi.",
       "lanNotFound": "Nie znaleziono świata otwartego dla sieci.",
-      "localPortUnreachable": "Nie udało się połączyć ze światem na tym urządzeniu.",
+      "localPortUnreachable": "Świat na tym komputerze jest niedostępny.",
       "shareNotStarted": "Dostęp do świata nie jest jeszcze otwarty.",
-      "notAuthenticated": "Aby otworzyć dostęp do świata, zaloguj się.",
+      "notAuthenticated": "Zaloguj się, aby otworzyć świat.",
       "shareAlreadyRunning": "Dostęp do świata jest już otwarty.",
       "shareBusy": "Dostęp do świata jest już otwierany.",
-      "tunnelAuthFailed": "Nie udało się przygotować połączenia — otwórz dostęp ponownie.",
-      "tunnelAlreadyActive": "Świat jest już otwarty z innej sesji — zamknij tam dostęp albo spróbuj za kilka sekund.",
+      "tunnelAuthFailed": "Nie przygotowano połączenia. Otwórz dostęp ponownie.",
+      "tunnelAlreadyActive": "Świat jest otwarty z innej sesji. Zamknij dostęp tam lub poczekaj.",
       "tunnelDisconnected": "Połączenie ze światem zostało przerwane.",
-      "tunnelHandshakeTimeout": "Serwer dostępu nie potwierdził połączenia — sprawdź internet i spróbuj ponownie.",
+      "tunnelHandshakeTimeout": "Serwer dostępu nie odpowiedział. Sprawdź internet i spróbuj ponownie.",
       "tunnelProtocolError": "Podczas łączenia ze światem wystąpił błąd.",
       "joinShareNotFound": "Nie znaleziono dostępnego świata znajomego.",
       "invalidResponse": "Serwer zwrócił nieprawidłową odpowiedź.",
       "unknown": "Nie udało się otworzyć dostępu do świata.",
-      "tunnelVersionUnsupported": "Launcher jest nieaktualny — zaktualizuj go, aby znów udostępniać świat.",
-      "notInvited": "Gospodarz wpuszcza tylko zaproszonych — poproś go, żeby cię dodał.",
+      "tunnelVersionUnsupported": "Launcher jest nieaktualny. Zaktualizuj go, aby otworzyć świat.",
+      "notInvited": "Gospodarz wpuszcza tylko zaproszonych. Poproś o dodanie do listy.",
       "removedByHost": "Gospodarz usunął cię z tej gry.",
-      "serverNotRunning": "Serwer nie działa — uruchom go i otwórz dostęp ponownie."
+      "serverNotRunning": "Serwer nie działa. Uruchom go i otwórz dostęp ponownie."
     },
     "description": {
       "label": "Opis dla graczy",
@@ -3414,7 +3510,8 @@
       "stage": {
         "accountUnsupported": {
           "title": "Wymagane logowanie",
-          "description": "Z nickiem offline nie udostępnisz świata — zaloguj się przez Microsoft, Ely.by, LittleSkin lub Discord."
+          "description": "Z nickiem offline nie udostępnisz świata — zaloguj się przez Microsoft, Ely.by, LittleSkin lub Discord.",
+          "hint": "Zaloguj się przez Microsoft, Ely.by, LittleSkin lub Discord"
         },
         "offline": {
           "title": "Brak połączenia",
@@ -3502,9 +3599,10 @@
         "unknown": "Nieznany gracz",
         "connectedFor": "Czas w świecie",
         "kick": "Wyrzuć {{name}}",
-        "kicked": "{{name}} został wyrzucony i nie wróci",
+        "kicked": "Gracz wyrzucony",
         "restore": "Wpuść {{name}} z powrotem",
-        "removed": "Wyrzucony"
+        "removed": "Wyrzucony",
+        "kickedHint": "Nie będzie mógł wrócić"
       },
       "invite": {
         "title": "Zaproś",
@@ -3517,7 +3615,8 @@
         "notFound": "Nikogo nie znaleziono.",
         "waiting": "Zapraszać można po otwarciu dostępu.",
         "notOpen": "Otwórz dostęp, aby zaprosić znajomych.",
-        "offlineSocket": "Brak połączenia z usługą znajomych."
+        "offlineSocket": "Brak połączenia z usługą znajomych.",
+        "unpublished": "Najpierw opublikuj tę instancję."
       },
       "seats": {
         "title": "Miejsca dla gości",
@@ -3533,8 +3632,8 @@
         "empty": "Dodaj znajomych poniżej — wejdą tylko oni.",
         "remove": "Usuń {{name}} z listy",
         "playing": "Gra",
-        "removed": "{{name}} nie jest już na liście",
-        "added": "{{name}} jest na liście zaproszonych",
+        "removed": "Usunięto z listy zaproszonych",
+        "added": "Dodano do listy zaproszonych",
         "add": "Dodaj",
         "collectHint": "Przygotuj listę wcześniej: po otwarciu dostępu wejdą tylko ci znajomi.",
         "localOnly": "Grubie nie ma jeszcze listy — launcher na razie nie wpuści znajomych."
@@ -3581,9 +3680,10 @@
       "action": "Opublikuj"
     },
     "refused": {
-      "full": "{{name}} nie mógł wejść: wszystkie miejsca są zajęte.",
-      "not_invited": "{{name}} nie ma na liście zaproszonych — wejście zablokowane.",
-      "removed": "{{name}} próbował wrócić, ale go usunąłeś."
+      "full": "Wszystkie miejsca są zajęte",
+      "not_invited": "Nie ma go na liście zaproszonych",
+      "removed": "Usunąłeś go z gry",
+      "title": "Gracz nie mógł dołączyć"
     },
     "transport": {
       "direct": "Bezpośrednio",
@@ -3594,7 +3694,7 @@
       "relayHint": "Przez serwer Grubie: połączenie bezpośrednie jest niedostępne lub wyłączone"
     },
     "localModsFailed": "Nie udało się przesłać lokalnych modów",
-    "publishInfected": "Instancja nie została opublikowana: wykryto znane złośliwe oprogramowanie",
+    "publishInfected": "Znaleziono złośliwy kod",
     "publishRefused": "Instancja nie została opublikowana",
     "publishScanUnavailable": "Nie udało się sprawdzić plików instancji",
     "stageShort": {
@@ -3644,10 +3744,10 @@
     "preview": "Podgląd",
     "previewHint": "Tu pojawi się nowa tekstura",
     "nickNoPreview": "Podgląd będzie dostępny po imporcie",
-    "importError": "Nie udało się zaimportować skina ani peleryny.",
+    "importError": "Nie udało się zaimportować skina",
     "addSkin": "Dodaj skin",
     "addCape": "Dodaj pelerynę",
-    "applyError": "Nie udało się zastosować skina ani peleryny.",
+    "applyError": "Nie udało się zastosować skina",
     "tabMine": "Moje skiny",
     "tabCatalog": "Katalog",
     "catalogEmpty": "Nie znaleziono skinów",
@@ -3655,9 +3755,8 @@
     "catalogLoadingMore": "Wczytywanie kolejnych…",
     "catalogMoreError": "Nie udało się wczytać kolejnych elementów.",
     "catalogTake": "Dodaj do moich skinów",
-    "catalogImported": "Dodano skin do kolekcji",
-    "importedNotShown": "Skin został dodany, ale garderoba się nie odświeżyła",
-    "importedNotShownHint": "Skin jest już zapisany: otwórz „Moje skiny” i naciśnij „Ponów”.",
+    "importedNotShown": "Dodano skin, ale garderoba się nie odświeżyła",
+    "importedNotShownHint": "Otwórz „Moje skiny” i naciśnij „Spróbuj ponownie”",
     "source_all": "Wszystkie",
     "source_official": "Oficjalne",
     "source_community": "Społeczność",
@@ -3668,9 +3767,9 @@
     "publishNamePlaceholder": "Po czym ludzie go znajdą",
     "publishPending": "Wysłano do moderacji",
     "publishDuplicate": "Ten skin jest już w katalogu",
-    "publishLimit": "Zbyt wiele skinów czeka na moderację",
+    "publishLimit": "Za dużo skinów czeka na moderację",
     "publishError": "Nie udało się opublikować skina",
-    "publishRejected": "Ten skin został odrzucony: {{reason}}",
+    "publishRejected": "Powód: {{reason}}",
     "publishRejectedNoReason": "Ten skin został wcześniej odrzucony",
     "source_mine": "Moje",
     "statusPending": "W moderacji",
@@ -3695,9 +3794,9 @@
     "sort_downloads": "Popularne",
     "resetFilters": "Resetuj wyszukiwanie i tagi",
     "openError": "Nie udało się otworzyć menedżera skinów",
-    "deepLinkNoAccount": "Wybierz konto Microsoft lub Discord, aby wziąć ten skin",
-    "deepLinkPlain": "Konta offline nie mogą stosować skinów z katalogu — zaloguj się przez Microsoft lub Discord",
-    "deepLinkElyby": "Skinów z katalogu nie da się użyć na koncie ely.by — skin zmienia się na stronie ely.by.",
+    "deepLinkNoAccount": "Bez konta nie można zastosować skina",
+    "deepLinkPlain": "Konta offline nie obsługują skinów",
+    "deepLinkElyby": "Konta Ely.by nie obsługują tych skinów",
     "elybyReadOnly": "Skin konta ely.by zmienisz tylko na stronie ely.by — launcher sam pokaże nowy.",
     "elybyOpenSite": "Otwórz ely.by",
     "errors": {
@@ -3717,7 +3816,7 @@
       "community_publish_no_token": "Zaloguj się, aby publikować w katalogu",
       "community_publish_unsupported_env": "Publikacja w katalogu jest niedostępna w tej wersji launchera",
       "skin_not_found": "Nie znaleziono skina w bibliotece",
-      "skin_not_selected": "W garderobie nie wybrano skina.",
+      "skin_not_selected": "W garderobie nie wybrano skina",
       "skin_service_not_available_for_account": "Usługa skinów jest niedostępna dla tego konta",
       "skin_cape_remote_id_missing": "Ta peleryna nie ma identyfikatora w usłudze, prześlij ją ponownie",
       "pack_skin_url_rejected": "Link do skina z zestawu został odrzucony",
@@ -3739,7 +3838,7 @@
     "detectModel": "Rozpoznaj model z tekstury",
     "detectFailed": "Nie udało się odczytać tekstury",
     "detectSame": "Model już pasuje do tekstury",
-    "detectApplied": "Ustawiono model: {{model}}",
+    "detectApplied": "Zmieniono model",
     "appliedNow": "Tak teraz wyglądasz",
     "change_skin": "Skin",
     "change_model": "Model",
@@ -3793,12 +3892,12 @@
     "nickTitle": "Weź skin innego gracza",
     "selectError": "Nie udało się wybrać skina",
     "renameError": "Nie udało się zmienić nazwy skina",
-    "pasteError": "Nie udało się odczytać wklejonego obrazu",
+    "pasteError": "Nie udało się wkleić obrazu",
     "catalogLoadError": "Nie udało się wczytać katalogu",
     "catalogLoadErrorHint": "Serwer Grubie nie odpowiedział: spróbuj za minutę.",
     "catalogLoadErrorAuth": "Zaloguj się ponownie, aby zobaczyć opublikowane skiny.",
     "removeFromGalleryConfirm": "„{{name}}” wróci do galerii dopiero po ponownej publikacji i moderacji.",
-    "removeFromGalleryError": "Nie udało się usunąć skina z galerii",
+    "removeFromGalleryError": "Nie udało się usunąć z galerii",
     "removedFromGallery": "Usunięto z galerii",
     "deleteCapeConfirm": "Peleryna „{{name}}” zostanie usunięta z launchera razem z plikiem.",
     "catalogLinkError": "Tego skina nie ma już w katalogu",
@@ -3806,8 +3905,8 @@
     "littleskinOpenSite": "Otwórz littleskin.cn",
     "yggdrasilReadOnly": "Skin tego konta zmienisz tylko na stronie jego serwera — launcher sam pokaże nowy.",
     "yggdrasilOpenSite": "Otwórz stronę serwera",
-    "deepLinkLittleskin": "Skinów z katalogu nie da się użyć na koncie LittleSkin — skin zmienia się na littleskin.cn.",
-    "deepLinkYggdrasil": "Skinów z katalogu nie da się użyć na tym koncie — skin zmienia się na stronie jego serwera.",
+    "deepLinkLittleskin": "Konta LittleSkin nie obsługują skinów",
+    "deepLinkYggdrasil": "To konto nie obsługuje skinów",
     "sourceFilter": "Źródło skinów",
     "typeFilter": "Typ",
     "addFrom": "Dodaj z",
@@ -3815,7 +3914,13 @@
     "deleteCapeQuestion": "Usunąć pelerynę „{{name}}”?",
     "deleteSkinQuestion": "Usunąć skin „{{name}}”?",
     "deleteSkinLoss": "Tekstura zostanie usunięta z launchera razem z plikiem.",
-    "openCatalog": "Otwórz katalog"
+    "openCatalog": "Otwórz katalog",
+    "deepLinkNoAccountHint": "Wybierz konto Microsoft lub Discord",
+    "deepLinkPlainHint": "Zaloguj się przez Microsoft lub Discord",
+    "deepLinkElybyHint": "Skin zmienisz na stronie ely.by",
+    "deepLinkLittleskinHint": "Skin zmienisz na stronie littleskin.cn",
+    "deepLinkYggdrasilHint": "Skin zmienisz na stronie jego serwera",
+    "publishLimitHint": "Poczekaj na sprawdzenie już wysłanych"
   },
   "blockedMods": {
     "title": "Znaleziono zablokowane mody",
@@ -3826,8 +3931,8 @@
     "defaultFolder": "Folder domyślny (zawsze obserwowany)",
     "dropHint": "Pobrane pliki możesz przeciągnąć do tego okna",
     "dropOverlay": "Upuść pliki, aby je dodać",
-    "dropNoMatch": "Żaden z upuszczonych plików nie pasuje do wymaganych modów.",
-    "dropPartial": "Część upuszczonych plików nie pasuje do wymaganych modów.",
+    "dropNoMatch": "Pliki nie pasują do wymaganych modów",
+    "dropPartial": "Część plików nie pasuje do modów",
     "openAll": "Otwórz wszystkie",
     "files": "Pliki",
     "missing": "Wymagane",
@@ -3842,14 +3947,14 @@
     "undoSkip": "Cofnij pominięcie",
     "substitute": "Znajdź na Modrinth",
     "substitutedLabel": "Zastąpiony z Modrinth",
-    "substituteSuccess": "Zastąpiono przez „{{title}}” z Modrinth",
-    "substituteFailed": "Nie znaleziono zgodnej wersji na Modrinth",
+    "substituteSuccess": "Mod zastąpiono wersją z Modrinth",
+    "substituteFailed": "Zamiennik jest niedostępny",
     "searchPlaceholder": "Szukaj na Modrinth…",
     "search": "Szukaj",
     "searchEmpty": "Na Modrinth nic nie znaleziono",
     "searchError": "Modrinth nie odpowiada — sprawdź połączenie i spróbuj ponownie.",
     "substituteHint": "Znajdź zamiennik na Modrinth",
-    "substituteFailedHint": "Zamiennik się nie pobrał: sprawdź połączenie lub wybierz inny mod.",
+    "substituteFailedHint": "Na Modrinth nie ma zgodnej wersji",
     "progress": "Gotowe do instalacji",
     "skipWarning": "Pominiętych modów nie będzie w instancji — gra może się wysypać.",
     "continueWithSkipped": "Kontynuuj bez nich",
@@ -3939,8 +4044,8 @@
     "openSaves": "Folder saves",
     "resetIcon": "Zresetuj ikonę",
     "iconResetError": "Nie udało się zresetować ikony świata",
-    "renameError": "Błąd zmiany nazwy świata",
-    "renameErrorHint": "Nie udało się zmienić nazwy folderu świata. Zamknij grę i spróbuj ponownie.",
+    "renameError": "Nie udało się zmienić nazwy świata",
+    "renameErrorHint": "Zamknij grę i zmień nazwę ponownie",
     "duplicate": "Duplikuj",
     "duplicated": "Zduplikowano świat",
     "duplicateError": "Nie udało się zduplikować świata",
@@ -3949,7 +4054,7 @@
     "exported": "Wyeksportowano świat",
     "exportError": "Nie udało się wyeksportować świata",
     "import": "Importuj",
-    "imported": "Zaimportowano świat {{name}}",
+    "imported": "Zaimportowano świat",
     "importError": "Nie udało się zaimportować świata",
     "transferErrors": {
       "worldMissing": "Brak folderu świata lub nie ma w nim level.dat.",
@@ -4214,14 +4319,14 @@
     "errors": {
       "deleteTitle": "Nie udało się usunąć chunków",
       "resetTitle": "Nie udało się zresetować chunków",
-      "backupTitle": "Nie udało się utworzyć kopii zapasowej, nic nie zmieniono",
-      "worldMissing": "Brak folderu świata lub nie ma w nim level.dat.",
-      "versionRunning": "Najpierw zamknij grę.",
-      "dimensionMissing": "Folder tego wymiaru już nie istnieje.",
-      "nothingSelected": "Nic nie zaznaczono.",
-      "tooManyChunks": "Za dużo chunków naraz. Zaznacz mniej i powtórz.",
-      "backupFailed": "Kopia zapasowa się nie udała, więc nic nie zmieniono.",
-      "failed": "Sprawdź wolne miejsce na dysku i spróbuj ponownie."
+      "backupTitle": "Nie utworzono kopii, chunki bez zmian",
+      "worldMissing": "Brak folderu świata lub pliku level.dat",
+      "versionRunning": "Najpierw zamknij grę",
+      "dimensionMissing": "Folderu tego wymiaru już nie ma",
+      "nothingSelected": "Nic nie zaznaczono",
+      "tooManyChunks": "Za dużo chunków, zaznacz mniej",
+      "backupFailed": "Nie utworzono kopii, więc nic nie zmieniono",
+      "failed": "Sprawdź wolne miejsce na dysku"
     },
     "worldMissing": "Nie znaleziono świata",
     "missingHint": "Folder świata zmieniono lub usunięto."
@@ -4232,9 +4337,9 @@
     "createError": "Nie udało się utworzyć kopii zapasowej",
     "restore": "Przywróć",
     "restored": "Przywrócono świat",
-    "restoredSafety": "Poprzedni stan zapisano jako osobną kopię zapasową — można do niego wrócić.",
-    "restoredNoSafety": "Przywrócono świat, ale bez kopii bezpieczeństwa",
-    "restoredNoSafetyHint": "Poprzednich plików nie udało się zarchiwizować, są w folderze .grubie-restore.",
+    "restoredSafety": "Poprzedni stan zapisano jako kopię zapasową",
+    "restoredNoSafety": "Przywrócono świat bez kopii bezpieczeństwa",
+    "restoredNoSafetyHint": "Poprzednie pliki są w folderze .grubie-restore",
     "restoreError": "Nie udało się przywrócić świata",
     "restoreConfirmSafety": "Przed przywróceniem launcher zapisze obecny stan jako osobną kopię zapasową.",
     "deleted": "Usunięto kopię zapasową",
@@ -4277,7 +4382,8 @@
     "deleteConfirmDated": "Kopia zapasowa z {{date}} zostanie usunięta z dysku.",
     "restoreQuestion": "Przywrócić świat z tej kopii zapasowej?",
     "deleteQuestion": "Usunąć tę kopię zapasową?",
-    "preservedDeleteQuestion": "Usunąć zachowane pliki świata?"
+    "preservedDeleteQuestion": "Usunąć zachowane pliki świata?",
+    "failedHint": "Sprawdź wolne miejsce na dysku"
   },
   "achievements": {
     "title": "Osiągnięcia",
@@ -4647,7 +4753,7 @@
       "from": "Skąd przenieść",
       "summary": "{{time}} · osiągnięcia: {{achievements}}",
       "confirm": "Przenieś",
-      "done": "Postęp {{nickname}} przeniesiony: nowe osiągnięcia — {{achievements}}, czas gry +{{time}}",
+      "done": "Przeniesiono postęp",
       "errors": {
         "same_account": "To to samo konto — wybierz inne.",
         "nothing_to_transfer": "{{nickname}} nie ma osiągnięć ani czasu gry — nie ma czego przenosić.",
@@ -4655,9 +4761,11 @@
         "cooldown": "Jedno z kont brało już udział w przeniesieniu w ciągu ostatnich 30 dni.",
         "cooldownUntil": "Jedno z kont niedawno brało udział w przeniesieniu — kolejne będzie możliwe od {{date}}.",
         "currentSession": "Nie udało się odnowić logowania bieżącego konta — zaloguj się ponownie i spróbuj jeszcze raz.",
-        "failed": "Serwer Grubie nie przeniósł postępu — spróbuj później."
-      }
-    }
+        "failed": "Nie udało się przenieść postępu"
+      },
+      "doneHint": "Nowe osiągnięcia: {{achievements}}, czas gry +{{time}}"
+    },
+    "unlockedTitle": "Zdobyto osiągnięcie"
   },
   "leaderboard": {
     "you": "(ty)",
@@ -4817,9 +4925,9 @@
     "openLogs": "Logi instancji"
   },
   "crash": {
-    "title": "Gra uległa awarii: {{version}}",
+    "title": "Gra się zawiesiła",
     "culprits": "Prawdopodobny winowajca",
-    "openReport": "Otwórz raport awarii"
+    "openReport": "Raport awarii"
   },
   "aiCrash": {
     "title": "Analiza awarii przez AI",
@@ -4850,7 +4958,7 @@
     "errorNothingSent": "Log został na Twoim komputerze.",
     "feedbackSent": "Dziękujemy za opinię",
     "feedbackFailed": "Nie udało się wysłać opinii",
-    "unresolvedDetails": "Nie udało się automatycznie rozpoznać tej awarii.",
+    "unresolvedDetails": "Nie udało się ustalić przyczyny automatycznie",
     "confidence": {
       "high": "Wysoka pewność",
       "medium": "Średnia pewność",
@@ -4899,7 +5007,8 @@
     "partTitle": "Część interfejsu uległa awarii"
   },
   "ipcError": {
-    "fileOperation": "Błąd operacji na plikach"
+    "fileOperation": "Błąd operacji na plikach",
+    "network": "Nie udało się pobrać danych"
   },
   "news": {
     "loadFailed": "Nie udało się wczytać aktualności",
@@ -4939,13 +5048,14 @@
     "updated": "Zaktualizowano {{value}}",
     "milestoneHint": "Otwórz listę zmian",
     "sourceFilter": "Źródło aktualności",
-    "loadFailedSource": "Serwer Grubie nie zwrócił aktualności. Spróbuj ponownie za minutę."
+    "loadFailedSource": "Serwer Grubie nie zwrócił aktualności. Spróbuj ponownie za minutę.",
+    "loadFailedHint": "Serwer Grubie nie zwrócił wiadomości"
   },
   "errors": {
     "code": "Kod",
     "service": {
       "network": "Sieć",
-      "grubie": "Usługi Grubie",
+      "grubie": "Serwer Grubie",
       "mirror": "Serwer zapasowy Grubie",
       "curseforge": "CurseForge",
       "modrinth": "Modrinth",
@@ -4954,73 +5064,73 @@
       "elyby": "Ely.by",
       "microsoft": "Microsoft",
       "discord": "Discord",
-      "disk": "Twój dysk",
+      "disk": "Dysk",
       "game": "Gra",
       "launcher": "Launcher",
       "unknown": "Usługa",
       "littleskin": "LittleSkin"
     },
     "cause": {
-      "offline": "{{target}} — brak połączenia z internetem.",
-      "dns": "{{target}} — nie udało się rozpoznać adresu serwera.",
-      "refused": "{{target}} — serwer odmówił połączenia.",
-      "timeout": "{{target}} — serwer nie odpowiedział na czas.",
-      "reset": "{{target}} — połączenie zostało zerwane.",
-      "tls": "{{target}} — nie udało się nawiązać bezpiecznego połączenia.",
-      "unauthorized": "{{target}} — odrzucono autoryzację (401).",
-      "keyRequired": "{{target}} — przestał udostępniać pliki (401), a serwer zapasowy Grubie nie pomógł.",
-      "forbidden": "{{target}} — odmowa dostępu (403).",
-      "notFound": "{{target}} — nie znaleziono danych (404).",
-      "rateLimited": "{{target}} — zbyt wiele żądań (429).",
-      "serverError": "{{target}} — błąd po stronie usługi ({{status}}).",
-      "badRequest": "{{target}} — odrzucono żądanie ({{status}}).",
-      "conflict": "{{target}} — konflikt danych (409).",
-      "tooLarge": "{{target}} — plik jest za duży (413).",
-      "downloadFailed": "{{target}} — nie udało się pobrać części plików.",
-      "checksum": "{{target}} — pobrany plik jest uszkodzony.",
-      "archive": "Archiwum jest uszkodzone lub ma nieobsługiwany format.",
-      "blockedMod": "Autor moda wyłączył automatyczne pobieranie.",
-      "untrusted": "Launcher zablokował niezaufane źródło lub ścieżkę.",
-      "diskFull": "Na dysku nie ma już wolnego miejsca.",
-      "accessDenied": "Brak dostępu do pliku lub folderu.",
-      "fileBusy": "Plik jest zablokowany przez inny program.",
-      "fileMissing": "Nie znaleziono pliku lub folderu.",
-      "javaMissing": "Nie znaleziono odpowiedniej wersji Javy.",
-      "cancelled": "Operację anulowano.",
-      "unknown": "Nie udało się ustalić przyczyny błędu.",
-      "pathPolicy": "Plik leży poza folderami, których launcher może używać.",
-      "invalidArgument": "Launcher odrzucił żądanie: dane nie przeszły weryfikacji.",
-      "rosettaMissing": "Na tym Macu nie ma Rosetty 2."
+      "offline": "Brak połączenia z internetem",
+      "dns": "{{target}}: nie znaleziono serwera",
+      "refused": "{{target}}: połączenie odrzucone",
+      "timeout": "{{target}}: brak odpowiedzi",
+      "reset": "{{target}}: połączenie zerwane",
+      "tls": "{{target}}: nie udało się nawiązać bezpiecznego połączenia",
+      "unauthorized": "{{target}}: logowanie odrzucone (401)",
+      "keyRequired": "{{target}}: usługa przestała udostępniać pliki (401)",
+      "forbidden": "{{target}}: odmowa dostępu (403)",
+      "notFound": "{{target}}: nie znaleziono danych (404)",
+      "rateLimited": "{{target}}: zbyt wiele żądań (429)",
+      "serverError": "{{target}}: błąd usługi ({{status}})",
+      "badRequest": "{{target}}: odrzucono żądanie ({{status}})",
+      "conflict": "{{target}}: konflikt danych (409)",
+      "tooLarge": "{{target}}: plik jest za duży (413)",
+      "downloadFailed": "{{target}}: część plików się nie pobrała",
+      "checksum": "{{target}}: pobrany plik jest uszkodzony",
+      "archive": "Archiwum jest uszkodzone lub nieobsługiwane",
+      "blockedMod": "Autor moda wyłączył automatyczne pobieranie",
+      "untrusted": "Launcher zablokował niezaufane źródło",
+      "diskFull": "Na dysku skończyło się miejsce",
+      "accessDenied": "Brak dostępu do pliku lub folderu",
+      "fileBusy": "Plik jest zablokowany przez inny program",
+      "fileMissing": "Nie znaleziono pliku lub folderu",
+      "javaMissing": "Brak odpowiedniej wersji Javy",
+      "cancelled": "Operację anulowano",
+      "unknown": "Nie udało się ustalić przyczyny",
+      "pathPolicy": "Plik jest poza folderami launchera",
+      "invalidArgument": "Launcher odrzucił żądanie: nieprawidłowe dane",
+      "rosettaMissing": "Na tym Macu nie ma Rosetty 2"
     },
     "hint": {
       "offline": "Sprawdź połączenie z internetem i spróbuj ponownie.",
       "dns": "Najpewniej przeszkadza DNS, VPN lub blokada dostawcy, a nie launcher.",
       "refused": "Połączenie może blokować dostawca internetu, antywirus lub zapora.",
-      "timeout": "Połączenie jest wolne albo usługa przeciążona — spróbuj ponownie.",
+      "timeout": "Połączenie jest wolne albo usługa przeciążona. Spróbuj ponownie.",
       "reset": "Zdarza się przy niestabilnym połączeniu lub filtrowaniu ruchu przez dostawcę internetu.",
       "tls": "Sprawdź datę i godzinę systemu, antywirusa skanującego HTTPS i ustawienia proxy.",
       "unauthorized": "Zaloguj się ponownie na konto.",
-      "keyRequired": "Twoje konto nie ma z tym związku — naprawimy to u siebie, spróbuj później.",
+      "keyRequired": "Twoje konto jest w porządku: naprawimy to u siebie. Spróbuj później.",
       "forbidden": "Usługa odmówiła dostępu: plik może być niedostępny w Twoim regionie lub usunięty przez autora.",
       "notFound": "Wygląda na to, że dane usunięto po stronie usługi.",
       "rateLimited": "Odczekaj kilka minut i spróbuj ponownie.",
-      "serverError": "To awaria po stronie usługi, nie po Twojej — spróbuj ponownie później.",
-      "badRequest": "Sprawdź wprowadzone dane, a jeśli to się powtórzy, wyślij kod do pomocy technicznej.",
+      "serverError": "Usterka jest po stronie usługi, nie twojego komputera. Spróbuj później.",
+      "badRequest": "Sprawdź wpisane dane. Jeśli błąd się powtórzy, wyślij kod do wsparcia.",
       "conflict": "Odśwież dane i spróbuj ponownie.",
       "tooLarge": "Zmniejsz rozmiar pliku i spróbuj ponownie.",
       "downloadFailed": "Sprawdź połączenie i ponów: brakujące pliki zostaną pobrane ponownie.",
       "checksum": "Pobierz plik ponownie: mógł go uszkodzić internet lub proxy.",
-      "archive": "Pobierz plik ponownie — nie udało się odczytać obecnego archiwum.",
+      "archive": "Pobierz plik ponownie: archiwum nie da się odczytać.",
       "blockedMod": "Pobierz plik ręcznie z linku w oknie zablokowanych modów.",
-      "untrusted": "Zadziałało zabezpieczenie launchera — jeśli plik jest bezpieczny, wyślij kod do pomocy technicznej.",
+      "untrusted": "Zadziałało zabezpieczenie launchera. Jeśli plik jest bezpieczny, wyślij kod do wsparcia.",
       "diskFull": "Zwolnij miejsce na dysku i spróbuj ponownie.",
       "accessDenied": "Zamknij programy trzymające plik, sprawdź antywirusa i uprawnienia folderu.",
       "fileBusy": "Zamknij grę lub eksplorator plików, który trzyma plik, i spróbuj ponownie.",
-      "fileMissing": "Sprawdź pliki instancji — mogły zostać usunięte ręcznie lub przez antywirusa.",
+      "fileMissing": "Sprawdź pliki instancji: mogły zostać usunięte ręcznie lub przez antywirus.",
       "javaMissing": "Wybierz Javę w ustawieniach instancji albo pozwól launcherowi ją pobrać.",
-      "unknown": "Skopiuj szczegóły i dołącz je do zgłoszenia do pomocy technicznej.",
+      "unknown": "Skopiuj szczegóły i dołącz je do zgłoszenia do wsparcia.",
       "pathPolicy": "Otwórz plik przez okno wyboru plików launchera, aby uzyskał do niego dostęp.",
-      "invalidArgument": "Zadziałało zabezpieczenie launchera — wyślij kod do pomocy technicznej.",
+      "invalidArgument": "Zadziałało zabezpieczenie launchera. Wyślij kod do wsparcia.",
       "rosettaMissing": "Uruchom grę, a launcher zaproponuje instalację Rosetty 2."
     },
     "serverCode": "Odpowiedź serwera: {{code}}"
@@ -5046,7 +5156,10 @@
       "noAccountShort": "wymagane logowanie",
       "offlineAccountShort": "nie dla kont offline",
       "noAccount": "Zaloguj się, aby korzystać z asystenta.",
-      "offlineAccount": "Aby korzystać z asystenta, zaloguj się przez Microsoft, Discord, Ely.by lub LittleSkin."
+      "offlineAccount": "Aby korzystać z asystenta, zaloguj się przez Microsoft, Discord, Ely.by lub LittleSkin.",
+      "toastTitle": "Asystent jest niedostępny",
+      "noAccountHint": "Zaloguj się na konto",
+      "offlineAccountHint": "Zaloguj się przez Microsoft, Discord, Ely.by lub LittleSkin"
     },
     "errors": {
       "stepLimit": {
@@ -5314,7 +5427,7 @@
         "internet": "Wymaga połączenia z internetem",
         "account": "Wymaga zalogowanego konta"
       },
-      "revoked": "Cofnięto uprawnienie: {{name}}"
+      "revoked": "Cofnięto uprawnienie"
     },
     "suggestions": {
       "crash": "Dlaczego moja instancja się wysypała?",
@@ -5718,10 +5831,10 @@
     "saved": "Zapisano plik",
     "savedOverExternal": "Wersja z dysku jest w „Kopiach pliku”",
     "saveFailed": "Nie udało się zapisać pliku",
-    "saveFailedHint": "Zmiany nadal są w edytorze. Zamknij grę lub program z tym plikiem i zapisz ponownie.",
-    "backupFailedHint": "Nie udało się zrobić kopii, plik się nie zmienił. Zmiany nadal są w edytorze.",
+    "saveFailedHint": "Zamknij grę lub program używający tego pliku",
+    "backupFailedHint": "Nie utworzono kopii, plik bez zmian",
     "readFailed": "Nie udało się odczytać pliku",
-    "readFailedHint": "Zamknij grę lub program z tym plikiem i spróbuj ponownie",
+    "readFailedHint": "Zamknij grę lub program używający tego pliku",
     "tooLarge": "Plik jest za duży dla edytora",
     "unsaved": "Niezapisane zmiany",
     "unsavedHint": "Zmiany w konfiguracji nie są zapisane i przepadną",
@@ -5785,7 +5898,7 @@
       "partial": "Część komentarzy nie jest przetłumaczona"
     },
     "translateFailed": "Nie udało się przetłumaczyć komentarzy",
-    "translateFailedHint": "Usługa tłumaczenia nie odpowiedziała: sprawdź połączenie",
+    "translateFailedHint": "Usługa tłumaczenia nie odpowiedziała, sprawdź połączenie",
     "translatePartial": "Części komentarzy nie udało się przetłumaczyć",
     "reset": {
       "action": "Przywróć domyślny",
@@ -5793,7 +5906,7 @@
     },
     "resetDone": "Plik zresetowany",
     "resetFailed": "Nie udało się zresetować pliku",
-    "resetFailedHint": "Zamknij grę lub program z tym plikiem i spróbuj ponownie",
+    "resetFailedHint": "Zamknij grę lub program używający tego pliku",
     "restoredFile": "Plik przywrócony",
     "missing": {
       "title": "Pliku już nie ma",
@@ -5895,16 +6008,16 @@
     "changelogFailed": "Nie udało się wczytać listy zmian z {{site}}.",
     "loadFailed": "Nie udało się wczytać modpacka z {{site}}",
     "loadFailedHint": "Instancja działa jak zwykle: sprawdź połączenie i spróbuj ponownie.",
-    "downloadFailedHint": "Nowa wersja nie pobrała się z {{site}}: sprawdź połączenie i spróbuj ponownie.",
+    "downloadFailedHint": "Nie pobrano nowej wersji z {{site}}",
     "downloadsCount": "Pobrania: {{value}}",
     "upToDate": "Masz najnowszą wersję modpacka.",
     "updateTo": "Aktualizuj do {{version}}",
     "switchTo": "Przełącz na {{version}}",
     "newInstance": "Nowa instancja z {{version}}",
-    "otherGame": "Ta wersja jest dla Minecrafta {{version}}",
+    "otherGame": "Modpack jest na inną wersję gry",
     "otherGameHint": "Wersji gry nie da się zmienić: modpack zainstaluje się jako nowa instancja, a obecna zostanie bez zmian.",
-    "otherProject": "Ten plik należy do innego modpacka: {{title}}",
-    "loaderMissing": "Nie znaleziono wersji loadera, której wymaga ta wersja modpacka.",
+    "otherProject": "To plik innego modpacka",
+    "loaderMissing": "Nie znaleziono wymaganej wersji loadera",
     "openSite": "Otwórz na {{site}}",
     "copyIds": "Kopiuj ID modpacka i wersji",
     "fromFile": "Z archiwum",
@@ -5927,7 +6040,9 @@
       "noBase": "Launcher nie wie, co przyszło z modpacka — tak bywa z wyeksportowanymi kopiami.",
       "unsaved": "Najpierw zapisz lub odrzuć zmiany.",
       "running": "Zamknij grę, aby zaktualizować instancję.",
-      "offline": "Brak połączenia z {{site}}."
+      "offline": "Brak połączenia z {{site}}.",
+      "noBaseHint": "Nie wiadomo, które pliki pochodzą z modpacka",
+      "noBaseDetails": "Tak bywa z kopiami instancji z eksportu."
     },
     "preview": {
       "title": "Oto co zmieni aktualizacja",
@@ -5948,11 +6063,11 @@
       "protected": "Ustawienia gry, lista serwerów i światy pozostają nietknięte",
       "sameMods": "Lista modów się nie zmienia."
     },
-    "done": "Instancja zaktualizowana do {{version}}",
-    "doneHint": "Jeśli coś poszło nie tak, przywróć poprzednią wersję w zakładce „Modpack”.",
-    "doneWithGaps": "Instancja zaktualizowana do {{version}}, ale nie wszystkie pliki się pobrały",
+    "done": "Zaktualizowano instancję",
+    "doneHint": "Poprzednią wersję przywrócisz w karcie „Modpack”",
+    "doneWithGaps": "Zaktualizowano bez części plików",
     "failed": "Nie udało się zaktualizować instancji",
-    "failedHint": "Instancja wróciła do wersji {{version}}.",
+    "failedHint": "Instancja wróciła do wersji {{version}}",
     "rollback": {
       "summary": "Ostatnia aktualizacja: {{from}} → {{to}} · {{date}}",
       "action": "Przywróć {{version}}",
@@ -5963,7 +6078,7 @@
       "filesHint_other": "Cofnięcie przywróci {{count}} pliku zapisanego przed aktualizacją:",
       "filesNone": "Przed aktualizacją nie trzeba było zapisywać żadnego pliku — cofnięcie przywróci tylko wersję modpacka.",
       "removes": "Nowe pliki z aktualizacji do usunięcia: {{count}}",
-      "done": "Instancja wróciła do wersji {{version}}",
+      "done": "Instancja wróciła do poprzedniej wersji",
       "failed": "Nie udało się przywrócić poprzedniej wersji"
     },
     "archive": {
@@ -5981,8 +6096,10 @@
       "howMods": "Mody autora się zaktualizują, a dodane lub wyłączone przez ciebie zostaną bez zmian.",
       "howConfigs": "Zmienione pliki ustawień zostaną zastąpione wersją autora, a ich kopie zostaną zachowane do przywrócenia.",
       "howKept": "Światy, ustawienia gry i lista serwerów pozostają nietknięte.",
-      "howPreview": "Przed zastosowaniem launcher pokaże, co się zmieni, a potem pozwoli wrócić do poprzedniej wersji."
-    }
+      "howPreview": "Przed zastosowaniem launcher pokaże, co się zmieni, a potem pozwoli wrócić do poprzedniej wersji.",
+      "badUrlTitle": "Nieprawidłowy link do modpacka"
+    },
+    "otherGameNewInstance": "Zainstaluj modpack jako nową instancję"
   },
   "mirror": {
     "modes": {
@@ -6240,7 +6357,8 @@
     "rotateLeft": "Obróć w lewo",
     "rotateRight": "Obróć w prawo",
     "cropFailed": "Nie udało się przygotować obrazu",
-    "loadFailed": "Nie udało się odczytać pliku obrazu"
+    "loadFailed": "Nie udało się odczytać pliku obrazu",
+    "cropFailedHint": "Wybierz inny obraz"
   },
   "newInstance": {
     "sources": {
@@ -6281,7 +6399,8 @@
       "reserved": "Windows nie utworzy folderu o tej nazwie.",
       "tooLong": "Maksymalnie {{max}} znaków.",
       "taken": "Instancja o tej nazwie już istnieje.",
-      "folderTaken": "Folder o tej nazwie już istnieje w versions."
+      "folderTaken": "Folder o tej nazwie już istnieje w versions.",
+      "folderTakenTitle": "Folder o tej nazwie już istnieje"
     },
     "versionKind": {
       "release": "Wydania",
@@ -6301,9 +6420,10 @@
       "use": "Użyj Minecrafta {{version}}",
       "unknownVersion": "Serwer nie podał swojej wersji — wybierz ją samodzielnie.",
       "applied": "Szybkie dołączanie: {{address}}",
-      "versionMissing": "Tej wersji nie ma na liście — wybierz zbliżoną.",
+      "versionMissing": "Wersji serwera nie ma na liście",
       "known": "Serwery z Twoich instancji",
-      "clear": "Usuń serwer"
+      "clear": "Usuń serwer",
+      "versionMissingHint": "Wybierz zbliżoną"
     },
     "minecraftVersion": "Wersja Minecrafta",
     "allVersions": "Wszystkie wersje",
@@ -6341,11 +6461,11 @@
     "cancelConfirmKeep": "Kontynuuj instalację",
     "installCancelled": "Anulowano instalację",
     "modpackFileRequired": "Nadal brakuje pliku modpacka",
-    "modpackFileRequiredHint": "Modpacka nie można pominąć ani zastąpić: pobierz plik ręcznie i dodaj go do okna.",
+    "modpackFileRequiredHint": "Pobierz plik ręcznie i dodaj go w oknie",
     "contentFailed": "Nie utworzono instancji: nie udało się zapisać jej plików",
-    "contentFailedHint": "Sprawdź wolne miejsce na dysku i spróbuj ponownie.",
-    "extraFilesFailed": "Utworzono instancję, ale nie wszystkie pliki się pobrały",
-    "extraFilesFailedHint": "Szczegóły są w dzienniku błędów.",
+    "contentFailedHint": "Sprawdź wolne miejsce na dysku",
+    "extraFilesFailed": "Utworzono instancję bez części plików",
+    "extraFilesFailedHint": "Szczegóły są w dzienniku błędów",
     "modpacksNoneForFilters": "Brak modpacków dla wybranej wersji i loadera — zmień filtry.",
     "modpacksNoneForAuthor": "Ten autor nie ma tu innych modpacków — usuń filtr autora.",
     "modpacksCatalogEmpty": "{{source}} nie zwrócił żadnego modpacka — spróbuj ponownie za minutę.",
@@ -6353,7 +6473,8 @@
     "findVersion": "Szukaj wersji",
     "loaderVersionOf": "Wersja {{loader}}",
     "noOwnServer": "bez własnego serwera",
-    "similarBadge": "już masz"
+    "similarBadge": "już masz",
+    "contentFailedTitle": "Nie udało się zapisać plików instancji"
   },
   "community": {
     "search": "Szukaj po nazwie paczki",
@@ -6468,23 +6589,30 @@
       "unverified": "Nowa wersja nie zainstalowała się w całości, więc instancja zostaje na poprzedniej.",
       "notFound": "Ta wersja nie jest już dostępna dla Twojej wersji Minecrafta."
     },
-    "done": "Przełączono loader na {{version}}",
-    "doneHint": "{{version}} zostaje zachowana: można ją przywrócić w ustawieniach instancji.",
+    "done": "Przełączono loader",
+    "doneHint": "{{version}} przywrócisz w ustawieniach instancji",
     "failed": "Nie udało się zmienić wersji loadera",
-    "failedHint": "Instancja zostaje na {{version}}.",
-    "cancelled": "Anulowano zmianę wersji — instancja się nie zmieniła.",
+    "failedHint": "Instancja została na {{version}}",
+    "cancelled": "Anulowano zmianę wersji",
     "requirements": {
       "title": "Wymagania modów",
       "empty": "Żaden mod nie ogranicza wersji loadera"
     },
     "ornithe": {
-      "title": "Mody zbudowano dla innej generacji Ornithe",
-      "switchHint": "{{mods}}: pod gen{{generation}}, a instancja używa gen{{current}}; przełącz loader.",
+      "title": "Mody są na inną generację Ornithe",
+      "switchHint": "Instancja jest na gen{{current}}, mody wymagają gen{{generation}}",
       "switchAction": "Przełącz na gen{{generation}}",
-      "switching": "Przełączanie loadera na {{version}}…",
+      "switching": "Przełączanie loadera…",
       "mixedTitle": "Mody dla różnych generacji Ornithe",
-      "mixedHint": "{{mods}}: pod gen{{generation}}; usuń je lub zainstaluj wersje pod gen{{current}}.",
-      "more": "{{list}} i jeszcze {{count}}"
+      "mixedHint": "Usuń zbędne mody lub zainstaluj wersje na gen{{current}}",
+      "more": "{{list}} i jeszcze {{count}}",
+      "modsDetails": "Mody na gen{{generation}}: {{mods}}"
+    },
+    "cancelledHint": "Instancja nie zmieniła się",
+    "errorHints": {
+      "running": "Najpierw zamknij grę",
+      "unverified": "Nowa wersja nie zainstalowała się w pełni, zostaje stara",
+      "notFound": "Wersja jest już niedostępna dla tego Minecrafta"
     }
   },
   "tray": {
@@ -6524,7 +6652,7 @@
     },
     "whatsNew": "Co nowego w {{version}}",
     "notesUnavailable": "Lista zmian jest niedostępna",
-    "notesUnavailableHint": "Opis nie został jeszcze opublikowany: można zaktualizować i bez niego.",
+    "notesUnavailableHint": "Opis nie jest jeszcze gotowy, możesz zaktualizować bez niego",
     "errors": {
       "unknown": "Aktualizacja się nie pobrała — launcher spróbuje później.",
       "target": "Serwer aktualizacji",
@@ -6532,10 +6660,11 @@
       "startAnyway": "Launcher uruchomi się w obecnej wersji."
     },
     "portable": {
-      "title": "Wyszła wersja {{version}}",
-      "description": "Pobierz nowe archiwum i przenieś do niego folder data — instancje i ustawienia zostaną zachowane.",
+      "title": "Wyszła nowa wersja",
+      "description": "Przenieś folder data do nowego archiwum",
       "download": "Pobierz",
-      "hide": "Ukryj"
+      "hide": "Ukryj",
+      "details": "Instancje i ustawienia są w folderze data i po przeniesieniu zostaną."
     }
   },
   "trayPopup": {
@@ -6589,16 +6718,28 @@
       "stillMissing": "Folder nadal jest niedostępny.",
       "busy": "Przenoszenie jest niedostępne, gdy działa gra lub serwer albo trwa instalacja.",
       "stale": "Folder się zmienił — wybierz go ponownie.",
-      "failed": "Nie udało się zmienić folderu danych."
+      "failed": "Nie udało się zmienić folderu danych"
     },
     "dedupeOffer": {
       "title": "Dane przeniesiono na inny dysk",
-      "description": "Identyczne pliki instancji stały się kopiami — scal je, aby odzyskać miejsce.",
+      "description": "Identyczne pliki instancji stały się kopiami",
       "action": "Połącz",
       "running": "Łączenie identycznych plików…"
     },
     "otherDrives": "Inne dyski:",
-    "driveHint": "Przechowuj instancje, Javę i światy na dysku {{drive}} (wolne {{free}})"
+    "driveHint": "Przechowuj instancje, Javę i światy na dysku {{drive}} (wolne {{free}})",
+    "problemHints": {
+      "same": "Dane już są w tym folderze",
+      "nested": "To folder wewnątrz bieżącego folderu danych",
+      "notEmpty": "W folderze są już inne pliki",
+      "readOnly": "Brak uprawnień do zapisu w tym folderze",
+      "space": "Potrzeba {{size}}, wolne {{free}}",
+      "protected": "To folder systemowy lub launchera",
+      "cleanupPending": "Folder jest jeszcze czyszczony po ostatnim przeniesieniu",
+      "noData": "W folderze nie ma danych Grubie Launcher",
+      "busy": "Trwa gra, serwer lub instalacja",
+      "stale": "Folder się zmienił: wybierz go ponownie"
+    }
   },
   "supportReport": {
     "title": "Raport dla pomocy technicznej",
@@ -6637,7 +6778,7 @@
     "send": "Wyślij raport",
     "retry": "Spróbuj ponownie",
     "saveToFile": "Zapisz do pliku",
-    "saved": "Zapisano raport — dołącz plik do wiadomości dla pomocy technicznej",
+    "saved": "Zapisano raport",
     "saveHint": "Jeśli wysyłanie ciągle się nie udaje, zapisz raport do pliku i dołącz go do wiadomości dla pomocy technicznej.",
     "openAction": "Raport dla pomocy technicznej",
     "failed": {
@@ -6648,10 +6789,11 @@
       "tooLarge": "Raport jest za duży dla serwera Grubie — zapisz go do pliku.",
       "rejected": "Serwer Grubie nie przyjął raportu — zapisz go do pliku i wyślij pomocy technicznej."
     },
-    "saveFailed": "Nie udało się zapisać raportu do pliku"
+    "saveFailed": "Nie udało się zapisać raportu do pliku",
+    "savedHint": "Dołącz plik do wiadomości do wsparcia"
   },
   "supportReply": {
-    "title": "Pomoc techniczna odpowiedziała na {{code}}",
+    "title": "Wsparcie odpowiedziało",
     "open": "Otwórz"
   },
   "launchStage": {
@@ -6666,13 +6808,16 @@
     "minimizeHint": "Launcher zminimalizuje się, gdy otworzy się okno gry"
   },
   "launchStall": {
-    "title": "{{version}} uruchamia się zbyt długo",
-    "silent": "Proces gry od dawna niczego nie zapisał. Wyślij raport — pokaże, gdzie uruchamianie się zatrzymało.",
-    "quiet": "Gra przestała pisać do logu. Wyślij raport — pokaże, gdzie uruchamianie się zatrzymało.",
-    "auth": "Gra zatrzymała się na logowaniu, zanim Minecraft się uruchomił. Zwykle powoduje to VPN, proxy, narzędzie do omijania DPI (Zapret, GoodbyeDPI) lub antywirus: wyłącz je na czas gry albo dodaj grubielauncher.com i javaw.exe do ich wyjątków. Jeśli to nie pomoże, wyślij raport.",
-    "memory": "Brakuje pamięci, uruchamianie idzie bardzo wolno — poczekaj lub zamknij inne programy.",
-    "dependencies": "FoxLoader powoli pobiera swoje pliki — poczekaj lub uruchom grę ponownie, pobrane pliki zostaną zachowane.",
-    "report": "Wyślij raport"
+    "title": "Gra długo się uruchamia",
+    "silent": "Gra od dawna nic nie zapisuje",
+    "quiet": "Gra przestała pisać do logu",
+    "auth": "Utknęła na logowaniu: przeszkadza VPN lub antywirus",
+    "memory": "Mało wolnej pamięci, poczekaj",
+    "dependencies": "FoxLoader pobiera pliki, poczekaj",
+    "report": "Wyślij raport",
+    "authDetails": "Wyłącz na czas gry VPN, proxy, Zapret lub GoodbyeDPI albo dodaj grubielauncher.com i javaw.exe do wyjątków antywirusa.",
+    "memoryDetails": "Zamknij przeglądarkę i inne programy, aby uruchamianie poszło szybciej.",
+    "dependenciesDetails": "Po ponownym uruchomieniu gry pobrane pliki zostaną."
   },
   "jarMods": {
     "title": "Minecraft.jar",
@@ -6882,31 +7027,40 @@
     "empty": "Brak Javy — launcher pobierze właściwą przy pierwszym uruchomieniu",
     "groupLauncher": "Według wersji Javy",
     "groupInstalled": "Zainstalowane",
-    "added": "Dodano Javę: {{name}}",
+    "added": "Dodano Javę",
     "addFailed": {
-      "not_java": "To nie jest Java: wybierz plik java (java.exe lub javaw.exe w Windows) w folderze bin",
-      "managed": "Ta Java już należy do launchera — wybierz ją po numerze wersji",
-      "failed": "Nie udało się dodać Javy"
+      "not_java": "To nie Java, wybierz plik java w folderze bin",
+      "managed": "Launcher ma już tę Javę, wybierz ją według wersji",
+      "failed": "Nie udało się dodać Javy",
+      "notJavaDetails": "W systemie Windows to java.exe lub javaw.exe"
     },
-    "defaultFailed": "Ta Java nie jest już dostępna — lista została odświeżona",
+    "defaultFailed": "Ta Java jest już niedostępna",
     "launch": {
       "downloading": "Pobieranie Javy {{major}}…",
-      "busy": "Poczekaj na zakończenie instalacji, a potem uruchom grę",
+      "busy": "Instalacja Javy jeszcze trwa",
       "downloadFailed": "Nie udało się pobrać Javy {{major}}",
-      "downloadFailedHint": "Sprawdź połączenie z internetem lub wybierz zainstalowaną Javę w ustawieniach instancji.",
+      "downloadFailedHint": "Sprawdź internet lub wybierz Javę w ustawieniach instancji",
       "missing": "Nie znaleziono Javy wybranej dla tej instancji",
       "untrusted": "Javy wybranej dla tej instancji nie ma na liście launchera",
-      "chosenHint": "Wybierz Javę ponownie w ustawieniach instancji lub przywróć wybór automatyczny.",
+      "chosenHint": "Wybierz Javę ponownie lub wróć do automatycznego wyboru",
       "openSettings": "Ustawienia instancji",
-      "notInstalled": "Java {{major}} nie jest zainstalowana — sprawdź integralność",
-      "rosettaMissing": "Ta wersja wymaga Rosetty 2 na Apple Silicon",
-      "rosettaHint": "Instalacja zajmie około minuty i poprosi o hasło do Maca.",
+      "notInstalled": "Java {{major}} nie jest zainstalowana",
+      "rosettaMissing": "Ta wersja wymaga Rosetty 2",
+      "rosettaHint": "Zajmie to około minuty i poprosi o hasło do Maca",
       "installRosetta": "Zainstaluj Rosettę",
       "rosettaInstalling": "Instalowanie Rosetty 2…",
       "rosettaPrompt": "Grubie Launcher chce zainstalować Rosettę 2, aby uruchamiać starsze wersje Minecrafta.",
-      "rosettaInstalled": "Rosetta 2 zainstalowana — uruchom grę ponownie",
-      "rosettaFailed": "Rosetta 2 się nie zainstalowała — zainstaluj ją w Terminalu: softwareupdate --install-rosetta"
-    }
+      "rosettaInstalled": "Zainstalowano Rosettę 2",
+      "rosettaFailed": "Nie zainstalowano Rosetty 2",
+      "busyHint": "Uruchom grę, gdy skończy",
+      "missingToast": "Nie znaleziono wybranej Javy",
+      "untrustedToast": "Wybranej Javy nie ma na liście launchera",
+      "notInstalledHint": "Uruchom sprawdzanie integralności instancji",
+      "rosettaInstalledHint": "Uruchom grę jeszcze raz",
+      "rosettaFailedHint": "Zainstaluj ją przez Terminal",
+      "rosettaFailedDetails": "Polecenie dla Terminala: softwareupdate --install-rosetta"
+    },
+    "defaultFailedHint": "Lista została odświeżona"
   },
   "seasonal": {
     "turnOff": "Wyłącz dekoracje",
@@ -6978,7 +7132,7 @@
     "presets": {
       "title": "Gotowe zestawy",
       "custom": "Teraz masz własny układ: zestaw go zastąpi, ale można to cofnąć",
-      "applied": "Zastosowano zestaw „{{name}}”",
+      "applied": "Zastosowano zestaw interfejsu",
       "undo": "Cofnij",
       "command": "Zestaw interfejsu: {{name}}",
       "standard": {
@@ -6995,11 +7149,11 @@
       }
     },
     "resetDone": "Układ zresetowany",
-    "hiddenDone": "Ukryto: „{{name}}”",
+    "hiddenDone": "Ukryto",
     "restore": "Przywróć",
     "reorder": "Przenieś „{{name}}”: przeciągnij lub naciśnij ↑ ↓",
     "cancelHint": "Cofnij zmiany · Esc",
-    "resetPart": "Zresetowano: „{{name}}”",
+    "resetPart": "Zresetowano",
     "dock": {
       "hide": "Ukrywaj listę instancji",
       "title": "Instancje na liście",
@@ -7025,7 +7179,7 @@
     "edit": "Edytuj",
     "duplicate": "Utwórz kopię",
     "delete": "Usuń motyw",
-    "saved": "Zapisano motyw „{{name}}”",
+    "saved": "Zapisano motyw",
     "limit": "Możesz zapisać do {{count}} motywów",
     "command": "Motyw: {{name}}",
     "builtIn": {
@@ -7107,13 +7261,15 @@
       "pasteTitle": "Wklej kod motywu",
       "pasteDescription": "Kod przenosi tylko kolory, obraz tła przekazuje się plikiem motywu",
       "add": "Dodaj motyw",
-      "imported": "Dodano motyw „{{name}}”",
-      "exported": "Zapisano motyw „{{name}}” do pliku",
+      "imported": "Dodano motyw",
+      "exported": "Zapisano motyw do pliku",
       "exportFailed": "Nie udało się zapisać motywu do pliku",
-      "badFile": "To nie jest plik motywu Grubie albo jest uszkodzony",
+      "badFile": "To nie plik motywu Grubie lub jest uszkodzony",
       "badCode": "Nie rozpoznano kodu motywu",
-      "unreadable": "Motyw nie przeszedł testu czytelności: z tymi kolorami tekstu nie da się przeczytać",
-      "codeNoPicture": "Obraz tła nie trafił do kodu — zapisz motyw do pliku"
+      "unreadable": "Motyw nie przeszedł testu czytelności",
+      "codeNoPicture": "Obraz tła nie trafił do kodu",
+      "unreadableHint": "Tekst jest nieczytelny w tych kolorach",
+      "codeNoPictureHint": "Aby go przekazać, zapisz motyw do pliku"
     },
     "gallery": {
       "tab": "Galeria",
@@ -7122,8 +7278,8 @@
       "publishBody": "Po sprawdzeniu przez moderatora wszyscy zobaczą go w galerii i na stronie, a jako autor pojawi się twój nick.",
       "publishPicture": "Obraz tła zostanie skompresowany do 1920×1080.",
       "publishAction": "Opublikuj",
-      "signIn": "Zaloguj się, aby publikować motywy w galerii",
-      "published": "Wysłano „{{name}}” do sprawdzenia",
+      "signIn": "Zaloguj się, aby publikować motywy",
+      "published": "Wysłano motyw do sprawdzenia",
       "publishedHint": "Status zobaczysz w galerii motywów, w sekcji „Moje publikacje”",
       "search": "Szukaj motywów",
       "modeLabel": "Baza",
@@ -7140,7 +7296,7 @@
       "mine": "Moje publikacje",
       "unpublish": "Usuń z galerii",
       "unpublishConfirm": "„{{name}}” zniknie z galerii, ale zostanie u tych, którzy już go zainstalowali.",
-      "unpublished": "Usunięto „{{name}}” z galerii",
+      "unpublished": "Motyw wycofano z publikacji",
       "installTitle": "Zainstalować motyw „{{name}}”?",
       "installBy": "Motyw autorstwa {{author}} dołączy do twoich motywów i od razu się włączy.",
       "installHint": "Motyw dołączy do twoich motywów i od razu się włączy.",
@@ -7159,28 +7315,29 @@
         "rejected": "Odrzucony"
       },
       "errors": {
-        "bad_picture": "Nie udało się przygotować obrazu tła: potrzebny PNG, JPG lub WEBP o boku co najmniej 360 px",
-        "duplicate": "Ten motyw już jest w galerii albo czeka na sprawdzenie",
-        "duplicateRejected": "Ten motyw już odrzucono — powód poniżej",
+        "bad_picture": "Potrzebny obraz PNG, JPG lub WEBP od 360 px",
+        "duplicate": "Taki motyw już jest w galerii",
+        "duplicateRejected": "Ten motyw już odrzucono",
         "publish_banned": "Publikowanie w galerii jest zablokowane dla twojego konta",
-        "unreadable": "Motyw nie przeszedł testu czytelności: z tymi kolorami tekstu nie da się przeczytać",
-        "pending_limit": "Masz już 5 motywów w sprawdzaniu — poczekaj na decyzję",
+        "unreadable": "Tekst jest nieczytelny w tych kolorach",
+        "pending_limit": "Pięć twoich motywów czeka na sprawdzenie: poczekaj na decyzję",
         "name_required": "Motyw musi mieć nazwę",
-        "offline": "Serwer Grubie nie odpowiada — sprawdź internet",
+        "offline": "Serwer Grubie nie odpowiada: sprawdź internet",
         "failed": "Nie udało się opublikować motywu",
-        "install": "Nie udało się zainstalować motywu z galerii",
-        "unpublish": "Nie udało się usunąć motywu z galerii",
+        "install": "Nie udało się zainstalować motywu",
+        "unpublish": "Nie udało się wycofać motywu",
         "load": "Galeria motywów się nie wczytała",
-        "notFound": "Nie znaleziono motywu: możliwe, że autor go usunął",
+        "notFound": "Nie znaleziono motywu",
         "mineFailed": "Serwer Grubie nie zwrócił Twoich publikacji",
         "loadFailed": "Serwer Grubie nie odpowiada — galeria motywów się nie wczytała",
-        "installBroken": "Motyw dotarł niekompletny albo z obrazem w złym formacie"
+        "installBroken": "Motyw dotarł niekompletny albo z obrazem w złym formacie",
+        "notFoundHint": "Autor mógł go usunąć"
       },
       "unpublishQuestion": "Usunąć „{{name}}” z galerii?",
       "open": "Galeria motywów",
       "installing": "Instalowanie…"
     },
-    "deleted": "Usunięto motyw „{{name}}”",
+    "deleted": "Usunięto motyw",
     "unsavedHint": "Niezapisane zmiany motywu „{{name}}” przepadną."
   },
   "launchSettings": {
@@ -7227,9 +7384,9 @@
     }
   },
   "launchHooks": {
-    "preLaunchFailed": "Polecenie przed uruchomieniem nie pozwoliło uruchomić gry",
-    "preLaunchExitCode": "Kod wyjścia {{code}} — popraw polecenie w ustawieniach „Uruchamianie w Linuksie”.",
-    "preLaunchTimedOut": "Nie zakończyło się w ciągu 2 minut."
+    "preLaunchFailed": "Grę zatrzymało polecenie startowe",
+    "preLaunchExitCode": "Kod wyjścia {{code}}: popraw polecenie w ustawieniach",
+    "preLaunchTimedOut": "Polecenie nie zakończyło się w 2 minuty"
   },
   "launchMemory": {
     "title": "Uruchomić przy braku pamięci?",
@@ -7278,12 +7435,14 @@
     }
   },
   "diskRoom": {
-    "description": "Potrzeba {{needed}}, na {{drive}} jest {{free}} — zwolnij miejsce albo zmień folder danych."
+    "description": "Potrzeba {{needed}}, na {{drive}} jest {{free}} — zwolnij miejsce albo zmień folder danych.",
+    "short": "Potrzeba {{needed}}, na {{drive}} wolne {{free}}",
+    "hint": "Zwolnij miejsce lub zmień folder danych"
   },
   "serverAdmin": {
     "actionFailed": "Serwer nie wykonał akcji",
-    "banned": "{{name}} zbanowany",
-    "kicked": "{{name}} wyrzucony z serwera",
+    "banned": "Gracz zbanowany",
+    "kicked": "Gracz wyrzucony z serwera",
     "kickMessage": "Właściciel serwera cię wyrzucił.",
     "stoppedTitle": "Serwer jest zatrzymany",
     "stoppedDescription": "Uruchom serwer — pojawią się tu gracze, biała lista, operatorzy, bany i zasady gry.",
@@ -7340,9 +7499,9 @@
     "offHint": "Ta instancja ma własne ustawienia: po połączeniu trafią do kopii zapasowej.",
     "pending": "Wspólne ustawienia zadziałają przy pierwszym uruchomieniu",
     "connected": "Instancja korzysta teraz ze wspólnych ustawień",
-    "disconnected": "Odłączono: przywrócono własne ustawienia instancji",
-    "groupOn": "{{group}}: teraz wspólne dla wszystkich instancji",
-    "groupOff": "{{group}}: przywrócono ustawienia instancji",
+    "disconnected": "Odłączono od wspólnych ustawień",
+    "groupOn": "Teraz wspólne dla wszystkich instancji",
+    "groupOff": "Wróciły ustawienia instancji",
     "failed": "Nie udało się zmienić wspólnych ustawień",
     "groups": {
       "controls": "Sterowanie",
@@ -7398,7 +7557,8 @@
       "history_few": "{{count}} polecenia",
       "history_many": "{{count}} poleceń",
       "history_other": "{{count}} polecenia"
-    }
+    },
+    "disconnectedHint": "Wróciły jej własne ustawienia"
   },
   "launcherImport": {
     "copyNote": "Instancje są kopiowane: w starym launcherze wszystko zostaje bez zmian.",
@@ -7472,7 +7632,8 @@
       "done_few": "Przeniesiono {{count}} instancje",
       "done_many": "Przeniesiono {{count}} instancji",
       "done_other": "Przeniesiono {{count}} instancji",
-      "partial": "Przeniesiono: {{count}}, z błędem: {{failed}}"
+      "partial": "Przeniesiono: {{count}}, z błędem: {{failed}}",
+      "partialTitle": "Część instancji nie została przeniesiona"
     },
     "stop": "Zatrzymaj",
     "again": "Przenieś więcej",
@@ -7513,14 +7674,16 @@
     "notFoundHint": "Modrinth lub CurseForge nie odpowiedział albo pod linkiem nic nie ma: spróbuj później.",
     "noInstances": "Brak instancji, które można zmieniać",
     "createInstance": "Nowa instancja",
-    "installed": "Zainstalowano „{{title}}” w „{{instance}}”",
+    "installed": "Zainstalowano w instancji",
     "withDependencies": "Wraz z zależnościami: {{count}}",
     "openInstance": "Otwórz instancję",
-    "blocked": "Autor zablokował pobieranie — dodaj plik do instancji ręcznie",
+    "blocked": "Autor zablokował pobieranie",
     "alreadyThere": "Zainstalowano",
     "running": "Gra jest uruchomiona",
     "noVersion": "Brak pasującej wersji",
-    "install": "Zainstaluj"
+    "install": "Zainstaluj",
+    "dependenciesMissing": "Brak pasujących zależności: {{names}}",
+    "blockedHint": "Dodaj plik do instancji ręcznie"
   },
   "catalog": {
     "searchPlaceholder": "Szukaj lub wklej link do Modrinth i CurseForge",
@@ -7683,23 +7846,23 @@
     "restore": "Przywróć wszystko",
     "continue": "Kontynuuj",
     "locked": "Trwa szukanie winowajcy — mody można zmienić po wyjściu z kreatora",
-    "reminder": "Szukanie winowajcy w „{{name}}” nie zostało zakończone",
-    "reminderHint": "Część modów jest wyłączona: kontynuuj szukanie lub wyjdź z kreatora, aby je przywrócić.",
+    "reminder": "Szukanie winowajcy nie jest zakończone",
+    "reminderHint": "Część modów pozostaje wyłączona do końca szukania",
     "finished": "Mody wróciły do poprzedniego stanu",
-    "finishedDisabled_one": "Mody wróciły do poprzedniego stanu, winowajca jest wyłączony",
-    "finishedDisabled_few": "Mody wróciły do poprzedniego stanu, {{count}} mody są wyłączone",
-    "finishedDisabled_many": "Mody wróciły do poprzedniego stanu, {{count}} modów jest wyłączonych",
-    "finishedDisabled_other": "Mody wróciły do poprzedniego stanu, {{count}} moda jest wyłączone",
+    "finishedDisabled_one": "Mody przywrócone, winowajca wyłączony",
+    "finishedDisabled_few": "Mody przywrócone, wyłączone: {{count}}",
+    "finishedDisabled_many": "Mody przywrócone, wyłączone: {{count}}",
+    "finishedDisabled_other": "Mody przywrócone, wyłączone: {{count}}",
     "renameFailed_one": "Nie udało się przełączyć {{count}} pliku",
     "renameFailed_few": "Nie udało się przełączyć {{count}} plików",
     "renameFailed_many": "Nie udało się przełączyć {{count}} plików",
     "renameFailed_other": "Nie udało się przełączyć {{count}} pliku",
-    "renameFailedHint": "Plik jest zajęty przez inny program: zamknij go i powtórz krok.",
+    "renameFailedHint": "Plik jest zajęty przez inny program: zamknij go i powtórz krok",
     "reason": {
-      "running": "Najpierw zamknij grę — gdy działa, pliki modów są zablokowane.",
-      "exists": "W tej instancji szukanie już trwa.",
-      "missing": "Szukanie w tej instancji już się zakończyło.",
-      "changed": "Folder z modami się zmienił — otwórz kreator ponownie."
+      "running": "Zamknij grę: pliki modów są zajęte",
+      "exists": "Szukanie w tej instancji już trwa",
+      "missing": "Szukanie w tej instancji już się zakończyło",
+      "changed": "Folder modów się zmienił: otwórz kreator ponownie"
     },
     "how": {
       "title": "Jak to działa",
@@ -7788,15 +7951,18 @@
     },
     "entry": {
       "crash": "Znajdź mod-winowajcę"
-    }
+    },
+    "lockedTitle": "Trwa szukanie winowajcy",
+    "lockedHint": "Mody można zmieniać po wyjściu z kreatora"
   },
   "modpackScan": {
-    "unlisted": "Instancja „{{name}}” została wycofana z katalogu",
-    "unlistedHint_one": "W pliku {{files}} znaleziono złośliwy kod: zastąp mod i opublikuj instancję ponownie.",
-    "unlistedHint_few": "W plikach {{files}} znaleziono złośliwy kod: zastąp mody i opublikuj instancję ponownie.",
-    "unlistedHint_many": "W plikach {{files}} znaleziono złośliwy kod: zastąp mody i opublikuj instancję ponownie.",
-    "unlistedHint_other": "W plikach {{files}} znaleziono złośliwy kod: zastąp mody i opublikuj instancję ponownie.",
-    "open": "Otwórz instancję"
+    "unlisted": "Instancję usunięto z katalogu",
+    "unlistedHint_one": "Wymień zainfekowany mod i opublikuj instancję ponownie",
+    "unlistedHint_few": "Wymień zainfekowane mody i opublikuj instancję ponownie",
+    "unlistedHint_many": "Wymień zainfekowane mody i opublikuj instancję ponownie",
+    "unlistedHint_other": "Wymień zainfekowane mody i opublikuj instancję ponownie",
+    "open": "Otwórz instancję",
+    "unlistedDetails": "Złośliwy kod znaleziono w plikach: {{files}}"
   },
   "optifine": {
     "title": "OptiFine",
@@ -7849,27 +8015,29 @@
       "busy": "Poczekaj na zakończenie innej instalacji"
     },
     "toast": {
-      "installed": "Zainstalowano OptiFine {{edition}}",
+      "installed": "Zainstalowano OptiFine",
       "removed": "Usunięto OptiFine",
       "failed": "Nie udało się zainstalować OptiFine",
       "removeFailed": "Nie udało się usunąć OptiFine",
       "cancelled": "Anulowano instalację OptiFine",
-      "closed": "Nie pobrano OptiFine: strona została zamknięta",
-      "downloadFailed": "Nie udało się pobrać OptiFine z optifine.net",
-      "wrongVersion": "Ten plik OptiFine nie jest dla Minecrafta {{version}}",
+      "closed": "Nie pobrano OptiFine: strona zamknięta",
+      "downloadFailed": "Nie udało się pobrać OptiFine",
+      "wrongVersion": "OptiFine na inną wersję Minecrafta",
       "invalidFile": "To nie jest plik OptiFine",
-      "importFailed": "Nie udało się odczytać pliku OptiFine"
+      "importFailed": "Nie udało się odczytać pliku OptiFine",
+      "wrongVersionHint": "Wybierz plik dla Minecrafta {{version}}"
     },
     "errors": {
-      "fileMissing": "Plik OptiFine zniknął z komputera — zainstaluj OptiFine ponownie w ustawieniach instancji.",
-      "patchFailed": "Instalator OptiFine nie zdołał załatać gry — sprawdź integralność instancji i spróbuj ponownie.",
-      "invalidFile": "Plik OptiFine jest uszkodzony — pobierz go ponownie."
+      "fileMissing": "Plik OptiFine zniknął, zainstaluj go ponownie",
+      "patchFailed": "Instalator OptiFine nie zdołał zmienić gry",
+      "invalidFile": "Plik OptiFine jest uszkodzony, pobierz go ponownie"
     },
     "create": {
       "none": "Nie instaluj",
       "stored": "Plik już pobrany",
       "willDownload": "Zostanie pobrany z oficjalnej strony optifine.net przy tworzeniu",
-      "skipped": "Instancję utworzono bez OptiFine — dodaj go później w ustawieniach instancji."
+      "skipped": "Utworzono instancję bez OptiFine",
+      "skippedHint": "Dodasz go później w ustawieniach instancji"
     }
   },
   "companion": {
@@ -7878,10 +8046,10 @@
     "hintOff": "Znajomi, zaproszenia, „Grajcie razem” i czat głosowy prosto w grze",
     "hintOn": "Wersja {{version}}, w grze klawisz G lub przycisk Grubie w menu pauzy",
     "toggleFailed": "Nie udało się przełączyć moda towarzyszącego",
-    "joining": "Łączenie ze światem {{nickname}} prosto w grze",
+    "joining": "Dołączamy prosto w grze",
     "hangTitle": "Gra nie odpowiada od {{seconds}} s",
     "hangMods": "Wygląda na to, że to ten mod: {{mods}}",
-    "hangUnknown": "Nie udało się ustalić moda — szczegóły w dzienniku launchera",
+    "hangUnknown": "Nie ustalono moda, szczegóły w dzienniku launchera",
     "servers": {
       "none": "Postęp na serwerach liczy się tylko z modem towarzyszącym — włącz go w ustawieniach instancji",
       "counted_one": "Uwzględniono postęp z {{count}} serwera przez mod towarzyszący",
@@ -7893,7 +8061,7 @@
   },
   "gamepad": {
     "connected": "Pad podłączony",
-    "connectedDescription": "Krzyżak przesuwa fokus, A wybiera, B cofa."
+    "connectedDescription": "Krzyżak przesuwa fokus, A wybiera, B cofa"
   },
   "bigMode": {
     "name": "Tryb duży",
@@ -7901,5 +8069,9 @@
     "inGame": "Teraz w grze",
     "emptyTitle": "Nie ma jeszcze instancji",
     "exit": "Wyjdź z trybu dużego"
+  },
+  "toast": {
+    "region": "Powiadomienia",
+    "details": "Szczegóły"
   }
 }

@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   ArrowRight,
   CircleCheck,
@@ -184,7 +184,7 @@ export function OptiFinePanel({
         error instanceof Error &&
         error.message === VERSION_INSTALL_CANCELLED
       ) {
-        toast(t("optifine.toast.cancelled"));
+        toast.info(t("optifine.toast.cancelled"));
       } else {
         const key = optifineErrorKey(error);
         showFailureToast(
@@ -206,11 +206,9 @@ export function OptiFinePanel({
     try {
       if (await apply(choice, "install")) {
         countFeature("optifine.install");
-        toast.success(
-          t("optifine.toast.installed", {
-            edition: optifineLabel(choice.edition),
-          }),
-        );
+        toast.success(t("optifine.toast.installed"), {
+          subject: optifineLabel(choice.edition),
+        });
       }
     } finally {
       setBusy(null);
@@ -232,7 +230,7 @@ export function OptiFinePanel({
 
     if (!obtained) {
       setBusy(null);
-      toast(t("optifine.toast.closed"));
+      toast.info(t("optifine.toast.closed"));
       return;
     }
     await install(obtained);

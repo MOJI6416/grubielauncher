@@ -12,7 +12,7 @@ import {
   TriangleAlert,
   Upload,
 } from "@/components/icons";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -210,7 +210,7 @@ function MyPublications({ token }: { token: string }) {
     try {
       if (!(await api.theme.unpublish(token, item.id))) throw new Error("unpublish");
       setItems((current) => current?.filter((theme) => theme.id !== item.id) ?? null);
-      toast.success(t("theme.gallery.unpublished", { name: item.name }));
+      toast.success(t("theme.gallery.unpublished"), { subject: item.name });
     } catch (error) {
       showFailureToast(t("theme.gallery.errors.unpublish"), error, {
         channels: ["theme:unpublish"],
@@ -329,15 +329,17 @@ function FocusedTheme({
         : consumeRecentFailure({ channels: ["theme:galleryGet"] });
       if (info && info.cause !== "notFound") {
         const described = describeFailure(info);
-        showErrorToast(
-          t("theme.gallery.errors.load"),
-          described.text,
-          t("common.copy"),
-          undefined,
-          described.technical,
-        );
+        showErrorToast(t("theme.gallery.errors.load"), {
+          description: described.reason,
+          details: [described.hint, `${t("errors.code")}: ${info.code}`]
+            .filter(Boolean)
+            .join("\n"),
+          technical: described.technical,
+        });
       } else {
-        toast.error(t("theme.gallery.errors.notFound"));
+        toast.error(t("theme.gallery.errors.notFound"), {
+          description: t("theme.gallery.errors.notFoundHint"),
+        });
       }
       setItem(null);
     };

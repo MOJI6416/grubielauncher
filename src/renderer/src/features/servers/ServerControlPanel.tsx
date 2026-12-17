@@ -23,7 +23,7 @@ import {
   Users,
   Zap,
 } from "@/components/icons";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { ProjectType } from "@/types/ModManager";
 import { VERSION_INSTALL_CANCELLED } from "@/types/InstallationProgress";
 import type { IServerSettings, ServerRunState } from "@/types/Server";
@@ -392,6 +392,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
         target: serverPath,
         parkDir: version.versionPath,
         title: t("serverManager.deleted"),
+        subject: version.version.name,
         failTitle: t("serverManager.deleteError"),
         failDescription: t("serverManager.deleteErrorHint"),
         onRemoved: onDelete,
@@ -470,7 +471,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
     countFeature("server.share");
     if (!account || account.type === "plain") {
       toast.warning(t("share.panel.stage.accountUnsupported.title"), {
-        description: t("share.panel.stage.accountUnsupported.description"),
+        description: t("share.panel.stage.accountUnsupported.hint"),
       });
       return;
     }
@@ -488,7 +489,9 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
           return;
         }
         if (result.data?.sessionId && result.data.target?.kind !== "server") {
-          toast.warning(t("serverManager.friendsBusy"));
+          toast.warning(t("serverManager.friendsBusy"), {
+            description: t("serverManager.friendsBusyHint"),
+          });
         }
       } finally {
         setIsOpeningForFriends(false);

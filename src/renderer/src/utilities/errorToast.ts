@@ -1,8 +1,7 @@
-import { toast } from "sonner";
 import { getDefaultStore } from "jotai";
 import { errorLogAtom } from "../stores/atoms";
-import { copyWithFeedback } from "./copyFeedback";
 import { uiJournal } from "./journal";
+import { toast, type ToastAction, type ToastId } from "./toast";
 import { isStreamerActive } from "@renderer/features/streamer/streamerMode";
 import { redactText } from "@renderer/features/streamer/redact";
 
@@ -32,36 +31,30 @@ export function recordError(
   );
 }
 
-export function showErrorToast(
-  title: string,
-  details: string | undefined,
-  copyLabel: string,
-  toastId?: string | number,
-  technical?: string,
-  action?: { label: string; onClick: () => void },
-) {
-  const fullDetails = [details, technical].filter(Boolean).join("\n\n");
-  recordError(title, fullDetails || undefined);
+export interface ErrorToastOptions {
+  id?: ToastId;
+  subject?: string;
+  description?: string;
+  details?: string;
+  technical?: string;
+  action?: ToastAction;
+}
+
+export function showErrorToast(title: string, options: ErrorToastOptions = {}) {
+  const { id, subject, description, details, technical, action } = options;
+  const visible = [description, details].filter(Boolean).join("\n");
+  const logged = [visible, technical].filter(Boolean).join("\n\n");
+  recordError(subject ? `${title}: ${subject}` : title, logged || undefined);
+
+  const redact = (value: string | undefined) =>
+    value && isStreamerActive() ? redactText(value) : value;
 
   toast.error(title, {
-    id: toastId,
-    description: details
-      ? isStreamerActive()
-        ? redactText(details)
-        : details
-      : undefined,
-    duration: 12000,
-    ...(action
-      ? { action }
-      : fullDetails && copyLabel
-        ? {
-            action: {
-              label: copyLabel,
-              onClick: () => {
-                void copyWithFeedback(`${title}\n${fullDetails}`);
-              },
-            },
-          }
-        : {}),
+    id,
+    subject,
+    description: redact(description),
+    details: redact(details),
+    copyText: [title, subject, logged].filter(Boolean).join("\n"),
+    action,
   });
 }

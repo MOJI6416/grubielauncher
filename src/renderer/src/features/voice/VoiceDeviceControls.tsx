@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { splitFirstSentence, toast } from "@renderer/utilities/toast";
 import { useAtomValue } from "jotai";
 import {
   AlertTriangle,
@@ -122,8 +122,7 @@ export function DeviceSelect({
       setSaved(previous);
       const failure = micIssueFromError(result.error);
       toast.error(t("voice.deviceSwitchFailed"), {
-        description: t(micIssueHintKey(failure)),
-        duration: 8000,
+        description: splitFirstSentence(t(micIssueHintKey(failure))).head,
       });
     });
   };

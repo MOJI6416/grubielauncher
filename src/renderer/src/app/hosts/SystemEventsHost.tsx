@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { navigate } from "@renderer/navigation/navigate";
 import {
   isShareModalOpenAtom,
@@ -17,6 +16,7 @@ import {
 import { playSound } from "@renderer/utilities/sounds";
 import { describeUpdateError } from "@renderer/features/appUpdate/updateError";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
+import { toast } from "@renderer/utilities/toast";
 import { unexpectedQuarantine } from "@renderer/features/mods/expectedQuarantine";
 
 const api = window.api;
@@ -46,13 +46,14 @@ export function SystemEventsHost() {
     const onError = (event: ErrorEvent) => {
       toast.error("[devMode] error", {
         description: event.message,
-        duration: 12000,
+        details: event.error instanceof Error ? event.error.stack : undefined,
       });
     };
     const onRejection = (event: PromiseRejectionEvent) => {
       toast.error("[devMode] unhandled rejection", {
         description: describe(event.reason).slice(0, 300),
-        duration: 12000,
+        details:
+          event.reason instanceof Error ? event.reason.stack : undefined,
       });
     };
 
@@ -93,8 +94,9 @@ export function SystemEventsHost() {
           toast.warning(tRef.current("app.updateLoopTitle"), {
             id: "update-loop",
             duration: 20_000,
-            description: tRef.current("app.updateLoopHint", {
-              version: payload.version ?? "",
+            subject: payload.version,
+            description: tRef.current("app.updateLoopHint"),
+            details: tRef.current("app.updateLoopDetails", {
               path: payload.path ?? "",
             }),
           });
@@ -107,6 +109,7 @@ export function SystemEventsHost() {
             description: tRef.current("app.updateSignatureHint", {
               version: payload.version ?? "",
             }),
+            details: tRef.current("app.updateSignatureDetails"),
           });
           return;
         }
@@ -130,10 +133,17 @@ export function SystemEventsHost() {
         if (isFailureHandled(entry)) return;
 
         playSound("error");
-        showFailureToast(tRef.current("ipcError.fileOperation"), undefined, {
-          channels: payload.channel ? [payload.channel] : undefined,
-          fallbackDescription: payload?.message,
-        });
+        const local = ["disk", "game", "launcher"].includes(
+          payload.failure?.side ?? "disk",
+        );
+        showFailureToast(
+          tRef.current(local ? "ipcError.fileOperation" : "ipcError.network"),
+          undefined,
+          {
+            channels: payload.channel ? [payload.channel] : undefined,
+            fallbackDescription: payload?.message,
+          },
+        );
       }, IPC_NOTICE_GRACE_MS);
 
       pendingNotices.add(timer);
@@ -154,7 +164,8 @@ export function SystemEventsHost() {
 
         playSound("error");
         toast.error(tRef.current("serverManager.syncFailed"), {
-          description: [entries, notice.reason].filter(Boolean).join(" — "),
+          description: entries || notice.reason,
+          details: entries ? notice.reason : undefined,
         });
       },
     );
@@ -172,10 +183,9 @@ export function SystemEventsHost() {
             count: entries.length,
           }),
           {
-            description: [
-              entries.slice(0, 5).join(", "),
-              tRef.current("modManager.quarantinedHint"),
-            ].join(" — "),
+            subject: notice?.versionName,
+            description: entries.join(", "),
+            details: tRef.current("modManager.quarantinedHint"),
           },
         );
       },

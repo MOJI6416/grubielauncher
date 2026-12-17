@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   TriangleAlert,
 } from "@/components/icons";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -179,7 +179,9 @@ export function SupportReportDialog({
   const saveToFile = async (prepared: SupportReportPrepared) => {
     try {
       if (await api.support.save(prepared.id)) {
-        toast.success(t("supportReport.saved"));
+        toast.success(t("supportReport.saved"), {
+          description: t("supportReport.savedHint"),
+        });
       }
     } catch (error) {
       showFailureToast(t("supportReport.saveFailed"), error, {

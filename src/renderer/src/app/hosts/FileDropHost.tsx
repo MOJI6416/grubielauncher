@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { getDefaultStore, useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   openNewInstance,
   setNewInstanceImport,
@@ -112,7 +112,10 @@ export function FileDropHost() {
       if (name.endsWith(`.${THEME_FILE_EXTENSION}`)) {
         const themePath = api.other.getPathForFile(file);
         if (themePath) void importThemeFromFile(themePath);
-        else toast.warning(tRef.current("addVersion.dropNoPath"));
+        else
+          toast.warning(tRef.current("addVersion.dropNoPath"), {
+            description: tRef.current("addVersion.dropNoPathHint"),
+          });
         return;
       }
 
@@ -128,7 +131,9 @@ export function FileDropHost() {
 
       const filePath = api.other.getPathForFile(file);
       if (!filePath) {
-        toast.warning(tRef.current("addVersion.dropNoPath"));
+        toast.warning(tRef.current("addVersion.dropNoPath"), {
+          description: tRef.current("addVersion.dropNoPathHint"),
+        });
         return;
       }
 

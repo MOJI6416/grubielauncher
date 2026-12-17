@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { ILocalProject } from "@/types/ModManager";
 import { IServerOption } from "@/types/Server";
 import type { RunGameParams } from "@renderer/features/launch/types";
@@ -324,9 +324,13 @@ export function useInstanceEditor({
       });
       if (repaired > 0) await version.save();
 
-      toast.success(t("versions.integrityOk"));
+      toast.success(t("versions.integrityOk"), {
+        subject: version.version.name,
+      });
     } catch (error) {
-      showFailureToast(t("versions.integrityError"), error);
+      showFailureToast(t("versions.integrityError"), error, {
+        subject: version.version.name,
+      });
     } finally {
       setIsLoading(false);
       setLoadingType(undefined);
@@ -415,7 +419,7 @@ export function useInstanceEditor({
       draft.setEditName(false);
       bumpInstanceDataRevision();
       remapInstance(previousKey, renamedKey);
-      toast.success(t("versions.renamed", { name: newName }));
+      toast.success(t("versions.renamed"), { subject: newName });
 
       if (
         shouldOfferPublish({
@@ -438,6 +442,7 @@ export function useInstanceEditor({
       }
 
       showFailureToast(t("versions.renameError"), error, {
+        subject: oldName,
         channels: ["fs:rename", "version:save"],
       });
       return false;
@@ -794,7 +799,8 @@ export function useInstanceEditor({
       const next = await version.changeLoader(account, settings, targetId);
 
       bumpInstanceDataRevision();
-      toast.success(t("loaderUpdate.done", { version: next.id }), {
+      toast.success(t("loaderUpdate.done"), {
+        subject: next.id,
         description: previousId
           ? t("loaderUpdate.doneHint", { version: previousId })
           : undefined,
@@ -822,11 +828,19 @@ export function useInstanceEditor({
         error instanceof Error &&
         error.message === VERSION_INSTALL_CANCELLED
       ) {
-        toast(t("loaderUpdate.cancelled"));
+        toast.info(t("loaderUpdate.cancelled"), {
+          description: t("loaderUpdate.cancelledHint"),
+        });
       } else if (messageKey) {
-        toast.error(t("loaderUpdate.failed"), { description: t(messageKey) });
+        toast.error(t("loaderUpdate.failed"), {
+          subject: targetId,
+          description: t(
+            `loaderUpdate.errorHints.${messageKey.split(".").pop()}`,
+          ),
+        });
       } else {
         showFailureToast(t("loaderUpdate.failed"), error, {
+          subject: targetId,
           fallbackDescription: previousId
             ? t("loaderUpdate.failedHint", { version: previousId })
             : undefined,

@@ -17,7 +17,8 @@ import {
   UserCheck,
   DoorOpen,
 } from "@/components/icons";
-import { toast } from "sonner";
+import { splitFirstSentence, toast } from "@renderer/utilities/toast";
+import { inviteErrorReason } from "@renderer/features/voice/useVoicePing";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Hint } from "@renderer/components/Hint";
@@ -274,11 +275,11 @@ export function PlayTogether() {
 
   const reportError = useCallback(
     (error: Parameters<typeof getShareErrorText>[1]) => {
-      showErrorToast(
-        getShareErrorText(t, error),
-        getShareErrorDetails(t, error),
-        t("common.copy"),
-      );
+      const { head, tail } = splitFirstSentence(getShareErrorText(t, error));
+      const details = [tail, getShareErrorDetails(t, error)]
+        .filter(Boolean)
+        .join("\n");
+      showErrorToast(head, { details: details || undefined });
     },
     [t],
   );
@@ -389,12 +390,13 @@ export function PlayTogether() {
         return;
       }
       showUndoToast(
-        t("share.panel.members.removed", { name: member.nickname }),
+        t("share.panel.members.removed"),
         async () => {
           await updateHost({
             members: withMember(hostRef.current?.members ?? [], member),
           });
         },
+        { subject: member.nickname },
       );
     },
     [hostRef, t, updateHost],
@@ -409,10 +411,14 @@ export function PlayTogether() {
         reportError(result.error);
         return;
       }
-      showUndoToast(t("share.panel.guests.kicked", { name }), async () => {
-        const restored = await api.share.restoreGuest(guest);
-        if (!restored.ok) reportError(restored.error);
-      });
+      showUndoToast(
+        t("share.panel.guests.kicked"),
+        async () => {
+          const restored = await api.share.restoreGuest(guest);
+          if (!restored.ok) reportError(restored.error);
+        },
+        { subject: name, description: t("share.panel.guests.kickedHint") },
+      );
     },
     [reportError, t],
   );
@@ -422,13 +428,11 @@ export function PlayTogether() {
     await copyWithFeedback(address.raw);
   }, [address, t]);
 
-  const inviteReason = useCallback(
+  const warnInvite = useCallback(
     (code: string | undefined) => {
-      if (code === "offline") return t("friends.operationErrors.offline");
-      if (code === "timeout") return t("friends.operationErrors.timeout");
-      const key = `friends.inviteErrors.${code || "unknown"}`;
-      const message = t(key);
-      return message === key ? t("friends.inviteErrors.unknown") : message;
+      toast.warning(t("friends.inviteErrors.unknown"), {
+        description: inviteErrorReason(t, code),
+      });
     },
     [t],
   );
@@ -467,18 +471,20 @@ export function PlayTogether() {
       }
 
       if (result.notified === "telegram") {
-        toast.success(t("friends.inviteNotifiedTelegram"));
+        toast.success(t("friends.inviteNotifiedTelegram"), {
+          description: t("friends.inviteNotifiedTelegramHint"),
+        });
         return;
       }
 
-      toast.warning(inviteReason(result.code));
+      warnInvite(result.code);
     };
 
     const handleDisconnect = () => {
       const waiting = [...answerTimersRef.current.keys()];
       if (waiting.length === 0) return;
       for (const recipientId of waiting) settleInvite(recipientId);
-      toast.warning(inviteReason("offline"));
+      warnInvite("offline");
     };
 
     friendSocket.on("gameInviteResult", handleResult);
@@ -488,7 +494,7 @@ export function PlayTogether() {
       friendSocket.off("gameInviteResult", handleResult);
       friendSocket.off("disconnect", handleDisconnect);
     };
-  }, [friendSocket, inviteReason, markInviteSent, settleInvite, t]);
+  }, [friendSocket, markInviteSent, settleInvite, t, warnInvite]);
 
   const handleInvite = useCallback(
     async (recipientId: string) => {
@@ -505,7 +511,7 @@ export function PlayTogether() {
           if (!added) return;
         }
         if (!isOpenForGuests) {
-          toast.success(t("share.panel.members.added", { name: nickname }));
+          toast.success(t("share.panel.members.added"), { subject: nickname });
           return;
         }
       }
@@ -515,12 +521,12 @@ export function PlayTogether() {
       if (answerTimersRef.current.has(recipientId)) return;
 
       if (!friendSocket.connected) {
-        toast.warning(t("friends.operationErrors.offline"));
+        warnInvite("offline");
         return;
       }
 
       if (!isServer && !ownPresence.versionCode) {
-        toast.warning(inviteReason("unpublished_version"));
+        warnInvite("unpublished_version");
         return;
       }
 
@@ -529,7 +535,7 @@ export function PlayTogether() {
         recipientId,
         window.setTimeout(() => {
           settleInvite(recipientId);
-          toast.warning(inviteReason("timeout"));
+          warnInvite("timeout");
         }, INVITE_ANSWER_TIMEOUT_MS),
       );
       setSendingInviteIds((prev) =>
@@ -552,7 +558,6 @@ export function PlayTogether() {
       friendSocket,
       friends,
       hostRef,
-      inviteReason,
       isOpenForGuests,
       isServer,
       ownPresence.versionCode,
@@ -563,6 +568,7 @@ export function PlayTogether() {
       shareState.visibility,
       t,
       updateHost,
+      warnInvite,
     ],
   );
 
@@ -690,7 +696,7 @@ export function PlayTogether() {
       : !isFriendsReachable
         ? t("share.panel.invite.offlineSocket")
         : !hasPresenceCode
-          ? t("friends.inviteErrors.unpublished_version")
+          ? t("share.panel.invite.unpublished")
           : "";
   const targetEntry = shareState.target ?? shareState.candidate;
   const targetLabel = targetEntry

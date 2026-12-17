@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAtom, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
+import {
+  inviteErrorReason,
+  operationErrorMessage,
+} from "@renderer/features/voice/useVoicePing";
 import type { Socket } from "socket.io-client";
 import type { IFriend, IFriendRequest } from "@/types/IFriend";
 import type { IMessage } from "@/types/IMessage";
@@ -311,12 +315,7 @@ export function useFriendsRealtime({
       setPendingRequestIds([]);
       setRemovingFriendId(null);
 
-      const code = error?.code || "unknown";
-      const key = `friends.operationErrors.${code}`;
-      const message = t(key);
-      toast.warning(
-        message === key ? t("friends.operationErrors.unknown") : message,
-      );
+      toast.warning(operationErrorMessage(t, error?.code));
     };
 
     const handleSocketError = (error: {
@@ -345,15 +344,15 @@ export function useFriendsRealtime({
         return;
       }
       if (result?.notified === "telegram") {
-        toast.success(t("friends.inviteNotifiedTelegram"));
+        toast.success(t("friends.inviteNotifiedTelegram"), {
+          description: t("friends.inviteNotifiedTelegramHint"),
+        });
         return;
       }
 
-      const key = `friends.inviteErrors.${result?.code || "unknown"}`;
-      const message = t(key);
-      toast.warning(
-        message === key ? t("friends.inviteErrors.unknown") : message,
-      );
+      toast.warning(t("friends.inviteErrors.unknown"), {
+        description: inviteErrorReason(t, result?.code),
+      });
     };
 
     socket.on("friends", handleFriends);
@@ -395,12 +394,12 @@ export function useFriendsRealtime({
   }, [requests]);
 
   const warnAboutTimeout = useCallback(() => {
-    toast.warning(t("friends.operationErrors.timeout"));
+    toast.warning(t("friends.toastErrors.timeout"));
   }, [t]);
 
   const isOffline = useCallback(() => {
     if (socket?.connected) return false;
-    toast.warning(t("friends.operationErrors.offline"));
+    toast.warning(t("friends.toastErrors.offline"));
     return true;
   }, [socket, t]);
 

@@ -1,5 +1,5 @@
 import { ignoreFailure } from "./ignoreFailure";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { captureCopyAnchor, flashCopied } from "./copyFeedback";
 

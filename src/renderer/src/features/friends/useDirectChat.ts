@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Socket } from "socket.io-client";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
+import { operationErrorMessage } from "@renderer/features/voice/useVoicePing";
 import type { ILocalAccount } from "@/types/Account";
 import type { IModpack } from "@/types/Backend";
 import type { IMessage } from "@/types/IMessage";
@@ -164,7 +165,7 @@ export function useDirectChat({
       clearOperationTimer(key);
       const timer = window.setTimeout(() => {
         operationTimersRef.current.delete(key);
-        toast.warning(tRef.current("friends.operationErrors.timeout"));
+        toast.warning(tRef.current("friends.toastErrors.timeout"));
       }, OPERATION_TIMEOUT_MS);
       operationTimersRef.current.set(key, timer);
     },
@@ -332,13 +333,7 @@ export function useDirectChat({
     };
 
     const warnAboutError = (code: string | undefined) => {
-      const key = `friends.operationErrors.${code || "unknown"}`;
-      const message = tRef.current(key);
-      toast.warning(
-        message === key
-          ? tRef.current("friends.operationErrors.unknown")
-          : message,
-      );
+      toast.warning(operationErrorMessage(tRef.current, code));
     };
 
     const handleOperationError = (error: {
@@ -436,7 +431,7 @@ export function useDirectChat({
       setIsLoadingHistory(false);
       setHistoryError("timeout");
       if (entriesRef.current.length > 0) {
-        toast.warning(tRef.current("friends.operationErrors.timeout"));
+        toast.warning(tRef.current("friends.toastErrors.timeout"));
       }
     }, HISTORY_TIMEOUT_MS);
 
@@ -449,7 +444,7 @@ export function useDirectChat({
     const timer = window.setTimeout(() => {
       olderRequestRef.current = false;
       setIsLoadingEarlier(false);
-      toast.warning(tRef.current("friends.operationErrors.timeout"));
+      toast.warning(tRef.current("friends.toastErrors.timeout"));
     }, HISTORY_TIMEOUT_MS);
 
     return () => window.clearTimeout(timer);
@@ -684,7 +679,7 @@ export function useDirectChat({
     });
 
   const warnOffline = useCallback(() => {
-    toast.warning(tRef.current("friends.operationErrors.offline"));
+    toast.warning(tRef.current("friends.toastErrors.offline"));
   }, [tRef]);
 
   const deleteMessage = useCallback(

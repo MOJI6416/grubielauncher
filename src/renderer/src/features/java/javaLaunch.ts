@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import type { Version } from "@renderer/classes/Version";
 import { navigate } from "@renderer/navigation/navigate";
@@ -12,17 +12,22 @@ const api = window.api;
 
 async function installRosettaFromToast(): Promise<void> {
   const t = i18n.t.bind(i18n);
-  const toastId = toast.loading(t("java.launch.rosettaInstalling"));
+  const toastId = toast.progress(t("java.launch.rosettaInstalling"));
   const installed = await api.java
     .installRosetta(t("java.launch.rosettaPrompt"))
     .catch(ignoreFailure);
   toast.dismiss(toastId);
 
   uiJournal.info("launch", "rosetta install finished", { installed });
-  if (installed) toast.success(t("java.launch.rosettaInstalled"));
+  if (installed)
+    toast.success(t("java.launch.rosettaInstalled"), {
+      description: t("java.launch.rosettaInstalledHint"),
+    });
   else
     showFailureToast(t("java.launch.rosettaFailed"), undefined, {
       channels: ["java:installRosetta"],
+      description: t("java.launch.rosettaFailedHint"),
+      details: t("java.launch.rosettaFailedDetails"),
     });
 }
 
@@ -30,7 +35,9 @@ export async function prepareJavaForLaunch(version: Version): Promise<boolean> {
   const t = i18n.t.bind(i18n);
   const downloading = version.java?.problem === "not_installed";
   const toastId = downloading
-    ? toast.loading(t("java.launch.downloading", { major: version.java?.major }))
+    ? toast.progress(
+        t("java.launch.downloading", { major: version.java?.major }),
+      )
     : undefined;
 
   const result = await api.java.prepare(version.version).finally(() => {
@@ -62,14 +69,14 @@ export async function prepareJavaForLaunch(version: Version): Promise<boolean> {
 
   switch (result.problem) {
     case "busy":
-      toast.error(t("java.launch.busy"));
+      toast.error(t("java.launch.busy"), {
+        description: t("java.launch.busyHint"),
+      });
       break;
     case "download_failed":
-      showErrorToast(
-        t("java.launch.downloadFailed", { major }),
-        t("java.launch.downloadFailedHint"),
-        t("common.copy"),
-      );
+      showErrorToast(t("java.launch.downloadFailed", { major }), {
+        description: t("java.launch.downloadFailedHint"),
+      });
       break;
     case "rosetta_missing":
       toast.error(t("java.launch.rosettaMissing"), {
@@ -83,14 +90,20 @@ export async function prepareJavaForLaunch(version: Version): Promise<boolean> {
       break;
     case "missing":
     case "untrusted":
-      toast.error(t(`java.launch.${result.problem}`), {
-        description: t("java.launch.chosenHint"),
-        duration: 15000,
-        action: openSettings,
-      });
+      toast.error(
+        result.problem === "missing"
+          ? t("java.launch.missingToast")
+          : t("java.launch.untrustedToast"),
+        {
+          description: t("java.launch.chosenHint"),
+          action: openSettings,
+        },
+      );
       break;
     default:
-      toast.error(t("java.launch.notInstalled", { major }));
+      toast.error(t("java.launch.notInstalled", { major }), {
+        description: t("java.launch.notInstalledHint"),
+      });
   }
 
   return false;

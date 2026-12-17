@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { getDefaultStore, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { LazyNewInstanceScreen } from "@renderer/screens/lazyScreens";
 import { incomingInviteAtom } from "@renderer/features/friends/gameInvite";
 import { loadGroups } from "@renderer/features/friends/groups";
@@ -32,6 +32,15 @@ import { countFeature } from "@renderer/features/usage/usage";
 import { Provider } from "@/types/ModManager";
 
 const api = window.api;
+
+const NOTICE_HINTS: Record<string, string> = {
+  "manageSkins.deepLinkNoAccount": "manageSkins.deepLinkNoAccountHint",
+  "manageSkins.deepLinkPlain": "manageSkins.deepLinkPlainHint",
+  "manageSkins.deepLinkElyby": "manageSkins.deepLinkElybyHint",
+  "manageSkins.deepLinkLittleskin": "manageSkins.deepLinkLittleskinHint",
+  "manageSkins.deepLinkYggdrasil": "manageSkins.deepLinkYggdrasilHint",
+  "friends.deepLinkNoAccount": "friends.deepLinkNoAccountHint",
+};
 
 export function DeepLinkHost() {
   const { t } = useTranslation();
@@ -101,8 +110,10 @@ export function DeepLinkHost() {
 
       if (intent.kind === "notice") {
         const message = tRef.current(intent.messageKey);
-        if (intent.level === "error") toast.error(message);
-        else toast.info(message);
+        const hintKey = NOTICE_HINTS[intent.messageKey];
+        const description = hintKey ? tRef.current(hintKey) : undefined;
+        if (intent.level === "error") toast.error(message, { description });
+        else toast.info(message, { description });
         return;
       }
 
@@ -131,7 +142,7 @@ export function DeepLinkHost() {
           return;
         }
 
-        toast.success(tRef.current("groups.joined", { group: group.name }));
+        toast.success(tRef.current("groups.joined"), { subject: group.name });
         void loadGroups();
         return;
       }

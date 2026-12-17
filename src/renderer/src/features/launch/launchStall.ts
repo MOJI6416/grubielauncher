@@ -2,6 +2,7 @@ import type { LaunchStalledPayload } from "@/types/Journal";
 
 export interface LaunchStallToast {
   descriptionKey: string;
+  detailsKey?: string;
   report: boolean;
 }
 
@@ -17,11 +18,23 @@ export function launchStallToast(
 ): LaunchStallToast {
   switch (payload.hint) {
     case "memory":
-      return { descriptionKey: "launchStall.memory", report: false };
+      return {
+        descriptionKey: "launchStall.memory",
+        detailsKey: "launchStall.memoryDetails",
+        report: false,
+      };
     case "dependencies":
-      return { descriptionKey: "launchStall.dependencies", report: true };
+      return {
+        descriptionKey: "launchStall.dependencies",
+        detailsKey: "launchStall.dependenciesDetails",
+        report: true,
+      };
     case "auth":
-      return { descriptionKey: "launchStall.auth", report: true };
+      return {
+        descriptionKey: "launchStall.auth",
+        detailsKey: "launchStall.authDetails",
+        report: true,
+      };
     default:
       return {
         descriptionKey:

@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { copyToClipboard } from "./clipboard";
 
@@ -20,7 +20,7 @@ export function flashCopied(anchor: HTMLElement | null): void {
   const rect = anchor?.isConnected ? anchor.getBoundingClientRect() : null;
 
   if (!rect || rect.width === 0 || rect.height === 0) {
-    toast(label);
+    toast.success(label);
     return;
   }
 

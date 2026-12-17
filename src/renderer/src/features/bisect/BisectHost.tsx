@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { getDefaultStore, useAtomValue } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { DEFAULT_SETTINGS } from "@/types/Settings";
 import {
   settingsAtom,
@@ -31,9 +31,9 @@ export function BisectHost() {
             .get(versionsAtom)
             .find((version) => version.versionPath === versionPath);
           if (!instance) continue;
-          toast.info(t("bisect.reminder", { name: instance.version.name }), {
+          toast.info(t("bisect.reminder"), {
+            subject: instance.version.name,
             description: t("bisect.reminderHint"),
-            duration: 20000,
             action: {
               label: t("bisect.continue"),
               onClick: () =>

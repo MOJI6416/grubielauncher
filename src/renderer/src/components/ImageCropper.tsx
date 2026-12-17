@@ -107,7 +107,7 @@ export function ImageCropper({
           t("imageCropper.cropFailed"),
           new Error("empty_crop"),
           {
-            fallbackDescription: t("imageCropper.cropFailed"),
+            fallbackDescription: t("imageCropper.cropFailedHint"),
           },
         );
         return;

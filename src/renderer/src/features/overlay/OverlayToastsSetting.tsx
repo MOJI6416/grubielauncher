@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Eye, Keyboard, Loader2 } from "@/components/icons";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Hint } from "@renderer/components/Hint";
@@ -51,7 +51,6 @@ export function OverlayToastsSetting({
       if (result?.reason === "permission") {
         toast.error(t("voice.pttPermission"), {
           description: t("voice.pttPermissionHint"),
-          duration: 15000,
           action: {
             label: t("voice.micOpenSettings"),
             onClick: () => void api.os.openPrivacySettings("accessibility"),
@@ -62,7 +61,7 @@ export function OverlayToastsSetting({
       if (result?.reason === "unavailable") {
         toast.error(t("voice.pttUnavailable"), {
           description: t("settings.voicePttCaptureUnavailable"),
-          duration: 8000,
+          details: t("settings.voicePttCaptureUnavailableDetails"),
         });
         return;
       }

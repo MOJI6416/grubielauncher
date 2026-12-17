@@ -43,7 +43,7 @@ beforeAll(() => {
   };
 });
 
-vi.mock("sonner", () => {
+vi.mock("@renderer/utilities/toast", () => {
   const toast: any = vi.fn();
   toast.error = vi.fn();
   toast.success = vi.fn();
@@ -224,8 +224,10 @@ describe("runGame", () => {
     const { showErrorToast } = await import("@renderer/utilities/errorToast");
     expect(showErrorToast).toHaveBeenCalledWith(
       "launchHooks.preLaunchFailed",
-      expect.stringContaining("mount failed"),
-      "common.copy",
+      expect.objectContaining({
+        description: "launchHooks.preLaunchExitCode",
+        details: expect.stringContaining("mount failed"),
+      }),
     );
   });
 
@@ -287,7 +289,7 @@ describe("runGame", () => {
 
   it("stops a Fabric-family instance whose folder ends with ! and offers a rename", async () => {
     const { runGame, atoms, store } = await load();
-    const { toast } = await import("sonner");
+    const { toast } = await import("@renderer/utilities/toast");
     const { openInstanceScreen } = await import(
       "@renderer/features/instances/openInstanceScreen"
     );

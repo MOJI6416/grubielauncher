@@ -149,6 +149,7 @@ export function ScreenshotViewer({
       target: removed.path,
       parkDir: api.path.join(removed.path, "..", ".."),
       title: t("versions.screenshots.deleted"),
+      subject: screenshotLabel(removed.name),
       description: t("versions.screenshots.deletedHint"),
       failTitle: t("versions.screenshots.deleteFailed"),
       onRemoved: bumpInstanceDataRevision,

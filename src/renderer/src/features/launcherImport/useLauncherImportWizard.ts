@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import type { ImportPart, LauncherScanResult } from "@/types/LauncherImport";
 import { accountAtom, internetAtom, pathsAtom } from "@renderer/stores/atoms";
 import { showFailureToast } from "@renderer/utilities/failures";

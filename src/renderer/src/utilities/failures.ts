@@ -1,6 +1,7 @@
 import i18n from "@renderer/i18n";
 import { classifyError, FailureContext, FailureInfo } from "@/shared/errors";
 import { showErrorToast } from "./errorToast";
+import type { ToastAction } from "./toast";
 
 const BUFFER_LIMIT = 20;
 const DEFAULT_MAX_AGE_MS = 15000;
@@ -59,8 +60,7 @@ function targetLabel(info: FailureInfo) {
     return info.host || i18n.t("errors.service.unknown");
   }
 
-  const service = i18n.t(`errors.service.${info.side}`);
-  return info.host ? `${service} (${info.host})` : service;
+  return i18n.t(`errors.service.${info.side}`);
 }
 
 export function describeFailure(info: FailureInfo) {
@@ -72,6 +72,7 @@ export function describeFailure(info: FailureInfo) {
 
   const technical = [
     info.message,
+    info.host ? `host: ${info.host}` : "",
     info.channel ? `channel: ${info.channel}` : "",
     info.url ? `url: ${info.url}` : "",
   ]
@@ -96,14 +97,23 @@ export function reportIpcFailure(
   if (info.cause === "notFound" && !options?.includeNotFound) return false;
 
   const described = describeFailure(info);
-  showErrorToast(
-    title,
-    described.text,
-    i18n.t("common.copy"),
-    options?.toastId,
-    described.technical,
-  );
+  showErrorToast(title, {
+    id: options?.toastId,
+    description: described.reason,
+    details: failureDetails(described, info),
+    technical: described.technical,
+  });
   return true;
+}
+
+function failureDetails(
+  described: ReturnType<typeof describeFailure>,
+  info: FailureInfo,
+  extra: (string | undefined)[] = [],
+) {
+  return [...extra, described.hint, `${i18n.t("errors.code")}: ${info.code}`]
+    .filter(Boolean)
+    .join("\n");
 }
 
 function isRealError(error: unknown) {
@@ -117,14 +127,15 @@ export function showFailureToast(
     channels?: string[];
     toastId?: string | number;
     context?: FailureContext;
-    withCopy?: boolean;
+    subject?: string;
     description?: string;
+    details?: string;
     fallbackDescription?:
       | string
       | ((info: FailureInfo | null) => string | undefined);
+    action?: ToastAction;
   },
 ): FailureInfo | null {
-  const copyLabel = options?.withCopy === false ? "" : i18n.t("common.copy");
   const resolveFallback = (info: FailureInfo | null) =>
     typeof options?.fallbackDescription === "function"
       ? options.fallbackDescription(info)
@@ -142,20 +153,31 @@ export function showFailureToast(
   if (info?.cause === "cancelled") return info;
 
   if (!info) {
-    showErrorToast(
-      title,
-      options?.description || resolveFallback(null),
-      copyLabel,
-      options?.toastId,
-    );
+    showErrorToast(title, {
+      id: options?.toastId,
+      subject: options?.subject,
+      description: options?.description || resolveFallback(null),
+      details: options?.details,
+      action: options?.action,
+    });
     return null;
   }
 
   const described = describeFailure(info);
   const fallback = info.cause === "unknown" ? resolveFallback(info) : undefined;
-  const text = options?.description || fallback || described.text;
+  const custom = options?.description || fallback;
 
-  showErrorToast(title, text, copyLabel, options?.toastId, described.technical);
+  showErrorToast(title, {
+    id: options?.toastId,
+    subject: options?.subject,
+    description: custom || described.reason,
+    details: failureDetails(described, info, [
+      options?.details,
+      custom ? described.reason : undefined,
+    ]),
+    technical: described.technical,
+    action: options?.action,
+  });
 
   return info;
 }

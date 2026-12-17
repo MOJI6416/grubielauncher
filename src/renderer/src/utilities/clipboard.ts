@@ -11,7 +11,6 @@ export async function copyToClipboard(text: string): Promise<boolean> {
   showFailureToast(i18n.t("common.copyFailed"), undefined, {
     channels: ["clipboard:writeText"],
     fallbackDescription: i18n.t("common.copyFailedHint"),
-    withCopy: false,
   });
 
   return false;

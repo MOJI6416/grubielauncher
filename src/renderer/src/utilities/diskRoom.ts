@@ -31,20 +31,27 @@ function sizeUnits(): string[] {
   return [0, 1, 2, 3, 4].map((index) => i18n.t(`sizes.${index}`));
 }
 
-export function describeNotEnoughSpace(room: DiskRoom): string {
+function spaceParams(room: DiskRoom) {
   const units = sizeUnits();
   const free = room.freeBytes ?? 0;
 
-  return i18n.t("diskRoom.description", {
+  return {
     drive: room.drive,
     needed: formatBytes(room.requiredBytes ?? room.neededBytes, units, 1),
     free: formatBytes(free, units, 1),
-  });
+  };
+}
+
+export function describeNotEnoughSpace(room: DiskRoom): string {
+  return i18n.t("diskRoom.description", spaceParams(room));
 }
 
 export function showNotEnoughSpaceToast(title: string, error: unknown): boolean {
   if (!isNotEnoughSpace(error)) return false;
 
-  showErrorToast(title, describeNotEnoughSpace(error.room), "");
+  showErrorToast(title, {
+    description: i18n.t("diskRoom.short", spaceParams(error.room)),
+    details: i18n.t("diskRoom.hint"),
+  });
   return true;
 }

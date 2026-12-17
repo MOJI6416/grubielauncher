@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { TriangleAlert } from "@/components/icons";
 import type { ILocalAccount } from "@/types/Account";
 import type { IUser } from "@/types/IUser";
@@ -154,13 +154,13 @@ export function TransferProgressDialog({
     }
 
     countFeature("accounts.transferProgress");
-    toast.success(
-      t("achievements.transfer.done", {
-        nickname: source.nickname,
+    toast.success(t("achievements.transfer.done"), {
+      subject: source.nickname,
+      description: t("achievements.transfer.doneHint", {
         achievements: formatNumber(result.added.length),
         time: formatDuration(result.playTime),
       }),
-    );
+    });
     onTransferred(result.user);
     onClose();
   };

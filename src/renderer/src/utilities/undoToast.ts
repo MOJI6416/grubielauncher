@@ -1,5 +1,5 @@
-import { toast } from "sonner";
 import i18n from "@renderer/i18n";
+import { toast, type ToastId } from "./toast";
 
 export const UNDO_TOAST_MS = 8000;
 
@@ -8,15 +8,19 @@ export function showUndoToast(
   onUndo: () => void | Promise<void>,
   options: {
     description?: string;
-    id?: string | number;
+    details?: string;
+    subject?: string;
+    id?: ToastId;
     tone?: "success" | "warning";
     actionLabel?: string;
   } = {},
-): string | number {
+): ToastId {
   const show = options.tone === "warning" ? toast.warning : toast.success;
   return show(title, {
     id: options.id,
+    subject: options.subject,
     description: options.description,
+    details: options.details,
     duration: UNDO_TOAST_MS,
     action: {
       label: options.actionLabel ?? i18n.t("common.undo"),

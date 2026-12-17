@@ -19,7 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   ACCENT_IDS,
   ACCENTS,
@@ -217,7 +217,7 @@ export function ThemeSection({
       showFailureToast(t("settings.saveFailed"), error, { channels: ["fs:writeJSON"] });
     }
     setDraft(null);
-    toast.success(t("theme.saved", { name: theme.name }));
+    toast.success(t("theme.saved"), { subject: theme.name });
   };
 
   const setThemeId = async (themeId: string) => {
@@ -241,16 +241,20 @@ export function ThemeSection({
     if (draft?.id === theme.id) setDraft(null);
     if (wasActive) await setThemeId(DEFAULT_THEME_ID);
 
-    showUndoToast(t("theme.deleted", { name: theme.name }), async () => {
-      const current = getDefaultStore().get(userThemesAtom);
-      const restored = [...current];
-      restored.splice(Math.min(index, restored.length), 0, theme);
-      if (!(await saveUserThemes(restored))) {
-        showFailureToast(t("settings.saveFailed"), undefined, { channels: ["fs:writeJSON"] });
-        return;
-      }
-      if (wasActive) await setThemeId(theme.id);
-    });
+    showUndoToast(
+      t("theme.deleted"),
+      async () => {
+        const current = getDefaultStore().get(userThemesAtom);
+        const restored = [...current];
+        restored.splice(Math.min(index, restored.length), 0, theme);
+        if (!(await saveUserThemes(restored))) {
+          showFailureToast(t("settings.saveFailed"), undefined, { channels: ["fs:writeJSON"] });
+          return;
+        }
+        if (wasActive) await setThemeId(theme.id);
+      },
+      { subject: theme.name },
+    );
   };
 
   const closeEditor = () => {

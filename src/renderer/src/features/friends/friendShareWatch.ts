@@ -1,5 +1,5 @@
 import { getDefaultStore } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { ActiveFriendShare } from "@/types/Share";
 import { navigate } from "@renderer/navigation/navigate";
@@ -36,13 +36,11 @@ export async function checkFriendShares(): Promise<void> {
     if (muted.has(share.hostUserId)) continue;
 
     const versionCode = share.versionShareCode;
-    const message = i18n.t("friends.worldOpened", {
-      nickname: share.hostNickname,
-    });
+    const message = i18n.t("friends.worldOpened");
 
     if (document.hasFocus()) playSound("notify");
-    toast(message, {
-      duration: 15000,
+    toast.info(message, {
+      subject: share.hostNickname,
       action: versionCode
         ? {
             label: i18n.t("friends.joinFlow.playAction"),
@@ -63,7 +61,10 @@ export async function checkFriendShares(): Promise<void> {
 
     if (!document.hasFocus()) {
       void api.other
-        .notify({ title: "Grubie Launcher", body: message })
+        .notify({
+          title: "Grubie Launcher",
+          body: `${message}: ${share.hostNickname}`,
+        })
         .catch(ignoreFailure);
     }
   }

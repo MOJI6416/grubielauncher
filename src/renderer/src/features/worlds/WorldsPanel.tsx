@@ -58,7 +58,8 @@ import { formatRelative } from "@renderer/utilities/date";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { worldDisplayStats } from "@renderer/utilities/worldStats";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
+import { displayTitle } from "@renderer/features/mods/titles";
 import {
   availableWorldFilters,
   buildWorldList,
@@ -270,7 +271,7 @@ export function Worlds({
       const result = await api.worlds.import(picked[0], version.versionPath);
 
       if (result?.ok) {
-        toast.success(t("worlds.imported", { name: result.name }));
+        toast.success(t("worlds.imported"), { subject: result.name });
         revealWorld(api.path.basename(result.path));
         bumpInstanceDataRevision();
       } else {
@@ -298,17 +299,17 @@ export function Worlds({
 
         if (outcome.status === "installed") {
           countFeature("mods.install");
-          toast.success(t("worlds.imported", { name: outcome.name }));
+          toast.success(t("worlds.imported"), { subject: outcome.name });
           revealWorld(api.path.basename(outcome.path));
           bumpInstanceDataRevision();
         } else if (outcome.status === "noVersion") {
-          toast.warning(
-            t("worldCatalog.noVersion", {
-              version: version.version.version.id,
-            }),
-          );
+          toast.warning(t("worldCatalog.noVersion"), {
+            subject: version.version.version.id,
+          });
         } else if (outcome.status === "blocked") {
           toast.warning(t("worldCatalog.blocked"), {
+            subject: displayTitle(project.title),
+            description: t("worldCatalog.blockedHint"),
             action: {
               label: t("worldCatalog.openPage"),
               onClick: () =>

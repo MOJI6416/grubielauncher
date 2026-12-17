@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Panel } from "@renderer/components/layout/Panel";
 import { groupInitials } from "@renderer/features/voice/groupList";
 import type { TFunction } from "i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Award, Check, Inbox, Loader2, UserPlus, X } from "@/components/icons";
 import { PlayerHead } from "@renderer/features/accounts/AccountHead";
 import { Hint } from "@renderer/components/Hint";
@@ -96,7 +96,7 @@ export function useInviteAnswers(
     const timer = window.setTimeout(() => {
       setAnsweredInvites([]);
       setDeclinedInvites([]);
-      toast.warning(t("friends.operationErrors.timeout"));
+      toast.warning(t("friends.toastErrors.timeout"));
     }, ANSWER_TIMEOUT_MS);
 
     return () => window.clearTimeout(timer);

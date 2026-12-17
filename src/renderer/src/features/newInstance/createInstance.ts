@@ -46,7 +46,7 @@ import {
 import { downloadImage } from "@renderer/utilities/imageDownload";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { contentBytes, ensureDiskRoom } from "@renderer/utilities/diskRoom";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import type { OptiFineChoice } from "@/shared/optifine";
 import { countFeature } from "@renderer/features/usage/usage";
@@ -86,6 +86,12 @@ function throwIfAborted(signal?: AbortSignal): void {
   if (signal?.aborted) throw new Error(VERSION_INSTALL_CANCELLED);
 }
 
+function warnOptiFineSkipped(): void {
+  toast.warning(i18n.t("optifine.create.skipped"), {
+    description: i18n.t("optifine.create.skippedHint"),
+  });
+}
+
 async function obtainOptiFine(
   choice: OptiFineChoice,
   signal?: AbortSignal,
@@ -95,10 +101,10 @@ async function obtainOptiFine(
 
   try {
     const obtained = await api.optifine.obtain(choice);
-    if (!obtained) toast.warning(i18n.t("optifine.create.skipped"));
+    if (!obtained) warnOptiFineSkipped();
     return obtained;
   } catch {
-    toast.warning(i18n.t("optifine.create.skipped"));
+    warnOptiFineSkipped();
     return null;
   } finally {
     signal?.removeEventListener("abort", close);

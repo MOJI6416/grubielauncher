@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, Loader2, Headphones } from "@/components/icons";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -48,7 +48,6 @@ export function VoiceSection({
       if (result?.reason === "permission") {
         toast.error(t("voice.pttPermission"), {
           description: t("voice.pttPermissionHint"),
-          duration: 15000,
           action: {
             label: t("voice.micOpenSettings"),
             onClick: () => void api.os.openPrivacySettings("accessibility"),
@@ -59,7 +58,7 @@ export function VoiceSection({
       if (result?.reason === "unavailable") {
         toast.error(t("voice.pttUnavailable"), {
           description: t("settings.voicePttCaptureUnavailable"),
-          duration: 8000,
+          details: t("settings.voicePttCaptureUnavailableDetails"),
         });
         return;
       }

@@ -64,8 +64,17 @@ function saveLayout(next: InterfaceLayout): void {
   );
 }
 
-function restoreToast(title: string, onRestore: () => void, id: string): void {
-  showUndoToast(title, onRestore, { id, actionLabel: i18n.t("layout.restore") });
+function restoreToast(
+  title: string,
+  onRestore: () => void,
+  id: string,
+  subject?: string,
+): void {
+  showUndoToast(title, onRestore, {
+    id,
+    subject,
+    actionLabel: i18n.t("layout.restore"),
+  });
 }
 
 export function updateLayout(
@@ -82,9 +91,10 @@ export function setSlotVisible(id: string, label: string, visible: boolean): voi
   updateLayout((layout) => setSlotHidden(layout, id, !visible));
   if (visible) return;
   restoreToast(
-    i18n.t("layout.hiddenDone", { name: label }),
+    i18n.t("layout.hiddenDone"),
     () => updateLayout((layout) => setSlotHidden(layout, id, false)),
     HIDDEN_TOAST,
+    label,
   );
 }
 
@@ -95,9 +105,10 @@ export function resetLayoutPart(
   const previous = currentLayout();
   saveLayout(update(previous));
   restoreToast(
-    i18n.t("layout.resetPart", { name: label }),
+    i18n.t("layout.resetPart"),
     () => saveLayout(previous),
     RESET_TOAST,
+    label,
   );
 }
 
@@ -164,9 +175,10 @@ export function setDockVisible(
   updateInstancesFile((file) => setDockHidden(file, key, !visible));
   if (visible) return;
   restoreToast(
-    i18n.t("layout.hiddenDone", { name }),
+    i18n.t("layout.hiddenDone"),
     () => updateInstancesFile((file) => setDockHidden(file, key, false)),
     HIDDEN_TOAST,
+    name,
   );
 }
 
@@ -199,11 +211,12 @@ export function applyPreset(id: LayoutPresetId): void {
     (saved) =>
       saved &&
       showUndoToast(
-        i18n.t("layout.presets.applied", {
-          name: i18n.t(`layout.presets.${id}.title`),
-        }),
+        i18n.t("layout.presets.applied"),
         () => void savePreset(previous),
-        { id: "layout-preset" },
+        {
+          id: "layout-preset",
+          subject: i18n.t(`layout.presets.${id}.title`),
+        },
       ),
   );
 }

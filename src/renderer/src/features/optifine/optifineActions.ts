@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import type { OptiFineChoice } from "@/shared/optifine";
 
@@ -26,14 +26,20 @@ export async function pickOptiFineFile(
   const result = await api.optifine.import(filePath, minecraft);
   if (result.choice) return result.choice;
 
+  if (result.error === "wrongVersion") {
+    toast.error(i18n.t("optifine.toast.wrongVersion"), {
+      description: i18n.t("optifine.toast.wrongVersionHint", {
+        version: minecraft,
+      }),
+    });
+    return null;
+  }
+
   toast.error(
     i18n.t(
-      result.error === "wrongVersion"
-        ? "optifine.toast.wrongVersion"
-        : result.error === "invalid"
-          ? "optifine.toast.invalidFile"
-          : "optifine.toast.importFailed",
-      { version: minecraft },
+      result.error === "invalid"
+        ? "optifine.toast.invalidFile"
+        : "optifine.toast.importFailed",
     ),
   );
   return null;

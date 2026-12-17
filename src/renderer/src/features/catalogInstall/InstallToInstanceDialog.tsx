@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Download, Loader2, PackageCheck, Plus } from "@/components/icons";
 import { IProject, ProjectType } from "@/types/ModManager";
 import { Button } from "@/components/ui/button";
@@ -205,26 +205,28 @@ export function InstallToInstanceDialog({
       countFeature("mods.installTo");
       setDone((prev) => new Set(prev).add(key));
       const missing = plan.missingDependencies;
-      const notes = [
-        plan.added.length > 1
-          ? t("catalogInstall.withDependencies", {
-              count: plan.added.length - 1,
-            })
-          : "",
-        missing.length > 0
-          ? t("modManager.dependenciesMissing", {
-              names: missing.map((item) => displayTitle(item.title)).join(", "),
-              title: displayTitle(project.title),
-            })
-          : "",
-      ].filter(Boolean);
+      const missingNames = missing
+        .map((item) => displayTitle(item.title))
+        .join(", ");
       (missing.length > 0 ? toast.warning : toast.success)(
-        t("catalogInstall.installed", {
-          title: displayTitle(project.title),
-          instance: instance.version.name,
-        }),
+        t("catalogInstall.installed"),
         {
-          description: notes.length > 0 ? notes.join("\n") : undefined,
+          subject: instance.version.name,
+          description:
+            missing.length > 0
+              ? t("catalogInstall.dependenciesMissing", { names: missingNames })
+              : plan.added.length > 1
+                ? t("catalogInstall.withDependencies", {
+                    count: plan.added.length - 1,
+                  })
+                : undefined,
+          details:
+            missing.length > 0
+              ? t("modManager.dependenciesMissing", {
+                  names: missingNames,
+                  title: displayTitle(project.title),
+                })
+              : undefined,
           action: {
             label: t("catalogInstall.openInstance"),
             onClick: () =>
@@ -235,6 +237,8 @@ export function InstallToInstanceDialog({
     } catch (error) {
       if (error instanceof Error && error.message === INSTALL_BLOCKED) {
         toast.warning(t("catalogInstall.blocked"), {
+          subject: displayTitle(project.title),
+          description: t("catalogInstall.blockedHint"),
           action: {
             label: t("catalogInstall.openInstance"),
             onClick: () =>
@@ -244,6 +248,7 @@ export function InstallToInstanceDialog({
         return;
       }
       showFailureToast(t("modManager.failed.install"), error, {
+        subject: displayTitle(project.title),
         channels: ["mods:check", "version:save", "modManager:"],
       });
     } finally {

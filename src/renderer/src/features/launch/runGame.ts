@@ -1,6 +1,6 @@
 import { getDefaultStore } from "jotai";
 import { jwtDecode } from "jwt-decode";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { IAuth } from "@/types/Account";
 import { IConsole } from "@/types/Console";
@@ -114,8 +114,8 @@ export async function runGame(params: RunGameParams): Promise<void> {
       versionName: launchVersion?.version.name,
       block,
     });
-    if (block.kind === "busy") toast.error(t(block.messageKey));
-    else showErrorToast(t(block.titleKey), t(block.hintKey), t("common.copy"));
+    if (block.kind === "busy") toast.warning(t(block.messageKey));
+    else showErrorToast(t(block.titleKey), { description: t(block.hintKey) });
     return;
   }
 
@@ -201,15 +201,16 @@ export async function runGame(params: RunGameParams): Promise<void> {
       });
 
       if (refreshed.stale) {
+        const providerDown = refreshed.stale === "providerDown";
         toast.warning(
-          refreshed.stale === "providerDown"
-            ? t("accounts.staleSession.providerDown", {
-                provider: t(`accounts.${account.type}`),
-              })
-            : t("accounts.staleSession.serviceDown"),
+          t(
+            providerDown
+              ? "accounts.staleSession.providerDown"
+              : "accounts.staleSession.serviceDown",
+          ),
           {
+            subject: providerDown ? t(`accounts.${account.type}`) : undefined,
             description: t("accounts.staleSession.hint"),
-            duration: 12000,
           },
         );
       }
@@ -322,12 +323,20 @@ export async function runGame(params: RunGameParams): Promise<void> {
         reason: authlibResult.reason,
         ms: since(),
       });
+      const downloadFailed = authlibResult.reason === "download_failed";
       toast.error(
         t(
-          authlibResult.reason === "download_failed"
+          downloadFailed
             ? "app.authlibDownloadFailed"
             : "app.authlibUnavailable",
         ),
+        {
+          description: t(
+            downloadFailed
+              ? "app.authlibDownloadFailedHint"
+              : "app.authlibUnavailableHint",
+          ),
+        },
       );
       store.set(isRunningAtom, false);
       return;
@@ -430,20 +439,14 @@ export async function runGame(params: RunGameParams): Promise<void> {
         timedOut: started.timedOut,
         ms: since(),
       });
-      showErrorToast(
-        t("launchHooks.preLaunchFailed"),
-        [
-          started.timedOut
-            ? t("launchHooks.preLaunchTimedOut")
-            : t("launchHooks.preLaunchExitCode", {
-                code: started.exitCode ?? "?",
-              }),
-          started.output,
-        ]
-          .filter(Boolean)
-          .join("\n"),
-        t("common.copy"),
-      );
+      showErrorToast(t("launchHooks.preLaunchFailed"), {
+        description: started.timedOut
+          ? t("launchHooks.preLaunchTimedOut")
+          : t("launchHooks.preLaunchExitCode", {
+              code: started.exitCode ?? "?",
+            }),
+        details: started.output || undefined,
+      });
       markConsoleFailed(launchVersion.version.name, _instance);
       store.set(isRunningAtom, false);
       return;
@@ -479,14 +482,9 @@ export async function runGame(params: RunGameParams): Promise<void> {
     if (isAccountSessionRefreshError(err)) {
       // The way out is signing in again, so that is the button: with only
       // «Copy» a player pressed Play eight times over (GRB-N13S-61KF).
-      showErrorToast(
-        t("accounts.sessionExpired"),
-        t("accounts.sessionExpiredHint"),
-        t("common.copy"),
-        undefined,
-        undefined,
-        { label: t("accounts.signInAgain"), onClick: openAccounts },
-      );
+      showErrorToast(t("accounts.sessionExpired"), {
+        action: { label: t("accounts.signInAgain"), onClick: openAccounts },
+      });
     } else {
       showFailureToast(t("app.startupError"), err);
     }

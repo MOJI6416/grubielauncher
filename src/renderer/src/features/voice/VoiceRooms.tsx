@@ -29,6 +29,7 @@ export async function joinGroupVoice(
     const grant = await api.backend.groupJoinVoice(accessToken, group._id);
     if (!grant) {
       showFailureToast(t("groups.joinError"), undefined, {
+        subject: group.name,
         channels: ["backend:groupJoinVoice"],
       });
       return false;
@@ -41,6 +42,7 @@ export async function joinGroupVoice(
     return true;
   } catch (error) {
     showFailureToast(t(voiceJoinErrorKey(error)), error, {
+      subject: group.name,
       context: { side: "grubie" },
     });
     return false;

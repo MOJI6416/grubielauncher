@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Settings2, X } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
@@ -180,7 +180,7 @@ export function GroupChatModal({
       if (!joined || typeof joined === "string") {
         reportGroupJoinFailure(joined ?? null, t);
       } else {
-        toast.success(t("groups.joined", { group: joined.name }));
+        toast.success(t("groups.joined"), { subject: joined.name });
       }
     },
     [account?.accessToken, t],
@@ -192,7 +192,7 @@ export function GroupChatModal({
   }) => {
     if (chat.sendBody(body)) return;
     toast.error(t("friends.chatFailed"), {
-      description: t("friends.chatOffline"),
+      description: t("friends.serverOffline"),
     });
   };
 

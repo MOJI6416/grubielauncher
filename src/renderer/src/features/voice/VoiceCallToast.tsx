@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Loader2, Phone, PhoneOff } from "@/components/icons";
 import { useTranslation } from "react-i18next";
 import { PlayerHead } from "@renderer/features/accounts/AccountHead";
@@ -60,7 +60,7 @@ export function VoiceCallToast() {
 
     toast.custom(
       () => (
-        <div className="flex w-full items-center gap-3">
+        <div className="surface-glass flex w-[22rem] max-w-(--width) items-center gap-3 rounded-xl px-4 py-3 text-popover-foreground">
           <span className="relative flex shrink-0 items-center justify-center">
             <span className="absolute size-12 animate-ping rounded-lg bg-info/25" />
             <PlayerHead
@@ -171,10 +171,6 @@ export function VoiceCallToast() {
         id: CALL_TOAST_ID,
         duration: Infinity,
         dismissible: false,
-        classNames: {
-          toast:
-            "surface-glass text-popover-foreground rounded-xl px-4 py-3",
-        },
       },
     );
   }, [call.status, call.callId, call.peer, friends, pending, session, t]);

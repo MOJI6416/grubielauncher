@@ -1,7 +1,7 @@
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IUser } from "@/types/IUser";
 import { ISkinData } from "@/types/Skin";
@@ -175,11 +175,12 @@ export default function AccountInfo({
     if (isSkinBusy) return;
 
     if (!canUseSkinPreview) {
-      toast.error(
-        user.platform === "discord"
-          ? t("app.backendUnavailable")
-          : t("app.internetUnavailable"),
-      );
+      toast.error(t("skinView.error"), {
+        description:
+          user.platform === "discord"
+            ? t("app.backendUnavailable")
+            : t("app.internetUnavailable"),
+      });
       return;
     }
 

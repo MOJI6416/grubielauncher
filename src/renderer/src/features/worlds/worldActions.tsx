@@ -11,7 +11,7 @@ import {
   Pencil,
   Trash,
 } from "@/components/icons";
-import { toast } from "sonner";
+import { splitFirstSentence, toast } from "@renderer/utilities/toast";
 import { IWorld } from "@/types/World";
 import { Version } from "@renderer/classes/Version";
 import {
@@ -67,6 +67,9 @@ export function useWorldActions({
   const isLocked = (world: IWorld) =>
     !isOwner || Boolean(world.isDownloaded) || isVersionRunning;
 
+  const transferReason = (error: string | undefined) =>
+    splitFirstSentence(t(`worlds.transferErrors.${error ?? "failed"}`)).head;
+
   const duplicate = async (world: IWorld) => {
     countFeature("worlds.duplicate");
     setBusy("duplicate");
@@ -81,9 +84,7 @@ export function useWorldActions({
       if (!result?.ok) {
         showFailureToast(t("worlds.duplicateError"), undefined, {
           channels: ["worlds:duplicate"],
-          fallbackDescription: t(
-            `worlds.transferErrors.${result?.error ?? "failed"}`,
-          ),
+          fallbackDescription: transferReason(result?.error),
         });
         return;
       }
@@ -110,15 +111,13 @@ export function useWorldActions({
       if (!result?.ok) {
         showFailureToast(t("worlds.exportError"), undefined, {
           channels: ["worlds:export"],
-          fallbackDescription: t(
-            `worlds.transferErrors.${result?.error ?? "failed"}`,
-          ),
+          fallbackDescription: transferReason(result?.error),
         });
         return;
       }
 
       toast.success(t("worlds.exported"), {
-        description: api.path.basename(result.path),
+        subject: api.path.basename(result.path),
         action: {
           label: t("worlds.openFolder"),
           onClick: () => void api.shell.openPath(picked[0]),
@@ -159,7 +158,7 @@ export function useWorldActions({
       target: world.path,
       parkDir: version.versionPath,
       title: t("worlds.deleted"),
-      description: world.name,
+      subject: world.name,
       failTitle: t("worlds.deletedError"),
       failDescription: t("worlds.deletedErrorHint"),
       onRemoved: () => onRemoved(world),

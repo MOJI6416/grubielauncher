@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { useModSets, toggleFavorite } from "@renderer/features/modSets/modSetsStore";
 import { isFavorite, type IModSetItem } from "@renderer/features/modSets/modSets";
@@ -334,9 +334,8 @@ export function ContentListPane({
       return;
     }
     toast.success(
-      t(favorite ? "modManager.favoriteAdded" : "modManager.favoriteRemoved", {
-        title: item.title,
-      }),
+      t(favorite ? "modManager.favoriteAdded" : "modManager.favoriteRemoved"),
+      { subject: item.title },
     );
   };
   const dropPanelRef = useRef<HTMLDivElement | null>(null);

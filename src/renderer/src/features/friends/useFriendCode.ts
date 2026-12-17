@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import type { IAuth } from "@/types/Account";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
@@ -52,7 +52,7 @@ export function useFriendCode(
 
   const copy = useCallback(async () => {
     if (!code) {
-      toast.error(t("friends.friendCodeUnavailable"));
+      toast.error(t("friends.friendCodeUnavailableTitle"));
       return;
     }
 

@@ -287,6 +287,20 @@ describe("ui contract", () => {
     expect(checkbox).not.toMatch(/data-checked:|data-\[state=checked\]:/);
   });
 
+  it("shows toasts only through utilities/toast", () => {
+    const engine = new Set([
+      "src/components/ui/sonner.tsx",
+      "src/renderer/src/utilities/toast.tsx",
+    ]);
+    const direct = [...sourceFiles(RENDERER), ...sourceFiles(UI)]
+      .map((file) => relative(LAUNCHER, file).replaceAll("\\", "/"))
+      .filter((where) => !engine.has(where))
+      .filter((where) =>
+        /from\s+["']sonner["']/.test(readFileSync(join(LAUNCHER, where), "utf8")),
+      );
+    expect(direct).toEqual([]);
+  });
+
   it("leaves toast colours to the Toaster", () => {
     const sonner = readFileSync(join(UI, "ui/sonner.tsx"), "utf8");
     expect(sonner).not.toMatch(/theme="/);

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   ArrowLeft,
   Ban,
@@ -335,7 +335,7 @@ export function GroupPanel({
           Object.entries(prev).filter(([, state]) => state === "sent"),
         ),
       );
-      toast.warning(t("friends.operationErrors.offline"));
+      toast.warning(t("friends.toastErrors.offline"));
     };
 
     socket.on("groupInviteResult", onResult);
@@ -362,7 +362,10 @@ export function GroupPanel({
           delete next[recipientId];
           return next;
         });
-        toast.warning(t("groups.inviteTimeout", { nickname }));
+        toast.warning(t("groups.inviteTimeout"), {
+          subject: nickname,
+          description: t("friends.toastErrors.timeout"),
+        });
       }, INVITE_TIMEOUT_MS),
     );
   };

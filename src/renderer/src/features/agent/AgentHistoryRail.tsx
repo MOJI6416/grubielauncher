@@ -133,6 +133,7 @@ export function AgentHistoryRail({
       void renameChat(chat.id, title).catch((error) =>
         showFailureToast(t("agent.chatRenameFailed"), error, {
           channels: ["agent:chats:write"],
+          subject: chat.title,
         }),
       );
     }
@@ -145,6 +146,7 @@ export function AgentHistoryRail({
     } catch (error) {
       showFailureToast(t("agent.chatDeleteFailed"), error, {
         channels: ["agent:chats:delete", "agent:chats:remoteDelete"],
+        subject: chat.title,
       });
     }
   };

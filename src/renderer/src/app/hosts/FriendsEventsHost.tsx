@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { getDefaultStore, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import type { IFriendRequest } from "@/types/IFriend";
 import { IUser } from "@/types/IUser";
 import { IGroup, IGroupInvite, IVoiceCallPeer } from "@/types/Voice";
@@ -70,10 +70,8 @@ export function FriendsEventsHost() {
       );
 
       if (data.type == "recipient") {
-        toast(tRef.current("friends.newRequest"), {
-          description: tRef.current("friends.sentRequest", {
-            nickname: data.user.nickname,
-          }),
+        toast.info(tRef.current("friends.newRequest"), {
+          subject: data.user.nickname,
           action: {
             label: tRef.current("friends.openRequests"),
             onClick: () => navigate({ name: "people", section: "requests" }),
@@ -103,19 +101,14 @@ export function FriendsEventsHost() {
       setFriendRequests((prev) => prev.filter((r) => r.requestId != requestId));
 
       if (user._id != store.get(authDataAtom)?.sub) {
-        const description = tRef.current(
-          type == "accept"
-            ? "friends.acceptedRequest"
-            : "friends.declinedRequest",
-          { nickname: user.nickname },
-        );
-        toast(
+        const show = type == "accept" ? toast.success : toast.info;
+        show(
           tRef.current(
             type == "accept"
               ? "friends.requestAccepted"
               : "friends.requestDeclined",
           ),
-          { description },
+          { subject: user.nickname },
         );
         await api.other.notify({
           title: tRef.current(
@@ -169,11 +162,9 @@ export function FriendsEventsHost() {
           { type: "friend_message", friendId: user._id },
         );
       }
-      toast(tRef.current("friends.newMessage"), {
+      toast.info(tRef.current("friends.newMessage"), {
         id: `message:${user._id}`,
-        description: tRef.current("friends.sentMessage", {
-          nickname: user.nickname,
-        }),
+        subject: user.nickname,
         action: {
           label: tRef.current("friends.openChat"),
           onClick: () => {
@@ -239,9 +230,11 @@ export function FriendsEventsHost() {
         },
       });
 
-      toast(tRef.current("groupInvite.title"), {
-        description,
-        duration: 15000,
+      toast.info(tRef.current("groupInvite.title"), {
+        subject: invite.group.name,
+        description: tRef.current("groupInvite.from", {
+          nickname: invite.inviter.nickname,
+        }),
         action: {
           label: tRef.current("groupInvite.accept"),
           onClick: () => {
@@ -270,9 +263,9 @@ export function FriendsEventsHost() {
 
       if (data.accepted) {
         if (data.group) {
-          toast.success(
-            tRef.current("groupInvite.joined", { group: data.group.name }),
-          );
+          toast.success(tRef.current("groupInvite.joined"), {
+            subject: data.group.name,
+          });
         }
         void loadGroups();
         return;
@@ -298,11 +291,9 @@ export function FriendsEventsHost() {
         return;
       }
 
-      showErrorToast(
-        tRef.current("groupInvite.acceptFailed"),
-        tRef.current("errors.serverCode", { code: data.code }),
-        tRef.current("common.copy"),
-      );
+      showErrorToast(tRef.current("groupInvite.acceptFailed"), {
+        details: tRef.current("errors.serverCode", { code: data.code }),
+      });
     };
 
     const onGroupMessage = (data: {
@@ -374,9 +365,11 @@ export function FriendsEventsHost() {
         group: group.name,
       });
 
-      toast(tRef.current("groups.voicePingTitle"), {
-        description,
-        duration: 15000,
+      toast.info(tRef.current("groups.voicePingTitle"), {
+        subject: group.name,
+        description: tRef.current("groups.voicePingFrom", {
+          nickname: sender.nickname,
+        }),
         action: {
           label: tRef.current("groups.voicePingJoin"),
           onClick: () => void joinVoice(),
@@ -401,11 +394,11 @@ export function FriendsEventsHost() {
       } else if (result.code === "already_member") {
         toast.info(tRef.current("groups.alreadyMember"));
       } else {
-        showErrorToast(
-          tRef.current("groups.actionError"),
-          tRef.current("errors.serverCode", { code: result.code || "unknown" }),
-          tRef.current("common.copy"),
-        );
+        showErrorToast(tRef.current("groups.actionError"), {
+          details: tRef.current("errors.serverCode", {
+            code: result.code || "unknown",
+          }),
+        });
       }
     };
 

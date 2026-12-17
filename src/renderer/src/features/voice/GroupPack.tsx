@@ -66,6 +66,7 @@ export function GroupPack({
       );
       if (!updated) {
         showFailureToast(t("groups.actionError"), undefined, {
+          subject: group.name,
           channels: ["backend:groupSetPack"],
         });
         return;

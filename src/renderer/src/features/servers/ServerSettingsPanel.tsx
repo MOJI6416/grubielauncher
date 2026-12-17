@@ -405,14 +405,12 @@ export function ServerSettingsPanel({
         return;
       }
 
-      showFailureToast(
-        t("serverManager.savePartial", { parts: failedParts.join(", ") }),
-        undefined,
-        {
-          channels: failedChannels,
-          fallbackDescription: t("serverManager.savePartialHint"),
-        },
-      );
+      showFailureToast(t("serverManager.savePartial"), undefined, {
+        channels: failedChannels,
+        subject: failedParts.join(", "),
+        fallbackDescription: t("serverManager.savePartialHint"),
+        details: t("serverManager.savePartialDetails"),
+      });
     } finally {
       setIsSaving(false);
     }

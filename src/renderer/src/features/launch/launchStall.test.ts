@@ -5,6 +5,7 @@ describe("launchStallToast", () => {
   it("tells the player to wait instead of sending a report when memory is short", () => {
     expect(launchStallToast({ hint: "memory", outLines: 0 })).toEqual({
       descriptionKey: "launchStall.memory",
+      detailsKey: "launchStall.memoryDetails",
       report: false,
     });
   });
@@ -12,6 +13,7 @@ describe("launchStallToast", () => {
   it("explains a FoxLoader download and keeps the report", () => {
     expect(launchStallToast({ hint: "dependencies", outLines: 14 })).toEqual({
       descriptionKey: "launchStall.dependencies",
+      detailsKey: "launchStall.dependenciesDetails",
       report: true,
     });
   });
@@ -19,6 +21,7 @@ describe("launchStallToast", () => {
   it("points at sign-in for an authlib stall", () => {
     expect(launchStallToast({ hint: "auth", outLines: 0 })).toEqual({
       descriptionKey: "launchStall.auth",
+      detailsKey: "launchStall.authDetails",
       report: true,
     });
   });

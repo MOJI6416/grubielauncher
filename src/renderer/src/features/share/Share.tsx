@@ -48,7 +48,7 @@ import { useTranslation } from "react-i18next";
 import { formatBytes } from "@renderer/utilities/file";
 import { buildPackShareUrl } from "@renderer/utilities/packShare";
 import { getLocalPathFromFileUrl } from "@renderer/utilities/exportVersion";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { cn } from "@/lib/utils";
 import {
   emptyPublishSelection,
@@ -669,8 +669,7 @@ export function Share({
     if (errorCode === "sizeUnknown") return t("share.sizeUnknown");
     if (errorCode === "uploadFailed") return t("share.uploadFailedDescription");
     if (errorCode === "logoFailed") return t("share.logoFailed");
-    if (errorCode === "nameTaken")
-      return t("share.nameTaken", { name: selectedVersion?.version.name });
+    if (errorCode === "nameTaken") return t("share.nameTaken");
     if (errorCode === "localMods") return t("share.localModsFailed");
     if (errorCode === "infected") return t("share.publishInfected");
     if (errorCode === "scanUnavailable")
@@ -723,9 +722,12 @@ export function Share({
   }
 
   function showPublishFailure(errorCode: PublishErrorCode, error: unknown) {
+    const detail = publishFailureDetail(errorCode, error);
     showFailureToast(getPublishErrorToast(errorCode), error, {
       channels: publishFailureChannels(errorCode, error),
-      description: publishFailureDetail(errorCode, error),
+      subject: selectedVersion?.version.name,
+      description: detail ? publishErrorText(errorCode) : undefined,
+      details: detail,
       fallbackDescription:
         errorCode === "nameTaken"
           ? t("share.nameTakenHint")
@@ -1153,7 +1155,9 @@ export function Share({
         percent: publishStagePercent("completed"),
       });
       if (!silentMode) {
-        toast.success(t("versions.published"));
+        toast.success(t("versions.published"), {
+          subject: selectedVersion.version.name,
+        });
         onPublished?.(shareCode);
       }
       return true;
@@ -1205,6 +1209,7 @@ export function Share({
 
     if (!result) {
       showFailureToast(t("ownModpacks.deleteError"), undefined, {
+        subject: selectedVersion.version.name,
         channels: ["backend:deleteModpack"],
       });
 
@@ -1239,13 +1244,16 @@ export function Share({
 
     if (!isConfSaved) {
       showFailureToast(t("versions.updateError"), undefined, {
+        subject: selectedVersion.version.name,
         channels: ["version:save"],
       });
       return;
     }
 
     countFeature("modpack.unpublish");
-    toast.success(t("ownModpacks.deleted"));
+    toast.success(t("ownModpacks.deleted"), {
+      subject: selectedVersion.version.name,
+    });
   }, [selectedVersion, account, authData, versions, closeModal, t]);
 
   async function handlePublish() {
@@ -1361,7 +1369,9 @@ export function Share({
       void copyWithFeedback(buildPackShareUrl(shortCode || shareCode));
 
       countFeature("modpack.publish");
-      toast.success(t("versions.published"));
+      toast.success(t("versions.published"), {
+        subject: selectedVersion.version.name,
+      });
       isPublished = true;
     } catch (error) {
       if (createdShareCode && publishCommittedRef.current) {

@@ -29,7 +29,7 @@ import {
 import type { VersionInstallStage } from "@/types/InstallationProgress";
 import { consumeRecentFailure, describeFailure } from "./failures";
 import { showErrorToast } from "./errorToast";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   ShareSyncInterruptedError,
   areOtherFilesEqual,
@@ -62,18 +62,15 @@ export function reportShareSyncInterruption(error: unknown): boolean {
   const hint = i18n.t("versions.syncInterruptedHint");
 
   if (error.isCancelled) {
-    toast.warning(title, { description: hint, duration: 12000 });
+    toast.warning(title, { description: hint });
     return true;
   }
 
   const cause = error.cause;
-  showErrorToast(
-    title,
-    hint,
-    i18n.t("common.copy"),
-    undefined,
-    cause instanceof Error ? cause.message : undefined,
-  );
+  showErrorToast(title, {
+    description: hint,
+    technical: cause instanceof Error ? cause.message : undefined,
+  });
 
   return true;
 }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { IModpack } from "@/types/Backend";
 import { IServer } from "@/types/ServersList";
 import { TSettings } from "@/types/Settings";

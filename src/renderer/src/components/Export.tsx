@@ -21,7 +21,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import {
@@ -507,10 +507,14 @@ export function Export({
 
       onClose();
       countFeature("modpack.export");
-      toast.success(t("export.success"), { action: openFolderAction });
+      toast.success(t("export.success"), {
+        subject: version.name,
+        action: openFolderAction,
+      });
     } catch (err) {
       showFailureToast(t("export.error"), err, {
         channels: ["file:archiveFiles", "fs:"],
+        subject: version.name,
       });
     } finally {
       await api.fs.rimraf(exportTempPath);
@@ -530,16 +534,18 @@ export function Export({
 
       onClose();
       countFeature("modpack.exportMrpack");
-      toast.success(
-        t("export.successMrpack", {
+      toast.success(t("export.success"), {
+        subject: version.name,
+        description: t("export.successMrpack", {
           linked: formatNumber(result.linked),
           packed: formatNumber(result.packed),
         }),
-        { action: openFolderAction },
-      );
+        action: openFolderAction,
+      });
     } catch (err) {
       showFailureToast(t("export.error"), err, {
         channels: ["modpack:exportMrpack"],
+        subject: version.name,
       });
     }
   };

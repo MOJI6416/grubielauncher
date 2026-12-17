@@ -23,7 +23,7 @@ import {
   HardDrive,
   Package,
 } from "@/components/icons";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Hint } from "@renderer/components/Hint";
@@ -166,7 +166,9 @@ export function StorageSection({
             );
 
       if (result.blocked) {
-        toast.error(t("settings.storage.busy"));
+        toast.error(t("settings.storage.busyToast"), {
+          description: t("settings.storage.busyHint"),
+        });
       } else if (result.failed) {
         showFailureToast(t("settings.storage.actionFailed"), undefined, {
           channels: ["storage:", "fs:"],
@@ -178,15 +180,16 @@ export function StorageSection({
         );
 
         if (result.unsupported) {
-          toast.warning(t("settings.storage.dedupeUnsupported"));
+          toast.warning(t("settings.storage.dedupeUnsupported"), {
+            description: t("settings.storage.dedupeUnsupportedHint"),
+          });
         }
 
         if (result.kept?.length) {
-          toast.warning(
-            t("settings.storage.cleanupInstancesKept", {
-              names: result.kept.join(", "),
-            }),
-          );
+          toast.warning(t("settings.storage.cleanupInstancesKept"), {
+            subject: result.kept.join(", "),
+            description: t("settings.storage.cleanupInstancesKeptHint"),
+          });
         }
       }
       await load();

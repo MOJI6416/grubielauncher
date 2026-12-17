@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import type { ILocalAccount } from "@/types/Account";
 import type {
   IProject,
@@ -136,12 +136,13 @@ export function useModpackUpdateFlow(input: ModpackFlowInput) {
       case "ready":
         return result.update;
       case "otherGame":
-        toast.error(t("modpack.otherGame", { version: result.gameVersion }), {
-          description: t("modpack.otherGameHint"),
+        toast.error(t("modpack.otherGame"), {
+          subject: `Minecraft ${result.gameVersion}`,
+          description: t("modpack.otherGameNewInstance"),
         });
         return null;
       case "otherProject":
-        toast.error(t("modpack.otherProject", { title: result.title }));
+        toast.error(t("modpack.otherProject"), { subject: result.title });
         return null;
       case "notModpack":
         toast.error(t("modManager.notModpack"), {
@@ -149,13 +150,14 @@ export function useModpackUpdateFlow(input: ModpackFlowInput) {
         });
         return null;
       case "badUrl":
-        toast.error(t("modpack.archive.badUrl"), {
-          description: t("modpack.archive.urlHint"),
+        toast.error(t("modpack.archive.badUrlTitle"), {
+          description: t("modpack.archive.badUrl"),
         });
         return null;
       case "noBase":
         toast.error(t("modpack.failed"), {
-          description: t("modpack.blocked.noBase"),
+          description: t("modpack.blocked.noBaseHint"),
+          details: t("modpack.blocked.noBaseDetails"),
         });
         return null;
       case "loaderMissing":
@@ -312,11 +314,13 @@ export function useModpackUpdateFlow(input: ModpackFlowInput) {
       countFeature("modpack.update");
       const label = modpackVersionLabel(prepared.target);
       if (outcome.extraFilesFailed) {
-        toast.warning(t("modpack.doneWithGaps", { version: label }), {
+        toast.warning(t("modpack.doneWithGaps"), {
+          subject: label,
           description: t("newInstance.extraFilesFailedHint"),
         });
       } else {
-        toast.success(t("modpack.done", { version: label }), {
+        toast.success(t("modpack.done"), {
+          subject: label,
           description: t("modpack.doneHint"),
         });
       }
@@ -358,7 +362,9 @@ export function useModpackUpdateFlow(input: ModpackFlowInput) {
       });
       if (done) {
         countFeature("modpack.rollback");
-        toast.success(t("modpack.rollback.done", { version: previous }));
+        toast.success(t("modpack.rollback.done"), {
+          subject: previous || undefined,
+        });
       } else {
         showFailureToast(t("modpack.rollback.failed"), undefined, {
           channels: ["modpack:restoreRollback", "mods:check"],

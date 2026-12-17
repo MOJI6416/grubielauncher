@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { splitFirstSentence, toast } from "@renderer/utilities/toast";
 import {
   accountAtom,
   settingsAtom,
@@ -70,12 +70,17 @@ export function ShareHost() {
     });
 
     const unsubscribeError = api.share.onShareError((error) => {
-      toast(getShareErrorText(tRef.current, error));
+      const { head, tail } = splitFirstSentence(
+        getShareErrorText(tRef.current, error),
+      );
+      toast.error(head, { details: tail });
     });
 
     const unsubscribeRefused = api.share.onGuestRefused((event) => {
-      const name = event.username || tRef.current("share.panel.guests.unknown");
-      toast.info(tRef.current(`share.refused.${event.reason}`, { name }));
+      toast.info(tRef.current("share.refused.title"), {
+        subject: event.username || tRef.current("share.panel.guests.unknown"),
+        description: tRef.current(`share.refused.${event.reason}`),
+      });
     });
 
     return () => {
@@ -155,10 +160,9 @@ export function ShareHost() {
 
     const title = tRef.current("share.detected.title");
     const body = tRef.current("share.detected.body");
-    toast(title, {
+    toast.info(title, {
       id: "share:lan",
-      description: body,
-      duration: 15000,
+      description: splitFirstSentence(body).head,
       action: {
         label: tRef.current("share.detected.open"),
         onClick: () => setIsShareModalOpen(true),

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import { versionsLoadedAtom } from "@renderer/stores/atoms";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { showFailureToast } from "@renderer/utilities/failures";
@@ -25,11 +25,14 @@ export function DataMoveHost() {
 
     const merge = async () => {
       countFeature("storage.cleanup");
-      toast.loading(t("dataLocation.dedupeOffer.running"), { id: TOAST_ID });
+      toast.progress(t("dataLocation.dedupeOffer.running"), { id: TOAST_ID });
       try {
         const result = await api.storage.cleanup("dedupe");
         if (result.blocked) {
-          toast.error(t("settings.storage.busy"), { id: TOAST_ID });
+          toast.error(t("settings.storage.busyToast"), {
+            id: TOAST_ID,
+            description: t("settings.storage.busyHint"),
+          });
           return;
         }
         if (result.failed) throw new Error("dedupe failed");
@@ -38,7 +41,9 @@ export function DataMoveHost() {
           { id: TOAST_ID },
         );
         if (result.unsupported) {
-          toast.warning(t("settings.storage.dedupeUnsupported"));
+          toast.warning(t("settings.storage.dedupeUnsupported"), {
+            description: t("settings.storage.dedupeUnsupportedHint"),
+          });
         }
       } catch (error) {
         toast.dismiss(TOAST_ID);
@@ -53,7 +58,7 @@ export function DataMoveHost() {
       .get()
       .then((info) => {
         if (!info.movedAcrossDrives) return;
-        toast(t("dataLocation.dedupeOffer.title"), {
+        toast.info(t("dataLocation.dedupeOffer.title"), {
           id: TOAST_ID,
           description: t("dataLocation.dedupeOffer.description"),
           duration: OFFER_MS,

@@ -50,13 +50,14 @@ beforeAll(() => {
   };
 });
 
-vi.mock("sonner", () => {
+vi.mock("@renderer/utilities/toast", () => {
   const toast: any = vi.fn();
   toast.error = vi.fn();
   toast.success = vi.fn();
   toast.warning = vi.fn();
   toast.info = vi.fn();
   toast.loading = vi.fn(() => "toast-id");
+  toast.progress = vi.fn(() => "toast-id");
   return { toast };
 });
 

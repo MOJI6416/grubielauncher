@@ -241,6 +241,7 @@ export function CrashFixes({
     if (!result.ok) {
       setState(key, null);
       showFailureToast(t("crashFix.failed"), new Error(result.error), {
+        subject: label(fix),
         fallbackDescription: result.error,
       });
       return;
@@ -263,6 +264,7 @@ export function CrashFixes({
     if (!result.ok) {
       setState(key, state);
       showFailureToast(t("crashFix.failed"), new Error(result.error), {
+        subject: label(fix),
         fallbackDescription: result.error,
       });
       return;

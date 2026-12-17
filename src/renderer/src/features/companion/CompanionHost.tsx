@@ -1,8 +1,7 @@
 import { useEffect } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
-import { TriangleAlert } from "@/components/icons";
+import { toast } from "@renderer/utilities/toast";
 import type { GameInviteResult } from "@/types/GameInvite";
 import type {
   CompanionGameAction,
@@ -230,9 +229,8 @@ export function CompanionHost() {
         : t("companion.hangUnknown");
       toast.warning(t("companion.hangTitle", { seconds: hang.seconds }), {
         id: `companion-hang:${hang.versionName}:${hang.instance}`,
+        subject: hang.versionName,
         description: body,
-        icon: <TriangleAlert className="size-4 text-warning" />,
-        duration: 15_000,
       });
     });
   }, [t]);

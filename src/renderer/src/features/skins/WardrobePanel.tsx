@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue, useSetAtom } from "jotai";
-import { toast } from "sonner";
+import { toast } from "@renderer/utilities/toast";
 import {
   ArrowRight,
   Check,
@@ -482,14 +482,10 @@ export function WardrobePanel({
 
     if (!(await handleModel(detected))) return;
 
-    toast.success(
-      t("manageSkins.detectApplied", {
-        model:
-          detected === "slim"
-            ? t("manageSkins.slim")
-            : t("manageSkins.classic"),
-      }),
-    );
+    toast.success(t("manageSkins.detectApplied"), {
+      subject:
+        detected === "slim" ? t("manageSkins.slim") : t("manageSkins.classic"),
+    });
   }, [handleModel, selected, t]);
 
   const handleCape = useCallback(
@@ -713,16 +709,23 @@ export function WardrobePanel({
         if (result.error === "duplicate") {
           toast.error(
             result.dupStatus === "rejected"
-              ? result.reason
-                ? t("manageSkins.publishRejected", { reason: result.reason })
-                : t("manageSkins.publishRejectedNoReason")
+              ? t("manageSkins.publishRejectedNoReason")
               : t("manageSkins.publishDuplicate"),
+            result.dupStatus === "rejected" && result.reason
+              ? {
+                  description: t("manageSkins.publishRejected", {
+                    reason: result.reason,
+                  }),
+                }
+              : undefined,
           );
           return;
         }
 
         if (result.error === "limit") {
-          toast.error(t("manageSkins.publishLimit"));
+          toast.error(t("manageSkins.publishLimit"), {
+            description: t("manageSkins.publishLimitHint"),
+          });
           return;
         }
 
@@ -766,6 +769,7 @@ export function WardrobePanel({
       if (!written) throw new Error("export_failed");
 
       toast.success(t("manageSkins.exportDone"), {
+        subject: selected.name,
         action: {
           label: t("manageSkins.openFolder"),
           onClick: () => void api.shell.openPath(folder).catch(ignoreFailure),
