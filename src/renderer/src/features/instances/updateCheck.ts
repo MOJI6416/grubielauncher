@@ -2,7 +2,11 @@ import { atom, getDefaultStore } from "jotai";
 import { IModpack } from "@/types/Backend";
 import { ILocalAccount } from "@/types/Account";
 import { IVersionConf } from "@/types/IVersion";
+import type { Version } from "@renderer/classes/Version";
+import { selectedVersionAtom } from "@renderer/stores/atoms";
 import { isOwner } from "@renderer/utilities/versionPure";
+import { instanceDiffenceAtom } from "./atoms";
+import { instanceKey } from "./selectors";
 import { UpdateSummary, buildUpdateSummary } from "./updateSummary";
 
 export type InstanceUpdateState = "sync" | "behind" | "ahead";
@@ -191,4 +195,17 @@ export function recordModpackComparison(
   );
 
   return state;
+}
+
+export function settleSyncedInstance(
+  instance: Version,
+  modpack: Pick<IModpack, "build" | "conf">,
+): void {
+  const store = getDefaultStore();
+
+  recordModpackComparison(instanceKey(instance), instance.version, modpack);
+
+  if (store.get(selectedVersionAtom)?.versionPath === instance.versionPath) {
+    store.set(instanceDiffenceAtom, "sync");
+  }
 }

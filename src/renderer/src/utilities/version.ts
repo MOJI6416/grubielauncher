@@ -44,6 +44,7 @@ import {
 import { ownerRecordFor } from "./versionPure";
 import { announceSavedInstance } from "@renderer/features/instances/instanceRevision";
 import { loaderChangeErrorKey } from "@renderer/features/instances/loaderUpdate";
+import { settleSyncedInstance } from "@renderer/features/instances/updateCheck";
 export {
   isOwner,
   parseVersionOwner,
@@ -241,6 +242,8 @@ export async function syncShare(
   if (!serversWritten) {
     throw new Error("share sync did not write servers.dat");
   }
+
+  settleSyncedInstance(version, modpack);
 
   return version;
 }
