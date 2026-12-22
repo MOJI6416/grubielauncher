@@ -95,10 +95,11 @@ export function highlightParts(
   text: string,
   query: string,
 ): { text: string; hit: boolean }[] {
-  const needle = normalize(query);
+  const source = normalize(text);
+  const typed = normalize(query);
+  const needle = source.includes(typed) ? typed : wordStem(typed);
   if (!needle) return [{ text, hit: false }];
 
-  const source = normalize(text);
   const result: { text: string; hit: boolean }[] = [];
   let cursor = 0;
 

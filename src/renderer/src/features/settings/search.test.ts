@@ -115,6 +115,13 @@ describe("highlightParts", () => {
     ]);
   });
 
+  it("marks another ending of the typed word", () => {
+    expect(highlightParts("Обновления модов", "обновление")).toEqual([
+      { text: "Обновлен", hit: true },
+      { text: "ия модов", hit: false },
+    ]);
+  });
+
   it("returns the whole string for an empty query", () => {
     expect(highlightParts("Память", "")).toEqual([
       { text: "Память", hit: false },
