@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { poseExtent } from "./extent";
+import { CLIPS } from "./clips";
+import { clipExtent, poseExtent } from "./extent";
 import { POSE_PRESETS, presetShape, restShape, shapeToPose } from "./poseShape";
 
 describe("poseExtent", () => {
@@ -28,6 +29,20 @@ describe("poseExtent", () => {
 
       expect(halfWidth).toBeLessThan(30);
       expect(halfHeight).toBeLessThan(30);
+    }
+  });
+});
+
+describe("clipExtent", () => {
+  it("knows how much room every animation takes", () => {
+    for (const clip of CLIPS) {
+      const { halfWidth, halfHeight, headTop } = clipExtent(clip);
+
+      expect(halfWidth, clip).toBeGreaterThan(4);
+      expect(halfWidth, clip).toBeLessThan(40);
+      expect(halfHeight, clip).toBeLessThan(40);
+      expect(headTop, clip).toBeGreaterThan(-16);
+      expect(headTop, clip).toBeLessThan(40);
     }
   });
 });

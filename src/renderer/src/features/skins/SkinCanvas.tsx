@@ -8,8 +8,8 @@ import {
 } from "react";
 import { useReducedMotionPreference } from "@/lib/motionPreference";
 import { LocalErrorBoundary } from "@renderer/components/LocalErrorBoundary";
-import { CLIPS, type ClipName } from "./engine/clips";
-import { poseExtent } from "./engine/extent";
+import { CLIPS, isMove, type ClipName } from "./engine/clips";
+import { clipExtent, poseExtent } from "./engine/extent";
 import type { Vec3 } from "./engine/math";
 import { LIMBS, type LimbName } from "./engine/rig";
 import { SkinViewer, type Backdrop } from "./engine/viewer";
@@ -28,6 +28,7 @@ const HEAD_ONLY: readonly LimbName[] = ["head"];
 const HEAD_CENTER: Vec3 = [0, 12, 0];
 const FIGURE_CENTER: Vec3 = [0, 0, 0];
 const HEAD_ZOOM = 2.6;
+const HELD_ITEM_ROOM = 5;
 const COMPANION_OFFSET = 10;
 const ANY_POSE = { halfWidth: 15, halfHeight: 20 };
 
@@ -264,7 +265,20 @@ function SkinCanvasView({
   }, [viewer, viewWidth, viewHeight]);
 
   const pose = look.pose ?? null;
-  const poseSize = useMemo(() => (pose ? poseExtent(pose) : null), [pose]);
+  const clip = look.animation ?? "none";
+  const heldRoom =
+    look.gear?.load.right || look.gear?.load.left ? HELD_ITEM_ROOM : 0;
+  const poseSize = useMemo(() => {
+    if (pose) return poseExtent(pose);
+    if (!isMove(clip)) return null;
+    const { halfWidth, halfHeight, headTop } = clipExtent(clip);
+
+    return {
+      halfWidth: halfWidth + heldRoom,
+      halfHeight: halfHeight + heldRoom,
+      headTop,
+    };
+  }, [pose, clip, heldRoom]);
   const fit = {
     width: viewWidth,
     height: viewHeight,
