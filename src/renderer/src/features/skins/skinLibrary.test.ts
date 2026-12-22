@@ -292,15 +292,19 @@ describe("exportFileName", () => {
 });
 
 describe("paintedName", () => {
-  it("marks the painted copy once", () => {
-    expect(paintedName("My cool skin")).toBe("My-cool-skin-paint");
-    expect(paintedName("My-cool-skin-paint")).toBe("My-cool-skin-paint");
-    expect(paintedName("My-cool-skin-paint-a1b2c3")).toBe("My-cool-skin-paint");
+  it("numbers the painted copy", () => {
+    expect(paintedName("My cool skin", [], "Skin")).toBe("My cool skin 2");
+    expect(paintedName("My cool skin", ["My cool skin 2"], "Skin")).toBe(
+      "My cool skin 3",
+    );
+    expect(paintedName("My cool skin 2", ["My cool skin 2"], "Skin")).toBe(
+      "My cool skin 3",
+    );
   });
 
   it("does not show a generated name", () => {
-    expect(paintedName("4b6a0b00cafe")).toBe("skin-paint");
-    expect(paintedName(" ")).toBe("skin-paint");
+    expect(paintedName("4b6a0b00cafe", [], "Skin")).toBe("Skin 2");
+    expect(paintedName(" ", [], "Skin")).toBe("Skin 2");
   });
 });
 

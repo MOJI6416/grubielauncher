@@ -70,6 +70,8 @@ const ARMOR_INFLATE = 1;
 const LEGGINGS_INFLATE = 0.5;
 const HAT_EXTRA = 0.5;
 const LEG_SHRINK = 0.1;
+const ITEM_HALF_WIDTH = 13.5;
+const SHIELD_HALF_WIDTH = 15.5;
 export const LEATHER_TINT: Rgba = [160, 101, 64, 255];
 
 interface Display {
@@ -88,7 +90,11 @@ const HANDHELD_ROD: Display = {
   move: [0, 4, 2.5],
   scale: 0.85,
 };
-const UPRIGHT: Display = { rotate: [90, 0, 0], move: [0, 1.5, 2.5], scale: 0.6 };
+const UPRIGHT: Display = {
+  rotate: [90, 0, 0],
+  move: [0, 1.5, 2.5],
+  scale: 0.6,
+};
 const TORCH: Display = { rotate: [40, 0, 0], move: [0, 5, 4.5], scale: 0.85 };
 
 const DISPLAYS: Record<HandItem, Record<Hand, Display>> = {
@@ -121,11 +127,7 @@ export function handTransform(item: HandItem, hand: Hand): Mat4 {
     rotation(0, Math.PI, 0),
     translation(side / 16, 0.125, -0.625),
     translation(move[0] / 16, move[1] / 16, move[2] / 16),
-    rotation(
-      rotate[0] * DEGREES,
-      rotate[1] * DEGREES,
-      rotate[2] * DEGREES,
-    ),
+    rotation(rotate[0] * DEGREES, rotate[1] * DEGREES, rotate[2] * DEGREES),
     scaling(scale, scale, scale),
     translation(-0.5, -0.5, -0.5),
     scaling(1 / 16, 1 / 16, 1 / 16),
@@ -188,7 +190,8 @@ export function buildSprite(
     for (const up of [true, false]) {
       eachRun(
         columns,
-        (column) => solid(column, row) && !solid(column, up ? row - 1 : row + 1),
+        (column) =>
+          solid(column, row) && !solid(column, up ? row - 1 : row + 1),
         (from, to) => {
           const edge = up ? row : row + 1;
           builder.quad({
@@ -309,15 +312,15 @@ interface GlintTextures {
 
 const GLINT_ARMOR_SCALE = 0.16 / 64;
 const GLINT_ITEM_SCALE = 0.125 / 16;
-const GLINT_STRENGTH = 0.9;
+const GLINT_ARMOR_STRENGTH = 0.9;
+const GLINT_ITEM_STRENGTH = 0.6;
 
 function shine(
   texture: Texture | null,
   scale: number,
+  strength: number,
 ): Pick<DrawItem, "glint"> {
-  return texture
-    ? { glint: { texture, scale, shift: [0, 0], strength: GLINT_STRENGTH } }
-    : {};
+  return texture ? { glint: { texture, scale, shift: [0, 0], strength } } : {};
 }
 
 async function handItems(
@@ -342,6 +345,7 @@ async function handItems(
       ...shine(
         item === "torch" ? null : glint.item,
         (GLINT_ITEM_SCALE * 16) / image.width,
+        GLINT_ITEM_STRENGTH,
       ),
     });
   }
@@ -384,6 +388,7 @@ async function armorItems(
         ...shine(
           index === 0 ? glint.armor : null,
           (GLINT_ARMOR_SCALE * 64) / image.width,
+          GLINT_ARMOR_STRENGTH,
         ),
       });
     }
@@ -394,6 +399,12 @@ async function armorItems(
 
 export function isBareOutfit(outfit: Outfit): boolean {
   return !outfit.right && !outfit.left && !outfit.armor;
+}
+
+function outfitHalfWidth({ right, left }: Outfit): number {
+  if (right === "shield" || left === "shield") return SHIELD_HALF_WIDTH;
+
+  return right || left ? ITEM_HALF_WIDTH : 0;
 }
 
 export async function buildGear(
@@ -414,6 +425,7 @@ export async function buildGear(
       ...(await armorItems(assets, outfit, glint)),
       ...(await handItems(assets, outfit, glint)),
     ],
+    halfWidth: outfitHalfWidth(outfit),
     load: {
       right: outfit.right !== null,
       left: outfit.left !== null,

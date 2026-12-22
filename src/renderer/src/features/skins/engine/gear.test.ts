@@ -6,12 +6,7 @@ vi.hoisted(() => {
 
 import { createPixelImage } from "../skinTexture";
 import { assetRequest, firstFrame, pickAssetFiles } from "./gameAssets";
-import {
-  ARMOR_PIECES,
-  armorBoxes,
-  buildSprite,
-  handTransform,
-} from "./gear";
+import { ARMOR_PIECES, armorBoxes, buildSprite, handTransform } from "./gear";
 import { transformPoint } from "./math";
 import { VERTEX_STRIDE } from "./mesh";
 import { faceRects } from "./rig";
@@ -115,9 +110,11 @@ describe("scenes", () => {
     side.data.set([100, 80, 60, 255]);
     const overlay = createPixelImage(1, 1);
     overlay.data.set([200, 200, 200, 255]);
-    const [red, green, blue] = overlayTinted(side, overlay, [
-      145, 189, 89, 255,
-    ]).data;
+    const [red, green, blue] = overlayTinted(
+      side,
+      overlay,
+      [145, 189, 89, 255],
+    ).data;
     expect(green).toBeGreaterThan(red);
     expect(green).toBeGreaterThan(blue);
   });

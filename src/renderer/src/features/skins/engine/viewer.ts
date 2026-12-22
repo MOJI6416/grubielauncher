@@ -70,6 +70,7 @@ export class SkinViewer implements StageView {
   maxDistance = MAX_DISTANCE;
   interactive: boolean;
   tool: PointerTool | null = null;
+  turntable = false;
   turnSpeed = 0;
   onFrame: ((seconds: number) => void) | null = null;
   private readonly context: CanvasRenderingContext2D;
@@ -84,6 +85,7 @@ export class SkinViewer implements StageView {
   private drawnAt = 0;
   private lastCameraYaw = 0;
   private lastTurn = 0;
+  private turned = 0;
   private restingDistance = distanceForZoom(1);
   private restingPitch = 0;
   private restingTarget: Vec3 = [0, 0, 0];
@@ -270,6 +272,19 @@ export class SkinViewer implements StageView {
     this.invalidate();
   }
 
+  setTurntable(turntable: boolean): void {
+    this.turntable = turntable;
+    if (!turntable || this.camera.yaw === 0) return;
+    this.turnActors(-this.camera.yaw);
+    this.camera.yaw = 0;
+    this.invalidate();
+  }
+
+  turnActors(angle: number): void {
+    for (const actor of this.actors) actor.placement.yaw += angle;
+    this.turned += angle;
+  }
+
   setCenter(target: Vec3): void {
     this.restingTarget = target;
     this.camera.target = [...target];
@@ -320,22 +335,20 @@ export class SkinViewer implements StageView {
   }
 
   private turn(seconds: number): number {
-    const before = this.actor.placement.yaw;
     if (this.turnTarget !== null) {
-      const left = wrapAngle(this.turnTarget - before);
+      const left = wrapAngle(this.turnTarget - this.actor.placement.yaw);
       const step = left * approach(TURN_RATE, seconds);
       const done = Math.abs(left) < 0.002;
-      for (const actor of this.actors) {
-        actor.placement.yaw += done ? left : step;
-      }
+      this.turnActors(done ? left : step);
       if (done) this.turnTarget = null;
     } else if (this.turnSpeed !== 0 && !this.controls.dragging) {
-      for (const actor of this.actors) {
-        actor.placement.yaw += this.turnSpeed * seconds;
-      }
+      this.turnActors(this.turnSpeed * seconds);
     }
 
-    return this.actor.placement.yaw - before;
+    const { turned } = this;
+    this.turned = 0;
+
+    return turned;
   }
 
   step(now: number): number {

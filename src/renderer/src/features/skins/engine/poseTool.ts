@@ -1,12 +1,7 @@
 import type { Actor } from "./actor";
 import { headGaze, headRotation } from "./animator";
 import type { PointerTool } from "./controls";
-import {
-  clamp,
-  transformPoint,
-  untransformDirection,
-  type Vec3,
-} from "./math";
+import { clamp, transformPoint, untransformDirection, type Vec3 } from "./math";
 import { pickLimb, pointOnSphere, type LimbHit } from "./picking";
 import {
   restShape,
@@ -81,8 +76,12 @@ export class PoseTool implements PointerTool {
   private shape: PoseShape;
   private grab: Grab | null = null;
   private hovered: LimbName | null = null;
-  private lastClick: { at: number; x: number; y: number; limb: LimbName } | null =
-    null;
+  private lastClick: {
+    at: number;
+    x: number;
+    y: number;
+    limb: LimbName;
+  } | null = null;
 
   constructor(private readonly options: PoseToolOptions) {
     this.shape = options.shape;
@@ -115,7 +114,12 @@ export class PoseTool implements PointerTool {
 
     const now = performance.now();
     const last = this.lastClick;
-    this.lastClick = { at: now, x: event.clientX, y: event.clientY, limb: hit.limb };
+    this.lastClick = {
+      at: now,
+      x: event.clientX,
+      y: event.clientY,
+      limb: hit.limb,
+    };
     if (
       last &&
       last.limb === hit.limb &&

@@ -1,10 +1,4 @@
-import {
-  BONES,
-  BONE,
-  BONE_COUNT,
-  BONE_REST,
-  type BoneName,
-} from "./rig";
+import { BONES, BONE, BONE_COUNT, BONE_REST, type BoneName } from "./rig";
 import {
   composeTransform,
   lerp,
@@ -22,11 +16,7 @@ const PIVOT_OFFSETS = BONES.map((name): Vec3 => {
   if (!parent) return pivot;
 
   const origin = BONE_REST[parent].pivot;
-  return [
-    pivot[0] - origin[0],
-    pivot[1] - origin[1],
-    pivot[2] - origin[2],
-  ];
+  return [pivot[0] - origin[0], pivot[1] - origin[1], pivot[2] - origin[2]];
 });
 
 const PARENTS = BONES.map((name) => {

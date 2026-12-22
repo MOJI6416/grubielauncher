@@ -6189,6 +6189,7 @@
       "open": "Skini boya",
       "title": "Skini boyama",
       "hint": "Doğrudan modelin üstüne çizin. Çevirmek için yanından sürükleyin.",
+      "copyName": "Skin",
       "redo": "Yinele",
       "tool": "Araç",
       "tools": {

@@ -1,5 +1,5 @@
 import { clamp } from "./math";
-import { dollyFactor, orbit, type Camera } from "./camera";
+import { dollyFactor, orbit, turnPerPixel, type Camera } from "./camera";
 
 export interface PointerTool {
   down(event: PointerEvent): boolean;
@@ -13,7 +13,9 @@ export interface OrbitTarget {
   maxDistance: number;
   interactive: boolean;
   tool: PointerTool | null;
+  turntable: boolean;
   viewHeight(): number;
+  turnActors(angle: number): void;
   moved(): void;
 }
 
@@ -102,7 +104,10 @@ export class OrbitControls {
     } else if (this.drag === "dolly") {
       this.dolly(Math.pow(0.95, -dy / (DRAG_DOLLY_PX / 10)));
     } else {
-      orbit(this.target.camera, dx, dy, this.target.viewHeight());
+      const { target } = this;
+      const height = target.viewHeight();
+      if (target.turntable) target.turnActors(dx * turnPerPixel(height));
+      orbit(target.camera, target.turntable ? 0 : dx, dy, height);
     }
     this.target.moved();
   };
@@ -135,10 +140,6 @@ export class OrbitControls {
 
   private dolly(factor: number): void {
     const { camera, minDistance, maxDistance } = this.target;
-    camera.distance = clamp(
-      camera.distance * factor,
-      minDistance,
-      maxDistance,
-    );
+    camera.distance = clamp(camera.distance * factor, minDistance, maxDistance);
   }
 }

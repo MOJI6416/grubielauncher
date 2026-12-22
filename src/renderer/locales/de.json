@@ -6189,6 +6189,7 @@
       "open": "Skin bemalen",
       "title": "Skin bemalen",
       "hint": "Malen Sie direkt auf dem Modell. Zum Drehen daneben ziehen.",
+      "copyName": "Skin",
       "redo": "Wiederholen",
       "tool": "Werkzeug",
       "tools": {

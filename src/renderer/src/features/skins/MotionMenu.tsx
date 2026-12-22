@@ -43,6 +43,15 @@ export function MotionMenuItems({
 
   return (
     <>
+      {onOwnPose ? (
+        <>
+          <DropdownMenuItem onSelect={onOwnPose}>
+            <Hand />
+            {t("skin3d.motion.own")}
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+        </>
+      ) : null}
       <DropdownMenuRadioGroup value={motionKey(motion)} onValueChange={choose}>
         <DropdownMenuLabel>{t("skin3d.motion.moves")}</DropdownMenuLabel>
         {CLIPS.map((clip) => (
@@ -69,15 +78,6 @@ export function MotionMenuItems({
           </>
         ) : null}
       </DropdownMenuRadioGroup>
-      {onOwnPose ? (
-        <>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={onOwnPose}>
-            <Hand />
-            {t("skin3d.motion.own")}
-          </DropdownMenuItem>
-        </>
-      ) : null}
     </>
   );
 }

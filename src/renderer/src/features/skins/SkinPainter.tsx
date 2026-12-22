@@ -42,7 +42,7 @@ const TOOLS = ["brush", "eraser", "fill", "picker"] as const;
 const SIZES = [1, 2, 3, 4] as const;
 const LAYERS = ["body", "outer"] as const;
 const PALETTE_SIZE = 12;
-const RECENT_COLORS = 6;
+const RECENT_COLORS = 4;
 const BASIC_COLORS = [
   "#ffffff",
   "#9d9d97",
@@ -74,11 +74,7 @@ function encodePng(history: PaintHistory): Promise<Uint8Array<ArrayBuffer>> {
   const context = canvas.getContext("2d");
   if (!context) throw new Error("Canvas is not available");
   context.putImageData(
-    new ImageData(
-      new Uint8ClampedArray(image.data),
-      image.width,
-      image.height,
-    ),
+    new ImageData(new Uint8ClampedArray(image.data), image.width, image.height),
     0,
     0,
   );
@@ -87,6 +83,33 @@ function encodePng(history: PaintHistory): Promise<Uint8Array<ArrayBuffer>> {
     .convertToBlob({ type: "image/png" })
     .then((blob) => blob.arrayBuffer())
     .then((buffer) => new Uint8Array(buffer));
+}
+
+function Swatch({
+  color,
+  isCurrent,
+  className,
+  onPick,
+}: {
+  color: string;
+  isCurrent: boolean;
+  className?: string;
+  onPick: (color: string) => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={color}
+      aria-pressed={isCurrent}
+      onClick={() => onPick(color)}
+      style={{ backgroundColor: color }}
+      className={cn(
+        "rounded-lg ring-1 ring-foreground/10 transition-shadow outline-none ring-inset focus-visible:ring-2 focus-visible:ring-ring",
+        isCurrent && "ring-2 ring-foreground",
+        className,
+      )}
+    />
+  );
 }
 
 function Swatches({
@@ -101,17 +124,12 @@ function Swatches({
   return (
     <div className="grid grid-cols-6 gap-1">
       {colors.map((color) => (
-        <button
+        <Swatch
           key={color}
-          type="button"
-          aria-label={color}
-          aria-pressed={color === current}
-          onClick={() => onPick(color)}
-          style={{ backgroundColor: color }}
-          className={cn(
-            "h-7 rounded-lg ring-1 ring-foreground/10 transition-shadow outline-none ring-inset focus-visible:ring-2 focus-visible:ring-ring",
-            color === current && "ring-2 ring-foreground",
-          )}
+          color={color}
+          isCurrent={color === current}
+          className="h-7"
+          onPick={onPick}
         />
       ))}
     </div>
@@ -404,19 +422,27 @@ export default function SkinPainter({
             </StudioSection>
 
             <StudioSection label={t("skin3d.paint.color")}>
-              <label className="flex items-center gap-2 text-sm tabular-nums">
-                <input
-                  type="color"
-                  value={color}
-                  aria-label={t("skin3d.paint.color")}
-                  onChange={(event) => setColor(event.target.value)}
-                  className="size-8 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent p-0 [&::-webkit-color-swatch]:rounded-[5px] [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0"
-                />
-                {color}
-              </label>
-              {recent.length > 0 ? (
-                <Swatches colors={recent} current={color} onPick={setColor} />
-              ) : null}
+              <div className="flex items-center gap-1">
+                <label className="mr-auto flex items-center gap-2 text-sm tabular-nums">
+                  <input
+                    type="color"
+                    value={color}
+                    aria-label={t("skin3d.paint.color")}
+                    onChange={(event) => setColor(event.target.value)}
+                    className="size-8 shrink-0 cursor-pointer rounded-lg border-0 bg-transparent p-0 [&::-webkit-color-swatch]:rounded-[5px] [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0"
+                  />
+                  {color}
+                </label>
+                {recent.map((used) => (
+                  <Swatch
+                    key={used}
+                    color={used}
+                    isCurrent={used === color}
+                    className="size-6"
+                    onPick={setColor}
+                  />
+                ))}
+              </div>
             </StudioSection>
 
             <StudioSection label={t("skin3d.paint.skinColors")}>

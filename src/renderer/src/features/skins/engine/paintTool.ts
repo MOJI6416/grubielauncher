@@ -79,14 +79,17 @@ export class PaintTool implements PointerTool {
     const { viewer, history } = this.options;
     const { model, scale } = history.surface;
 
-    return pickTexel(viewer.ray(x, y), viewer.actor.bones, [
-      { outer: this.settings.outer },
-    ], {
-      model,
-      scale,
-      outerThickness: layerThickness,
-      accepts: () => true,
-    });
+    return pickTexel(
+      viewer.ray(x, y),
+      viewer.actor.bones,
+      [{ outer: this.settings.outer }],
+      {
+        model,
+        scale,
+        outerThickness: layerThickness,
+        accepts: () => true,
+      },
+    );
   }
 
   down(event: PointerEvent): boolean {

@@ -52,6 +52,7 @@ import type { Vec3 } from "./engine/math";
 import { hexToRgb } from "./engine/painting";
 import { takeLoop, takePhoto } from "./engine/photo";
 import { restShape, type PoseShape } from "./engine/poseShape";
+import { loadSkin } from "./engine/skinSource";
 import type { SkinViewer } from "./engine/viewer";
 import { GearPicker } from "./GearPicker";
 import { MotionMenuItems } from "./MotionMenu";
@@ -84,6 +85,7 @@ import {
   fitBox,
   groupPlaces,
   groupSpread,
+  groupTagWidth,
   photoSize,
   type PhotoFormat,
 } from "./studioPeople";
@@ -174,6 +176,7 @@ export default function PhotoStudio({
   const viewOf = (person: Person): PersonView => ({
     outer: settings.outer,
     named,
+    tagWidth: groupTagWidth(count),
     isPosing: isPosing && person.key === selected.key,
   });
   const selfLook = usePersonLook(self, game, viewOf(self));
@@ -249,16 +252,19 @@ export default function PhotoStudio({
 
   const addFriend = async (friend: StudioFriend) => {
     const { _id: key, nickname } = friend.user;
+    const reportMissing = (error: unknown) =>
+      showFailureToast(t("skinView.error"), error, {
+        channels: ["skins:"],
+        subject: nickname,
+      });
     setLoadingFriend(key);
     try {
       const skin = await loadPlayerSkin(friend.user);
       if (!skin) {
-        showFailureToast(t("skinView.error"), null, {
-          channels: ["skins:"],
-          subject: nickname,
-        });
+        reportMissing(null);
         return;
       }
+      await loadSkin(skin.skin);
 
       const guest: Person = {
         key,
@@ -279,6 +285,8 @@ export default function PhotoStudio({
       setPosing(false);
       setSelectedKey(key);
       setFriendsOpen(false);
+    } catch (error) {
+      reportMissing(error);
     } finally {
       setLoadingFriend(null);
     }
@@ -764,10 +772,7 @@ export default function PhotoStudio({
                 <Send />
                 {t("screenshots.send.action")}
               </Button>
-              <Button
-                disabled={!isReady || isBusy}
-                onClick={() => void save()}
-              >
+              <Button disabled={!isReady || isBusy} onClick={() => void save()}>
                 {busy === "save" ? <Loader2 className="animate-spin" /> : null}
                 {t("common.save")}
               </Button>

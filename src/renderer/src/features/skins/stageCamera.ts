@@ -7,6 +7,7 @@ const RESTING_HALF_HEIGHT = 19;
 const RESTING_HALF_WIDTH = 10;
 const NAME_TAG_HALF_HEIGHT = 24;
 const RAISED_ARM_HALF_WIDTH = 12;
+const DANCE_HALF_WIDTH = 14;
 const ELYTRA_HALF_WIDTH = 13.5;
 const POSE_MARGIN = 2;
 
@@ -16,6 +17,8 @@ export interface StageFit {
   hasNameTag?: boolean;
   hasElytra?: boolean;
   raisesArm?: boolean;
+  dances?: boolean;
+  gearHalfWidth?: number;
   pose?: StageExtents | null;
   spread?: number;
 }
@@ -29,6 +32,8 @@ export function stageExtents({
   hasNameTag = false,
   hasElytra = false,
   raisesArm = false,
+  dances = false,
+  gearHalfWidth = 0,
   pose = null,
   spread = 0,
 }: Omit<StageFit, "width" | "height">): StageExtents {
@@ -44,6 +49,8 @@ export function stageExtents({
         RESTING_HALF_WIDTH,
         hasElytra ? ELYTRA_HALF_WIDTH : 0,
         raisesArm ? RAISED_ARM_HALF_WIDTH : 0,
+        dances ? DANCE_HALF_WIDTH : 0,
+        gearHalfWidth,
         pose ? pose.halfWidth + POSE_MARGIN : 0,
       ),
   };

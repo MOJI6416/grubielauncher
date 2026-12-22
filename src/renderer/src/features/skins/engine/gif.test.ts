@@ -12,7 +12,8 @@ function readGif(bytes: Uint8Array): {
   const width = short();
   const height = short();
   at += 3 + 256 * 3;
-  const frames: { indices: number[]; delay: number; transparent: boolean }[] = [];
+  const frames: { indices: number[]; delay: number; transparent: boolean }[] =
+    [];
   let delay = 0;
   let transparent = false;
 
@@ -74,8 +75,10 @@ function readLzw(data: number[], minimum: number): number[] {
       continue;
     }
     if (code === end) return out;
-    const entry: number[] =
-      table[code] ?? [...(previous ?? []), (previous ?? [])[0]];
+    const entry: number[] = table[code] ?? [
+      ...(previous ?? []),
+      (previous ?? [])[0],
+    ];
     out.push(...entry);
     if (previous && table.length < 4096) table.push([...previous, entry[0]]);
     if (table.length === 1 << size && size < 12) size += 1;
@@ -88,7 +91,7 @@ function noise(size: number, seed: number): GifFrame {
   let state = seed;
   for (let at = 0; at < data.length; at += 1) {
     state = (state * 1103515245 + 12345) & 0x7fffffff;
-    data[at] = at % 4 === 3 ? (state >> 16) % 5 === 0 ? 0 : 255 : state >> 16;
+    data[at] = at % 4 === 3 ? ((state >> 16) % 5 === 0 ? 0 : 255) : state >> 16;
   }
 
   return { data };

@@ -6245,6 +6245,7 @@
       "open": "Pintar la skin",
       "title": "Pintar la skin",
       "hint": "Pinte sobre el modelo. Para girarlo, arrastre a su lado.",
+      "copyName": "Skin",
       "redo": "Rehacer",
       "tool": "Herramienta",
       "tools": {

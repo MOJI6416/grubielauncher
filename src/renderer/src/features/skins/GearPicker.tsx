@@ -140,7 +140,12 @@ export function GearPicker({
         outfit={outfit}
         onChange={onChange}
       />
-      <HandRow assets={assets} hand="left" outfit={outfit} onChange={onChange} />
+      <HandRow
+        assets={assets}
+        hand="left"
+        outfit={outfit}
+        onChange={onChange}
+      />
 
       <Row label={t("skin3d.gear.armor")}>
         <Choice

@@ -193,8 +193,18 @@ describe("picking", () => {
         [{ outer: true }, { outer: false }],
         { model: "classic", scale: 1, accepts: (hit) => full || !hit.outer },
       );
-    expect(pick(true)).toMatchObject({ limb: "head", outer: true, x: 40, y: 8 });
-    expect(pick(false)).toMatchObject({ limb: "head", outer: false, x: 8, y: 8 });
+    expect(pick(true)).toMatchObject({
+      limb: "head",
+      outer: true,
+      x: 40,
+      y: 8,
+    });
+    expect(pick(false)).toMatchObject({
+      limb: "head",
+      outer: false,
+      x: 8,
+      y: 8,
+    });
   });
 
   it("projects the pointer on the reach of a limb", () => {

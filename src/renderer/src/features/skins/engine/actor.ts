@@ -39,11 +39,13 @@ export interface NameTagImage {
 
 export interface Gear {
   items: DrawItem[];
+  halfWidth: number;
   load: Load;
 }
 
 export const NO_GEAR: Gear = {
   items: [],
+  halfWidth: 0,
   load: { right: false, left: false, chestplate: false },
 };
 
@@ -284,7 +286,9 @@ export class Actor {
     }
     bones[at + 12] = placement.x;
     bones[at + 13] =
-      NAME_TAG_HEIGHT + Math.min(0, bones[root + 13] - placement.y) + placement.y;
+      NAME_TAG_HEIGHT +
+      Math.min(0, bones[root + 13] - placement.y) +
+      placement.y;
     bones[at + 14] = placement.z;
   }
 

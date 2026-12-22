@@ -6,7 +6,13 @@ import {
   type Camera,
   type TileWindow,
 } from "./camera";
-import { normalize, subtract, transformPoint, type Mat4, type Vec3 } from "./math";
+import {
+  normalize,
+  subtract,
+  transformPoint,
+  type Mat4,
+  type Vec3,
+} from "./math";
 import { VERTEX_STRIDE, type Mesh, type MeshPart } from "./mesh";
 import { BONES, BONE_COUNT, BONE_DEPTH_BIAS } from "./rig";
 import {
@@ -307,14 +313,8 @@ export class SkinRenderer {
     this.sweep(now);
   }
 
-  private tileAspect(
-    width: number,
-    height: number,
-    tile: TileWindow,
-  ): number {
-    return (
-      ((width / (tile.x1 - tile.x0)) * (tile.y1 - tile.y0)) / height
-    );
+  private tileAspect(width: number, height: number, tile: TileWindow): number {
+    return ((width / (tile.x1 - tile.x0)) * (tile.y1 - tile.y0)) / height;
   }
 
   private drawSky(sky: Sky, view: Mat4, projection: Mat4): void {

@@ -33,7 +33,10 @@ export function intersectBox(
   bones: Float32Array,
 ): BoxHit | null {
   const at = BONE[shape.bone] * 16;
-  const origin = subtract(untransformPoint(bones, at, ray.origin), shape.center);
+  const origin = subtract(
+    untransformPoint(bones, at, ray.origin),
+    shape.center,
+  );
   const direction = untransformDirection(bones, at, ray.direction);
   let near = Number.NEGATIVE_INFINITY;
   let far = Number.POSITIVE_INFINITY;
@@ -61,7 +64,8 @@ export function intersectBox(
   ) as Vec3;
   const face = BOX_FACES.findIndex(
     ({ normal }) =>
-      normal[nearAxis] !== 0 && normal[nearAxis] === -Math.sign(direction[nearAxis]),
+      normal[nearAxis] !== 0 &&
+      normal[nearAxis] === -Math.sign(direction[nearAxis]),
   );
   const scaled = point.map(
     (value, axis) => value / (shape.size[axis] / 2),
@@ -168,9 +172,7 @@ export function pointOnSphere(
 
   return {
     direction: normalize(
-      closest.map(
-        (value, axis) => value + ray.direction[axis] * depth,
-      ) as Vec3,
+      closest.map((value, axis) => value + ray.direction[axis] * depth) as Vec3,
     ),
     missed: false,
   };

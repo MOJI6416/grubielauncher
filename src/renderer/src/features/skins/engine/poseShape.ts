@@ -1,10 +1,5 @@
 import { clamp, type Vec3 } from "./math";
-import {
-  createPose,
-  moveJoint,
-  turnJoint,
-  type Pose,
-} from "./pose";
+import { createPose, moveJoint, turnJoint, type Pose } from "./pose";
 import { CAPE_REST_ANGLE } from "./rig";
 
 export const POSE_JOINTS = [
@@ -87,10 +82,7 @@ export function restShape(): PoseShape {
   };
 }
 
-function shaped(
-  joints: Partial<Record<PoseJoint, Vec3>>,
-  lift = 0,
-): PoseShape {
+function shaped(joints: Partial<Record<PoseJoint, Vec3>>, lift = 0): PoseShape {
   const rest = restShape();
 
   return { joints: { ...rest.joints, ...joints }, lift };
@@ -189,7 +181,8 @@ export function withJoint(
 
 export function shapeToPose(shape: PoseShape): Pose {
   const pose = createPose();
-  for (const joint of POSE_JOINTS) turnJoint(pose, joint, ...shape.joints[joint]);
+  for (const joint of POSE_JOINTS)
+    turnJoint(pose, joint, ...shape.joints[joint]);
   moveJoint(pose, "root", 0, shape.lift, 0);
 
   const lean = shape.joints.torso[0];
@@ -275,10 +268,7 @@ export function serializePoses(poses: SavedPose[]): string {
       shape: {
         lift: rounded(shape.lift),
         joints: Object.fromEntries(
-          POSE_JOINTS.map((joint) => [
-            joint,
-            shape.joints[joint].map(rounded),
-          ]),
+          POSE_JOINTS.map((joint) => [joint, shape.joints[joint].map(rounded)]),
         ),
       },
     })),

@@ -1,14 +1,21 @@
 import { isMovingClip, writeClip, type ClipName } from "./clips";
-import { approach, clamp, lerp, lerpAngle, smoothstep, type Vec3 } from "./math";
+import {
+  approach,
+  clamp,
+  lerp,
+  lerpAngle,
+  smoothstep,
+  type Vec3,
+} from "./math";
 import { JOINT_STRIDE, blendPoses, createPose, type Pose } from "./pose";
 import { BONE } from "./rig";
 
 const TRANSITION_SECONDS = 0.35;
 const GAZE_RATE = 9;
-const GAZE_MAX_YAW = 1.1;
+const GAZE_MAX_YAW = 0.9;
 const GAZE_LOST_YAW = 1.5;
 const GAZE_LOST_SPAN = 0.6;
-const GAZE_MAX_PITCH = 0.7;
+const GAZE_MAX_PITCH = 0.5;
 const SETTLED = 0.0008;
 
 const SWAY_STIFFNESS = 70;
@@ -21,8 +28,20 @@ const SWAY_LIFT_LIMIT = 0.55;
 const CARRY_TILT = Math.PI / 10;
 const CAPE_OVER_ARMOR: Vec3 = [0, 0.85, -1.1];
 
-const CARRY_CLIPS = new Set<ClipName>(["none", "idle", "walk", "run", "crouch"]);
-const GAZE_CLIPS = new Set<ClipName>(["none", "idle", "walk", "wave", "crouch"]);
+const CARRY_CLIPS = new Set<ClipName>([
+  "none",
+  "idle",
+  "walk",
+  "run",
+  "crouch",
+]);
+const GAZE_CLIPS = new Set<ClipName>([
+  "none",
+  "idle",
+  "walk",
+  "wave",
+  "crouch",
+]);
 
 export interface Load {
   right: boolean;
@@ -60,9 +79,14 @@ export function headGaze(rotation: Vec3): Gaze {
 }
 
 export function limitGaze(gaze: Gaze): Gaze & { weight: number } {
+  const excess = Math.max(
+    1,
+    Math.hypot(gaze.yaw / GAZE_MAX_YAW, gaze.pitch / GAZE_MAX_PITCH),
+  );
+
   return {
-    yaw: clamp(gaze.yaw, -GAZE_MAX_YAW, GAZE_MAX_YAW),
-    pitch: clamp(gaze.pitch, -GAZE_MAX_PITCH, GAZE_MAX_PITCH),
+    yaw: gaze.yaw / excess,
+    pitch: gaze.pitch / excess,
     weight:
       1 - smoothstep((Math.abs(gaze.yaw) - GAZE_LOST_YAW) / GAZE_LOST_SPAN),
   };
@@ -212,9 +236,7 @@ export class Animator {
   private applyGaze(seconds: number, gaze: Gaze | null): void {
     const follows =
       this.lively && !this.held && gaze !== null && GAZE_CLIPS.has(this.clip);
-    const target = follows
-      ? limitGaze(gaze)
-      : { yaw: 0, pitch: 0, weight: 0 };
+    const target = follows ? limitGaze(gaze) : { yaw: 0, pitch: 0, weight: 0 };
     const amount = approach(GAZE_RATE, seconds);
     const weight = lerp(this.gazeWeight, target.weight, amount);
     const yaw = follows ? lerp(this.gazeYaw, target.yaw, amount) : this.gazeYaw;

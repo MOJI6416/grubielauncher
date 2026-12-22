@@ -2,12 +2,7 @@ import { createPixelImage, type PixelImage } from "../skinTexture";
 import type { GameAssets } from "./gameAssets";
 import type { Vec3 } from "./math";
 import { MeshBuilder, type Rgba } from "./mesh";
-import {
-  identityBones,
-  type DrawItem,
-  type Light,
-  type Sky,
-} from "./renderer";
+import { identityBones, type DrawItem, type Light, type Sky } from "./renderer";
 import { BOX_FACES, facePoint, type BoxShape } from "./rig";
 import { createTexture } from "./texture";
 import type { Backdrop } from "./viewer";
@@ -49,7 +44,11 @@ const BLOCKS = {
   },
   dirt: even("block.dirt"),
   stone: even("block.stone"),
-  log: { ...even("block.oak_log"), top: "block.oak_log_top", bottom: "block.oak_log_top" },
+  log: {
+    ...even("block.oak_log"),
+    top: "block.oak_log_top",
+    bottom: "block.oak_log_top",
+  },
   leaves: { ...even("block.oak_leaves"), seeThrough: true, tint: LEAF_TINT },
   nylium: {
     top: "block.crimson_top",
@@ -64,7 +63,11 @@ const BLOCKS = {
   obsidian: even("block.obsidian"),
   purpur: even("block.purpur"),
   chorus: { ...even("block.chorus_plant"), seeThrough: true, size: [8, 16, 8] },
-  chorusFlower: { ...even("block.chorus_flower"), seeThrough: true, size: [14, 14, 14] },
+  chorusFlower: {
+    ...even("block.chorus_flower"),
+    seeThrough: true,
+    size: [14, 14, 14],
+  },
 } satisfies Record<string, BlockKind>;
 
 type BlockName = keyof typeof BLOCKS;
@@ -144,10 +147,7 @@ function column(
 
 export const SCENE_LAYOUTS: Record<SceneName, SceneLayout> = {
   grass: {
-    blocks: [
-      ...island(4, ["grass", "dirt", "dirt", "stone"]),
-      ...tree(-3, -3),
-    ],
+    blocks: [...island(4, ["grass", "dirt", "dirt", "stone"]), ...tree(-3, -3)],
     plants: [
       { name: "tallGrass", at: [1, 0, -1] },
       { name: "tallGrass", at: [-1, 0, 1] },
@@ -350,7 +350,8 @@ class SceneBuilder {
       const image = this.images.get(texture);
       if (!builder || !image) continue;
 
-      const across = up === 0 ? (face.normal[0] !== 0 ? size[2] : size[0]) : size[0];
+      const across =
+        up === 0 ? (face.normal[0] !== 0 ? size[2] : size[0]) : size[0];
       const downward = up === 0 ? size[1] : size[2];
       const unit = image.width / BLOCK;
       const x0 = ((BLOCK - across) / 2) * unit;

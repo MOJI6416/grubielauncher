@@ -2,6 +2,7 @@ export const MAX_PEOPLE = 5;
 
 const SPACING = 17;
 const DEPTH_STEP = 4;
+const TAG_GAP = 1.5;
 
 export interface Place {
   x: number;
@@ -16,6 +17,10 @@ export function groupPlaces(count: number): Place[] {
 
     return { x: from * SPACING, z: -Math.abs(from) * DEPTH_STEP };
   });
+}
+
+export function groupTagWidth(count: number): number | undefined {
+  return count > 1 ? SPACING - TAG_GAP : undefined;
 }
 
 export function groupSpread(count: number): number {

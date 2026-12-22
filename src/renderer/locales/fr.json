@@ -6249,6 +6249,7 @@
       "open": "Peindre le skin",
       "title": "Peindre le skin",
       "hint": "Peignez sur le modèle. Pour le tourner, glissez à côté.",
+      "copyName": "Skin",
       "redo": "Rétablir",
       "tool": "Outil",
       "tools": {

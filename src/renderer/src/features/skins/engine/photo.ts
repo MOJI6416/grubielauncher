@@ -148,10 +148,13 @@ export async function takeLoop(
   }: LoopOptions,
 ): Promise<Uint8Array<ArrayBuffer> | null> {
   const { actors } = viewer;
-  const longest = actors.reduce((seconds, actor) => {
-    const { clipName, holding } = actor.animator;
-    return Math.max(seconds, holding ? 0 : loopSeconds(clipName));
-  }, turning ? CLIP_PERIODS.none : 0);
+  const longest = actors.reduce(
+    (seconds, actor) => {
+      const { clipName, holding } = actor.animator;
+      return Math.max(seconds, holding ? 0 : loopSeconds(clipName));
+    },
+    turning ? CLIP_PERIODS.none : 0,
+  );
   const count = Math.max(2, Math.round(longest * framesPerSecond));
   const { context } = openCanvas(width, height, true);
   const kept = actors.map((actor) => ({

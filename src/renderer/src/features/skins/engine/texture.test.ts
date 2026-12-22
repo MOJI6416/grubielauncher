@@ -13,7 +13,12 @@ const at = (
   image: { width: number; data: Uint8ClampedArray },
   x: number,
   y: number,
-) => [...image.data.subarray((y * image.width + x) * 4, (y * image.width + x) * 4 + 4)];
+) => [
+  ...image.data.subarray(
+    (y * image.width + x) * 4,
+    (y * image.width + x) * 4 + 4,
+  ),
+];
 
 describe("skin preparation", () => {
   it("clears a second layer painted with a solid background", () => {

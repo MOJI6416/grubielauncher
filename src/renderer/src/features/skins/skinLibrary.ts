@@ -203,16 +203,24 @@ function fileSafe(name: string): string {
     .slice(0, 40);
 }
 
-const PAINTED_SUFFIX = /-paint(-[0-9a-f]{6})?$/;
+const COPY_NUMBER = / \d+$/;
+const COPY_NAME_LENGTH = 32;
 
-export function paintedName(name: string): string {
-  const cleaned = fileSafe(name);
+export function paintedName(
+  name: string,
+  known: string[],
+  fallback: string,
+): string {
+  const trimmed = name.trim();
   const base =
-    cleaned && !isGeneratedSkinName(cleaned)
-      ? cleaned.replace(PAINTED_SUFFIX, "").slice(0, 32)
-      : "skin";
+    trimmed && !isGeneratedSkinName(trimmed)
+      ? trimmed.replace(COPY_NUMBER, "").slice(0, COPY_NAME_LENGTH).trim()
+      : fallback;
+  const taken = new Set(known);
+  let copy = 2;
+  while (taken.has(`${base} ${copy}`)) copy += 1;
 
-  return `${base}-paint`;
+  return `${base} ${copy}`;
 }
 
 export function photoFileName(

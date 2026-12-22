@@ -65,7 +65,10 @@ export const GAME_ASSETS: Record<string, string[]> = {
   "glint.item": ["misc/enchanted_glint_item", "misc/enchanted_item_glint"],
   "block.grass_top": block("grass_block_top", "grass_top"),
   "block.grass_side": block("grass_block_side", "grass_side"),
-  "block.grass_overlay": block("grass_block_side_overlay", "grass_side_overlay"),
+  "block.grass_overlay": block(
+    "grass_block_side_overlay",
+    "grass_side_overlay",
+  ),
   "block.dirt": block("dirt"),
   "block.stone": block("stone"),
   "block.short_grass": block("short_grass", "grass", "tallgrass"),
@@ -99,9 +102,7 @@ export function assetRequest(): string[] {
   return [...new Set(Object.values(GAME_ASSETS).flat())].map(texturePath);
 }
 
-export function pickAssetFiles<T>(
-  files: Record<string, T>,
-): Map<AssetKey, T> {
+export function pickAssetFiles<T>(files: Record<string, T>): Map<AssetKey, T> {
   const found = new Map<AssetKey, T>();
   for (const [key, names] of Object.entries(GAME_ASSETS)) {
     const name = names.find((candidate) => files[texturePath(candidate)]);

@@ -32,6 +32,14 @@ const OPPOSITE_LIMB: Record<LimbName, LimbName> = {
 
 const OPPOSITE_FACE = [1, 0, 2, 3, 4, 5];
 
+const FILL_TOLERANCE = 24;
+const NEIGHBOURS = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+] as const;
+
 const HISTORY_BYTES = 48 * 1024 * 1024;
 const HISTORY_STEPS = 80;
 
@@ -133,46 +141,45 @@ export function flood(
 ): boolean {
   const { image } = surface;
   const rect = faceTexels(surface, hit.limb, hit.face, hit.outer);
-  const texel = (x: number, y: number) => {
-    const at = (y * image.width + x) * 4;
-    const alpha = image.data[at + 3];
+  const wanted = colorAt(image, hit.x, hit.y);
+  const isAlike = (x: number, y: number) => {
+    const found = colorAt(image, x, y);
+    if (!found || !wanted) return found === wanted;
 
-    return alpha === 0
-      ? -1
-      : ((image.data[at] << 16) |
-          (image.data[at + 1] << 8) |
-          image.data[at + 2]) +
-          alpha * 0x1000000;
+    return found.every(
+      (part, channel) => Math.abs(part - wanted[channel]) <= FILL_TOLERANCE,
+    );
   };
-  const wanted = texel(hit.x, hit.y);
-  if (!writeTexel(image, hit.x, hit.y, color)) return false;
-  if (texel(hit.x, hit.y) === wanted) return false;
 
   const queue: [number, number][] = [[hit.x, hit.y]];
-  for (let next = queue.pop(); next; next = queue.pop()) {
-    for (const [dx, dy] of [
-      [1, 0],
-      [-1, 0],
-      [0, 1],
-      [0, -1],
-    ]) {
-      const x = next[0] + dx;
-      const y = next[1] + dy;
+  const reached = new Set([hit.y * image.width + hit.x]);
+  for (let index = 0; index < queue.length; index += 1) {
+    const [fromX, fromY] = queue[index];
+    for (const [dx, dy] of NEIGHBOURS) {
+      const x = fromX + dx;
+      const y = fromY + dy;
+      const key = y * image.width + x;
       if (
         x < rect.x ||
         y < rect.y ||
         x >= rect.x + rect.width ||
         y >= rect.y + rect.height ||
-        texel(x, y) !== wanted
+        reached.has(key) ||
+        !isAlike(x, y)
       ) {
         continue;
       }
-      writeTexel(image, x, y, color);
+      reached.add(key);
       queue.push([x, y]);
     }
   }
 
-  return true;
+  let changed = false;
+  for (const [x, y] of queue) {
+    changed = writeTexel(image, x, y, color) || changed;
+  }
+
+  return changed;
 }
 
 export function colorAt(image: PixelImage, x: number, y: number): Rgb | null {

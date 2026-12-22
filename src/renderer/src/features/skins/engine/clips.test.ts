@@ -146,15 +146,23 @@ describe("animator", () => {
     for (let step = 0; step < 90; step += 1) {
       animator.update(0.016, 0, { yaw: 3, pitch: 0 });
     }
-    expect(headGaze(jointRotation(animator.pose, "head")).yaw).toBeCloseTo(0, 2);
+    expect(headGaze(jointRotation(animator.pose, "head")).yaw).toBeCloseTo(
+      0,
+      2,
+    );
   });
 
   it("limits how far the head turns", () => {
-    expect(limitGaze({ yaw: 1.4, pitch: -2 })).toMatchObject({
-      yaw: 1.1,
-      pitch: -0.7,
+    expect(limitGaze({ yaw: 0.4, pitch: 0.2 })).toMatchObject({
+      yaw: 0.4,
+      pitch: 0.2,
       weight: 1,
     });
+    expect(limitGaze({ yaw: 1.4, pitch: 0 }).yaw).toBeCloseTo(0.9);
+    expect(limitGaze({ yaw: 0, pitch: -2 }).pitch).toBeCloseTo(-0.5);
+
+    const corner = limitGaze({ yaw: 1.4, pitch: 0.8 });
+    expect(Math.hypot(corner.yaw / 0.9, corner.pitch / 0.5)).toBeCloseTo(1);
     expect(limitGaze({ yaw: 3, pitch: 0 }).weight).toBe(0);
   });
 

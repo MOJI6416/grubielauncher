@@ -24,6 +24,7 @@ export interface ActorLook {
   pose?: Pose | null;
   instantPose?: boolean;
   nameTag?: string | null;
+  nameTagWidth?: number;
   gear?: Gear;
 }
 
@@ -48,6 +49,7 @@ export function useActorLook(
     pose = null,
     instantPose = false,
     nameTag = null,
+    nameTagWidth,
     gear = NO_GEAR,
   } = look;
   const reducedMotion = useReducedMotionPreference();
@@ -142,7 +144,7 @@ export function useActorLook(
     }
 
     let cancelled = false;
-    drawNameTag(nameTag)
+    drawNameTag(nameTag, nameTagWidth)
       .then((tag) => {
         if (cancelled || viewer.isDisposed) return;
         actor.setNameTag(tag);
@@ -153,5 +155,5 @@ export function useActorLook(
     return () => {
       cancelled = true;
     };
-  }, [viewer, actor, nameTag]);
+  }, [viewer, actor, nameTag, nameTagWidth]);
 }

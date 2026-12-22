@@ -39,19 +39,19 @@ export function distanceForHalfHeight(halfHeight: number): number {
   return DEPTH_OFFSET + halfHeight / HALF_FOV_TANGENT;
 }
 
+export function turnPerPixel(viewHeight: number): number {
+  return (Math.PI * 2) / Math.max(1, viewHeight);
+}
+
 export function orbit(
   camera: Camera,
   dx: number,
   dy: number,
   viewHeight: number,
 ): void {
-  const perPixel = (Math.PI * 2) / Math.max(1, viewHeight);
+  const perPixel = turnPerPixel(viewHeight);
   camera.yaw -= dx * perPixel;
-  camera.pitch = clamp(
-    camera.pitch + dy * perPixel,
-    -Math.PI / 2,
-    Math.PI / 2,
-  );
+  camera.pitch = clamp(camera.pitch + dy * perPixel, -Math.PI / 2, Math.PI / 2);
 }
 
 export function dollyFactor(wheelDelta: number): number {

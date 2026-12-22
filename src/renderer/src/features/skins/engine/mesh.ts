@@ -85,7 +85,9 @@ export class MeshBuilder {
 
     for (let corner = 0; corner < 4; corner += 1) {
       this.vertex(
-        transform ? transformPoint(transform, 0, corners[corner]) : corners[corner],
+        transform
+          ? transformPoint(transform, 0, corners[corner])
+          : corners[corner],
         texels[corner * 2],
         texels[corner * 2 + 1],
         bounds,
@@ -96,9 +98,23 @@ export class MeshBuilder {
     }
 
     if (flip) {
-      this.indices.push(first, first + 1, first + 2, first, first + 2, first + 3);
+      this.indices.push(
+        first,
+        first + 1,
+        first + 2,
+        first,
+        first + 2,
+        first + 3,
+      );
     } else {
-      this.indices.push(first, first + 2, first + 1, first, first + 3, first + 2);
+      this.indices.push(
+        first,
+        first + 2,
+        first + 1,
+        first,
+        first + 3,
+        first + 2,
+      );
     }
     this.parts[this.parts.length - 1].count += 6;
   }
@@ -173,7 +189,9 @@ export interface BoxOptions {
 }
 
 function mirrorPoint(point: Vec3, shape: BoxShape): Vec3 {
-  return shape.mirror ? [shape.center[0] * 2 - point[0], point[1], point[2]] : point;
+  return shape.mirror
+    ? [shape.center[0] * 2 - point[0], point[1], point[2]]
+    : point;
 }
 
 export function addBox(
@@ -248,7 +266,10 @@ export function buildFlatOuterLayer(
   return builder.build();
 }
 
-export function buildBoxes(shapes: BoxShape[], options: BoxOptions): Mesh | null {
+export function buildBoxes(
+  shapes: BoxShape[],
+  options: BoxOptions,
+): Mesh | null {
   const builder = new MeshBuilder();
   for (const shape of shapes) {
     builder.beginPart(shape.bone, shape.center);

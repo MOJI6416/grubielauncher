@@ -43,12 +43,10 @@ export const loadSkin = remember(async (url: string): Promise<LoadedSkin> => {
   return { skin, model: inferSkinModel(image) };
 });
 
-export const loadCape = remember(
-  async (url: string): Promise<PreparedSkin> => {
-    const image = await decodeImagePixels(url);
-    const cape = image && prepareCape(image);
-    if (!cape) throw new Error("The cape texture could not be read");
+export const loadCape = remember(async (url: string): Promise<PreparedSkin> => {
+  const image = await decodeImagePixels(url);
+  const cape = image && prepareCape(image);
+  if (!cape) throw new Error("The cape texture could not be read");
 
-    return cape;
-  },
-);
+  return cape;
+});

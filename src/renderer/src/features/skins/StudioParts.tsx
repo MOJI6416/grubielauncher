@@ -27,6 +27,7 @@ export interface Person {
 export interface PersonView {
   outer: NonNullable<ActorLook["outerLayer"]>;
   named: boolean;
+  tagWidth?: number;
   isPosing: boolean;
 }
 
@@ -37,7 +38,7 @@ export interface StudioFriend {
 export function usePersonLook(
   person: Person,
   game: GameAssetsState,
-  { outer, named, isPosing }: PersonView,
+  { outer, named, tagWidth, isPosing }: PersonView,
 ): ActorLook {
   const motion = useMotionLook(person.motion);
   const gear = useGear(game.assets, person.outfit);
@@ -48,6 +49,7 @@ export function usePersonLook(
     gear,
     outerLayer: outer,
     nameTag: named && person.name ? person.name : null,
+    nameTagWidth: tagWidth,
     instantPose: isPosing,
   };
 }
@@ -76,7 +78,9 @@ export function StudioGuest({
     [key, onActor],
   );
 
-  return <StageActor viewer={viewer} look={look} x={x} z={z} onActor={report} />;
+  return (
+    <StageActor viewer={viewer} look={look} x={x} z={z} onActor={report} />
+  );
 }
 
 export function StudioSection({

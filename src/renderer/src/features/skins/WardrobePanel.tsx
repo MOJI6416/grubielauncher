@@ -803,7 +803,7 @@ export function WardrobePanel({
       if (!selected || !startBusy("import")) return false;
 
       const folder = api.path.join(paths.launcher, "skins", "painted");
-      const target = api.path.join(folder, `${paintedName(selected.name)}.png`);
+      const target = api.path.join(folder, "painted.png");
       try {
         await api.fs.ensure(folder);
         if (!(await api.fs.writeFile(target, bytes))) {
@@ -822,17 +822,22 @@ export function WardrobePanel({
         const known = new Set(skins.map((skin) => skin.id));
         const added = imported.skins.skins.find((skin) => !known.has(skin.id));
         if (added) {
-          let next = await api.skins.selectSkin(
-            authData.uuid,
-            account.type,
+          const owner = [authData.uuid, account.type] as const;
+          let next = await api.skins.renameSkin(
+            ...owner,
             added.id,
+            paintedName(
+              selected.name,
+              skins.map((skin) => skin.name),
+              t("skin3d.paint.copyName"),
+            ),
           );
-          if (next && added.model !== model) {
-            next = await api.skins.changeModel(
-              authData.uuid,
-              account.type,
-              model,
-            );
+          next = (await api.skins.selectSkin(...owner, added.id)) ?? next;
+          if (added.model !== model) {
+            next = (await api.skins.changeModel(...owner, model)) ?? next;
+          }
+          if (selected.capeId) {
+            next = (await api.skins.setCape(...owner, selected.capeId)) ?? next;
           }
           if (next) setData(next);
         }

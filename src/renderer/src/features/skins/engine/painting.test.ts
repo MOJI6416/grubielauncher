@@ -44,7 +44,13 @@ describe("painting", () => {
     const target = surface();
     paintRect(target.image, 0, 0, 64, 64, [5, 5, 5, 255]);
     expect(dab(target, headFront(2, 2), null, 1)).toBe(false);
-    const hat: TexelHit = { limb: "head", face: FRONT, outer: true, x: 42, y: 10 };
+    const hat: TexelHit = {
+      limb: "head",
+      face: FRONT,
+      outer: true,
+      x: 42,
+      y: 10,
+    };
     expect(dab(target, hat, null, 1)).toBe(true);
     expect(colorAt(target.image, 42, 10)).toBeNull();
   });
@@ -58,6 +64,17 @@ describe("painting", () => {
     expect(colorAt(target.image, 11, 12)).toEqual([90, 0, 0]);
     expect(colorAt(target.image, 12, 12)).toEqual([10, 10, 10]);
     expect(flood(target, headFront(0, 0), [0, 200, 0])).toBe(false);
+  });
+
+  it("fills a noisy area but stops at another color", () => {
+    const target = surface();
+    for (let x = 0; x < 8; x += 1) {
+      const shade = x < 5 ? 40 + (x % 2) * 14 : 120;
+      paintRect(target.image, 8 + x, 8, 1, 8, [shade, shade, shade, 255]);
+    }
+    expect(flood(target, headFront(0, 0), [50, 50, 50])).toBe(true);
+    expect(colorAt(target.image, 12, 15)).toEqual([50, 50, 50]);
+    expect(colorAt(target.image, 13, 15)).toEqual([120, 120, 120]);
   });
 
   it("mirrors a texel to the same place on the other side of the body", () => {

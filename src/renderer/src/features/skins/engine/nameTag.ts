@@ -22,7 +22,10 @@ export function loadMinecraftFont(): Promise<void> {
   return fontLoading;
 }
 
-export async function drawNameTag(text: string): Promise<NameTagImage | null> {
+export async function drawNameTag(
+  text: string,
+  widest = Number.POSITIVE_INFINITY,
+): Promise<NameTagImage | null> {
   await loadMinecraftFont();
 
   const canvas = document.createElement("canvas");
@@ -52,9 +55,12 @@ export async function drawNameTag(text: string): Promise<NameTagImage | null> {
     PADDING_Y + metrics.actualBoundingBoxAscent,
   );
 
+  const width = (canvas.width / canvas.height) * TAG_HEIGHT;
+  const scale = Math.min(1, widest / width);
+
   return {
     image: context.getImageData(0, 0, canvas.width, canvas.height),
-    width: (canvas.width / canvas.height) * TAG_HEIGHT,
-    height: TAG_HEIGHT,
+    width: width * scale,
+    height: TAG_HEIGHT * scale,
   };
 }

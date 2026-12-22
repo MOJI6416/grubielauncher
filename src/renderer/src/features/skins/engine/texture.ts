@@ -6,13 +6,7 @@ import {
   upgradeLegacySkin,
   type PixelImage,
 } from "../skinTexture";
-import {
-  LIMBS,
-  faceRects,
-  limbBox,
-  outerBox,
-  type FaceRect,
-} from "./rig";
+import { LIMBS, faceRects, limbBox, outerBox, type FaceRect } from "./rig";
 
 export interface Texture {
   width: number;
@@ -99,10 +93,7 @@ function resizePixels(
     for (let x = 0; x < width; x += 1) {
       const from =
         (sourceY * image.width + Math.floor((x * image.width) / width)) * 4;
-      out.data.set(
-        image.data.subarray(from, from + 4),
-        (y * width + x) * 4,
-      );
+      out.data.set(image.data.subarray(from, from + 4), (y * width + x) * 4);
     }
   }
 

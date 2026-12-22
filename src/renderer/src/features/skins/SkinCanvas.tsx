@@ -198,8 +198,7 @@ function SkinCanvasView({
     if (!viewer || !canvas) return;
 
     let onScreen = true;
-    const sync = () =>
-      viewer.setPaused(document.hidden || paused || !onScreen);
+    const sync = () => viewer.setPaused(document.hidden || paused || !onScreen);
     const intersection = new IntersectionObserver((entries) => {
       onScreen = entries.some((entry) => entry.isIntersecting);
       sync();
@@ -240,6 +239,11 @@ function SkinCanvasView({
     viewer.invalidate();
   }, [viewer, autoRotate, autoRotateSpeed]);
 
+  const isPair = companion !== null;
+  useEffect(() => {
+    viewer?.setTurntable(isPair);
+  }, [viewer, isPair]);
+
   useEffect(() => {
     if (!viewer) return;
     viewer.interactive = interactive;
@@ -264,7 +268,9 @@ function SkinCanvasView({
     height: viewHeight,
     hasNameTag: Boolean(look.nameTag),
     hasElytra: Boolean(look.capeUrl) && look.backEquipment === "elytra",
-    raisesArm: look.animation === "wave" || look.animation === "dance",
+    raisesArm: look.animation === "wave",
+    dances: look.animation === "dance",
+    gearHalfWidth: look.gear?.halfWidth,
     pose: look.instantPose ? ANY_POSE : poseSize,
     spread,
   };

@@ -73,9 +73,7 @@ function readGrids(
     for (let row = 0; row < rows; row += 1) {
       for (let column = 0; column < columns; column += 1) {
         const alpha =
-          image.data[
-            ((texelY + row) * image.width + texelX + column) * 4 + 3
-          ];
+          image.data[((texelY + row) * image.width + texelX + column) * 4 + 3];
         cells[row * columns + column] =
           alpha === 0 ? EMPTY : alpha < OPAQUE_ALPHA ? TRANSLUCENT : OPAQUE;
       }
@@ -358,8 +356,12 @@ function writeWalls(
             boundary,
             from,
             to,
-            from === 0 && !ownsCorner(startSide) && edges[startSide][line] > EMPTY,
-            to === count && !ownsCorner(endSide) && edges[endSide][line] > EMPTY,
+            from === 0 &&
+              !ownsCorner(startSide) &&
+              edges[startSide][line] > EMPTY,
+            to === count &&
+              !ownsCorner(endSide) &&
+              edges[endSide][line] > EMPTY,
           );
           if (onEdge) writer.underside(side, from, to);
         },

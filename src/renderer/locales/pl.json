@@ -6306,6 +6306,7 @@
       "open": "Pomaluj skin",
       "title": "Malowanie skina",
       "hint": "Maluj wprost na modelu. Aby obrócić, przeciągnij obok.",
+      "copyName": "Skin",
       "redo": "Ponów",
       "tool": "Narzędzie",
       "tools": {

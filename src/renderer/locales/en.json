@@ -6189,6 +6189,7 @@
       "open": "Paint the skin",
       "title": "Paint the skin",
       "hint": "Draw right on the model. Drag beside it to turn it.",
+      "copyName": "Skin",
       "redo": "Redo",
       "tool": "Tool",
       "tools": {

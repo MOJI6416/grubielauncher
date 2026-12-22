@@ -64,13 +64,7 @@ function run(pose: Pose, seconds: number): void {
   turnJoint(pose, "rightArm", -step * 1.5, 0, -armOut);
   moveJoint(pose, "root", step * 0.15, Math.cos(t * 2), 0);
   turnJoint(pose, "root", 0, 0, -step * 0.01);
-  turnJoint(
-    pose,
-    "cape",
-    Math.sin(t * 2) * 0.1 + Math.PI * 0.3,
-    Math.PI,
-    0,
-  );
+  turnJoint(pose, "cape", Math.sin(t * 2) * 0.1 + Math.PI * 0.3, Math.PI, 0);
 }
 
 function fly(pose: Pose, seconds: number): void {
