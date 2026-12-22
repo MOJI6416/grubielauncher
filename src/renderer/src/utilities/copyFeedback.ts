@@ -1,6 +1,7 @@
 import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { copyToClipboard } from "./clipboard";
+import { playSound } from "./sound";
 
 const FLASH_MS = 1300;
 const ANCHOR_GAP_PX = 6;
@@ -16,11 +17,12 @@ export function captureCopyAnchor(): HTMLElement | null {
 }
 
 export function flashCopied(anchor: HTMLElement | null): void {
+  playSound("copy");
   const label = i18n.t("common.copied");
   const rect = anchor?.isConnected ? anchor.getBoundingClientRect() : null;
 
   if (!rect || rect.width === 0 || rect.height === 0) {
-    toast.success(label);
+    toast.success(label, { sound: null });
     return;
   }
 

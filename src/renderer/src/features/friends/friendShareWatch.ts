@@ -5,7 +5,7 @@ import { ActiveFriendShare } from "@/types/Share";
 import { navigate } from "@renderer/navigation/navigate";
 import { accountAtom, localFriendsAtom } from "@renderer/stores/atoms";
 import { refreshActiveFriendShares } from "@renderer/utilities/friendShares";
-import { playSound } from "@renderer/utilities/sounds";
+import { playSound } from "@renderer/utilities/sound";
 import { joinFriendWorld } from "@renderer/features/launch/joinFriendWorld";
 import { mutedFriendIds } from "./muteFriend";
 import { pickNewShares } from "./shareSessions";
@@ -38,8 +38,9 @@ export async function checkFriendShares(): Promise<void> {
     const versionCode = share.versionShareCode;
     const message = i18n.t("friends.worldOpened");
 
-    if (document.hasFocus()) playSound("notify");
+    playSound("invite");
     toast.info(message, {
+      sound: null,
       subject: share.hostNickname,
       action: versionCode
         ? {

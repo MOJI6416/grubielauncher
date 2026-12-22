@@ -1091,6 +1091,7 @@ export interface IElectronAPI {
     gameTextures: (
       names: string[],
     ) => Promise<{ version: string; files: Record<string, Uint8Array> } | null>;
+    gameSounds: (names: string[]) => Promise<Record<string, Uint8Array>>;
     getPaths: () => Promise<{
       launcher: string;
       minecraft: string;
@@ -2549,6 +2550,7 @@ export const api: IElectronAPI = {
       return filePath;
     },
     gameTextures: (names: string[]) => invoke("other:gameTextures", names),
+    gameSounds: (names: string[]) => invoke("other:gameSounds", names),
     getPaths: () => invoke("other:getPaths"),
     getPath: (pathKey: string) => invoke("other:getPath", pathKey),
     notify: (

@@ -107,6 +107,21 @@ describe("accent choice over a theme accent", () => {
   });
 });
 
+describe("sound settings", () => {
+  it("keeps known values and repairs unknown ones", () => {
+    const kept = normalizeSettings({ soundSet: "grubie", soundVoice: false });
+    expect(kept.soundSet).toBe("grubie");
+    expect(kept.soundVoice).toBe(false);
+
+    const repaired = normalizeSettings({
+      soundSet: "loud",
+      soundMessages: "yes",
+    } as never);
+    expect(repaired.soundSet).toBe("minecraft");
+    expect(repaired.soundMessages).toBe(true);
+  });
+});
+
 describe("normalizeSoundVolume", () => {
   it("snaps to 5% steps inside 0–100", () => {
     expect(normalizeSoundVolume(42)).toBe(40);

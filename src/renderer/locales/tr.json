@@ -1738,7 +1738,18 @@
     "packAnalyticsDescription": "Mod paketi yazarı yalnızca takma adsız toplamları görür: oyuncu sayısı, süre ve çökmeler",
     "aiLogAnalysis": "Çökme günlüklerini sormadan yapay zekâ analizine gönder",
     "aiLogAnalysisDescription": "Göndermeden önce günlükten yollar, adlar ve giriş bilgileri çıkarılır",
-    "sounds": "Bildirim sesleri",
+    "sounds": "Sesler",
+    "sound": {
+      "set": "Ses seti",
+      "gameMissing": "Oyun kurulunca gelir, o zamana kadar Grubie sesleri çalar",
+      "listen": "Dinle: {{name}}",
+      "groups": {
+        "interface": "Düğmeler ve menüler",
+        "events": "Başlatma ve kurulum",
+        "messages": "Mesajlar ve istekler",
+        "voice": "Ses ve aramalar"
+      }
+    },
     "hideServerInRpc": "Sunucuyu Discord’da gizle",
     "discordGroup": "Discord",
     "discordActivity": "Etkinliği Discord’da göster",
@@ -2084,8 +2095,8 @@
         "keywords": "zoom ölçek boyut yazı tipi metin büyük küçük daha veya düğmeler"
       },
       "sounds": {
-        "title": "Bildirim sesleri",
-        "keywords": "ses sound bildirim sessiz ses düzeyi kurulum bitti çökme arkadaş davetleri"
+        "title": "Sesler",
+        "keywords": "ses sound bildirim sessiz ses düzeyi kurulum bitti çökme arkadaş davetleri tıklama düğme minecraft set arama"
       },
       "logFontSize": {
         "title": "Günlüklerde metin boyutu",

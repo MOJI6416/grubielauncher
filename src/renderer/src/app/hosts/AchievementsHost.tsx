@@ -19,7 +19,7 @@ import {
   isAccountSessionRefreshError,
 } from "@renderer/utilities/accountSession";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
-import { playAchievementSound } from "@renderer/utilities/sounds";
+import { playSound } from "@renderer/utilities/sound";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 
 const api = window.api;
@@ -140,7 +140,7 @@ export function AchievementsHost() {
           })
           .catch(ignoreFailure);
       }
-      playAchievementSound();
+      playSound("achievement");
     },
     [tRef],
   );

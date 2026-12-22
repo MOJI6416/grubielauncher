@@ -5,7 +5,7 @@ import { toast } from "@renderer/utilities/toast";
 import { friendSocketAtom, versionsAtom } from "@renderer/stores/atoms";
 import { navigate } from "@renderer/navigation/navigate";
 import { instanceKey } from "@renderer/features/instances/selectors";
-import { playSound } from "@renderer/utilities/sounds";
+import { playSound } from "@renderer/utilities/sound";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 
 export interface ModpackInfectedNotice {
@@ -64,8 +64,9 @@ export function ModpackInfectedHost() {
               version.version.shareCode === notice.modpackId),
         );
       const name = notice.name || instance?.version.name || "";
-      playSound("error");
+      playSound("alert");
       toast.error(tRef.current("modpackScan.unlisted"), {
+        sound: null,
         id: `modpack-infected-${notice.modpackId}`,
         subject: name || undefined,
         description: tRef.current("modpackScan.unlistedHint", {

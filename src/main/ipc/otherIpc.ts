@@ -24,6 +24,7 @@ import { BIG_MODE_FLAG, type LauncherRuntime } from '@/types/LauncherRuntime'
 import { getPortableRoot } from '../utilities/portable'
 import { getLauncherPaths } from '../utilities/other'
 import { archiveWorldStatsSafely } from '../utilities/worlds'
+import { GAME_SOUND_NAME, GameSounds, readGameSounds } from '../utilities/gameSounds'
 import { GAME_TEXTURE_ENTRY, GameTextures, readGameTextures } from '../utilities/gameTextures'
 import { getConnectivityPlan, runConnectivityTests } from '../utilities/connectivityTest'
 import { ConnectivityCheckPlanEntry, ConnectivityCheckResult } from '@/types/Connectivity'
@@ -115,7 +116,7 @@ function sanitizeNotificationOptions(
     title: toShortText(options?.title),
     subtitle: toShortText(options?.subtitle),
     body: toShortText(options?.body),
-    silent: options?.silent === true
+    silent: options?.silent !== false
   }
 }
 
@@ -379,6 +380,13 @@ export function registerOtherIpc() {
     null,
     [check.arrayOf(check.pattern(GAME_TEXTURE_ENTRY, 160), 400)],
     async (_, names) => await readGameTextures(names)
+  )
+
+  handleSafe<GameSounds, [string[]]>(
+    'other:gameSounds',
+    {},
+    [check.arrayOf(check.pattern(GAME_SOUND_NAME, 120), 200)],
+    async (_, names) => await readGameSounds(names)
   )
 
   handleSafe<void, [string]>('shell:openPath', undefined, async (_, p: string) => {

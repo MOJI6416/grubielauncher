@@ -100,6 +100,10 @@ export const START_SCREENS: StartScreen[] = [
 ];
 export const DEFAULT_SOUND_VOLUME = 40;
 
+export type SoundSet = "minecraft" | "grubie";
+
+export const SOUND_SETS: SoundSet[] = ["minecraft", "grubie"];
+
 export type InterfaceLayout = {
   hidden: string[];
   navOrder: string[];
@@ -229,6 +233,11 @@ export type TSettings = {
   gamepad: boolean;
   bigModeOnStart: boolean;
   soundVolume: number;
+  soundSet: SoundSet;
+  soundInterface: boolean;
+  soundEvents: boolean;
+  soundMessages: boolean;
+  soundVoice: boolean;
   gameWindow: GameWindowMode;
   restoreAfterGame: boolean;
   startScreen: StartScreen;
@@ -313,6 +322,11 @@ export const DEFAULT_SETTINGS: TSettings = {
   gamepad: true,
   bigModeOnStart: false,
   soundVolume: DEFAULT_SOUND_VOLUME,
+  soundSet: "minecraft",
+  soundInterface: true,
+  soundEvents: true,
+  soundMessages: true,
+  soundVoice: true,
   gameWindow: "minimize",
   restoreAfterGame: true,
   startScreen: "home",
@@ -399,6 +413,17 @@ export function normalizeSettings(
       DEFAULT_SETTINGS.bigModeOnStart,
     ),
     soundVolume: normalizeSoundVolume(value?.soundVolume),
+    soundSet: oneOf(value?.soundSet, SOUND_SETS, DEFAULT_SETTINGS.soundSet),
+    soundInterface: booleanOr(
+      value?.soundInterface,
+      DEFAULT_SETTINGS.soundInterface,
+    ),
+    soundEvents: booleanOr(value?.soundEvents, DEFAULT_SETTINGS.soundEvents),
+    soundMessages: booleanOr(
+      value?.soundMessages,
+      DEFAULT_SETTINGS.soundMessages,
+    ),
+    soundVoice: booleanOr(value?.soundVoice, DEFAULT_SETTINGS.soundVoice),
     gameWindow: oneOf(
       value?.gameWindow,
       GAME_WINDOW_MODES,
