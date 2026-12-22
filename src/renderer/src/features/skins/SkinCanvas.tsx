@@ -148,20 +148,22 @@ function SkinCanvasView({
     const wrapper = wrapperRef.current;
     if (!wrapper) return;
 
-    const observer = new ResizeObserver((entries) => {
-      const box = entries[0]?.contentRect;
-      if (!box) return;
-
-      const nextWidth = Math.max(1, Math.floor(box.width));
-      const nextHeight = Math.max(1, Math.floor(box.height));
+    const measure = (boxWidth: number, boxHeight: number) => {
+      const nextWidth = Math.max(1, Math.floor(boxWidth));
+      const nextHeight = Math.max(1, Math.floor(boxHeight));
 
       setMeasured((prev) =>
         prev && prev.width === nextWidth && prev.height === nextHeight
           ? prev
           : { width: nextWidth, height: nextHeight },
       );
+    };
+    const observer = new ResizeObserver((entries) => {
+      const box = entries[0]?.contentRect;
+      if (box) measure(box.width, box.height);
     });
 
+    measure(wrapper.clientWidth, wrapper.clientHeight);
     observer.observe(wrapper);
     return () => observer.disconnect();
   }, [fillContainer]);

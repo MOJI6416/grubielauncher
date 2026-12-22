@@ -93,6 +93,7 @@ export class SkinViewer implements StageView {
   private pointer: { x: number; y: number } | null = null;
   private watchingPointer = false;
   private backdrop: Backdrop = EMPTY_BACKDROP;
+  private drawnCallbacks: (() => void)[] = [];
 
   constructor({ canvas, interactive = true, onUnavailable }: ViewerOptions) {
     const context = canvas.getContext("2d");
@@ -174,6 +175,11 @@ export class SkinViewer implements StageView {
 
   refresh(): void {
     this.dirty = true;
+  }
+
+  whenDrawn(callback: () => void): void {
+    this.drawnCallbacks.push(callback);
+    this.invalidate();
   }
 
   fail(): void {
@@ -460,11 +466,17 @@ export class SkinViewer implements StageView {
     );
     for (const actor of this.actors) actor.markDrawn();
     this.dirty = false;
+
+    if (this.drawnCallbacks.length === 0) return;
+    const callbacks = this.drawnCallbacks;
+    this.drawnCallbacks = [];
+    for (const callback of callbacks) callback();
   }
 
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.drawnCallbacks = [];
     this.setFollowPointer(false);
     this.controls.dispose();
     leaveStage(this);

@@ -74,8 +74,9 @@ export function useActorLook(
       .then((loaded) => {
         if (cancelled || viewer.isDisposed) return;
         actor.setSkin(loaded.skin, model === "auto" ? loaded.model : model);
-        viewer.invalidate();
-        onSkinShownRef.current?.();
+        viewer.whenDrawn(() => {
+          if (!cancelled) onSkinShownRef.current?.();
+        });
       })
       .catch(() => {
         if (cancelled || viewer.isDisposed) return;
