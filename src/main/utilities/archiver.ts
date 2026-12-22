@@ -1,4 +1,3 @@
-import archiver from "archiver";
 import fs from "fs-extra";
 import { close, open, read } from "fs";
 import path from "path";
@@ -14,6 +13,7 @@ import type {
 import { inflateRawSync } from "zlib";
 import { getSafeExtractPath } from "./archivePaths";
 import { detachHardLink } from "./contentStore";
+import { writeZipArchive } from "./zipWriter";
 
 export { getSafeExtractPath };
 
@@ -665,82 +665,17 @@ export async function createZipArchive(
   entryPrefix = "",
   signal?: AbortSignal,
 ): Promise<void> {
-  signal?.throwIfAborted();
-  await fs.ensureDir(path.dirname(outputPath));
-  const output = fs.createWriteStream(outputPath);
-  const archive = archiver("zip", { zlib: { level: compressionLevel } });
-
-  return new Promise((resolve, reject) => {
-    let settled = false;
-    const onAbort = () => safeReject(signal?.reason);
-
-    const safeResolve = () => {
-      if (settled) return;
-      settled = true;
-      signal?.removeEventListener("abort", onAbort);
-      resolve();
-    };
-
-    const safeReject = (err: unknown) => {
-      if (settled) return;
-      settled = true;
-      signal?.removeEventListener("abort", onAbort);
-      archive.abort();
-      if (output.closed) {
-        reject(err);
-        return;
-      }
-      output.once("close", () => reject(err));
-      output.destroy();
-    };
-
-    signal?.addEventListener("abort", onAbort, { once: true });
-    if (signal?.aborted) onAbort();
-    output.on("close", safeResolve);
-    output.on("error", safeReject);
-
-    archive.on("error", safeReject);
-    archive.on("warning", (err: any) => {
-      if (err?.code === "ENOENT") return;
-      safeReject(err);
-    });
-
-    if (onProgress) {
-      archive.on("progress", (progress) =>
-        onProgress(progress.fs.processedBytes),
-      );
-    }
-
-    archive.pipe(output);
-    (async () => {
-      for (const file of files) {
-        if (settled) return;
-        if (await fs.pathExists(file)) {
-          const entryName = getArchiveEntryName(file, basePath);
-          if (shouldSkipEntry?.(entryName)) continue;
-
-          const stats = await fs.lstat(file);
-
-          if (stats.isDirectory()) {
-            archive.directory(file, `${entryPrefix}${entryName}`, (data) =>
-              shouldSkipEntry?.(
-                path.posix.join(entryName, data.name.replace(/\\/g, "/")),
-              )
-                ? false
-                : data,
-            );
-          } else {
-            archive.file(file, { name: `${entryPrefix}${entryName}` });
-          }
-        }
-      }
-
-      for (const extra of extraEntries ?? []) {
-        archive.append(extra.data, { name: extra.name });
-      }
-
-      await archive.finalize();
-    })().catch(safeReject);
+  await writeZipArchive(outputPath, {
+    files: files.map((file) => ({
+      path: file,
+      name: getArchiveEntryName(file, basePath),
+    })),
+    data: extraEntries,
+    level: compressionLevel,
+    prefix: entryPrefix,
+    shouldSkip: shouldSkipEntry,
+    onProgress,
+    signal,
   });
 }
 

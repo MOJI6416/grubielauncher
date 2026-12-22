@@ -1,3 +1,4 @@
+import { promises as fsp } from "fs";
 import fs from "fs-extra";
 import os from "os";
 import path from "path";
@@ -356,14 +357,14 @@ describe("createZipArchive when archiving fails", () => {
     await fs.remove(root);
   });
 
-  it("closes the half-written archive before it rejects", async () => {
-    const original = fs.createWriteStream.bind(fs);
-    const outputs: fs.WriteStream[] = [];
-    vi.spyOn(fs, "createWriteStream").mockImplementation(((...args: Parameters<typeof original>) => {
-      const stream = original(...args);
-      outputs.push(stream);
-      return stream;
-    }) as typeof fs.createWriteStream);
+  it("closes and removes the half-written archive before it rejects", async () => {
+    const open = fsp.open.bind(fsp);
+    const handles: fsp.FileHandle[] = [];
+    vi.spyOn(fsp, "open").mockImplementation(async (file, flags, mode) => {
+      const handle = await open(file, flags, mode);
+      handles.push(handle);
+      return handle;
+    });
 
     const zipPath = path.join(root, "backup.zip");
     let calls = 0;
@@ -380,10 +381,8 @@ describe("createZipArchive when archiving fails", () => {
     );
 
     await expect(failing).rejects.toThrow("unreadable world file");
-    expect(outputs).toHaveLength(1);
-    expect(outputs[0].closed).toBe(true);
-
-    await fs.remove(zipPath);
-    expect(await fs.pathExists(zipPath)).toBe(false);
+    expect(handles).toHaveLength(2);
+    expect(handles.every((handle) => handle.fd === -1)).toBe(true);
+    expect(await fs.readdir(root)).toEqual(["world"]);
   });
 });
