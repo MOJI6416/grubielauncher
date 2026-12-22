@@ -1,7 +1,14 @@
 import { Suspense, useEffect, useState } from "react";
+import { useAtomValue } from "jotai";
 import { cn } from "@/lib/utils";
 import { Version } from "@renderer/classes/Version";
 import { useInstanceScreenshots } from "@renderer/features/instances/useInstanceScreenshots";
+import { Grubie } from "@renderer/features/grubie/Grubie";
+import {
+  installPausedAtom,
+  installProgressAtom,
+} from "@renderer/features/install/installUi";
+import { clampPercent } from "@renderer/features/install/progressModel";
 import { useOwnSkin } from "@renderer/features/skins/useOwnSkin";
 import { lazyWithPreload } from "@renderer/utilities/lazyPreload";
 import { resolveLocalImage } from "@renderer/utilities/localMedia";
@@ -9,6 +16,7 @@ import { usePageVisible } from "@renderer/utilities/usePageVisible";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { Hint } from "@renderer/components/Hint";
 import { LocalErrorBoundary } from "@renderer/components/LocalErrorBoundary";
+import { launchProgressAtom } from "./launchProgress";
 
 const LazySkinCanvas = lazyWithPreload(
   () => import("@renderer/features/skins/SkinCanvas"),
@@ -51,6 +59,25 @@ function useRunnerReady(skinUrl?: string, capeUrl?: string): boolean {
   }, [skinUrl, capeUrl]);
 
   return ready;
+}
+
+function GrubieHelper({ alone }: { alone: boolean }) {
+  const launch = useAtomValue(launchProgressAtom);
+  const install = useAtomValue(installProgressAtom);
+  const isPaused = useAtomValue(installPausedAtom);
+  const progress = install ? clampPercent(install.progressPercent) / 100 : 0;
+  const mood = launch ? "walk" : isPaused ? "sit" : "carry";
+
+  return (
+    <div
+      className={cn(
+        "absolute bottom-7 flex animate-in justify-center duration-500 fade-in",
+        alone ? "inset-x-0" : "left-6",
+      )}
+    >
+      <Grubie size={alone ? 2 : 1} mood={mood} progress={progress} />
+    </div>
+  );
 }
 
 export function LaunchCompanion({
@@ -116,6 +143,8 @@ export function LaunchCompanion({
           </LocalErrorBoundary>
         </div>
       )}
+
+      <GrubieHelper alone={!skin?.skin} />
 
       {caption && (
         <Hint content={caption} variant="text" truncatedOnly>

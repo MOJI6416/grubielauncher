@@ -706,6 +706,7 @@
       "nature": "Natureza e comida"
     },
     "stickerPacks": {
+      "grubie": "Grubie",
       "noto": "Emojis animados"
     },
     "stickerCredit": "Noto Emoji Animation © Google",
@@ -2076,6 +2077,7 @@
         "graphite": "Grafite"
       },
       "seasonalDecor": "Decoração de feriados",
+      "mascot": "Mascote Grubie",
       "gamepad": "Controle por gamepad",
       "gamepadDescription": "O analógico ou o direcional movem o foco, A pressiona, B volta e ☰ joga a instância",
       "bigMode": "Modo grande",
@@ -2275,6 +2277,10 @@
       "seasonalDecor": {
         "title": "Decoração de feriados",
         "keywords": "halloween feriado temporada evento tema decoração abóbora morcegos ano novo natal janela launcher ano-novo"
+      },
+      "mascot": {
+        "title": "Mascote Grubie",
+        "keywords": "grubie mascote golem personagem animação telas vazias"
       },
       "sidebarCollapsed": {
         "title": "Barra lateral recolhida",

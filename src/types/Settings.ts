@@ -223,6 +223,7 @@ export type TSettings = {
   themeId: string;
   accentOverride: string;
   seasonalDecor: boolean;
+  mascot: boolean;
   closeToTray: boolean | null;
   uiScale: number;
   logFontSize: number;
@@ -312,6 +313,7 @@ export const DEFAULT_SETTINGS: TSettings = {
   themeId: DEFAULT_THEME_ID,
   accentOverride: "",
   seasonalDecor: true,
+  mascot: true,
   closeToTray: null,
   uiScale: DEFAULT_UI_SCALE,
   logFontSize: DEFAULT_LOG_FONT_SIZE,
@@ -394,6 +396,10 @@ export function normalizeSettings(
       typeof value?.seasonalDecor === "boolean"
         ? value.seasonalDecor
         : DEFAULT_SETTINGS.seasonalDecor,
+    mascot:
+      typeof value?.mascot === "boolean"
+        ? value.mascot
+        : DEFAULT_SETTINGS.mascot,
     closeToTray:
       typeof value?.closeToTray === "boolean"
         ? value.closeToTray

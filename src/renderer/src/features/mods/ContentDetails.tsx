@@ -37,7 +37,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Progress } from "@/components/ui/progress";
@@ -73,6 +72,7 @@ import {
   type ContentAction,
   type ContentActionSections,
 } from "./contentActions";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const VERSION_ROW_HEIGHT = 52;
 const TAB_CLASS =
@@ -605,9 +605,7 @@ export function ContentDetails({
       {!isLoading && error ? (
         <Empty className="flex-1 gap-3 px-6">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <CircleAlert className="text-destructive" />
-            </EmptyMedia>
+            <GrubieMedia icon={CircleAlert} mood="sign" />
             <EmptyTitle>{t("modManager.notFoundMod")}</EmptyTitle>
             <EmptyDescription>{t("modManager.notFoundModHint")}</EmptyDescription>
           </EmptyHeader>

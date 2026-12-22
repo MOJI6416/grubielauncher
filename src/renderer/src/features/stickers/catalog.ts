@@ -1,8 +1,11 @@
+import type { ClipName } from "@renderer/features/grubie/engine/clips";
+
 export interface StickerItem {
   pack: string;
   id: string;
   emoji: string;
   rest: number;
+  clip?: ClipName;
 }
 
 export interface StickerPack {
@@ -21,6 +24,29 @@ const NOTO_IDS = [
   "1f494", "1f525", "2728", "1f389", "1f4af", "1f440", "1f680", "1f3c6",
   "26a1", "1f48e", "1f308", "1f4a5", "1f37f",
 ];
+
+const GRUBIE: Record<string, { emoji: string; clip: ClipName }> = {
+  hello: { emoji: "👋", clip: "wave" },
+  love: { emoji: "💜", clip: "love" },
+  hooray: { emoji: "🙌", clip: "cheer" },
+  trophy: { emoji: "🏆", clip: "trophy" },
+  dance: { emoji: "🕺", clip: "dance" },
+  gift: { emoji: "🎁", clip: "gift" },
+  idea: { emoji: "💡", clip: "idea" },
+  think: { emoji: "🤔", clip: "think" },
+  shrug: { emoji: "🤷", clip: "shrug" },
+  no: { emoji: "🙅", clip: "refuse" },
+  sleep: { emoji: "😴", clip: "sleep" },
+  yawn: { emoji: "🥱", clip: "yawn" },
+  broken: { emoji: "💔", clip: "broken" },
+  build: { emoji: "🔨", clip: "build" },
+  play: { emoji: "🎮", clip: "play" },
+  photo: { emoji: "📸", clip: "photo" },
+  read: { emoji: "📖", clip: "read" },
+  cold: { emoji: "🥶", clip: "cold" },
+  call: { emoji: "📞", clip: "call" },
+  juggle: { emoji: "🤹", clip: "juggle" },
+};
 
 const DEFAULT_REST = 0.5;
 const NOTO_REST: Record<string, number> = {
@@ -44,6 +70,15 @@ function emojiOf(id: string): string {
 }
 
 export const STICKER_PACKS: StickerPack[] = [
+  {
+    id: "grubie",
+    items: Object.entries(GRUBIE).map(([id, sticker]) => ({
+      pack: "grubie",
+      id,
+      rest: 0,
+      ...sticker,
+    })),
+  },
   {
     id: "noto",
     items: NOTO_IDS.map((id) => ({

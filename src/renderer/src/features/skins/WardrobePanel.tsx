@@ -49,7 +49,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
@@ -102,6 +101,7 @@ import { accountAuthServer } from "@renderer/features/accounts/identity";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { countFeature } from "@renderer/features/usage/usage";
 import { SearchField } from "@renderer/components/SearchField";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 const ELYBY_SKINS_URL = "https://ely.by/skins";
@@ -934,9 +934,10 @@ export function WardrobePanel({
         {list.length === 0 ? (
           <Empty className="surface-lit min-h-0 rounded-xl bg-surface-2">
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <Shirt />
-              </EmptyMedia>
+              <GrubieMedia
+                icon={Shirt}
+                mood={skins.length === 0 ? "paint" : "search"}
+              />
               <EmptyTitle>
                 {skins.length === 0
                   ? t("manageSkins.emptyTitle")

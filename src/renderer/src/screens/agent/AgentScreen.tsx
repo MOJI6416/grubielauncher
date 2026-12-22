@@ -17,7 +17,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
@@ -74,6 +73,7 @@ import {
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { countFeature } from "@renderer/features/usage/usage";
 import { AgentBodySkeleton } from "./AgentSkeleton";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 
@@ -283,9 +283,7 @@ export function AgentScreen({
           {header}
           <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <CircleAlert />
-              </EmptyMedia>
+              <GrubieMedia icon={CircleAlert} mood="broken" />
               <EmptyTitle>{t("agent.providers.loadFailed")}</EmptyTitle>
               <EmptyDescription>
                 {t("agent.providers.loadFailedHint")}

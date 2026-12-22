@@ -705,6 +705,7 @@
       "nature": "Doğa ve yiyecek"
     },
     "stickerPacks": {
+      "grubie": "Grubie",
       "noto": "Hareketli emoji"
     },
     "stickerCredit": "Noto Emoji Animation © Google",
@@ -2052,6 +2053,7 @@
         "graphite": "Grafit"
       },
       "seasonalDecor": "Bayram süslemeleri",
+      "mascot": "Maskot Grubie",
       "gamepad": "Oyun kumandasıyla kontrol",
       "gamepadDescription": "Çubuk veya yön tuşları odağı taşır, A basar, B geri döner, ☰ kurulumu başlatır",
       "bigMode": "Büyük mod",
@@ -2251,6 +2253,10 @@
       "seasonalDecor": {
         "title": "Bayram süslemeleri",
         "keywords": "cadılar bayramı halloween bayram sezon etkinlik tema süsleme balkabağı yarasa yılbaşı noel yılbaşında başlatıcı penceresi"
+      },
+      "mascot": {
+        "title": "Maskot Grubie",
+        "keywords": "grubie maskot golem karakter animasyon boş ekranlar"
       },
       "sidebarCollapsed": {
         "title": "Daraltılmış kenar çubuğu",

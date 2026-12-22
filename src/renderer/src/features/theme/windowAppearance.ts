@@ -19,7 +19,12 @@ async function readJson<T>(path: string): Promise<T | null> {
   return await api.fs.readJSON<T>(path, "utf-8");
 }
 
-export async function applyWindowAppearance(): Promise<string | null> {
+export interface WindowAppearance {
+  lang: string;
+  mascot: boolean;
+}
+
+export async function applyWindowAppearance(): Promise<WindowAppearance | null> {
   try {
     const { launcher } = await api.other.getPaths();
     if (!launcher) return null;
@@ -28,10 +33,8 @@ export async function applyWindowAppearance(): Promise<string | null> {
       await api.path.join(launcher, "settings.json"),
     );
     const systemLocale = await api.other.getLocale();
-    const { lang, accent, themeId, highContrast, accentOverride } = normalizeSettings(
-      raw,
-      matchLanguage(systemLocale) ?? i18n.language,
-    );
+    const { lang, mascot, accent, themeId, highContrast, accentOverride } =
+      normalizeSettings(raw, matchLanguage(systemLocale) ?? i18n.language);
 
     const userThemes = BUILT_IN_THEMES.some((theme) => theme.id === themeId)
       ? []
@@ -46,7 +49,7 @@ export async function applyWindowAppearance(): Promise<string | null> {
       accent,
       highContrast,
     );
-    return lang;
+    return { lang, mascot };
   } catch {
     return null;
   }

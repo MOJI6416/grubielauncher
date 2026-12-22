@@ -9,9 +9,11 @@ import { Hint } from "@renderer/components/Hint";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { abortAgentRun, agentChatAtom, MAX_STEPS } from "@renderer/agent/store";
 import { cn } from "@/lib/utils";
+import { Grubie } from "@renderer/features/grubie/Grubie";
 import { hasOpenOverlay } from "./overlayLayer";
 import { agentBuiltinStatusAtom, isBuiltinLocked } from "./builtinStatus";
 import { activeToolLabel } from "./timelineGroups";
+import { describeTool } from "./toolCatalog";
 import { AgentModelPicker } from "./AgentModelPicker";
 
 function BuiltinQuota({ status }: { status: AgentBuiltinStatus | null }) {
@@ -100,22 +102,35 @@ export function AgentComposer({
       })
     : t("agent.working");
 
+  const lastItem = chat.timeline[chat.timeline.length - 1];
+  const isAnswering = lastItem?.kind === "assistant" && lastItem.streaming;
+  const mood = activeTool
+    ? describeTool(activeTool.name).risk === "read"
+      ? "search"
+      : "build"
+    : isAnswering
+      ? "talk"
+      : "think";
+
   return (
     <div className="shrink-0 border-t border-border px-4 py-2.5">
       {running && (
-        <div className="mb-2 flex items-center gap-2 rounded-lg bg-surface-3 px-2.5 py-1.5">
-          <Loader2 className="size-3.5 shrink-0 animate-spin text-info" />
-          <Hint content={status} variant="text" truncatedOnly>
-            <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
-              {status}
+        <div className="mb-2 flex items-end gap-3">
+          <Grubie size={1} mood={mood} className="ml-1" />
+          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg bg-surface-3 px-2.5 py-1.5">
+            <Loader2 className="size-3.5 shrink-0 animate-spin text-info" />
+            <Hint content={status} variant="text" truncatedOnly>
+              <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
+                {status}
+              </span>
+            </Hint>
+            <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
+              {chat.steps}/{MAX_STEPS}
             </span>
-          </Hint>
-          <span className="shrink-0 text-xs whitespace-nowrap tabular-nums text-faint">
-            {chat.steps}/{MAX_STEPS}
-          </span>
-          <span className="shrink-0 text-xs whitespace-nowrap text-faint">
-            {t("agent.stopHint")}
-          </span>
+            <span className="shrink-0 text-xs whitespace-nowrap text-faint">
+              {t("agent.stopHint")}
+            </span>
+          </div>
         </div>
       )}
 

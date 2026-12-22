@@ -63,10 +63,12 @@ export function CrashFixes({
   versionName,
   ruleId,
   culprits,
+  onFixed,
 }: {
   versionName: string | null | undefined;
   ruleId: string | null;
   culprits: string[];
+  onFixed?: (fixed: boolean) => void;
 }) {
   const { t } = useTranslation();
   const redact = useRedact();
@@ -248,6 +250,7 @@ export function CrashFixes({
     }
 
     setState(key, { phase: "done", undo: result.undo });
+    onFixed?.(true);
   };
 
   const undo = async (fix: CrashFix, state: FixState) => {
@@ -271,6 +274,7 @@ export function CrashFixes({
     }
 
     setState(key, { phase: "undone" });
+    onFixed?.(false);
   };
 
   return (

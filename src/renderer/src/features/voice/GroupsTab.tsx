@@ -34,7 +34,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
@@ -87,6 +86,7 @@ import { joinGroupVoice, VoiceJoinButton } from "./VoiceRooms";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { countFeature } from "@renderer/features/usage/usage";
 import { SearchField } from "@renderer/components/SearchField";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 const SEARCH_THRESHOLD = 5;
@@ -589,16 +589,14 @@ export function GroupsTab({
       {entries.length === 0 ? (
         <Empty className="min-h-0 px-4">
           <EmptyHeader>
-            <EmptyMedia
-              variant="icon"
-              className={cn(accessToken && hasLoadFailed && "text-warning")}
-            >
-              {accessToken && hasLoadFailed ? (
-                <TriangleAlert />
-              ) : (
-                <MessageSquare />
-              )}
-            </EmptyMedia>
+            <GrubieMedia
+              icon={
+                accessToken && hasLoadFailed
+                  ? TriangleAlert
+                  : MessageSquare
+              }
+              mood={accessToken && hasLoadFailed ? "broken" : "call"}
+            />
             <EmptyTitle>
               {!accessToken
                 ? t("friends.sessionLost")
@@ -678,9 +676,7 @@ export function GroupsTab({
           {visible.length === 0 ? (
             <Empty className="min-h-0 gap-3 px-4">
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <SearchX />
-                </EmptyMedia>
+                <GrubieMedia icon={SearchX} mood="search" />
                 <EmptyTitle>{t("groups.nothingFound")}</EmptyTitle>
                 <EmptyDescription className="text-xs leading-5">
                   {t("groups.nothingFoundHint")}

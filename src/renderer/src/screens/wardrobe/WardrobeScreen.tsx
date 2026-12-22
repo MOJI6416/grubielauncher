@@ -7,7 +7,6 @@ import {
   EmptyContent,
   EmptyTitle,
   EmptyHeader,
-  EmptyMedia,
 } from "@/components/ui/empty";
 import { LITTLESKIN_CLOSET_URL } from "@/shared/config";
 import { ManageSkins } from "@renderer/components/ManageSkins";
@@ -18,6 +17,7 @@ import { navigate } from "@renderer/navigation/navigate";
 import type { WardrobeView } from "@renderer/navigation/routes";
 import { countFeature } from "@renderer/features/usage/usage";
 import { accountAuthServer } from "@renderer/features/accounts/identity";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 
@@ -44,9 +44,7 @@ export function WardrobeScreen({ view }: { view?: WardrobeView }) {
         <PageHeader title={t("shell.nav.wardrobe")} />
         <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2 px-8">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <CloudOff />
-            </EmptyMedia>
+            <GrubieMedia icon={CloudOff} mood="offline" />
             <EmptyTitle>
               {isExternal
                 ? t("app.internetUnavailable")

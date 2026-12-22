@@ -16,7 +16,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
@@ -36,6 +35,7 @@ import {
   type MeasuredSession,
   type SetupChange,
 } from "./resourceStats";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const NOTICEABLE_MB = 64;
 const CHART_SLOTS = 24;
@@ -173,9 +173,7 @@ export function InstanceResourcesView({
     return (
       <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
         <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <Gauge />
-          </EmptyMedia>
+          <GrubieMedia icon={Gauge} mood="think" />
           <EmptyTitle>{t("versionStatistics.resources.empty")}</EmptyTitle>
           <EmptyDescription>
             {t("versionStatistics.resources.emptyHint")}

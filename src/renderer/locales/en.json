@@ -705,6 +705,7 @@
       "nature": "Nature and food"
     },
     "stickerPacks": {
+      "grubie": "Grubie",
       "noto": "Animated emoji"
     },
     "stickerCredit": "Noto Emoji Animation © Google",
@@ -2052,6 +2053,7 @@
         "graphite": "Graphite"
       },
       "seasonalDecor": "Holiday decorations",
+      "mascot": "Grubie the mascot",
       "gamepad": "Gamepad control",
       "gamepadDescription": "Stick or D-pad moves the focus, A presses, B goes back, ☰ plays the instance",
       "bigMode": "Big mode",
@@ -2251,6 +2253,10 @@
       "seasonalDecor": {
         "title": "Holiday decorations",
         "keywords": "halloween holiday season event theme decorations pumpkin bats new year christmas launcher window"
+      },
+      "mascot": {
+        "title": "Grubie the mascot",
+        "keywords": "grubie mascot golem character animation empty screens"
       },
       "sidebarCollapsed": {
         "title": "Collapsed sidebar",

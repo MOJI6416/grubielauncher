@@ -9,7 +9,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { authDataAtom } from "@renderer/stores/atoms";
@@ -26,6 +25,7 @@ import {
 } from "@renderer/features/profile/loadProfileUser";
 import { lazyWithPreload } from "@renderer/utilities/lazyPreload";
 import { PageHeader } from "@renderer/components/layout/PageHeader";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const loadAccountInfo = () =>
   import("@renderer/components/Account/AccountInfo");
@@ -106,9 +106,7 @@ export function ProfileScreen({
         <ProfileHeader isOwn={isOwn} />
         <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <UserRound />
-            </EmptyMedia>
+            <GrubieMedia icon={UserRound} mood="sign" />
             <EmptyTitle>
               {unavailable
                 ? t("accountInfo.unavailable")

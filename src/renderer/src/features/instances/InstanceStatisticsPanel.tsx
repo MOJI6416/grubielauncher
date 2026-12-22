@@ -62,6 +62,7 @@ import {
 import { formatDuration } from "@renderer/utilities/duration";
 import { PackAnalyticsView } from "@renderer/features/packAuthor/PackAnalyticsView";
 import { countFeature } from "@renderer/features/usage/usage";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 
@@ -231,9 +232,10 @@ export function InstanceStatisticsPanel({
         {authorCode && viewSwitch}
         <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              {loadFailed ? <TriangleAlert /> : <Activity />}
-            </EmptyMedia>
+            <GrubieMedia
+              icon={loadFailed ? TriangleAlert : Activity}
+              mood={loadFailed ? "broken" : "play"}
+            />
             <EmptyTitle>
               {t(
                 loadFailed

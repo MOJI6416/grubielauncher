@@ -10,6 +10,7 @@ export const SYNCED_SETTING_KEYS = [
   "ambientTint",
   "backgroundGrain",
   "seasonalDecor",
+  "mascot",
   "sounds",
   "soundVolume",
   "soundSet",

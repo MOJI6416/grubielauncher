@@ -15,7 +15,6 @@ import {
   Empty,
   EmptyContent,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
@@ -60,6 +59,7 @@ import { transferCandidates } from "./progressTransfer";
 import { TransferProgressDialog } from "./TransferProgressDialog";
 import { AchievementCardsSkeleton } from "./ProfileSkeleton";
 import { SearchField } from "@renderer/components/SearchField";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 
@@ -351,9 +351,11 @@ export function ProfileAchievements({
         ) : visible.length === 0 ? (
           <Empty className="surface-lit h-40 flex-none rounded-xl bg-surface-2">
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                {isFiltered ? <SearchX /> : <Trophy />}
-              </EmptyMedia>
+              <GrubieMedia
+                icon={isFiltered ? SearchX : Trophy}
+                mood={isFiltered ? "search" : "trophy"}
+                size={1}
+              />
               <EmptyTitle>{t("achievements.empty")}</EmptyTitle>
             </EmptyHeader>
             {isFiltered && (

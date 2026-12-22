@@ -17,7 +17,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { segmentKeyTarget } from "@renderer/components/SegmentedControl";
@@ -66,6 +65,7 @@ import {
   ModpackVersionsSkeleton,
 } from "./ModpackSkeleton";
 import { RollbackFiles } from "./RollbackFiles";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 
@@ -384,9 +384,7 @@ function LinkedModpackPanel(props: ModpackPanelProps) {
           {state.failed && !selectedVersion ? (
             <Empty className="h-full gap-2 p-0">
               <EmptyHeader className="gap-1">
-                <EmptyMedia variant="icon" className="mb-1">
-                  <WifiOff />
-                </EmptyMedia>
+                <GrubieMedia icon={WifiOff} mood="offline" size={1} />
                 <EmptyTitle className="text-xs">
                   {t("modpack.loadFailed", { site })}
                 </EmptyTitle>

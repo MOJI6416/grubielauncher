@@ -36,6 +36,7 @@ export type SettingsEntryId =
   | "ambientTint"
   | "backgroundGrain"
   | "seasonalDecor"
+  | "mascot"
   | "sidebarCollapsed"
   | "layoutPresets"
   | "layoutCustomize"
@@ -186,6 +187,7 @@ export const SETTINGS_ENTRIES: SettingsEntryDef[] = [
   { id: "ambientTint", section: "appearance", keys: ["ambientTint"] },
   { id: "backgroundGrain", section: "appearance", keys: ["backgroundGrain"] },
   { id: "seasonalDecor", section: "appearance", keys: ["seasonalDecor"] },
+  { id: "mascot", section: "appearance", keys: ["mascot"] },
   {
     id: "sounds",
     section: "appearance",
