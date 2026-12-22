@@ -1,6 +1,11 @@
 import { execFile } from "child_process";
 import fs from "fs-extra";
-import netstat from "node-netstat";
+
+const COMMAND_OPTIONS = {
+  maxBuffer: 8 * 1024 * 1024,
+  timeout: 15000,
+  windowsHide: true,
+};
 
 export interface TcpConnection {
   state: string;
@@ -9,74 +14,112 @@ export interface TcpConnection {
   pid: number | null;
 }
 
-function parsePort(raw: string): number {
-  const port = Number(raw.slice(raw.lastIndexOf(":") + 1));
+function readCommand(command: string, args: string[]): Promise<string> {
+  return new Promise((resolve, reject) => {
+    execFile(command, args, COMMAND_OPTIONS, (error, stdout) => {
+      if (error) reject(error);
+      else resolve(stdout);
+    });
+  });
+}
+
+function parsePort(raw: string, separator = ":"): number {
+  const port = Number(raw.slice(raw.lastIndexOf(separator) + 1));
   return Number.isInteger(port) && port > 0 && port <= 65535 ? port : 0;
 }
 
-function listViaSs(): Promise<TcpConnection[]> {
-  return new Promise((resolve, reject) => {
-    execFile(
-      "ss",
-      ["-tnap"],
-      { maxBuffer: 8 * 1024 * 1024 },
-      (error, stdout) => {
-        if (error) {
-          reject(error);
-          return;
-        }
-
-        const connections: TcpConnection[] = [];
-
-        for (const line of stdout.split("\n")) {
-          const parts = line.trim().split(/\s+/);
-          if (parts.length < 5) continue;
-
-          const state = parts[0].toUpperCase();
-          if (state === "STATE") continue;
-
-          const localPort = parsePort(parts[3]);
-          if (!localPort) continue;
-
-          const pidMatch = line.match(/pid=(\d+)/);
-
-          connections.push({
-            state: state === "ESTAB" ? "ESTABLISHED" : state,
-            localPort,
-            remotePort: parsePort(parts[4]),
-            pid: pidMatch ? Number(pidMatch[1]) : null,
-          });
-        }
-
-        resolve(connections);
-      },
-    );
-  });
+function parsePid(raw: string | undefined): number | null {
+  const pid = Number(raw);
+  return Number.isInteger(pid) && pid > 0 ? pid : null;
 }
 
-function listViaNetstat(): Promise<TcpConnection[]> {
-  return new Promise((resolve, reject) => {
-    const connections: TcpConnection[] = [];
+function parseSs(output: string): TcpConnection[] {
+  const connections: TcpConnection[] = [];
 
-    netstat(
-      {
-        done: (error) => {
-          if (error) reject(new Error(error));
-          else resolve(connections);
-        },
-      },
-      (item: any) => {
-        if (!String(item?.protocol || "").startsWith("tcp")) return;
+  for (const line of output.split("\n")) {
+    const parts = line.trim().split(/\s+/);
+    if (parts.length < 5) continue;
 
-        connections.push({
-          state: String(item?.state || "").toUpperCase(),
-          localPort: Number(item?.local?.port) || 0,
-          remotePort: Number(item?.remote?.port) || 0,
-          pid: typeof item?.pid === "number" && item.pid > 0 ? item.pid : null,
-        });
-      },
-    );
-  });
+    const state = parts[0].toUpperCase();
+    if (state === "STATE") continue;
+
+    const localPort = parsePort(parts[3]);
+    if (!localPort) continue;
+
+    connections.push({
+      state: state === "ESTAB" ? "ESTABLISHED" : state,
+      localPort,
+      remotePort: parsePort(parts[4]),
+      pid: parsePid(line.match(/pid=(\d+)/)?.[1]),
+    });
+  }
+
+  return connections;
+}
+
+export function parseWindowsNetstat(output: string): TcpConnection[] {
+  const connections: TcpConnection[] = [];
+
+  for (const line of output.split("\n")) {
+    const [protocol, local, remote, ...details] = line.trim().split(/\s+/);
+    if (protocol !== "TCP" || details.length === 0) continue;
+
+    const localPort = parsePort(local);
+    if (!localPort) continue;
+
+    connections.push({
+      state: details.slice(0, -1).join(" ").toUpperCase(),
+      localPort,
+      remotePort: parsePort(remote),
+      pid: parsePid(details.at(-1)),
+    });
+  }
+
+  return connections;
+}
+
+type MacPidReader = (details: string[]) => number | null;
+
+function macPidReader(header: string[]): MacPidReader {
+  const names = header.slice(header.indexOf("(state)") + 1);
+
+  if (names.includes("process:pid")) {
+    return (details) =>
+      parsePid(
+        details.join(" ").match(/:(\d+) [0-9a-f]{5} [0-9a-f]{8}\b/)?.[1],
+      );
+  }
+
+  const pidIndex = names.indexOf("pid");
+  return (details) => (pidIndex < 0 ? null : parsePid(details[pidIndex]));
+}
+
+export function parseMacNetstat(output: string): TcpConnection[] {
+  const connections: TcpConnection[] = [];
+  let readPid: MacPidReader = () => null;
+
+  for (const line of output.split("\n")) {
+    const parts = line.trim().split(/\s+/);
+    if (parts[0] === "Proto") {
+      readPid = macPidReader(parts);
+      continue;
+    }
+
+    const [protocol, , , local, remote, state, ...details] = parts;
+    if (!/^tcp(4|6|46)?$/.test(protocol) || !state) continue;
+
+    const localPort = parsePort(local, ".");
+    if (!localPort) continue;
+
+    connections.push({
+      state: state.toUpperCase(),
+      localPort,
+      remotePort: parsePort(remote, "."),
+      pid: readPid(details),
+    });
+  }
+
+  return connections;
 }
 
 const PROC_NET_TCP_STATES: Record<string, string> = {
@@ -133,16 +176,24 @@ async function listViaProcNet(): Promise<TcpConnection[]> {
     connections.push(...parseProcNetTcp(content));
   }
 
-  if (!readAny) throw new Error("No way to list TCP connections on this system");
+  if (!readAny)
+    throw new Error("No way to list TCP connections on this system");
 
   return connections;
 }
 
 export async function listTcpConnections(): Promise<TcpConnection[]> {
-  if (process.platform !== "linux") return await listViaNetstat();
+  if (process.platform === "win32") {
+    return parseWindowsNetstat(
+      await readCommand("netstat.exe", ["-a", "-n", "-o"]),
+    );
+  }
+  if (process.platform === "darwin") {
+    return parseMacNetstat(await readCommand("netstat", ["-v", "-n"]));
+  }
 
   try {
-    return await listViaSs();
+    return parseSs(await readCommand("ss", ["-tnap"]));
   } catch {
     return await listViaProcNet();
   }
