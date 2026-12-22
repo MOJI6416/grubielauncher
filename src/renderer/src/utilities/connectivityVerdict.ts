@@ -35,7 +35,7 @@ export function getDownloadVerdict(
       officialOk,
       mirrorOk,
       downloadsOk: officialOk,
-      messageKey: officialOk ? "ok" : "officialDown",
+      messageKey: officialOk ? "ok" : mirrorOk ? "officialDown" : "fail",
     };
   }
 
@@ -44,7 +44,7 @@ export function getDownloadVerdict(
       officialOk,
       mirrorOk,
       downloadsOk: mirrorOk,
-      messageKey: mirrorOk ? "okMirror" : "mirrorDown",
+      messageKey: mirrorOk ? "okMirror" : officialOk ? "mirrorDown" : "fail",
     };
   }
 

@@ -1,17 +1,21 @@
 import { describe, expect, it } from "vitest";
+import { NEW_GROUP_ID } from "@renderer/utilities/drag";
 import { InstanceLike } from "./selectors";
 import {
   EMPTY_LIBRARY_FILTERS,
+  LOOSE_GROUP_ID,
   LibraryFilters,
   availableFacets,
   buildLibraryEntries,
   countFilters,
   filterLibrary,
   firstScreenCount,
+  groupIdOf,
   listFilters,
   matchesQuery,
   mergeManualOrder,
   moveFocus,
+  resolveLibraryDrop,
   sectionLibraryEntries,
   selectLibrary,
   sortLibrary,
@@ -466,5 +470,75 @@ describe("firstScreenCount", () => {
     expect(firstScreenCount("list", 1280, 720)).toBe(13);
     expect(firstScreenCount("compact", 1280, 720)).toBe(18);
     expect(firstScreenCount("grid", 1280, 720)).toBe(30);
+  });
+});
+
+describe("groupIdOf", () => {
+  it("names the group that holds the instance", () => {
+    const groups = [
+      { id: "pvp", name: "PvP", keys: ["a", "b"] },
+      { id: "rpg", name: "RPG", keys: ["c"] },
+    ];
+
+    expect(groupIdOf(groups, "c")).toBe("rpg");
+    expect(groupIdOf(groups, "z")).toBe(LOOSE_GROUP_ID);
+  });
+});
+
+describe("resolveLibraryDrop", () => {
+  const context = {
+    dragged: "b",
+    home: "pvp",
+    sectionKeys: ["a", "b", "c"],
+    canReorder: true,
+  };
+
+  it("refuses the group the instance already belongs to", () => {
+    expect(
+      resolveLibraryDrop({ group: "pvp" }, { ...context, canReorder: false }),
+    ).toBeNull();
+    expect(resolveLibraryDrop({}, context)).toBeNull();
+  });
+
+  it("offers another group, the loose section and a new group", () => {
+    expect(resolveLibraryDrop({ group: "rpg" }, context)).toEqual({
+      group: "rpg",
+    });
+    expect(resolveLibraryDrop({ group: LOOSE_GROUP_ID }, context)).toEqual({
+      group: LOOSE_GROUP_ID,
+    });
+    expect(
+      resolveLibraryDrop(
+        { group: NEW_GROUP_ID, item: "a", edge: "top" },
+        context,
+      ),
+    ).toEqual({ group: NEW_GROUP_ID });
+  });
+
+  it("ignores the place between cards unless the order is manual", () => {
+    expect(
+      resolveLibraryDrop(
+        { group: "rpg", item: "x", edge: "top" },
+        { ...context, canReorder: false },
+      ),
+    ).toEqual({ group: "rpg" });
+  });
+
+  it("keeps the place in the group when moving into another one", () => {
+    expect(
+      resolveLibraryDrop({ group: "rpg", item: "x", edge: "bottom" }, context),
+    ).toEqual({ group: "rpg", item: "x", edge: "bottom" });
+  });
+
+  it("reorders inside the own group and skips places that change nothing", () => {
+    expect(
+      resolveLibraryDrop({ group: "pvp", item: "c", edge: "bottom" }, context),
+    ).toEqual({ item: "c", edge: "bottom" });
+    expect(
+      resolveLibraryDrop({ group: "pvp", item: "c", edge: "top" }, context),
+    ).toBeNull();
+    expect(
+      resolveLibraryDrop({ group: "pvp", item: "b", edge: "top" }, context),
+    ).toBeNull();
   });
 });

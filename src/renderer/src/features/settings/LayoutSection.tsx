@@ -108,10 +108,10 @@ function clearPrefix(
 function NavOrderList({ layout }: { layout: InterfaceLayout }) {
   const { t } = useTranslation();
   const order = orderedNav(layout);
-  const dragProps = useNavDrag();
+  const { zone, itemProps } = useNavDrag();
 
   return (
-    <div className="mt-2.5 flex flex-col gap-1">
+    <div className="mt-2.5 flex flex-col gap-1" {...zone}>
       {order.map((slot, index) => {
         const fixed = isNavFixed(slot);
         const id = slotId.nav(slot);
@@ -121,7 +121,7 @@ function NavOrderList({ layout }: { layout: InterfaceLayout }) {
         return (
           <SlotItem
             key={slot}
-            {...dragProps(slot)}
+            {...itemProps(slot, label)}
             className="pl-1"
             label={label}
             hidden={hidden}

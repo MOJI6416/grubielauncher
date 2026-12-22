@@ -10,7 +10,11 @@ import {
 } from "@/components/ui/dialog";
 import { Hint } from "@renderer/components/Hint";
 import { Input } from "@/components/ui/input";
-import { createGroup, renameGroup } from "@/shared/instancesFile";
+import {
+  assignToGroup,
+  createGroup,
+  renameGroup,
+} from "@/shared/instancesFile";
 import { updateInstancesFile } from "./instancesStore";
 import { nextGroupId } from "./selectors";
 
@@ -18,9 +22,11 @@ const GROUP_FORM_ID = "instance-group-form";
 
 export function GroupDialog({
   group,
+  memberKey,
   onClose,
 }: {
   group?: { id: string; name: string } | null;
+  memberKey?: string;
   onClose: () => void;
 }) {
   const [draft, setDraft] = useState(group?.name ?? "");
@@ -30,15 +36,13 @@ export function GroupDialog({
     const name = draft.trim();
     if (!name) return;
 
-    updateInstancesFile((file) =>
-      group
-        ? renameGroup(file, group.id, name)
-        : createGroup(
-            file,
-            nextGroupId(file.groups.map((item) => item.id)),
-            name,
-          ),
-    );
+    updateInstancesFile((file) => {
+      if (group) return renameGroup(file, group.id, name);
+
+      const id = nextGroupId(file.groups.map((item) => item.id));
+      const next = createGroup(file, id, name);
+      return memberKey ? assignToGroup(next, memberKey, id) : next;
+    });
     onClose();
   };
 
@@ -72,7 +76,7 @@ export function GroupDialog({
             placeholder={t("versions.groups.placeholder")}
             onChange={(event) => setDraft(event.target.value)}
           />
-          {!group && (
+          {!group && !memberKey && (
             <p className="text-xs text-muted-foreground">
               {t("versions.groups.hint")}
             </p>

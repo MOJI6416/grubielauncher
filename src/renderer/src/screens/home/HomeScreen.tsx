@@ -69,7 +69,7 @@ export function HomeScreen({
     key: string;
     name: string;
   } | null>(null);
-  const [isGroupDialogOpen, setGroupDialogOpen] = useState(false);
+  const [newGroup, setNewGroup] = useState<{ memberKey?: string } | null>(null);
 
   useInstanceStatsSync(versions);
 
@@ -127,7 +127,7 @@ export function HomeScreen({
       <InstanceLibrary
         runGame={runGame}
         onManageTags={manageTags}
-        onCreateGroup={() => setGroupDialogOpen(true)}
+        onCreateGroup={(memberKey) => setNewGroup({ memberKey })}
       />
 
       {tagsEditor && (
@@ -138,8 +138,11 @@ export function HomeScreen({
         />
       )}
 
-      {isGroupDialogOpen && (
-        <GroupDialog onClose={() => setGroupDialogOpen(false)} />
+      {newGroup && (
+        <GroupDialog
+          memberKey={newGroup.memberKey}
+          onClose={() => setNewGroup(null)}
+        />
       )}
     </div>
   );

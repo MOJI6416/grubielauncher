@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ChevronRight,
@@ -33,7 +32,6 @@ export interface GroupHeaderActions {
   onSetEnabled: (entries: ContentEntry[], enabled: boolean) => void;
   onRename: (groupId: string, name: string) => void;
   onDelete: (groupId: string, name: string) => void;
-  onDrop: (groupId: string) => void;
 }
 
 export function GroupHeader({
@@ -65,38 +63,15 @@ export function GroupHeader({
   const isUngrouped = groupId === UNGROUPED_ID;
   const title = isUngrouped ? t("modGroups.ungrouped") : name;
   const toggleLabel = t(allDisabled ? "modGroups.enableAll" : "modGroups.disableAll");
-  const [isOver, setIsOver] = useState(false);
 
   return (
     <ContextMenu>
     <ContextMenuTrigger asChild disabled={isUngrouped}>
     <div
-      data-drop-target={canDrop || undefined}
-      data-drop-over={(canDrop && isOver) || undefined}
-      onDragOver={
-        canDrop
-          ? (event) => {
-              event.preventDefault();
-              event.dataTransfer.dropEffect = "move";
-              setIsOver(true);
-            }
-          : undefined
-      }
-      onDragLeave={(event) => {
-        if (event.currentTarget.contains(event.relatedTarget as Node)) return;
-        setIsOver(false);
-      }}
-      onDrop={
-        canDrop
-          ? (event) => {
-              event.preventDefault();
-              event.stopPropagation();
-              setIsOver(false);
-              actions.onDrop(groupId);
-            }
-          : undefined
-      }
-      className="flex h-9 min-w-0 items-center gap-1 rounded-lg px-1 transition-colors data-[drop-over]:bg-row-selected data-[drop-over]:ring-2 data-[drop-over]:ring-primary data-[drop-target]:bg-float-hover"
+      className={cn(
+        "flex h-9 min-w-0 items-center gap-1 rounded-lg px-1 transition-colors",
+        canDrop && "drop-ready bg-float-hover",
+      )}
     >
       <button
         type="button"

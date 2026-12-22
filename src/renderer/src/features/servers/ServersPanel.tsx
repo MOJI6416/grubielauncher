@@ -44,6 +44,10 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
+import { landingIndex, startDrag } from "@renderer/utilities/drag";
+import { useDragAutoScroll } from "@renderer/utilities/useDragAutoScroll";
+import { useDragEnd } from "@renderer/utilities/useDragEnd";
+import { useDropSpot } from "@renderer/utilities/useDropSpot";
 import {
   internetAtom,
   isDownloadedVersionAtom,
@@ -121,7 +125,7 @@ export function ServersPanel({
   const [sort, setSort] = useState<ServerSort>("manual");
   const [selected, setSelected] = useState(0);
   const [mode, setMode] = useState<"details" | "create" | "edit">("details");
-  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [drag, setDrag] = useState<{ index: number } | null>(null);
   const [isImporting, setIsImporting] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [view, setView] = useState<ServersView>("mine");
@@ -304,6 +308,28 @@ export function ServersPanel({
     },
     [canReorder, servers.length, setServers],
   );
+
+  useDragEnd(drag !== null, () => setDrag(null));
+  useDragAutoScroll(drag !== null, () =>
+    listRef.current?.closest<HTMLElement>('[data-slot="scroll-area-viewport"]'),
+  );
+  const { spot: dropSpot, zone: dropZone } = useDropSpot({
+    drag,
+    axis: "y",
+    accept: ({ item, edge }) =>
+      drag &&
+      item !== undefined &&
+      edge &&
+      landingIndex(drag.index, Number(item), edge) !== drag.index
+        ? { item, edge }
+        : null,
+    onDrop: ({ item, edge }) => {
+      setDrag(null);
+      if (drag && edge) {
+        move(drag.index, landingIndex(drag.index, Number(item), edge));
+      }
+    },
+  });
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
@@ -529,6 +555,7 @@ export function ServersPanel({
                 aria-label={t("servers.title")}
                 onKeyDown={handleKeyDown}
                 className="flex flex-col gap-0.5 rounded-xl p-1.5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                {...dropZone}
               >
                 <RemovalList sourceKeys={serverKeySet}>
                   {visible.map((server) => {
@@ -557,18 +584,16 @@ export function ServersPanel({
                               role="option"
                               aria-selected={index === selected}
                               draggable={canReorder}
-                              onDragStart={() => setDragIndex(index)}
-                              onDragEnd={() => setDragIndex(null)}
-                              onDragOver={(event) => {
-                                if (dragIndex === null || dragIndex === index)
-                                  return;
-                                event.preventDefault();
-                              }}
-                              onDrop={(event) => {
-                                event.preventDefault();
-                                if (dragIndex === null) return;
-                                move(dragIndex, index);
-                                setDragIndex(null);
+                              data-drop-item={index}
+                              data-drop-edge={
+                                dropSpot?.item === String(index)
+                                  ? dropSpot.edge
+                                  : undefined
+                              }
+                              data-dragged={drag?.index === index || undefined}
+                              onDragStart={(event) => {
+                                startDrag(event, redact.text(server.name));
+                                setDrag({ index });
                               }}
                               onClick={() => {
                                 setSelected(index);
@@ -580,7 +605,6 @@ export function ServersPanel({
                                 index === selected
                                   ? "bg-row-selected"
                                   : "hover:bg-row-hover",
-                                dragIndex === index && "opacity-40",
                               )}
                             >
                               <ServerFavicon

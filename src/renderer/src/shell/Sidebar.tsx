@@ -93,6 +93,7 @@ import { SlotToggle } from "@renderer/features/layout/SlotToggle";
 import {
   ReorderHandle,
   useNavDrag,
+  type NavDragProps,
 } from "@renderer/features/layout/ReorderHandle";
 
 const NAV_CLASS =
@@ -122,7 +123,7 @@ function NavRow({
   config: NavConfig;
   index: number;
   count: number;
-  dragProps: ReturnType<typeof useNavDrag>;
+  dragProps: (slot: NavSlot, label: string) => NavDragProps;
 }) {
   const { t } = useTranslation();
   const collapsed = useSidebarCollapsed();
@@ -155,12 +156,8 @@ function NavRow({
   if (editing) {
     return (
       <div
-        className={cn(
-          NAV_CLASS,
-          "gap-2 pr-1 pl-0.5 data-[drop-target]:bg-row-selected",
-          hidden && "opacity-45",
-        )}
-        {...dragProps(slot)}
+        className={cn(NAV_CLASS, "gap-2 pr-1 pl-0.5", hidden && "opacity-45")}
+        {...dragProps(slot, label)}
       >
         <ReorderHandle slot={slot} label={label} index={index} count={count} />
         <span className="relative shrink-0 text-muted-foreground">{icon}</span>
@@ -278,7 +275,7 @@ export function Sidebar({
   const isNowVisible = !isSlotHidden(layout, slotId.section("now"));
   const isDockVisible = !isSlotHidden(layout, slotId.section("dock"));
   const navSlots = editing ? orderedNav(layout) : visibleNav(layout);
-  const navDragProps = useNavDrag();
+  const navDrag = useNavDrag();
 
   const connectivity = useMemo(
     () => ({ isInternetOnline, isBackendOnline }),
@@ -459,6 +456,7 @@ export function Sidebar({
           <div
             ref={navIndicator.containerRef}
             className="relative flex shrink-0 flex-col gap-0.5"
+            {...navDrag.zone}
           >
             <SlidingIndicator
               indicator={navIndicator}
@@ -472,7 +470,7 @@ export function Sidebar({
                 config={navConfigs[slot]}
                 index={index}
                 count={navSlots.length}
-                dragProps={navDragProps}
+                dragProps={navDrag.itemProps}
               />
             ))}
           </div>

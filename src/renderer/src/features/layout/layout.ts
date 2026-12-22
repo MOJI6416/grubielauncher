@@ -1,3 +1,4 @@
+import { placeNextTo, type DropEdge } from "@renderer/utilities/drag";
 import {
   DEFAULT_INTERFACE_LAYOUT,
   type InterfaceLayout,
@@ -123,12 +124,11 @@ export function moveNav(
 export function placeNav(
   layout: InterfaceLayout,
   slot: NavSlot,
-  before: NavSlot | null,
+  target: NavSlot,
+  edge: DropEdge,
 ): InterfaceLayout {
-  const order = orderedNav(layout).filter((item) => item !== slot);
-  const index = before ? order.indexOf(before) : order.length;
-  order.splice(index === -1 ? order.length : index, 0, slot);
-  return withNavOrder(layout, order);
+  const order = placeNextTo(orderedNav(layout), slot, target, edge);
+  return order ? withNavOrder(layout, order) : layout;
 }
 
 export function resolveDefaultTab(

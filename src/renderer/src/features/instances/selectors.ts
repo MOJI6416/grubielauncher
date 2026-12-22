@@ -27,23 +27,6 @@ export function activityTime(instance: InstanceLike): number {
   );
 }
 
-export function reorderKeys(
-  keys: string[],
-  fromKey: string,
-  toKey: string,
-): string[] | null {
-  const from = keys.indexOf(fromKey);
-  const to = keys.indexOf(toKey);
-
-  if (from === -1 || to === -1 || from === to) return null;
-
-  const next = [...keys];
-  next.splice(from, 1);
-  next.splice(to, 0, fromKey);
-
-  return next;
-}
-
 export function availableLoaders(instances: InstanceLike[]): string[] {
   return Array.from(
     new Set(instances.map((instance) => instance.version.loader.name)),

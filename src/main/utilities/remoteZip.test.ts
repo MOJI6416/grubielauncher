@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { rawZip } from "./testRawZip";
 import { TestZip } from "./testZip";
 import {
   readRemoteZipEntry,
@@ -63,6 +64,68 @@ describe("readRemoteZipIndex", () => {
 
     expect(entries).toHaveLength(1201);
     expect(readers.requests.length).toBe(2);
+  });
+});
+
+describe("unusual remote archives", () => {
+  it("finds a ZIP64 directory with a long comment behind it", async () => {
+    const entries = Array.from({ length: 1500 }, (_, index) => ({
+      name: `overrides/a-very-long-folder-name/${index}.json`,
+      data: String(index),
+      isZip64: true,
+    }));
+    const readers = rangeReaders(
+      rawZip(entries, {
+        zip64: { hidesPlainEnd: true },
+        comment: "x".repeat(65_535),
+      }),
+    );
+
+    const index = await readRemoteZipIndex(readers);
+
+    expect(index).toHaveLength(1500);
+    expect(readers.requests).toHaveLength(3);
+    expect(String(await readRemoteZipEntry(readers.readRange, index[7]))).toBe(
+      "7",
+    );
+  });
+
+  it("reads entries of an archive with data before it", async () => {
+    const readers = rangeReaders(
+      rawZip([{ name: "manifest.json", data: "{}" }], {
+        prefix: Buffer.alloc(100_000, 1),
+      }),
+    );
+
+    const [entry] = await readRemoteZipIndex(readers);
+
+    expect(String(await readRemoteZipEntry(readers.readRange, entry))).toBe("{}");
+  });
+
+  it("does not download an oversized directory", async () => {
+    const readers = rangeReaders(
+      rawZip([{ name: "a" }], {
+        prefix: Buffer.alloc(17 * 1024 * 1024),
+        end: { offset: 0 },
+      }),
+    );
+
+    await expect(readRemoteZipIndex(readers)).rejects.toThrow(
+      "Zip directory is too large",
+    );
+    expect(readers.requests).toHaveLength(1);
+  });
+
+  it("refuses an oversized entry without a request", async () => {
+    const readers = rangeReaders(
+      rawZip([{ name: "manifest.json", data: "{}", size: 9 * 1024 * 1024 }]),
+    );
+    const [entry] = await readRemoteZipIndex(readers);
+
+    await expect(readRemoteZipEntry(readers.readRange, entry)).rejects.toThrow(
+      "ZIP_ENTRY_TOO_LARGE",
+    );
+    expect(readers.requests).toHaveLength(1);
   });
 });
 

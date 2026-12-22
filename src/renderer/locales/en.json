@@ -265,6 +265,7 @@
       "oauthUnavailable": "Sign-in on the LittleSkin site is unavailable — use your password."
     },
     "yggdrasil": "authlib-injector server",
+    "dropServer": "Release the server link to sign in with it",
     "yggdrasilForm": {
       "title": "Sign in with an authlib-injector server",
       "hint": "Enter the skin server's site address or drag its authlib-injector button here.",
@@ -959,7 +960,8 @@
     "emptyInstalledHint": "Add mods from the catalog or from disk",
     "browseCatalog": "Browse the catalog",
     "notFoundHint": "Try a shorter query or drop the filters.",
-    "selectLocalsHint": "Drop .jar or .zip files here",
+    "dropFiles": "Release the .jar or .zip files",
+    "dropLink": "Release the link to open the project",
     "categories": {
       "adventure": "Adventure",
       "cursed": "Cursed",
@@ -1110,7 +1112,6 @@
     "undoFailed": "Couldn't undo the change",
     "applyCancelled": "Installation cancelled",
     "applyBlockedSkipped": "Mod not installed",
-    "dropReadOnly": "This instance can't be changed — the files were not added",
     "runningLocked": "You can change mods once the game closes",
     "categoriesExplain": "Categories come from Modrinth and CurseForge",
     "openWorlds": "Open Worlds",
@@ -1728,7 +1729,20 @@
         "fail": "Neither the official nor the backup server responds — set DNS to 1.1.1.1 or use a VPN."
       },
       "heading": "Connection check",
-      "switchTo": "Switch to “{{source}}”"
+      "switchTo": "Switch to “{{source}}”",
+      "computer": "Your computer",
+      "latency": "{{value}} ms",
+      "average": "{{value}} on average",
+      "waiting": "Waiting for: {{names}}",
+      "outcome": {
+        "ok": "Everything is online",
+        "partial": "Not responding: {{names}}",
+        "offline": "No connection"
+      },
+      "advice": {
+        "partial": "To reach the rest, set DNS to 1.1.1.1 or use a VPN.",
+        "offline": "Check the cable or Wi-Fi, then the antivirus and firewall."
+      }
     },
     "crashTelemetry": "Crash diagnoses",
     "crashTelemetryDescription": "On a failure, sends the error code and line — no nickname, no logs",
@@ -3766,6 +3780,8 @@
       "cape_file_missing": "The cape file was not found on disk",
       "skin_file_too_large": "The skin file is too large",
       "cape_file_too_large": "The cape file is too large",
+      "skin_image_unsupported": "The skin must be a 64×64 or 64×32 PNG file",
+      "cape_image_unsupported": "The cape must be a 64×32 PNG file",
       "skin_url_rejected": "This skin link is not supported",
       "cape_url_rejected": "This cape link is not supported",
       "community_publish_no_token": "Sign in to publish to the catalog",
@@ -3851,7 +3867,7 @@
     "catalogLoadError": "Could not load the catalog",
     "catalogLoadErrorHint": "The Grubie server didn't respond: try again in a minute.",
     "catalogLoadErrorAuth": "Sign in again to see the skins you published.",
-    "removeFromGalleryConfirm": "\"{{name}}\" returns to the gallery only after a new publication and moderation.",
+    "removeFromGalleryConfirm": "\"{{name}}\" will appear in the gallery only after a new publication and moderation.",
     "removeFromGalleryError": "Couldn't remove from the gallery",
     "removedFromGallery": "Removed from the gallery",
     "deleteCapeConfirm": "The cape \"{{name}}\" will be deleted from the launcher along with its file.",

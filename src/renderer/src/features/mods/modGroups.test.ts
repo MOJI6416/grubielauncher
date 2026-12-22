@@ -3,9 +3,11 @@ import { ProjectType, Provider } from "@/types/ModManager";
 import { ContentEntry } from "./entries";
 import {
   EMPTY_GROUPS,
+  UNGROUPED_ID,
   addGroup,
   assignToGroup,
   groupRows,
+  groupSpan,
   parseGroupsFile,
   removeGroup,
   renameGroup,
@@ -128,5 +130,33 @@ describe("parseGroupsFile", () => {
       members: { "modrinth:iris": "v" },
     });
     expect(parseGroupsFile(null)).toEqual(EMPTY_GROUPS);
+  });
+});
+
+describe("groupSpan", () => {
+  const named = addGroup(EMPTY_GROUPS, "Optics", "optics");
+
+  it("covers the header and every row of the group", () => {
+    const file = assignToGroup(named, [iris.key, sodium.key], "optics");
+    const { items } = groupRows(sorted, file, false);
+
+    expect(groupSpan(items, "optics")).toEqual({ first: 0, last: 2 });
+    expect(groupSpan(items, UNGROUPED_ID)).toEqual({ first: 3, last: 5 });
+  });
+
+  it("covers only the header of a collapsed group", () => {
+    const file = toggleGroupCollapsed(
+      assignToGroup(named, [iris.key], "optics"),
+      "optics",
+    );
+    const { items } = groupRows(sorted, file, false);
+
+    expect(groupSpan(items, "optics")).toEqual({ first: 0, last: 0 });
+  });
+
+  it("finds nothing for a group that is not on screen", () => {
+    const { items } = groupRows(sorted, named, false);
+
+    expect(groupSpan(items, "optics")).toBeNull();
   });
 });

@@ -265,6 +265,7 @@
       "oauthUnavailable": "LittleSkin sitesiyle giriş kullanılamıyor — parolayla giriş yapın."
     },
     "yggdrasil": "authlib-injector sunucusu",
+    "dropServer": "Giriş yapmak için sunucu bağlantısını bırakın",
     "yggdrasilForm": {
       "title": "authlib-injector sunucusuyla giriş yap",
       "hint": "Skin sunucusunun site adresini girin veya authlib-injector düğmesini buraya sürükleyin.",
@@ -959,7 +960,8 @@
     "emptyInstalledHint": "Katalogdan veya diskten mod ekleyin",
     "browseCatalog": "Kataloğa göz at",
     "notFoundHint": "Daha kısa bir sorgu deneyin veya filtreleri kaldırın.",
-    "selectLocalsHint": ".jar veya .zip dosyalarını buraya bırakın",
+    "dropFiles": ".jar veya .zip dosyalarını bırakın",
+    "dropLink": "Projeyi açmak için bağlantıyı bırakın",
     "categories": {
       "adventure": "Macera",
       "cursed": "Lanetli",
@@ -1110,7 +1112,6 @@
     "undoFailed": "Değişiklik geri alınamadı",
     "applyCancelled": "Kurulum iptal edildi",
     "applyBlockedSkipped": "Mod kurulmadı",
-    "dropReadOnly": "Bu kurulum değiştirilemez; dosyalar eklenmedi",
     "runningLocked": "Modları oyun kapandıktan sonra değiştirebilirsiniz",
     "categoriesExplain": "Kategoriler Modrinth ve CurseForge'dan gelir",
     "openWorlds": "“Dünyalar”ı aç",
@@ -1728,7 +1729,20 @@
         "fail": "Ne resmî ne de yedek sunucu yanıt veriyor — DNS’i 1.1.1.1 yapın veya VPN kullanın."
       },
       "heading": "Bağlantı kontrolü",
-      "switchTo": "“{{source}}” kaynağına geç"
+      "switchTo": "“{{source}}” kaynağına geç",
+      "computer": "Bilgisayarınız",
+      "latency": "{{value}} ms",
+      "average": "ortalama {{value}}",
+      "waiting": "Yanıt bekleniyor: {{names}}",
+      "outcome": {
+        "ok": "Her şey erişilebilir",
+        "partial": "Yanıt vermeyen: {{names}}",
+        "offline": "Bağlantı yok"
+      },
+      "advice": {
+        "partial": "Diğerlerine ulaşmak için DNS’i 1.1.1.1 yapın veya VPN kullanın.",
+        "offline": "Kabloyu veya Wi-Fi’yi, ardından antivirüsü ve güvenlik duvarını kontrol edin."
+      }
     },
     "crashTelemetry": "Çökme teşhisleri",
     "crashTelemetryDescription": "Bir hata olduğunda hata kodunu ve satırını gönderir — kullanıcı adı ve günlük olmadan",
@@ -3766,6 +3780,8 @@
       "cape_file_missing": "Pelerin dosyası diskte bulunamadı",
       "skin_file_too_large": "Skin dosyası çok büyük",
       "cape_file_too_large": "Pelerin dosyası çok büyük",
+      "skin_image_unsupported": "Skin 64×64 veya 64×32 boyutunda bir PNG dosyası olmalı",
+      "cape_image_unsupported": "Pelerin 64×32 boyutunda bir PNG dosyası olmalı",
       "skin_url_rejected": "Bu skin bağlantısı desteklenmiyor",
       "cape_url_rejected": "Bu pelerin bağlantısı desteklenmiyor",
       "community_publish_no_token": "Kataloğa yayımlamak için giriş yapın",
@@ -3851,7 +3867,7 @@
     "catalogLoadError": "Katalog yüklenemedi",
     "catalogLoadErrorHint": "Grubie sunucusu yanıt vermedi: bir dakika sonra tekrar deneyin.",
     "catalogLoadErrorAuth": "Yayımladığınız skinleri görmek için yeniden giriş yapın.",
-    "removeFromGalleryConfirm": "“{{name}}” galeriye ancak yeniden yayımlanıp moderasyondan geçince döner.",
+    "removeFromGalleryConfirm": "“{{name}}” galeride ancak yeniden yayımlanıp moderasyondan geçince görünür.",
     "removeFromGalleryError": "Galeriden kaldırılamadı",
     "removedFromGallery": "Galeriden kaldırıldı",
     "deleteCapeConfirm": "“{{name}}” pelerini dosyasıyla birlikte başlatıcıdan silinecek.",

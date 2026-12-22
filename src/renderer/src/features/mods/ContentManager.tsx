@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { toast } from "@renderer/utilities/toast";
-import { FilePlus2 } from "@/components/icons";
+import { FilePlus2, Link2, Lock } from "@/components/icons";
 import {
   DependencyType,
   IAddedLocalProject,
@@ -53,12 +53,15 @@ import {
 import { isRowFocused } from "./rowFocus";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 import { parseProjectLink } from "./projectLinks";
+import { DropVeil } from "@renderer/components/DropVeil";
 import {
+  NEW_GROUP_ID,
   isFileDrag,
-  isLinkDrag,
-  readDraggedLink,
-  startContentDrag,
-} from "./contentDrag";
+  startDrag,
+} from "@renderer/utilities/drag";
+import { useDragEnd } from "@renderer/utilities/useDragEnd";
+import { useDropZone } from "@renderer/utilities/useDropZone";
+import { isLinkDrag, readDraggedLink } from "./contentDrag";
 import { parseCollectionRef } from "@renderer/features/modSets/modSets";
 import { openCatalogInstall } from "@renderer/features/catalogInstall/catalogInstallStore";
 import { displayTitle } from "./titles";
@@ -513,7 +516,6 @@ export function ContentManager({
   const [importMode, setImportMode] = useState<ImportMode>("import");
   const [importProgress, setImportProgress] = useState(0);
   const [isImportOpen, setIsImportOpen] = useState(false);
-  const [isDropActive, setIsDropActive] = useState(false);
   const [blockedMods, setBlockedMods] = useState<IBlockedMod[]>([]);
   const [downloadPercent, setDownloadPercent] = useState(0);
   const [modpackStage, setModpackStage] = useState<
@@ -2751,12 +2753,7 @@ export function ContentManager({
             .filter((row) => selected.has(row.key))
             .map((row) => row.key)
         : [entry.key];
-      const title = displayTitle(entry.title);
-      startContentDrag(
-        event,
-        keys,
-        keys.length > 1 ? `${title} +${keys.length - 1}` : title,
-      );
+      startDrag(event, displayTitle(entry.title), keys.length);
       setDragKeys(keys);
     },
     [rowsRef, selectionRef],
@@ -2764,18 +2761,7 @@ export function ContentManager({
 
   const endRowDrag = useCallback(() => setDragKeys(null), []);
 
-  useEffect(() => {
-    if (!dragKeys) return;
-    const clear = () => setDragKeys(null);
-    document.addEventListener("dragend", clear);
-    document.addEventListener("drop", clear);
-    document.addEventListener("pointerdown", clear, true);
-    return () => {
-      document.removeEventListener("dragend", clear);
-      document.removeEventListener("drop", clear);
-      document.removeEventListener("pointerdown", clear, true);
-    };
-  }, [dragKeys]);
+  useDragEnd(dragKeys !== null, endRowDrag);
 
   const openRow = useCallback(
     (entry: ContentEntry) => {
@@ -3011,19 +2997,24 @@ export function ContentManager({
     const sources = new Set(
       dragKeys.map((key) => groupOf(modGroups.groups, key)),
     );
-    return {
-      keys: new Set(dragKeys),
-      hasGrouped: [...sources].some((id) => id !== UNGROUPED_ID),
-      groups: modGroups.groups.groups.filter(
-        (group) => !(sources.size === 1 && sources.has(group.id)),
-      ),
-    };
+    const groups = modGroups.groups.groups.filter(
+      (group) => !(sources.size === 1 && sources.has(group.id)),
+    );
+    const targets = new Set([NEW_GROUP_ID, ...groups.map((group) => group.id)]);
+    if ([...sources].some((id) => id !== UNGROUPED_ID)) {
+      targets.add(UNGROUPED_ID);
+    }
+    return { keys: new Set(dragKeys), targets, groups };
   }, [dragKeys, modGroups.groups]);
 
   const dropDragged = useCallback(
     (groupId: string) => {
       const keys = new Set(dragKeys ?? []);
       setDragKeys(null);
+      if (groupId === NEW_GROUP_ID) {
+        if (keys.size > 0) setGroupDialog({ kind: "create", keys: [...keys] });
+        return;
+      }
       const moving = libraryEntries.filter(
         (entry) =>
           keys.has(entry.key) && groupOf(modGroups.groups, entry.key) !== groupId,
@@ -3032,12 +3023,6 @@ export function ContentManager({
     },
     [dragKeys, libraryEntries, modGroups.groups, moveToGroup],
   );
-
-  const dropToNewGroup = useCallback(() => {
-    const keys = dragKeys ?? [];
-    setDragKeys(null);
-    if (keys.length > 0) setGroupDialog({ kind: "create", keys });
-  }, [dragKeys]);
 
   const groupActions = useMemo<GroupHeaderActions>(
     () => ({
@@ -3049,9 +3034,8 @@ export function ContentManager({
       onSetEnabled: (entries, enabled) => void setEnabledFor(entries, enabled),
       onRename: (id, name) => setGroupDialog({ kind: "rename", id, name }),
       onDelete: (id, name) => void deleteModGroup(id, name),
-      onDrop: dropDragged,
     }),
-    [deleteModGroup, dropDragged, saveGroups, setEnabledFor],
+    [deleteModGroup, saveGroups, setEnabledFor],
   );
 
   const createGroupFor = useCallback((entries: ContentEntry[]) => {
@@ -3624,68 +3608,55 @@ export function ContentManager({
   const listBusy =
     scope === "library" ? false : catalog.isLoading || !isCatalogReady;
   const isResultWave = useEntranceWave(listBusy, scope !== "library");
+  const { over: dropEffect, zone: dropZone } = useDropZone({
+    accept: (event) => {
+      if (isModpacks) return null;
+      if (isLinkDrag(event)) return "link";
+      if (!isFileDrag(event)) return null;
+      return canEdit && !lockedHint ? "copy" : "none";
+    },
+    onDrop: (event) => {
+      if (!isLinkDrag(event)) {
+        void dropFiles([...event.dataTransfer.files]);
+        return;
+      }
+      const href = readDraggedLink(event);
+      if (!href) return;
+      void openPastedLink(href).then((handled) => {
+        if (handled) return;
+        toast.warning(t("modManager.linkUnsupported"), {
+          description: t("modManager.linkUnsupportedHint"),
+        });
+      });
+    },
+  });
   return (
     <>
       <div
         ref={rootRef}
         data-file-drop-zone={isModpacks ? undefined : ""}
         className="relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden"
-        onDragEnter={(event) => {
-          if (isModpacks) return;
-          if (isLinkDrag(event)) {
-            event.preventDefault();
-            return;
-          }
-          if (!isFileDrag(event)) return;
-          event.preventDefault();
-          setIsDropActive(true);
-        }}
-        onDragOver={(event) => {
-          if (isModpacks) return;
-          if (isLinkDrag(event)) {
-            event.preventDefault();
-            event.dataTransfer.dropEffect = "link";
-            return;
-          }
-          if (!isFileDrag(event)) return;
-          event.preventDefault();
-          event.dataTransfer.dropEffect =
-            canEdit && !lockedHint ? "copy" : "none";
-        }}
-        onDragLeave={(event) => {
-          if (event.currentTarget.contains(event.relatedTarget as Node)) return;
-          setIsDropActive(false);
-        }}
-        onDrop={(event) => {
-          if (isModpacks) return;
-          if (isLinkDrag(event)) {
-            const href = readDraggedLink(event);
-            event.preventDefault();
-            if (href) {
-              void openPastedLink(href).then((handled) => {
-                if (!handled) {
-                  toast.warning(t("modManager.linkUnsupported"), {
-                    description: t("modManager.linkUnsupportedHint"),
-                  });
-                }
-              });
-            }
-            return;
-          }
-          if (!isFileDrag(event)) return;
-          event.preventDefault();
-          setIsDropActive(false);
-          void dropFiles([...event.dataTransfer.files]);
-        }}
+        {...dropZone}
       >
-        {isDropActive && (
-          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 rounded-xl bg-primary-veil text-sm font-medium text-foreground ring-2 ring-primary">
-            <FilePlus2 className="size-4" />
-            {canEdit
-              ? (lockedHint ?? t("modManager.selectLocalsHint"))
-              : t("modManager.dropReadOnly")}
-          </div>
-        )}
+        {dropEffect === "link" ? (
+          <DropVeil
+            icon={Link2}
+            label={t("modManager.dropLink")}
+            hint={t("modManager.linkUnsupportedHint")}
+          />
+        ) : dropEffect === "none" ? (
+          <DropVeil
+            icon={Lock}
+            label={
+              canEdit && lockedHint
+                ? lockedHint
+                : t("modManager.dropReadOnlyHint")
+            }
+            blocked
+          />
+        ) : dropEffect === "copy" ? (
+          <DropVeil icon={FilePlus2} label={t("modManager.dropFiles")} />
+        ) : null}
 
         <ContentToolbar
           browseLoader={browseLoaders ? ALL_LOADERS : browseLoader}
@@ -3812,7 +3783,7 @@ export function ContentManager({
           groupActions={groupActions}
           canDragRows={canGroup}
           dragState={dragState}
-          dropToNewGroup={dropToNewGroup}
+          onDropInGroup={dropDragged}
           duplicates={duplicates}
           fileStates={fileStates}
           filterByAuthor={filterByAuthor}

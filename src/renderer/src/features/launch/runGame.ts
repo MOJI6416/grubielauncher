@@ -414,7 +414,6 @@ export async function runGame(params: RunGameParams): Promise<void> {
       }
     }
 
-    launchVersion.version.lastLaunch = new Date();
     const trackStatistics = isOwnInstance(launchVersion.version, account);
 
     store.set(consolesAtom, (prev) => {
@@ -492,6 +491,7 @@ export async function runGame(params: RunGameParams): Promise<void> {
       ms: since(),
     });
     if (!started) throw new Error("Game process did not start");
+    launchVersion.version.lastLaunch = new Date();
     setLaunchStage("java");
 
     const nextPresence = {

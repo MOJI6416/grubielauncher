@@ -265,6 +265,7 @@
       "oauthUnavailable": "Logowanie przez stronę LittleSkin jest niedostępne — zaloguj się hasłem."
     },
     "yggdrasil": "Serwer authlib-injector",
+    "dropServer": "Puść link serwera, aby zalogować się przez niego",
     "yggdrasilForm": {
       "title": "Logowanie przez serwer authlib-injector",
       "hint": "Wpisz adres strony serwera skinów albo przeciągnij tu jego przycisk authlib-injector.",
@@ -969,7 +970,8 @@
     "emptyInstalledHint": "Dodaj mody z katalogu lub z dysku",
     "browseCatalog": "Przeglądaj katalog",
     "notFoundHint": "Spróbuj krótszego zapytania lub usuń filtry.",
-    "selectLocalsHint": "Upuść tutaj pliki .jar lub .zip",
+    "dropFiles": "Puść pliki .jar lub .zip",
+    "dropLink": "Puść link, aby otworzyć projekt",
     "categories": {
       "adventure": "Przygoda",
       "cursed": "Przeklęte",
@@ -1124,7 +1126,6 @@
     "undoFailed": "Nie udało się cofnąć zmiany",
     "applyCancelled": "Anulowano instalację",
     "applyBlockedSkipped": "Nie zainstalowano moda",
-    "dropReadOnly": "Tej instancji nie można zmieniać — pliki nie zostały dodane",
     "runningLocked": "Mody można zmienić po zamknięciu gry",
     "categoriesExplain": "Kategorie pochodzą z Modrinth i CurseForge",
     "openWorlds": "Otwórz „Światy”",
@@ -1770,7 +1771,20 @@
         "fail": "Nie odpowiada ani oficjalny, ani zapasowy serwer — zmień DNS na 1.1.1.1 lub użyj VPN."
       },
       "heading": "Sprawdzanie połączenia",
-      "switchTo": "Przełącz na „{{source}}”"
+      "switchTo": "Przełącz na „{{source}}”",
+      "computer": "Twój komputer",
+      "latency": "{{value}} ms",
+      "average": "średnio {{value}}",
+      "waiting": "Czekamy na odpowiedź: {{names}}",
+      "outcome": {
+        "ok": "Wszystko działa",
+        "partial": "Nie odpowiadają: {{names}}",
+        "offline": "Brak połączenia"
+      },
+      "advice": {
+        "partial": "Aby połączyć się z resztą, zmień DNS na 1.1.1.1 lub użyj VPN.",
+        "offline": "Sprawdź kabel lub Wi-Fi, potem antywirusa i zaporę."
+      }
     },
     "crashTelemetry": "Diagnozy awarii",
     "crashTelemetryDescription": "Przy awarii wysyła kod i wiersz błędu — bez nicku i logów",
@@ -3833,6 +3847,8 @@
       "cape_file_missing": "Nie znaleziono pliku peleryny na dysku",
       "skin_file_too_large": "Plik skina jest za duży",
       "cape_file_too_large": "Plik peleryny jest za duży",
+      "skin_image_unsupported": "Skin musi być plikiem PNG 64×64 lub 64×32",
+      "cape_image_unsupported": "Peleryna musi być plikiem PNG 64×32",
       "skin_url_rejected": "Ten link do skina nie jest obsługiwany",
       "cape_url_rejected": "Ten link do peleryny nie jest obsługiwany",
       "community_publish_no_token": "Zaloguj się, aby publikować w katalogu",
@@ -3918,7 +3934,7 @@
     "catalogLoadError": "Nie udało się wczytać katalogu",
     "catalogLoadErrorHint": "Serwer Grubie nie odpowiedział: spróbuj za minutę.",
     "catalogLoadErrorAuth": "Zaloguj się ponownie, aby zobaczyć opublikowane skiny.",
-    "removeFromGalleryConfirm": "„{{name}}” wróci do galerii dopiero po ponownej publikacji i moderacji.",
+    "removeFromGalleryConfirm": "„{{name}}” pojawi się w galerii dopiero po ponownej publikacji i moderacji.",
     "removeFromGalleryError": "Nie udało się usunąć z galerii",
     "removedFromGallery": "Usunięto z galerii",
     "deleteCapeConfirm": "Peleryna „{{name}}” zostanie usunięta z launchera razem z plikiem.",

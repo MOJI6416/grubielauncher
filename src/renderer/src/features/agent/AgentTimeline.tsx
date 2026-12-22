@@ -33,6 +33,7 @@ import {
   permissionActions,
 } from "./permissionDetails";
 import { hasOpenOverlay } from "./overlayLayer";
+import { questionAnswer } from "./questionAnswer";
 import {
   classifyAgentError,
   type AgentErrorRecovery,
@@ -484,9 +485,9 @@ function QuestionCard({
     );
   }
 
-  const send = (value: string) => {
-    if (value.trim() === "") return;
-    answerUser(item.id, value.trim());
+  const send = (options: string[]) => {
+    const answer = questionAnswer(item.options, options, free);
+    if (answer !== "") answerUser(item.id, answer);
   };
 
   return (
@@ -506,7 +507,7 @@ function QuestionCard({
               size="sm"
               onClick={() => {
                 if (!item.multiSelect) {
-                  send(option);
+                  send([option]);
                   return;
                 }
                 setPicked((current) =>
@@ -529,19 +530,13 @@ function QuestionCard({
           className="h-8 text-xs"
           onChange={(event) => setFree(event.target.value)}
           onKeyDown={(event) => {
-            if (event.key === "Enter") send(free);
+            if (event.key === "Enter") send(picked);
           }}
         />
         <Button
           size="sm"
           className="shrink-0"
-          onClick={() =>
-            send(
-              item.multiSelect && picked.length > 0
-                ? picked.join(", ")
-                : free,
-            )
-          }
+          onClick={() => send(picked)}
           disabled={picked.length === 0 && free.trim() === ""}
         >
           {t("agent.question.answer")}

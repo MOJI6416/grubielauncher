@@ -57,6 +57,7 @@ import {
 } from "./contentActions";
 
 export const ROW_HEIGHT = 56;
+export const ROW_GAP = 4;
 
 export interface ContentRowActions {
   onOpen: (entry: ContentEntry) => void;
@@ -247,7 +248,7 @@ export const ContentRow = memo(function ContentRow({
             }
             actions.onOpen(entry);
           }}
-          className="group flex h-13 min-w-0 cursor-pointer items-center gap-3 rounded-xl bg-surface-2 pr-2 pl-2.5 transition-colors hover:bg-surface-3 data-[active]:bg-surface-3 data-[dragged]:opacity-50 aria-selected:bg-row-selected data-[open]:bg-row-selected"
+          className="group flex h-13 min-w-0 cursor-pointer items-center gap-3 rounded-xl bg-surface-2 pr-2 pl-2.5 transition-colors hover:bg-surface-3 data-[active]:bg-surface-3 aria-selected:bg-row-selected data-[open]:bg-row-selected"
         >
           <div className="group/cover relative size-9 shrink-0">
             <div

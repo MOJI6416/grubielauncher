@@ -1,3 +1,4 @@
+import { randomBytes } from "crypto";
 import { promises as fsp } from "fs";
 import fs from "fs-extra";
 import os from "os";
@@ -10,9 +11,12 @@ import {
   getArchiveEntryName,
   listZipEntries,
   openArchive,
+  readArchiveEntry,
   readEntryData,
+  readZipEntries,
   type ZipArchiveEntry,
 } from "./archiver";
+import { extraField, rawZip, type RawEntry } from "./testRawZip";
 import { readTestZip, TestZip } from "./testZip";
 import { isExcludedInstancePath } from "@/shared/instancePrivacy";
 
@@ -242,6 +246,271 @@ describe("streamed zip reading", () => {
   });
 });
 
+describe("reading unusual archives", () => {
+  const LIMITS = {
+    maxArchiveBytes: 64 * 1024 * 1024,
+    maxTotalUncompressedBytes: 64 * 1024 * 1024,
+  };
+
+  let root = "";
+
+  beforeEach(async () => {
+    root = await fs.mkdtemp(path.join(os.tmpdir(), "grubie-zip-odd-"));
+  });
+
+  afterEach(async () => {
+    vi.restoreAllMocks();
+    await fs.remove(root);
+  });
+
+  const save = async (...args: Parameters<typeof rawZip>) => {
+    const target = path.join(root, "odd.jar");
+    await fs.writeFile(target, rawZip(...args));
+    return target;
+  };
+
+  it("finds the same file as the game among repeated names", async () => {
+    const entries: RawEntry[] = [
+      { name: "fabric.mod.json", data: "first" },
+      { name: "other.txt", data: "other" },
+      { name: "fabric.mod.json", data: "last" },
+    ];
+    const target = await save(entries);
+
+    expect(String(await readArchiveEntry(target, "fabric.mod.json"))).toBe(
+      "last",
+    );
+    const found = await readZipEntries(
+      target,
+      new Set(["fabric.mod.json", "missing"]),
+      LIMITS,
+    );
+    expect(Array.from(found, ([name, data]) => [name, String(data)])).toEqual([
+      ["fabric.mod.json", "last"],
+    ]);
+    await expect(extractZip(target, path.join(root, "out"))).rejects.toThrow(
+      'Duplicate zip entry target: "fabric.mod.json"',
+    );
+  });
+
+  it("finds a file hidden behind a trailing slash", async () => {
+    const target = await save([
+      { name: "fabric.mod.json/", data: "hidden" },
+      { name: "a.txt/", data: "slashed" },
+      { name: "a.txt", data: "plain" },
+      { name: "folder/" },
+    ]);
+
+    expect(String(await readArchiveEntry(target, "fabric.mod.json"))).toBe(
+      "hidden",
+    );
+    expect(String(await readArchiveEntry(target, "a.txt"))).toBe("plain");
+    expect(await readArchiveEntry(target, "folder")).toBeNull();
+  });
+
+  it("opens an archive with data around it", async () => {
+    const target = await save([{ name: "a.txt", data: "text" }], {
+      prefix: randomBytes(300),
+      trailing: randomBytes(300),
+      comment: "comment",
+    });
+
+    expect(
+      (await listZipEntries(target, LIMITS)).map(({ name }) => name),
+    ).toEqual(["a.txt"]);
+    await extractZip(target, path.join(root, "out"));
+    expect(await fs.readFile(path.join(root, "out", "a.txt"), "utf-8")).toBe(
+      "text",
+    );
+  });
+
+  it("refuses to unpack encrypted entries but still lists such a mod", async () => {
+    const target = await save([
+      { name: "secret.txt", data: "secret", flags: 0x801 },
+      { name: "open.txt", data: "open" },
+    ]);
+
+    await expect(listZipEntries(target, LIMITS)).rejects.toThrow(
+      "Encrypted zip entries are not supported",
+    );
+    await expect(extractZip(target, path.join(root, "out"))).rejects.toThrow(
+      "Encrypted zip entries are not supported",
+    );
+    expect(await fs.pathExists(path.join(root, "out", "open.txt"))).toBe(false);
+    await expect(readArchiveEntry(target, "secret.txt")).rejects.toThrow(
+      "Encrypted zip entries are not supported",
+    );
+    expect(String(await readArchiveEntry(target, "open.txt"))).toBe("open");
+  });
+
+  it("refuses to unpack a stored entry whose sizes differ", async () => {
+    const target = await save([
+      { name: "ok.txt", data: "ok" },
+      { name: "bad.txt", data: "12345", method: 0, size: 4 },
+    ]);
+
+    await expect(extractZip(target, path.join(root, "out"))).rejects.toThrow(
+      'Invalid stored zip entry size: "bad.txt"',
+    );
+    expect(await fs.pathExists(path.join(root, "out", "ok.txt"))).toBe(false);
+  });
+
+  it.each([
+    ["small", Buffer.from("text")],
+    ["large", randomBytes(3 * 1024 * 1024)],
+  ])("reports a damaged %s file while unpacking", async (_, data) => {
+    const target = await save([{ name: "level.dat", data, crc: 12_345 }]);
+
+    await expect(extractZip(target, path.join(root, "out"))).rejects.toThrow(
+      'Invalid zip entry checksum: "level.dat"',
+    );
+  });
+
+  it("does not leave the target folder", async () => {
+    const outside = path.join(root, "evil.txt");
+
+    for (const name of ["../evil.txt", "..\\evil.txt", "a/../../evil.txt"]) {
+      const target = await save([{ name, data: "evil" }]);
+      await expect(
+        extractZip(target, path.join(root, "out")),
+      ).rejects.toThrow();
+      expect(await fs.pathExists(outside)).toBe(false);
+    }
+  });
+
+  it("checks the unpacked sizes before reading", async () => {
+    const target = await save([
+      { name: "a.bin", data: "a", size: 40 * 1024 * 1024, compressedSize: 9e6 },
+      { name: "b.bin", data: "b", size: 40 * 1024 * 1024, compressedSize: 9e6 },
+    ]);
+
+    await expect(listZipEntries(target, LIMITS)).rejects.toThrow(
+      "Zip archive exceeds uncompressed size limit",
+    );
+    await expect(
+      openArchive(target, { maxTotalUncompressedBytes: 64 * 1024 * 1024 }),
+    ).rejects.toThrow("Zip archive exceeds uncompressed size limit");
+  });
+
+  it("refuses more than 100,000 entries", async () => {
+    const entries = Array.from({ length: 100_001 }, (_, index) => ({
+      name: String(index),
+    }));
+    const target = await save(entries, { zip64: { hidesPlainEnd: true } });
+
+    await expect(openArchive(target)).rejects.toThrow(
+      "Zip archive contains too many entries",
+    );
+  });
+
+  it("skips the entry count and ratio limits only for our own archives", async () => {
+    const own = { ...LIMITS, isOwnArchive: true };
+    const zeros = Buffer.alloc(30 * 1024 * 1024);
+    const crowded = await save(
+      [
+        { name: "zeros.bin", data: zeros },
+        ...Array.from({ length: 100_001 }, (_, index) => ({
+          name: String(index),
+        })),
+      ],
+      { zip64: { hidesPlainEnd: true } },
+    );
+    const pick = (name: string) =>
+      name === "zeros.bin" ? path.join(root, name) : null;
+
+    expect(await listZipEntries(crowded, own)).toHaveLength(100_002);
+    expect(await extractZipEntries(crowded, pick, own)).toBe(1);
+    const restored = await fs.readFile(path.join(root, "zeros.bin"));
+    expect(restored.equals(zeros)).toBe(true);
+    await expect(extractZipEntries(crowded, pick, LIMITS)).rejects.toThrow(
+      "Zip archive contains too many entries",
+    );
+
+    const packed = await save([{ name: "zeros.bin", data: zeros }]);
+    await extractZip(packed, path.join(root, "own"), own);
+    await expect(
+      extractZip(packed, path.join(root, "foreign"), LIMITS),
+    ).rejects.toThrow('Suspicious zip compression ratio: "zeros.bin"');
+  });
+
+  it("keeps the size limits for our own archives", async () => {
+    const zeros = Buffer.alloc(30 * 1024 * 1024);
+    const out = path.join(root, "out");
+    const packed = await save([{ name: "zeros.bin", data: zeros }]);
+    await expect(
+      extractZip(packed, out, {
+        maxTotalUncompressedBytes: 20 * 1024 * 1024,
+        isOwnArchive: true,
+      }),
+    ).rejects.toThrow('Zip entry exceeds size limit: "zeros.bin"');
+
+    const lying = await save([
+      { name: "zeros.bin", data: zeros, size: 5 * 1024 * 1024 },
+    ]);
+    await expect(
+      extractZip(lying, out, { ...LIMITS, isOwnArchive: true }),
+    ).rejects.toThrow('Invalid decompressed zip entry size: "zeros.bin"');
+  });
+
+  it("unpacks large files whole and keeps the original of a linked copy", async () => {
+    const data = Buffer.concat([
+      randomBytes(3 * 1024 * 1024),
+      Buffer.alloc(1024 * 1024),
+    ]);
+    const target = await save([
+      { name: "packed.bin", data },
+      {
+        name: "stored.bin",
+        data,
+        method: 0,
+        extra: extraField(0xcafe, data.subarray(0, 9)),
+      },
+    ]);
+    const original = path.join(root, "original.bin");
+    await fs.writeFile(original, "original");
+    await fs.ensureDir(path.join(root, "out"));
+    await fs.link(original, path.join(root, "out", "packed.bin"));
+    let progress: number[] = [];
+
+    await extractZip(
+      target,
+      path.join(root, "out"),
+      undefined,
+      undefined,
+      (processed, total) => (progress = [processed, total]),
+    );
+
+    for (const name of ["packed.bin", "stored.bin"]) {
+      const unpacked = await fs.readFile(path.join(root, "out", name));
+      expect(unpacked.equals(data)).toBe(true);
+    }
+    expect(await fs.readFile(original, "utf-8")).toBe("original");
+    expect(progress).toEqual([data.length * 2, data.length * 2]);
+  });
+
+  it("finishes the writes in progress before it reports a failure", async () => {
+    const target = await save([
+      { name: "bad.txt", data: "bad", crc: 1 },
+      { name: "slow.txt", data: "slow" },
+    ]);
+    const write = fs.writeFile.bind(fs) as typeof fsp.writeFile;
+    let isWriting = false;
+    vi.spyOn(fs, "writeFile").mockImplementation((async (
+      ...args: Parameters<typeof fsp.writeFile>
+    ) => {
+      isWriting = true;
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      await write(...args);
+      isWriting = false;
+    }) as never);
+
+    await expect(extractZip(target, path.join(root, "out"))).rejects.toThrow(
+      "Invalid zip entry checksum",
+    );
+    expect(isWriting).toBe(false);
+  });
+});
+
 describe("createZipArchive with an entry filter", () => {
   let root = "";
   let versionPath = "";
@@ -268,10 +537,22 @@ describe("createZipArchive with an entry filter", () => {
       "b=2",
     );
     await fs.outputFile(path.join(versionPath, "servers.dat"), "nbt");
-    await fs.outputFile(path.join(versionPath, "command_history.txt"), "/login");
-    await fs.outputFile(path.join(versionPath, "server", "server.properties"), "c=3");
-    await fs.outputFile(path.join(versionPath, "server", "usercache.json"), "[]");
-    await fs.outputFile(path.join(versionPath, "server", "logs", "latest.log"), "log");
+    await fs.outputFile(
+      path.join(versionPath, "command_history.txt"),
+      "/login",
+    );
+    await fs.outputFile(
+      path.join(versionPath, "server", "server.properties"),
+      "c=3",
+    );
+    await fs.outputFile(
+      path.join(versionPath, "server", "usercache.json"),
+      "[]",
+    );
+    await fs.outputFile(
+      path.join(versionPath, "server", "logs", "latest.log"),
+      "log",
+    );
   });
 
   afterEach(async () => {
@@ -349,7 +630,10 @@ describe("createZipArchive when archiving fails", () => {
   beforeEach(async () => {
     root = await fs.mkdtemp(path.join(os.tmpdir(), "grubie-archive-fail-"));
     await fs.outputFile(path.join(root, "world", "level.dat"), "level");
-    await fs.outputFile(path.join(root, "world", "region", "r.0.0.mca"), "region");
+    await fs.outputFile(
+      path.join(root, "world", "region", "r.0.0.mca"),
+      "region",
+    );
   });
 
   afterEach(async () => {
@@ -369,7 +653,10 @@ describe("createZipArchive when archiving fails", () => {
     const zipPath = path.join(root, "backup.zip");
     let calls = 0;
     const failing = createZipArchive(
-      [path.join(root, "world", "level.dat"), path.join(root, "world", "region", "r.0.0.mca")],
+      [
+        path.join(root, "world", "level.dat"),
+        path.join(root, "world", "region", "r.0.0.mca"),
+      ],
       zipPath,
       path.join(root, "world"),
       9,

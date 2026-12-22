@@ -265,6 +265,7 @@
       "oauthUnavailable": "Die Anmeldung über die LittleSkin-Seite ist nicht verfügbar – melden Sie sich mit Passwort an."
     },
     "yggdrasil": "authlib-injector-Server",
+    "dropServer": "Serverlink loslassen, um sich darüber anzumelden",
     "yggdrasilForm": {
       "title": "Mit einem authlib-injector-Server anmelden",
       "hint": "Geben Sie die Adresse des Skin-Servers ein oder ziehen Sie seine authlib-injector-Schaltfläche hierher.",
@@ -959,7 +960,8 @@
     "emptyInstalledHint": "Fügen Sie Mods aus dem Katalog oder von der Festplatte hinzu",
     "browseCatalog": "Katalog durchsuchen",
     "notFoundHint": "Versuchen Sie eine kürzere Suchanfrage oder entfernen Sie die Filter.",
-    "selectLocalsHint": ".jar- oder .zip-Dateien hierher ziehen",
+    "dropFiles": ".jar- oder .zip-Dateien loslassen",
+    "dropLink": "Link loslassen, um das Projekt zu öffnen",
     "categories": {
       "adventure": "Abenteuer",
       "cursed": "Verflucht",
@@ -1110,7 +1112,6 @@
     "undoFailed": "Änderung konnte nicht rückgängig gemacht werden",
     "applyCancelled": "Installation abgebrochen",
     "applyBlockedSkipped": "Mod nicht installiert",
-    "dropReadOnly": "Diese Instanz kann nicht geändert werden – die Dateien wurden nicht hinzugefügt",
     "runningLocked": "Mods lassen sich ändern, sobald das Spiel geschlossen ist",
     "categoriesExplain": "Kategorien stammen von Modrinth und CurseForge",
     "openWorlds": "„Welten“ öffnen",
@@ -1728,7 +1729,20 @@
         "fail": "Weder der offizielle noch der Ersatzserver antwortet – stellen Sie den DNS auf 1.1.1.1 um oder nutzen Sie ein VPN."
       },
       "heading": "Verbindungsprüfung",
-      "switchTo": "Auf „{{source}}“ umstellen"
+      "switchTo": "Auf „{{source}}“ umstellen",
+      "computer": "Ihr Computer",
+      "latency": "{{value}} ms",
+      "average": "im Schnitt {{value}}",
+      "waiting": "Warten auf Antwort: {{names}}",
+      "outcome": {
+        "ok": "Alles erreichbar",
+        "partial": "Keine Antwort: {{names}}",
+        "offline": "Keine Verbindung"
+      },
+      "advice": {
+        "partial": "Für den Rest stellen Sie den DNS auf 1.1.1.1 um oder nutzen Sie ein VPN.",
+        "offline": "Prüfen Sie Kabel oder WLAN, danach Virenschutz und Firewall."
+      }
     },
     "crashTelemetry": "Absturzdiagnosen",
     "crashTelemetryDescription": "Sendet bei einem Fehler Code und Fehlerzeile – ohne Nickname und Logs",
@@ -3766,6 +3780,8 @@
       "cape_file_missing": "Die Umhang-Datei wurde auf der Festplatte nicht gefunden",
       "skin_file_too_large": "Die Skin-Datei ist zu groß",
       "cape_file_too_large": "Die Umhang-Datei ist zu groß",
+      "skin_image_unsupported": "Der Skin muss eine PNG-Datei mit 64×64 oder 64×32 Pixeln sein",
+      "cape_image_unsupported": "Der Umhang muss eine PNG-Datei mit 64×32 Pixeln sein",
       "skin_url_rejected": "Dieser Skin-Link wird nicht unterstützt",
       "cape_url_rejected": "Dieser Umhang-Link wird nicht unterstützt",
       "community_publish_no_token": "Melden Sie sich an, um im Katalog zu veröffentlichen",
@@ -3851,7 +3867,7 @@
     "catalogLoadError": "Katalog konnte nicht geladen werden",
     "catalogLoadErrorHint": "Der Grubie-Server antwortet nicht: Versuchen Sie es in einer Minute erneut.",
     "catalogLoadErrorAuth": "Melden Sie sich erneut an, um Ihre veröffentlichten Skins zu sehen.",
-    "removeFromGalleryConfirm": "„{{name}}“ kehrt erst nach erneuter Veröffentlichung und Moderation in die Galerie zurück.",
+    "removeFromGalleryConfirm": "„{{name}}“ erscheint erst nach erneuter Veröffentlichung und Moderation in der Galerie.",
     "removeFromGalleryError": "Aus der Galerie nicht entfernt",
     "removedFromGallery": "Aus der Galerie entfernt",
     "deleteCapeConfirm": "Der Umhang „{{name}}“ wird samt Datei aus dem Launcher gelöscht.",

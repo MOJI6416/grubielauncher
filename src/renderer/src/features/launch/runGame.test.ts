@@ -375,6 +375,7 @@ describe("runGame", () => {
 
     expect(store.get(atoms.isRunningAtom)).toBe(false);
     expect(store.get(atoms.consolesAtom).consoles[0].status).toBe("error");
+    expect(instance.version.lastLaunch).toBeUndefined();
   });
 
   it("leaves the running flag up after a successful start", async () => {
@@ -384,6 +385,7 @@ describe("runGame", () => {
     await runGame({ version: instance as any });
 
     expect(instance.run).toHaveBeenCalledTimes(1);
+    expect(instance.version.lastLaunch).toBeInstanceOf(Date);
     expect(store.get(atoms.isRunningAtom)).toBe(true);
     expect(store.get(atoms.consolesAtom).consoles[0]).toMatchObject({
       versionName: "Fabulously Optimized",

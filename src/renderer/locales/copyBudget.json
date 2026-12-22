@@ -6,7 +6,7 @@
     "multiSentence": 0
   },
   "accounts": {
-    "chars": 7398,
+    "chars": 7446,
     "explanatory": 21,
     "long": 0,
     "multiSentence": 0
@@ -348,7 +348,7 @@
     "multiSentence": 0
   },
   "manageSkins": {
-    "chars": 4916,
+    "chars": 4996,
     "explanatory": 20,
     "long": 0,
     "multiSentence": 0
@@ -372,8 +372,8 @@
     "multiSentence": 0
   },
   "modManager": {
-    "chars": 8523,
-    "explanatory": 37,
+    "chars": 8510,
+    "explanatory": 36,
     "long": 0,
     "multiSentence": 0
   },
@@ -528,7 +528,7 @@
     "multiSentence": 0
   },
   "settings": {
-    "chars": 11539,
+    "chars": 11777,
     "explanatory": 44,
     "long": 0,
     "multiSentence": 0
@@ -720,8 +720,8 @@
     "multiSentence": 4
   },
   "_total": {
-    "chars": 170025,
-    "explanatory": 784,
+    "chars": 170378,
+    "explanatory": 783,
     "long": 1,
     "multiSentence": 47
   }

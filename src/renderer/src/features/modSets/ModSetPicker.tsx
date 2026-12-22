@@ -13,6 +13,7 @@ import {
 import { Hint } from "@renderer/components/Hint";
 import { type PortItem, portedProjects } from "@renderer/features/port/portPlan";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
+import { isFavoritesSet } from "./modSets";
 import { useModSets } from "./modSetsStore";
 import { resolveModSet } from "./resolveModSet";
 import { countFeature } from "@renderer/features/usage/usage";
@@ -142,7 +143,7 @@ export function ModSetPicker({
             <SelectItem value={NO_SET}>{t("modSets.none")}</SelectItem>
             {sets?.map((set) => (
               <SelectItem key={set.id} value={set.id}>
-                {set.name}
+                {isFavoritesSet(set) ? t("modSets.favorites") : set.name}
               </SelectItem>
             ))}
           </SelectContent>

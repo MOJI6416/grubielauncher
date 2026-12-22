@@ -265,6 +265,7 @@
       "oauthUnavailable": "El inicio de sesión en el sitio de LittleSkin no está disponible: entre con contraseña."
     },
     "yggdrasil": "Servidor authlib-injector",
+    "dropServer": "Suelte el enlace del servidor para iniciar sesión con él",
     "yggdrasilForm": {
       "title": "Iniciar sesión con un servidor authlib-injector",
       "hint": "Introduzca la dirección del sitio del servidor de skins o arrastre aquí su botón de authlib-injector.",
@@ -964,7 +965,8 @@
     "emptyInstalledHint": "Añada mods del catálogo o desde el disco",
     "browseCatalog": "Explorar el catálogo",
     "notFoundHint": "Pruebe una búsqueda más corta o quite los filtros.",
-    "selectLocalsHint": "Suelte aquí archivos .jar o .zip",
+    "dropFiles": "Suelte los archivos .jar o .zip",
+    "dropLink": "Suelte el enlace para abrir el proyecto",
     "categories": {
       "adventure": "Aventura",
       "cursed": "Maldito",
@@ -1117,7 +1119,6 @@
     "undoFailed": "No se pudo deshacer el cambio",
     "applyCancelled": "Instalación cancelada",
     "applyBlockedSkipped": "Mod no instalado",
-    "dropReadOnly": "Esta instancia no se puede cambiar: los archivos no se añadieron",
     "runningLocked": "Podrá cambiar los mods cuando cierre el juego",
     "categoriesExplain": "Las categorías vienen de Modrinth y CurseForge",
     "openWorlds": "Abrir «Mundos»",
@@ -1749,7 +1750,20 @@
         "fail": "No responden ni el servidor oficial ni el alternativo: cambie el DNS a 1.1.1.1 o use una VPN."
       },
       "heading": "Comprobación de la conexión",
-      "switchTo": "Cambiar a «{{source}}»"
+      "switchTo": "Cambiar a «{{source}}»",
+      "computer": "Su ordenador",
+      "latency": "{{value}} ms",
+      "average": "{{value}} de media",
+      "waiting": "Esperando respuesta: {{names}}",
+      "outcome": {
+        "ok": "Todo responde",
+        "partial": "No responden: {{names}}",
+        "offline": "Sin conexión"
+      },
+      "advice": {
+        "partial": "Para acceder al resto, cambie el DNS a 1.1.1.1 o use una VPN.",
+        "offline": "Revise el cable o el Wi-Fi, después el antivirus y el cortafuegos."
+      }
     },
     "crashTelemetry": "Diagnósticos de fallos",
     "crashTelemetryDescription": "Ante un fallo, envía el código y la línea del error, sin nombre de usuario ni registros",
@@ -3801,6 +3815,8 @@
       "cape_file_missing": "No se encontró el archivo de la capa en el disco",
       "skin_file_too_large": "El archivo de la skin es demasiado grande",
       "cape_file_too_large": "El archivo de la capa es demasiado grande",
+      "skin_image_unsupported": "El skin debe ser un archivo PNG de 64×64 o 64×32",
+      "cape_image_unsupported": "La capa debe ser un archivo PNG de 64×32",
       "skin_url_rejected": "Este enlace de skin no es compatible",
       "cape_url_rejected": "Este enlace de capa no es compatible",
       "community_publish_no_token": "Inicie sesión para publicar en el catálogo",
@@ -3886,7 +3902,7 @@
     "catalogLoadError": "No se pudo cargar el catálogo",
     "catalogLoadErrorHint": "El servidor de Grubie no respondió: inténtelo dentro de un minuto.",
     "catalogLoadErrorAuth": "Vuelva a iniciar sesión para ver las skins que publicó.",
-    "removeFromGalleryConfirm": "«{{name}}» solo volverá a la galería tras publicarla de nuevo y pasar moderación.",
+    "removeFromGalleryConfirm": "«{{name}}» solo aparecerá en la galería tras publicarla de nuevo y pasar moderación.",
     "removeFromGalleryError": "No se pudo quitar de la galería",
     "removedFromGallery": "Quitada de la galería",
     "deleteCapeConfirm": "La capa «{{name}}» se eliminará del launcher junto con su archivo.",

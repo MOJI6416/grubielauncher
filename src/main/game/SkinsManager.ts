@@ -7,6 +7,7 @@ import { BaseService } from '../services/Base'
 import {
   assertSkinBuffer,
   detectSkinModel,
+  expandCroppedCape,
   getSkin,
   MAX_SKIN_FILE_BYTES,
   renderCape,
@@ -360,7 +361,7 @@ export class SkinsManager extends BaseService {
     const tempPath = await this.downloadToTemp(url, 'cape')
 
     try {
-      return await this.registerCapeFromFile(tempPath, options)
+      return await this.registerImportedCape(tempPath, options)
     } finally {
       await fs.remove(tempPath).catch(() => {})
     }
@@ -388,10 +389,22 @@ export class SkinsManager extends BaseService {
     await fs.copyFile(sourceFilePath, tempPath)
 
     try {
-      return await this.registerCapeFromFile(tempPath, options)
+      return await this.registerImportedCape(tempPath, options)
     } finally {
       await fs.remove(tempPath).catch(() => {})
     }
+  }
+
+  private async registerImportedCape(
+    tempPath: string,
+    options: CapeRegistrationOptions
+  ): Promise<ICape | null> {
+    const { size } = await fs.stat(tempPath)
+    const expanded =
+      size <= MAX_SKIN_FILE_BYTES ? expandCroppedCape(await fs.readFile(tempPath)) : null
+    if (expanded) await fs.writeFile(tempPath, expanded)
+
+    return await this.registerCapeFromFile(tempPath, options)
   }
 
   private async resolveStoredSkinPath(storedSkin: StoredSkinEntry): Promise<string | null> {

@@ -3,7 +3,8 @@ import path from "path";
 import fs from "fs-extra";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createZipArchive } from "../../utilities/archiver";
-import { scanPackCoverage, scanSource } from "./jarScan";
+import { rawZip } from "../../utilities/testRawZip";
+import { readZipFiles, scanPackCoverage, scanSource } from "./jarScan";
 
 let root: string;
 
@@ -99,6 +100,50 @@ describe("scanSource", () => {
     expect(
       (await scanSource(jar, "ru_ru")).namespaces.map((n) => n.namespace),
     ).toEqual(["good"]);
+  });
+
+  it("reads jars with unusual headers, nested ones included", async () => {
+    const lang = (key: string) => ({
+      name: `assets\\${key}\\lang\\en_us.json`,
+      data: `{"${key}":"Value"}`,
+      descriptor: "signed" as const,
+    });
+    const junk = Buffer.alloc(200, 7);
+    const inner = rawZip([lang("inner")], { prefix: junk, comment: "inner" });
+    const jar = path.join(root, "unusual.jar");
+    await fs.writeFile(
+      jar,
+      rawZip(
+        [
+          lang("outer"),
+          { name: "META-INF/jars/inner.jar", data: inner, method: 0 },
+          { name: "META-INF/jars/broken.jar", data: "not an archive" },
+        ],
+        { prefix: junk, trailing: junk },
+      ),
+    );
+
+    expect(
+      (await scanSource(jar, "ru_ru")).namespaces.map((n) => n.namespace),
+    ).toEqual(["inner", "outer"]);
+    expect(
+      (await readZipFiles(jar, 1024 * 1024))?.map((file) => file.name),
+    ).toEqual([
+      "assets/outer/lang/en_us.json",
+      "META-INF/jars/inner.jar",
+      "META-INF/jars/broken.jar",
+    ]);
+    expect(await readZipFiles(jar, 10)).toBeNull();
+  });
+
+  it("closes a jar it cannot read", async () => {
+    const jar = path.join(root, "damaged.jar");
+    await fs.writeFile(jar, "damaged");
+
+    await expect(scanSource(jar, "ru_ru")).rejects.toThrow(
+      "Invalid zip archive",
+    );
+    await fs.move(jar, `${jar}.moved`);
   });
 
   it("reads the mod name and description from fabric.mod.json", async () => {

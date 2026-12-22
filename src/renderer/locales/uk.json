@@ -265,6 +265,7 @@
       "oauthUnavailable": "Вхід через сайт LittleSkin недоступний — увійдіть за паролем."
     },
     "yggdrasil": "Сервер authlib-injector",
+    "dropServer": "Відпустіть посилання сервера, щоб увійти через нього",
     "yggdrasilForm": {
       "title": "Вхід через сервер authlib-injector",
       "hint": "Введіть адресу сайту сервера скінів або перетягніть сюди його кнопку authlib-injector.",
@@ -967,7 +968,8 @@
     "emptyInstalledHint": "Додайте моди з каталогу або з диска",
     "browseCatalog": "Відкрити каталог",
     "notFoundHint": "Спробуйте коротший запит або зніміть фільтри.",
-    "selectLocalsHint": "Перетягніть сюди файли .jar або .zip",
+    "dropFiles": "Відпустіть файли .jar або .zip",
+    "dropLink": "Відпустіть посилання, щоб відкрити проєкт",
     "categories": {
       "adventure": "Пригоди",
       "cursed": "Прокляті",
@@ -1122,7 +1124,6 @@
     "undoFailed": "Не вдалося скасувати зміну",
     "applyCancelled": "Встановлення скасовано",
     "applyBlockedSkipped": "Мод не встановлено",
-    "dropReadOnly": "Цю збірку не можна змінювати — файли не додано",
     "runningLocked": "Змінити моди можна після виходу з гри",
     "categoriesExplain": "Категорії надходять із Modrinth і CurseForge",
     "openWorlds": "Відкрити «Світи»",
@@ -1764,7 +1765,20 @@
         "fail": "Ні офіційний, ні резервний сервер не відповідають — змініть DNS на 1.1.1.1 або увімкніть VPN."
       },
       "heading": "Перевірка з'єднання",
-      "switchTo": "Перемкнути на «{{source}}»"
+      "switchTo": "Перемкнути на «{{source}}»",
+      "computer": "Ваш комп'ютер",
+      "latency": "{{value}} мс",
+      "average": "середнє {{value}}",
+      "waiting": "Чекаємо на відповідь: {{names}}",
+      "outcome": {
+        "ok": "Усе на зв'язку",
+        "partial": "Не відповідають: {{names}}",
+        "offline": "Немає зв'язку"
+      },
+      "advice": {
+        "partial": "Щоб достукатися до решти, змініть DNS на 1.1.1.1 або увімкніть VPN.",
+        "offline": "Перевірте кабель або Wi-Fi, потім антивірус і брандмауер."
+      }
     },
     "crashTelemetry": "Діагнози крашів",
     "crashTelemetryDescription": "Під час збою надсилає код і рядок помилки — без ніка й логів",
@@ -3822,6 +3836,8 @@
       "cape_file_missing": "Файл плаща не знайдено на диску",
       "skin_file_too_large": "Файл скіна завеликий",
       "cape_file_too_large": "Файл плаща завеликий",
+      "skin_image_unsupported": "Потрібен PNG-файл скина розміром 64×64 або 64×32",
+      "cape_image_unsupported": "Потрібен PNG-файл плаща розміром 64×32",
       "skin_url_rejected": "Це посилання на скін не підтримується",
       "cape_url_rejected": "Це посилання на плащ не підтримується",
       "community_publish_no_token": "Увійдіть в акаунт, щоб опублікувати в каталозі",
@@ -3907,7 +3923,7 @@
     "catalogLoadError": "Не вдалося завантажити каталог",
     "catalogLoadErrorHint": "Сервер Grubie не відповів: спробуйте за хвилину.",
     "catalogLoadErrorAuth": "Увійдіть в акаунт знову, щоб побачити опубліковані скіни.",
-    "removeFromGalleryConfirm": "«{{name}}» повернеться до галереї лише після нової публікації та перевірки.",
+    "removeFromGalleryConfirm": "«{{name}}» з’явиться в галереї лише після нової публікації та перевірки.",
     "removeFromGalleryError": "Не вдалося прибрати скін з галереї",
     "removedFromGallery": "Скін прибрано з галереї",
     "deleteCapeConfirm": "Плащ «{{name}}» буде видалено з лаунчера разом із файлом.",

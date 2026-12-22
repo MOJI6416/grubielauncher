@@ -27,7 +27,7 @@ export type DisplayItem =
       collapsed: boolean;
       entries: ContentEntry[];
     }
-  | { kind: "row"; entry: ContentEntry; rowIndex: number };
+  | { kind: "row"; entry: ContentEntry; rowIndex: number; groupId?: string };
 
 export function normalizeGroupName(name: string): string {
   return name.trim().replace(/\s+/g, " ").slice(0, NAME_LIMIT);
@@ -127,6 +127,20 @@ export function groupOf(file: ModGroupsFile, key: string): string {
     : UNGROUPED_ID;
 }
 
+export function groupSpan(
+  items: DisplayItem[],
+  groupId: string,
+): { first: number; last: number } | null {
+  const first = items.findIndex(
+    (item) => item.kind === "header" && item.groupId === groupId,
+  );
+  if (first === -1) return null;
+
+  let last = first;
+  while (items[last + 1]?.kind === "row") last += 1;
+  return { first, last };
+}
+
 export function groupRows(
   entries: ContentEntry[],
   file: ModGroupsFile,
@@ -167,7 +181,12 @@ export function groupRows(
     if (collapsed) continue;
 
     for (const entry of members) {
-      items.push({ kind: "row", entry, rowIndex: rows.length });
+      items.push({
+        kind: "row",
+        entry,
+        rowIndex: rows.length,
+        groupId: group.id,
+      });
       rows.push(entry);
     }
   }

@@ -3,6 +3,7 @@ import { useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
   Check,
+  Link2,
   RefreshCw,
   TriangleAlert,
   UserRound,
@@ -21,7 +22,9 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
+import { DropVeil } from "@renderer/components/DropVeil";
 import { Hint } from "@renderer/components/Hint";
+import { useDropZone } from "@renderer/utilities/useDropZone";
 import { PageHeader } from "@renderer/components/layout/PageHeader";
 import {
   accountsUnreadableAtom,
@@ -185,20 +188,20 @@ export function AccountsPanel() {
     if (account.type !== "plain") startSignIn(account.type);
   };
 
-  const dropProps = {
-    onDragOver: (event: React.DragEvent) => {
-      if (event.dataTransfer.types.includes("text/plain")) {
-        event.preventDefault();
-        event.dataTransfer.dropEffect = "copy";
-      }
-    },
-    onDrop: (event: React.DragEvent) => {
+  const { over: dropEffect, zone: dropZone } = useDropZone({
+    accept: (event) =>
+      event.dataTransfer.types.includes("text/plain") &&
+      !(event.target instanceof HTMLInputElement)
+        ? "copy"
+        : null,
+    onDrop: (event) => {
       const server = readDroppedServer(event);
-      if (!server) return;
-      event.preventDefault();
-      openForm({ kind: "yggdrasil", server, login: "" });
+      if (server) openForm({ kind: "yggdrasil", server, login: "" });
     },
-  };
+  });
+  const dropVeil = dropEffect !== null && (
+    <DropVeil icon={Link2} label={t("accounts.dropServer")} />
+  );
 
   const risk = pendingRemoval
     ? removalRisk(accounts, pendingRemoval, {
@@ -264,9 +267,10 @@ export function AccountsPanel() {
       <div className="flex h-full min-h-0 flex-col gap-3">
         {header}
         <div
-          className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2"
-          {...dropProps}
+          className="surface-lit relative min-h-0 flex-1 rounded-xl bg-surface-2"
+          {...dropZone}
         >
+          {dropVeil}
           <AccountsWelcome connectivity={connectivity} onPick={pickProvider} />
         </div>
       </div>
@@ -277,9 +281,10 @@ export function AccountsPanel() {
     <div className="flex h-full min-h-0 flex-col gap-3">
       {header}
       <div
-        className="grid min-h-0 flex-1 grid-cols-[19rem_minmax(0,1fr)] gap-3"
-        {...dropProps}
+        className="relative grid min-h-0 flex-1 grid-cols-[19rem_minmax(0,1fr)] gap-3"
+        {...dropZone}
       >
+        {dropVeil}
         <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
           {accounts.length > 0 && (
             <div className="surface-lit flex shrink-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
