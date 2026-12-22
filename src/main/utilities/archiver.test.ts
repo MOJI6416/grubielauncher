@@ -403,6 +403,55 @@ describe("reading unusual archives", () => {
     );
   });
 
+  it("skips the entry count and ratio limits only for our own archives", async () => {
+    const own = { ...LIMITS, isOwnArchive: true };
+    const zeros = Buffer.alloc(30 * 1024 * 1024);
+    const crowded = await save(
+      [
+        { name: "zeros.bin", data: zeros },
+        ...Array.from({ length: 100_001 }, (_, index) => ({
+          name: String(index),
+        })),
+      ],
+      { zip64: { hidesPlainEnd: true } },
+    );
+    const pick = (name: string) =>
+      name === "zeros.bin" ? path.join(root, name) : null;
+
+    expect(await listZipEntries(crowded, own)).toHaveLength(100_002);
+    expect(await extractZipEntries(crowded, pick, own)).toBe(1);
+    const restored = await fs.readFile(path.join(root, "zeros.bin"));
+    expect(restored.equals(zeros)).toBe(true);
+    await expect(extractZipEntries(crowded, pick, LIMITS)).rejects.toThrow(
+      "Zip archive contains too many entries",
+    );
+
+    const packed = await save([{ name: "zeros.bin", data: zeros }]);
+    await extractZip(packed, path.join(root, "own"), own);
+    await expect(
+      extractZip(packed, path.join(root, "foreign"), LIMITS),
+    ).rejects.toThrow('Suspicious zip compression ratio: "zeros.bin"');
+  });
+
+  it("keeps the size limits for our own archives", async () => {
+    const zeros = Buffer.alloc(30 * 1024 * 1024);
+    const out = path.join(root, "out");
+    const packed = await save([{ name: "zeros.bin", data: zeros }]);
+    await expect(
+      extractZip(packed, out, {
+        maxTotalUncompressedBytes: 20 * 1024 * 1024,
+        isOwnArchive: true,
+      }),
+    ).rejects.toThrow('Zip entry exceeds size limit: "zeros.bin"');
+
+    const lying = await save([
+      { name: "zeros.bin", data: zeros, size: 5 * 1024 * 1024 },
+    ]);
+    await expect(
+      extractZip(lying, out, { ...LIMITS, isOwnArchive: true }),
+    ).rejects.toThrow('Invalid decompressed zip entry size: "zeros.bin"');
+  });
+
   it("unpacks large files whole and keeps the original of a linked copy", async () => {
     const data = Buffer.concat([
       randomBytes(3 * 1024 * 1024),

@@ -42,6 +42,7 @@ const BACKUP_COMPRESSION_LEVEL = 6;
 const RESTORE_ARCHIVE_LIMITS = {
   maxArchiveBytes: MAX_RESTORE_ARCHIVE_BYTES,
   maxTotalUncompressedBytes: 4 * MAX_BACKUP_WORLD_BYTES,
+  isOwnArchive: true,
 };
 
 interface PendingRestore {

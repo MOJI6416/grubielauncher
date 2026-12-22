@@ -31,6 +31,7 @@ export interface ArchiveLimits {
 export interface StreamArchiveLimits {
   maxArchiveBytes: number;
   maxTotalUncompressedBytes: number;
+  isOwnArchive?: boolean;
 }
 
 export const LARGE_ARCHIVE_LIMITS: StreamArchiveLimits = {
@@ -54,6 +55,7 @@ interface DirectoryLimits {
   maxEntryBytes: number;
   maxTotalUncompressedBytes: number;
   allowEncrypted?: boolean;
+  allowsAnyRatio?: boolean;
 }
 
 export interface ZipArchiveEntry {
@@ -87,7 +89,13 @@ function assertEntrySizes(
   if (size > 0 && compressedSize <= 0) {
     throw new Error(`Invalid compressed zip entry: "${name}"`);
   }
+}
 
+function assertEntryRatio(
+  name: string,
+  size: number,
+  compressedSize: number,
+): void {
   if (
     size >= MIN_RATIO_CHECK_BYTES &&
     compressedSize > 0 &&
@@ -198,6 +206,7 @@ export async function readEntryData(entry: ZipArchiveEntry): Promise<Buffer> {
     entry.compressedSize,
     MAX_ENTRY_BYTES,
   );
+  assertEntryRatio(entry.entryName, entry.size, entry.compressedSize);
 
   const source = entrySources.get(entry);
   if (!source) throw new Error(`Unknown zip entry: "${entry.entryName}"`);
@@ -223,6 +232,7 @@ function streamLimits(limits: StreamArchiveLimits): DirectoryLimits {
   return {
     maxEntryBytes: limits.maxTotalUncompressedBytes,
     maxTotalUncompressedBytes: limits.maxTotalUncompressedBytes,
+    allowsAnyRatio: limits.isOwnArchive,
   };
 }
 
@@ -245,6 +255,7 @@ function assertDirectory(
     if (record.isDirectory) continue;
 
     assertEntrySizes(name, size, compressedSize, limits.maxEntryBytes);
+    if (!limits.allowsAnyRatio) assertEntryRatio(name, size, compressedSize);
     totalSize += size;
     if (totalSize > limits.maxTotalUncompressedBytes) {
       throw new Error("Zip archive exceeds uncompressed size limit");
@@ -258,7 +269,7 @@ async function openStreamed(
 ): Promise<ZipReader> {
   await assertArchiveFile(zipPath, limits.maxArchiveBytes);
   return openChecked(
-    openZipFile(zipPath, DIRECTORY_LIMITS),
+    openZipFile(zipPath, limits.isOwnArchive ? {} : DIRECTORY_LIMITS),
     streamLimits(limits),
   );
 }
@@ -479,7 +490,7 @@ export async function createZipArchive(
 export async function extractZip(
   zipPath: string,
   destination: string,
-  limits?: ArchiveLimits,
+  limits?: Partial<StreamArchiveLimits>,
   shouldSkipEntry?: (entryName: string) => boolean,
   onProgress?: ExtractProgressListener,
 ): Promise<void> {
@@ -491,13 +502,7 @@ export async function extractZip(
       shouldSkipEntry?.(entryName)
         ? null
         : getSafeExtractPath(destination, entryName),
-    {
-      maxArchiveBytes:
-        limits?.maxArchiveBytes ?? LARGE_ARCHIVE_LIMITS.maxArchiveBytes,
-      maxTotalUncompressedBytes:
-        limits?.maxTotalUncompressedBytes ??
-        LARGE_ARCHIVE_LIMITS.maxTotalUncompressedBytes,
-    },
+    { ...LARGE_ARCHIVE_LIMITS, ...limits },
     onProgress,
   );
 }

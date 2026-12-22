@@ -57,6 +57,7 @@ import {
   selectPrunableBackups,
   shouldAutoBackup,
 } from "./worldBackups";
+import { FREE_SPACE_MARGIN_BYTES } from "./diskSpace";
 import { gameProcesses } from "./runtime";
 import { INSTANCE_ID_FILE } from "@/shared/instancePrivacy";
 import { IWorldBackup, normalizeWorldBackupKeep } from "@/types/WorldBackup";
@@ -338,6 +339,63 @@ describe("world backup round trip", () => {
     expect(remaining.backups).toHaveLength(1);
     expect(remaining.backups[0].trigger).toBe("preRestore");
   });
+
+  it("restores a world with a file that compresses extremely well", async () => {
+    await seedWorld("original");
+    const zeros = Buffer.alloc(30 * 1024 * 1024);
+    const zerosPath = path.join(worldPath, "region", "r.1.0.mca");
+    await fs.writeFile(zerosPath, zeros);
+
+    const created = await createWorldBackup(worldPath, "manual", 5);
+    expect(created.ok).toBe(true);
+    if (!created.ok) return;
+    expect(created.backup.size).toBeLessThan(zeros.length / 200);
+
+    await seedWorld("changed");
+    hoisted.freeBytes = FREE_SPACE_MARGIN_BYTES + zeros.length;
+    expect(await restoreWorldBackup(created.backup.id, worldPath, 5)).toEqual({
+      ok: false,
+      error: "notEnoughSpace",
+    });
+    expect(await readMarker()).toBe("changed");
+
+    hoisted.freeBytes = null;
+    const restored = await restoreWorldBackup(created.backup.id, worldPath, 5);
+    expect(restored.ok).toBe(true);
+    expect(await readMarker()).toBe("original");
+    expect((await fs.readFile(zerosPath)).equals(zeros)).toBe(true);
+  });
+
+  it.runIf(process.env.GRUBIE_LARGE_ZIP === "1")(
+    "restores a world with more than 100,000 files",
+    async () => {
+      await seedWorld("original");
+      const crowded = path.join(worldPath, "data");
+      await fs.ensureDir(crowded);
+      const names = Array.from({ length: 100_001 }, (_, index) => `${index}`);
+      const queue = names.values();
+      const seed = async () => {
+        for (const name of queue) {
+          await fs.writeFile(path.join(crowded, name), name);
+        }
+      };
+      await Promise.all(Array.from({ length: 16 }, seed));
+
+      const created = await createWorldBackup(worldPath, "manual", 5);
+      expect(created.ok).toBe(true);
+      if (!created.ok) return;
+
+      await seedWorld("changed");
+      const restored = await restoreWorldBackup(created.backup.id, worldPath, 5);
+      expect(restored.ok).toBe(true);
+      expect(await readMarker()).toBe("original");
+      expect(await fs.readdir(crowded)).toHaveLength(names.length);
+      expect(await fs.readFile(path.join(crowded, "100000"), "utf-8")).toBe(
+        "100000",
+      );
+    },
+    600_000,
+  );
 
   it("restores an older backup without destroying it", async () => {
     await seedWorld("state-a");
