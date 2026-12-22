@@ -37,6 +37,78 @@ $run = Get-ItemProperty -LiteralPath 'HKCU:\\Software\\Microsoft\\Windows\\Curre
 @{ copies = $copies; loginCommand = $run.'com.grubielauncher' } | ConvertTo-Json -Depth 4 -Compress
 `;
 
+const UNINSTALL_ROOTS = [
+  "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+  "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+  "HKLM\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+];
+const REGISTRY_TIMEOUT_MS = 1500;
+
+export function registeredExecutables(output: string): string[] {
+  return [
+    ...output.matchAll(/^\s+DisplayIcon\s+REG_(?:EXPAND_)?SZ\s+(.+?)\r?$/gm),
+  ]
+    .map(([, icon]) => icon.replace(/,\s*-?\d+$/, "").replace(/^"|"$/g, ""))
+    .filter(
+      (exe) =>
+        path.win32.basename(exe).toLowerCase() === "grubie launcher.exe",
+    );
+}
+
+export function isRegistryPathOf(registered: string, exe: string): boolean {
+  const pattern = path.win32
+    .resolve(exe)
+    .split(/([^\x20-\x7e]+)/)
+    .map((part, index) =>
+      index % 2 ? "[^\\\\]+" : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+    )
+    .join("");
+  return new RegExp(`^${pattern}$`, "i").test(registered);
+}
+
+function hasCurrentLoginItem(exe: string): boolean {
+  return app
+    .getLoginItemSettings()
+    .launchItems.filter((item) => item.name === WINDOWS_LOGIN_ITEM_NAME)
+    .every(
+      (item) =>
+        sameWindowsExecutable(item.path, exe) &&
+        item.args.join(" ") === HIDDEN_START_FLAG,
+    );
+}
+
+function searchRegistry(root: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    execFile(
+      path.win32.join(
+        process.env.SystemRoot || "C:\\Windows",
+        "System32",
+        "reg.exe",
+      ),
+      ["query", root, "/s", "/f", "Grubie Launcher.exe", "/d"],
+      { windowsHide: true, timeout: REGISTRY_TIMEOUT_MS, encoding: "latin1" },
+      (error, stdout, stderr) => {
+        if (!error) resolve(stdout);
+        else if (error.code === 1 && !stderr.trim()) resolve("");
+        else reject(error);
+      },
+    );
+  });
+}
+
+async function isOnlyInstalledCopy(exe: string): Promise<boolean> {
+  try {
+    if (!hasCurrentLoginItem(exe)) return false;
+    const found = await Promise.all(UNINSTALL_ROOTS.map(searchRegistry));
+    const copies = found.flatMap(registeredExecutables);
+    return (
+      copies.length <= 1 && copies.every((copy) => isRegistryPathOf(copy, exe))
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function sameWindowsExecutable(left: string, right: string): boolean {
   return (
     path.win32.resolve(left).toLowerCase() ===
@@ -78,6 +150,7 @@ export async function recoverWindowsStartup(options: {
 }): Promise<boolean> {
   if (process.platform !== "win32" || !app.isPackaged || isPortable())
     return false;
+  if (await isOnlyInstalledCopy(process.execPath)) return false;
   try {
     const powershell = path.win32.join(
       process.env.SystemRoot || "C:\\Windows",

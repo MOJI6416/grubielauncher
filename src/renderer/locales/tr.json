@@ -3856,7 +3856,7 @@
     "catalogLoadError": "Katalog yüklenemedi",
     "catalogLoadErrorHint": "Grubie sunucusu yanıt vermedi: bir dakika sonra tekrar deneyin.",
     "catalogLoadErrorAuth": "Yayımladığınız skinleri görmek için yeniden giriş yapın.",
-    "removeFromGalleryConfirm": "“{{name}}” galeriye ancak yeniden yayımlanıp moderasyondan geçince döner.",
+    "removeFromGalleryConfirm": "“{{name}}” galeride ancak yeniden yayımlanıp moderasyondan geçince görünür.",
     "removeFromGalleryError": "Galeriden kaldırılamadı",
     "removedFromGallery": "Galeriden kaldırıldı",
     "deleteCapeConfirm": "“{{name}}” pelerini dosyasıyla birlikte başlatıcıdan silinecek.",

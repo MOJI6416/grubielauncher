@@ -817,21 +817,19 @@ export function CatalogPanel({
                         </p>
                       </div>
                     ) : null}
-                    {selected.status === "rejected" ? (
-                      <Button
-                        variant="destructive"
-                        size="sm"
-                        disabled={deletingId !== null}
-                        onClick={() => setConfirmDelete(selected)}
-                      >
-                        {deletingId === selected.id ? (
-                          <Loader2 className="animate-spin" />
-                        ) : (
-                          <Trash2 />
-                        )}
-                        {t("manageSkins.removeFromGallery")}
-                      </Button>
-                    ) : null}
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      disabled={!isOnline || deletingId !== null}
+                      onClick={() => setConfirmDelete(selected)}
+                    >
+                      {deletingId === selected.id ? (
+                        <Loader2 className="animate-spin" />
+                      ) : (
+                        <Trash2 />
+                      )}
+                      {t("manageSkins.removeFromGallery")}
+                    </Button>
                   </>
                 ) : (
                   <Button

@@ -3856,7 +3856,7 @@
     "catalogLoadError": "Katalog konnte nicht geladen werden",
     "catalogLoadErrorHint": "Der Grubie-Server antwortet nicht: Versuchen Sie es in einer Minute erneut.",
     "catalogLoadErrorAuth": "Melden Sie sich erneut an, um Ihre veröffentlichten Skins zu sehen.",
-    "removeFromGalleryConfirm": "„{{name}}“ kehrt erst nach erneuter Veröffentlichung und Moderation in die Galerie zurück.",
+    "removeFromGalleryConfirm": "„{{name}}“ erscheint erst nach erneuter Veröffentlichung und Moderation in der Galerie.",
     "removeFromGalleryError": "Aus der Galerie nicht entfernt",
     "removedFromGallery": "Aus der Galerie entfernt",
     "deleteCapeConfirm": "Der Umhang „{{name}}“ wird samt Datei aus dem Launcher gelöscht.",

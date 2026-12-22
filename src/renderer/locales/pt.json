@@ -3891,7 +3891,7 @@
     "catalogLoadError": "Não foi possível carregar o catálogo",
     "catalogLoadErrorHint": "O servidor do Grubie não respondeu: tente de novo em um minuto.",
     "catalogLoadErrorAuth": "Entre de novo para ver as skins que você publicou.",
-    "removeFromGalleryConfirm": "“{{name}}” só volta à galeria depois de uma nova publicação e moderação.",
+    "removeFromGalleryConfirm": "“{{name}}” só aparece na galeria depois de uma nova publicação e moderação.",
     "removeFromGalleryError": "Não foi possível remover da galeria",
     "removedFromGallery": "Removida da galeria",
     "deleteCapeConfirm": "A capa “{{name}}” será excluída do launcher junto com o arquivo dela.",

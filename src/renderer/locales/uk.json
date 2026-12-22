@@ -3912,7 +3912,7 @@
     "catalogLoadError": "Не вдалося завантажити каталог",
     "catalogLoadErrorHint": "Сервер Grubie не відповів: спробуйте за хвилину.",
     "catalogLoadErrorAuth": "Увійдіть в акаунт знову, щоб побачити опубліковані скіни.",
-    "removeFromGalleryConfirm": "«{{name}}» повернеться до галереї лише після нової публікації та перевірки.",
+    "removeFromGalleryConfirm": "«{{name}}» з’явиться в галереї лише після нової публікації та перевірки.",
     "removeFromGalleryError": "Не вдалося прибрати скін з галереї",
     "removedFromGallery": "Скін прибрано з галереї",
     "deleteCapeConfirm": "Плащ «{{name}}» буде видалено з лаунчера разом із файлом.",

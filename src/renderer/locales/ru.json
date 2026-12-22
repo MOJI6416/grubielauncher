@@ -3912,7 +3912,7 @@
     "catalogLoadError": "Не удалось загрузить каталог",
     "catalogLoadErrorHint": "Сервер Grubie не ответил: попробуйте через минуту.",
     "catalogLoadErrorAuth": "Войдите в аккаунт заново, чтобы увидеть опубликованные скины.",
-    "removeFromGalleryConfirm": "«{{name}}» вернётся в галерею только после новой публикации и проверки.",
+    "removeFromGalleryConfirm": "«{{name}}» появится в галерее только после новой публикации и проверки.",
     "removeFromGalleryError": "Не удалось убрать скин из галереи",
     "removedFromGallery": "Скин убран из галереи",
     "deleteCapeConfirm": "Плащ «{{name}}» будет удалён из лаунчера вместе с файлом.",

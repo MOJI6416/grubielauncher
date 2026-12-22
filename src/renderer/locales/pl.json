@@ -3923,7 +3923,7 @@
     "catalogLoadError": "Nie udało się wczytać katalogu",
     "catalogLoadErrorHint": "Serwer Grubie nie odpowiedział: spróbuj za minutę.",
     "catalogLoadErrorAuth": "Zaloguj się ponownie, aby zobaczyć opublikowane skiny.",
-    "removeFromGalleryConfirm": "„{{name}}” wróci do galerii dopiero po ponownej publikacji i moderacji.",
+    "removeFromGalleryConfirm": "„{{name}}” pojawi się w galerii dopiero po ponownej publikacji i moderacji.",
     "removeFromGalleryError": "Nie udało się usunąć z galerii",
     "removedFromGallery": "Usunięto z galerii",
     "deleteCapeConfirm": "Peleryna „{{name}}” zostanie usunięta z launchera razem z plikiem.",

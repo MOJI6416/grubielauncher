@@ -3856,7 +3856,7 @@
     "catalogLoadError": "Could not load the catalog",
     "catalogLoadErrorHint": "The Grubie server didn't respond: try again in a minute.",
     "catalogLoadErrorAuth": "Sign in again to see the skins you published.",
-    "removeFromGalleryConfirm": "\"{{name}}\" returns to the gallery only after a new publication and moderation.",
+    "removeFromGalleryConfirm": "\"{{name}}\" will appear in the gallery only after a new publication and moderation.",
     "removeFromGalleryError": "Couldn't remove from the gallery",
     "removedFromGallery": "Removed from the gallery",
     "deleteCapeConfirm": "The cape \"{{name}}\" will be deleted from the launcher along with its file.",

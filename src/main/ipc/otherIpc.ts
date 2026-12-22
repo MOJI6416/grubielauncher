@@ -22,6 +22,7 @@ import {
 import { UI_SCALES, type UiScaleState } from '@/shared/uiScale'
 import { BIG_MODE_FLAG, type LauncherRuntime } from '@/types/LauncherRuntime'
 import { getPortableRoot } from '../utilities/portable'
+import { openPath } from '../utilities/openPath'
 import { getLauncherPaths } from '../utilities/other'
 import { archiveWorldStatsSafely } from '../utilities/worlds'
 import { GAME_TEXTURE_ENTRY, GameTextures, readGameTextures } from '../utilities/gameTextures'
@@ -400,7 +401,7 @@ export function registerOtherIpc() {
       }
     }
 
-    const failure = await shell.openPath(p)
+    const failure = await openPath(p)
     if (failure) throw new Error(failure)
   })
 

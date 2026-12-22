@@ -3891,7 +3891,7 @@
     "catalogLoadError": "Impossible de charger le catalogue",
     "catalogLoadErrorHint": "Le serveur Grubie n’a pas répondu : réessayez dans une minute.",
     "catalogLoadErrorAuth": "Reconnectez-vous pour voir les skins que vous avez publiés.",
-    "removeFromGalleryConfirm": "« {{name}} » ne reviendra dans la galerie qu’après une nouvelle publication et modération.",
+    "removeFromGalleryConfirm": "« {{name}} » n’apparaîtra dans la galerie qu’après une nouvelle publication et modération.",
     "removeFromGalleryError": "Impossible de retirer le skin de la galerie",
     "removedFromGallery": "Retiré de la galerie",
     "deleteCapeConfirm": "La cape « {{name}} » sera supprimée du launcher avec son fichier.",
