@@ -1749,7 +1749,20 @@
         "fail": "Nem o servidor oficial nem o alternativo respondem — troque o DNS para 1.1.1.1 ou use uma VPN."
       },
       "heading": "Verificação de conexão",
-      "switchTo": "Mudar para “{{source}}”"
+      "switchTo": "Mudar para “{{source}}”",
+      "computer": "Seu computador",
+      "latency": "{{value}} ms",
+      "average": "{{value}} em média",
+      "waiting": "Aguardando resposta: {{names}}",
+      "outcome": {
+        "ok": "Tudo responde",
+        "partial": "Sem resposta: {{names}}",
+        "offline": "Sem conexão"
+      },
+      "advice": {
+        "partial": "Para acessar o resto, troque o DNS para 1.1.1.1 ou use uma VPN.",
+        "offline": "Verifique o cabo ou o Wi-Fi, depois o antivírus e o firewall."
+      }
     },
     "crashTelemetry": "Diagnósticos de crash",
     "crashTelemetryDescription": "Numa falha, envia o código e a linha do erro — sem nick e sem logs",

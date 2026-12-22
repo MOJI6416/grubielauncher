@@ -25,7 +25,12 @@ import { getPortableRoot } from '../utilities/portable'
 import { getLauncherPaths } from '../utilities/other'
 import { archiveWorldStatsSafely } from '../utilities/worlds'
 import { GAME_TEXTURE_ENTRY, GameTextures, readGameTextures } from '../utilities/gameTextures'
-import { getConnectivityPlan, runConnectivityTests } from '../utilities/connectivityTest'
+import {
+  getConnectivityPlan,
+  KNOCK_GAP_MS,
+  runConnectivityTests
+} from '../utilities/connectivityTest'
+import { createSharedConnectivityRun } from '../utilities/connectivityRun'
 import { ConnectivityCheckPlanEntry, ConnectivityCheckResult } from '@/types/Connectivity'
 import {
   getDownloadSource,
@@ -66,7 +71,11 @@ import type { LaunchShortcutTarget } from '@/shared/launchLink'
 import { installAppMenu } from '../windows/macApp'
 import { assertSafeVersionName } from '@/shared/versionName'
 
-let activeConnectivityRun: Promise<ConnectivityCheckResult[]> | null = null
+const joinConnectivityRun = createSharedConnectivityRun(async (onEvent) => {
+  const results = await runConnectivityTests({ onEvent, gapMs: KNOCK_GAP_MS })
+  updateMojangReachableFromConnectivity(results)
+  return results
+})
 
 const MAX_PATH_LENGTH = 4096
 const CLIPBOARD_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg'])
@@ -535,26 +544,11 @@ export function registerOtherIpc() {
     getConnectivityPlan()
   )
 
-  handleSafe<ConnectivityCheckResult[]>('connectivity:test', [], async (event) => {
-    if (activeConnectivityRun) return await activeConnectivityRun
-
-    activeConnectivityRun = (async () => {
-      const results = await runConnectivityTests((result) => {
-        try {
-          if (!event.sender.isDestroyed()) {
-            event.sender.send('connectivity:result', result)
-          }
-        } catch {}
-      })
-
-      updateMojangReachableFromConnectivity(results)
-      return results
-    })().finally(() => {
-      activeConnectivityRun = null
+  handleSafe<ConnectivityCheckResult[]>('connectivity:test', [], ({ sender }) =>
+    joinConnectivityRun(sender.id, (event) => {
+      if (!sender.isDestroyed()) sender.send('connectivity:event', event)
     })
-
-    return await activeConnectivityRun
-  })
+  )
 
   handleSafe<void, [DownloadSource]>('mirror:setSource', undefined, async (_, source) => {
     if (!DOWNLOAD_SOURCES.includes(source)) return

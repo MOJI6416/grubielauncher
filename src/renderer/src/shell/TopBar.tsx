@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
@@ -51,6 +52,11 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
     isBackendOnline,
   })[0];
 
+  const [shift, setShift] = useState({ problem, count: 0 });
+  if (shift.problem !== problem) {
+    setShift({ problem, count: shift.count + 1 });
+  }
+
   const status = problem
     ? t(`app.serviceStatus.${problem}`)
     : t("app.serviceStatus.ok");
@@ -74,6 +80,20 @@ export function TopBar({ onOpenPalette }: { onOpenPalette: () => void }) {
       >
         <span className="relative flex size-4 shrink-0 items-center justify-center">
           <BrandMark className="size-4 text-foreground" />
+          {shift.count > 0 && (
+            <span
+              key={shift.count}
+              aria-hidden
+              data-once
+              className={`link-pulse -right-1 -bottom-1 size-1.5 [--ripple-to:4] ${
+                problem === "internet"
+                  ? "text-destructive"
+                  : problem
+                    ? "text-warning"
+                    : "text-success"
+              }`}
+            />
+          )}
           <Hint content={status} side="bottom">
             <span
               aria-label={status}

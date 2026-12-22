@@ -21,3 +21,7 @@ export interface ConnectivityCheckResult {
   latencyMs: number | null
   error?: string
 }
+
+export type ConnectivityEvent =
+  | { kind: 'start'; id: string; at: number }
+  | { kind: 'result'; result: ConnectivityCheckResult; at: number }

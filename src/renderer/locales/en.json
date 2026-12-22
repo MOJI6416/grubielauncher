@@ -1728,7 +1728,20 @@
         "fail": "Neither the official nor the backup server responds — set DNS to 1.1.1.1 or use a VPN."
       },
       "heading": "Connection check",
-      "switchTo": "Switch to “{{source}}”"
+      "switchTo": "Switch to “{{source}}”",
+      "computer": "Your computer",
+      "latency": "{{value}} ms",
+      "average": "{{value}} on average",
+      "waiting": "Waiting for: {{names}}",
+      "outcome": {
+        "ok": "Everything is online",
+        "partial": "Not responding: {{names}}",
+        "offline": "No connection"
+      },
+      "advice": {
+        "partial": "To reach the rest, set DNS to 1.1.1.1 or use a VPN.",
+        "offline": "Check the cable or Wi-Fi, then the antivirus and firewall."
+      }
     },
     "crashTelemetry": "Crash diagnoses",
     "crashTelemetryDescription": "On a failure, sends the error code and line — no nickname, no logs",

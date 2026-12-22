@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import { formatNumber } from "@renderer/utilities/numbers";
 import { MotdSpan, motdColorVariable, motdLines } from "./motd";
-import { latencyBars, latencyTone } from "./ping";
+import { latencyBars, latencyTone, type LatencyTone } from "./ping";
 import { serverIconDataUrl } from "./serverIcon";
 
 const TONE_CLASS = {
@@ -105,14 +105,16 @@ export function MotdText({
 export function PingBars({
   latencyMs,
   offline,
+  bars = offline ? 0 : latencyBars(latencyMs),
+  tone = latencyTone(latencyMs),
   className,
 }: {
   latencyMs?: number;
   offline?: boolean;
+  bars?: number;
+  tone?: LatencyTone;
   className?: string;
 }) {
-  const bars = offline ? 0 : latencyBars(latencyMs);
-  const tone = TONE_CLASS[latencyTone(latencyMs)];
 
   return (
     <span className={cn("flex items-end gap-[2px]", className)} aria-hidden>
@@ -122,7 +124,7 @@ export function PingBars({
           style={{ height: 4 + index * 2 }}
           className={cn(
             "w-[3px] rounded-[1px]",
-            index < bars ? tone : "bg-surface-3",
+            index < bars ? TONE_CLASS[tone] : "bg-surface-3",
           )}
         />
       ))}

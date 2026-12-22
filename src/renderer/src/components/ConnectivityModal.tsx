@@ -3,16 +3,14 @@ import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRightLeft,
-  Check,
   ClipboardCopy,
   ExternalLink,
-  Loader2,
   RefreshCw,
-  X,
 } from "@/components/icons";
 
 import { Button } from "@/components/ui/button";
 import type { DownloadSource } from "@/types/Settings";
+import { isMotionReduced } from "@/lib/motionPreference";
 import { Hint } from "@renderer/components/Hint";
 import { STATUS_URL } from "@/shared/config";
 import {
@@ -24,10 +22,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import type {
-  ConnectivityCheckPlanEntry,
-  ConnectivityCheckResult,
-} from "@/types/Connectivity";
+import type { ConnectivityCheckPlanEntry } from "@/types/Connectivity";
 import { settingsAtom } from "@renderer/stores/atoms";
 import {
   getDownloadVerdict,
@@ -36,35 +31,37 @@ import {
 import { useSettingsWriter } from "@renderer/features/settings/useSettingsWriter";
 import { countFeature } from "@renderer/features/usage/usage";
 import {
+  applyConnectivityEvent,
   buildConnectivityReport,
+  connectivityOutcome,
+  connectivityTone,
+  finishConnectivity,
   groupConnectivity,
-  latencyTone,
-  mergeConnectivityResult,
+  linkResults,
+  nameChecks,
+  type ConnectivityLinks,
 } from "@renderer/features/install/connectivityModel";
+import { REACH_MS, RETURN_MS } from "@renderer/features/install/linkFlight";
+import { LinkScene, TONE_TEXT } from "@renderer/features/install/LinkScene";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { showFailureToast } from "@renderer/utilities/failures";
 
 const api = window.api;
 
-const LATENCY_TONE = {
-  fast: "text-success",
-  ok: "text-faint",
-  slow: "text-warning",
-};
+const SCENE_READY_MS = 150;
 
-export function ConnectivityModal({
-  initialResults = [],
-  onClose,
-}: {
-  initialResults?: ConnectivityCheckResult[];
-  onClose: () => void;
-}) {
+const moment = (ms: number) =>
+  new Promise<void>((resolve) => {
+    window.setTimeout(resolve, isMotionReduced() ? 0 : ms);
+  });
+
+export function ConnectivityModal({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const settings = useAtomValue(settingsAtom);
   const { commit } = useSettingsWriter();
-  const [results, setResults] = useState(initialResults);
+  const [links, setLinks] = useState<ConnectivityLinks>({});
   const [plan, setPlan] = useState<ConnectivityCheckPlanEntry[]>([]);
-  const [isTesting, setTesting] = useState(false);
+  const [isTesting, setTesting] = useState(true);
   const runRef = useRef(0);
 
   const runTest = async () => {
@@ -72,19 +69,24 @@ export function ConnectivityModal({
     runRef.current = run;
 
     setTesting(true);
-    setResults([]);
+    setLinks({});
 
     try {
+      await moment(SCENE_READY_MS);
+      if (runRef.current !== run) return;
+
       const final = await api.connectivity.test();
-      if (runRef.current === run) setResults(final);
+      if (runRef.current !== run) return;
+      setLinks((current) => finishConnectivity(current, final, Date.now()));
+      await moment(REACH_MS + RETURN_MS);
     } finally {
       if (runRef.current === run) setTesting(false);
     }
   };
 
   useEffect(() => {
-    return api.connectivity.onResult((result) => {
-      setResults((current) => mergeConnectivityResult(current, result));
+    return api.connectivity.onEvent((event) => {
+      setLinks((current) => applyConnectivityEvent(current, event));
     });
   }, []);
 
@@ -99,20 +101,39 @@ export function ConnectivityModal({
   }, []);
 
   useEffect(() => {
-    if (initialResults.length === 0) void runTest();
+    void runTest();
+    return () => {
+      runRef.current += 1;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const results = linkResults(links);
   const verdict = getDownloadVerdict(results, settings.downloadSource);
+  const outcome = connectivityOutcome(results);
+  const tone = connectivityTone(outcome, verdict);
   const switchTargets = isTesting ? [] : switchSourceTargets(verdict);
-  const groups = groupConnectivity(results, plan);
-  const okCount = results.filter((result) => result.ok).length;
-  const verdictText = isTesting
+  const views = groupConnectivity(results, plan);
+
+  const headline = isTesting
     ? t("settings.connectivity.running")
-    : results.length === 0
+    : outcome === "empty"
       ? t("settings.connectivity.noResults")
-      : t(`settings.connectivity.downloads.${verdict.messageKey}`);
-  const total = plan.length || results.length;
+      : t(`settings.connectivity.outcome.${outcome}`, {
+          names: nameChecks(results.filter((result) => !result.ok)),
+        });
+
+  const waiting = nameChecks(plan.filter((entry) => !links[entry.id]?.result));
+  const downloads = t(`settings.connectivity.downloads.${verdict.messageKey}`);
+  const details = isTesting
+    ? waiting && t("settings.connectivity.waiting", { names: waiting })
+    : outcome === "empty"
+      ? ""
+      : outcome === "offline"
+        ? t("settings.connectivity.advice.offline")
+        : outcome === "partial" && verdict.downloadsOk
+          ? `${downloads}. ${t("settings.connectivity.advice.partial")}`
+          : downloads;
 
   const copyReport = async () => {
     await copyWithFeedback(
@@ -120,9 +141,9 @@ export function ConnectivityModal({
     );
   };
 
-  const switchSource = async (source: DownloadSource) => {
+  const switchSource = async (next: DownloadSource) => {
     countFeature("connectivity.switchSource");
-    await commit({ downloadSource: source });
+    await commit({ downloadSource: next });
   };
 
   return (
@@ -132,7 +153,15 @@ export function ConnectivityModal({
         if (!open) onClose();
       }}
     >
-      <DialogContent framed className="max-h-[85vh] sm:max-w-xl">
+      <DialogContent
+        framed
+        className="sm:max-w-5xl"
+        onOpenAutoFocus={(event) => {
+          event.preventDefault();
+          if (event.currentTarget instanceof HTMLElement)
+            event.currentTarget.focus();
+        }}
+      >
         <DialogHeader>
           <DialogTitle>{t("settings.connectivity.heading")}</DialogTitle>
           <DialogDescription>
@@ -140,75 +169,41 @@ export function ConnectivityModal({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="mx-5 mb-3 shrink-0 rounded-xl bg-surface-2 px-4 py-3">
-          <div className="flex items-center gap-3">
-            <div className="min-w-0 flex-1">
-              <Hint
-                content={`${t("settings.downloadSource")}: ${t(`settings.downloadSourceOptions.${settings.downloadSource}`)}`}
-                variant="text"
-                truncatedOnly
+        <div className="surface-lit mx-5 mb-3 flex h-17 shrink-0 items-center gap-4 rounded-xl bg-surface-2 px-4">
+          <div role="status" className="min-w-0 flex-1">
+            <Hint content={headline} variant="text" truncatedOnly>
+              <p
+                className={`truncate text-sm font-semibold ${
+                  isTesting ? "text-foreground" : TONE_TEXT[tone]
+                }`}
               >
-                <p className="truncate text-xs text-faint">
-                  {t("settings.downloadSource")}:{" "}
-                  <span className="text-muted-foreground">
-                    {t(
-                      `settings.downloadSourceOptions.${settings.downloadSource}`,
-                    )}
-                  </span>
-                </p>
-              </Hint>
-              <Hint content={verdictText} variant="text" truncatedOnly>
-                <p
-                  className={`line-clamp-2 text-sm ${
-                    isTesting
-                      ? "text-muted-foreground"
-                      : results.length === 0
-                        ? "text-warning"
-                        : verdict.downloadsOk
-                          ? "text-success"
-                          : "text-destructive"
-                  }`}
-                >
-                  {verdictText}
-                </p>
-              </Hint>
-            </div>
-            {total > 0 && (
-              <span className="shrink-0 text-xs tabular-nums text-faint">
-                {okCount}/{total}
-              </span>
-            )}
-            {isTesting && (
-              <Loader2 className="size-4 shrink-0 animate-spin text-muted-foreground" />
-            )}
-            <Button
-              variant="ghost"
-              size="sm"
-              className="shrink-0"
-              onClick={() =>
-                void api.shell.openExternal(STATUS_URL).catch((error) =>
-                  showFailureToast(t("settings.about.openLinkFailed"), error, {
-                    channels: ["shell:openExternal"],
-                  }),
-                )
-              }
-            >
-              <ExternalLink className="size-3.5" />
-              {t("settings.connectivity.statusPage")}
-            </Button>
+                {headline}
+              </p>
+            </Hint>
+            <Hint content={details} variant="text" truncatedOnly>
+              <p className="line-clamp-2 min-h-4 text-xs text-muted-foreground">
+                {details}
+              </p>
+            </Hint>
+          </div>
+          <div className="shrink-0 text-right">
+            <p className="text-xs text-faint">{t("settings.downloadSource")}</p>
+            <p className="text-sm font-medium">
+              {t(`settings.downloadSourceOptions.${settings.downloadSource}`)}
+            </p>
           </div>
           {switchTargets.length > 0 && (
-            <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              {switchTargets.map((source) => (
+            <div className="flex shrink-0 items-center gap-1.5">
+              {switchTargets.map((target) => (
                 <Button
-                  key={source}
+                  key={target}
                   variant="outline"
                   size="sm"
-                  onClick={() => void switchSource(source)}
+                  onClick={() => void switchSource(target)}
                 >
                   <ArrowRightLeft className="size-3.5" />
                   {t("settings.connectivity.switchTo", {
-                    source: t(`settings.downloadSourceOptions.${source}`),
+                    source: t(`settings.downloadSourceOptions.${target}`),
                   })}
                 </Button>
               ))}
@@ -216,92 +211,31 @@ export function ConnectivityModal({
           )}
         </div>
 
-        <DialogBody>
-          <div className="flex flex-col gap-2.5">
-            {groups.map((view) => (
-              <section key={view.group} className="rounded-xl bg-surface-2 p-2">
-                <div className="flex items-center gap-2 px-1 pb-1">
-                  <Hint
-                    content={t(`settings.connectivity.groups.${view.group}`)}
-                    variant="text"
-                    truncatedOnly
-                  >
-                    <p className="min-w-0 flex-1 truncate text-xs font-medium text-muted-foreground">
-                      {t(`settings.connectivity.groups.${view.group}`)}
-                    </p>
-                  </Hint>
-                  <span
-                    className={`shrink-0 text-xs tabular-nums ${
-                      isTesting
-                        ? "text-faint"
-                        : view.okCount === view.total
-                          ? "text-success"
-                          : "text-destructive"
-                    }`}
-                  >
-                    {view.okCount}/{view.total}
-                  </span>
-                </div>
-
-                {view.rows.map(({ id, name, result }) => (
-                  <Hint
-                    key={id}
-                    variant="text"
-                    content={
-                      result
-                        ? result.ok
-                          ? result.target
-                          : `${result.target}${result.error ? ` — ${result.error}` : ""}`
-                        : name
-                    }
-                  >
-                    <div className="flex h-7 items-center gap-2 px-1 text-sm">
-                      {!result ? (
-                        <Loader2 className="size-3.5 shrink-0 animate-spin text-faint" />
-                      ) : result.ok ? (
-                        <Check className="size-3.5 shrink-0 text-success" />
-                      ) : (
-                        <X className="size-3.5 shrink-0 text-destructive" />
-                      )}
-                      <span
-                        className={`min-w-0 flex-1 truncate text-xs ${
-                          result ? "text-foreground" : "text-faint"
-                        }`}
-                      >
-                        {name}
-                      </span>
-                      <span
-                        className={`shrink-0 text-xs tabular-nums ${
-                          !result
-                            ? "text-faint"
-                            : result.ok
-                              ? LATENCY_TONE[latencyTone(result.latencyMs)]
-                              : "text-destructive"
-                        }`}
-                      >
-                        {!result
-                          ? "…"
-                          : result.ok
-                            ? `${result.latencyMs ?? 0} ms`
-                            : t("settings.connectivity.unreachable")}
-                      </span>
-                    </div>
-                  </Hint>
-                ))}
-              </section>
-            ))}
-
-            {groups.length === 0 && (
-              <p className="py-8 text-center text-sm text-muted-foreground">
-                {isTesting
-                  ? t("settings.connectivity.running")
-                  : t("settings.connectivity.noResults")}
-              </p>
-            )}
-          </div>
+        <DialogBody className="-mb-4 pb-4">
+          <LinkScene
+            views={views}
+            links={links}
+            isTesting={isTesting}
+            outcome={outcome}
+            tone={tone}
+          />
         </DialogBody>
 
         <DialogFooter>
+          <Button
+            variant="ghost"
+            className="sm:mr-auto"
+            onClick={() =>
+              void api.shell.openExternal(STATUS_URL).catch((error) =>
+                showFailureToast(t("settings.about.openLinkFailed"), error, {
+                  channels: ["shell:openExternal"],
+                }),
+              )
+            }
+          >
+            <ExternalLink />
+            {t("settings.connectivity.statusPage")}
+          </Button>
           <Button
             variant="outline"
             disabled={isTesting || results.length === 0}
@@ -311,10 +245,8 @@ export function ConnectivityModal({
             {t("common.copy")}
           </Button>
           <Button disabled={isTesting} onClick={() => void runTest()}>
-            {isTesting ? <Loader2 className="animate-spin" /> : <RefreshCw />}
-            {isTesting
-              ? t("settings.connectivity.running")
-              : t("settings.connectivity.run")}
+            <RefreshCw />
+            {t("settings.connectivity.run")}
           </Button>
         </DialogFooter>
       </DialogContent>
