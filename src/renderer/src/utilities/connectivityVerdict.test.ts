@@ -51,6 +51,12 @@ describe("getDownloadVerdict", () => {
     ).toMatchObject({ downloadsOk: false, messageKey: "fail" });
   });
 
+  it("does not advise another source when neither answers", () => {
+    const down = [...official(false), ...mirror(false)];
+    expect(getDownloadVerdict(down, "official").messageKey).toBe("fail");
+    expect(getDownloadVerdict(down, "mirror").messageKey).toBe("fail");
+  });
+
   it("treats a missing mirror group as not-ok", () => {
     expect(getDownloadVerdict(official(true), "mirror")).toMatchObject({
       mirrorOk: false,
