@@ -54,7 +54,6 @@
     "@types/three": "^0.156.0",
     "@types/yauzl": "^2.10.3",
     "@vitejs/plugin-react": "^4.5.1",
-    "@xmcl/nbt": "^3.0.2",
     "archiver": "^7.0.1",
     "axios": "^1.16.0",
     "babel-plugin-react-compiler": "^1.0.0",
