@@ -558,13 +558,13 @@
     "multiSentence": 0
   },
   "skin3d": {
-    "chars": 1387,
+    "chars": 1517,
     "explanatory": 5,
     "long": 0,
     "multiSentence": 4
   },
   "skinStage": {
-    "chars": 298,
+    "chars": 689,
     "explanatory": 0,
     "long": 0,
     "multiSentence": 0
@@ -720,7 +720,7 @@
     "multiSentence": 4
   },
   "_total": {
-    "chars": 170407,
+    "chars": 170928,
     "explanatory": 783,
     "long": 1,
     "multiSentence": 47

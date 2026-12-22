@@ -1,4 +1,11 @@
-import { ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+import {
+  ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { useAtom } from "jotai";
 import {
@@ -38,7 +45,7 @@ import { restShape, type PoseShape } from "./engine/poseShape";
 import type { SkinViewer } from "./engine/viewer";
 import { GearPicker } from "./GearPicker";
 import { IDLE_MOTION, useMotionLook, type Motion } from "./motion";
-import { MotionMenuItems } from "./MotionMenu";
+import { MotionPopover } from "./MotionPicker";
 import { PoseBar } from "./PoseBar";
 import { SceneMenuItems } from "./SceneMenu";
 import SkinCanvas, { type SkinCanvasUnavailable } from "./SkinCanvas";
@@ -85,6 +92,7 @@ export function SkinStage({
 }) {
   const { t } = useTranslation();
   const [viewer, setViewer] = useState<SkinViewer | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const [settings, changeSettings] = useAtom(stageSettingsAtom);
   const [outfit, setOutfit] = useAtom(outfitAtom);
 
@@ -167,6 +175,7 @@ export function SkinStage({
     <Popover onOpenChange={(open) => open && setWantsAssets(true)}>
       <PopoverAnchor asChild>
         <div
+          ref={stageRef}
           className={cn(
             "flex min-h-0 flex-col overflow-hidden rounded-xl bg-surface-2",
             className,
@@ -267,9 +276,22 @@ export function SkinStage({
             />
           ) : (
             <div className="flex shrink-0 flex-wrap items-center justify-center gap-0.5 px-1.5 py-1">
-              <DropdownMenu>
+              <MotionPopover
+                motion={motion}
+                look={{
+                  skinUrl,
+                  capeUrl,
+                  model,
+                  outer: settings.outer,
+                  back: backEquipment,
+                }}
+                onChange={setMotion}
+                onOwnPose={skinUrl ? startPosing : undefined}
+                anchor={stageRef}
+                side="left"
+              >
                 <Hint content={t("skin3d.motion.title")}>
-                  <DropdownMenuTrigger asChild>
+                  <PopoverTrigger asChild>
                     <Button
                       size="icon-sm"
                       variant="ghost"
@@ -277,16 +299,9 @@ export function SkinStage({
                     >
                       <PersonStanding />
                     </Button>
-                  </DropdownMenuTrigger>
+                  </PopoverTrigger>
                 </Hint>
-                <DropdownMenuContent align="start">
-                  <MotionMenuItems
-                    motion={motion}
-                    onChange={setMotion}
-                    onOwnPose={skinUrl ? startPosing : undefined}
-                  />
-                </DropdownMenuContent>
-              </DropdownMenu>
+              </MotionPopover>
 
               <DropdownMenu>
                 <Hint content={t("skin3d.view")}>

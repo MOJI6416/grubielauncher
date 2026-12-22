@@ -1,4 +1,5 @@
 import { isMovingClip, writeClip, type ClipName } from "./clips";
+import { poseFloor } from "./floor";
 import {
   approach,
   clamp,
@@ -126,6 +127,8 @@ export class Animator {
   private seconds = 0;
   private readonly base = createPose();
   private readonly from = createPose();
+  private readonly turns = createPose();
+  private fromFloor = 0;
   private transition = 1;
   private gazeWeight = 0;
   private gazeYaw = 0;
@@ -176,6 +179,8 @@ export class Animator {
       return;
     }
     this.from.set(this.base);
+    this.turns.fill(0);
+    this.fromFloor = poseFloor(this.from);
     this.transition = 0;
   }
 
@@ -203,7 +208,16 @@ export class Animator {
         1,
         this.transition + seconds / TRANSITION_SECONDS,
       );
-      blendPoses(this.base, this.from, this.base, smoothstep(this.transition));
+      const floor = Math.min(this.fromFloor, poseFloor(this.base));
+      blendPoses(
+        this.base,
+        this.from,
+        this.base,
+        smoothstep(this.transition),
+        this.turns,
+      );
+      const sunk = floor - poseFloor(this.base);
+      if (sunk > 0) this.base[BONE.root * JOINT_STRIDE + 4] += sunk;
     }
 
     this.pose.set(this.base);

@@ -1,4 +1,6 @@
-import { clamp, smoothstep } from "./math";
+import { moveSeconds, writeMove } from "./keyframes";
+import { TAU, clamp, smoothstep } from "./math";
+import { MOVES, MOVE_NAMES, type MoveName } from "./moves";
 import {
   mirrorWings,
   moveJoint,
@@ -17,6 +19,8 @@ export const CLIPS = [
   "wave",
   "crouch",
   "dance",
+  "sneaks",
+  ...MOVE_NAMES,
 ] as const;
 
 export type ClipName = (typeof CLIPS)[number];
@@ -30,6 +34,10 @@ const WAVE_ARM_LIFT = 180 - Math.PI * 58;
 
 const CROUCH_PERIOD = 2.4;
 const CROUCH_MOVE = 0.22;
+
+const SNEAKS_PERIOD = 2.6;
+const SNEAK_SECONDS = 0.3;
+const SNEAK_COUNT = 6;
 
 function idle(pose: Pose, seconds: number): void {
   const t = seconds * 2;
@@ -138,6 +146,13 @@ export function crouchDepth(seconds: number): number {
     : 1 - smoothstep((at - half) / CROUCH_MOVE);
 }
 
+function sneakDepth(seconds: number): number {
+  const at = ((seconds % SNEAKS_PERIOD) + SNEAKS_PERIOD) % SNEAKS_PERIOD;
+  if (at >= SNEAK_COUNT * SNEAK_SECONDS) return 0;
+
+  return smoothstep(0.5 - Math.cos((at / SNEAK_SECONDS) * TAU) * 0.5);
+}
+
 function dance(pose: Pose, seconds: number): void {
   const t = seconds * Math.PI * 2.2;
   const step = Math.sin(t);
@@ -153,7 +168,31 @@ function dance(pose: Pose, seconds: number): void {
   turnJoint(pose, "cape", CAPE_REST + Math.abs(step) * 0.2, Math.PI, 0);
 }
 
-const WRITERS: Record<ClipName, ClipWriter | null> = {
+const PERIODS: Record<Exclude<ClipName, MoveName>, number> = {
+  none: 3,
+  idle: Math.PI,
+  walk: TAU / 8,
+  run: TAU / 15,
+  fly: 3,
+  wave: 2,
+  crouch: CROUCH_PERIOD,
+  dance: 2 / 2.2,
+  sneaks: SNEAKS_PERIOD,
+};
+
+const MOMENTS: Record<Exclude<ClipName, MoveName>, number> = {
+  none: 0,
+  idle: 0,
+  walk: 0.25,
+  run: 0.18,
+  fly: 0.4,
+  wave: 0.4,
+  crouch: 0.3,
+  dance: 0.5,
+  sneaks: 0.15,
+};
+
+const WRITERS: Record<Exclude<ClipName, MoveName>, ClipWriter | null> = {
   none: null,
   idle,
   walk,
@@ -162,13 +201,27 @@ const WRITERS: Record<ClipName, ClipWriter | null> = {
   wave,
   crouch: (pose, seconds) => writeCrouch(pose, crouchDepth(seconds)),
   dance,
+  sneaks: (pose, seconds) => writeCrouch(pose, sneakDepth(seconds)),
 };
+
+export function isMove(clip: ClipName): clip is MoveName {
+  return clip in MOVES;
+}
+
+export function clipSeconds(clip: ClipName): number {
+  return isMove(clip) ? moveSeconds(MOVES[clip]) : PERIODS[clip];
+}
+
+export function clipMoment(clip: ClipName): number {
+  return isMove(clip) ? MOVES[clip].moment * MOVES[clip].beat : MOMENTS[clip];
+}
 
 export function writeClip(pose: Pose, clip: ClipName, seconds: number): void {
   resetPose(pose);
-  WRITERS[clip]?.(pose, seconds);
+  if (isMove(clip)) writeMove(pose, MOVES[clip], seconds);
+  else WRITERS[clip]?.(pose, seconds);
 }
 
 export function isMovingClip(clip: ClipName): boolean {
-  return WRITERS[clip] !== null;
+  return isMove(clip) || WRITERS[clip] !== null;
 }

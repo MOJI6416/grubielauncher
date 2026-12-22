@@ -47,6 +47,20 @@ describe("poses", () => {
     blendPoses(from, from, to, 0.5);
     expect(Math.abs(from[at])).toBeCloseTo(Math.PI, 4);
   });
+
+  it("keeps to one side when the target passes the half turn", () => {
+    const from = createPose();
+    const to = createPose();
+    const out = createPose();
+    const turns = new Float32Array(out.length);
+    const at = BONE.rightArm * JOINT_STRIDE;
+    to[at] = -Math.PI + 0.1;
+    blendPoses(out, from, to, 0.5, turns);
+    const before = out[at];
+    to[at] = Math.PI - 0.1;
+    blendPoses(out, from, to, 0.5, turns);
+    expect(Math.abs(out[at] - before)).toBeLessThan(0.2);
+  });
 });
 
 describe("animations", () => {
