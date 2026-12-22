@@ -80,9 +80,7 @@ function listenToControls(): () => void {
 
   const onDrop = (event: DragEvent) => {
     if (!event.dataTransfer?.types.includes("Files")) return;
-    setTimeout(() => {
-      if (event.defaultPrevented) playSoundUnlessOther("drop");
-    });
+    playSoundUnlessOther("drop", () => event.defaultPrevented);
   };
 
   document.addEventListener("pointerdown", onPointerDown, true);

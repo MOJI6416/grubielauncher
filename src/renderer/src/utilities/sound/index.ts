@@ -91,10 +91,10 @@ export function playSound(id: SoundId, { urgent }: { urgent?: boolean } = {}) {
   void start(id).catch(ignoreFailure);
 }
 
-export function playSoundUnlessOther(id: SoundId) {
+export function playSoundUnlessOther(id: SoundId, isDue = () => true) {
   const before = playedCount;
   setTimeout(() => {
-    if (playedCount === before) playSound(id);
+    if (playedCount === before && isDue()) playSound(id);
   });
 }
 
