@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
+import type { NavDragProps } from "./ReorderHandle";
 import { SlotToggle } from "./SlotToggle";
 
 export function SlotItem({
@@ -24,17 +25,13 @@ export function SlotItem({
   lead?: ReactNode;
   trail?: ReactNode;
   className?: string;
-} & Omit<
-  HTMLAttributes<HTMLDivElement>,
-  "className" | "hidden" | "children"
-> & {
-    "data-drop-target"?: string;
-  }) {
+} & Omit<HTMLAttributes<HTMLDivElement>, "className" | "hidden" | "children"> &
+  Partial<NavDragProps>) {
   return (
     <div
       {...rest}
       className={cn(
-        "flex h-9 min-w-0 items-center gap-2 rounded-lg bg-surface-2 pr-1.5 pl-2.5 transition-colors data-[drop-target]:bg-row-selected",
+        "flex h-9 min-w-0 items-center gap-2 rounded-lg bg-surface-2 pr-1.5 pl-2.5 transition-colors",
         className,
       )}
     >

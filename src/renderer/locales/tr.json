@@ -265,6 +265,7 @@
       "oauthUnavailable": "LittleSkin sitesiyle giriş kullanılamıyor — parolayla giriş yapın."
     },
     "yggdrasil": "authlib-injector sunucusu",
+    "dropServer": "Giriş yapmak için sunucu bağlantısını bırakın",
     "yggdrasilForm": {
       "title": "authlib-injector sunucusuyla giriş yap",
       "hint": "Skin sunucusunun site adresini girin veya authlib-injector düğmesini buraya sürükleyin.",
@@ -959,7 +960,8 @@
     "emptyInstalledHint": "Katalogdan veya diskten mod ekleyin",
     "browseCatalog": "Kataloğa göz at",
     "notFoundHint": "Daha kısa bir sorgu deneyin veya filtreleri kaldırın.",
-    "selectLocalsHint": ".jar veya .zip dosyalarını buraya bırakın",
+    "dropFiles": ".jar veya .zip dosyalarını bırakın",
+    "dropLink": "Projeyi açmak için bağlantıyı bırakın",
     "categories": {
       "adventure": "Macera",
       "cursed": "Lanetli",
@@ -1110,7 +1112,6 @@
     "undoFailed": "Değişiklik geri alınamadı",
     "applyCancelled": "Kurulum iptal edildi",
     "applyBlockedSkipped": "Mod kurulmadı",
-    "dropReadOnly": "Bu kurulum değiştirilemez; dosyalar eklenmedi",
     "runningLocked": "Modları oyun kapandıktan sonra değiştirebilirsiniz",
     "categoriesExplain": "Kategoriler Modrinth ve CurseForge'dan gelir",
     "openWorlds": "“Dünyalar”ı aç",

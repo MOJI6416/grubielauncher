@@ -17,6 +17,7 @@ import {
   ChevronRight,
   CloudDownload,
   Ellipsis,
+  Folder,
   FolderInput,
   FolderPen,
   FolderPlus,
@@ -126,7 +127,6 @@ import {
   allTags as listTags,
   availableLoaders,
   instanceKey,
-  reorderKeys,
 } from "./selectors";
 import { instanceUpdatesAtom } from "./updateCheck";
 import { withModpackUpdates } from "./instanceStatus";
@@ -136,6 +136,7 @@ import { useInstanceUpdateCheck } from "./useInstanceUpdateCheck";
 import {
   EMPTY_LIBRARY_FILTERS,
   LIBRARY_SORTS,
+  LOOSE_GROUP_ID,
   LibraryFacet,
   LibraryFilters,
   LibrarySort,
@@ -144,9 +145,11 @@ import {
   sectionLibraryEntries,
   countFilters,
   firstScreenCount,
+  groupIdOf,
   listFilters,
   mergeManualOrder,
   moveFocus,
+  resolveLibraryDrop,
   selectLibrary,
   sortLibrary,
   toggleFilter,
@@ -158,6 +161,16 @@ import { openAddAccount } from "@renderer/features/accounts/addAccountRequest";
 import { PopularModpacks } from "./PopularModpacks";
 import { countFeature } from "@renderer/features/usage/usage";
 import { formatRelative } from "@renderer/utilities/date";
+import { DropDock } from "@renderer/components/DropDock";
+import {
+  NEW_GROUP_ID,
+  type DropEdge,
+  placeNextTo,
+  startDrag,
+} from "@renderer/utilities/drag";
+import { useDragAutoScroll } from "@renderer/utilities/useDragAutoScroll";
+import { useDragEnd } from "@renderer/utilities/useDragEnd";
+import { useDropSpot } from "@renderer/utilities/useDropSpot";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 import { useProgressiveCount } from "@renderer/utilities/useProgressiveCount";
 import { SearchField } from "@renderer/components/SearchField";
@@ -193,7 +206,7 @@ export function InstanceLibrary({
 }: {
   runGame: (params: RunGameParams) => Promise<void>;
   onManageTags: (key: string, name: string) => void;
-  onCreateGroup: () => void;
+  onCreateGroup: (memberKey?: string) => void;
 }) {
   const versions = useAtomValue(versionsAtom);
   const versionsLoaded = useAtomValue(versionsLoadedAtom);
@@ -231,9 +244,9 @@ export function InstanceLibrary({
     id: string;
     name: string;
   } | null>(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const dragKeyRef = useRef<string | null>(null);
+  const [drag, setDrag] = useState<{ key: string } | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
+  const dockRef = useRef<HTMLDivElement | null>(null);
 
   const view = settings.instancesView;
   const sort = settings.instancesSort as LibrarySort;
@@ -363,9 +376,9 @@ export function InstanceLibrary({
     void runGame({ version: instance });
   };
 
-  const reorder = (fromKey: string, toKey: string) => {
+  const reorder = (fromKey: string, toKey: string, edge: DropEdge) => {
     const visibleKeys = visible.map(instanceKey);
-    const moved = reorderKeys(visibleKeys, fromKey, toKey);
+    const moved = placeNextTo(visibleKeys, fromKey, toKey, edge);
     if (!moved) return;
 
     updateInstancesFile((file) => ({
@@ -474,13 +487,49 @@ export function InstanceLibrary({
     },
   ];
 
-  const dropIntoGroup = (groupId: string | null) => {
-    const key = dragKeyRef.current;
-    dragKeyRef.current = null;
-    setIsDragging(false);
-    if (!key) return;
-    updateInstancesFile((file) => assignToGroup(file, key, groupId));
-  };
+  const sections = sectionLibraryEntries(entries.slice(0, shownCount));
+  const dragHome = drag ? groupIdOf(groups, drag.key) : LOOSE_GROUP_ID;
+
+  useDragEnd(drag !== null, () => setDrag(null));
+  useDragAutoScroll(
+    drag !== null,
+    () =>
+      listRef.current?.closest<HTMLElement>(
+        '[data-slot="scroll-area-viewport"]',
+      ),
+    () => dockRef.current,
+  );
+  const { spot, zone: dropZone } = useDropSpot({
+    drag,
+    axis: view === "grid" ? "x" : "y",
+    accept: (candidate) =>
+      drag &&
+      resolveLibraryDrop(candidate, {
+        dragged: drag.key,
+        home: dragHome,
+        sectionKeys:
+          sections
+            .find((section) =>
+              section.items.some((entry) => entry.key === candidate.item),
+            )
+            ?.items.map((entry) => entry.key) ?? [],
+        canReorder: sort === "manual",
+      }),
+    onDrop: ({ group, item, edge }) => {
+      if (!drag) return;
+      setDrag(null);
+      if (group === NEW_GROUP_ID) {
+        onCreateGroup(drag.key);
+        return;
+      }
+      if (group !== undefined) {
+        updateInstancesFile((file) =>
+          assignToGroup(file, drag.key, group || null),
+        );
+      }
+      if (item !== undefined && edge) reorder(drag.key, item, edge);
+    },
+  });
 
   const itemActions = useLatestRef<LibraryItemActions>({
     select,
@@ -488,27 +537,9 @@ export function InstanceLibrary({
     play,
     manageTags: onManageTags,
     createGroup: onCreateGroup,
-    startDrag: (itemKey, event) => {
-      dragKeyRef.current = itemKey;
-      setIsDragging(true);
-      event.dataTransfer.effectAllowed = "move";
-      try {
-        event.dataTransfer.setData("text/plain", itemKey);
-      } catch {}
-    },
-    endDrag: () => setIsDragging(false),
-    allowDrop: (event) => {
-      if (sort !== "manual") return;
-      event.preventDefault();
-      event.dataTransfer.dropEffect = "move";
-    },
-    drop: (itemKey, event) => {
-      if (sort !== "manual") return;
-      event.preventDefault();
-      const from = dragKeyRef.current;
-      dragKeyRef.current = null;
-      setIsDragging(false);
-      if (from && from !== itemKey) reorder(from, itemKey);
+    startDrag: (itemKey, name, event) => {
+      startDrag(event, name);
+      setDrag({ key: itemKey });
     },
   });
 
@@ -572,7 +603,7 @@ export function InstanceLibrary({
       icon: FolderPlus,
       label: t("versions.groups.create"),
       disabled: false,
-      onSelect: onCreateGroup,
+      onSelect: () => onCreateGroup(),
     },
   ];
 
@@ -988,37 +1019,40 @@ export function InstanceLibrary({
           </Button>
         </Empty>
       ) : (
-        <ScrollArea className="min-h-0 flex-1">
-          <div
-            ref={listRef}
-            role="listbox"
-            aria-label={t("shell.nav.instances")}
-            onKeyDown={(event) => {
-              if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-              if (focusOption(event.key === "ArrowDown" ? 1 : -1)) {
-                event.preventDefault();
-              }
-            }}
-            className="flex flex-col gap-3 pr-2.5"
-          >
-            {sectionLibraryEntries(entries.slice(0, shownCount)).map(
-              (section) => {
+        <div
+          className="relative -mt-1 -ml-1 flex min-h-0 flex-1 flex-col"
+          {...dropZone}
+        >
+          <ScrollArea className="min-h-0 flex-1">
+            <div
+              ref={listRef}
+              role="listbox"
+              aria-label={t("shell.nav.instances")}
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowDown" && event.key !== "ArrowUp")
+                  return;
+                if (focusOption(event.key === "ArrowDown" ? 1 : -1)) {
+                  event.preventDefault();
+                }
+              }}
+              className={cn(
+                "flex flex-col gap-3 pt-1 pr-2.5 pl-1",
+                drag && "pb-32",
+              )}
+            >
+              {sections.map((section) => {
                 const renderEntry = (entry: (typeof entries)[number]) => {
                   if (entry.kind === "header") {
                     const header = (
                       <div
                         key={entry.key}
-                        onDragOver={(event) => {
-                          event.preventDefault();
-                          event.dataTransfer.dropEffect = "move";
-                        }}
-                        onDrop={(event) => {
-                          event.preventDefault();
-                          dropIntoGroup(entry.id);
-                        }}
+                        data-drop-whole=""
                         className={cn(
                           "sticky top-0 z-10 flex h-7 shrink-0 items-center gap-2 bg-background px-1",
-                          isDragging && "rounded-lg bg-row-hover",
+                          drag &&
+                            (entry.id ?? LOOSE_GROUP_ID) !== dragHome &&
+                            (entry.id ?? LOOSE_GROUP_ID) !== spot?.group &&
+                            "drop-ready rounded-lg",
                         )}
                       >
                         {isFiltering ? (
@@ -1188,6 +1222,10 @@ export function InstanceLibrary({
                           !isInstallActive
                         }
                         view={view}
+                        isDragged={drag?.key === itemKey}
+                        dropEdge={
+                          spot?.item === itemKey ? spot.edge : undefined
+                        }
                         actions={itemActions}
                       />
                     </RemovalItem>
@@ -1199,8 +1237,13 @@ export function InstanceLibrary({
                     key={section.key}
                     role={section.header ? "group" : undefined}
                     aria-label={section.header?.name}
+                    data-drop-group={
+                      section.header
+                        ? (section.header.id ?? LOOSE_GROUP_ID)
+                        : undefined
+                    }
                     className={cn(
-                      "flex flex-col",
+                      "relative flex flex-col",
                       view === "grid"
                         ? "gap-3"
                         : view === "compact"
@@ -1222,12 +1265,49 @@ export function InstanceLibrary({
                         {section.items.map(renderEntry)}
                       </RemovalList>
                     )}
+                    {section.header &&
+                      spot?.group === (section.header.id ?? LOOSE_GROUP_ID) && (
+                        <div
+                          aria-hidden
+                          className="drop-over pointer-events-none absolute -inset-1 z-20 rounded-xl bg-primary-veil"
+                        />
+                      )}
                   </div>
                 );
-              },
-            )}
-          </div>
-        </ScrollArea>
+              })}
+            </div>
+          </ScrollArea>
+          {drag && (
+            <DropDock
+              ref={dockRef}
+              title={t("versions.groups.addTo")}
+              groups={groups
+                .filter((group) => group.id !== dragHome)
+                .map((group) => ({
+                  id: group.id,
+                  label: group.name,
+                  icon: Folder,
+                }))}
+              extra={[
+                {
+                  id: NEW_GROUP_ID,
+                  label: t("versions.groups.create"),
+                  icon: FolderPlus,
+                },
+                ...(dragHome === LOOSE_GROUP_ID
+                  ? []
+                  : [
+                      {
+                        id: LOOSE_GROUP_ID,
+                        label: t("modGroups.ungroup"),
+                        icon: X,
+                      },
+                    ]),
+              ]}
+              overId={spot?.group}
+            />
+          )}
+        </div>
       )}
 
       <Collapse show={versionsLoaded && rejected.length > 0}>

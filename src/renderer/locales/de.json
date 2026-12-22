@@ -265,6 +265,7 @@
       "oauthUnavailable": "Die Anmeldung über die LittleSkin-Seite ist nicht verfügbar – melden Sie sich mit Passwort an."
     },
     "yggdrasil": "authlib-injector-Server",
+    "dropServer": "Serverlink loslassen, um sich darüber anzumelden",
     "yggdrasilForm": {
       "title": "Mit einem authlib-injector-Server anmelden",
       "hint": "Geben Sie die Adresse des Skin-Servers ein oder ziehen Sie seine authlib-injector-Schaltfläche hierher.",
@@ -959,7 +960,8 @@
     "emptyInstalledHint": "Fügen Sie Mods aus dem Katalog oder von der Festplatte hinzu",
     "browseCatalog": "Katalog durchsuchen",
     "notFoundHint": "Versuchen Sie eine kürzere Suchanfrage oder entfernen Sie die Filter.",
-    "selectLocalsHint": ".jar- oder .zip-Dateien hierher ziehen",
+    "dropFiles": ".jar- oder .zip-Dateien loslassen",
+    "dropLink": "Link loslassen, um das Projekt zu öffnen",
     "categories": {
       "adventure": "Abenteuer",
       "cursed": "Verflucht",
@@ -1110,7 +1112,6 @@
     "undoFailed": "Änderung konnte nicht rückgängig gemacht werden",
     "applyCancelled": "Installation abgebrochen",
     "applyBlockedSkipped": "Mod nicht installiert",
-    "dropReadOnly": "Diese Instanz kann nicht geändert werden – die Dateien wurden nicht hinzugefügt",
     "runningLocked": "Mods lassen sich ändern, sobald das Spiel geschlossen ist",
     "categoriesExplain": "Kategorien stammen von Modrinth und CurseForge",
     "openWorlds": "„Welten“ öffnen",

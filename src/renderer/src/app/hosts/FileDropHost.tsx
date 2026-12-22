@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import { getDefaultStore, useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
+import { Import } from "@/components/icons";
+import { DropVeil } from "@renderer/components/DropVeil";
 import { toast } from "@renderer/utilities/toast";
 import {
   openNewInstance,
@@ -76,7 +78,10 @@ export function FileDropHost() {
         return;
       }
       event.preventDefault();
-      if (ensureContext() === "blocked") return;
+      if (ensureContext() === "blocked") {
+        if (event.dataTransfer) event.dataTransfer.dropEffect = "none";
+        return;
+      }
       setIsFileDragOver(true);
     };
 
@@ -157,15 +162,11 @@ export function FileDropHost() {
   if (!isFileDragOver) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center bg-scrim">
-      <div className="rounded-xl border-2 border-primary bg-surface-2 px-10 py-8 text-center">
-        <p className="text-base font-semibold text-foreground">
-          {t("addVersion.dropTitle")}
-        </p>
-        <p className="mt-1 text-body text-muted-foreground">
-          {t("addVersion.dropDescription")}
-        </p>
-      </div>
-    </div>
+    <DropVeil
+      icon={Import}
+      label={t("addVersion.dropTitle")}
+      hint={t("addVersion.dropDescription")}
+      className="fixed z-[60] rounded-none"
+    />
   );
 }

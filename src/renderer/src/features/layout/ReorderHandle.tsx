@@ -3,45 +3,59 @@ import { useTranslation } from "react-i18next";
 import { GripVertical } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
-import { placeNav, type NavSlot } from "./layout";
-import { moveNavSlot, updateLayout } from "./useLayout";
+import {
+  placeNextTo,
+  startDrag,
+  type DropEdge,
+} from "@renderer/utilities/drag";
+import { useDragEnd } from "@renderer/utilities/useDragEnd";
+import { useDropSpot } from "@renderer/utilities/useDropSpot";
+import { orderedNav, placeNav, type NavSlot } from "./layout";
+import { moveNavSlot, updateLayout, useLayout } from "./useLayout";
+
+export interface NavDragProps {
+  draggable: boolean;
+  onDragStart: (event: DragEvent<HTMLElement>) => void;
+  "data-drop-item": NavSlot;
+  "data-drop-edge": DropEdge | undefined;
+  "data-dragged": true | undefined;
+}
 
 export function useNavDrag() {
-  const dragged = useRef<NavSlot | null>(null);
-  const [over, setOver] = useState<NavSlot | null>(null);
+  const layout = useLayout();
+  const [drag, setDrag] = useState<{ slot: NavSlot } | null>(null);
 
-  return (slot: NavSlot) => ({
-    draggable: true,
-    "data-drop-target": over === slot && dragged.current !== slot ? "" : undefined,
-    onDragStart: (event: DragEvent<HTMLElement>) => {
-      dragged.current = slot;
-      event.dataTransfer.effectAllowed = "move";
-      try {
-        event.dataTransfer.setData("text/plain", slot);
-      } catch {}
-    },
-    onDragOver: (event: DragEvent<HTMLElement>) => {
-      if (!dragged.current) return;
-      event.preventDefault();
-      event.dataTransfer.dropEffect = "move";
-      if (over !== slot) setOver(slot);
-    },
-    onDragLeave: () => {
-      if (over === slot) setOver(null);
-    },
-    onDrop: (event: DragEvent<HTMLElement>) => {
-      const from = dragged.current;
-      dragged.current = null;
-      setOver(null);
-      if (!from || from === slot) return;
-      event.preventDefault();
-      updateLayout((current) => placeNav(current, from, slot));
-    },
-    onDragEnd: () => {
-      dragged.current = null;
-      setOver(null);
+  useDragEnd(drag !== null, () => setDrag(null));
+  const { spot, zone } = useDropSpot({
+    drag,
+    axis: "y",
+    accept: ({ item, edge }) =>
+      drag &&
+      edge &&
+      placeNextTo(orderedNav(layout), drag.slot, item as NavSlot, edge)
+        ? { item, edge }
+        : null,
+    onDrop: ({ item, edge }) => {
+      setDrag(null);
+      if (!drag || !edge) return;
+      updateLayout((current) =>
+        placeNav(current, drag.slot, item as NavSlot, edge),
+      );
     },
   });
+
+  const itemProps = (slot: NavSlot, label: string): NavDragProps => ({
+    draggable: true,
+    onDragStart: (event) => {
+      startDrag(event, label);
+      setDrag({ slot });
+    },
+    "data-drop-item": slot,
+    "data-drop-edge": spot?.item === slot ? spot.edge : undefined,
+    "data-dragged": drag?.slot === slot || undefined,
+  });
+
+  return { zone, itemProps };
 }
 
 export function ReorderHandle({

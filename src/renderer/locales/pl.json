@@ -265,6 +265,7 @@
       "oauthUnavailable": "Logowanie przez stronę LittleSkin jest niedostępne — zaloguj się hasłem."
     },
     "yggdrasil": "Serwer authlib-injector",
+    "dropServer": "Puść link serwera, aby zalogować się przez niego",
     "yggdrasilForm": {
       "title": "Logowanie przez serwer authlib-injector",
       "hint": "Wpisz adres strony serwera skinów albo przeciągnij tu jego przycisk authlib-injector.",
@@ -969,7 +970,8 @@
     "emptyInstalledHint": "Dodaj mody z katalogu lub z dysku",
     "browseCatalog": "Przeglądaj katalog",
     "notFoundHint": "Spróbuj krótszego zapytania lub usuń filtry.",
-    "selectLocalsHint": "Upuść tutaj pliki .jar lub .zip",
+    "dropFiles": "Puść pliki .jar lub .zip",
+    "dropLink": "Puść link, aby otworzyć projekt",
     "categories": {
       "adventure": "Przygoda",
       "cursed": "Przeklęte",
@@ -1124,7 +1126,6 @@
     "undoFailed": "Nie udało się cofnąć zmiany",
     "applyCancelled": "Anulowano instalację",
     "applyBlockedSkipped": "Nie zainstalowano moda",
-    "dropReadOnly": "Tej instancji nie można zmieniać — pliki nie zostały dodane",
     "runningLocked": "Mody można zmienić po zamknięciu gry",
     "categoriesExplain": "Kategorie pochodzą z Modrinth i CurseForge",
     "openWorlds": "Otwórz „Światy”",

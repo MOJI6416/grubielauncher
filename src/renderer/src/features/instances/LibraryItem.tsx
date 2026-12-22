@@ -26,6 +26,7 @@ import { assignToGroup } from "@/shared/instancesFile";
 import type { InstancesView } from "@/types/Settings";
 import type { Version } from "@renderer/classes/Version";
 import { Hint } from "@renderer/components/Hint";
+import type { DropEdge } from "@renderer/utilities/drag";
 import {
   accountAtom,
   installActiveAtom,
@@ -47,11 +48,12 @@ export interface LibraryItemActions {
   open: (instance: Version) => void;
   play: (instance: Version) => void;
   manageTags: (itemKey: string, name: string) => void;
-  createGroup: () => void;
-  startDrag: (itemKey: string, event: DragEvent<HTMLElement>) => void;
-  endDrag: () => void;
-  allowDrop: (event: DragEvent<HTMLElement>) => void;
-  drop: (itemKey: string, event: DragEvent<HTMLElement>) => void;
+  createGroup: (itemKey: string) => void;
+  startDrag: (
+    itemKey: string,
+    name: string,
+    event: DragEvent<HTMLElement>,
+  ) => void;
 }
 
 type LibraryMenuProps = {
@@ -183,7 +185,7 @@ function RowMenu(props: LibraryMenuProps) {
           <ContextMenuSubContent>
             <GroupItems
               itemKey={props.itemKey}
-              onCreate={() => props.actions.current.createGroup()}
+              onCreate={() => props.actions.current.createGroup(props.itemKey)}
             />
           </ContextMenuSubContent>
         </ContextMenuSub>
@@ -196,6 +198,8 @@ export interface LibraryItemProps extends InstanceCardFacts {
   instance: Version;
   view: InstancesView;
   canDelete: boolean;
+  isDragged: boolean;
+  dropEdge?: DropEdge;
   actions: RefObject<LibraryItemActions>;
 }
 
@@ -203,6 +207,8 @@ export const LibraryItem = memo(function LibraryItem({
   instance,
   view,
   canDelete,
+  isDragged,
+  dropEdge,
   actions,
   ...facts
 }: LibraryItemProps) {
@@ -247,13 +253,11 @@ export const LibraryItem = memo(function LibraryItem({
     dragProps: {
       draggable: true,
       onDragStart: (event: DragEvent<HTMLElement>) =>
-        actions.current.startDrag(itemKey, event),
-      onDragEnd: () => actions.current.endDrag(),
-      onDragOver: (event: DragEvent<HTMLElement>) =>
-        actions.current.allowDrop(event),
-      onDrop: (event: DragEvent<HTMLElement>) =>
-        actions.current.drop(itemKey, event),
-    },
+        actions.current.startDrag(itemKey, name, event),
+      "data-drop-item": itemKey,
+      "data-drop-edge": dropEdge,
+      "data-dragged": isDragged || undefined,
+    } as const,
   };
 
   return (

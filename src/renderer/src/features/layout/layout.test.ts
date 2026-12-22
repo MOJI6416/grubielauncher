@@ -94,8 +94,8 @@ describe("moveNav and placeNav", () => {
     expect(moveNav(layout(), "settings", 1)).toEqual(layout());
   });
 
-  it("drops an entry before another one or at the end", () => {
-    expect(placeNav(layout(), "settings", "play").navOrder).toEqual([
+  it("drops an entry on either side of another one", () => {
+    expect(placeNav(layout(), "settings", "play", "top").navOrder).toEqual([
       "settings",
       "play",
       "people",
@@ -104,7 +104,7 @@ describe("moveNav and placeNav", () => {
       "news",
       "catalog",
     ]);
-    expect(placeNav(layout(), "play", null).navOrder).toEqual([
+    expect(placeNav(layout(), "play", "settings", "bottom").navOrder).toEqual([
       "people",
       "wardrobe",
       "screenshots",

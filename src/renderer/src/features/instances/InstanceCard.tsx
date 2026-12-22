@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { CopyPlus, Play } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import type { DropEdge } from "@renderer/utilities/drag";
 import { isInnerControl } from "@renderer/utilities/openLayer";
 import type { AccountType } from "@/types/Account";
 import { AccountHead } from "@renderer/features/accounts/AccountHead";
@@ -43,11 +44,11 @@ export interface InstanceCardProps extends InstanceCardFacts {
   onPlay: () => void;
   onDelete?: () => void;
   dragProps: {
-    draggable?: boolean;
-    onDragStart?: (event: DragEvent<HTMLElement>) => void;
-    onDragEnd?: () => void;
-    onDragOver?: (event: DragEvent<HTMLElement>) => void;
-    onDrop?: (event: DragEvent<HTMLElement>) => void;
+    draggable: boolean;
+    onDragStart: (event: DragEvent<HTMLElement>) => void;
+    "data-drop-item": string;
+    "data-drop-edge": DropEdge | undefined;
+    "data-dragged": true | undefined;
   };
 }
 

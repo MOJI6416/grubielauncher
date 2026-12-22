@@ -265,6 +265,7 @@
       "oauthUnavailable": "Вхід через сайт LittleSkin недоступний — увійдіть за паролем."
     },
     "yggdrasil": "Сервер authlib-injector",
+    "dropServer": "Відпустіть посилання сервера, щоб увійти через нього",
     "yggdrasilForm": {
       "title": "Вхід через сервер authlib-injector",
       "hint": "Введіть адресу сайту сервера скінів або перетягніть сюди його кнопку authlib-injector.",
@@ -967,7 +968,8 @@
     "emptyInstalledHint": "Додайте моди з каталогу або з диска",
     "browseCatalog": "Відкрити каталог",
     "notFoundHint": "Спробуйте коротший запит або зніміть фільтри.",
-    "selectLocalsHint": "Перетягніть сюди файли .jar або .zip",
+    "dropFiles": "Відпустіть файли .jar або .zip",
+    "dropLink": "Відпустіть посилання, щоб відкрити проєкт",
     "categories": {
       "adventure": "Пригоди",
       "cursed": "Прокляті",
@@ -1122,7 +1124,6 @@
     "undoFailed": "Не вдалося скасувати зміну",
     "applyCancelled": "Встановлення скасовано",
     "applyBlockedSkipped": "Мод не встановлено",
-    "dropReadOnly": "Цю збірку не можна змінювати — файли не додано",
     "runningLocked": "Змінити моди можна після виходу з гри",
     "categoriesExplain": "Категорії надходять із Modrinth і CurseForge",
     "openWorlds": "Відкрити «Світи»",

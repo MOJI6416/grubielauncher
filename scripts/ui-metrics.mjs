@@ -50,6 +50,8 @@ export const GLASS_LAYERS = [
   "src/components/ui/tooltip.tsx",
   "src/components/ui/virtualized-select.tsx",
   "src/renderer/src/assets/main.css",
+  "src/renderer/src/components/DropDock.tsx",
+  "src/renderer/src/components/DropVeil.tsx",
   "src/renderer/src/components/ToastCard.tsx",
   "src/renderer/src/features/configs/ConfigTextEditor.tsx",
   "src/renderer/src/features/editMenu/EditContextMenu.tsx",

@@ -251,6 +251,44 @@
   }
 }
 
+@utility drop-ready {
+  outline: 1px dashed color-mix(in oklab, var(--primary) 65%, transparent);
+  outline-offset: -1px;
+}
+
+@utility drop-over {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+
+  &[data-blocked] {
+    outline-color: var(--warning);
+  }
+}
+
+[data-dragged] {
+  opacity: 0.45;
+}
+
+:root:has([data-drop-dock]) .toaster {
+  visibility: hidden;
+}
+
+[data-drop-edge="top"] {
+  box-shadow: 0 -5px 0 -2px var(--primary);
+}
+
+[data-drop-edge="bottom"] {
+  box-shadow: 0 5px 0 -2px var(--primary);
+}
+
+[data-drop-edge="left"] {
+  box-shadow: -5px 0 0 -2px var(--primary);
+}
+
+[data-drop-edge="right"] {
+  box-shadow: 5px 0 0 -2px var(--primary);
+}
+
 @utility surface-lit {
   box-shadow:
     inset 0 1px 0 0 var(--lit-edge),

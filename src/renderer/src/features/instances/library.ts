@@ -1,4 +1,6 @@
 import type { InstancesView } from "@/types/Settings";
+import { NEW_GROUP_ID, placeNextTo } from "@renderer/utilities/drag";
+import type { DropSpot } from "@renderer/utilities/useDropSpot";
 import { InstanceLike, activityTime, instanceKey } from "./selectors";
 
 export type LibrarySort = "activity" | "playtime" | "name" | "manual";
@@ -327,6 +329,39 @@ export function sectionLibraryEntries<T>(
   }
 
   return sections;
+}
+
+export const LOOSE_GROUP_ID = "";
+
+export function groupIdOf(groups: LibraryGroup[], key: string): string {
+  return groups.find((group) => group.keys.includes(key))?.id ?? LOOSE_GROUP_ID;
+}
+
+export function resolveLibraryDrop(
+  { group, item, edge }: DropSpot,
+  {
+    dragged,
+    home,
+    sectionKeys,
+    canReorder,
+  }: {
+    dragged: string;
+    home: string;
+    sectionKeys: string[];
+    canReorder: boolean;
+  },
+): DropSpot | null {
+  if (group === NEW_GROUP_ID) return { group };
+
+  const target = group === home ? undefined : group;
+  if (canReorder && item !== undefined && edge !== undefined) {
+    if (target !== undefined) return { group: target, item, edge };
+    return placeNextTo(sectionKeys, dragged, item, edge)
+      ? { item, edge }
+      : null;
+  }
+
+  return target === undefined ? null : { group: target };
 }
 
 const ROW_HEIGHTS = { list: 58, compact: 40 } as const;

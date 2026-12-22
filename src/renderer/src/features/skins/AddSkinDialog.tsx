@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ClipboardPaste,
@@ -24,7 +24,10 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { DropVeil } from "@renderer/components/DropVeil";
 import { Hint } from "@renderer/components/Hint";
+import { toast } from "@renderer/utilities/toast";
+import { useFileDrop } from "@renderer/utilities/useDropZone";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { Skeleton } from "@/components/ui/skeleton";
 import { showFailureToast } from "@renderer/utilities/failures";
@@ -109,8 +112,6 @@ export function AddSkinDialog({
   const [debouncedValue, setDebouncedValue] = useState("");
   const [picked, setPicked] = useState<PickedFile | null>(null);
   const [preview, setPreview] = useState<Preview>({ state: "idle" });
-  const [isDragOver, setIsDragOver] = useState(false);
-  const dragCounter = useRef(0);
 
   const reset = useCallback(() => {
     setType("skin");
@@ -119,8 +120,6 @@ export function AddSkinDialog({
     setDebouncedValue("");
     setPicked(null);
     setPreview({ state: "idle" });
-    dragCounter.current = 0;
-    setIsDragOver(false);
   }, []);
 
   useEffect(() => {
@@ -210,6 +209,18 @@ export function AddSkinDialog({
     setSource("file");
     setPicked({ path: filePath, name: file.name });
   }, []);
+
+  const { isOver, zone } = useFileDrop({
+    onFiles: (files) => {
+      const file = files.find((item) =>
+        item.name.toLowerCase().endsWith(".png"),
+      );
+      if (file) acceptDroppedFile(file);
+      else {
+        toast.warning(t("manageSkins.texture.notPng"));
+      }
+    },
+  });
 
   const acceptPastedFile = useCallback(
     async (file: File) => {
@@ -304,32 +315,7 @@ export function AddSkinDialog({
         onPaste={handlePaste}
         onClick={(event) => event.stopPropagation()}
         onMouseDown={(event) => event.stopPropagation()}
-        onDragEnter={(event) => {
-          if (!Array.from(event.dataTransfer.types).includes("Files")) return;
-          event.preventDefault();
-          dragCounter.current += 1;
-          setIsDragOver(true);
-        }}
-        onDragOver={(event) => {
-          if (!Array.from(event.dataTransfer.types).includes("Files")) return;
-          event.preventDefault();
-          event.dataTransfer.dropEffect = "copy";
-        }}
-        onDragLeave={(event) => {
-          event.preventDefault();
-          dragCounter.current = Math.max(0, dragCounter.current - 1);
-          if (dragCounter.current === 0) setIsDragOver(false);
-        }}
-        onDrop={(event) => {
-          event.preventDefault();
-          dragCounter.current = 0;
-          setIsDragOver(false);
-
-          const file = Array.from(event.dataTransfer.files).find((item) =>
-            item.name.toLowerCase().endsWith(".png"),
-          );
-          if (file) acceptDroppedFile(file);
-        }}
+        {...zone}
       >
         <DialogHeader className="pr-8">
           <DialogTitle className="truncate">
@@ -575,12 +561,9 @@ export function AddSkinDialog({
           </Button>
         </DialogFooter>
 
-        {isDragOver ? (
-          <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 rounded-xl bg-primary-veil text-sm font-medium ring-2 ring-primary ring-inset">
-            <Upload className="size-6" />
-            {t("manageSkins.dropAnywhere")}
-          </div>
-        ) : null}
+        {isOver && (
+          <DropVeil icon={Upload} label={t("manageSkins.dropAnywhere")} />
+        )}
       </DialogContent>
     </Dialog>
   );

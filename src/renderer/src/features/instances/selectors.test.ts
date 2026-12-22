@@ -6,7 +6,6 @@ import {
   availableLoaders,
   instanceKey,
   nextGroupId,
-  reorderKeys,
   timeValue,
 } from "./selectors";
 
@@ -53,19 +52,6 @@ describe("instance keys and time", () => {
     expect(activityTime(instance)).toBe(
       new Date("2026-08-10T00:00:00.000Z").getTime(),
     );
-  });
-});
-
-describe("reorderKeys", () => {
-  it("moves a key to the target position", () => {
-    expect(reorderKeys(["a", "b", "c"], "c", "a")).toEqual(["c", "a", "b"]);
-    expect(reorderKeys(["a", "b", "c"], "a", "c")).toEqual(["b", "c", "a"]);
-  });
-
-  it("returns null when nothing can move", () => {
-    expect(reorderKeys(["a", "b"], "a", "a")).toBeNull();
-    expect(reorderKeys(["a", "b"], "z", "a")).toBeNull();
-    expect(reorderKeys(["a", "b"], "a", "z")).toBeNull();
   });
 });
 

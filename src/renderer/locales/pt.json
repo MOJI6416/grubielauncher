@@ -265,6 +265,7 @@
       "oauthUnavailable": "Entrar pelo site do LittleSkin está indisponível — entre com a senha."
     },
     "yggdrasil": "Servidor authlib-injector",
+    "dropServer": "Solte o link do servidor para entrar por ele",
     "yggdrasilForm": {
       "title": "Entrar com um servidor authlib-injector",
       "hint": "Digite o endereço do site do servidor de skins ou arraste para cá o botão authlib-injector dele.",
@@ -964,7 +965,8 @@
     "emptyInstalledHint": "Adicione mods do catálogo ou do disco",
     "browseCatalog": "Ver o catálogo",
     "notFoundHint": "Tente uma busca mais curta ou remova os filtros.",
-    "selectLocalsHint": "Solte aqui arquivos .jar ou .zip",
+    "dropFiles": "Solte os arquivos .jar ou .zip",
+    "dropLink": "Solte o link para abrir o projeto",
     "categories": {
       "adventure": "Aventura",
       "cursed": "Amaldiçoados",
@@ -1117,7 +1119,6 @@
     "undoFailed": "Não foi possível desfazer a alteração",
     "applyCancelled": "Instalação cancelada",
     "applyBlockedSkipped": "Mod não instalado",
-    "dropReadOnly": "Esta instância não pode ser alterada — os arquivos não foram adicionados",
     "runningLocked": "Você poderá alterar os mods quando o jogo fechar",
     "categoriesExplain": "As categorias vêm do Modrinth e do CurseForge",
     "openWorlds": "Abrir “Mundos”",

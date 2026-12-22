@@ -9,7 +9,6 @@ import {
   useState,
   type CSSProperties,
   type ClipboardEvent,
-  type DragEvent,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
@@ -68,7 +67,9 @@ import {
 } from "@/components/ui/popover";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
+import { DropVeil } from "@renderer/components/DropVeil";
 import { Hint } from "@renderer/components/Hint";
+import { useFileDrop } from "@renderer/utilities/useDropZone";
 import { ChatMessagesSkeleton } from "./ChatSkeleton";
 import type { MediaViewerItem } from "@renderer/components/mediaViewer/MediaViewer";
 import { cn } from "@/lib/utils";
@@ -330,7 +331,6 @@ function ChatSurfaceComponent({
   const [uploadingId, setUploadingId] = useState<string | null>(null);
   const [pendingLink, setPendingLink] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<IMessage | null>(null);
-  const [isDragging, setIsDragging] = useState(false);
   const [highlightedKey, setHighlightedKey] = useState<string | null>(null);
   const [isAtBottom, setIsAtBottom] = useState(true);
   const [missedCount, setMissedCount] = useState(0);
@@ -348,7 +348,6 @@ function ChatSurfaceComponent({
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const nodeRefs = useRef(new Map<string, HTMLDivElement>());
-  const dragDepthRef = useRef(0);
   const joiningInviteRef = useRef(false);
   const atBottomRef = useRef(true);
   const highlightTimerRef = useRef<number | null>(null);
@@ -846,49 +845,10 @@ function ChatSurfaceComponent({
     [onSendSticker],
   );
 
-  const handleDragEnter = useCallback(
-    (event: DragEvent<HTMLDivElement>) => {
-      if (!canAttachImage) return;
-      if (
-        !Array.from(event.dataTransfer.items).some(
-          (item) => item.kind === "file",
-        )
-      ) {
-        return;
-      }
-      event.preventDefault();
-      dragDepthRef.current += 1;
-      setIsDragging(true);
-    },
-    [canAttachImage],
-  );
-
-  const handleDragOver = useCallback(
-    (event: DragEvent<HTMLDivElement>) => {
-      if (!canAttachImage) return;
-      event.preventDefault();
-      event.dataTransfer.dropEffect = "copy";
-    },
-    [canAttachImage],
-  );
-
-  const handleDragLeave = useCallback((event: DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    dragDepthRef.current = Math.max(0, dragDepthRef.current - 1);
-    if (dragDepthRef.current === 0) setIsDragging(false);
-  }, []);
-
-  const handleDrop = useCallback(
-    (event: DragEvent<HTMLDivElement>) => {
-      if (!canAttachImage) return;
-      event.preventDefault();
-      dragDepthRef.current = 0;
-      setIsDragging(false);
-
-      addPendingImages(Array.from(event.dataTransfer.files));
-    },
-    [addPendingImages, canAttachImage],
-  );
+  const { isOver, zone } = useFileDrop({
+    enabled: canAttachImage,
+    onFiles: addPendingImages,
+  });
 
   const renderText = useCallback((value: string) => {
     const parts = value.split(LINK_PATTERN).filter((part) => part.length > 0);
@@ -1037,20 +997,18 @@ function ChatSurfaceComponent({
 
   return (
     <section
-      data-file-drop-zone={canAttachImage ? "" : undefined}
       className="surface-lit flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2"
-      onDragEnter={handleDragEnter}
-      onDragOver={handleDragOver}
-      onDragLeave={handleDragLeave}
-      onDrop={handleDrop}
+      {...zone}
     >
       {header}
 
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
-        {isDragging && (
-          <div className="pointer-events-none absolute inset-3 z-20 flex items-center justify-center rounded-xl bg-background/90 text-sm font-medium ring-2 ring-primary/60 ring-inset">
-            {t("friends.chatDropImage")}
-          </div>
+        {isOver && (
+          <DropVeil
+            icon={ImagePlus}
+            label={t("friends.chatDropImage")}
+            className="inset-3"
+          />
         )}
 
         <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden px-4 py-3">

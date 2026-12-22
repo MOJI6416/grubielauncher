@@ -26,7 +26,9 @@ import {
 } from "@/components/icons";
 import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { DropVeil } from "@renderer/components/DropVeil";
 import { toast } from "@renderer/utilities/toast";
+import { useFileDrop } from "@renderer/utilities/useDropZone";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Hint } from "@renderer/components/Hint";
@@ -108,13 +110,11 @@ export function BlockedMods({
   const [extraFolders, setExtraFolders] = useState<string[]>(() =>
     loadWatchedFolders(),
   );
-  const [isDragOver, setIsDragOver] = useState(false);
   const [isFoldersOpen, setIsFoldersOpen] = useState(false);
 
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const isMountedRef = useRef(true);
   const blockedModsRef = useRef(blockedMods);
-  const dragCounterRef = useRef(0);
 
   const { t } = useTranslation();
   const redact = useRedact();
@@ -434,14 +434,9 @@ export function BlockedMods({
     [t],
   );
 
-  const handleDrop = useCallback(
-    (event: React.DragEvent) => {
-      event.preventDefault();
-      event.stopPropagation();
-      dragCounterRef.current = 0;
-      setIsDragOver(false);
-
-      const files = Array.from(event.dataTransfer.files)
+  const { isOver, zone } = useFileDrop({
+    onFiles: (dropped) => {
+      const files = dropped
         .map((file) => ({
           name: file.name,
           path: api.other.getPathForFile(file),
@@ -451,8 +446,7 @@ export function BlockedMods({
       if (files.length === 0) return;
       void assignDroppedFiles(files);
     },
-    [assignDroppedFiles],
-  );
+  });
 
   const stateLabel = (state: ModState) => {
     if (state === "ready") return t("blockedMods.ready");
@@ -470,26 +464,7 @@ export function BlockedMods({
         onClick={(event) => event.stopPropagation()}
         onEscapeKeyDown={(event) => event.preventDefault()}
         onInteractOutside={(event) => event.preventDefault()}
-        onDragEnter={(event) => {
-          if (!Array.from(event.dataTransfer.types).includes("Files")) return;
-          event.preventDefault();
-          event.stopPropagation();
-          dragCounterRef.current += 1;
-          setIsDragOver(true);
-        }}
-        onDragOver={(event) => {
-          if (!Array.from(event.dataTransfer.types).includes("Files")) return;
-          event.preventDefault();
-          event.stopPropagation();
-          event.dataTransfer.dropEffect = "copy";
-        }}
-        onDragLeave={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          dragCounterRef.current = Math.max(0, dragCounterRef.current - 1);
-          if (dragCounterRef.current === 0) setIsDragOver(false);
-        }}
-        onDrop={handleDrop}
+        {...zone}
       >
         <DialogHeader>
           <DialogTitle>{t("blockedMods.title")}</DialogTitle>
@@ -866,13 +841,12 @@ export function BlockedMods({
           )}
         </DialogFooter>
 
-        {isDragOver && (
-          <div className="pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-center gap-2 rounded-xl bg-surface-1 text-primary ring-2 ring-primary ring-inset">
-            <Upload className="size-7" />
-            <p className="text-sm font-medium text-foreground">
-              {t("blockedMods.dropOverlay")}
-            </p>
-          </div>
+        {isOver && (
+          <DropVeil
+            icon={Upload}
+            label={t("blockedMods.dropOverlay")}
+            className="z-50"
+          />
         )}
       </DialogContent>
     </Dialog>

@@ -1,11 +1,8 @@
 import {
   type CSSProperties,
-  type DragEvent,
   Dispatch,
-  type ReactNode,
   SetStateAction,
   useRef,
-  useState,
 } from "react";
 import { toast } from "@renderer/utilities/toast";
 import { showFailureToast } from "@renderer/utilities/failures";
@@ -65,11 +62,19 @@ import {
 } from "./entries";
 import { TRASH_MAX_AGE_DAYS, TrashEntry } from "./trash";
 import { StatusLine } from "./StatusLine";
-import { ContentRow, type ContentRowActions } from "./ContentRow";
+import { ContentRow, ROW_GAP, type ContentRowActions } from "./ContentRow";
 import type { ContentActionSections } from "./contentActions";
 import { GroupHeader, type GroupHeaderActions } from "./GroupHeader";
-import { type DisplayItem, type ModGroup, UNGROUPED_ID } from "./modGroups";
+import {
+  type DisplayItem,
+  type ModGroup,
+  UNGROUPED_ID,
+  groupSpan,
+} from "./modGroups";
+import { DropDock } from "@renderer/components/DropDock";
+import { NEW_GROUP_ID } from "@renderer/utilities/drag";
 import { useDragAutoScroll } from "@renderer/utilities/useDragAutoScroll";
+import { useDropSpot } from "@renderer/utilities/useDropSpot";
 import { ContentDetails, DetailProgress } from "./ContentDetails";
 import { ImportMode } from "./ImportLocalDialog";
 import { ContentRowsSkeleton } from "./ContentManagerSkeleton";
@@ -141,10 +146,10 @@ export interface ContentListPaneProps {
   canDragRows: boolean;
   dragState: {
     keys: ReadonlySet<string>;
-    hasGrouped: boolean;
+    targets: ReadonlySet<string>;
     groups: ModGroup[];
   } | null;
-  dropToNewGroup: () => void;
+  onDropInGroup: (groupId: string) => void;
   handleKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => void;
   hasActiveFilters: boolean;
   hideTrashBar: () => void;
@@ -243,7 +248,7 @@ export function ContentListPane({
   groupActions,
   canDragRows,
   dragState,
-  dropToNewGroup,
+  onDropInGroup,
   handleKeyDown,
   hasActiveFilters,
   hideTrashBar,
@@ -345,6 +350,21 @@ export function ContentListPane({
     () => listElement,
     () => dropPanelRef.current,
   );
+  const { spot, zone: dropZone } = useDropSpot({
+    drag: dragState,
+    accept: ({ group }) =>
+      group !== undefined && dragState?.targets.has(group) ? { group } : null,
+    onDrop: ({ group }) => group !== undefined && onDropInGroup(group),
+  });
+  const overGroup = spot?.group;
+  const overSpan =
+    overGroup === undefined ? null : groupSpan(displayItems, overGroup);
+  const overFrame = overSpan && {
+    top: rowVirtualizer.measurementsCache[overSpan.first]?.start ?? 0,
+    bottom:
+      (rowVirtualizer.measurementsCache[overSpan.last]?.end ?? 0) -
+      (overSpan.last > overSpan.first ? ROW_GAP : 0),
+  };
 
   const metric =
     scope !== "library"
@@ -357,7 +377,10 @@ export function ContentListPane({
 
   return (
     <div ref={splitRef} className="flex min-h-0 min-w-0 flex-1 gap-4">
-      <div className="relative flex min-h-0 min-w-0 flex-1 flex-col gap-2">
+      <div
+        className="relative flex min-h-0 min-w-0 flex-1 flex-col gap-2"
+        {...dropZone}
+      >
         {shaderSupport && shaderSupport.state !== "ready" && (
           <StatusLine
             icon={<SunMoon className="text-warning" />}
@@ -409,6 +432,7 @@ export function ContentListPane({
                     <div
                       key={`group:${item.groupId}`}
                       role="presentation"
+                      data-drop-group={item.groupId}
                       className="absolute top-0 left-0 w-full"
                       style={{
                         height: `${virtualRow.size}px`,
@@ -436,7 +460,10 @@ export function ContentListPane({
                         }
                         isBusy={isBusy}
                         lockedHint={lockedHint}
-                        canDrop={dragState !== null}
+                        canDrop={
+                          spot?.group !== item.groupId &&
+                          dragState?.targets.has(item.groupId)
+                        }
                         actions={groupActions}
                       />
                     </div>
@@ -452,6 +479,7 @@ export function ContentListPane({
                     key={entry.key}
                     role="presentation"
                     data-wave-row
+                    data-drop-group={item.groupId}
                     className="absolute top-0 left-0 w-full"
                     style={
                       {
@@ -538,6 +566,16 @@ export function ContentListPane({
                   </div>
                 );
               })}
+              {overFrame && (
+                <div
+                  aria-hidden
+                  className="drop-over pointer-events-none absolute inset-x-0 z-10 rounded-xl bg-primary-veil"
+                  style={{
+                    top: `${overFrame.top}px`,
+                    height: `${overFrame.bottom - overFrame.top}px`,
+                  }}
+                />
+              )}
             </div>
           ) : listBusy ? (
             <ContentRowsSkeleton variant="catalog" />
@@ -690,37 +728,26 @@ export function ContentListPane({
         )}
 
         {dragState && (
-          <div
+          <DropDock
             ref={dropPanelRef}
-            className="absolute right-3 bottom-3 left-3 z-10 flex max-h-[45%] flex-col gap-2 overflow-y-auto rounded-xl p-2 surface-glass"
-          >
-            {dragState.groups.length > 0 && (
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2">
-                {dragState.groups.map((group) => (
-                  <GroupDropZone
-                    key={group.id}
-                    icon={<Folder className="size-4" />}
-                    label={group.name}
-                    onDrop={() => groupActions.onDrop(group.id)}
-                  />
-                ))}
-              </div>
-            )}
-            <div className="flex shrink-0 gap-2">
-              <GroupDropZone
-                icon={<FolderPlus className="size-4" />}
-                label={t("modGroups.newGroup")}
-                onDrop={dropToNewGroup}
-              />
-              {dragState.hasGrouped && (
-                <GroupDropZone
-                  icon={<X className="size-4" />}
-                  label={t("modGroups.ungroup")}
-                  onDrop={() => groupActions.onDrop(UNGROUPED_ID)}
-                />
-              )}
-            </div>
-          </div>
+            title={t("modGroups.toGroup")}
+            groups={dragState.groups.map((group) => ({
+              id: group.id,
+              label: group.name,
+              icon: Folder,
+            }))}
+            extra={[
+              {
+                id: NEW_GROUP_ID,
+                label: t("modGroups.newGroup"),
+                icon: FolderPlus,
+              },
+              ...(dragState.targets.has(UNGROUPED_ID)
+                ? [{ id: UNGROUPED_ID, label: t("modGroups.ungroup"), icon: X }]
+                : []),
+            ]}
+            overId={overGroup}
+          />
         )}
 
         {importProgress > 0 && (
@@ -854,45 +881,6 @@ export function ContentListPane({
           onOpenInstalled={openInstalled}
         />
       )}
-    </div>
-  );
-}
-
-function GroupDropZone({
-  icon,
-  label,
-  onDrop,
-}: {
-  icon: ReactNode;
-  label: string;
-  onDrop: () => void;
-}) {
-  const [isOver, setIsOver] = useState(false);
-
-  return (
-    <div
-      data-over={isOver || undefined}
-      onDragOver={(event: DragEvent) => {
-        event.preventDefault();
-        event.dataTransfer.dropEffect = "move";
-        setIsOver(true);
-      }}
-      onDragLeave={(event: DragEvent) => {
-        if (event.currentTarget.contains(event.relatedTarget as Node)) return;
-        setIsOver(false);
-      }}
-      onDrop={(event: DragEvent) => {
-        event.preventDefault();
-        event.stopPropagation();
-        setIsOver(false);
-        onDrop();
-      }}
-      className="flex h-10 min-w-0 flex-1 items-center justify-center gap-2 rounded-lg bg-float-hover px-3 text-body font-medium text-muted-foreground transition-colors data-[over]:bg-row-selected data-[over]:text-foreground data-[over]:ring-2 data-[over]:ring-primary [&>svg]:shrink-0"
-    >
-      {icon}
-      <Hint content={label} variant="text" truncatedOnly>
-        <span className="min-w-0 truncate">{label}</span>
-      </Hint>
     </div>
   );
 }

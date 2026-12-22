@@ -1,5 +1,4 @@
 import {
-  type DragEvent,
   type ReactNode,
   useEffect,
   useId,
@@ -11,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import {
   FlipHorizontal,
   FlipVertical,
+  ImageUp,
   Loader2,
   Redo2,
   RotateCcw,
@@ -69,6 +69,8 @@ import {
 import { type CropPicture, loadPicture } from "./crop/cropPicture";
 import { pickImageFile } from "./crop/cropSource";
 import { useShownEdit } from "./crop/useShownEdit";
+import { useFileDrop } from "@renderer/utilities/useDropZone";
+import { DropVeil } from "./DropVeil";
 import { Hint } from "./Hint";
 import { HelpHint } from "./layout/HelpHint";
 import { SegmentedControl } from "./SegmentedControl";
@@ -122,11 +124,9 @@ export function ImageCropper({
   const pixelatedId = useId();
   const contentRef = useRef<HTMLDivElement>(null);
   const loadRef = useRef(0);
-  const dragDepthRef = useRef(0);
   const gestureRef = useRef<Gesture | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isOpening, setOpening] = useState(false);
-  const [isDropping, setDropping] = useState(false);
   const [isUnreadable, setUnreadable] = useState(false);
   const [editor, setEditor] = useState<EditorState | null>(null);
   const edit = editor?.history.present ?? null;
@@ -333,13 +333,13 @@ export function ImageCropper({
     };
   }, [onKeyDown, onPaste]);
 
-  const hasFiles = (event: DragEvent) =>
-    !isSaving && event.dataTransfer.types.includes("Files");
-
-  const endDrop = () => {
-    dragDepthRef.current = 0;
-    setDropping(false);
-  };
+  const { isOver, zone } = useFileDrop({
+    blocked: isSaving,
+    onFiles: (files) => {
+      const file = pickImageFile(files);
+      if (file) void openPicture(file);
+    },
+  });
 
   const control = (
     label: string,
@@ -376,29 +376,7 @@ export function ImageCropper({
         aria-describedby={undefined}
         showCloseButton={!isSaving}
         className="sm:max-w-3xl"
-        data-file-drop-zone=""
-        onDragEnter={(event) => {
-          if (!hasFiles(event)) return;
-          event.preventDefault();
-          dragDepthRef.current += 1;
-          setDropping(true);
-        }}
-        onDragOver={(event) => {
-          event.preventDefault();
-          event.dataTransfer.dropEffect = hasFiles(event) ? "copy" : "none";
-        }}
-        onDragLeave={() => {
-          dragDepthRef.current -= 1;
-          if (dragDepthRef.current <= 0) endDrop();
-        }}
-        onDrop={(event) => {
-          event.preventDefault();
-          endDrop();
-          const file = hasFiles(event)
-            ? pickImageFile(event.dataTransfer.files)
-            : undefined;
-          if (file) void openPicture(file);
-        }}
+        {...zone}
       >
         <DialogHeader className="pr-8">
           <Hint content={title} variant="text" truncatedOnly>
@@ -450,12 +428,8 @@ export function ImageCropper({
                 </div>
               )}
 
-              {isDropping && (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl bg-scrim ring-2 ring-primary ring-inset">
-                  <p className="rounded-lg bg-surface-2 px-4 py-2 text-sm font-medium text-foreground">
-                    {t("imageCropper.drop")}
-                  </p>
-                </div>
+              {isOver && !isSaving && (
+                <DropVeil icon={ImageUp} label={t("imageCropper.drop")} />
               )}
             </div>
 
