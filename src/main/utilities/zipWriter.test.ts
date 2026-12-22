@@ -4,7 +4,6 @@ import fs from "fs-extra";
 import os from "os";
 import path from "path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import yauzl, { type Entry } from "yauzl";
 import { crc32 } from "zlib";
 import {
   createZipArchive,
@@ -12,63 +11,158 @@ import {
   LARGE_ARCHIVE_LIMITS,
   listZipEntries,
 } from "./archiver";
+import { openZipFile } from "./zipReader";
 import { writeZipArchive } from "./zipWriter";
 
 const CHUNK_BYTES = 512 * 1024;
 const runsLargeFiles = process.env.GRUBIE_LARGE_ZIP === "1";
 
+interface CentralEntry {
+  name: string;
+  attributes: number;
+  dosDate: Date;
+  modifiedAt: Date | null;
+  crc: number;
+  compressedSize: number;
+  size: number;
+  offset: number;
+}
+
 interface ArchivedFile {
-  entry: Entry;
+  entry: CentralEntry;
   data: Buffer;
 }
 
-function inspect(
+function parseCentralEntry(record: Buffer): CentralEntry {
+  const nameEnd = 46 + record.readUInt16LE(28);
+  const extra = record.subarray(nameEnd, nameEnd + record.readUInt16LE(30));
+  const fields = new Map<number, Buffer>();
+  for (let at = 0; at < extra.length; ) {
+    const end = at + 4 + extra.readUInt16LE(at + 2);
+    fields.set(extra.readUInt16LE(at), extra.subarray(at + 4, end));
+    at = end;
+  }
+
+  let wideAt = 0;
+  const number = (at: number) => {
+    const value = record.readUInt32LE(at);
+    if (value !== 0xffffffff) return value;
+    wideAt += 8;
+    return Number(fields.get(0x0001)!.readBigUInt64LE(wideAt - 8));
+  };
+  const size = number(24);
+  const compressedSize = number(20);
+  const time = record.readUInt16LE(12);
+  const date = record.readUInt16LE(14);
+  const stamp = fields.get(0x5455);
+
+  return {
+    name: record.toString("utf8", 46, nameEnd),
+    attributes: record.readUInt32LE(38),
+    dosDate: new Date(
+      1980 + (date >>> 9),
+      ((date >>> 5) & 15) - 1,
+      date & 31,
+      time >>> 11,
+      (time >>> 5) & 63,
+      (time & 31) * 2,
+    ),
+    modifiedAt: stamp ? new Date(stamp.readInt32LE(1) * 1000) : null,
+    crc: record.readUInt32LE(16),
+    compressedSize,
+    size,
+    offset: number(42),
+  };
+}
+
+async function readCentralEntries(zipPath: string): Promise<CentralEntry[]> {
+  const handle = await fsp.open(zipPath, "r");
+  try {
+    const { size: fileSize } = await handle.stat();
+    const read = async (start: number, length: number) =>
+      (await handle.read(Buffer.alloc(length), 0, length, start)).buffer;
+
+    let endAt = fileSize - 22;
+    const end = await read(endAt, 22);
+    expect(end.readUInt32LE(0)).toBe(0x06054b50);
+    expect(end.readUInt16LE(20)).toBe(0);
+    let count = end.readUInt16LE(10);
+    let size = end.readUInt32LE(12);
+    let start = end.readUInt32LE(16);
+    if (count === 0xffff || size === 0xffffffff || start === 0xffffffff) {
+      const locator = await read(endAt - 20, 20);
+      expect(locator.readUInt32LE(0)).toBe(0x07064b50);
+      endAt = Number(locator.readBigUInt64LE(8));
+      const wideEnd = await read(endAt, 56);
+      expect(wideEnd.readUInt32LE(0)).toBe(0x06064b50);
+      count = Number(wideEnd.readBigUInt64LE(32));
+      size = Number(wideEnd.readBigUInt64LE(40));
+      start = Number(wideEnd.readBigUInt64LE(48));
+    }
+    expect(start + size).toBe(endAt);
+
+    const directory = await read(start, size);
+    const entries: CentralEntry[] = [];
+    let at = 0;
+    while (at < size) {
+      if (directory.readUInt32LE(at) !== 0x02014b50) {
+        throw new Error(`broken directory record at ${at}`);
+      }
+      const next =
+        at +
+        46 +
+        directory.readUInt16LE(at + 28) +
+        directory.readUInt16LE(at + 30) +
+        directory.readUInt16LE(at + 32);
+      entries.push(parseCentralEntry(directory.subarray(at, next)));
+      at = next;
+    }
+    expect(at).toBe(size);
+    expect(entries).toHaveLength(count);
+    return entries;
+  } finally {
+    await handle.close();
+  }
+}
+
+async function inspect(
   zipPath: string,
-  onData?: (entry: Entry, chunk: Buffer) => void,
+  onData?: (entry: CentralEntry, chunk: Buffer) => void,
 ): Promise<Map<string, ArchivedFile>> {
-  return new Promise((resolve, reject) =>
-    yauzl.open(zipPath, { lazyEntries: true }, (openError, zipFile) => {
-      if (openError || !zipFile) return reject(openError);
-      const files = new Map<string, ArchivedFile>();
+  const entries = await readCentralEntries(zipPath);
+  const reader = await openZipFile(zipPath);
+  try {
+    const files = new Map<string, ArchivedFile>();
+    expect(reader.records).toHaveLength(entries.length);
 
-      zipFile.on("error", reject);
-      zipFile.on("end", () => resolve(files));
-      zipFile.on("entry", (entry: Entry) => {
-        if (files.has(entry.fileName)) {
-          reject(new Error(`duplicate entry ${entry.fileName}`));
-          return;
-        }
-        zipFile.openReadStream(entry, (error, stream) => {
-          if (error || !stream) return reject(error);
-          const chunks: Buffer[] = [];
-          let crc = 0;
-          stream.on("error", reject);
-          stream.on("data", (chunk: Buffer) => {
-            crc = crc32(chunk, crc);
-            if (onData) onData(entry, chunk);
-            else chunks.push(chunk);
-          });
-          stream.on("end", () => {
-            if (crc !== entry.crc32) {
-              reject(new Error(`broken checksum of ${entry.fileName}`));
-              return;
-            }
-            files.set(entry.fileName, { entry, data: Buffer.concat(chunks) });
-            zipFile.readEntry();
-          });
-        });
+    for (const [index, entry] of entries.entries()) {
+      const record = reader.records[index];
+      const { name, size, compressedSize } = record;
+      if (name !== entry.name || files.has(name)) {
+        throw new Error(`unexpected entry ${name}`);
+      }
+      if (size !== entry.size || compressedSize !== entry.compressedSize) {
+        throw new Error(`wrong sizes of ${name}`);
+      }
+
+      const chunks: Buffer[] = [];
+      let crc = 0;
+      await reader.transfer(record, (chunk) => {
+        crc = crc32(chunk, crc);
+        if (onData) onData(entry, chunk);
+        else chunks.push(Buffer.from(chunk));
       });
-      zipFile.readEntry();
-    }),
-  );
+      if (crc !== entry.crc) throw new Error(`broken checksum of ${name}`);
+      files.set(name, { entry, data: Buffer.concat(chunks) });
+    }
+    return files;
+  } finally {
+    await reader.close();
+  }
 }
 
-function dosDate(entry: Entry): Date {
-  return yauzl.dosDateTimeToDate(entry.lastModFileDate, entry.lastModFileTime);
-}
-
-function unixMode(entry: Entry): number {
-  return entry.externalFileAttributes >>> 16;
+function unixMode(entry: CentralEntry): number {
+  return entry.attributes >>> 16;
 }
 
 function failure(code: string): NodeJS.ErrnoException {
@@ -192,14 +286,14 @@ describe("zip writer", () => {
     const archived = await inspect(target);
     const greeting = archived.get("World/Привет, мир — ёжик 🎮.txt")!;
     expect(greeting.data.toString()).toBe("привет");
-    expect(greeting.entry.getLastModDate()).toEqual(modifiedAt);
-    expect(dosDate(greeting.entry)).toEqual(modifiedAt);
+    expect(greeting.entry.modifiedAt).toEqual(modifiedAt);
+    expect(greeting.entry.dosDate).toEqual(modifiedAt);
     expect(unixMode(greeting.entry) & 0o170000).toBe(0o100000);
     expect(archived.get(`World/${deep}/файл.json`)!.data.toString()).toBe("{}");
     expect(archived.has(`World/${"d".repeat(200)}.txt`)).toBe(true);
 
     const empty = archived.get("World/пустая папка/")!;
-    expect(empty.entry.externalFileAttributes & 0x10).toBe(0x10);
+    expect(empty.entry.attributes & 0x10).toBe(0x10);
     expect(unixMode(empty.entry) & 0o170000).toBe(0o040000);
   });
 
@@ -222,7 +316,7 @@ describe("zip writer", () => {
 
     const archived = await inspect(target);
     const dosYear = (name: string) =>
-      dosDate(archived.get(name)!.entry).getFullYear();
+      archived.get(name)!.entry.dosDate.getFullYear();
     expect(dosYear("World/ancient.txt")).toBe(1980);
     expect(dosYear("World/future.txt")).toBe(2107);
   });
@@ -235,12 +329,12 @@ describe("zip writer", () => {
 
     const raw = await fs.readFile(target);
     for (const { entry } of (await inspect(target)).values()) {
-      const start = entry.relativeOffsetOfLocalHeader;
+      const start = entry.offset;
       expect(raw.readUInt32LE(start)).toBe(0x04034b50);
       expect(raw.readUInt16LE(start + 6) & 0x8).toBe(0);
-      expect(raw.readUInt32LE(start + 14)).toBe(entry.crc32);
+      expect(raw.readUInt32LE(start + 14)).toBe(entry.crc);
       expect(raw.readUInt32LE(start + 18)).toBe(entry.compressedSize);
-      expect(raw.readUInt32LE(start + 22)).toBe(entry.uncompressedSize);
+      expect(raw.readUInt32LE(start + 22)).toBe(entry.size);
     }
   });
 
@@ -773,14 +867,14 @@ describe("zip writer", () => {
         let received = 0;
         let last = "";
         const archived = await inspect(target, (entry, chunk) => {
-          if (entry.fileName === "World/huge.mca") received += chunk.length;
+          if (entry.name === "World/huge.mca") received += chunk.length;
           else last += chunk.toString();
         });
         const entry = archived.get("World/huge.mca")!.entry;
         expect(entry.compressedSize).toBeGreaterThan(0xffffffff);
         expect(received).toBe(block.length * blocks);
-        expect(entry.uncompressedSize).toBe(block.length * blocks);
-        expect(entry.crc32).toBe(expected);
+        expect(entry.size).toBe(block.length * blocks);
+        expect(entry.crc).toBe(expected);
         expect(last).toBe("after the big one");
       },
       30 * 60 * 1000,
