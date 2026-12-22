@@ -31,6 +31,7 @@ import {
   AccountHead,
   PlayerHead,
 } from "@renderer/features/accounts/AccountHead";
+import { HoverHead } from "@renderer/features/skins/LiveHead";
 import { navigate } from "@renderer/navigation/navigate";
 import {
   levelInfo,
@@ -192,16 +193,18 @@ export function ProfileIdentityRail({
   return (
     <aside className="surface-lit flex w-72 shrink-0 flex-col gap-5 overflow-hidden rounded-xl bg-surface-2 p-4">
       <div className="flex shrink-0 flex-col items-center gap-3">
-        <AccountHead
-          account={{
-            type: user.platform,
-            nickname: user.nickname,
-            id: user._id,
-            uuid: user.uuid,
-          }}
-          size={88}
-          className="rounded-xl"
-        />
+        <HoverHead owner={user}>
+          <AccountHead
+            account={{
+              type: user.platform,
+              nickname: user.nickname,
+              id: user._id,
+              uuid: user.uuid,
+            }}
+            size={88}
+            className="rounded-xl"
+          />
+        </HoverHead>
 
         <div className="flex w-full min-w-0 flex-col items-center gap-1">
           <div className="flex w-full min-w-0 items-center justify-center gap-1.5">

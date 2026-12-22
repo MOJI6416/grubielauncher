@@ -11,7 +11,9 @@ import {
   isSkinApplied,
   matchesSkinFilter,
   matchesSkinQuery,
+  paintedName,
   pendingSkinChanges,
+  photoFileName,
   pickSelectedSkinId,
   shortSkinLabel,
   toggleFavorite,
@@ -286,5 +288,38 @@ describe("exportFileName", () => {
       "abcdef012345.png",
     );
     expect(exportFileName("   ", "abcdef0123456789")).toBe("abcdef012345.png");
+  });
+});
+
+describe("paintedName", () => {
+  it("numbers the painted copy", () => {
+    expect(paintedName("My cool skin", [], "Skin")).toBe("My cool skin 2");
+    expect(paintedName("My cool skin", ["My cool skin 2"], "Skin")).toBe(
+      "My cool skin 3",
+    );
+    expect(paintedName("My cool skin 2", ["My cool skin 2"], "Skin")).toBe(
+      "My cool skin 3",
+    );
+  });
+
+  it("does not show a generated name", () => {
+    expect(paintedName("4b6a0b00cafe", [], "Skin")).toBe("Skin 2");
+    expect(paintedName(" ", [], "Skin")).toBe("Skin 2");
+  });
+});
+
+describe("photoFileName", () => {
+  const taken = new Date(2026, 11, 22, 3, 4, 5);
+
+  it("names the people and the moment", () => {
+    expect(photoFileName(["Notch", "a/b"], taken, "png")).toBe(
+      "Notch-a-b-2026-12-22-030405.png",
+    );
+  });
+
+  it("works without names", () => {
+    expect(photoFileName([""], taken, "gif")).toBe(
+      "skin-2026-12-22-030405.gif",
+    );
   });
 });

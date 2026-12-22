@@ -69,6 +69,10 @@ import {
   toCatalogParams,
 } from "./catalogQuery";
 import { useEntranceWave } from "@renderer/utilities/useEntranceWave";
+import { LiveSkin } from "./LiveSkin";
+import { PhotoStudio } from "./SkinDialogs";
+import type { StudioStart } from "./studioStart";
+import { useHoverIntent } from "./useHoverIntent";
 import { SkinCatalogGridSkeleton } from "./WardrobeSkeleton";
 import { formatCompactNumber, formatNumber } from "@renderer/utilities/numbers";
 
@@ -170,15 +174,18 @@ function CatalogTile({
   isSelected,
   isMine,
   previewHeight,
+  playerSkinUrl,
   onSelect,
 }: {
   item: ICatalogSkin;
   isSelected: boolean;
   isMine: boolean;
   previewHeight: number;
+  playerSkinUrl?: string;
   onSelect: (item: ICatalogSkin) => void;
 }) {
   const { t } = useTranslation();
+  const { isHovered, handlers } = useHoverIntent();
 
   const added = item.createdAt ? formatDay(new Date(item.createdAt)) : "";
 
@@ -192,6 +199,7 @@ function CatalogTile({
         role="option"
         aria-selected={isSelected}
         onClick={() => onSelect(item)}
+        {...handlers}
         className={cn(
           "relative flex h-full flex-col items-center gap-1 overflow-hidden rounded-lg p-1.5 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
           isSelected ? "bg-row-selected" : "hover:bg-surface-3",
@@ -201,7 +209,15 @@ function CatalogTile({
           className="relative flex w-full shrink-0 items-center justify-center"
           style={{ height: `${previewHeight}px` }}
         >
-          <CatalogPreview item={item} size={previewHeight} />
+          <LiveSkin
+            active={isHovered}
+            skinUrl={catalogPreviewSkinUrl(item, playerSkinUrl)}
+            capeUrl={item.capeUrl}
+            model={item.model ?? "auto"}
+            className="size-full"
+          >
+            <CatalogPreview item={item} size={previewHeight} />
+          </LiveSkin>
 
           <span className="absolute bottom-0 left-0 inline-flex items-center gap-0.5 rounded-lg bg-surface-3 px-1.5 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
             <Download className="size-3" />
@@ -263,6 +279,7 @@ export function CatalogPanel({
   const [listElement, setListElement] = useState<HTMLDivElement | null>(null);
   const [gridWidth, setGridWidth] = useState(0);
   const pinnedRef = useRef<string | null>(null);
+  const [photoStart, setPhotoStart] = useState<StudioStart | null>(null);
 
   const isMine = isOwnCatalog(state);
   const sources = availableCatalogSources(Boolean(backendToken));
@@ -692,6 +709,7 @@ export function CatalogPanel({
                             isMine={isMine}
                             isSelected={item.id === selected?.id}
                             previewHeight={previewHeight}
+                            playerSkinUrl={playerSkinUrl}
                             onSelect={setSelected}
                           />
                         ))}
@@ -734,6 +752,13 @@ export function CatalogPanel({
             model={selected?.model ?? "auto"}
             minHeight={200}
             defaultAutoRotate={Boolean(selected) && selected?.type !== "skin"}
+            canCompare
+            compareWith={
+              selected?.skinUrl && playerSkinUrl
+                ? { skinUrl: playerSkinUrl }
+                : null
+            }
+            onPhoto={setPhotoStart}
           />
 
           <div className="surface-lit shrink-0 rounded-xl bg-surface-2 p-3">
@@ -869,6 +894,10 @@ export function CatalogPanel({
           </div>
         </div>
       </div>
+
+      {photoStart ? (
+        <PhotoStudio start={photoStart} onClose={() => setPhotoStart(null)} />
+      ) : null}
 
       {confirmDelete ? (
         <Confirmation

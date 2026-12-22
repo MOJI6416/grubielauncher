@@ -45,6 +45,23 @@ describe("stageExtents", () => {
       stageExtents({ hasNameTag: true, hasElytra: true, raisesArm: true }),
     ).toEqual({ halfHeight: 24, halfWidth: 13.5 });
   });
+
+  it("leaves room for a pose that leaves the resting silhouette", () => {
+    expect(
+      stageExtents({ pose: { halfHeight: 26, halfWidth: 15 } }),
+    ).toEqual({ halfHeight: 28, halfWidth: 17 });
+    expect(stageExtents({ pose: { halfHeight: 5, halfWidth: 5 } })).toEqual({
+      halfHeight: 19,
+      halfWidth: 10,
+    });
+  });
+
+  it("widens by the distance people stand from the middle", () => {
+    expect(stageExtents({ spread: 34 })).toEqual({
+      halfHeight: 19,
+      halfWidth: 44,
+    });
+  });
 });
 
 describe("stageZoom", () => {

@@ -6059,7 +6059,6 @@
     "cancelTask": "Durdur"
   },
   "skinStage": {
-    "animation": "Animasyon",
     "animations": {
       "none": "Animasyon yok",
       "idle": "Bekleme",
@@ -6067,7 +6066,8 @@
       "run": "Koşma",
       "fly": "Uçma",
       "wave": "El sallama",
-      "crouch": "Eğilme"
+      "crouch": "Eğilme",
+      "dance": "Dans"
     },
     "autoRotate": "Otomatik döndür",
     "outerLayer": "İkinci katman",
@@ -6080,6 +6080,161 @@
     "unavailable": {
       "webgl": "3B önizleme kullanılamıyor: ekran kartı veya sürücüsü WebGL desteklemiyor",
       "error": "3B önizleme başlamadı — skin önden gösteriliyor"
+    }
+  },
+  "skin3d": {
+    "view": "Skin görünümü",
+    "scene": "Sahne",
+    "time": "Günün saati",
+    "noGame": "Kurulu oyun yok",
+    "noGameHint": "Eşyalar, zırhlar ve bloklar oyununuzdan alınır. Bir sürüm kurun.",
+    "gear": {
+      "title": "Eşyalar ve zırh",
+      "right": "Sağ el",
+      "left": "Sol el",
+      "empty": "Hiçbiri",
+      "armor": "Zırh",
+      "pieces": "Zırh parçaları",
+      "enchanted": "Büyü parıltısı"
+    },
+    "items": {
+      "netherite_sword": "Netherit kılıç",
+      "diamond_sword": "Elmas kılıç",
+      "netherite_axe": "Netherit balta",
+      "diamond_axe": "Elmas balta",
+      "diamond_pickaxe": "Elmas kazma",
+      "bow": "Yay",
+      "fishing_rod": "Olta",
+      "torch": "Meşale",
+      "shield": "Kalkan",
+      "golden_apple": "Altın elma",
+      "totem": "Ölümsüzlük totemi"
+    },
+    "armor": {
+      "netherite": "Netherit",
+      "diamond": "Elmas",
+      "gold": "Altın",
+      "iron": "Demir",
+      "chainmail": "Zincir",
+      "leather": "Deri"
+    },
+    "pieces": {
+      "helmet": "Miğfer",
+      "chest": "Göğüslük",
+      "legs": "Pantolon",
+      "boots": "Botlar"
+    },
+    "motion": {
+      "title": "Hareketler ve pozlar",
+      "moves": "Hareketler",
+      "poses": "Pozlar",
+      "saved": "Kayıtlı pozlar",
+      "own": "Kendi pozunuzu yapın",
+      "ownShort": "Özel poz"
+    },
+    "poses": {
+      "sit": "Oturma",
+      "victory": "Zafer",
+      "bow": "Reverans",
+      "dance": "Dans pozu",
+      "zombie": "Zombi gibi",
+      "salute": "Selam"
+    },
+    "scenes": {
+      "none": "Sahne yok",
+      "grass": "Çimen bloğu",
+      "nether": "Nether",
+      "end": "End"
+    },
+    "times": {
+      "day": "Gündüz",
+      "night": "Gece"
+    },
+    "outer": {
+      "volume": "Hacimli",
+      "flat": "Düz",
+      "hidden": "Gizli"
+    },
+    "pose": {
+      "mirror": "İki tarafı oynat",
+      "reset": "Dik dur",
+      "save": "Pozu kaydet",
+      "name": "Poz adı",
+      "saveFailed": "Poz kaydedilmedi",
+      "tooMany": "En fazla {{count}} poz saklanır. Bazılarını silin.",
+      "saved": "Poz kaydedildi",
+      "delete": "“{{name}}” sil",
+      "done": "Bitti",
+      "hint": "Kolu, bacağı, başı veya gövdeyi sürükleyin"
+    },
+    "compare": {
+      "title": "Önce ve sonra",
+      "before": "Önce",
+      "after": "Sonra"
+    },
+    "photo": {
+      "open": "Skin fotoğrafı",
+      "title": "Fotoğraf stüdyosu",
+      "description": "Kamerayı fareyle çevirin, tekerlekle yakınlaştırın.",
+      "people": "Fotoğrafta kim var",
+      "addFriend": "Arkadaş",
+      "noFriends": "Tüm arkadaşlar fotoğrafta veya liste boş",
+      "remove": "{{name}} kaldır",
+      "unnamed": "Skin",
+      "names": "Başların üstünde adlar",
+      "background": "Arka plan",
+      "backgrounds": {
+        "none": "Yok",
+        "color": "Renk",
+        "scene": "Sahne"
+      },
+      "pickColor": "Renk seç",
+      "transparent": "saydam arka plan",
+      "shot": "Çekim",
+      "kinds": {
+        "photo": "Fotoğraf",
+        "clip": "Animasyon"
+      },
+      "format": "Kare biçimi",
+      "formats": {
+        "square": "1:1",
+        "tall": "3:4",
+        "wide": "16:9"
+      },
+      "size": "Piksel boyutu",
+      "turning": "Kendi etrafında dön",
+      "saved": "Çekim kaydedildi",
+      "saveFailed": "Çekim kaydedilmedi",
+      "sendFailed": "Çekim gönderilmedi"
+    },
+    "paint": {
+      "open": "Skini boya",
+      "title": "Skini boyama",
+      "hint": "Doğrudan modelin üstüne çizin. Çevirmek için yanından sürükleyin.",
+      "copyName": "Skin",
+      "redo": "Yinele",
+      "tool": "Araç",
+      "tools": {
+        "brush": "Fırça",
+        "eraser": "Silgi",
+        "fill": "Doldur",
+        "picker": "Damlalık"
+      },
+      "mirror": "İki tarafa da çiz",
+      "size": "Fırça boyutu",
+      "layer": "Katman",
+      "layers": {
+        "body": "Gövde",
+        "outer": "İkinci katman"
+      },
+      "color": "Renk",
+      "skinColors": "Skin renkleri",
+      "basicColors": "Temel renkler",
+      "save": "Yeni kaydet",
+      "saveFailed": "Skin kaydedilmedi",
+      "leaveQuestion": "Çizim kaydedilmedi. Çıkılsın mı?",
+      "stay": "Kal",
+      "leave": "Çık"
     }
   },
   "home": {

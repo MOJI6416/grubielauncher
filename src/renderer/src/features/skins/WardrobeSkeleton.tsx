@@ -6,7 +6,7 @@ import { PageHeader } from "@renderer/components/layout/PageHeader";
 
 export type WardrobeMode = "wardrobe" | "catalog";
 
-const STAGE_TOOLS = 6;
+const STAGE_TOOLS = 8;
 
 export function WardrobeHeader({
   mode,
@@ -106,6 +106,7 @@ export function WardrobeBodySkeleton() {
           </div>
           <div className="mt-auto flex shrink-0 gap-1.5">
             <Skeleton className="h-8 flex-1 rounded-lg" />
+            <Skeleton className="size-8 rounded-lg" />
             <Skeleton className="size-8 rounded-lg" />
             <Skeleton className="size-8 rounded-lg" />
           </div>

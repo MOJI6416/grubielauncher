@@ -4,6 +4,7 @@ import { useAtomValue, useSetAtom } from "jotai";
 import { toast } from "@renderer/utilities/toast";
 import {
   ArrowRight,
+  Brush,
   Check,
   ChevronDown,
   Download,
@@ -69,7 +70,11 @@ import type { TFunction } from "i18next";
 import { AddSkinDialog, AddSkinRequest } from "./AddSkinDialog";
 import { PublishSkinDialog, PublishType } from "./PublishSkinDialog";
 import { SkinHead } from "./SkinHead";
+import { LiveSkin } from "./LiveSkin";
+import { PhotoStudio, SkinPainter } from "./SkinDialogs";
 import { SkinStage } from "./SkinStage";
+import type { StudioStart } from "./studioStart";
+import { useHoverIntent } from "./useHoverIntent";
 import { detectModelFromUrl, fetchTextureBytes } from "./skinPixels";
 import { useSkinTexture } from "./useSkinTexture";
 import {
@@ -80,6 +85,7 @@ import {
   exportFileName,
   findCape,
   isGeneratedSkinName,
+  paintedName,
   pendingSkinChanges,
   pickSelectedSkinId,
   shortSkinLabel,
@@ -126,7 +132,7 @@ function SkinTile({
   isSelected,
   isActive,
   isFavorite,
-  hasCape,
+  capeUrl,
   canApply,
   canDelete,
   onSelect,
@@ -138,7 +144,7 @@ function SkinTile({
   isSelected: boolean;
   isActive: boolean;
   isFavorite: boolean;
-  hasCape: boolean;
+  capeUrl?: string;
   canApply: boolean;
   canDelete: boolean;
   onSelect: (id: string) => void;
@@ -147,6 +153,7 @@ function SkinTile({
   onDelete: (id: string) => void;
 }) {
   const { t } = useTranslation();
+  const { isHovered, handlers } = useHoverIntent();
   const generated = isGeneratedSkinName(skin.name);
 
   return (
@@ -159,25 +166,32 @@ function SkinTile({
             aria-selected={isSelected}
             onClick={() => onSelect(skin.id)}
             onDoubleClick={() => onApply(skin.id)}
+            {...handlers}
             className={cn(
               "relative flex flex-col items-center gap-1 rounded-lg p-2 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
               isSelected ? "bg-row-selected" : "hover:bg-surface-3",
             )}
           >
-            {skin.character ? (
-              <img
-                src={resolveLocalImage(skin.character)}
-                width={48}
-                height={96}
-                loading="lazy"
-                alt=""
-                className="h-24 w-12 object-contain [image-rendering:pixelated]"
-              />
-            ) : (
-              <span className="flex h-24 items-center">
+            <LiveSkin
+              active={isHovered}
+              skinUrl={skin.url}
+              capeUrl={capeUrl}
+              model={skin.model}
+              className="h-24 w-full"
+            >
+              {skin.character ? (
+                <img
+                  src={resolveLocalImage(skin.character)}
+                  width={48}
+                  height={96}
+                  loading="lazy"
+                  alt=""
+                  className="h-24 w-12 object-contain [image-rendering:pixelated]"
+                />
+              ) : (
                 <SkinHead url={skin.url} size={48} />
-              </span>
-            )}
+              )}
+            </LiveSkin>
 
             <span
               className={cn(
@@ -199,7 +213,7 @@ function SkinTile({
               {isFavorite ? (
                 <Star className="size-3 fill-warning text-warning" />
               ) : null}
-              {hasCape ? <Flag className="size-3 text-faint" /> : null}
+              {capeUrl ? <Flag className="size-3 text-faint" /> : null}
             </span>
           </button>
         </ContextMenuTrigger>
@@ -267,6 +281,8 @@ export function WardrobePanel({
   const [renameValue, setRenameValue] = useState<string | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const renameRef = useRef<HTMLInputElement>(null);
+  const [photoStart, setPhotoStart] = useState<StudioStart | null>(null);
+  const [isPainting, setPainting] = useState(false);
 
   const accountKey = `${account.type}_${account.nickname}`;
   const [favorites, setFavorites] = useState<string[]>(() =>
@@ -782,6 +798,75 @@ export function WardrobePanel({
     }
   }, [endBusy, failureOptions, paths.launcher, selected, startBusy, t]);
 
+  const handlePainted = useCallback(
+    async (bytes: Uint8Array, model: "classic" | "slim"): Promise<boolean> => {
+      if (!selected || !startBusy("import")) return false;
+
+      const folder = api.path.join(paths.launcher, "skins", "painted");
+      const target = api.path.join(folder, "painted.png");
+      try {
+        await api.fs.ensure(folder);
+        if (!(await api.fs.writeFile(target, bytes))) {
+          throw new Error("export_failed");
+        }
+
+        const imported = await api.skins.importByFile(
+          authData.uuid,
+          account.type,
+          target,
+          "skin",
+        );
+        if (!imported) throw new Error("skins_action_failed");
+
+        setData(imported);
+        const known = new Set(skins.map((skin) => skin.id));
+        const added = imported.skins.skins.find((skin) => !known.has(skin.id));
+        if (added) {
+          const owner = [authData.uuid, account.type] as const;
+          let next = await api.skins.renameSkin(
+            ...owner,
+            added.id,
+            paintedName(
+              selected.name,
+              skins.map((skin) => skin.name),
+              t("skin3d.paint.copyName"),
+            ),
+          );
+          next = (await api.skins.selectSkin(...owner, added.id)) ?? next;
+          if (added.model !== model) {
+            next = (await api.skins.changeModel(...owner, model)) ?? next;
+          }
+          if (selected.capeId) {
+            next = (await api.skins.setCape(...owner, selected.capeId)) ?? next;
+          }
+          if (next) setData(next);
+        }
+        toast.success(t("manageSkins.imported"));
+
+        return true;
+      } catch (error) {
+        showFailureToast(t("skin3d.paint.saveFailed"), error, failureOptions);
+
+        return false;
+      } finally {
+        void api.fs.rimraf(target).catch(ignoreFailure);
+        endBusy();
+      }
+    },
+    [
+      account.type,
+      authData.uuid,
+      endBusy,
+      failureOptions,
+      paths.launcher,
+      selected,
+      setData,
+      skins,
+      startBusy,
+      t,
+    ],
+  );
+
   const deleteTarget = useMemo(
     () => skins.find((skin) => skin.id === deleteId) ?? null,
     [deleteId, skins],
@@ -898,7 +983,7 @@ export function WardrobePanel({
                       isSelected={skin.id === selectedId}
                       isActive={skin.id === data.activeSkin}
                       isFavorite={favorites.includes(skin.id)}
-                      hasCape={Boolean(skin.capeId)}
+                      capeUrl={findCape(data.capes, skin.capeId)?.url}
                       canApply={
                         canUseSkinService &&
                         !isElyby &&
@@ -927,6 +1012,17 @@ export function WardrobePanel({
           model={selected?.model ?? "auto"}
           nickname={account.nickname}
           minHeight={240}
+          canCompare
+          compareWith={
+            activeSkin && activeSkin.id !== selected?.id
+              ? {
+                  skinUrl: activeSkin.url,
+                  capeUrl: findCape(data.capes, activeSkin.capeId)?.url,
+                  model: activeSkin.model,
+                }
+              : null
+          }
+          onPhoto={setPhotoStart}
           badges={
             <>
               <Badge
@@ -1268,6 +1364,18 @@ export function WardrobePanel({
                 {t("manageSkins.publish")}
               </Button>
 
+              <Hint content={t("skin3d.paint.open")}>
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  disabled={!selected}
+                  aria-label={t("skin3d.paint.open")}
+                  onClick={() => setPainting(true)}
+                >
+                  <Brush />
+                </Button>
+              </Hint>
+
               <Hint content={t("manageSkins.export")}>
                 <Button
                   variant="outline"
@@ -1356,6 +1464,18 @@ export function WardrobePanel({
           onOpenCatalog();
         }}
       />
+
+      {photoStart ? (
+        <PhotoStudio start={photoStart} onClose={() => setPhotoStart(null)} />
+      ) : null}
+
+      {isPainting && selected ? (
+        <SkinPainter
+          skin={selected}
+          onSave={handlePainted}
+          onClose={() => setPainting(false)}
+        />
+      ) : null}
 
       <PublishSkinDialog
         skin={skins.find((skin) => skin.id === publishId) ?? null}

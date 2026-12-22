@@ -6178,7 +6178,6 @@
     "cancelTask": "Przerwij"
   },
   "skinStage": {
-    "animation": "Animacja",
     "animations": {
       "none": "Bez animacji",
       "idle": "Spoczynek",
@@ -6186,7 +6185,8 @@
       "run": "Bieg",
       "fly": "Lot",
       "wave": "Machanie",
-      "crouch": "Skradanie"
+      "crouch": "Skradanie",
+      "dance": "Taniec"
     },
     "autoRotate": "Automatyczny obrót",
     "outerLayer": "Druga warstwa",
@@ -6199,6 +6199,161 @@
     "unavailable": {
       "webgl": "Podgląd 3D niedostępny: karta graficzna lub jej sterownik nie obsługuje WebGL",
       "error": "Podgląd 3D się nie uruchomił — skin jest pokazany z przodu"
+    }
+  },
+  "skin3d": {
+    "view": "Widok skina",
+    "scene": "Sceneria",
+    "time": "Pora dnia",
+    "noGame": "Brak zainstalowanej gry",
+    "noGameHint": "Przedmioty, zbroje i bloki pochodzą z gry. Zainstaluj dowolną wersję.",
+    "gear": {
+      "title": "Przedmioty i zbroja",
+      "right": "Prawa ręka",
+      "left": "Lewa ręka",
+      "empty": "Nic",
+      "armor": "Zbroja",
+      "pieces": "Części zbroi",
+      "enchanted": "Blask zaklęcia"
+    },
+    "items": {
+      "netherite_sword": "Miecz z netherytu",
+      "diamond_sword": "Diamentowy miecz",
+      "netherite_axe": "Siekiera z netherytu",
+      "diamond_axe": "Diamentowa siekiera",
+      "diamond_pickaxe": "Diamentowy kilof",
+      "bow": "Łuk",
+      "fishing_rod": "Wędka",
+      "torch": "Pochodnia",
+      "shield": "Tarcza",
+      "golden_apple": "Złote jabłko",
+      "totem": "Totem nieśmiertelności"
+    },
+    "armor": {
+      "netherite": "Netherytowa",
+      "diamond": "Diamentowa",
+      "gold": "Złota",
+      "iron": "Żelazna",
+      "chainmail": "Kolcza",
+      "leather": "Skórzana"
+    },
+    "pieces": {
+      "helmet": "Hełm",
+      "chest": "Napierśnik",
+      "legs": "Nogawice",
+      "boots": "Buty"
+    },
+    "motion": {
+      "title": "Ruchy i pozy",
+      "moves": "Ruchy",
+      "poses": "Pozy",
+      "saved": "Zapisane pozy",
+      "own": "Ustaw własną pozę",
+      "ownShort": "Własna poza"
+    },
+    "poses": {
+      "sit": "Siedzi",
+      "victory": "Zwycięstwo",
+      "bow": "Ukłon",
+      "dance": "W tańcu",
+      "zombie": "Jak zombie",
+      "salute": "Salutuje"
+    },
+    "scenes": {
+      "none": "Bez scenerii",
+      "grass": "Blok trawy",
+      "nether": "Nether",
+      "end": "Kres"
+    },
+    "times": {
+      "day": "Dzień",
+      "night": "Noc"
+    },
+    "outer": {
+      "volume": "Przestrzenna",
+      "flat": "Płaska",
+      "hidden": "Ukryta"
+    },
+    "pose": {
+      "mirror": "Ruszaj obie strony",
+      "reset": "Stań prosto",
+      "save": "Zapisz pozę",
+      "name": "Nazwa pozy",
+      "saveFailed": "Poza się nie zapisała",
+      "tooMany": "Można mieć do {{count}} póz. Usuń zbędne.",
+      "saved": "Poza zapisana",
+      "delete": "Usuń „{{name}}”",
+      "done": "Gotowe",
+      "hint": "Przeciągnij rękę, nogę, głowę lub tułów"
+    },
+    "compare": {
+      "title": "Przed i po",
+      "before": "Przed",
+      "after": "Po"
+    },
+    "photo": {
+      "open": "Zdjęcie skina",
+      "title": "Studio zdjęć",
+      "description": "Obracaj kamerę myszą, przybliżaj kółkiem.",
+      "people": "Kto jest na zdjęciu",
+      "addFriend": "Znajomy",
+      "noFriends": "Wszyscy znajomi są na zdjęciu lub lista jest pusta",
+      "remove": "Usuń {{name}}",
+      "unnamed": "Skin",
+      "names": "Nicki nad głowami",
+      "background": "Tło",
+      "backgrounds": {
+        "none": "Brak",
+        "color": "Kolor",
+        "scene": "Sceneria"
+      },
+      "pickColor": "Wybierz kolor",
+      "transparent": "przezroczyste tło",
+      "shot": "Ujęcie",
+      "kinds": {
+        "photo": "Zdjęcie",
+        "clip": "Animacja"
+      },
+      "format": "Kształt kadru",
+      "formats": {
+        "square": "1:1",
+        "tall": "3:4",
+        "wide": "16:9"
+      },
+      "size": "Rozmiar w pikselach",
+      "turning": "Obrót wokół siebie",
+      "saved": "Ujęcie zapisane",
+      "saveFailed": "Ujęcie się nie zapisało",
+      "sendFailed": "Ujęcie nie zostało wysłane"
+    },
+    "paint": {
+      "open": "Pomaluj skin",
+      "title": "Malowanie skina",
+      "hint": "Maluj wprost na modelu. Aby obrócić, przeciągnij obok.",
+      "copyName": "Skin",
+      "redo": "Ponów",
+      "tool": "Narzędzie",
+      "tools": {
+        "brush": "Pędzel",
+        "eraser": "Gumka",
+        "fill": "Wypełnij",
+        "picker": "Pipeta"
+      },
+      "mirror": "Maluj po obu stronach",
+      "size": "Rozmiar pędzla",
+      "layer": "Warstwa",
+      "layers": {
+        "body": "Ciało",
+        "outer": "Druga warstwa"
+      },
+      "color": "Kolor",
+      "skinColors": "Kolory skina",
+      "basicColors": "Kolory podstawowe",
+      "save": "Zapisz jako nowy",
+      "saveFailed": "Skin się nie zapisał",
+      "leaveQuestion": "Rysunek nie jest zapisany. Wyjść?",
+      "stay": "Zostań",
+      "leave": "Wyjdź"
     }
   },
   "home": {
