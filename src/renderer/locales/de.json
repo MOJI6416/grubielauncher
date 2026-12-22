@@ -1752,7 +1752,18 @@
     "packAnalyticsDescription": "Der Modpack-Autor sieht nur Summen ohne Nicknames: wie viele spielen, wie lange und Abstürze",
     "aiLogAnalysis": "Absturz-Logs ohne Nachfrage zur KI-Analyse senden",
     "aiLogAnalysisDescription": "Vor dem Senden werden Pfade, Namen und Anmeldedaten aus dem Log entfernt",
-    "sounds": "Benachrichtigungstöne",
+    "sounds": "Töne",
+    "sound": {
+      "set": "Klangset",
+      "gameMissing": "Verfügbar, sobald das Spiel installiert ist, bis dahin klingt Grubie",
+      "listen": "Anhören: {{name}}",
+      "groups": {
+        "interface": "Tasten und Menüs",
+        "events": "Start und Installation",
+        "messages": "Nachrichten und Anfragen",
+        "voice": "Sprache und Anrufe"
+      }
+    },
     "hideServerInRpc": "Server in Discord verbergen",
     "discordGroup": "Discord",
     "discordActivity": "Aktivität in Discord anzeigen",
@@ -2098,8 +2109,8 @@
         "keywords": "zoom skalierung größe schrift text größer kleiner schaltflächen oder"
       },
       "sounds": {
-        "title": "Benachrichtigungstöne",
-        "keywords": "ton sound audio benachrichtigung stumm lautstärke installation fertig absturz einladungen freunden"
+        "title": "Töne",
+        "keywords": "ton sound audio benachrichtigung stumm lautstärke installation fertig absturz einladungen freunden töne klicks tasten minecraft set anruf"
       },
       "logFontSize": {
         "title": "Textgröße in Logs",

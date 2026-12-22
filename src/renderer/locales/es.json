@@ -1773,7 +1773,18 @@
     "packAnalyticsDescription": "El autor del modpack solo ve totales sin nombres: cuántos juegan, cuánto tiempo y los fallos",
     "aiLogAnalysis": "Enviar registros de fallos al análisis con IA sin preguntar",
     "aiLogAnalysisDescription": "Antes de enviarlo, se quitan del registro las rutas, los nombres y los datos de acceso",
-    "sounds": "Sonidos de notificación",
+    "sounds": "Sonidos",
+    "sound": {
+      "set": "Conjunto",
+      "gameMissing": "Disponibles al instalar el juego, mientras tanto suena Grubie",
+      "listen": "Escuchar: {{name}}",
+      "groups": {
+        "interface": "Botones y menús",
+        "events": "Inicio e instalación",
+        "messages": "Mensajes y solicitudes",
+        "voice": "Voz y llamadas"
+      }
+    },
     "hideServerInRpc": "Ocultar el servidor en Discord",
     "discordGroup": "Discord",
     "discordActivity": "Mostrar actividad en Discord",
@@ -2122,8 +2133,8 @@
         "keywords": "zoom escala tamaño fuente texto más grande más pequeño botones grandes pequeños"
       },
       "sounds": {
-        "title": "Sonidos de notificación",
-        "keywords": "sonido audio notificación silenciar volumen instalación fallo invitaciones amigos"
+        "title": "Sonidos",
+        "keywords": "sonido audio notificación silenciar volumen instalación fallo invitaciones amigos clics botones minecraft conjunto llamada"
       },
       "logFontSize": {
         "title": "Tamaño del texto de los registros",

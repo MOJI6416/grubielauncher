@@ -53,6 +53,8 @@ vi.mock("@renderer/utilities/toast", () => {
   return { toast };
 });
 
+vi.mock("@renderer/utilities/sound", () => ({ playSound: vi.fn() }));
+
 vi.mock("@renderer/i18n", () => ({
   default: { t: (key: string) => key, language: "en", resolvedLanguage: "en" },
 }));
@@ -229,6 +231,24 @@ describe("runGame", () => {
         details: expect.stringContaining("mount failed"),
       }),
     );
+  });
+
+  it("plays the launch sound once per press, not on a resumed launch", async () => {
+    const { runGame, atoms, store } = await load();
+    const { playSound } = await import("@renderer/utilities/sound");
+    vi.mocked(playSound).mockClear();
+
+    await runGame({ version: fakeInstance() as any });
+    expect(vi.mocked(playSound).mock.calls).toEqual([["launch"]]);
+
+    store.set(atoms.isRunningAtom, false);
+    await runGame({ version: fakeInstance() as any, skipMemoryCheck: true });
+    expect(playSound).toHaveBeenCalledTimes(1);
+
+    store.set(atoms.isRunningAtom, false);
+    store.set(atoms.installActiveAtom, true);
+    await runGame({ version: fakeInstance() as any });
+    expect(playSound).toHaveBeenCalledTimes(1);
   });
 
   it("never raises the running flag when an install holds the lock", async () => {

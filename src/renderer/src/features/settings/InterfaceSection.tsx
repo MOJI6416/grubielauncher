@@ -15,7 +15,6 @@ import {
   Search,
   type IconComponent,
 } from "@/components/icons";
-import { Slider } from "@/components/ui/slider";
 import {
   Select,
   SelectContent,
@@ -32,6 +31,7 @@ import {
 } from "@/types/Settings";
 import { formatUiScale, UI_SCALES, type UiScaleOption } from "@/shared/uiScale";
 import { SettingRow, SettingsGroup } from "./SettingsPrimitives";
+import { SoundSettings } from "./SoundSettings";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { CountryFlag } from "@renderer/components/CountryFlag";
 import { Hint } from "@renderer/components/Hint";
@@ -41,7 +41,7 @@ import {
   shortcutKey,
   type ShortcutGroupId,
 } from "./shortcuts";
-import { previewSound } from "@renderer/utilities/sounds";
+import { testSound } from "@renderer/utilities/sound";
 import { openBigMode } from "@renderer/features/bigMode/bigModeStore";
 import { openSubView } from "./subView";
 import { countFeature } from "@renderer/features/usage/usage";
@@ -83,45 +83,6 @@ function Keys({ combos }: { combos: string[][] }) {
         </span>
       ))}
     </span>
-  );
-}
-
-function VolumeSlider({
-  value,
-  label,
-  onCommit,
-}: {
-  value: number;
-  label: string;
-  onCommit: (value: number) => void;
-}) {
-  const [draft, setDraft] = useState(value);
-
-  useEffect(() => setDraft(value), [value]);
-
-  return (
-    <div className="mt-2.5 flex items-center gap-3">
-      <span className="shrink-0 text-xs text-muted-foreground">{label}</span>
-      <Slider
-        min={0}
-        max={100}
-        step={5}
-        value={[draft]}
-        onValueChange={([next]) => {
-          if (typeof next === "number") setDraft(next);
-        }}
-        onValueCommit={([next]) => {
-          if (typeof next !== "number") return;
-          onCommit(next);
-          previewSound(next);
-        }}
-        aria-label={label}
-        className="flex-1"
-      />
-      <span className="w-9 shrink-0 text-right text-xs tabular-nums text-foreground">
-        {draft}%
-      </span>
-    </div>
   );
 }
 
@@ -333,16 +294,15 @@ export function InterfaceSection({
               <Switch
                 id="settings-sounds"
                 checked={settings.sounds}
-                onCheckedChange={(value) => commit({ sounds: value })}
+                onCheckedChange={(value) => {
+                  commit({ sounds: value });
+                  if (value) testSound("toggle-on");
+                }}
               />
             }
           >
             {settings.sounds && (
-              <VolumeSlider
-                value={settings.soundVolume}
-                label={t("settings.interface.soundVolume")}
-                onCommit={(value) => commit({ soundVolume: value })}
-              />
+              <SoundSettings settings={settings} commit={commit} />
             )}
           </SettingRow>
         )}

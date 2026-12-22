@@ -45,6 +45,7 @@ import { RecipientPicker } from "@renderer/features/screenshots/RecipientPicker"
 import { friendsAtom, pathsAtom } from "@renderer/stores/atoms";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
+import { playSound } from "@renderer/utilities/sound";
 import { toast } from "@renderer/utilities/toast";
 import type { Actor } from "./engine/actor";
 import { EMPTY_OUTFIT, isBareOutfit } from "./engine/gear";
@@ -367,6 +368,7 @@ export default function PhotoStudio({
 
       toast.success(t("skin3d.photo.saved"), {
         subject: name,
+        sound: "shutter",
         action: {
           label: t("versions.screenshots.showInFolder"),
           onClick: () =>
@@ -380,7 +382,7 @@ export default function PhotoStudio({
       if (!(await api.clipboard.writeImageData(await shoot()))) {
         throw new Error("clipboard:writeImageData returned false");
       }
-      toast.success(t("common.copied"));
+      toast.success(t("common.copied"), { sound: "shutter" });
     });
 
   const send = () =>
@@ -393,6 +395,7 @@ export default function PhotoStudio({
       const file = new File([bytes], fileName(), {
         type: kind === "photo" ? "image/png" : "image/gif",
       });
+      playSound("shutter");
       onClose();
       handOffToChat(recipient, [file]);
     });

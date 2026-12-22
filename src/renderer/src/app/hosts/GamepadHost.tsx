@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useAtomValue } from "jotai";
+import { playSound, playSoundUnlessOther } from "@renderer/utilities/sound";
 import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { settingsAtom } from "@renderer/stores/atoms";
@@ -80,7 +81,9 @@ function back(): void {
 
 function perform(action: GamepadAction): void {
   if (action.type === "move") {
+    const before = document.activeElement;
     moveFocus(action.direction);
+    if (document.activeElement !== before) playSound("focus");
     return;
   }
 
@@ -92,6 +95,7 @@ function perform(action: GamepadAction): void {
       return;
     case "b":
       back();
+      playSoundUnlessOther("back");
       return;
     case "x":
       openContextMenu();

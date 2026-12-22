@@ -1794,7 +1794,18 @@
     "packAnalyticsDescription": "Autor modpacka widzi tylko łączne liczby bez nicków: ile osób gra, jak długo i awarie",
     "aiLogAnalysis": "Wysyłaj logi awarii do analizy AI bez pytania",
     "aiLogAnalysisDescription": "Przed wysłaniem z logu usuwane są ścieżki, nicki i dane logowania",
-    "sounds": "Dźwięki powiadomień",
+    "sounds": "Dźwięki",
+    "sound": {
+      "set": "Zestaw",
+      "gameMissing": "Pojawią się po zainstalowaniu gry, na razie słychać dźwięki Grubie",
+      "listen": "Posłuchaj: {{name}}",
+      "groups": {
+        "interface": "Przyciski i menu",
+        "events": "Uruchamianie i instalacja",
+        "messages": "Wiadomości i zaproszenia",
+        "voice": "Głos i połączenia"
+      }
+    },
     "hideServerInRpc": "Ukryj serwer w Discordzie",
     "discordGroup": "Discord",
     "discordActivity": "Pokazuj aktywność w Discordzie",
@@ -2143,8 +2154,8 @@
         "keywords": "zoom skala rozmiar czcionka tekst większy mniejszy przyciski"
       },
       "sounds": {
-        "title": "Dźwięki powiadomień",
-        "keywords": "dźwięk audio powiadomienie wycisz głośność koniec instalacji awaria zaproszenia znajomych"
+        "title": "Dźwięki",
+        "keywords": "dźwięk audio powiadomienie wycisz głośność koniec instalacji awaria zaproszenia znajomych kliknięcia przyciski minecraft zestaw połączenie"
       },
       "logFontSize": {
         "title": "Rozmiar tekstu w logach",

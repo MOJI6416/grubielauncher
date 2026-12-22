@@ -20,6 +20,7 @@ import { loaderRequiresBackend } from "@renderer/utilities/connectivity";
 import { describeNotEnoughSpace, isNotEnoughSpace } from "@renderer/utilities/diskRoom";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { readLauncherState, writeLauncherState } from "@renderer/utilities/launcherState";
+import { playSound } from "@renderer/utilities/sound";
 import { ImportStepError, describeImportFailure } from "./failures";
 import {
   skippedJarKeys,
@@ -94,8 +95,10 @@ function remindOfReview(): void {
     if (reviews.size === 0 || shownReviews > 0) return;
 
     const title = i18n.t("launcherImport.reviewWaiting");
+    playSound("warning", { urgent: true });
     toast.warning(title, {
       id: REVIEW_TOAST,
+      sound: null,
       duration: Infinity,
       description: i18n.t("launcherImport.status.reviewing"),
       action: {

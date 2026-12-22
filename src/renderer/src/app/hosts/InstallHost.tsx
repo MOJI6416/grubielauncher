@@ -8,7 +8,7 @@ import {
 import { Loader } from "@/types/Loader";
 import { resolveMirrorMode } from "@/shared/mirrorMode";
 import { consolesMetaAtom, installActiveAtom } from "@renderer/stores/atoms";
-import { playSound } from "@renderer/utilities/sounds";
+import { playSound, refreshGameSounds } from "@renderer/utilities/sound";
 import { ConnectivityModal } from "@renderer/components/ConnectivityModal";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { cancelActiveInstall } from "@renderer/features/install/installActions";
@@ -131,9 +131,9 @@ export function InstallHost() {
 
       if (record.outcome === "partial") {
         store.set(installFailuresSeenAtom, false);
-        if (!gameRunningRef.current) {
-          playSound("error");
-          if (document.hasFocus()) openTaskCenter("failures");
+        playSound("warning", { urgent: true });
+        if (!gameRunningRef.current && document.hasFocus()) {
+          openTaskCenter("failures");
         }
         if (!document.hasFocus()) {
           void api.other.notify({
@@ -148,9 +148,10 @@ export function InstallHost() {
       }
 
       if (record.outcome !== "done") return;
+      refreshGameSounds();
 
       if (shouldCelebrate(record)) {
-        if (!gameRunningRef.current) playSound("success");
+        playSound("install-done");
         if (!document.hasFocus()) {
           void api.other.notify({
             title: tRef.current("taskCenter.notifyDoneTitle"),

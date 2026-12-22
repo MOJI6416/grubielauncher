@@ -10,6 +10,7 @@ import {
   withoutInvite,
 } from "@renderer/features/friends/gameInvite";
 import { friendSocketAtom, localFriendsAtom } from "@renderer/stores/atoms";
+import { playSound } from "@renderer/utilities/sound";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 import { isStreamerActive } from "@renderer/features/streamer/streamerMode";
 import { showOverlayToast } from "@renderer/features/overlay/overlayToasts";
@@ -35,6 +36,7 @@ export function GameInviteHost() {
       if (lf?.isMuted) return;
 
       setInvites((list) => withInvite(list, incoming));
+      playSound("invite");
 
       const notification = describeInviteNotification(
         incoming,

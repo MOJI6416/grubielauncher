@@ -1773,7 +1773,18 @@
     "packAnalyticsDescription": "O autor do modpack vê só totais, sem nicks: quantos jogam, por quanto tempo e os crashes",
     "aiLogAnalysis": "Enviar logs de crash para a análise com IA sem perguntar",
     "aiLogAnalysisDescription": "Antes do envio, caminhos, nomes e dados de login são removidos do log",
-    "sounds": "Sons de notificação",
+    "sounds": "Sons",
+    "sound": {
+      "set": "Conjunto",
+      "gameMissing": "Disponíveis após instalar o jogo, até lá tocam os sons do Grubie",
+      "listen": "Ouvir: {{name}}",
+      "groups": {
+        "interface": "Botões e menus",
+        "events": "Início e instalação",
+        "messages": "Mensagens e pedidos",
+        "voice": "Voz e chamadas"
+      }
+    },
     "hideServerInRpc": "Ocultar servidor no Discord",
     "discordGroup": "Discord",
     "discordActivity": "Mostrar atividade no Discord",
@@ -2122,8 +2133,8 @@
         "keywords": "zoom escala tamanho fonte texto maior menor botões maiores menores"
       },
       "sounds": {
-        "title": "Sons de notificação",
-        "keywords": "som áudio notificação silenciar sound volume instalação concluída crash convites amigos"
+        "title": "Sons",
+        "keywords": "som áudio notificação silenciar sound volume instalação concluída crash convites amigos cliques botões minecraft conjunto chamada"
       },
       "logFontSize": {
         "title": "Tamanho do texto dos logs",
