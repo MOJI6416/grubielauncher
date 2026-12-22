@@ -622,20 +622,20 @@
   },
   "hold-trophy-1": {
     "file": "hold-trophy-1.png",
-    "w": 24,
-    "h": 31,
+    "w": 28,
+    "h": 37,
     "pivot": [
       14,
-      21
+      30
     ]
   },
   "hold-trophy-2": {
     "file": "hold-trophy-2.png",
-    "w": 24,
-    "h": 31,
+    "w": 28,
+    "h": 37,
     "pivot": [
       14,
-      21
+      30
     ]
   },
   "scarf-wool": {

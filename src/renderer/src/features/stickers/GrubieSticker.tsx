@@ -14,6 +14,9 @@ import type { StickerViewProps } from "./StickerView";
 const BOX = 64;
 const FOOT = 2;
 const PREVIEW: View = { width: 56, height: 56, ground: 54, center: 27 };
+const PREVIEWS: Partial<Record<ClipName, View>> = {
+  trophy: { ...PREVIEW, ground: 61, center: 20 },
+};
 const MIN_PLAY_SECONDS = 3;
 const STICKER_PROGRESS = 0.7;
 
@@ -43,7 +46,7 @@ export function GrubieSticker({
   const image = useGrubieImage();
   const still = useReducedMotionPreference();
   const unit = wholePixels(size);
-  const view = size < BOX ? PREVIEW : VIEW;
+  const view = size < BOX ? (PREVIEWS[clip] ?? PREVIEW) : VIEW;
 
   const play = () => {
     window.clearTimeout(timerRef.current);
@@ -118,7 +121,7 @@ export function GrubieSticker({
         className="pointer-events-none max-w-none shrink-0"
         style={{
           marginBottom:
-            view === PREVIEW
+            view !== VIEW
               ? (size - PREVIEW.height * unit) / 2
               : (FOOT - (VIEW.height - VIEW.ground)) * unit,
         }}

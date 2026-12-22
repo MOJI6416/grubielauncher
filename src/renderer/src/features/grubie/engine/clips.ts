@@ -606,7 +606,7 @@ const CLIPS: Record<ClipName, Clip> = {
   cheer: {
     length: 1.05,
     loop: true,
-    still: 0.36,
+    still: 0.1,
     cues: [
       { at: 0.24, emit: "confetti", from: [-26, -48], count: 4 },
       { at: 0.24, emit: "confetti", from: [26, -48], count: 4 },
@@ -1306,7 +1306,7 @@ const CLIPS: Record<ClipName, Clip> = {
     loop: true,
     cues: [
       { at: 0.1, emit: "confetti", from: [-26, -48], count: 4 },
-      { at: 0.7, emit: "spark", from: [30, -48], count: 2 },
+      { at: 0.7, emit: "spark", from: [32, -56], count: 2 },
       { at: 0.9, emit: "confetti", from: [26, -48], count: 4 },
     ],
     pose: (time) => {
