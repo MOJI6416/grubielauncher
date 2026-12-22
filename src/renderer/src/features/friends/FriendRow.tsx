@@ -92,7 +92,13 @@ export function describeRowDetail(
   const detail = friendRowDetail(entry);
   if (detail === "typing") return t("friends.chatTyping");
 
+  if (detail === "unsent") return t("friends.chatFailed");
   if (detail === "preview" && streamer) return t("streamer.messageHidden");
+  if (detail === "draft") {
+    return streamer
+      ? t("friends.draft")
+      : t("friends.draftText", { text: entry.draft?.text ?? "" });
+  }
 
   if (detail === "preview") {
     const preview = describePreview(entry.preview, ownUserId);
@@ -204,7 +210,9 @@ function FriendRowComponent({
                     detailKind === "typing" ||
                       (detailKind === "preview" && unread > 0)
                       ? "text-foreground"
-                      : "text-muted-foreground",
+                      : detailKind === "unsent"
+                        ? "text-destructive"
+                        : "text-muted-foreground",
                   )}
                 >
                   {detail}

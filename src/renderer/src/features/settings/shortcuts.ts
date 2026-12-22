@@ -74,6 +74,8 @@ export const SHORTCUT_GROUPS: ShortcutGroup[] = [
     items: [
       { id: "send", combos: [["Enter"]] },
       { id: "newline", combos: [[SHIFT_KEY, "Enter"]] },
+      { id: "editLast", combos: [["↑"]] },
+      { id: "mention", combos: [["@"]] },
       { id: "cancelReply", combos: [["Esc"]] },
       { id: "switchFriend", combos: [["↑"], ["↓"]] },
     ],

@@ -212,10 +212,14 @@ export function PlayTogether() {
         ? "invite"
         : "friends";
 
+  const showsElapsed = isOpenForGuests || sharePeers.length > 0;
+
   useEffect(() => {
+    if (!showsElapsed) return;
+    setNowMs(Date.now());
     const timer = window.setInterval(() => setNowMs(Date.now()), 1000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [showsElapsed]);
 
   useEffect(() => {
     if (isOpenForGuests) return;
@@ -358,6 +362,9 @@ export function PlayTogether() {
           );
           if (!result.ok) {
             revert();
+            if (previousInviteOnly !== target.inviteOnly) {
+              await api.share.updateHost({ inviteOnly: previousInviteOnly });
+            }
             reportError(result.error);
           } else if (strangers > 0) {
             toast.info(t("share.panel.access.strangersLeft"), {

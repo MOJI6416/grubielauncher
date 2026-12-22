@@ -2,10 +2,13 @@ import { describe, expect, it } from "vitest";
 import type { IMessage } from "@/types/IMessage";
 import {
   appendedEntries,
+  applyEdit,
   applyReactions,
+  canEditMessage,
   createPendingEntry,
   dropEntry,
   firstUnreadKey,
+  lastEditableMessage,
   markEntryFailed,
   markEntryPending,
   quoteMessage,
@@ -150,6 +153,30 @@ describe("resolveEcho", () => {
     expect(next[1].key).toBe("m2");
   });
 
+  it("moves a retried message to where the server stored it", () => {
+    const entries = [
+      ...toChatEntries([makeMessage({ id: "m1", seq: 1 })]),
+      markEntryFailed(
+        [createPendingEntry("local-1", makeMessage())],
+        "local-1",
+      )[0],
+      ...toChatEntries([makeMessage({ id: "m2", seq: 2, sender: "friend" })]),
+      createPendingEntry("local-2", makeMessage()),
+    ];
+    const next = resolveEcho(
+      entries,
+      makeMessage({ id: "m3", seq: 3, clientMessageId: "local-1" }),
+      "me",
+    );
+
+    expect(next.map((entry) => entry.key)).toEqual([
+      "m1",
+      "m2",
+      "m3",
+      "local-2",
+    ]);
+  });
+
   it("still matches on content when the echo carries no key", () => {
     const entries = [createPendingEntry("local-1", makeMessage())];
     const next = resolveEcho(entries, makeMessage({ id: "m1" }), "me");
@@ -258,5 +285,67 @@ describe("quoteMessage", () => {
 
   it("gives nothing for an empty message", () => {
     expect(quoteMessage("   ")).toBe("");
+  });
+});
+
+describe("applyEdit", () => {
+  it("replaces the text and the mentions of one message", () => {
+    const entries = toChatEntries([
+      makeMessage({ id: "m1", mentions: [{ id: "a", name: "Alex" }] }),
+      makeMessage({ id: "m2" }),
+    ]);
+    const next = applyEdit(entries, {
+      messageId: "m1",
+      message: { _type: "text", value: "new" },
+      editedAt: "2026-12-22T10:00:00.000Z",
+    });
+
+    expect(next[0].message.message.value).toBe("new");
+    expect(next[0].message.editedAt).toBe("2026-12-22T10:00:00.000Z");
+    expect(next[0].message.mentions).toBeUndefined();
+    expect(next[1]).toBe(entries[1]);
+  });
+});
+
+describe("editing own messages", () => {
+  it("allows only own delivered text", () => {
+    expect(canEditMessage(makeMessage({ id: "m1" }), "me")).toBe(true);
+    expect(canEditMessage(makeMessage(), "me")).toBe(false);
+    expect(canEditMessage(makeMessage({ id: "m1", sender: "a" }), "me")).toBe(
+      false,
+    );
+    expect(
+      canEditMessage(
+        makeMessage({ id: "m1", message: { _type: "image", value: "u" } }),
+        "me",
+      ),
+    ).toBe(false);
+  });
+
+  it("finds the latest message that can be changed", () => {
+    const entries = [
+      ...toChatEntries([
+        makeMessage({ id: "m1" }),
+        makeMessage({ id: "m2" }),
+        makeMessage({ id: "m3", sender: "a" }),
+      ]),
+      createPendingEntry("local", makeMessage()),
+    ];
+
+    expect(lastEditableMessage(entries, "me")?.id).toBe("m2");
+    expect(lastEditableMessage(entries, "nobody")).toBeNull();
+  });
+});
+
+describe("firstUnreadKey with blocked senders", () => {
+  it("does not start the unread part from a hidden message", () => {
+    const entries = toChatEntries([
+      makeMessage({ id: "m1", sender: "a" }),
+      makeMessage({ id: "m2", sender: "blocked" }),
+      makeMessage({ id: "m3", sender: "a" }),
+    ]);
+
+    expect(firstUnreadKey(entries, "me", 1, new Set(["blocked"]))).toBe("m3");
+    expect(firstUnreadKey(entries, "me", 2, new Set(["blocked"]))).toBe("m1");
   });
 });

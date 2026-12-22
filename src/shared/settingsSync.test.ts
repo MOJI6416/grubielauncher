@@ -31,6 +31,8 @@ describe("synced settings", () => {
       "uiScale",
       "closeToTray",
       "voicePttBind",
+      "voiceMuteBind",
+      "voiceDeafenBind",
       "voiceGateThreshold",
       "voiceOverlayDisplay",
       "overlayAcceptBind",

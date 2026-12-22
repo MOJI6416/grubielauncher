@@ -33,6 +33,40 @@ export function memberActions(
   return ["transferOwner", "kick", "ban"];
 }
 
+export type MemberContact =
+  | "profile"
+  | "message"
+  | "call"
+  | "addFriend"
+  | "block"
+  | "unblock";
+
+export function memberContacts(input: {
+  isSelf: boolean;
+  isFriend: boolean;
+  hasRequest: boolean;
+  canBlock?: boolean;
+  isBlocked?: boolean;
+}): MemberContact[] {
+  if (input.isSelf) return ["profile"];
+  if (input.isBlocked) return ["profile", "unblock"];
+
+  const block: MemberContact[] = input.canBlock ? ["block"] : [];
+  if (input.isFriend) return ["message", "call", "profile", ...block];
+  if (input.hasRequest) return ["profile", ...block];
+  return ["addFriend", "profile", ...block];
+}
+
+export function invitableFriends<T extends { user: { _id: string } }>(
+  friends: T[],
+  group: Pick<IGroup, "members" | "banned">,
+): T[] {
+  const excluded = new Set(
+    [...group.members, ...group.banned].map((user) => user._id),
+  );
+  return friends.filter((friend) => !excluded.has(friend.user._id));
+}
+
 export function canKickFromVoice(
   group: IGroup | undefined,
   identity: string,

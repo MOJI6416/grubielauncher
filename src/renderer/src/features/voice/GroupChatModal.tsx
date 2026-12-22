@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useAtomValue, useSetAtom } from "jotai";
+import { getDefaultStore, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "@renderer/utilities/toast";
 import { Settings2, X } from "@/components/icons";
@@ -16,7 +16,6 @@ import {
   groupsAtom,
   isFriendsConnectedAtom,
   openGroupChatIdAtom,
-  saveGroupUnreads,
   versionsAtom,
   voiceSessionMetaAtom,
 } from "@renderer/stores/atoms";
@@ -25,6 +24,10 @@ import {
   ChatSurface,
   type SenderView,
 } from "@renderer/features/friends/ChatSurface";
+import { ChatSearchButton } from "@renderer/features/friends/ChatSearch";
+import { blockedIdsAtom } from "@renderer/features/friends/blockedUsers";
+import { readGroup } from "@renderer/features/friends/groupUnreads";
+import { useChatSearch } from "@renderer/features/friends/useChatSearch";
 import { groupInitials } from "@renderer/features/voice/groupList";
 import { groupPanelIdAtom } from "@renderer/features/voice/state";
 import { useGroupChat } from "@renderer/features/voice/useGroupChat";
@@ -33,14 +36,13 @@ import {
   parseGroupJoinCode,
   parsePackShareCode,
 } from "@renderer/utilities/packShare";
-import { reportGroupJoinFailure } from "@renderer/utilities/groupJoin";
+import { joinGroupByCode } from "@renderer/utilities/groupJoin";
 import {
   joinGroupVoice,
   VoiceJoinButton,
 } from "@renderer/features/voice/VoiceRooms";
 import { VoiceCallBar } from "@renderer/features/voice/VoiceCallBar";
 
-const api = window.api;
 const PACK_CODE_PATTERN = /^[a-fA-F0-9]{24}$/;
 
 export function GroupChatModal({
@@ -59,12 +61,14 @@ export function GroupChatModal({
   const versions = useAtomValue(versionsAtom);
   const groups = useAtomValue(groupsAtom);
   const session = useAtomValue(voiceSessionMetaAtom);
-  const setGroupUnreads = useSetAtom(groupUnreadsAtom);
   const setPanelGroupId = useSetAtom(groupPanelIdAtom);
   const setOpenGroupChatId = useSetAtom(openGroupChatIdAtom);
   const { t } = useTranslation();
 
   const [isJoiningVoice, setJoiningVoice] = useState(false);
+  const [unreadAtOpen] = useState(
+    () => getDefaultStore().get(groupUnreadsAtom)[group._id] || 0,
+  );
 
   const chat = useGroupChat({
     groupId: group._id,
@@ -72,31 +76,28 @@ export function GroupChatModal({
     account,
     ownUserId: authData?.sub,
     isConnected,
+    hasUnread: unreadAtOpen > 0,
   });
+
+  const search = useChatSearch({ groupId: group._id, socket, isConnected });
 
   useEffect(
     () => () => {
-      setOpenGroupChatId(null);
+      setOpenGroupChatId((current) => (current === group._id ? null : current));
     },
-    [setOpenGroupChatId],
+    [group._id, setOpenGroupChatId],
   );
 
   useEffect(() => {
     const clear = () => {
       if (!document.hasFocus()) return;
-      setGroupUnreads((prev) => {
-        if (!prev[group._id]) return prev;
-        const next = { ...prev };
-        delete next[group._id];
-        saveGroupUnreads(next);
-        return next;
-      });
+      readGroup(group._id);
     };
     clear();
 
     window.addEventListener("focus", clear);
     return () => window.removeEventListener("focus", clear);
-  }, [group._id, chat.entries.length, setGroupUnreads]);
+  }, [group._id, chat.entries.length]);
 
   const versionsByShareCode = useMemo(() => {
     const map = new Map<string, Version>();
@@ -120,6 +121,18 @@ export function GroupChatModal({
     }
     return map;
   }, [group.banned, group.members]);
+
+  const blockedIds = useAtomValue(blockedIdsAtom);
+  const mentionCandidates = useMemo(
+    () =>
+      group.members
+        .filter(
+          (member) =>
+            member._id !== authData?.sub && !blockedIds.has(member._id),
+        )
+        .map((member) => ({ id: member._id, nickname: member.nickname })),
+    [authData?.sub, blockedIds, group.members],
+  );
 
   const faceOf = useFaceLookup();
 
@@ -181,16 +194,9 @@ export function GroupChatModal({
 
   const handleAcceptGroupInvite = useCallback(
     async (code: string) => {
-      const token = account?.accessToken;
-      if (!token) return;
-      const joined = await api.backend.groupJoinByCode(token, code);
-      if (!joined || typeof joined === "string") {
-        reportGroupJoinFailure(joined ?? null, t);
-      } else {
-        toast.success(t("groups.joined"), { subject: joined.name });
-      }
+      await joinGroupByCode(code, t);
     },
-    [account?.accessToken, t],
+    [t],
   );
 
   const sendOrWarn = (body: {
@@ -251,6 +257,8 @@ export function GroupChatModal({
             t={t}
           />
 
+          <ChatSearchButton search={search} />
+
           <Hint content={t("groups.manage")}>
             <Button
               size="icon-sm"
@@ -291,6 +299,8 @@ export function GroupChatModal({
       onLoadEarlier={chat.loadEarlier}
       isSending={chat.isUploading}
       isOffline={!isConnected}
+      unreadCount={unreadAtOpen}
+      canDeleteAny={group.isOwner}
       messageText={chat.messageText}
       replyMessage={chat.replyMessage}
       imageUploadProgress={chat.imageUploadProgress}
@@ -321,9 +331,12 @@ export function GroupChatModal({
         })
       }
       onAcceptGroupInvite={handleAcceptGroupInvite}
-      onPlayModpack={(modpack, version) => void onPlayModpack(modpack, version)}
+      onPlayModpack={onPlayModpack}
       onRetry={chat.retry}
       onDiscard={chat.discard}
+      editor={chat.editor}
+      search={search}
+      mentionCandidates={mentionCandidates}
     />
   );
 }

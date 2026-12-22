@@ -204,8 +204,8 @@
     "multiSentence": 0
   },
   "friends": {
-    "chars": 8341,
-    "explanatory": 30,
+    "chars": 9480,
+    "explanatory": 33,
     "long": 0,
     "multiSentence": 0
   },
@@ -228,8 +228,8 @@
     "multiSentence": 0
   },
   "groups": {
-    "chars": 3025,
-    "explanatory": 10,
+    "chars": 3352,
+    "explanatory": 13,
     "long": 0,
     "multiSentence": 0
   },
@@ -528,8 +528,8 @@
     "multiSentence": 0
   },
   "settings": {
-    "chars": 11657,
-    "explanatory": 44,
+    "chars": 11999,
+    "explanatory": 46,
     "long": 0,
     "multiSentence": 0
   },
@@ -660,8 +660,8 @@
     "multiSentence": 5
   },
   "voice": {
-    "chars": 1768,
-    "explanatory": 15,
+    "chars": 2082,
+    "explanatory": 17,
     "long": 0,
     "multiSentence": 0
   },
@@ -720,8 +720,8 @@
     "multiSentence": 4
   },
   "_total": {
-    "chars": 170178,
-    "explanatory": 783,
+    "chars": 172300,
+    "explanatory": 793,
     "long": 1,
     "multiSentence": 47
   }

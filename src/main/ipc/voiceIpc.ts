@@ -4,13 +4,14 @@ import {
   capturePttBind,
   setOverlayAcceptBind,
   setPttBind,
+  setVoiceHotkeys,
 } from "../services/PushToTalk";
 import {
   destroyVoiceOverlay,
   listOverlayDisplays,
   updateVoiceOverlay,
 } from "../windows/voiceOverlay";
-import type { OverlayDisplay } from "@/types/Voice";
+import type { OverlayDisplay, VoiceHotkey } from "@/types/Voice";
 
 let powerSaveBlockerId: number | null = null;
 
@@ -38,6 +39,20 @@ export function registerVoiceIpc() {
     false,
     async (_, bind: { type: "key" | "mouse"; code: number } | null) => {
       return setOverlayAcceptBind(bind);
+    },
+  );
+
+  handleSafe(
+    "voice:setHotkeys",
+    false,
+    async (
+      _,
+      binds: Record<
+        VoiceHotkey,
+        { type: "key" | "mouse"; code: number } | null
+      >,
+    ) => {
+      return setVoiceHotkeys(binds);
     },
   );
 

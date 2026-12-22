@@ -197,7 +197,136 @@ describe("buildFriendList", () => {
   });
 });
 
+describe("order by messages, pins and drafts", () => {
+  const said = (id: string, time: string): ChatPreview => ({
+    id: `m-${id}`,
+    seq: 1,
+    senderId: id,
+    type: "text",
+    value: "hi",
+    time,
+  });
+  const shape = (rows: FriendRow[]) =>
+    rows.map((row) =>
+      row.type === "section" ? `#${row.kind}:${row.count}` : row.key,
+    );
+
+  it("puts the latest conversation first without splitting by status", () => {
+    const result = buildFriendList({
+      ...base,
+      friends,
+      sort: "messages",
+      previews: {
+        offline1: said("offline1", "2026-08-17T10:00:00Z"),
+        online1: said("online1", "2026-08-16T10:00:00Z"),
+      },
+    });
+
+    expect(shape(result.rows)).toEqual(["offline1", "online1", "playing1"]);
+  });
+
+  it("shows the last message of a playing friend only in the messages order", () => {
+    const previews = {
+      playing1: said("playing1", "2026-08-17T10:00:00Z"),
+    };
+    const detailOf = (sort: "messages" | "activity") => {
+      const { entries } = buildFriendList({ ...base, friends, sort, previews });
+      const entry = entries.find((e) => e.friend.user._id === "playing1");
+      return entry && friendRowDetail(entry);
+    };
+
+    expect(detailOf("messages")).toBe("preview");
+    expect(detailOf("activity")).toBe("presence");
+  });
+
+  it("keeps pinned friends above every section", () => {
+    const pinned = new Set(["offline1"]);
+
+    expect(shape(buildFriendList({ ...base, friends, pinned }).rows)).toEqual([
+      "#pinned:1",
+      "offline1",
+      "#playing:1",
+      "playing1",
+      "#online:1",
+      "online1",
+    ]);
+    expect(
+      shape(
+        buildFriendList({ ...base, friends, pinned, sort: "messages" }).rows,
+      ),
+    ).toEqual(["#pinned:1", "offline1", "#all:2", "playing1", "online1"]);
+  });
+
+  it("does not hide the open chat once its messages are read", () => {
+    const result = buildFriendList({
+      ...base,
+      friends,
+      filter: "unread",
+      unread: { offline1: 1 },
+      activeId: "online1",
+    });
+    expect(friendKeys(result.rows)).toEqual(["online1", "offline1"]);
+  });
+
+  it("shows a draft in the list, but not on the chat being typed in", () => {
+    const drafts = new Map([
+      ["online1", { kind: "text" as const, text: "wip" }],
+      ["offline1", { kind: "text" as const, text: "wip" }],
+    ]);
+    const result = buildFriendList({
+      ...base,
+      friends,
+      drafts,
+      activeId: "online1",
+    });
+    const draftOf = (id: string) =>
+      result.entries.find((entry) => entry.friend.user._id === id)?.draft;
+
+    expect(draftOf("online1")).toBeUndefined();
+    expect(draftOf("offline1")).toEqual({ kind: "text", text: "wip" });
+  });
+});
+
 describe("friendRowDetail", () => {
+  it("prefers a failed message, then unread text, then a draft", () => {
+    const presence = { kind: "online" as const };
+    const preview: ChatPreview = {
+      id: "m1",
+      seq: 1,
+      senderId: "peer",
+      type: "text",
+      value: "hi",
+      time: null,
+    };
+
+    expect(
+      friendRowDetail({
+        isTyping: false,
+        unread: 2,
+        draft: { kind: "unsent", text: "" },
+        preview,
+        presence,
+      }),
+    ).toBe("unsent");
+    expect(
+      friendRowDetail({
+        isTyping: false,
+        unread: 2,
+        draft: { kind: "text", text: "wip" },
+        preview,
+        presence,
+      }),
+    ).toBe("preview");
+    expect(
+      friendRowDetail({
+        isTyping: false,
+        draft: { kind: "text", text: "wip" },
+        preview,
+        presence,
+      }),
+    ).toBe("draft");
+  });
+
   const preview: ChatPreview = {
     id: "m1",
     seq: 4,

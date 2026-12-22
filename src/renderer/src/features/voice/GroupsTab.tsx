@@ -64,6 +64,12 @@ import {
   groupInitials,
   type GroupListEntry,
 } from "@renderer/features/voice/groupList";
+import { describePreview } from "@renderer/features/friends/chatSummary";
+import {
+  groupMentionsAtom,
+  groupPreviewsAtom,
+} from "@renderer/features/friends/groupUnreads";
+import { useRedact } from "@renderer/features/streamer/streamerMode";
 import {
   groupsSettledForAtom,
   loadGroups,
@@ -72,10 +78,16 @@ import { accountIdentity } from "@renderer/features/accounts/identity";
 import { groupPanelIdAtom } from "@renderer/features/voice/state";
 import { useGroupGameInvite } from "@renderer/features/voice/useGroupGameInvite";
 import { voiceDisconnect } from "@renderer/utilities/voiceClient";
-import { reportGroupJoinFailure } from "@renderer/utilities/groupJoin";
+import {
+  isGroupLimitFailure,
+  joinGroupByCode,
+} from "@renderer/utilities/groupJoin";
 import { parseGroupJoinCode } from "@renderer/utilities/packShare";
 import { canCurrentAccountManageShare } from "@renderer/utilities/shareAccount";
-import { showFailureToast } from "@renderer/utilities/failures";
+import {
+  consumeRecentFailure,
+  showFailureToast,
+} from "@renderer/utilities/failures";
 import { GroupPanel } from "./GroupPanel";
 import { GroupsListSkeleton } from "./GroupsSkeleton";
 import {
@@ -91,14 +103,29 @@ import { SearchField } from "@renderer/components/SearchField";
 const api = window.api;
 const SEARCH_THRESHOLD = 5;
 
+function describeGroupPreview(
+  preview: GroupListEntry["preview"],
+  ownUserId: string | undefined,
+  t: TFunction,
+): string {
+  const described = describePreview(preview, ownUserId);
+  if (!described) return "";
+
+  const body = described.labelKey ? t(described.labelKey) : described.text;
+  const author = described.isOwn ? t("friends.you") : preview?.senderName;
+  return author ? `${author}: ${body}` : body;
+}
+
 function GroupRow({
   entry,
+  ownUserId,
   isBusy,
   canInviteToGame,
   actions,
   t,
 }: {
   entry: GroupListEntry;
+  ownUserId?: string;
   isBusy: boolean;
   canInviteToGame: boolean;
   actions: GroupMenuActions & {
@@ -107,7 +134,11 @@ function GroupRow({
   };
   t: TFunction;
 }) {
-  const { group, voiceCount, isActiveRoom, isMuted, unread } = entry;
+  const { group, voiceCount, isActiveRoom, isMuted, unread, mentions } = entry;
+  const isStreaming = useRedact().active;
+  const described = describeGroupPreview(entry.preview, ownUserId, t);
+  const preview =
+    described && isStreaming ? t("streamer.messageHidden") : described;
 
   return (
     <ContextMenu>
@@ -152,30 +183,57 @@ function GroupRow({
                       {group.name}
                     </span>
                   </Hint>
+                  {mentions > 0 && (
+                    <Hint content={t("friends.mentioned")}>
+                      <span
+                        className="flex size-4 shrink-0 items-center justify-center rounded-full bg-info/15 text-2xs leading-none font-semibold text-info"
+                        aria-label={t("friends.mentioned")}
+                      >
+                        @
+                      </span>
+                    </Hint>
+                  )}
                   {isMuted && (
                     <Hint content={t("groups.muteNotifications")}>
                       <BellOff className="size-3 shrink-0 text-faint" />
                     </Hint>
                   )}
                 </span>
-                <span className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
-                  <Users className="size-3 shrink-0 text-faint" />
-                  <span className="tabular-nums">{group.members.length}</span>
-                  {voiceCount > 0 && (
-                    <>
-                      <span className="text-faint">·</span>
-                      <Hint
-                        content={t("voice.inVoiceCount", { count: voiceCount })}
-                        variant="text"
-                        truncatedOnly
-                      >
-                        <span className="truncate text-success">
-                          {t("voice.inVoiceCount", { count: voiceCount })}
-                        </span>
-                      </Hint>
-                    </>
-                  )}
-                </span>
+                {preview && voiceCount === 0 ? (
+                  <Hint content={preview} variant="text" truncatedOnly>
+                    <span
+                      className={cn(
+                        "block truncate text-xs",
+                        unread > 0 && !isMuted
+                          ? "text-foreground"
+                          : "text-muted-foreground",
+                      )}
+                    >
+                      {preview}
+                    </span>
+                  </Hint>
+                ) : (
+                  <span className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
+                    <Users className="size-3 shrink-0 text-faint" />
+                    <span className="tabular-nums">{group.members.length}</span>
+                    {voiceCount > 0 && (
+                      <>
+                        <span className="text-faint">·</span>
+                        <Hint
+                          content={t("voice.inVoiceCount", {
+                            count: voiceCount,
+                          })}
+                          variant="text"
+                          truncatedOnly
+                        >
+                          <span className="truncate text-success">
+                            {t("voice.inVoiceCount", { count: voiceCount })}
+                          </span>
+                        </Hint>
+                      </>
+                    )}
+                  </span>
+                )}
               </span>
             </button>
 
@@ -237,6 +295,8 @@ export function GroupsTab({
   const friends = useAtomValue(friendsAtom);
   const friendSocket = useAtomValue(friendSocketAtom);
   const groupUnreads = useAtomValue(groupUnreadsAtom);
+  const groupMentions = useAtomValue(groupMentionsAtom);
+  const groupPreviews = useAtomValue(groupPreviewsAtom);
   const session = useAtomValue(voiceSessionMetaAtom);
   const ownPresence = useAtomValue(ownPresenceAtom);
   const shareState = useAtomValue(shareStateAtom);
@@ -306,9 +366,19 @@ export function GroupsTab({
         activeRoomId:
           session.state === "disconnected" ? undefined : session.roomId,
         unreads: groupUnreads,
+        mentions: groupMentions,
+        previews: groupPreviews,
         mutedIds: mutedGroups,
       }),
-    [groups, groupUnreads, mutedGroups, session.roomId, session.state],
+    [
+      groupMentions,
+      groupPreviews,
+      groupUnreads,
+      groups,
+      mutedGroups,
+      session.roomId,
+      session.state,
+    ],
   );
 
   const visible = useMemo(
@@ -370,9 +440,15 @@ export function GroupsTab({
     setSubmitting(false);
 
     if (!group) {
-      showFailureToast(t("groups.actionError"), undefined, {
-        channels: ["backend:groupCreate"],
-      });
+      const channels = ["backend:groupCreate"];
+      const conflict = consumeRecentFailure({ channels, status: 409 });
+      if (isGroupLimitFailure(conflict?.message)) {
+        toast.warning(t("groups.limitReached"), {
+          description: t("groups.limitReachedHint"),
+        });
+        return;
+      }
+      showFailureToast(t("groups.createFailed"), undefined, { channels });
       return;
     }
 
@@ -389,28 +465,14 @@ export function GroupsTab({
     if (!code || isSubmitting) return;
     countFeature("groups.join");
 
-    const memberBefore = groups.map((entry) => entry._id);
-
     setSubmitting(true);
-    const group = await api.backend.groupJoinByCode(accessToken, code);
+    const joined = await joinGroupByCode(code, t);
     setSubmitting(false);
-
-    if (!group || typeof group === "string") {
-      reportGroupJoinFailure(group ?? null, t);
-      return;
-    }
+    if (!joined) return;
 
     setJoinCode("");
     setJoinOpen(false);
-    void loadGroups();
-
-    if (memberBefore.includes(group._id)) {
-      toast.info(t("groups.alreadyJoined"), { subject: group.name });
-      openGroup(group._id);
-      return;
-    }
-
-    toast.success(t("groups.joined"), { subject: group.name });
+    if (joined.wasMember) openGroup(joined.group._id);
   };
 
   const toggleMute = (group: IGroup) => {
@@ -701,6 +763,7 @@ export function GroupsTab({
                     >
                       <GroupRow
                         entry={entry}
+                        ownUserId={authData?.sub}
                         isBusy={busyGroupId === entry.group._id}
                         canInviteToGame={Boolean(
                           gameInviteTarget && friendSocket,

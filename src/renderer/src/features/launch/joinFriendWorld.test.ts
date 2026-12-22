@@ -15,6 +15,12 @@ const connectToFriendShare = vi.fn(
     data: { connectHost: "share.grubielauncher.com:25565" },
   }),
 );
+const fetchActiveFriendShares = vi.fn(
+  async (): Promise<{ ok: boolean; data?: { slug: string }[] }> => ({
+    ok: true,
+    data: [{ slug: "abc" }],
+  }),
+);
 const openGuestLink = vi.fn(async (..._args: unknown[]) => null as unknown);
 const serversWrite = vi.fn(async () => true);
 const expectPlace = vi.fn(async (..._args: unknown[]) => undefined);
@@ -39,7 +45,11 @@ beforeAll(() => {
     api: {
       path: { join: async (...parts: string[]) => parts.join("/") },
       servers: { read: async () => [], write: serversWrite },
-      share: { connectToFriendShare, openGuestLink },
+      share: {
+        connectToFriendShare,
+        openGuestLink,
+        fetchActiveFriendShares,
+      },
       companion: { expectPlace },
       backend: {
         getModpack: async () => ({
@@ -227,6 +237,40 @@ describe("joinFriendWorld transport", () => {
     expect(runGameMock.mock.calls[0]?.[0]).toMatchObject({
       quick: { multiplayer: "share.grubielauncher.com:25565" },
     });
+  });
+});
+
+describe("joinFriendWorld to a closed world", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  async function joinWithoutPack() {
+    const { joinFriendWorld, atoms, store } = await load();
+    store.set(atoms.versionsAtom, [] as never);
+    store.set(atoms.accountAtom, { accessToken: "token" } as never);
+    store.set(atoms.consolesAtom, { consoles: [] });
+    return joinFriendWorld({
+      versionCode: "SHARE-1",
+      hostNickname: "Kituk",
+      slug: "abc",
+    });
+  }
+
+  it("does not offer to install the pack", async () => {
+    fetchActiveFriendShares.mockResolvedValueOnce({ ok: true, data: [] });
+
+    await expect(joinWithoutPack()).resolves.toBe("not_found");
+    expect(openNewInstanceMock).not.toHaveBeenCalled();
+  });
+
+  it("offers the pack while the world is open or cannot be checked", async () => {
+    await joinWithoutPack();
+    expect(openNewInstanceMock).toHaveBeenCalledTimes(1);
+
+    fetchActiveFriendShares.mockResolvedValueOnce({ ok: false });
+    await joinWithoutPack();
+    expect(openNewInstanceMock).toHaveBeenCalledTimes(2);
   });
 });
 

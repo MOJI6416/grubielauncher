@@ -54,6 +54,7 @@ export type SettingsEntryId =
   | "shortcuts"
   | "voiceDevices"
   | "voicePtt"
+  | "voiceHotkeys"
   | "voiceNoiseSuppression"
   | "voiceAutoGain"
   | "voiceEchoCancellation"
@@ -76,6 +77,7 @@ export type SettingsEntryId =
   | "agentChatSync"
   | "accountSync"
   | "devMode"
+  | "blockedPlayers"
   | "allowedPaths"
   | "storageUsage"
   | "dataLocation"
@@ -204,6 +206,11 @@ export const SETTINGS_ENTRIES: SettingsEntryDef[] = [
   { id: "voiceDevices", section: "voice", keys: [] },
   { id: "voicePtt", section: "voice", keys: ["voicePtt", "voicePttBind"] },
   {
+    id: "voiceHotkeys",
+    section: "voice",
+    keys: ["voiceMuteBind", "voiceDeafenBind"],
+  },
+  {
     id: "voiceNoiseSuppression",
     section: "voice",
     keys: ["voiceNoiseSuppression"],
@@ -241,6 +248,7 @@ export const SETTINGS_ENTRIES: SettingsEntryDef[] = [
   { id: "agentChatSync", section: "privacy", keys: ["agentChatSync"] },
   { id: "aiLogAnalysis", section: "privacy", keys: ["aiLogAnalysis"] },
   { id: "agentProviders", section: "privacy", keys: [], link: "agent" },
+  { id: "blockedPlayers", section: "privacy", keys: [] },
   { id: "allowedPaths", section: "privacy", keys: [] },
   { id: "storageUsage", section: "storage", keys: [] },
   { id: "dataLocation", section: "storage", keys: [] },

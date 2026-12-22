@@ -2,6 +2,7 @@ import type { IMessage } from "@/types/IMessage";
 import { toChatEntries, unsentEntries, type ChatEntry } from "./chatEntries";
 
 export const CHAT_PAGE_SIZE = 50;
+export const NEWEST_PAGE_CURSOR = 2_147_483_647;
 export const ECHO_SKEW_MS = 60_000;
 
 export interface HistoryPage {
@@ -150,6 +151,21 @@ export function dropEchoedDrafts(
   });
 }
 
+export function keepsOlderPages(
+  entries: ChatEntry[],
+  page: HistoryPage,
+): boolean {
+  const incoming = Array.isArray(page?.messages)
+    ? (page.messages as IMessage[])
+    : [];
+  const boundary = oldestSeq(toChatEntries(incoming));
+  const newest = newestSeq(entries);
+  const oldest = oldestSeq(entries);
+  if (boundary === null || newest === null || oldest === null) return false;
+
+  return oldest < boundary && newest >= boundary;
+}
+
 export type HistoryFailure = "older" | "history" | "stale" | "unknown";
 
 export function historyFailure(input: {
@@ -170,6 +186,8 @@ export function applyHistoryPage(
     cursor: number | null;
     seen?: ReadonlySet<string>;
     removed?: ReadonlySet<string>;
+    known?: ReadonlySet<string>;
+    keepOlder?: boolean;
   },
 ): HistoryMerge {
   const messages = Array.isArray(page?.messages)
@@ -202,15 +220,32 @@ export function applyHistoryPage(
   const seen = knownMessageIds(entries);
   if (options.seen) for (const id of options.seen) seen.add(id);
 
-  const fresher = fresherThanPage(entries, incoming);
+  const fresher = fresherThanPage(entries, incoming).filter(
+    (entry) => !entry.message.id || !options.known?.has(entry.message.id),
+  );
+
+  const boundary = oldestSeq(incoming);
+  const older =
+    options.keepOlder && keepsOlderPages(entries, page)
+      ? entries.filter((entry) => {
+          const seq = seqOf(entry);
+          return (
+            entry.status === "sent" &&
+            seq !== null &&
+            boundary !== null &&
+            seq < boundary
+          );
+        })
+      : [];
 
   return {
     entries: [
+      ...older,
       ...incoming,
       ...fresher,
       ...dropEchoedDrafts(incoming, unsentEntries(entries), seen),
     ],
-    cursor,
+    cursor: older.length > 0 ? options.cursor : cursor,
     hasMore,
     mode: "replace",
     added: incoming.length,

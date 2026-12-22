@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   bindConnectionState,
+  isReplacedElsewhere,
   peopleLinkState,
+  refusedRetryDelay,
   type ConnectionSource,
 } from "./connectionState";
 
@@ -36,6 +38,23 @@ function fakeSocket() {
     },
   };
 }
+
+describe("a lost link", () => {
+  it("says so when another computer took the session over", () => {
+    expect(isReplacedElsewhere("io server disconnect")).toBe(true);
+    expect(isReplacedElsewhere("transport close")).toBe(false);
+
+    const lost = { hasSocket: true, isConnected: false, isReplaced: true };
+    expect(peopleLinkState(lost)).toBe("elsewhere");
+    expect(peopleLinkState({ ...lost, isConnected: true })).toBe("online");
+    expect(peopleLinkState({ ...lost, isReplaced: false })).toBe("connecting");
+  });
+
+  it("waits longer after every refusal, up to five minutes", () => {
+    expect([0, 1, 2].map(refusedRetryDelay)).toEqual([15000, 30000, 60000]);
+    expect(refusedRetryDelay(20)).toBe(300000);
+  });
+});
 
 describe("bindConnectionState", () => {
   it("reports a handshake that landed before the listener was attached", () => {

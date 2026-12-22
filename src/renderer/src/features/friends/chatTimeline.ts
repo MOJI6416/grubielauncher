@@ -69,6 +69,7 @@ export function shouldGroupMessage(
 export type ChatRow<T> =
   | { kind: "day"; key: string; time: string | number | Date }
   | { kind: "unread"; key: string }
+  | { kind: "hidden"; key: string; entries: T[] }
   | { kind: "message"; key: string; entry: T; grouped: boolean };
 
 export interface ChatRowSource {
@@ -77,6 +78,7 @@ export interface ChatRowSource {
   time: string | number | Date;
   hasReply?: boolean;
   isSystem?: boolean;
+  isHidden?: boolean;
 }
 
 export function buildChatRows<T extends ChatRowSource>(
@@ -94,8 +96,19 @@ export function buildChatRows<T extends ChatRowSource>(
     }
 
     const isUnreadStart = options.unreadKey === entry.key;
+    const last = rows[rows.length - 1];
+    if (entry.isHidden && !hasDay && !isUnreadStart && last?.kind === "hidden") {
+      last.entries.push(entry);
+      continue;
+    }
+
     if (isUnreadStart) {
       rows.push({ kind: "unread", key: `unread-${entry.key}` });
+    }
+
+    if (entry.isHidden) {
+      rows.push({ kind: "hidden", key: `hidden-${entry.key}`, entries: [entry] });
+      continue;
     }
 
     rows.push({
@@ -106,6 +119,7 @@ export function buildChatRows<T extends ChatRowSource>(
         !hasDay &&
         !isUnreadStart &&
         !entry.isSystem &&
+        !previous?.isHidden &&
         shouldGroupMessage(entry, previous),
     });
   }

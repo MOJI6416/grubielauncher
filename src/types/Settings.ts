@@ -201,6 +201,8 @@ export type TSettings = {
   streamerModeAuto: boolean;
   voicePtt: boolean;
   voicePttBind: VoicePttBind | null;
+  voiceMuteBind: VoicePttBind | null;
+  voiceDeafenBind: VoicePttBind | null;
   voiceNoiseSuppression: boolean;
   voiceAutoGain: boolean;
   voiceEchoCancellation: boolean;
@@ -285,6 +287,8 @@ export const DEFAULT_SETTINGS: TSettings = {
   streamerModeAuto: true,
   voicePtt: false,
   voicePttBind: null,
+  voiceMuteBind: null,
+  voiceDeafenBind: null,
   voiceNoiseSuppression: false,
   voiceAutoGain: true,
   voiceEchoCancellation: true,
@@ -500,6 +504,8 @@ export function normalizeSettings(
         ? value.voicePtt
         : DEFAULT_SETTINGS.voicePtt,
     voicePttBind: normalizeVoicePttBind(value?.voicePttBind),
+    voiceMuteBind: normalizeVoicePttBind(value?.voiceMuteBind),
+    voiceDeafenBind: normalizeVoicePttBind(value?.voiceDeafenBind),
     voiceNoiseSuppression:
       typeof value?.voiceNoiseSuppression === "boolean"
         ? value.voiceNoiseSuppression

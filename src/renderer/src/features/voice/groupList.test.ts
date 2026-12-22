@@ -50,6 +50,28 @@ describe("buildGroupList", () => {
     ]);
   });
 
+  it("puts a mention first even in a muted group", () => {
+    const entries = buildGroupList(
+      [
+        group({ _id: "unread", name: "A" }),
+        group({ _id: "muted", name: "B" }),
+        group({ _id: "called", name: "C" }),
+      ],
+      {
+        unreads: { unread: 4, muted: 5, called: 1 },
+        mentions: { called: 1 },
+        mutedIds: ["muted", "called"],
+      },
+    );
+
+    expect(entries.map((entry) => entry.group._id)).toEqual([
+      "called",
+      "unread",
+      "muted",
+    ]);
+    expect(entries[0].mentions).toBe(1);
+  });
+
   it("counts voice participants from either source", () => {
     const entries = buildGroupList([
       group({ _id: "a", participantCount: 0, voiceParticipants: ["x", "y"] }),

@@ -14,7 +14,10 @@ import {
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 import type { IVoiceParticipantState } from "@/types/Voice";
-import { volumePercent } from "@renderer/features/voice/participants";
+import {
+  volumePercent,
+  type RosterMode,
+} from "@renderer/features/voice/participants";
 import {
   voiceSetParticipantMuted,
   voiceSetParticipantVolume,
@@ -24,14 +27,14 @@ export function VoiceParticipantChip({
   participant,
   face,
   canKick,
-  compact = false,
+  mode = "full",
   className,
   onKick,
 }: {
   participant: IVoiceParticipantState;
   face: HeadFace;
   canKick: boolean;
-  compact?: boolean;
+  mode?: RosterMode;
   className?: string;
   onKick: () => void;
 }) {
@@ -39,7 +42,9 @@ export function VoiceParticipantChip({
   const isSilent = participant.isMuted || participant.isLocallyMuted;
   const isSpeaking = participant.isSpeaking && !isSilent;
 
-  const status = participant.isLocallyMuted
+  const status = participant.isBlocked
+    ? t("friends.block.badge")
+    : participant.isLocallyMuted
     ? t("voice.mutedForYou")
     : participant.isMuted
       ? t("voice.mutedMic")
@@ -49,19 +54,23 @@ export function VoiceParticipantChip({
           ? `${volumePercent(participant.volume)}%`
           : t("voice.listening");
 
+  const isFace = mode === "face";
+  const isFull = mode === "full";
+  const summary = `${participant.name} · ${status}`;
+
   const body = (
     <>
       <span className="relative shrink-0">
         <AccountHead
           account={face}
-          size={compact ? 20 : 28}
+          size={isFull ? 28 : isFace ? 24 : 18}
           className={cn(isSpeaking && "ring-2 ring-success")}
         />
         {isSilent && (
           <span
             className={cn(
               "absolute -right-1 -bottom-1 flex items-center justify-center rounded-full bg-surface-3 ring-2 ring-card",
-              compact ? "size-3" : "size-3.5",
+              isFull ? "size-3.5" : "size-3",
             )}
           >
             {participant.isLocallyMuted ? (
@@ -73,32 +82,35 @@ export function VoiceParticipantChip({
         )}
       </span>
 
-      <span className="min-w-0 flex-1 text-left">
-        <Hint content={`${participant.name} · ${status}`} variant="text">
-          <span
-            className={cn(
-              "block truncate",
-              compact ? "text-xs leading-4" : "text-xs leading-4",
-              isSpeaking ? "text-foreground" : "text-muted-foreground",
-            )}
-          >
-            {participant.name}
-          </span>
-        </Hint>
-        {!compact && (
-          <Hint content={status} variant="text" truncatedOnly>
-            <span className="block truncate text-xs text-faint">
-              {status}
+      {!isFace && (
+        <span className="min-w-0 flex-1 text-left">
+          <Hint content={summary} variant="text">
+            <span
+              className={cn(
+                "block truncate text-xs leading-4",
+                isSpeaking ? "text-foreground" : "text-muted-foreground",
+              )}
+            >
+              {participant.name}
             </span>
           </Hint>
-        )}
-      </span>
+          {isFull && (
+            <Hint content={status} variant="text" truncatedOnly>
+              <span className="block truncate text-xs text-faint">
+                {status}
+              </span>
+            </Hint>
+          )}
+        </span>
+      )}
     </>
   );
 
   const shell = cn(
-    "flex min-w-14 flex-1 basis-0 items-center gap-2 rounded-lg border px-1.5 transition-colors",
-    compact ? "h-8 max-w-[116px]" : "h-11 max-w-[136px]",
+    "flex items-center rounded-lg border transition-colors",
+    isFace && "size-8 shrink-0 justify-center",
+    mode === "name" && "h-6.5 min-w-0 gap-1.5 rounded-md px-1.5",
+    isFull && "h-11 max-w-44 min-w-0 flex-1 basis-0 gap-2 px-1.5",
     isSpeaking
       ? "border-success/40 bg-success/10"
       : "border-transparent bg-surface-2",
@@ -106,23 +118,29 @@ export function VoiceParticipantChip({
   );
 
   if (participant.isLocal) {
-    return <span className={shell}>{body}</span>;
+    return (
+      <Hint content={isFace ? summary : undefined}>
+        <span className={shell}>{body}</span>
+      </Hint>
+    );
   }
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <button
-          type="button"
-          className={cn(
-            shell,
-            "outline-none hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-ring",
-          )}
-          aria-label={participant.name}
-        >
-          {body}
-        </button>
-      </PopoverTrigger>
+      <Hint content={isFace ? summary : undefined}>
+        <PopoverTrigger asChild>
+          <button
+            type="button"
+            className={cn(
+              shell,
+              "outline-none hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-ring",
+            )}
+            aria-label={participant.name}
+          >
+            {body}
+          </button>
+        </PopoverTrigger>
+      </Hint>
       <PopoverContent
         align="start"
         side="top"
@@ -162,6 +180,7 @@ export function VoiceParticipantChip({
           size="sm"
           variant="ghost"
           className="mt-1 h-8 w-full justify-start bg-transparent"
+          disabled={participant.isBlocked}
           onClick={() =>
             voiceSetParticipantMuted(
               participant.identity,

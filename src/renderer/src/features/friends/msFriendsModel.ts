@@ -4,6 +4,7 @@ import {
   isPlaying,
   normalizeProfileId,
   type MsFriend,
+  type MsFriendsError,
   type MsFriendsSnapshot,
   type MsPresenceStatus,
 } from "@/shared/msFriends";
@@ -15,6 +16,21 @@ const KIND_ORDER: Record<PresenceKind, number> = {
   online: 1,
   offline: 2,
 };
+
+const LOAD_ERRORS: readonly MsFriendsError[] = [
+  "expired",
+  "forbidden",
+  "rate_limited",
+  "unavailable",
+];
+
+export function msLoadError(
+  snapshot: MsFriendsSnapshot | null,
+  error: MsFriendsError | null,
+): MsFriendsError | undefined {
+  if (snapshot || !error) return undefined;
+  return LOAD_ERRORS.includes(error) ? error : undefined;
+}
 
 export function msPresenceKind(status: MsPresenceStatus | undefined): PresenceKind {
   if (isPlaying(status)) return "playing";

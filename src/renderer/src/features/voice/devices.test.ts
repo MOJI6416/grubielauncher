@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   cleanDeviceLabel,
+  deviceChangeAction,
   deviceOptions,
+  outputSinkId,
   resolveDeviceSelection,
 } from "./devices";
 
@@ -72,5 +74,37 @@ describe("resolveDeviceSelection", () => {
       deviceId: "",
       isMissing: false,
     });
+  });
+});
+
+describe("outputSinkId", () => {
+  it("lets the system pick the speakers unless one is chosen", () => {
+    expect(outputSinkId("")).toBe("");
+    expect(outputSinkId("default")).toBe("");
+    expect(outputSinkId("headset")).toBe("headset");
+  });
+});
+
+describe("deviceChangeAction", () => {
+  const change = (
+    savedId: string,
+    availableIds: string[],
+    isFallback = false,
+  ) => deviceChangeAction({ savedId, availableIds, isFallback });
+
+  it("falls back once when the chosen device is unplugged", () => {
+    expect(change("headset", ["default", "speakers"])).toBe("fallback");
+    expect(change("headset", ["default", "speakers"], true)).toBe("none");
+    expect(change("headset", [])).toBe("fallback");
+  });
+
+  it("returns to the chosen device when it is plugged back in", () => {
+    expect(change("headset", ["default", "headset"], true)).toBe("restore");
+    expect(change("headset", ["default", "headset"])).toBe("none");
+  });
+
+  it("does nothing while the system device is chosen", () => {
+    expect(change("", ["default", "speakers"])).toBe("none");
+    expect(change("default", ["speakers"], true)).toBe("none");
   });
 });

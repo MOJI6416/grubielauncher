@@ -1,5 +1,4 @@
 import {
-  Fragment,
   memo,
   useCallback,
   useEffect,
@@ -7,7 +6,6 @@ import {
   useMemo,
   useRef,
   useState,
-  type CSSProperties,
   type ClipboardEvent,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
@@ -17,24 +15,17 @@ import { useAtomValue } from "jotai";
 import { toast } from "@renderer/utilities/toast";
 import {
   ArrowDown,
-  CheckCheck,
+  Check,
   CircleAlert,
-  Clock3,
-  Copy,
-  Download,
-  Expand,
-  Image as ImageIcon,
   ImagePlus,
   Loader2,
   MessageSquareDashed,
   Package,
   Paperclip,
-  Play,
+  PencilLine,
   Reply,
   RotateCw,
   SendHorizontal,
-  SmilePlus,
-  Trash2,
   UserPlus,
   Users,
   X,
@@ -53,18 +44,6 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuSeparator,
-  ContextMenuTrigger,
-} from "@/components/ui/context-menu";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { DropVeil } from "@renderer/components/DropVeil";
@@ -73,41 +52,42 @@ import { useFileDrop } from "@renderer/utilities/useDropZone";
 import { ChatMessagesSkeleton } from "./ChatSkeleton";
 import type { MediaViewerItem } from "@renderer/components/mediaViewer/MediaViewer";
 import { cn } from "@/lib/utils";
-import { formatClock } from "@renderer/utilities/date";
 import { authDataAtom } from "@renderer/stores/atoms";
+import { hasOpenWindow } from "@renderer/utilities/openLayer";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
-import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
-import {
-  copyRemoteImage,
-  saveRemoteImage,
-} from "@renderer/utilities/remoteImage";
 import {
   findSticker,
   stickerValue,
   type StickerItem,
 } from "@renderer/features/stickers/catalog";
-import { StickerView } from "@renderer/features/stickers/StickerView";
 import type { IModpack } from "@/types/Backend";
 import type { Version } from "@renderer/classes/Version";
 import type { IGroup } from "@/types/Voice";
-import {
-  parseGroupInviteMessage,
-  parseSystemMessage,
-  type IMessage,
-} from "@/types/IMessage";
-import { packIdentityKeys } from "@renderer/features/instances/shareIdentity";
-import { buildChatRows, getDayLabel } from "./chatTimeline";
+import type { IMessage } from "@/types/IMessage";
+import { blockedIdsAtom } from "./blockedUsers";
+import { buildChatRows } from "./chatTimeline";
 import {
   appendedEntries,
   firstUnreadKey,
+  lastEditableMessage,
   quoteMessage,
   type ChatEntry,
 } from "./chatEntries";
+import { insertAtCursor } from "./chatEmoji";
+import { isTrustedImageUrl } from "./chatLinks";
 import {
-  EMOJI_FONT_FAMILY,
-  insertAtCursor,
-  jumboEmojiCount,
-} from "./chatEmoji";
+  ChatMentionList,
+  MENTION_LIST_ID,
+  mentionOptionId,
+} from "./ChatMentionList";
+import type { MentionCandidate } from "./chatMentions";
+import { ChatMessageList } from "./ChatMessageList";
+import { ChatSearchBar, ChatSearchResults } from "./ChatSearch";
+import { hasChatToolsAtom } from "./serverFeatures";
+import type { ChatSearch } from "./useChatSearch";
+import { useChatScroll } from "./useChatScroll";
+import { useMentionPicker } from "./useMentionPicker";
+import type { ChatEditor } from "./useMessageEdit";
 import {
   MAX_PENDING_IMAGES,
   isChatImageFile,
@@ -116,122 +96,25 @@ import {
 import { AttachmentTray, type PendingImage } from "./AttachmentTray";
 import { useChatHandoff } from "./chatHandoff";
 import { ExpressionPicker } from "./ExpressionPicker";
-import { ChatImageViewer, chatImageFileName } from "./ChatImageViewer";
-import { useRedact } from "@renderer/features/streamer/streamerMode";
+import { ChatImageViewer } from "./ChatImageViewer";
 
 const api = window.api;
 
 const UNREAD_ANCHOR_OFFSET = 44;
 const EARLIER_LOAD_THRESHOLD = 160;
-const LINK_PATTERN = /(https?:\/\/[^\s]+)/gi;
-const TRUSTED_LINK_HOSTS = ["grubielauncher.com"];
 const MESSAGE_LIMIT = 4000;
 const COUNTER_FROM = 3500;
-const QUICK_REACTIONS = ["👍", "❤️", "😂", "😮", "😢", "🔥"];
-const REACTION_NAMES_LIMIT = 8;
-
-const EMOJI_FONT_STYLE: CSSProperties = {
-  fontFamily: EMOJI_FONT_FAMILY,
-  lineHeight: 1,
-};
+const JUMP_PAGE_SIZE = 200;
+const JUMP_PAGE_LIMIT = 10;
 
 let pendingImageCounter = 0;
 
-const REACTION_EMOJIS = [
-  "👍",
-  "👎",
-  "❤️",
-  "😂",
-  "😮",
-  "😢",
-  "🎉",
-  "🔥",
-  "👏",
-  "🙏",
-  "😍",
-  "😭",
-  "🤔",
-  "👀",
-  "💀",
-  "✨",
-];
-
 export type SenderView = HeadFace;
 
-function ReactionPicker({
-  label,
-  onPick,
-}: {
-  label: string;
-  onPick: (emoji: string) => void;
-}) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <Popover open={isOpen} onOpenChange={setIsOpen}>
-      <Hint content={label}>
-        <PopoverTrigger asChild>
-          <Button
-            size="icon-xs"
-            variant="ghost"
-            className="size-5 rounded-md text-muted-foreground hover:text-foreground"
-            aria-label={label}
-          >
-            <SmilePlus className="size-3" />
-          </Button>
-        </PopoverTrigger>
-      </Hint>
-      <PopoverContent
-        align="end"
-        side="top"
-        collisionPadding={8}
-        className="w-auto max-w-72 p-1"
-      >
-        <div className="flex flex-wrap gap-0.5">
-          {REACTION_EMOJIS.map((emoji) => (
-            <button
-              key={emoji}
-              type="button"
-              className="flex size-7 shrink-0 items-center justify-center rounded-md text-base transition-colors hover:bg-accent"
-              style={EMOJI_FONT_STYLE}
-              aria-label={`${label} ${emoji}`}
-              onClick={() => {
-                setIsOpen(false);
-                onPick(emoji);
-              }}
-            >
-              {emoji}
-            </button>
-          ))}
-        </div>
-      </PopoverContent>
-    </Popover>
-  );
-}
-
-function isTrustedHost(host: string) {
-  return TRUSTED_LINK_HOSTS.some(
-    (trusted) => host === trusted || host.endsWith(`.${trusted}`),
-  );
-}
-
-function isTrustedLink(rawUrl: string) {
-  try {
-    return isTrustedHost(new URL(rawUrl).hostname.toLowerCase());
-  } catch {
-    return false;
-  }
-}
-
-function isTrustedImageUrl(rawUrl: string) {
-  try {
-    const url = new URL(rawUrl);
-    return (
-      url.protocol === "https:" && isTrustedHost(url.hostname.toLowerCase())
-    );
-  } catch {
-    return false;
-  }
+interface PendingJump {
+  id: string;
+  pages: number;
+  count: number;
 }
 
 export interface ChatSurfaceProps {
@@ -243,7 +126,7 @@ export interface ChatSurfaceProps {
   hasMoreHistory?: boolean;
   historyError?: string | null;
   onReloadHistory?: () => void;
-  onLoadEarlier?: () => boolean | void;
+  onLoadEarlier?: (limit?: number) => boolean | void;
   readReceiptKey?: string;
   isSending: boolean;
   isOffline?: boolean;
@@ -276,6 +159,10 @@ export interface ChatSurfaceProps {
   onRetry?: (localId: string) => void;
   onDiscard?: (localId: string) => void;
   handoffKey?: string;
+  canDeleteAny?: boolean;
+  editor: ChatEditor;
+  search: ChatSearch;
+  mentionCandidates?: MentionCandidate[];
 }
 
 function ChatSurfaceComponent({
@@ -320,11 +207,28 @@ function ChatSurfaceComponent({
   onRetry,
   onDiscard,
   handoffKey,
+  canDeleteAny = false,
+  editor,
+  search,
+  mentionCandidates,
 }: ChatSurfaceProps) {
   const { t, i18n } = useTranslation();
-  const redact = useRedact();
   const authData = useAtomValue(authDataAtom);
   const ownUserId = authData?.sub;
+  const blockedIds = useAtomValue(blockedIdsAtom);
+  const canEdit = useAtomValue(hasChatToolsAtom);
+  const {
+    message: editedMessage,
+    text: editedText,
+    isSaving: isSavingEdit,
+    setText: setEditedText,
+    start: startEdit,
+    cancel: cancelEdit,
+    save: saveEdit,
+  } = editor;
+  const isEditing = editedMessage !== null;
+  const composerText = isEditing ? editedText : messageText;
+  const changeComposer = isEditing ? setEditedText : onMessageChange;
 
   const [viewerKey, setViewerKey] = useState<string | null>(null);
   const [pendingImages, setPendingImages] = useState<PendingImage[]>([]);
@@ -332,41 +236,36 @@ function ChatSurfaceComponent({
   const [pendingLink, setPendingLink] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<IMessage | null>(null);
   const [highlightedKey, setHighlightedKey] = useState<string | null>(null);
-  const [isAtBottom, setIsAtBottom] = useState(true);
+  const [pendingJump, setPendingJump] = useState<PendingJump | null>(null);
   const [missedCount, setMissedCount] = useState(0);
-  const [joiningInvite, setJoiningInvite] = useState<string | null>(null);
+  const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());
   const [brokenImages, setBrokenImages] = useState<Set<string>>(new Set());
   const [imageAttempts, setImageAttempts] = useState<Record<string, number>>(
     {},
   );
   const pendingImagesRef = useLatestRef(pendingImages);
   const onSendRef = useLatestRef(onSend);
+  const entriesRef = useLatestRef(entries);
   const sendingQueueRef = useRef(false);
-  const menuSelectionRef = useRef("");
 
-  const viewportRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const messageAreaRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const nodeRefs = useRef(new Map<string, HTMLDivElement>());
-  const joiningInviteRef = useRef(false);
-  const atBottomRef = useRef(true);
+  const nodeRefs = useRef(new Map<string, HTMLElement>());
   const highlightTimerRef = useRef<number | null>(null);
-  const jumpUntilRef = useRef(0);
-  const detachRef = useRef<(() => void) | null>(null);
-  const anchorRef = useRef<{
-    key?: string;
-    top: number | null;
-    bottom: number;
-    count: number;
-  } | null>(null);
 
   const unreadAnchorRef = useRef<string | null>(null);
   const unreadCandidate = useMemo(
-    () => firstUnreadKey(entries, ownUserId, unreadCount),
-    [entries, ownUserId, unreadCount],
+    () => firstUnreadKey(entries, ownUserId, unreadCount, blockedIds),
+    [blockedIds, entries, ownUserId, unreadCount],
   );
 
-  if (unreadAnchorRef.current === null && unreadCandidate) {
+  if (
+    unreadAnchorRef.current === null &&
+    unreadCandidate &&
+    !isLoadingHistory
+  ) {
     unreadAnchorRef.current = unreadCandidate;
   }
 
@@ -379,6 +278,16 @@ function ChatSurfaceComponent({
     return message === key ? t("friends.operationErrors.unknown") : message;
   }, [historyError, t]);
 
+  const isHidden = useCallback(
+    (entry: ChatEntry) =>
+      blockedIds.has(entry.message.sender) && !revealed.has(entry.key),
+    [blockedIds, revealed],
+  );
+
+  const revealHidden = useCallback((keys: string[]) => {
+    setRevealed((current) => new Set([...current, ...keys]));
+  }, []);
+
   const rows = useMemo(
     () =>
       buildChatRows(
@@ -388,37 +297,14 @@ function ChatSurfaceComponent({
           time: entry.message.time,
           hasReply: Boolean(entry.message.replyTo),
           isSystem: entry.message.message?._type === "system",
+          isHidden: isHidden(entry),
           entry,
         })),
         { unreadKey },
       ),
-    [entries, unreadKey],
+    [entries, isHidden, unreadKey],
   );
 
-  const showEarlier = useCallback(() => {
-    if (!onLoadEarlier) return;
-
-    const viewport = viewportRef.current;
-    const first = entries[0];
-    const key = first ? first.message.id || first.key : undefined;
-    const node = key ? nodeRefs.current.get(key) : undefined;
-
-    const anchor = {
-      key,
-      top:
-        node && viewport
-          ? node.getBoundingClientRect().top -
-            viewport.getBoundingClientRect().top
-          : null,
-      bottom: viewport ? viewport.scrollHeight - viewport.scrollTop : 0,
-      count: entries.length,
-    };
-
-    if (onLoadEarlier() === false) return;
-    anchorRef.current = anchor;
-  }, [entries, onLoadEarlier]);
-
-  const showEarlierRef = useLatestRef(showEarlier);
   const canLoadEarlierRef = useLatestRef(
     Boolean(onLoadEarlier) &&
       hasMoreHistory &&
@@ -426,175 +312,69 @@ function ChatSurfaceComponent({
       !isLoadingHistory &&
       !historyError,
   );
+  const onLoadEarlierRef = useLatestRef(onLoadEarlier);
+  const isJumpingRef = useRef<() => boolean>(() => false);
 
-  const setViewport = useCallback(
-    (node: HTMLDivElement | null) => {
-      const viewport =
-        node?.querySelector<HTMLDivElement>(
-          '[data-slot="scroll-area-viewport"]',
-        ) ?? null;
-      if (!viewport || viewport === viewportRef.current) return;
-
-      detachRef.current?.();
-      detachRef.current = null;
-      viewportRef.current = viewport;
-
-      const handleScroll = () => {
-        const distance =
-          viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
-        const atBottom = distance < 48;
-
-        atBottomRef.current = atBottom;
-        setIsAtBottom(atBottom);
-        if (atBottom) setMissedCount(0);
-      };
-
-      const loadEarlierNearTop = () => {
-        if (viewport.scrollTop > EARLIER_LOAD_THRESHOLD) return;
-        if (!canLoadEarlierRef.current) return;
-        if (Date.now() < jumpUntilRef.current) return;
-        showEarlierRef.current();
-      };
-
-      const handleUserScroll = () => {
-        handleScroll();
-        loadEarlierNearTop();
-      };
-
-      const handleWheel = (event: WheelEvent) => {
-        if (event.deltaY < 0) loadEarlierNearTop();
-      };
-
-      viewport.addEventListener("scroll", handleUserScroll, { passive: true });
-      viewport.addEventListener("wheel", handleWheel, { passive: true });
-      detachRef.current = () => {
-        viewport.removeEventListener("scroll", handleUserScroll);
-        viewport.removeEventListener("wheel", handleWheel);
-      };
-
-      if (atBottomRef.current) viewport.scrollTop = viewport.scrollHeight;
-      handleScroll();
-
-      requestAnimationFrame(() => {
-        if (!atBottomRef.current) return;
-        viewport.scrollTop = viewport.scrollHeight;
-        handleScroll();
-      });
+  const loadEarlierNearTop = useCallback(
+    (viewport: HTMLDivElement) => {
+      if (viewport.scrollTop > EARLIER_LOAD_THRESHOLD) return;
+      if (!canLoadEarlierRef.current || isJumpingRef.current()) return;
+      onLoadEarlierRef.current?.();
     },
-    [canLoadEarlierRef, showEarlierRef],
+    [canLoadEarlierRef, onLoadEarlierRef],
   );
 
-  const scrollToBottom = useCallback((behavior: ScrollBehavior = "auto") => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-
-    atBottomRef.current = true;
-    setIsAtBottom(true);
-    setMissedCount(0);
-
-    requestAnimationFrame(() => {
-      viewport.scrollTo({ top: viewport.scrollHeight, behavior });
-    });
-  }, []);
-
-  useLayoutEffect(() => {
-    const anchor = anchorRef.current;
-    if (!anchor || entries.length === anchor.count) return;
-
-    anchorRef.current = null;
-    if (entries.length < anchor.count) return;
-
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-
-    const node = anchor.key ? nodeRefs.current.get(anchor.key) : undefined;
-    if (node && anchor.top !== null) {
-      const top =
-        node.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
-      viewport.scrollTop += top - anchor.top;
-      return;
-    }
-
-    viewport.scrollTop = viewport.scrollHeight - anchor.bottom;
-  }, [entries]);
-
-  useLayoutEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport || !atBottomRef.current || anchorRef.current) return;
-    if (Date.now() < jumpUntilRef.current) return;
-    viewport.scrollTop = viewport.scrollHeight;
+  const {
+    isAtBottom,
+    setContent,
+    scrollToBottom,
+    placeNode,
+    jumpToNode,
+    isJumping,
+    isPinned,
+  } = useChatScroll({
+    onScroll: loadEarlierNearTop,
+    onWheelUp: loadEarlierNearTop,
   });
-
-  useEffect(() => {
-    if (isLoadingEarlier) return;
-    anchorRef.current = null;
-  }, [isLoadingEarlier]);
-
-  const lastEntry = entries[entries.length - 1];
-  const isLastOwnRef = useRef(false);
-  isLastOwnRef.current = Boolean(
-    ownUserId && lastEntry && lastEntry.message.sender === ownUserId,
-  );
+  isJumpingRef.current = isJumping;
 
   const isPlacedRef = useRef(false);
-  const wasPlacedOnceRef = useRef(false);
   const seenEntriesRef = useRef<ChatEntry[]>([]);
+
+  useLayoutEffect(() => {
+    if (isLoadingHistory || historyError || isPlacedRef.current) return;
+    isPlacedRef.current = true;
+
+    const node = unreadKey ? nodeRefs.current.get(unreadKey) : undefined;
+    if (node) placeNode(node, UNREAD_ANCHOR_OFFSET);
+  }, [historyError, isLoadingHistory, placeNode, unreadKey]);
 
   useEffect(() => {
     const previous = seenEntriesRef.current;
     seenEntriesRef.current = entries;
-    if (!isPlacedRef.current) return;
+    if (!isPlacedRef.current || isPinned()) return;
 
     const appended = appendedEntries(previous, entries);
     if (appended.length === 0) return;
 
-    if (atBottomRef.current || isLastOwnRef.current) {
+    if (appended[appended.length - 1].message.sender === ownUserId) {
       scrollToBottom();
       return;
     }
 
     const incoming = appended.filter(
-      (entry) => entry.message.sender !== ownUserId,
+      ({ message }) =>
+        message.sender !== ownUserId && !blockedIds.has(message.sender),
     ).length;
     if (incoming > 0) setMissedCount((count) => count + incoming);
-  }, [entries, ownUserId, scrollToBottom]);
+  }, [blockedIds, entries, isPinned, ownUserId, scrollToBottom]);
 
   useEffect(() => {
-    if (isLoadingHistory) {
-      isPlacedRef.current = false;
-      return;
-    }
-
-    if (isPlacedRef.current) return;
-    isPlacedRef.current = true;
-
-    if (wasPlacedOnceRef.current) {
-      if (atBottomRef.current) scrollToBottom();
-      return;
-    }
-    wasPlacedOnceRef.current = true;
-
-    const viewport = viewportRef.current;
-    const node = unreadKey ? nodeRefs.current.get(unreadKey) : undefined;
-    if (!viewport || !node) {
-      scrollToBottom();
-      return;
-    }
-
-    atBottomRef.current = false;
-    setIsAtBottom(false);
-
-    requestAnimationFrame(() => {
-      const top =
-        node.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
-      viewport.scrollTop += top - UNREAD_ANCHOR_OFFSET;
-    });
-  }, [isLoadingHistory, unreadKey, scrollToBottom]);
+    if (isAtBottom) setMissedCount(0);
+  }, [isAtBottom]);
 
   useEffect(
     () => () => {
-      detachRef.current?.();
-      detachRef.current = null;
       if (highlightTimerRef.current) {
         window.clearTimeout(highlightTimerRef.current);
       }
@@ -602,29 +382,12 @@ function ChatSurfaceComponent({
     [],
   );
 
-  const jumpToMessage = useCallback(
+  const revealMessage = useCallback(
     (messageId: string) => {
       const node = nodeRefs.current.get(messageId);
-      if (!node) {
-        toast.info(
-          t(
-            hasMoreHistory
-              ? "friends.chatQuoteMissing"
-              : "friends.chatQuoteGone",
-          ),
-          {
-            description: hasMoreHistory
-              ? t("friends.chatQuoteMissingHint")
-              : undefined,
-          },
-        );
-        return;
-      }
+      if (!node) return false;
 
-      jumpUntilRef.current = Date.now() + 1200;
-      atBottomRef.current = false;
-      setIsAtBottom(false);
-      node.scrollIntoView({ block: "center", behavior: "smooth" });
+      jumpToNode(node);
       setHighlightedKey(messageId);
 
       if (highlightTimerRef.current) {
@@ -634,35 +397,65 @@ function ChatSurfaceComponent({
         setHighlightedKey(null);
         highlightTimerRef.current = null;
       }, 1600);
+      return true;
     },
-    [hasMoreHistory, t],
+    [jumpToNode],
   );
 
-  const setNodeRef = useCallback(
-    (key: string) => (node: HTMLDivElement | null) => {
-      if (node) nodeRefs.current.set(key, node);
-      else nodeRefs.current.delete(key);
+  const jumpToMessage = useCallback(
+    (messageId: string) => {
+      if (revealMessage(messageId)) return;
+
+      const known = entriesRef.current.find(
+        (entry) => entry.message.id === messageId,
+      );
+      if (known) revealHidden([known.key]);
+      setPendingJump({ id: messageId, pages: JUMP_PAGE_LIMIT, count: -1 });
     },
-    [],
+    [entriesRef, revealHidden, revealMessage],
   );
 
-  const formatDayLabel = useCallback(
-    (time: string | number | Date) => {
-      const label = getDayLabel(time);
-      if (label.kind === "today") return t("friends.chatToday");
-      if (label.kind === "yesterday") return t("friends.chatYesterday");
+  useEffect(() => {
+    if (!pendingJump || isLoadingEarlier || isLoadingHistory) return;
 
-      return label.date.toLocaleDateString(i18n.language, {
-        day: "numeric",
-        month: "long",
-        year:
-          label.date.getFullYear() === new Date().getFullYear()
-            ? undefined
-            : "numeric",
+    if (revealMessage(pendingJump.id)) {
+      setPendingJump(null);
+      return;
+    }
+
+    const isStuck = pendingJump.count === entries.length;
+    const canLoad = hasMoreHistory && pendingJump.pages > 0 && !isStuck;
+    if (canLoad && onLoadEarlierRef.current?.(JUMP_PAGE_SIZE)) {
+      setPendingJump({
+        id: pendingJump.id,
+        pages: pendingJump.pages - 1,
+        count: entries.length,
       });
-    },
-    [i18n.language, t],
-  );
+      return;
+    }
+
+    setPendingJump(null);
+    if (!hasMoreHistory) toast.info(t("friends.chatQuoteGone"));
+    else if (!isStuck) {
+      toast.info(t("friends.chatQuoteMissing"), {
+        description: t("friends.chatQuoteMissingHint"),
+      });
+    }
+  }, [
+    entries,
+    hasMoreHistory,
+    isLoadingEarlier,
+    isLoadingHistory,
+    onLoadEarlierRef,
+    pendingJump,
+    revealMessage,
+    t,
+  ]);
+
+  const registerNode = useCallback((key: string, node: HTMLElement | null) => {
+    if (node) nodeRefs.current.set(key, node);
+    else nodeRefs.current.delete(key);
+  }, []);
 
   const previewOf = useCallback(
     (message: IMessage | NonNullable<IMessage["replyTo"]>) => {
@@ -694,16 +487,62 @@ function ChatSurfaceComponent({
 
   useEffect(() => {
     resizeComposer();
-  }, [messageText, resizeComposer]);
+  }, [composerText, resizeComposer]);
 
   useEffect(() => {
     if (!replyMessage) return;
     textareaRef.current?.focus();
   }, [replyMessage]);
 
+  const editedId = editedMessage?.id;
+  useEffect(() => {
+    if (!editedId) return;
+
+    const timer = window.setTimeout(() => {
+      const node = textareaRef.current;
+      if (!node) return;
+      node.focus();
+      node.setSelectionRange(node.value.length, node.value.length);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [editedId]);
+
+  const mentions = useMentionPicker({
+    text: composerText,
+    candidates: mentionCandidates,
+    limit: MESSAGE_LIMIT,
+    inputRef: textareaRef,
+    onChange: changeComposer,
+  });
+
+  const { isAvailable: canSearch, open: openSearch } = search;
+  useEffect(() => {
+    if (!canSearch) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.code !== "KeyF" || event.shiftKey || event.altKey) return;
+      if (!event.ctrlKey && !event.metaKey) return;
+      if (event.defaultPrevented || hasOpenWindow()) return;
+
+      event.preventDefault();
+      openSearch();
+      searchInputRef.current?.focus();
+      searchInputRef.current?.select();
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [canSearch, openSearch]);
+
+  const wasSearchingRef = useRef(search.isOpen);
+  useEffect(() => {
+    if (wasSearchingRef.current && !search.isOpen) textareaRef.current?.focus();
+    wasSearchingRef.current = search.isOpen;
+  }, [search.isOpen]);
+
   const addPendingImages = useCallback(
     (files: File[]) => {
-      if (!canAttachImage || files.length === 0) return;
+      if (!canAttachImage || isEditing || files.length === 0) return;
       const pick = pickChatImages(files, pendingImagesRef.current.length);
 
       if (pick.notImage > 0) toast.warning(t("friends.chatDropNotImage"));
@@ -731,7 +570,7 @@ function ChatSurfaceComponent({
       setPendingImages((prev) => [...prev, ...added]);
       textareaRef.current?.focus();
     },
-    [canAttachImage, pendingImagesRef, t],
+    [canAttachImage, isEditing, pendingImagesRef, t],
   );
 
   useChatHandoff(handoffKey, addPendingImages);
@@ -754,6 +593,10 @@ function ChatSurfaceComponent({
   );
 
   const submit = useCallback(async () => {
+    if (isEditing) {
+      saveEdit();
+      return;
+    }
     if (sendingQueueRef.current || isSending) return;
 
     const queue = pendingImagesRef.current;
@@ -779,16 +622,42 @@ function ChatSurfaceComponent({
       setUploadingId(null);
     }
   }, [
+    isEditing,
     isSending,
     messageText,
     onSend,
     onSendImageFile,
     onSendRef,
     pendingImagesRef,
+    saveEdit,
   ]);
+
+  const { handleKeyDown: handleMentionKey } = mentions;
+  const canEditLast =
+    canEdit &&
+    !isEditing &&
+    !replyMessage &&
+    !messageText &&
+    pendingImages.length === 0;
 
   const handleComposerKeyDown = useCallback(
     (event: ReactKeyboardEvent<HTMLTextAreaElement>) => {
+      if (handleMentionKey(event)) return;
+
+      if (event.key === "Escape" && isEditing) {
+        event.preventDefault();
+        cancelEdit();
+        return;
+      }
+
+      if (event.key === "ArrowUp" && canEditLast) {
+        const last = lastEditableMessage(entriesRef.current, ownUserId);
+        if (!last) return;
+        event.preventDefault();
+        startEdit(last);
+        return;
+      }
+
       if (event.key === "Escape" && replyMessage) {
         event.preventDefault();
         onCancelReply();
@@ -805,7 +674,26 @@ function ChatSurfaceComponent({
       event.preventDefault();
       void submit();
     },
-    [onCancelReply, replyMessage, submit],
+    [
+      canEditLast,
+      cancelEdit,
+      entriesRef,
+      handleMentionKey,
+      isEditing,
+      onCancelReply,
+      ownUserId,
+      replyMessage,
+      startEdit,
+      submit,
+    ],
+  );
+
+  const replyTo = useCallback(
+    (message: IMessage) => {
+      cancelEdit();
+      onReply(message);
+    },
+    [cancelEdit, onReply],
   );
 
   const handlePaste = useCallback(
@@ -824,7 +712,7 @@ function ChatSurfaceComponent({
     (emoji: string) => {
       const node = textareaRef.current;
       const next = insertAtCursor(
-        messageText,
+        composerText,
         emoji,
         node?.selectionStart ?? null,
         node?.selectionEnd ?? null,
@@ -832,12 +720,12 @@ function ChatSurfaceComponent({
       );
       if (!next) return;
 
-      onMessageChange(next.value);
+      changeComposer(next.value);
       requestAnimationFrame(() => {
         textareaRef.current?.setSelectionRange(next.caret, next.caret);
       });
     },
-    [messageText, onMessageChange],
+    [changeComposer, composerText],
   );
 
   const sendSticker = useCallback(
@@ -846,50 +734,9 @@ function ChatSurfaceComponent({
   );
 
   const { isOver, zone } = useFileDrop({
-    enabled: canAttachImage,
+    enabled: canAttachImage && !isEditing,
     onFiles: addPendingImages,
   });
-
-  const renderText = useCallback((value: string) => {
-    const parts = value.split(LINK_PATTERN).filter((part) => part.length > 0);
-
-    return parts.map((part, index) => {
-      if (!/^https?:\/\//i.test(part)) {
-        return <Fragment key={index}>{part}</Fragment>;
-      }
-
-      return (
-        <button
-          key={`${part}-${index}`}
-          type="button"
-          className="break-all text-primary underline underline-offset-4 hover:text-primary/85"
-          onClick={(event) => {
-            event.stopPropagation();
-            if (isTrustedLink(part)) void api.shell.openExternal(part);
-            else setPendingLink(part);
-          }}
-        >
-          {part}
-        </button>
-      );
-    });
-  }, []);
-
-  const acceptGroupInvite = useCallback(
-    async (code: string) => {
-      if (!onAcceptGroupInvite || joiningInviteRef.current) return;
-
-      joiningInviteRef.current = true;
-      setJoiningInvite(code);
-      try {
-        await onAcceptGroupInvite(code);
-      } finally {
-        joiningInviteRef.current = false;
-        setJoiningInvite(null);
-      }
-    },
-    [onAcceptGroupInvite],
-  );
 
   const markImageBroken = useCallback((url: string) => {
     setBrokenImages((prev) => (prev.has(url) ? prev : new Set(prev).add(url)));
@@ -924,6 +771,8 @@ function ChatSurfaceComponent({
     if (!viewerKey) return [];
 
     return entries.flatMap((entry) => {
+      if (isHidden(entry)) return [];
+
       const message = entry.message;
       const url =
         message.message?._type === "image" ? message.message.value : "";
@@ -946,6 +795,7 @@ function ChatSurfaceComponent({
     brokenImages,
     entries,
     formatMoment,
+    isHidden,
     ownUserId,
     resolveSender,
     t,
@@ -962,33 +812,27 @@ function ChatSurfaceComponent({
     [jumpToMessage],
   );
 
-  const reactionNames = useCallback(
-    (users: string[]) => {
-      const names = users
-        .slice(0, REACTION_NAMES_LIMIT)
-        .map((id) =>
-          id === ownUserId ? t("friends.you") : resolveSender(id).nickname,
-        );
-      const rest = users.length - names.length;
-      return rest > 0
-        ? t("friends.chatReactionMore", {
-            names: names.join(", "),
-            count: rest,
-          })
-        : names.join(", ");
+  const { hideList: hideSearchList } = search;
+  const openFound = useCallback(
+    (messageId: string) => {
+      hideSearchList();
+      jumpToMessage(messageId);
     },
-    [ownUserId, resolveSender, t],
+    [hideSearchList, jumpToMessage],
   );
 
-  const copyMessageText = useCallback((text: string) => {
-    const selected = menuSelectionRef.current.trim();
-    void copyWithFeedback(
-      selected && text.includes(selected) ? selected : text,
-    );
+  const focusFound = useCallback(() => {
+    messageAreaRef.current
+      ?.querySelector<HTMLElement>("[data-search-result]")
+      ?.focus();
   }, []);
 
   const hasDraft = messageText.trim().length > 0 || pendingImages.length > 0;
-  const canSend = hasDraft && !isSending && uploadingId === null;
+  const isBusy = isEditing ? isSavingEdit : isSending || uploadingId !== null;
+  const canSend =
+    !isBusy && (isEditing ? editedText.trim().length > 0 : hasDraft);
+  const sendLabel = isEditing ? t("common.save") : t("friends.send");
+  const activeMention = mentions.options[mentions.activeIndex];
   const replySender = replyMessage
     ? replyMessage.sender === ownUserId
       ? t("friends.you")
@@ -1001,6 +845,13 @@ function ChatSurfaceComponent({
       {...zone}
     >
       {header}
+      {search.isOpen && (
+        <ChatSearchBar
+          search={search}
+          inputRef={searchInputRef}
+          onFocusResults={focusFound}
+        />
+      )}
 
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
         {isOver && (
@@ -1011,771 +862,123 @@ function ChatSurfaceComponent({
           />
         )}
 
-        <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden px-4 py-3">
-          {isLoadingHistory && entries.length === 0 && !isOffline ? (
-            <ChatMessagesSkeleton />
-          ) : isLoadingHistory && entries.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-muted">
-                <CircleAlert className="size-4 text-warning" />
-              </span>
-              <p className="max-w-xs text-xs leading-5 text-muted-foreground">
-                {t("friends.chatOffline")}
-              </p>
-            </div>
-          ) : historyError && entries.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-muted">
-                <CircleAlert className="size-4 text-warning" />
-              </span>
-              <p className="max-w-xs text-xs leading-5 text-muted-foreground">
-                {historyErrorText}
-              </p>
-              {onReloadHistory && (
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  className="h-7 gap-1.5 text-xs"
-                  onClick={onReloadHistory}
-                >
-                  <RotateCw className="size-3.5" />
-                  {t("common.retry")}
-                </Button>
-              )}
-            </div>
-          ) : entries.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-muted">
-                <MessageSquareDashed className="size-4 text-muted-foreground" />
-              </span>
-              <p className="text-sm font-medium">{t("friends.chatEmpty")}</p>
-              {emptyHint && (
-                <p className="max-w-xs text-xs leading-5 text-muted-foreground">
-                  {emptyHint}
-                </p>
-              )}
-            </div>
-          ) : (
-            <ScrollArea
-              className="h-full min-w-0 overflow-hidden"
-              ref={setViewport}
-            >
-              <div className="flex min-w-0 flex-col pr-3 pb-1">
-                <div className="mb-2 flex justify-center">
-                  {isLoadingHistory ? (
-                    <Loader2 className="my-1.5 size-3.5 animate-spin text-muted-foreground" />
-                  ) : historyError ? (
-                    <div className="flex max-w-full items-center gap-1.5 rounded-lg border border-border bg-surface-3 px-2 py-1">
-                      <CircleAlert className="size-3.5 shrink-0 text-warning" />
-                      <Hint
-                        content={historyErrorText}
-                        variant="text"
-                        truncatedOnly
-                      >
-                        <span className="min-w-0 truncate text-xs text-muted-foreground">
-                          {historyErrorText}
-                        </span>
-                      </Hint>
-                      {onReloadHistory && (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          className="h-6 shrink-0 gap-1 px-1.5 text-xs"
-                          onClick={onReloadHistory}
-                        >
-                          <RotateCw className="size-3" />
-                          {t("common.retry")}
-                        </Button>
-                      )}
-                    </div>
-                  ) : hasMoreHistory ? (
-                    <span className="flex h-7 items-center">
-                      {isLoadingEarlier && (
-                        <Loader2 className="size-3.5 animate-spin text-muted-foreground" />
-                      )}
-                    </span>
-                  ) : (
-                    <p className="text-xs text-faint">
-                      {t("friends.chatHistoryStart")}
-                    </p>
-                  )}
-                </div>
-
-                {rows.map((row) => {
-                  if (row.kind === "day") {
-                    return (
-                      <div
-                        key={row.key}
-                        className="mt-5 flex items-center gap-3 first:mt-0"
-                      >
-                        <span className="h-px flex-1 bg-border" />
-                        <span className="text-xs text-muted-foreground tabular-nums">
-                          {formatDayLabel(row.time)}
-                        </span>
-                        <span className="h-px flex-1 bg-border" />
-                      </div>
-                    );
-                  }
-
-                  if (row.kind === "unread") {
-                    return (
-                      <div
-                        key={row.key}
-                        className="mt-4 flex items-center gap-3"
-                      >
-                        <span className="h-px flex-1 bg-info/50" />
-                        <span className="text-xs text-info">
-                          {t("friends.chatUnreadDivider")}
-                        </span>
-                        <span className="h-px flex-1 bg-info/50" />
-                      </div>
-                    );
-                  }
-
-                  const entry = row.entry.entry;
-                  const message = entry.message;
-                  if (!message.message) return null;
-
-                  if (message.message._type === "system") {
-                    const system = parseSystemMessage(message.message.value);
-                    if (!system) return null;
-
-                    return (
-                      <p
-                        key={row.key}
-                        className="my-1.5 text-center text-xs text-muted-foreground"
-                      >
-                        {t(`friends.chatSystem.${system.kind}`, {
-                          nickname: system.nickname,
-                        })}
-                      </p>
-                    );
-                  }
-
-                  const isOwn = Boolean(
-                    ownUserId && message.sender === ownUserId,
-                  );
-                  const sender = resolveSender(message.sender);
-                  const isModpack = message.message._type === "modpack";
-                  const modpackId = isModpack
-                    ? String(message.message.value)
-                    : "";
-                  const modpack = isModpack
-                    ? modpacks.get(modpackId)
-                    : undefined;
-                  const modpackVersion = modpack
-                    ? packIdentityKeys(modpack)
-                        .map((key) => versionsByShareCode.get(key))
-                        .find(Boolean)
-                    : undefined;
-                  const reactions = (message.reactions ?? []).filter(
-                    (reaction) => reaction.emoji && reaction.users?.length > 0,
-                  );
-                  const body = message.message;
-                  const rowKey = message.id || row.key;
-                  const jumbo =
-                    body._type === "text" ? jumboEmojiCount(body.value) : 0;
-                  const sticker =
-                    body._type === "sticker" ? findSticker(body.value) : null;
-                  const imageUrl =
-                    body._type === "image" &&
-                    isTrustedImageUrl(body.value) &&
-                    !brokenImages.has(body.value)
-                      ? body.value
-                      : "";
-
-                  return (
-                    <ContextMenu key={row.key}>
-                      <ContextMenuTrigger asChild>
-                        <div
-                          ref={setNodeRef(rowKey)}
-                          className={cn(
-                            "group/row flex min-w-0 items-start gap-2 rounded-lg transition-colors",
-                            row.grouped ? "mt-0.5" : "mt-3 first:mt-0",
-                            highlightedKey === rowKey && "bg-primary-soft",
-                          )}
-                          onContextMenu={() => {
-                            menuSelectionRef.current =
-                              window.getSelection()?.toString() ?? "";
-                          }}
-                        >
-                          {row.grouped ? (
-                            <span className="w-10 shrink-0 pt-0.5 text-center text-xs text-faint tabular-nums opacity-0 transition-opacity group-hover/row:opacity-100">
-                              {formatClock(new Date(message.time))}
-                            </span>
-                          ) : (
-                            <AccountHead account={sender} size={32} />
-                          )}
-
-                          <div className="flex min-w-0 max-w-[82%] flex-col">
-                            {!row.grouped && (
-                              <p className="mb-0.5 flex min-w-0 items-baseline gap-2 px-1 leading-4">
-                                <Hint
-                                  content={
-                                    isOwn ? t("friends.you") : sender.nickname
-                                  }
-                                  variant="text"
-                                  truncatedOnly
-                                >
-                                  <span className="truncate text-xs font-medium">
-                                    {isOwn ? t("friends.you") : sender.nickname}
-                                  </span>
-                                </Hint>
-                                <span className="shrink-0 text-xs text-faint tabular-nums">
-                                  {formatClock(new Date(message.time))}
-                                </span>
-                              </p>
-                            )}
-
-                            {message.replyTo && (
-                              <button
-                                type="button"
-                                className="mb-1 flex w-fit max-w-full items-baseline gap-1.5 rounded-md border-l-2 border-primary/50 bg-muted/35 px-2 py-1 text-left text-xs text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
-                                onClick={() =>
-                                  jumpToMessage(message.replyTo!.id)
-                                }
-                              >
-                                <Reply className="size-2.5 shrink-0" />
-                                <span className="shrink-0 font-medium text-foreground/70">
-                                  {message.replyTo.sender === ownUserId
-                                    ? t("friends.you")
-                                    : resolveSender(
-                                        message.replyTo.sender ?? "",
-                                      ).nickname}
-                                </span>
-                                {message.replyTo.type === "image" && (
-                                  <ImageIcon className="size-2.5 shrink-0 self-center" />
-                                )}
-                                <Hint
-                                  content={previewOf(message.replyTo)}
-                                  variant="text"
-                                  truncatedOnly
-                                >
-                                  <span className="min-w-0 truncate">
-                                    {previewOf(message.replyTo)}
-                                  </span>
-                                </Hint>
-                              </button>
-                            )}
-
-                            {body._type === "text" &&
-                              (jumbo > 0 ? (
-                                <p
-                                  className={cn(
-                                    "w-fit px-0.5 py-0.5 select-text",
-                                    entry.status === "failed" && "opacity-60",
-                                  )}
-                                  style={{
-                                    ...EMOJI_FONT_STYLE,
-                                    fontSize: jumbo === 1 ? 44 : 34,
-                                  }}
-                                >
-                                  {body.value.trim()}
-                                </p>
-                              ) : (
-                                <div
-                                  className={cn(
-                                    "w-fit max-w-full rounded-lg border px-3 py-2 text-xs leading-5 whitespace-pre-wrap select-text wrap-anywhere",
-                                    isOwn
-                                      ? "border-primary/30 bg-primary-soft-raised"
-                                      : "border-border bg-surface-3",
-                                    entry.status === "failed" &&
-                                      "border-destructive/40 bg-surface-3",
-                                  )}
-                                >
-                                  {renderText(body.value)}
-                                </div>
-                              ))}
-
-                            {body._type === "sticker" &&
-                              (sticker ? (
-                                <StickerView
-                                  sticker={sticker}
-                                  size={128}
-                                  mode="inline"
-                                  playOnAppear
-                                  className={cn(
-                                    entry.status === "failed" && "opacity-60",
-                                  )}
-                                />
-                              ) : (
-                                <div className="w-fit rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs text-muted-foreground">
-                                  {t("friends.chatSticker")}
-                                </div>
-                              ))}
-
-                            {message.message._type === "image" &&
-                              (isTrustedImageUrl(message.message.value) ? (
-                                brokenImages.has(message.message.value) ? (
-                                  <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs">
-                                    <CircleAlert className="size-4 shrink-0 text-warning" />
-                                    <Hint
-                                      content={t(
-                                        "friends.chatAttachmentLoadError",
-                                      )}
-                                      variant="text"
-                                      truncatedOnly
-                                    >
-                                      <p className="min-w-0 truncate text-muted-foreground">
-                                        {t("friends.chatAttachmentLoadError")}
-                                      </p>
-                                    </Hint>
-                                    <Button
-                                      size="sm"
-                                      variant="ghost"
-                                      className="h-6 shrink-0 gap-1 px-1.5 text-xs"
-                                      onClick={() =>
-                                        retryImage(message.message.value)
-                                      }
-                                    >
-                                      <RotateCw className="size-3" />
-                                      {t("common.retry")}
-                                    </Button>
-                                  </div>
-                                ) : (
-                                  <button
-                                    type="button"
-                                    aria-label={t("friends.chatImage")}
-                                    className="w-fit max-w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-surface-3 p-1 transition-colors hover:bg-accent"
-                                    onClick={() => setViewerKey(rowKey)}
-                                  >
-                                    <img
-                                      key={`${message.message.value}-${imageAttempts[message.message.value] ?? 0}`}
-                                      src={message.message.value}
-                                      className="max-h-56 max-w-full rounded-md object-contain"
-                                      alt={t("friends.chatImage")}
-                                      loading="lazy"
-                                      onError={() =>
-                                        markImageBroken(message.message.value)
-                                      }
-                                      onLoad={() => {
-                                        if (atBottomRef.current)
-                                          scrollToBottom();
-                                      }}
-                                    />
-                                  </button>
-                                )
-                              ) : (
-                                <div className="w-fit max-w-full rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs leading-5">
-                                  <p className="mb-1 flex items-center gap-1.5 text-xs text-warning">
-                                    <CircleAlert className="size-3 shrink-0" />
-                                    {t("friends.chatImageBlocked")}
-                                  </p>
-                                  <div className="break-all">
-                                    {renderText(message.message.value)}
-                                  </div>
-                                </div>
-                              ))}
-
-                            {message.message._type === "groupInvite" &&
-                              (() => {
-                                const invite = parseGroupInviteMessage(
-                                  message.message.value,
-                                );
-
-                                return (
-                                  <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-2 py-2 text-xs">
-                                    <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-info/15">
-                                      <Users className="size-4 text-info" />
-                                    </span>
-                                    <div className="min-w-0 flex-1">
-                                      <Hint
-                                        content={
-                                          invite?.name ||
-                                          t("friends.chatGroupInvite")
-                                        }
-                                        variant="text"
-                                        truncatedOnly
-                                      >
-                                        <p className="truncate">
-                                          {invite?.name ||
-                                            t("friends.chatGroupInvite")}
-                                        </p>
-                                      </Hint>
-                                      <Hint
-                                        content={
-                                          invite?.name
-                                            ? t("friends.chatGroupInvite")
-                                            : redact.value(invite?.code ?? "")
-                                        }
-                                        variant="text"
-                                        truncatedOnly
-                                      >
-                                        <p className="truncate text-xs text-muted-foreground">
-                                          {invite?.name
-                                            ? t("friends.chatGroupInvite")
-                                            : redact.value(invite?.code ?? "")}
-                                        </p>
-                                      </Hint>
-                                    </div>
-                                    {invite && onAcceptGroupInvite && (
-                                      <Hint
-                                        content={
-                                          joiningInvite !== null
-                                            ? undefined
-                                            : t("friends.chatGroupInviteJoin")
-                                        }
-                                      >
-                                        <Button
-                                          size="icon-sm"
-                                          variant="outline"
-                                          className="shrink-0"
-                                          disabled={joiningInvite !== null}
-                                          aria-label={t(
-                                            "friends.chatGroupInviteJoin",
-                                          )}
-                                          onClick={() =>
-                                            void acceptGroupInvite(invite.code)
-                                          }
-                                        >
-                                          {joiningInvite === invite.code ? (
-                                            <Loader2 className="size-4 animate-spin" />
-                                          ) : (
-                                            <UserPlus size={18} />
-                                          )}
-                                        </Button>
-                                      </Hint>
-                                    )}
-                                  </div>
-                                );
-                              })()}
-
-                            {isModpack &&
-                              (modpack ? (
-                                <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-2 py-2 text-xs">
-                                  {modpack.conf.image && (
-                                    <img
-                                      src={modpack.conf.image}
-                                      className="size-8 shrink-0 rounded-md object-cover"
-                                      alt={modpack.conf.name}
-                                      loading="lazy"
-                                    />
-                                  )}
-                                  <Hint
-                                    content={modpack.conf.name}
-                                    variant="text"
-                                    truncatedOnly
-                                  >
-                                    <p className="min-w-0 flex-1 truncate">
-                                      {modpack.conf.name}
-                                    </p>
-                                  </Hint>
-                                  <Hint
-                                    content={
-                                      modpackVersion
-                                        ? t("friends.joinFlow.playAction")
-                                        : t("common.install")
-                                    }
-                                  >
-                                    <Button
-                                      size="icon-sm"
-                                      variant="outline"
-                                      className="shrink-0"
-                                      aria-label={
-                                        modpackVersion
-                                          ? t("friends.joinFlow.playAction")
-                                          : t("common.install")
-                                      }
-                                      onClick={() =>
-                                        onPlayModpack(modpack, modpackVersion)
-                                      }
-                                    >
-                                      <Play size={18} />
-                                    </Button>
-                                  </Hint>
-                                </div>
-                              ) : goneModpacks?.has(modpackId) ? (
-                                <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs">
-                                  <CircleAlert className="size-4 shrink-0 text-faint" />
-                                  <Hint
-                                    content={t("friends.chatModpackGone")}
-                                    variant="text"
-                                    truncatedOnly
-                                  >
-                                    <p className="min-w-0 truncate text-muted-foreground">
-                                      {t("friends.chatModpackGone")}
-                                    </p>
-                                  </Hint>
-                                </div>
-                              ) : failedModpacks.has(modpackId) ? (
-                                <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-surface-3 px-3 py-2 text-xs">
-                                  <CircleAlert className="size-4 shrink-0 text-warning" />
-                                  <Hint
-                                    content={t(
-                                      "friends.chatAttachmentLoadError",
-                                    )}
-                                    variant="text"
-                                    truncatedOnly
-                                  >
-                                    <p className="min-w-0 truncate text-muted-foreground">
-                                      {t("friends.chatAttachmentLoadError")}
-                                    </p>
-                                  </Hint>
-                                  {onRetryModpack && (
-                                    <Button
-                                      size="sm"
-                                      variant="ghost"
-                                      className="h-6 shrink-0 gap-1 px-1.5 text-xs"
-                                      onClick={() => onRetryModpack(modpackId)}
-                                    >
-                                      <RotateCw className="size-3" />
-                                      {t("common.retry")}
-                                    </Button>
-                                  )}
-                                </div>
-                              ) : (
-                                <div className="flex w-fit max-w-full items-center gap-2 rounded-lg border border-border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
-                                  <Loader2 className="size-4 animate-spin" />
-                                  <p>{t("friends.chatAttachmentLoading")}</p>
-                                </div>
-                              ))}
-
-                            {reactions.length > 0 && (
-                              <div className="mt-1 flex max-w-full flex-wrap gap-1">
-                                {reactions.map((reaction) => {
-                                  const isSelected = Boolean(
-                                    ownUserId &&
-                                      reaction.users.includes(ownUserId),
-                                  );
-
-                                  return (
-                                    <Hint
-                                      key={reaction.emoji}
-                                      content={reactionNames(reaction.users)}
-                                    >
-                                      <button
-                                        type="button"
-                                        disabled={!message.id}
-                                        className={cn(
-                                          "flex h-6 items-center gap-1 rounded-md border px-1.5 text-xs leading-none transition-colors",
-                                          isSelected
-                                            ? "border-primary/50 bg-primary-soft text-foreground"
-                                            : "border-border bg-muted/30 text-muted-foreground hover:bg-muted/60 hover:text-foreground",
-                                        )}
-                                        aria-label={`${t("friends.chatReaction")} ${reaction.emoji}`}
-                                        onClick={() =>
-                                          onToggleReaction(
-                                            message,
-                                            reaction.emoji,
-                                          )
-                                        }
-                                      >
-                                        <span
-                                          className="flex size-3.5 items-center justify-center"
-                                          style={EMOJI_FONT_STYLE}
-                                        >
-                                          {reaction.emoji}
-                                        </span>
-                                        <span className="tabular-nums">
-                                          {reaction.users.length}
-                                        </span>
-                                      </button>
-                                    </Hint>
-                                  );
-                                })}
-                              </div>
-                            )}
-
-                            {entry.status === "sent" &&
-                              readReceiptKey === entry.key && (
-                                <p className="mt-1 flex items-center gap-1 text-xs text-faint">
-                                  <CheckCheck className="size-3" />
-                                  {t("friends.chatRead")}
-                                </p>
-                              )}
-
-                            {entry.status !== "sent" && (
-                              <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-                                {entry.status === "pending" ? (
-                                  <>
-                                    <Clock3 className="size-3" />
-                                    {t("friends.chatSending")}
-                                  </>
-                                ) : (
-                                  <>
-                                    <CircleAlert className="size-3 text-destructive" />
-                                    <span className="text-destructive">
-                                      {t("friends.chatFailed")}
-                                    </span>
-                                    {onRetry && entry.localId && !isOffline && (
-                                      <button
-                                        type="button"
-                                        className="underline underline-offset-2 hover:text-foreground"
-                                        onClick={() => onRetry(entry.localId!)}
-                                      >
-                                        {t("friends.chatRetry")}
-                                      </button>
-                                    )}
-                                    {onDiscard && entry.localId && (
-                                      <button
-                                        type="button"
-                                        className="underline underline-offset-2 hover:text-foreground"
-                                        onClick={() =>
-                                          onDiscard(entry.localId!)
-                                        }
-                                      >
-                                        {t("friends.chatDiscard")}
-                                      </button>
-                                    )}
-                                  </>
-                                )}
-                              </div>
-                            )}
-                          </div>
-
-                          {message.id && (
-                            <div className="flex shrink-0 items-center gap-0.5 self-start rounded-lg p-0.5 opacity-0 surface-glass transition-opacity group-focus-within/row:opacity-100 group-hover/row:opacity-100 has-[[data-state=open]]:opacity-100">
-                              <Hint content={t("friends.chatReply")}>
-                                <Button
-                                  size="icon-xs"
-                                  variant="ghost"
-                                  className="size-5 rounded-md text-muted-foreground hover:text-foreground"
-                                  aria-label={t("friends.chatReply")}
-                                  onClick={() => onReply(message)}
-                                >
-                                  <Reply className="size-3" />
-                                </Button>
-                              </Hint>
-
-                              <ReactionPicker
-                                label={t("friends.chatReaction")}
-                                onPick={(emoji) =>
-                                  onToggleReaction(message, emoji)
-                                }
-                              />
-
-                              {isOwn && (
-                                <Hint content={t("friends.chatDeleteMessage")}>
-                                  <Button
-                                    size="icon-xs"
-                                    variant="ghost"
-                                    className="size-5 rounded-md text-muted-foreground hover:text-destructive"
-                                    aria-label={t("friends.chatDeleteMessage")}
-                                    onClick={() => setPendingDelete(message)}
-                                  >
-                                    <Trash2 className="size-3" />
-                                  </Button>
-                                </Hint>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      </ContextMenuTrigger>
-
-                      <ContextMenuContent className="min-w-64">
-                        {message.id && (
-                          <>
-                            <div className="flex items-center justify-between gap-0.5 px-1 py-1">
-                              {QUICK_REACTIONS.map((emoji) => {
-                                const isSelected = Boolean(
-                                  ownUserId &&
-                                    reactions.some(
-                                      (reaction) =>
-                                        reaction.emoji === emoji &&
-                                        reaction.users.includes(ownUserId),
-                                    ),
-                                );
-
-                                return (
-                                  <ContextMenuItem
-                                    key={emoji}
-                                    aria-label={`${t("friends.chatReaction")} ${emoji}`}
-                                    className={cn(
-                                      "size-8 justify-center p-0 text-lg",
-                                      isSelected && "bg-primary-soft",
-                                    )}
-                                    style={EMOJI_FONT_STYLE}
-                                    onSelect={() =>
-                                      onToggleReaction(message, emoji)
-                                    }
-                                  >
-                                    {emoji}
-                                  </ContextMenuItem>
-                                );
-                              })}
-                            </div>
-                            <ContextMenuSeparator />
-                            <ContextMenuItem onSelect={() => onReply(message)}>
-                              <Reply />
-                              {t("friends.chatReply")}
-                            </ContextMenuItem>
-                          </>
-                        )}
-
-                        {body._type === "text" && (
-                          <ContextMenuItem
-                            onSelect={() => copyMessageText(body.value)}
-                          >
-                            <Copy />
-                            {t("friends.chatCopyText")}
-                          </ContextMenuItem>
-                        )}
-
-                        {imageUrl && (
-                          <>
-                            <ContextMenuItem
-                              onSelect={() => setViewerKey(rowKey)}
-                            >
-                              <Expand />
-                              {t("friends.chatOpenImage")}
-                            </ContextMenuItem>
-                            <ContextMenuItem
-                              onSelect={() => void copyRemoteImage(imageUrl)}
-                            >
-                              <Copy />
-                              {t("mediaViewer.copy")}
-                            </ContextMenuItem>
-                            <ContextMenuItem
-                              onSelect={() =>
-                                void saveRemoteImage(
-                                  imageUrl,
-                                  chatImageFileName(
-                                    imageUrl,
-                                    t("friends.chatImage"),
-                                  ),
-                                )
-                              }
-                            >
-                              <Download />
-                              {t("mediaViewer.save")}
-                            </ContextMenuItem>
-                          </>
-                        )}
-
-                        {isOwn && message.id && (
-                          <>
-                            <ContextMenuSeparator />
-                            <ContextMenuItem
-                              variant="destructive"
-                              onSelect={() => setPendingDelete(message)}
-                            >
-                              <Trash2 />
-                              {t("friends.chatDeleteMessage")}
-                            </ContextMenuItem>
-                          </>
-                        )}
-
-                        {!message.id && body._type !== "text" && !imageUrl && (
-                          <ContextMenuItem disabled>
-                            {entry.status === "failed" ? (
-                              <CircleAlert />
-                            ) : (
-                              <Clock3 />
-                            )}
-                            {entry.status === "failed"
-                              ? t("friends.chatFailed")
-                              : t("friends.chatSending")}
-                          </ContextMenuItem>
-                        )}
-                      </ContextMenuContent>
-                    </ContextMenu>
-                  );
-                })}
-              </div>
-            </ScrollArea>
+        <div
+          ref={messageAreaRef}
+          className="relative min-h-0 min-w-0 flex-1 overflow-hidden px-4 py-3"
+        >
+          {search.isListOpen && (
+            <ChatSearchResults
+              search={search}
+              ownUserId={ownUserId}
+              resolveSender={resolveSender}
+              formatMoment={formatMoment}
+              onOpen={openFound}
+            />
           )}
 
-          {!isAtBottom && entries.length > 0 && (
+          <div
+            inert={search.isListOpen}
+            className={cn("h-full min-w-0", search.isListOpen && "invisible")}
+          >
+            {isLoadingHistory && entries.length === 0 && !isOffline ? (
+              <ChatMessagesSkeleton />
+            ) : isLoadingHistory && entries.length === 0 ? (
+              <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
+                <span className="flex size-9 items-center justify-center rounded-lg bg-muted">
+                  <CircleAlert className="size-4 text-warning" />
+                </span>
+                <p className="max-w-xs text-xs leading-5 text-muted-foreground">
+                  {t("friends.chatOffline")}
+                </p>
+              </div>
+            ) : historyError && entries.length === 0 ? (
+              <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
+                <span className="flex size-9 items-center justify-center rounded-lg bg-muted">
+                  <CircleAlert className="size-4 text-warning" />
+                </span>
+                <p className="max-w-xs text-xs leading-5 text-muted-foreground">
+                  {historyErrorText}
+                </p>
+                {onReloadHistory && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="h-7 gap-1.5 text-xs"
+                    onClick={onReloadHistory}
+                  >
+                    <RotateCw className="size-3.5" />
+                    {t("common.retry")}
+                  </Button>
+                )}
+              </div>
+            ) : entries.length === 0 ? (
+              <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
+                <span className="flex size-9 items-center justify-center rounded-lg bg-muted">
+                  <MessageSquareDashed className="size-4 text-muted-foreground" />
+                </span>
+                <p className="text-sm font-medium">{t("friends.chatEmpty")}</p>
+                {emptyHint && (
+                  <p className="max-w-xs text-xs leading-5 text-muted-foreground">
+                    {emptyHint}
+                  </p>
+                )}
+              </div>
+            ) : (
+              <ScrollArea className="h-full min-w-0 overflow-hidden">
+                <ChatMessageList
+                  rows={rows}
+                  contentRef={setContent}
+                  registerNode={registerNode}
+                  ownUserId={ownUserId}
+                  resolveSender={resolveSender}
+                  previewOf={previewOf}
+                  isLoadingHistory={isLoadingHistory}
+                  isLoadingEarlier={isLoadingEarlier}
+                  hasMoreHistory={hasMoreHistory}
+                  historyErrorText={historyErrorText}
+                  isOffline={isOffline}
+                  readReceiptKey={readReceiptKey}
+                  highlightedKey={highlightedKey}
+                  brokenImages={brokenImages}
+                  imageAttempts={imageAttempts}
+                  modpacks={modpacks}
+                  failedModpacks={failedModpacks}
+                  goneModpacks={goneModpacks}
+                  versionsByShareCode={versionsByShareCode}
+                  canDeleteAny={canDeleteAny}
+                  canEdit={canEdit}
+                  hiddenSenders={blockedIds}
+                  onRevealHidden={revealHidden}
+                  onEdit={startEdit}
+                  onReloadHistory={onReloadHistory}
+                  onJumpToMessage={jumpToMessage}
+                  onOpenImage={setViewerKey}
+                  onOpenLink={setPendingLink}
+                  onImageBroken={markImageBroken}
+                  onRetryImage={retryImage}
+                  onReply={replyTo}
+                  onRequestDelete={setPendingDelete}
+                  onToggleReaction={onToggleReaction}
+                  onAcceptGroupInvite={onAcceptGroupInvite}
+                  onPlayModpack={onPlayModpack}
+                  onRetryModpack={onRetryModpack}
+                  onRetry={onRetry}
+                  onDiscard={onDiscard}
+                />
+              </ScrollArea>
+            )}
+          </div>
+
+          {pendingJump && (
+            <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-center">
+              <span className="surface-glass flex h-7 items-center gap-1.5 rounded-full px-3 text-xs">
+                <Loader2 className="size-3.5 animate-spin" />
+                {t("friends.chatQuoteSearching")}
+              </span>
+            </div>
+          )}
+
+          {!isAtBottom && !search.isListOpen && entries.length > 0 && (
             <div className="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center">
               <Button
                 size="sm"
@@ -1825,7 +1028,36 @@ function ChatSurfaceComponent({
             </p>
           )}
 
-          {replyMessage && (
+          {editedMessage && (
+            <div className="flex items-center gap-2 rounded-lg border border-border bg-surface-1 px-3 py-1.5 text-xs">
+              <PencilLine className="size-3.5 shrink-0 text-muted-foreground" />
+              <Hint
+                content={editedMessage.message.value}
+                variant="text"
+                truncatedOnly
+              >
+                <p className="min-w-0 flex-1 truncate text-muted-foreground">
+                  <span className="font-medium text-foreground/80">
+                    {t("friends.chatEditing")}:
+                  </span>{" "}
+                  {editedMessage.message.value}
+                </p>
+              </Hint>
+              <Hint content={t("common.cancel")}>
+                <Button
+                  size="icon-xs"
+                  variant="ghost"
+                  className="size-6"
+                  aria-label={t("common.cancel")}
+                  onClick={cancelEdit}
+                >
+                  <X className="size-3" />
+                </Button>
+              </Hint>
+            </div>
+          )}
+
+          {replyMessage && !isEditing && (
             <div className="flex items-center gap-2 rounded-lg border border-border bg-surface-1 px-3 py-1.5 text-xs">
               <Reply className="size-3.5 shrink-0 text-muted-foreground" />
               <Hint
@@ -1854,7 +1086,7 @@ function ChatSurfaceComponent({
             </div>
           )}
 
-          {pendingImages.length > 0 && (
+          {pendingImages.length > 0 && !isEditing && (
             <AttachmentTray
               items={pendingImages}
               uploadingId={uploadingId}
@@ -1883,6 +1115,7 @@ function ChatSurfaceComponent({
                     variant="secondary"
                     size="icon"
                     className="size-9 shrink-0"
+                    disabled={isEditing}
                     aria-label={t("friends.chatAttach")}
                   >
                     <Paperclip size={18} />
@@ -1955,53 +1188,76 @@ function ChatSurfaceComponent({
             </DropdownMenu>
 
             <div className="relative flex min-w-0 flex-1">
+              {mentions.options.length > 0 && (
+                <ChatMentionList
+                  options={mentions.options}
+                  activeIndex={mentions.activeIndex}
+                  resolveSender={resolveSender}
+                  onActivate={mentions.setActive}
+                  onPick={mentions.pick}
+                />
+              )}
               <textarea
                 ref={textareaRef}
                 rows={1}
-                value={messageText}
+                value={composerText}
+                readOnly={isSavingEdit}
                 maxLength={MESSAGE_LIMIT}
+                aria-controls={activeMention ? MENTION_LIST_ID : undefined}
+                aria-activedescendant={
+                  activeMention ? mentionOptionId(activeMention.id) : undefined
+                }
                 placeholder={t("friends.chatPlaceholder")}
                 aria-label={t("friends.chatPlaceholder")}
                 className={cn(
                   "max-h-28 min-h-9 min-w-0 flex-1 resize-none rounded-lg border border-input bg-background px-3 py-2 text-xs leading-5 outline-none [scrollbar-width:none] placeholder:text-faint focus-visible:border-ring [&::-webkit-scrollbar]:hidden",
-                  messageText.length >= COUNTER_FROM && "pb-5",
+                  composerText.length >= COUNTER_FROM && "pb-5",
                 )}
-                onChange={(event) => onMessageChange(event.target.value)}
+                onChange={(event) => {
+                  changeComposer(event.target.value);
+                  mentions.trackCaret();
+                }}
+                onSelect={mentions.trackCaret}
+                onBlur={mentions.dismiss}
                 onKeyDown={handleComposerKeyDown}
                 onPaste={handlePaste}
               />
-              {messageText.length >= COUNTER_FROM && (
+              {composerText.length >= COUNTER_FROM && (
                 <span
                   className={cn(
                     "pointer-events-none absolute right-2 bottom-0.5 text-xs tabular-nums",
-                    messageText.length >= MESSAGE_LIMIT
+                    composerText.length >= MESSAGE_LIMIT
                       ? "text-warning"
                       : "text-faint",
                   )}
                 >
-                  {messageText.length}/{MESSAGE_LIMIT}
+                  {composerText.length}/{MESSAGE_LIMIT}
                 </span>
               )}
             </div>
 
             <ExpressionPicker
-              canSendSticker={Boolean(onSendSticker) && !isOffline}
+              canSendSticker={
+                Boolean(onSendSticker) && !isOffline && !isEditing
+              }
               onEmoji={insertEmoji}
               onSticker={sendSticker}
               onClosed={() => textareaRef.current?.focus()}
             />
 
-            <Hint content={canSend ? t("friends.send") : undefined}>
+            <Hint content={canSend ? sendLabel : undefined}>
               <Button
                 size="icon"
                 variant="secondary"
                 className="size-9 shrink-0"
                 disabled={!canSend}
-                aria-label={t("friends.send")}
+                aria-label={sendLabel}
                 onClick={() => void submit()}
               >
-                {isSending || uploadingId !== null ? (
+                {isBusy ? (
                   <Loader2 className="size-4 animate-spin" />
+                ) : isEditing ? (
+                  <Check size={18} />
                 ) : (
                   <SendHorizontal size={18} />
                 )}

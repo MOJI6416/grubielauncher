@@ -54,8 +54,11 @@ export interface IVoiceParticipantState {
   isMuted: boolean;
   volume: number;
   isLocallyMuted: boolean;
+  isBlocked?: boolean;
   quality: VoiceQuality;
 }
+
+export type VoiceHotkey = "mute" | "deafen";
 
 export interface IVoiceSessionState {
   state: VoiceConnectionState;

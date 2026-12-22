@@ -5,6 +5,7 @@ import {
   applyHistoryPage,
   dropEchoedDrafts,
   historyFailure,
+  keepsOlderPages,
   knownMessageIds,
   oldestSeq,
 } from "./chatPaging";
@@ -24,6 +25,56 @@ const page = (seqs: number[], patch: Record<string, unknown> = {}) => ({
   hasMore: true,
   cursor: seqs[0] ?? null,
   ...patch,
+});
+
+describe("a reconnect while reading history", () => {
+  const loaded = toChatEntries([1, 2, 3, 4, 5, 6].map((seq) => message(seq)));
+  const keys = (entries: { key: string }[]) => entries.map((entry) => entry.key);
+
+  it("keeps the older pages the player already loaded", () => {
+    const merged = applyHistoryPage(loaded, page([5, 6, 7]), {
+      requestedOlder: false,
+      cursor: 1,
+      keepOlder: true,
+    });
+
+    expect(keysOf(merged.entries)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(merged.cursor).toBe(1);
+  });
+
+  it("starts over when messages are missing in between", () => {
+    expect(keepsOlderPages(loaded, page([9, 10]))).toBe(false);
+
+    const merged = applyHistoryPage(loaded, page([9, 10]), {
+      requestedOlder: false,
+      cursor: 1,
+      keepOlder: true,
+    });
+    expect(keysOf(merged.entries)).toEqual([9, 10]);
+    expect(merged.cursor).toBe(9);
+  });
+
+  it("drops a known message that was deleted meanwhile", () => {
+    const merged = applyHistoryPage(loaded, page([4, 5]), {
+      requestedOlder: false,
+      cursor: null,
+      known: knownMessageIds(loaded),
+    });
+    expect(keys(merged.entries)).toEqual(["m4", "m5"]);
+  });
+
+  it("keeps a message that arrived while the page was on its way", () => {
+    const merged = applyHistoryPage(loaded, page([4, 5]), {
+      requestedOlder: false,
+      cursor: null,
+      known: new Set(["m4", "m5"]),
+    });
+    expect(keys(merged.entries)).toEqual(["m4", "m5", "m6"]);
+  });
+
+  function keysOf(entries: { message: IMessage }[]) {
+    return entries.map((entry) => entry.message.seq);
+  }
 });
 
 describe("oldestSeq", () => {

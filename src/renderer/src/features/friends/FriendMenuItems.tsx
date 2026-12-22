@@ -1,9 +1,15 @@
+import { useAtomValue } from "jotai";
 import type { TFunction } from "i18next";
 import {
+  Ban,
+  BellOff,
+  BellRing,
   CalendarClock,
   Copy,
   Headphones,
   PhoneCall,
+  Pin,
+  PinOff,
   Send,
   User,
   UserMinus,
@@ -19,6 +25,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { formatDate } from "@renderer/utilities/date";
+import { askToBlock, canBlockAtom } from "./blockedUsers";
 import type { FriendEntry } from "./friendsList";
 import { isDmRoomWith } from "./voiceRoom";
 
@@ -28,6 +35,9 @@ export interface FriendMenuActions {
   onInviteToVoice?: (friendId: string) => void;
   onViewProfile: (friendId: string) => void;
   onToggleMute: (friendId: string) => void;
+  onTogglePin: (friendId: string) => void;
+  onToggleWatch: (friendId: string) => void;
+  isWatched: (friendId: string) => boolean;
   onCopyNickname: (friendId: string) => void;
   onRemove: (friendId: string) => void;
 }
@@ -52,8 +62,10 @@ export function FriendMenuItems({
   const Item = menu === "context" ? ContextMenuItem : DropdownMenuItem;
   const Separator =
     menu === "context" ? ContextMenuSeparator : DropdownMenuSeparator;
-  const { friend, presence, isMuted } = entry;
+  const { friend, presence, isMuted, isPinned } = entry;
   const id = friend.user._id;
+  const canBlock = useAtomValue(canBlockAtom);
+  const isWatched = actions.isWatched(id);
   const isCallDisabled = isCallBusy || isDmRoomWith(voiceRoomId, ownUserId, id);
   const lastSeen = presence.lastActiveAt
     ? formatDate(new Date(presence.lastActiveAt))
@@ -106,6 +118,18 @@ export function FriendMenuItems({
         {t("friends.copyNickname")}
       </Item>
 
+      <Item onSelect={() => actions.onTogglePin(id)}>
+        {isPinned ? <PinOff /> : <Pin />}
+        {isPinned ? t("friends.unpin") : t("friends.pin")}
+      </Item>
+
+      {(!friend.isOnline || isWatched) && (
+        <Item onSelect={() => actions.onToggleWatch(id)}>
+          {isWatched ? <BellOff /> : <BellRing />}
+          {isWatched ? t("friends.watchOff") : t("friends.watchOn")}
+        </Item>
+      )}
+
       <Item onSelect={() => actions.onToggleMute(id)}>
         {isMuted ? <Volume /> : <VolumeX />}
         {isMuted
@@ -119,6 +143,16 @@ export function FriendMenuItems({
         <UserMinus />
         {t("friends.deleteAction")}
       </Item>
+
+      {canBlock && (
+        <Item
+          variant="destructive"
+          onSelect={() => askToBlock({ id, nickname: friend.user.nickname })}
+        >
+          <Ban />
+          {t("friends.block.action")}
+        </Item>
+      )}
     </>
   );
 }

@@ -62,9 +62,11 @@ export function ChatSkeleton({
             <Skeleton className="h-8 w-24 rounded-lg" />
             <IconSlot className="size-8" />
             <IconSlot className="size-8" />
+            <IconSlot className="size-8" />
           </div>
         ) : (
           <div className="flex shrink-0 items-center gap-1">
+            <IconSlot className="size-8" />
             <IconSlot className="size-8" />
             <IconSlot className="size-8" />
             <IconSlot className="size-8" />

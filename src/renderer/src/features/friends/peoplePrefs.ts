@@ -9,7 +9,7 @@ const STORAGE_KEY = "people.prefs";
 const DEFAULT_PREFS: PeoplePrefs = { filter: "all", sort: "activity" };
 
 const FILTERS: FriendFilter[] = ["all", "online", "unread"];
-const SORTS: FriendSort[] = ["activity", "name"];
+const SORTS: FriendSort[] = ["activity", "messages", "name"];
 
 export function normalizePeoplePrefs(raw: unknown): PeoplePrefs {
   if (!raw || typeof raw !== "object") return DEFAULT_PREFS;

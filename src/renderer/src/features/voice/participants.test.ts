@@ -7,6 +7,7 @@ import {
   participantInitials,
   pingableMembers,
   sortVoiceParticipants,
+  rosterLayout,
   splitOverflow,
   splitParticipantVolume,
   volumePercent,
@@ -81,6 +82,29 @@ describe("splitOverflow", () => {
       hidden: 2,
     });
     expect(splitOverflow([1, 2], 0)).toEqual({ visible: [], hidden: 2 });
+  });
+});
+
+describe("rosterLayout", () => {
+  it("shows full chips while they fit in one row", () => {
+    expect(rosterLayout(2, 290)).toEqual({ mode: "full", limit: 2 });
+    expect(rosterLayout(4, 500)).toEqual({ mode: "full", limit: 4 });
+  });
+
+  it("puts names in two rows before it gives them up", () => {
+    expect(rosterLayout(3, 290)).toEqual({ mode: "name", limit: 3 });
+    expect(rosterLayout(4, 290)).toEqual({ mode: "name", limit: 4 });
+  });
+
+  it("keeps only the heads of a bigger room", () => {
+    expect(rosterLayout(5, 290)).toEqual({ mode: "face", limit: 5 });
+    expect(rosterLayout(8, 290)).toEqual({ mode: "face", limit: 8 });
+    expect(rosterLayout(12, 290)).toEqual({ mode: "face", limit: 6 });
+  });
+
+  it("survives a width that is not measured yet", () => {
+    expect(rosterLayout(1, 0)).toEqual({ mode: "full", limit: 1 });
+    expect(rosterLayout(9, 0)).toEqual({ mode: "face", limit: 1 });
   });
 });
 

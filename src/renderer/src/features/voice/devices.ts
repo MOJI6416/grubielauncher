@@ -58,3 +58,25 @@ export function resolveDeviceSelection(
 
   return { deviceId: options[0].deviceId, isMissing: true };
 }
+
+export function isSystemDevice(deviceId: string): boolean {
+  return deviceId === "" || deviceId === "default";
+}
+
+export function outputSinkId(deviceId: string): string {
+  return isSystemDevice(deviceId) ? "" : deviceId;
+}
+
+export type DeviceChangeAction = "none" | "fallback" | "restore";
+
+export function deviceChangeAction(input: {
+  savedId: string;
+  availableIds: string[];
+  isFallback: boolean;
+}): DeviceChangeAction {
+  if (isSystemDevice(input.savedId)) return "none";
+
+  const isPresent = input.availableIds.includes(input.savedId);
+  if (isPresent) return input.isFallback ? "restore" : "none";
+  return input.isFallback ? "none" : "fallback";
+}

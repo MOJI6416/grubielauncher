@@ -1,6 +1,7 @@
 import { BrowserWindow, systemPreferences } from "electron";
 import { uIOhook, UiohookKey } from "uiohook-napi";
 import { VoicePttCapture } from "@/types/Settings";
+import type { VoiceHotkey } from "@/types/Voice";
 
 type PttInput = {
   type: "key" | "mouse";
@@ -21,6 +22,11 @@ let activeBind: PttInput | null = null;
 let acceptBind: PttInput | null = null;
 let isAcceptPressed = false;
 let isPressed = false;
+let hotkeys: Record<VoiceHotkey, PttInput | null> = {
+  mute: null,
+  deafen: null,
+};
+const pressedHotkeys = new Set<VoiceHotkey>();
 let captureResolve: ((result: VoicePttCapture) => void) | null = null;
 let captureTimeout: NodeJS.Timeout | null = null;
 
@@ -45,9 +51,16 @@ function matchesAccept(input: PttInput): boolean {
   );
 }
 
-function broadcast(channel: string) {
+function hotkeysFor(input: PttInput): VoiceHotkey[] {
+  return (["mute", "deafen"] as const).filter((action) => {
+    const bind = hotkeys[action];
+    return bind?.type === input.type && bind.code === input.code;
+  });
+}
+
+function broadcast(channel: string, ...args: unknown[]) {
   for (const window of BrowserWindow.getAllWindows()) {
-    if (!window.isDestroyed()) window.webContents.send(channel);
+    if (!window.isDestroyed()) window.webContents.send(channel, ...args);
   }
 }
 
@@ -88,6 +101,12 @@ function handleDown(input: PttInput) {
     broadcast("overlay:accept");
   }
 
+  for (const action of hotkeysFor(input)) {
+    if (pressedHotkeys.has(action)) continue;
+    pressedHotkeys.add(action);
+    broadcast("voice:hotkey", action);
+  }
+
   if (matchesBind(input) && !isPressed) {
     isPressed = true;
     broadcast("voice:pttDown");
@@ -96,6 +115,7 @@ function handleDown(input: PttInput) {
 
 function handleUp(input: PttInput) {
   if (matchesAccept(input)) isAcceptPressed = false;
+  for (const action of hotkeysFor(input)) pressedHotkeys.delete(action);
 
   if (matchesBind(input) && isPressed) {
     isPressed = false;
@@ -158,6 +178,7 @@ function ensureHook(): boolean {
 
 function maybeStopHook() {
   if (activeBind || acceptBind || captureResolve || !hookStarted) return;
+  if (hotkeys.mute || hotkeys.deafen) return;
 
   try {
     uIOhook.stop();
@@ -192,6 +213,14 @@ export function setPttBind(bind: PttInput | null): boolean {
   return ensureHook();
 }
 
+function lacksInputAccess(): boolean {
+  return (
+    process.platform === "darwin" &&
+    !hookStarted &&
+    !systemPreferences.isTrustedAccessibilityClient(false)
+  );
+}
+
 export function setOverlayAcceptBind(bind: PttInput | null): boolean {
   isAcceptPressed = false;
   acceptBind = bind ? { type: bind.type, code: bind.code } : null;
@@ -201,16 +230,28 @@ export function setOverlayAcceptBind(bind: PttInput | null): boolean {
     return true;
   }
 
-  if (
-    process.platform === "darwin" &&
-    !hookStarted &&
-    !systemPreferences.isTrustedAccessibilityClient(false)
-  ) {
+  if (lacksInputAccess()) {
     acceptBind = null;
     return false;
   }
 
   return ensureHook();
+}
+
+export function setVoiceHotkeys(
+  binds: Record<VoiceHotkey, PttInput | null>,
+): boolean {
+  pressedHotkeys.clear();
+  hotkeys = { mute: binds.mute, deafen: binds.deafen };
+
+  if (!hotkeys.mute && !hotkeys.deafen) {
+    maybeStopHook();
+    return true;
+  }
+
+  if (!lacksInputAccess() && ensureHook()) return true;
+  hotkeys = { mute: null, deafen: null };
+  return false;
 }
 
 export function capturePttBind(): Promise<VoicePttCapture> {
@@ -238,6 +279,8 @@ export function disposePushToTalk() {
   acceptBind = null;
   isPressed = false;
   isAcceptPressed = false;
+  hotkeys = { mute: null, deafen: null };
+  pressedHotkeys.clear();
 
   if (hookStarted) {
     try {

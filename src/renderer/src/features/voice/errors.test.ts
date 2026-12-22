@@ -1,8 +1,10 @@
+import { DisconnectReason } from "livekit-client";
 import { describe, expect, it } from "vitest";
 import {
   micIssueFromError,
   micIssueHintKey,
   micIssueTitleKey,
+  voiceDropKind,
   voiceJoinErrorKey,
 } from "./errors";
 
@@ -76,5 +78,28 @@ describe("mic issue copy", () => {
 
     expect(micIssueTitleKey("none")).toBe("");
     expect(micIssueHintKey("none")).toBe("");
+  });
+});
+
+describe("voiceDropKind", () => {
+  it("stays quiet when the player left on their own", () => {
+    expect(voiceDropKind(DisconnectReason.CLIENT_INITIATED)).toBe("none");
+  });
+
+  it("names the drops a rejoin would not fix", () => {
+    expect(voiceDropKind(DisconnectReason.DUPLICATE_IDENTITY)).toBe(
+      "duplicate",
+    );
+    expect(voiceDropKind(DisconnectReason.PARTICIPANT_REMOVED)).toBe("removed");
+    expect(voiceDropKind(DisconnectReason.ROOM_DELETED)).toBe("closed");
+    expect(voiceDropKind(DisconnectReason.ROOM_CLOSED)).toBe("closed");
+  });
+
+  it("treats everything else as a lost connection", () => {
+    expect(voiceDropKind(undefined)).toBe("network");
+    expect(voiceDropKind(DisconnectReason.UNKNOWN_REASON)).toBe("network");
+    expect(voiceDropKind(DisconnectReason.SERVER_SHUTDOWN)).toBe("network");
+    expect(voiceDropKind(DisconnectReason.STATE_MISMATCH)).toBe("network");
+    expect(voiceDropKind(DisconnectReason.SIGNAL_CLOSE)).toBe("network");
   });
 });

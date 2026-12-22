@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { acceptGameInvite } from "./acceptGameInvite";
 import { describeIncomingInvite } from "./gameInvite";
+import { formatRelative } from "@renderer/utilities/date";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 
 export function GameInviteDialog({
@@ -25,6 +26,7 @@ export function GameInviteDialog({
   const { t } = useTranslation();
   const [isJoining, setIsJoining] = useState(false);
   const text = describeIncomingInvite(invite, useRedact().active);
+  const sentAt = formatRelative(new Date(invite.createdAt));
 
   const join = async () => {
     if (isJoining) return;
@@ -59,6 +61,11 @@ export function GameInviteDialog({
           <DialogDescription>
             {t(text.messageKey, text.params)}
           </DialogDescription>
+          {sentAt && (
+            <p className="text-xs text-faint">
+              {t("friends.gameInviteSent", { value: sentAt })}
+            </p>
+          )}
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={isJoining}>

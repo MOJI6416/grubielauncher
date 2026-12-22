@@ -11,11 +11,14 @@ export interface PeopleTab {
   count?: number;
 }
 
-export function peopleTabs(t: TFunction, requestCount?: number): PeopleTab[] {
+export function peopleTabs(
+  t: TFunction,
+  counts: { friends?: number; groups?: number; requests?: number } = {},
+): PeopleTab[] {
   return [
-    { id: "friends", label: t("friends.title") },
-    { id: "groups", label: t("groups.tab") },
-    { id: "requests", label: t("friends.requests"), count: requestCount },
+    { id: "friends", label: t("friends.title"), count: counts.friends },
+    { id: "groups", label: t("groups.tab"), count: counts.groups },
+    { id: "requests", label: t("friends.requests"), count: counts.requests },
     { id: "together", label: t("share.title") },
   ];
 }

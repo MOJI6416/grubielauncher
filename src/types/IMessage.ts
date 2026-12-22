@@ -37,6 +37,11 @@ export function parseSystemMessage(
   return null;
 }
 
+export interface IMessageMention {
+  id: string;
+  name: string;
+}
+
 export interface IMessage {
   id?: string;
   // The sender's own key for one send, echoed back by the server. It is what
@@ -54,6 +59,8 @@ export interface IMessage {
     value: string;
   };
   reactions?: IMessageReaction[];
+  mentions?: IMessageMention[];
+  editedAt?: string | null;
   sender: string;
   seq?: number;
   time: Date;

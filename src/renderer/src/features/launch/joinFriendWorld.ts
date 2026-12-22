@@ -2,6 +2,7 @@ import { getDefaultStore } from "jotai";
 import { splitFirstSentence, toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { IServer } from "@/types/ServersList";
+import type { ShareStateError } from "@/types/Share";
 import {
   accountAtom,
   consolesAtom,
@@ -24,6 +25,7 @@ import {
   applyBlockedModFilePaths,
   checkBlockedMods,
 } from "@renderer/utilities/blockedMods";
+import { refreshActiveFriendShares } from "@renderer/utilities/friendShares";
 import { preload } from "@renderer/utilities/lazyPreload";
 import {
   reportShareSyncInterruption,
@@ -69,10 +71,18 @@ async function restoreOwnServers(
   return await api.servers.write([...synced, ...kept], serversPath);
 }
 
+async function isWorldClosed(slug: string): Promise<boolean> {
+  const shares = await refreshActiveFriendShares().catch(ignoreFailure);
+  return Array.isArray(shares) && !shares.some((share) => share.slug === slug);
+}
+
 export async function joinFriendWorld(
   params: JoinFriendWorldParams,
 ): Promise<JoinOutcome> {
-  if (joinInFlight) return "busy";
+  if (joinInFlight) {
+    toast.info(i18n.t("friends.joinFlow.busy"));
+    return "busy";
+  }
 
   const store = getDefaultStore();
   const account = store.get(accountAtom);
@@ -94,6 +104,16 @@ export async function joinFriendWorld(
 
   let ownServers: IServer[] = [];
 
+  const reportShareFailure = (error?: ShareStateError) => {
+    const { head, tail } = splitFirstSentence(getShareErrorText(t0, error));
+    showErrorToast(head, {
+      details:
+        [tail, getShareErrorDetails(t0, error)].filter(Boolean).join("\n") ||
+        undefined,
+      id: toastId,
+    });
+  };
+
   try {
     const modpackData = await api.backend.getModpack(
       account?.accessToken || "",
@@ -110,6 +130,18 @@ export async function joinFriendWorld(
 
     if (version && modpackData.data) {
       await adoptCanonicalShareCode(version, modpackData.data);
+    }
+
+    const needsDownload =
+      !version ||
+      (version.version.downloadedVersion &&
+        (modpackData.data?.build ?? 0) > (version.version.build ?? 0));
+    if (params.slug && needsDownload && (await isWorldClosed(params.slug))) {
+      reportShareFailure({
+        code: "join_share_not_found",
+        message: "Active share session was not found",
+      });
+      return "not_found";
     }
 
     if (!version) {
@@ -218,16 +250,7 @@ export async function joinFriendWorld(
     if (params.slug) {
       const result = await api.share.connectToFriendShare(params.slug);
       if (!result.ok || !result.data) {
-        const { head, tail } = splitFirstSentence(
-          getShareErrorText(t0, result.error),
-        );
-        showErrorToast(head, {
-          details:
-            [tail, getShareErrorDetails(t0, result.error)]
-              .filter(Boolean)
-              .join("\n") || undefined,
-          id: toastId,
-        });
+        reportShareFailure(result.error);
         return result.error?.code === "join_share_not_found"
           ? "not_found"
           : "unfinished";
