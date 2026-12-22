@@ -1,5 +1,4 @@
 import { Suspense, useEffect, useState } from "react";
-import type { SkinViewer } from "skinview3d";
 import { cn } from "@/lib/utils";
 import { Version } from "@renderer/classes/Version";
 import { useInstanceScreenshots } from "@renderer/features/instances/useInstanceScreenshots";
@@ -17,11 +16,6 @@ const LazySkinCanvas = lazyWithPreload(
 
 const SLIDE_MS = 5000;
 const RUNNER_TURN = 0.6;
-
-function poseRunner({ viewer }: { viewer: SkinViewer }) {
-  viewer.controls.enabled = false;
-  viewer.playerWrapper.rotation.y = RUNNER_TURN;
-}
 
 function preloadTexture(url: string): Promise<void> {
   return new Promise((resolve) => {
@@ -114,7 +108,8 @@ export function LaunchCompanion({
                 height={100}
                 fillContainer
                 paused={!visible}
-                onReady={poseRunner}
+                interactive={false}
+                facing={RUNNER_TURN}
                 fallback={null}
               />
             </Suspense>

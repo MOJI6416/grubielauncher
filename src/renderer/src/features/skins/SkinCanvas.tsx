@@ -1,42 +1,35 @@
-import { ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
-  CrouchAnimation,
-  FlyingAnimation,
-  IdleAnimation,
-  RunningAnimation,
-  SkinViewer,
-  WalkingAnimation,
-  WaveAnimation,
-  type PlayerAnimation,
-  type SkinViewerOptions,
-} from "skinview3d";
-import { resolveLocalImage } from "@renderer/utilities/localMedia";
+  ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { useReducedMotionPreference } from "@/lib/motionPreference";
 import { LocalErrorBoundary } from "@renderer/components/LocalErrorBoundary";
+import { CLIPS, type ClipName } from "./engine/clips";
+import { poseExtent } from "./engine/extent";
+import type { Vec3 } from "./engine/math";
+import { LIMBS, type LimbName } from "./engine/rig";
+import { SkinViewer, type Backdrop } from "./engine/viewer";
 import { FlatSkin } from "./FlatSkin";
+import { StageActor } from "./StageActor";
 import { stageExtents, stageZoom } from "./stageCamera";
+import { useActorLook, type ActorLook } from "./useActorLook";
 
-export type SkinAnimation =
-  | "none"
-  | "idle"
-  | "walk"
-  | "run"
-  | "fly"
-  | "wave"
-  | "crouch";
+export type SkinAnimation = ClipName;
 
-export const SKIN_ANIMATIONS: SkinAnimation[] = [
-  "none",
-  "idle",
-  "walk",
-  "run",
-  "fly",
-  "wave",
-  "crouch",
-];
-
-type ViewerOptions = Omit<SkinViewerOptions, "canvas" | "width" | "height">;
+export const SKIN_ANIMATIONS: SkinAnimation[] = [...CLIPS];
 
 export type SkinCanvasUnavailable = "webgl" | "error";
+
+const HEAD_ONLY: readonly LimbName[] = ["head"];
+const HEAD_CENTER: Vec3 = [0, 12, 0];
+const FIGURE_CENTER: Vec3 = [0, 0, 0];
+const HEAD_ZOOM = 2.6;
+const COMPANION_OFFSET = 10;
+const ANY_POSE = { halfWidth: 15, halfHeight: 20 };
 
 let webglFailed = false;
 
@@ -44,50 +37,24 @@ function rememberWebglFailure() {
   webglFailed = true;
 }
 
-const CAMERA_DEPTH_OFFSET = 4.5;
-
-function closestDistance(fov: number, halfHeight: number): number {
-  return (
-    CAMERA_DEPTH_OFFSET + halfHeight / Math.tan(((fov / 180) * Math.PI) / 2)
-  );
-}
-
-function createAnimation(animation: SkinAnimation): PlayerAnimation | null {
-  switch (animation) {
-    case "idle":
-      return new IdleAnimation();
-    case "walk":
-      return new WalkingAnimation();
-    case "run":
-      return new RunningAnimation();
-    case "fly":
-      return new FlyingAnimation();
-    case "wave":
-      return new WaveAnimation();
-    case "crouch":
-      return new CrouchAnimation();
-    default:
-      return null;
-  }
-}
-
-export interface SkinCanvasProps {
+export interface SkinCanvasProps extends ActorLook {
   className?: string;
   width: number;
   height: number;
   fillContainer?: boolean;
-  skinUrl?: string;
-  capeUrl?: string;
-  model?: "classic" | "slim" | "auto";
-  showOuterLayer?: boolean;
-  backEquipment?: "cape" | "elytra";
-  animation?: SkinAnimation;
   autoRotate?: boolean;
   autoRotateSpeed?: number;
-  nameTag?: string | null;
+  facing?: number;
+  interactive?: boolean;
+  followPointer?: boolean;
   paused?: boolean;
-  options?: ViewerOptions;
-  onReady?: (payload: { viewer: SkinViewer; canvas: HTMLCanvasElement }) => void;
+  companion?: ActorLook | null;
+  offset?: number;
+  spread?: number;
+  backdrop?: Partial<Backdrop> | null;
+  headOnly?: boolean;
+  onReady?: (viewer: SkinViewer) => void;
+  onSkinShown?: () => void;
   onTextureError?: (kind: "skin" | "cape") => void;
   fallback?: ReactNode;
   onUnavailable?: (reason: SkinCanvasUnavailable) => void;
@@ -98,7 +65,10 @@ export default function SkinCanvas(props: SkinCanvasProps) {
     webglFailed ? "webgl" : null,
   );
   const onUnavailableRef = useRef(props.onUnavailable);
-  onUnavailableRef.current = props.onUnavailable;
+
+  useEffect(() => {
+    onUnavailableRef.current = props.onUnavailable;
+  });
 
   useEffect(() => {
     if (failed) onUnavailableRef.current?.(failed);
@@ -111,10 +81,10 @@ export default function SkinCanvas(props: SkinCanvasProps) {
       <FlatSkin
         skinUrl={props.skinUrl}
         model={props.model}
-        showOuterLayer={props.showOuterLayer}
-        minHeight={props.fillContainer ? Number(props.height) : undefined}
-        width={props.fillContainer ? undefined : Number(props.width)}
-        height={props.fillContainer ? undefined : Number(props.height)}
+        showOuterLayer={props.outerLayer !== "hidden"}
+        minHeight={props.fillContainer ? props.height : undefined}
+        width={props.fillContainer ? undefined : props.width}
+        height={props.fillContainer ? undefined : props.height}
         onTextureError={props.onTextureError}
       />
     );
@@ -139,39 +109,39 @@ function SkinCanvasView({
   width,
   height,
   fillContainer = false,
-  skinUrl,
-  capeUrl,
-  model = "auto",
-  showOuterLayer = true,
-  backEquipment = "cape",
-  animation = "none",
   autoRotate = false,
   autoRotateSpeed = 1,
-  nameTag = null,
+  facing = 0,
+  interactive = true,
+  followPointer = false,
   paused = false,
-  options,
+  companion = null,
+  offset = companion ? COMPANION_OFFSET : 0,
+  spread = Math.abs(offset),
+  backdrop = null,
+  headOnly = false,
   onReady,
+  onSkinShown,
   onTextureError,
   onWebglFailure,
+  ...look
 }: SkinCanvasProps & { onWebglFailure: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
-  const viewerRef = useRef<SkinViewer | null>(null);
+  const [viewer, setViewer] = useState<SkinViewer | null>(null);
   const onReadyRef = useRef(onReady);
-  const onTextureErrorRef = useRef(onTextureError);
   const onWebglFailureRef = useRef(onWebglFailure);
-  const visibleRef = useRef(true);
-  const pausedRef = useRef(paused);
-
-  onReadyRef.current = onReady;
-  onTextureErrorRef.current = onTextureError;
-  onWebglFailureRef.current = onWebglFailure;
-  pausedRef.current = paused;
+  const reducedMotion = useReducedMotionPreference();
 
   const [measured, setMeasured] = useState<{
     width: number;
     height: number;
   } | null>(null);
+
+  useLayoutEffect(() => {
+    onReadyRef.current = onReady;
+    onWebglFailureRef.current = onWebglFailure;
+  });
 
   useLayoutEffect(() => {
     if (!fillContainer) return;
@@ -196,185 +166,123 @@ function SkinCanvasView({
     return () => observer.disconnect();
   }, [fillContainer]);
 
-  const viewWidth = measured?.width ?? Number(width);
-  const viewHeight = measured?.height ?? Number(height);
+  const viewWidth = measured?.width ?? width;
+  const viewHeight = measured?.height ?? height;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    let viewer: SkinViewer;
+    let opened: SkinViewer;
     try {
-      viewer = new SkinViewer({
+      opened = new SkinViewer({
         canvas,
-        width: viewWidth,
-        height: viewHeight,
-        ...options,
+        onUnavailable: () => onWebglFailureRef.current(),
       });
     } catch {
       onWebglFailureRef.current();
       return;
     }
 
-    viewerRef.current = viewer;
-    onReadyRef.current?.({ viewer, canvas });
-
-    const syncPaused = () => {
-      if (viewer.disposed) return;
-      viewer.renderPaused =
-        document.hidden || pausedRef.current || !visibleRef.current;
-    };
-
-    document.addEventListener("visibilitychange", syncPaused);
-    syncPaused();
-
-    const intersection = new IntersectionObserver((entries) => {
-      visibleRef.current = entries.some((entry) => entry.isIntersecting);
-      syncPaused();
-    });
-    intersection.observe(canvas);
+    setViewer(opened);
+    onReadyRef.current?.(opened);
 
     return () => {
-      intersection.disconnect();
-      document.removeEventListener("visibilitychange", syncPaused);
-      viewerRef.current = null;
-      viewer.dispose();
-
-      try {
-        viewer.renderer.forceContextLoss();
-      } catch {}
+      setViewer(null);
+      opened.dispose();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    const viewer = viewerRef.current;
-    if (!viewer || viewer.disposed) return;
+    const canvas = canvasRef.current;
+    if (!viewer || !canvas) return;
 
-    viewer.renderPaused = document.hidden || paused || !visibleRef.current;
-  }, [paused]);
-
-  const skinTokenRef = useRef(0);
-  const capeTokenRef = useRef(0);
-
-  useEffect(() => {
-    const viewer = viewerRef.current;
-    if (!viewer || viewer.disposed) return;
-
-    const token = ++skinTokenRef.current;
-
-    if (!skinUrl) {
-      viewer.resetSkin();
-      return;
-    }
-
-    void Promise.resolve(
-      viewer.loadSkin(resolveLocalImage(skinUrl), {
-        model: model === "auto" ? "auto-detect" : model === "slim" ? "slim" : "default",
-      }),
-    )
-      .then(() => {
-        const current = viewerRef.current;
-        if (!current || current.disposed) return;
-        if (skinTokenRef.current !== token) return;
-
-        current.playerObject.skin.setOuterLayerVisible(showOuterLayer);
-      })
-      .catch(() => {
-        if (skinTokenRef.current !== token) return;
-
-        const current = viewerRef.current;
-        if (current && !current.disposed) current.resetSkin();
-        onTextureErrorRef.current?.("skin");
-      });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [skinUrl, model]);
-
-  useEffect(() => {
-    const viewer = viewerRef.current;
-    if (!viewer || viewer.disposed) return;
-
-    const token = ++capeTokenRef.current;
-
-    if (!capeUrl) {
-      viewer.resetCape();
-      return;
-    }
-
-    void Promise.resolve(
-      viewer.loadCape(resolveLocalImage(capeUrl), { backEquipment }),
-    ).catch(() => {
-      if (capeTokenRef.current !== token) return;
-
-      const current = viewerRef.current;
-      if (current && !current.disposed) current.resetCape();
-      onTextureErrorRef.current?.("cape");
+    let onScreen = true;
+    const sync = () =>
+      viewer.setPaused(document.hidden || paused || !onScreen);
+    const intersection = new IntersectionObserver((entries) => {
+      onScreen = entries.some((entry) => entry.isIntersecting);
+      sync();
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [capeUrl]);
+
+    document.addEventListener("visibilitychange", sync);
+    intersection.observe(canvas);
+    sync();
+
+    return () => {
+      intersection.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [viewer, paused]);
+
+  useActorLook(viewer, viewer?.actor ?? null, look, {
+    onTextureError,
+    onSkinShown,
+  });
 
   useEffect(() => {
-    const viewer = viewerRef.current;
-    if (!viewer || viewer.disposed || !capeUrl) return;
-
-    viewer.playerObject.backEquipment = backEquipment;
-  }, [backEquipment, capeUrl]);
+    viewer?.setBackdrop(backdrop);
+  }, [viewer, backdrop]);
 
   useEffect(() => {
-    const viewer = viewerRef.current;
-    if (!viewer || viewer.disposed) return;
-
-    viewer.playerObject.skin.setOuterLayerVisible(showOuterLayer);
-  }, [showOuterLayer]);
-
-  useEffect(() => {
-    const viewer = viewerRef.current;
-    if (!viewer || viewer.disposed) return;
-
-    viewer.animation = createAnimation(animation);
-  }, [animation]);
+    if (!viewer) return;
+    viewer.actor.setLimbs(headOnly ? HEAD_ONLY : LIMBS);
+    viewer.setCenter(headOnly ? HEAD_CENTER : FIGURE_CENTER);
+  }, [viewer, headOnly]);
 
   useEffect(() => {
-    const viewer = viewerRef.current;
-    if (!viewer || viewer.disposed) return;
-
-    viewer.autoRotate = autoRotate;
-    viewer.autoRotateSpeed = autoRotateSpeed;
-  }, [autoRotate, autoRotateSpeed]);
+    viewer?.placeActor(viewer.actor, offset);
+  }, [viewer, offset]);
 
   useEffect(() => {
-    const viewer = viewerRef.current;
-    if (!viewer || viewer.disposed) return;
-
-    viewer.nameTag = nameTag || null;
-  }, [nameTag]);
+    if (!viewer) return;
+    viewer.turnSpeed = autoRotate ? autoRotateSpeed : 0;
+    viewer.invalidate();
+  }, [viewer, autoRotate, autoRotateSpeed]);
 
   useEffect(() => {
-    const viewer = viewerRef.current;
-    if (!viewer || viewer.disposed) return;
+    if (!viewer) return;
+    viewer.interactive = interactive;
+  }, [viewer, interactive]);
 
-    viewer.setSize(viewWidth, viewHeight);
-  }, [viewWidth, viewHeight]);
+  useEffect(() => {
+    viewer?.setFacing(facing);
+  }, [viewer, facing]);
 
+  useEffect(() => {
+    viewer?.setFollowPointer(followPointer && !reducedMotion);
+  }, [viewer, followPointer, reducedMotion]);
+
+  useLayoutEffect(() => {
+    viewer?.setSize(viewWidth, viewHeight);
+  }, [viewer, viewWidth, viewHeight]);
+
+  const pose = look.pose ?? null;
+  const poseSize = useMemo(() => (pose ? poseExtent(pose) : null), [pose]);
   const fit = {
     width: viewWidth,
     height: viewHeight,
-    hasNameTag: Boolean(nameTag),
-    hasElytra: Boolean(capeUrl) && backEquipment === "elytra",
-    raisesArm: animation === "wave",
+    hasNameTag: Boolean(look.nameTag),
+    hasElytra: Boolean(look.capeUrl) && look.backEquipment === "elytra",
+    raisesArm: look.animation === "wave" || look.animation === "dance",
+    pose: look.instantPose ? ANY_POSE : poseSize,
+    spread,
   };
-  const zoom = stageZoom(fit);
+  const zoom = headOnly ? HEAD_ZOOM : stageZoom(fit);
   const { halfHeight } = stageExtents(fit);
 
   useEffect(() => {
-    const viewer = viewerRef.current;
-    if (!viewer || viewer.disposed) return;
+    viewer?.setZoom(zoom, halfHeight);
+  }, [viewer, zoom, halfHeight]);
 
-    viewer.zoom = zoom;
-    viewer.controls.minDistance = closestDistance(viewer.fov, halfHeight * 0.4);
-  }, [zoom, halfHeight]);
-
-  const canvasElement = <canvas className={className} ref={canvasRef} />;
+  const canvasElement = (
+    <>
+      <canvas className={className} ref={canvasRef} />
+      {viewer && companion ? (
+        <StageActor viewer={viewer} look={companion} x={-offset} />
+      ) : null}
+    </>
+  );
 
   if (!fillContainer) return canvasElement;
 
@@ -382,7 +290,7 @@ function SkinCanvasView({
     <div
       ref={wrapperRef}
       className="flex h-full min-h-0 w-full min-w-0"
-      style={{ minHeight: Number(height) }}
+      style={{ minHeight: height }}
     >
       {canvasElement}
     </div>

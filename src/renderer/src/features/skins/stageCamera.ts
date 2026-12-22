@@ -8,6 +8,7 @@ const RESTING_HALF_WIDTH = 10;
 const NAME_TAG_HALF_HEIGHT = 24;
 const RAISED_ARM_HALF_WIDTH = 12;
 const ELYTRA_HALF_WIDTH = 13.5;
+const POSE_MARGIN = 2;
 
 export interface StageFit {
   width: number;
@@ -15,6 +16,8 @@ export interface StageFit {
   hasNameTag?: boolean;
   hasElytra?: boolean;
   raisesArm?: boolean;
+  pose?: StageExtents | null;
+  spread?: number;
 }
 
 export interface StageExtents {
@@ -26,17 +29,23 @@ export function stageExtents({
   hasNameTag = false,
   hasElytra = false,
   raisesArm = false,
+  pose = null,
+  spread = 0,
 }: Omit<StageFit, "width" | "height">): StageExtents {
   return {
     halfHeight: Math.max(
       RESTING_HALF_HEIGHT,
       hasNameTag ? NAME_TAG_HALF_HEIGHT : 0,
+      pose ? pose.halfHeight + POSE_MARGIN : 0,
     ),
-    halfWidth: Math.max(
-      RESTING_HALF_WIDTH,
-      hasElytra ? ELYTRA_HALF_WIDTH : 0,
-      raisesArm ? RAISED_ARM_HALF_WIDTH : 0,
-    ),
+    halfWidth:
+      spread +
+      Math.max(
+        RESTING_HALF_WIDTH,
+        hasElytra ? ELYTRA_HALF_WIDTH : 0,
+        raisesArm ? RAISED_ARM_HALF_WIDTH : 0,
+        pose ? pose.halfWidth + POSE_MARGIN : 0,
+      ),
   };
 }
 

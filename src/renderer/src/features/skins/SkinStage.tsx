@@ -10,7 +10,6 @@ import {
   Tag,
   TriangleAlert,
 } from "@/components/icons";
-import type { SkinViewer } from "skinview3d";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -21,6 +20,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
+import type { SkinViewer } from "./engine/viewer";
 import SkinCanvas, {
   SKIN_ANIMATIONS,
   SkinAnimation,
@@ -71,12 +71,12 @@ export function SkinStage({
     setFailedTexture(null);
   }, [skinUrl, capeUrl]);
 
-  const handleReady = useCallback(({ viewer }: { viewer: SkinViewer }) => {
+  const handleReady = useCallback((viewer: SkinViewer) => {
     viewerRef.current = viewer;
   }, []);
 
   const handleReset = useCallback(() => {
-    viewerRef.current?.resetCameraPose();
+    viewerRef.current?.resetCamera();
   }, []);
 
   return (
@@ -94,7 +94,7 @@ export function SkinStage({
           animation={animation}
           autoRotate={autoRotate}
           autoRotateSpeed={1.2}
-          showOuterLayer={showOuterLayer}
+          outerLayer={showOuterLayer ? "flat" : "hidden"}
           backEquipment={backEquipment}
           nameTag={showNameTag ? (nickname ?? null) : null}
           width={220}
