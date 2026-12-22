@@ -27,9 +27,9 @@ describe("writeNbt", () => {
   });
 
   it("refuses data the format cannot hold", () => {
-    expect(() =>
-      writeNbt({ a: nbt.list(NBT_TAG.Int, [nbt.byte(1)]) }),
-    ).toThrow(NbtError);
+    expect(() => writeNbt({ a: nbt.list(NBT_TAG.Int, [nbt.byte(1)]) })).toThrow(
+      NbtError,
+    );
     expect(() => writeNbt({ a: nbt.string("x".repeat(65536)) })).toThrow(
       NbtError,
     );

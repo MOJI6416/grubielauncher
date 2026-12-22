@@ -13,12 +13,7 @@ function stringTag(name: string, value: string): Buffer {
   const encoded = Buffer.from(value, "utf8");
   const length = Buffer.alloc(2);
   length.writeUInt16BE(encoded.length, 0);
-  return Buffer.concat([
-    Buffer.from([0x08]),
-    tagName(name),
-    length,
-    encoded,
-  ]);
+  return Buffer.concat([Buffer.from([0x08]), tagName(name), length, encoded]);
 }
 
 function byteTag(name: string, value: number): Buffer {
@@ -103,10 +98,7 @@ describe("patchNbtString", () => {
 
   it("refuses to patch when the tag signature appears more than once", () => {
     const decoy = stringTag("LevelName", "decoy");
-    const ambiguous = Buffer.concat([
-      makeLevelDat("Real world"),
-      decoy,
-    ]);
+    const ambiguous = Buffer.concat([makeLevelDat("Real world"), decoy]);
 
     expect(patchNbtString(ambiguous, "LevelName", "Renamed")).toBeNull();
     expect(readNbtString(ambiguous, "LevelName")).toBeNull();

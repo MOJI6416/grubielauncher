@@ -1,10 +1,5 @@
 import { inflateNbt } from "./inflate";
-import {
-  NBT_MAX_DEPTH,
-  NBT_TAG,
-  NbtError,
-  smallestPayload,
-} from "./tags";
+import { NBT_MAX_DEPTH, NBT_TAG, NbtError, smallestPayload } from "./tags";
 import { decodeNbtText } from "./text";
 
 const MAX_INFLATED_BYTES = 256 * 1024 * 1024;

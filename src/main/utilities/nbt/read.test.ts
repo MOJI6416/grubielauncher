@@ -77,7 +77,11 @@ describe("readNbt", () => {
 
   it("reads a view that starts inside a larger buffer", () => {
     const file = writeNbt(everyType);
-    const larger = Buffer.concat([Buffer.alloc(7, 1), file, Buffer.alloc(9, 2)]);
+    const larger = Buffer.concat([
+      Buffer.alloc(7, 1),
+      file,
+      Buffer.alloc(9, 2),
+    ]);
     expect(readNbt(larger.subarray(7, 7 + file.length))).toEqual(readNbt(file));
   });
 

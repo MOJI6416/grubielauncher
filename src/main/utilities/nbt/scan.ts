@@ -15,7 +15,10 @@ export interface NbtTagRef {
   end: number;
 }
 
-function assertNbt(condition: boolean, message = "Malformed NBT payload"): void {
+function assertNbt(
+  condition: boolean,
+  message = "Malformed NBT payload",
+): void {
   if (!condition) throw new NbtError(message);
 }
 

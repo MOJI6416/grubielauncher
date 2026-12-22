@@ -124,9 +124,7 @@ export function flatChunkNbt(options: FlatChunkOptions): Buffer {
       block_states: nbt.compound({
         palette: namedBlocks(blocks),
         ...(section.data && {
-          data: nbt.longs(
-            packIndices(section.data, bitsFor(blocks.length, 4)),
-          ),
+          data: nbt.longs(packIndices(section.data, bitsFor(blocks.length, 4))),
         }),
       }),
       biomes: nbt.compound({
@@ -340,9 +338,7 @@ export function legacyAnvilChunkNbt(options: {
         options.sections.map((section) => ({
           Y: nbt.byte(section.y),
           Blocks: nbt.bytes(section.ids),
-          Data: nbt.bytes(
-            packNibbles(section.data ?? new Array(4096).fill(0)),
-          ),
+          Data: nbt.bytes(packNibbles(section.data ?? new Array(4096).fill(0))),
           ...(hasAdd && {
             Add: nbt.bytes(packNibbles(section.ids.map((id) => id >> 8))),
           }),

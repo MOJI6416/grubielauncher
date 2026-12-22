@@ -8,13 +8,17 @@ const decode = (bytes: Buffer | number[]) => {
 };
 
 describe("NBT text", () => {
-  it.each(["", "Name", "minecraft:grass_block", "Мир друзей", "日本語 €", "\ufeffBOM"])(
-    "stores %j as ordinary UTF-8",
-    (text) => {
-      expect(encodeNbtText(text)).toEqual(Buffer.from(text, "utf8"));
-      expect(decode(Buffer.from(text, "utf8"))).toBe(text);
-    },
-  );
+  it.each([
+    "",
+    "Name",
+    "minecraft:grass_block",
+    "Мир друзей",
+    "日本語 €",
+    "\ufeffBOM",
+  ])("stores %j as ordinary UTF-8", (text) => {
+    expect(encodeNbtText(text)).toEqual(Buffer.from(text, "utf8"));
+    expect(decode(Buffer.from(text, "utf8"))).toBe(text);
+  });
 
   it("stores emoji as a surrogate pair of three bytes each, like Java", () => {
     const bytes = [0xed, 0xa0, 0xbd, 0xed, 0xb7, 0xa1];

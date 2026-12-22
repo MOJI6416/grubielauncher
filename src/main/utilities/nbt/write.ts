@@ -143,10 +143,7 @@ class NbtWriter {
   }
 }
 
-export function writeNbt(
-  root: Record<string, NbtTag>,
-  rootName = "",
-): Buffer {
+export function writeNbt(root: Record<string, NbtTag>, rootName = ""): Buffer {
   const writer = new NbtWriter();
   writer.named(NBT_TAG.Compound, rootName);
   writer.payload(nbt.compound(root));

@@ -27,10 +27,7 @@ function findText(buffer: Buffer, tagName: string): TextRange | null {
   return end <= buffer.length ? { start, end } : null;
 }
 
-export function readNbtString(
-  buffer: Buffer,
-  tagName: string,
-): string | null {
+export function readNbtString(buffer: Buffer, tagName: string): string | null {
   const range = findText(buffer, tagName);
   return range && decodeNbtText(buffer, range.start + 2, range.end);
 }
