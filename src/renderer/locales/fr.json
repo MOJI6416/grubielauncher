@@ -1750,7 +1750,20 @@
         "fail": "Ni le serveur officiel ni celui de secours ne répondent — passez le DNS sur 1.1.1.1 ou utilisez un VPN."
       },
       "heading": "Vérification de la connexion",
-      "switchTo": "Passer à « {{source}} »"
+      "switchTo": "Passer à « {{source}} »",
+      "computer": "Votre ordinateur",
+      "latency": "{{value}} ms",
+      "average": "{{value}} en moyenne",
+      "waiting": "En attente de réponse : {{names}}",
+      "outcome": {
+        "ok": "Tout répond",
+        "partial": "Sans réponse : {{names}}",
+        "offline": "Pas de connexion"
+      },
+      "advice": {
+        "partial": "Pour joindre le reste, passez le DNS sur 1.1.1.1 ou utilisez un VPN.",
+        "offline": "Vérifiez le câble ou le Wi-Fi, puis l’antivirus et le pare-feu."
+      }
     },
     "crashTelemetry": "Diagnostics de plantage",
     "crashTelemetryDescription": "En cas d’échec, envoie le code et la ligne d’erreur — sans pseudo ni journaux",

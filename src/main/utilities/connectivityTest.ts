@@ -3,10 +3,12 @@ import { getApiBaseUrl } from './apiHost'
 import {
   ConnectivityCheckPlanEntry,
   ConnectivityCheckResult,
+  ConnectivityEvent,
   ConnectivityGroup
 } from '@/types/Connectivity'
 import axios from 'axios'
 import net from 'net'
+import { setTimeout as wait } from 'timers/promises'
 import { describeStall, probeAgents, probePayload } from './payloadProbe'
 import { API_PAYLOAD_PATH } from './apiRouteProbe'
 
@@ -14,6 +16,8 @@ const HTTP_TIMEOUT_MS = 8000
 const TCP_TIMEOUT_MS = 8000
 const PAYLOAD_TIMEOUT_MS = 12000
 const PAYLOAD_MIN_BYTES = 64 * 1024
+
+export const KNOCK_GAP_MS = 55
 
 interface HttpCheck {
   id: string
@@ -358,16 +362,23 @@ export function getConnectivityPlan(): ConnectivityCheckPlanEntry[] {
   return buildChecks().map(({ id, name, group }) => ({ id, name, group }))
 }
 
-export async function runConnectivityTests(
-  onResult?: (result: ConnectivityCheckResult) => void
-): Promise<ConnectivityCheckResult[]> {
+export async function runConnectivityTests({
+  onEvent,
+  gapMs = 0
+}: {
+  onEvent?: (event: ConnectivityEvent) => void
+  gapMs?: number
+} = {}): Promise<ConnectivityCheckResult[]> {
   return Promise.all(
-    buildChecks().map(async (check) => {
+    buildChecks().map(async (check, index) => {
+      if (gapMs > 0) await wait(index * gapMs)
+      onEvent?.({ kind: 'start', id: check.id, at: Date.now() })
+
       const result =
         check.kind === 'http'
           ? await runHttpCheck(check)
           : await runTcpCheck(check)
-      onResult?.(result)
+      onEvent?.({ kind: 'result', result, at: Date.now() })
       return result
     })
   )

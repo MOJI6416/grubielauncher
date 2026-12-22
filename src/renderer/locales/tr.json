@@ -1729,7 +1729,20 @@
         "fail": "Ne resmî ne de yedek sunucu yanıt veriyor — DNS’i 1.1.1.1 yapın veya VPN kullanın."
       },
       "heading": "Bağlantı kontrolü",
-      "switchTo": "“{{source}}” kaynağına geç"
+      "switchTo": "“{{source}}” kaynağına geç",
+      "computer": "Bilgisayarınız",
+      "latency": "{{value}} ms",
+      "average": "ortalama {{value}}",
+      "waiting": "Yanıt bekleniyor: {{names}}",
+      "outcome": {
+        "ok": "Her şey erişilebilir",
+        "partial": "Yanıt vermeyen: {{names}}",
+        "offline": "Bağlantı yok"
+      },
+      "advice": {
+        "partial": "Diğerlerine ulaşmak için DNS’i 1.1.1.1 yapın veya VPN kullanın.",
+        "offline": "Kabloyu veya Wi-Fi’yi, ardından antivirüsü ve güvenlik duvarını kontrol edin."
+      }
     },
     "crashTelemetry": "Çökme teşhisleri",
     "crashTelemetryDescription": "Bir hata olduğunda hata kodunu ve satırını gönderir — kullanıcı adı ve günlük olmadan",

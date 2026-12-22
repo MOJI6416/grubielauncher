@@ -1,0 +1,273 @@
+@property --link {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@keyframes link-late {
+  to {
+    --link: var(--warning);
+  }
+}
+
+.link-scene [data-state] {
+  --link: var(--faint);
+}
+
+.link-scene [data-state="out"] {
+  --link: var(--info);
+  animation: link-late 500ms 900ms both;
+}
+
+.link-scene [data-state="ok"] {
+  --link: var(--success);
+}
+
+.link-scene [data-state="slow"] {
+  --link: var(--warning);
+}
+
+.link-scene [data-state="fail"] {
+  --link: var(--destructive);
+}
+
+.link-scene svg path {
+  fill: none;
+}
+
+.link-segment {
+  stroke: color-mix(in oklab, var(--foreground) 12%, transparent);
+  stroke-width: 6;
+  transition: stroke var(--dur-slow) var(--ease-swift);
+}
+
+[data-state="out"] > .link-segment {
+  stroke: color-mix(in oklab, var(--link) 40%, transparent);
+}
+
+:is([data-state="ok"], [data-state="slow"]) > .link-segment {
+  stroke: var(--link);
+  transition-delay: calc(var(--link-reach) + var(--link-return) * 0.8);
+}
+
+[data-state="fail"] > .link-segment {
+  stroke: var(--link);
+  transition-delay: var(--link-reach);
+}
+
+.link-base {
+  stroke: color-mix(in oklab, var(--foreground) 13%, transparent);
+  stroke-width: 1.25;
+  transition:
+    stroke var(--dur-slow) var(--ease-swift),
+    opacity var(--dur-slow) var(--ease-swift);
+}
+
+[data-state="out"] > .link-base {
+  stroke: color-mix(in oklab, var(--link) 34%, transparent);
+}
+
+[data-state="fail"] > .link-base {
+  opacity: 0;
+  transition-delay: var(--link-reach);
+}
+
+.link-fill {
+  stroke: var(--link);
+  stroke-width: 1.5;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: -100;
+  opacity: 0;
+  transition:
+    opacity var(--dur-fast) var(--ease-swift),
+    stroke-dashoffset 0s var(--dur-fast);
+}
+
+:is([data-state="ok"], [data-state="slow"]) > .link-fill {
+  stroke-dashoffset: 0;
+  opacity: 0.8;
+  transition:
+    stroke-dashoffset var(--link-return) cubic-bezier(0.333, 0.667, 0.667, 1)
+      var(--link-reach),
+    opacity 600ms var(--ease-swift);
+}
+
+.link-scene[data-calm] [data-state="ok"] > .link-fill {
+  opacity: 0.38;
+}
+
+.link-cut {
+  stroke: var(--link);
+  stroke-width: 1.5;
+  stroke-dasharray: 69 10 1.6 3 1.6 3 1.6 3 1.6 3 1.6;
+  opacity: 0;
+}
+
+.link-break {
+  stroke: var(--link);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+[data-state="fail"] > :is(.link-cut, .link-break) {
+  opacity: 1;
+  transition: opacity var(--dur) var(--ease-swift) var(--link-reach);
+}
+
+.link-comet {
+  display: none;
+  stroke: var(--link);
+  stroke-linecap: round;
+  opacity: var(--glow, 1);
+}
+
+[data-flight] > .link-comet {
+  display: inline;
+}
+
+.link-trail {
+  --tail: 20;
+  stroke-width: 1.75;
+  opacity: calc(var(--glow, 1) * 0.45);
+}
+
+.link-trail-near {
+  --tail: 8;
+  stroke-width: 2.75;
+  opacity: calc(var(--glow, 1) * 0.75);
+}
+
+.link-head {
+  --tail: 0.01;
+  stroke-width: 6;
+}
+
+.link-comet {
+  stroke-dasharray: var(--tail) 300;
+}
+
+[data-flight="out"] > .link-comet {
+  stroke-dashoffset: calc((var(--tail) - var(--at)) * 1px);
+}
+
+:is([data-flight="back"], [data-flight="lost"]) > .link-comet {
+  stroke-dashoffset: calc(var(--at) * -1px);
+}
+
+[data-flight="lost"] > :is(.link-trail, .link-trail-near) {
+  display: none;
+}
+
+[data-flight="lost"] > .link-head {
+  stroke-width: calc(6px + (1 - var(--glow)) * 14px);
+}
+
+.link-port {
+  background: color-mix(in oklab, var(--foreground) 22%, var(--surface-2));
+  box-shadow: 0 0 0 3px transparent;
+  transition:
+    background-color var(--dur) var(--ease-swift),
+    box-shadow var(--dur-slow) var(--ease-swift);
+}
+
+[data-state="out"] > .link-port {
+  background: color-mix(in oklab, var(--link) 45%, var(--surface-2));
+}
+
+:is([data-state="ok"], [data-state="slow"], [data-state="fail"]) > .link-port {
+  background: var(--link);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--link) 24%, transparent);
+  transition-delay: var(--link-reach);
+}
+
+@keyframes link-scan {
+  0%,
+  60%,
+  100% {
+    background-color: var(--surface-3);
+  }
+  25% {
+    background-color: var(--link);
+  }
+}
+
+:root[data-motion="on"] [data-state="out"] > .link-bars > span {
+  animation: link-scan 1.2s linear calc(var(--bar, 0) * 110ms) infinite;
+}
+
+.link-bars > span:nth-child(2) {
+  --bar: 1;
+}
+
+.link-bars > span:nth-child(3) {
+  --bar: 2;
+}
+
+.link-bars > span:nth-child(4) {
+  --bar: 3;
+}
+
+.link-bars > span:nth-child(5) {
+  --bar: 4;
+}
+
+@keyframes link-ripple {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(var(--ripple-to, 1.55));
+  }
+}
+
+.link-pulse {
+  position: absolute;
+  pointer-events: none;
+}
+
+.link-pulse::before,
+.link-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  opacity: 0;
+  animation: link-ripple 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+.link-pulse::after {
+  animation-delay: 1.3s;
+}
+
+.link-pulse[data-once]::before,
+.link-pulse[data-once]::after {
+  animation-duration: 1.1s;
+  animation-iteration-count: 1;
+}
+
+.link-pulse[data-once]::after {
+  animation-delay: 160ms;
+}
+
+:root[data-motion="off"] .link-pulse {
+  display: none;
+}
+
+@keyframes link-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.link-pop {
+  animation: link-pop 320ms var(--ease-swift);
+}

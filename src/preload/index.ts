@@ -267,6 +267,7 @@ import type {
 import {
   ConnectivityCheckPlanEntry,
   ConnectivityCheckResult,
+  ConnectivityEvent,
 } from "@/types/Connectivity";
 import { CrashAnalysisPayload } from "@/types/CrashAnalysis";
 import {
@@ -1184,9 +1185,7 @@ export interface IElectronAPI {
   connectivity: {
     plan: () => Promise<ConnectivityCheckPlanEntry[]>;
     test: () => Promise<ConnectivityCheckResult[]>;
-    onResult: (
-      callback: (result: ConnectivityCheckResult) => void,
-    ) => () => void;
+    onEvent: (callback: (event: ConnectivityEvent) => void) => () => void;
   };
   mirror: {
     setSource: (source: DownloadSource) => Promise<void>;
@@ -2680,13 +2679,13 @@ export const api: IElectronAPI = {
   connectivity: {
     plan: () => invoke("connectivity:plan"),
     test: () => invoke("connectivity:test"),
-    onResult: (callback: (result: ConnectivityCheckResult) => void) => {
+    onEvent: (callback: (event: ConnectivityEvent) => void) => {
       const listener = (
         _event: Electron.IpcRendererEvent,
-        result: ConnectivityCheckResult,
-      ) => callback(result);
-      ipcRenderer.on("connectivity:result", listener);
-      return () => ipcRenderer.off("connectivity:result", listener);
+        event: ConnectivityEvent,
+      ) => callback(event);
+      ipcRenderer.on("connectivity:event", listener);
+      return () => ipcRenderer.off("connectivity:event", listener);
     },
   },
   mirror: {

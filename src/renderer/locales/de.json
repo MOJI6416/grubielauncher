@@ -1729,7 +1729,20 @@
         "fail": "Weder der offizielle noch der Ersatzserver antwortet – stellen Sie den DNS auf 1.1.1.1 um oder nutzen Sie ein VPN."
       },
       "heading": "Verbindungsprüfung",
-      "switchTo": "Auf „{{source}}“ umstellen"
+      "switchTo": "Auf „{{source}}“ umstellen",
+      "computer": "Ihr Computer",
+      "latency": "{{value}} ms",
+      "average": "im Schnitt {{value}}",
+      "waiting": "Warten auf Antwort: {{names}}",
+      "outcome": {
+        "ok": "Alles erreichbar",
+        "partial": "Keine Antwort: {{names}}",
+        "offline": "Keine Verbindung"
+      },
+      "advice": {
+        "partial": "Für den Rest stellen Sie den DNS auf 1.1.1.1 um oder nutzen Sie ein VPN.",
+        "offline": "Prüfen Sie Kabel oder WLAN, danach Virenschutz und Firewall."
+      }
     },
     "crashTelemetry": "Absturzdiagnosen",
     "crashTelemetryDescription": "Sendet bei einem Fehler Code und Fehlerzeile – ohne Nickname und Logs",

@@ -1771,7 +1771,20 @@
         "fail": "Nie odpowiada ani oficjalny, ani zapasowy serwer — zmień DNS na 1.1.1.1 lub użyj VPN."
       },
       "heading": "Sprawdzanie połączenia",
-      "switchTo": "Przełącz na „{{source}}”"
+      "switchTo": "Przełącz na „{{source}}”",
+      "computer": "Twój komputer",
+      "latency": "{{value}} ms",
+      "average": "średnio {{value}}",
+      "waiting": "Czekamy na odpowiedź: {{names}}",
+      "outcome": {
+        "ok": "Wszystko działa",
+        "partial": "Nie odpowiadają: {{names}}",
+        "offline": "Brak połączenia"
+      },
+      "advice": {
+        "partial": "Aby połączyć się z resztą, zmień DNS na 1.1.1.1 lub użyj VPN.",
+        "offline": "Sprawdź kabel lub Wi-Fi, potem antywirusa i zaporę."
+      }
     },
     "crashTelemetry": "Diagnozy awarii",
     "crashTelemetryDescription": "Przy awarii wysyła kod i wiersz błędu — bez nicku i logów",
