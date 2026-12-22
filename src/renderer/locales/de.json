@@ -1319,7 +1319,6 @@
     "incompatibleShort": "Version weicht von der Instanz ab",
     "nameRequired": "Geben Sie dem Server einen Namen",
     "nameTooLong": "Höchstens {{max}} Zeichen",
-    "nameUnsupported": "Das Spiel speichert diese Zeichen nicht: {{characters}}",
     "duplicateName": "Dieser Name ist schon vergeben",
     "duplicateAddress": "Diese Adresse ist bereits in der Liste",
     "addressProblem": {

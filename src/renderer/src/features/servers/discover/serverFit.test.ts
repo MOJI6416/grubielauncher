@@ -133,15 +133,15 @@ describe("summarizeVersions", () => {
 });
 
 describe("serverEntryOf", () => {
-  it("makes a server list entry with an NBT-safe name", () => {
+  it("makes a server list entry with a name that fits", () => {
     expect(
       serverEntryOf({ ...VANILLA, name: " Cobble 🐉 SMP " + "x".repeat(80) }),
     ).toEqual({
-      name: ("Cobble  SMP " + "x".repeat(80)).slice(0, 64),
+      name: ("Cobble 🐉 SMP " + "x".repeat(80)).slice(0, 64),
       ip: "mc.example.com",
       acceptTextures: null,
     });
-    expect(serverEntryOf({ ...VANILLA, name: "🐉" }).name).toBe(
+    expect(serverEntryOf({ ...VANILLA, name: " " }).name).toBe(
       "mc.example.com",
     );
   });

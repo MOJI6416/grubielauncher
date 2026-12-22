@@ -72,10 +72,10 @@ describe("serverListName", () => {
     );
   });
 
-  it("drops emoji so servers.dat stays readable", () => {
-    expect(
-      serverListName("🗡 FunnyMC 🗡 [1.8-26.2+]", "tmc.funnymc.net"),
-    ).toBe("FunnyMC  [1.8-26.2+]");
+  it("keeps emoji", () => {
+    expect(serverListName("🗡 FunnyMC 🗡 [1.8-26.2+]", "tmc.funnymc.net")).toBe(
+      "🗡 FunnyMC 🗡 [1.8-26.2+]",
+    );
   });
 
   it("strips minecraft colour codes", () => {
@@ -85,14 +85,13 @@ describe("serverListName", () => {
   it("never leaves a half emoji after the length cut", () => {
     const name = serverListName(`${"a".repeat(31)}🗡bbbb`, "host.example.com");
 
-    expect(name).toBe("a".repeat(31) + "b");
-    expect(name.length).toBeLessThanOrEqual(32);
+    expect(name).toBe("a".repeat(31));
   });
 
   it("falls back to the host when the motd is empty", () => {
     expect(serverListName("", "tmc.funnymc.net")).toBe("tmc.funnymc.net");
     expect(serverListName(null, "tmc.funnymc.net")).toBe("tmc.funnymc.net");
-    expect(serverListName("🗡", "tmc.funnymc.net")).toBe("tmc.funnymc.net");
+    expect(serverListName("§a §r", "tmc.funnymc.net")).toBe("tmc.funnymc.net");
   });
 });
 

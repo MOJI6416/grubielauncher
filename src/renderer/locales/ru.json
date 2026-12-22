@@ -1351,7 +1351,6 @@
     "incompatibleShort": "Версия отличается от сборки",
     "nameRequired": "Дайте серверу название",
     "nameTooLong": "Не длиннее {{max}} символов",
-    "nameUnsupported": "Игра не сохранит эти символы: {{characters}}",
     "duplicateName": "Такое название уже есть",
     "duplicateAddress": "Этот адрес уже есть в списке",
     "addressProblem": {

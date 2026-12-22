@@ -12,7 +12,7 @@
     "multiSentence": 0
   },
   "achievements": {
-    "chars": 5352,
+    "chars": 5332,
     "explanatory": 124,
     "long": 0,
     "multiSentence": 0
@@ -522,7 +522,7 @@
     "multiSentence": 0
   },
   "servers": {
-    "chars": 2471,
+    "chars": 2427,
     "explanatory": 7,
     "long": 0,
     "multiSentence": 0
@@ -714,7 +714,7 @@
     "multiSentence": 4
   },
   "_total": {
-    "chars": 167106,
+    "chars": 167042,
     "explanatory": 770,
     "long": 1,
     "multiSentence": 43

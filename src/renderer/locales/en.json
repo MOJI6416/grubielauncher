@@ -1319,7 +1319,6 @@
     "incompatibleShort": "Version differs from the instance",
     "nameRequired": "Give the server a name",
     "nameTooLong": "No longer than {{max}} characters",
-    "nameUnsupported": "The game will not keep these characters: {{characters}}",
     "duplicateName": "This name is already taken",
     "duplicateAddress": "This address is already in the list",
     "addressProblem": {

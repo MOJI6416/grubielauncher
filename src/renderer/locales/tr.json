@@ -1319,7 +1319,6 @@
     "incompatibleShort": "Sürüm kurulumdan farklı",
     "nameRequired": "Sunucuya bir ad verin",
     "nameTooLong": "En fazla {{max}} karakter",
-    "nameUnsupported": "Oyun şu karakterleri saklamaz: {{characters}}",
     "duplicateName": "Bu ad zaten var",
     "duplicateAddress": "Bu adres listede zaten var",
     "addressProblem": {

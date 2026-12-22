@@ -70,6 +70,12 @@ describe("servers.dat", () => {
     expect(icons).toEqual([65535, 0]);
   });
 
+  it("keeps emoji in a name", async () => {
+    const servers = [server({ name: "🗡 PvP 👨‍👩‍👧" })];
+    await writeNBT(servers, file);
+    expect(await readNBT(file)).toEqual(servers);
+  });
+
   it("reads an emoji name saved by the game", async () => {
     await fs.writeFile(
       file,

@@ -1336,7 +1336,6 @@
     "incompatibleShort": "Versão diferente da instância",
     "nameRequired": "Dê um nome ao servidor",
     "nameTooLong": "No máximo {{max}} caracteres",
-    "nameUnsupported": "O jogo não vai manter estes caracteres: {{characters}}",
     "duplicateName": "Esse nome já existe",
     "duplicateAddress": "Este endereço já está na lista",
     "addressProblem": {

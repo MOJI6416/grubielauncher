@@ -1353,7 +1353,6 @@
     "incompatibleShort": "Wersja inna niż w instancji",
     "nameRequired": "Nadaj serwerowi nazwę",
     "nameTooLong": "Nie dłużej niż {{max}} znaków",
-    "nameUnsupported": "Gra nie zachowa tych znaków: {{characters}}",
     "duplicateName": "Ta nazwa już istnieje",
     "duplicateAddress": "Ten adres jest już na liście",
     "addressProblem": {
