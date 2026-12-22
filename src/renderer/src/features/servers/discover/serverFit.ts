@@ -6,7 +6,7 @@ import type {
   ModrinthServerContent,
 } from "@/types/ModrinthServers";
 import { Provider } from "@/types/ModManager";
-import { toNbtSafeText } from "@/shared/nbtText";
+import { cutNbtText } from "@/shared/nbtText";
 import { MAX_SERVER_NAME } from "../serverList";
 
 export interface ServerFitInstance {
@@ -78,13 +78,8 @@ export function summarizeVersions(versions: string[]): string {
 }
 
 export function serverEntryOf(server: ModrinthServer): IServer {
-  const name = toNbtSafeText(server.name)
-    .trim()
-    .slice(0, MAX_SERVER_NAME)
-    .trim();
-
   return {
-    name: name || server.address,
+    name: cutNbtText(server.name, MAX_SERVER_NAME) || server.address,
     ip: server.address,
     acceptTextures: null,
   };

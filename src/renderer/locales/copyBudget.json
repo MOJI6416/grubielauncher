@@ -522,7 +522,7 @@
     "multiSentence": 0
   },
   "servers": {
-    "chars": 2471,
+    "chars": 2427,
     "explanatory": 7,
     "long": 0,
     "multiSentence": 0
@@ -557,14 +557,8 @@
     "long": 0,
     "multiSentence": 0
   },
-  "skin3d": {
-    "chars": 1387,
-    "explanatory": 5,
-    "long": 0,
-    "multiSentence": 4
-  },
   "skinStage": {
-    "chars": 298,
+    "chars": 299,
     "explanatory": 0,
     "long": 0,
     "multiSentence": 0
@@ -720,9 +714,9 @@
     "multiSentence": 4
   },
   "_total": {
-    "chars": 168472,
-    "explanatory": 775,
+    "chars": 167042,
+    "explanatory": 770,
     "long": 1,
-    "multiSentence": 47
+    "multiSentence": 43
   }
 }

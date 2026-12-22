@@ -7,7 +7,7 @@ import {
   isNbtLongArray,
   nbtNumber,
   nbtString,
-} from "./nbtTree";
+} from "./nbt/read";
 import {
   legacyBlockState,
   modernizeBlockState,

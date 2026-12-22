@@ -1338,7 +1338,6 @@
     "incompatibleShort": "Versión distinta a la de la instancia",
     "nameRequired": "Póngale un nombre al servidor",
     "nameTooLong": "No más de {{max}} caracteres",
-    "nameUnsupported": "El juego no guardará estos caracteres: {{characters}}",
     "duplicateName": "Ese nombre ya existe",
     "duplicateAddress": "Esta dirección ya está en la lista",
     "addressProblem": {

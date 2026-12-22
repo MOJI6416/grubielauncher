@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deserializeSync } from "@xmcl/nbt";
+import { readNbt } from "./nbt/read";
 import { DEFAULT_TINT, biomeTint, paintForBlock } from "@/shared/blockColors";
 import {
   EMPTY_HEIGHT,
@@ -23,7 +23,7 @@ import {
 } from "./chunkFixtures.test-helpers";
 
 function parse(buffer: Buffer): unknown {
-  return deserializeSync(new Uint8Array(buffer));
+  return readNbt(buffer);
 }
 
 function rgbOf(paint: ReturnType<typeof paintForBlock>): number[] {

@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { deserialize } from "@xmcl/nbt";
+import { deserialize } from "./nbt/read";
 import { readTestZip } from "./testZip";
 import fs from "fs-extra";
 import os from "os";

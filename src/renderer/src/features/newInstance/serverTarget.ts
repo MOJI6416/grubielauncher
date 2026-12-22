@@ -1,4 +1,4 @@
-import { toNbtSafeText } from "@/shared/nbtText";
+import { cutNbtText } from "@/shared/nbtText";
 
 const HOST_PATTERN = /^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9])?$/;
 const IPV4_PATTERN = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
@@ -60,11 +60,9 @@ export function serverListName(
   motd: string | null | undefined,
   host: string,
 ): string {
-  const line = toNbtSafeText(motd?.split("\n")[0] ?? "")
-    .replace(/§[0-9a-fk-or]/gi, "")
-    .trim();
+  const line = (motd?.split("\n")[0] ?? "").replace(/§[0-9a-fk-or]/gi, "");
 
-  return line.slice(0, 32).trim() || host;
+  return cutNbtText(line, 32) || host;
 }
 
 export function serverInstanceName(target: ServerTarget): string {

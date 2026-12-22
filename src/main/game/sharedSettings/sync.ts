@@ -1,7 +1,7 @@
 import fs from "fs-extra";
 import path from "path";
 import { createHash } from "crypto";
-import { deserialize } from "@xmcl/nbt";
+import { deserialize } from "../../utilities/nbt/read";
 import type { IServer } from "@/types/ServersList";
 import {
   SHARED_GROUPS,
@@ -13,7 +13,7 @@ import {
   type SharedOverview,
   type SharedProfileSummary,
 } from "@/types/SharedSettings";
-import { readNBT, writeNBT } from "../../utilities/nbt";
+import { readNBT, writeNBT } from "../../utilities/serversDat";
 import { readJSONFromArchive } from "../../utilities/archiver";
 import { copyContentFile } from "../../utilities/contentStore";
 import { isVersionRunning } from "../../utilities/worldBackups";

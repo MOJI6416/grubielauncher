@@ -8,7 +8,8 @@ import {
   readPoiChunk,
   scanChunkNbt,
 } from "./chunkNbt";
-import { NbtScanError, readNbtRoot } from "./nbtScan";
+import { readNbtRoot } from "./nbt/scan";
+import { NbtError } from "./nbt/tags";
 import {
   entityChunkNbt,
   flatChunkNbt,
@@ -73,11 +74,11 @@ describe("scanChunkNbt", () => {
 
   it("rejects payloads that are not a compound", () => {
     expect(() => scanChunkNbt(Buffer.from([0x08, 0x00, 0x00]))).toThrow(
-      NbtScanError,
+      NbtError,
     );
     expect(() =>
       scanChunkNbt(Buffer.from([0x0a, 0x00, 0x00, 0x03, 0x00, 0x01])),
-    ).toThrow(NbtScanError);
+    ).toThrow(NbtError);
   });
 
   it("normalises status names", () => {

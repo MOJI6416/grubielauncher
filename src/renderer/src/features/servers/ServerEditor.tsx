@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Activity, Loader2, X } from "@/components/icons";
 import { IServer } from "@/types/ServersList";
-import { toNbtSafeText } from "@/shared/nbtText";
+import { cutNbtText, toNbtSafeText } from "@/shared/nbtText";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -65,14 +65,6 @@ export function ServerEditor({
   );
 
   const trimmedName = toNbtSafeText(name).trim();
-  const droppedNameCharacters = useMemo(() => {
-    const found: string[] = [];
-    for (const char of name) {
-      if (toNbtSafeText(char) !== "" || found.includes(char)) continue;
-      found.push(char);
-    }
-    return found;
-  }, [name]);
 
   const nameProblem = !trimmedName
     ? t("servers.nameRequired")
@@ -116,11 +108,7 @@ export function ServerEditor({
       const result = await api.servers.ping(normalizeAddress(address));
       setProbe(result);
       if (result.online && !trimmedName && result.motd) {
-        setName(
-          toNbtSafeText(result.motd.split("\n")[0])
-            .trim()
-            .slice(0, MAX_SERVER_NAME),
-        );
+        setName(cutNbtText(result.motd.split("\n")[0], MAX_SERVER_NAME));
       }
     } catch (error) {
       showFailureToast(t("servers.testFailed"), error, {
@@ -182,12 +170,6 @@ export function ServerEditor({
           />
           {nameProblem && trimmedName ? (
             <span className="text-xs text-destructive">{nameProblem}</span>
-          ) : droppedNameCharacters.length > 0 ? (
-            <span className="text-xs text-warning">
-              {t("servers.nameUnsupported", {
-                characters: droppedNameCharacters.join(" "),
-              })}
-            </span>
           ) : null}
         </label>
 

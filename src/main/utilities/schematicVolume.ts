@@ -7,7 +7,8 @@ import {
   formatBlockState,
   parseBlockState,
 } from "@/shared/blockState";
-import { NbtCompound, inflateNbt, readNbtTree } from "./nbtTree";
+import { inflateNbt } from "./nbt/inflate";
+import { NbtCompound, readNbtTree } from "./nbt/read";
 import { openSchematicSource } from "./schematicFormats";
 import { MAX_FILE_BYTES, MAX_INFLATED_BYTES } from "./schematics";
 

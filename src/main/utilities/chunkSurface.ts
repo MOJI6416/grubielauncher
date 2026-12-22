@@ -3,7 +3,7 @@
  * block that is not see-through decides the pixel, water is tinted by depth
  * and the whole region gets relief shading from height differences.
  */
-import { deserialize } from "@xmcl/nbt";
+import { deserialize } from "./nbt/read";
 import {
   BiomeTint,
   BlockPaint,

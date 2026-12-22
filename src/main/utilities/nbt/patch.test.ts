@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { deserialize } from "@xmcl/nbt";
-import { patchNbtString, readNbtString } from "./nbtPatch";
+import { deserialize } from "./read";
+import { patchNbtString, readNbtString } from "./patch";
 
 function tagName(name: string): Buffer {
   const encoded = Buffer.from(name, "utf8");
@@ -13,12 +13,7 @@ function stringTag(name: string, value: string): Buffer {
   const encoded = Buffer.from(value, "utf8");
   const length = Buffer.alloc(2);
   length.writeUInt16BE(encoded.length, 0);
-  return Buffer.concat([
-    Buffer.from([0x08]),
-    tagName(name),
-    length,
-    encoded,
-  ]);
+  return Buffer.concat([Buffer.from([0x08]), tagName(name), length, encoded]);
 }
 
 function byteTag(name: string, value: number): Buffer {
@@ -69,6 +64,20 @@ describe("patchNbtString", () => {
     expect(parsed.Data.LevelName).toBe(longName);
   });
 
+  it("writes emoji the way Java reads them", () => {
+    const patched = patchNbtString(makeLevelDat("a"), "LevelName", "Мир 🗡");
+
+    expect(readNbtString(patched as Buffer, "LevelName")).toBe("Мир 🗡");
+    expect(patched?.includes(Buffer.from("eda0bdedb7a1", "hex"))).toBe(true);
+    expect(patched?.includes(Buffer.from("🗡", "utf8"))).toBe(false);
+  });
+
+  it("refuses a name longer than the format allows", () => {
+    expect(
+      patchNbtString(makeLevelDat("a"), "LevelName", "x".repeat(65536)),
+    ).toBeNull();
+  });
+
   it("keeps every sibling tag intact", async () => {
     const patched = patchNbtString(
       makeLevelDat("Old world"),
@@ -89,10 +98,7 @@ describe("patchNbtString", () => {
 
   it("refuses to patch when the tag signature appears more than once", () => {
     const decoy = stringTag("LevelName", "decoy");
-    const ambiguous = Buffer.concat([
-      makeLevelDat("Real world"),
-      decoy,
-    ]);
+    const ambiguous = Buffer.concat([makeLevelDat("Real world"), decoy]);
 
     expect(patchNbtString(ambiguous, "LevelName", "Renamed")).toBeNull();
     expect(readNbtString(ambiguous, "LevelName")).toBeNull();

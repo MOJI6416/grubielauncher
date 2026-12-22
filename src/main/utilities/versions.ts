@@ -1,7 +1,7 @@
 import { checkModpack, isPrismInstance } from "./modManager";
 import { ModManager } from "../services/ModManager";
 import { removeInstanceIdSync } from "./instanceId";
-import { readNBT } from "./nbt";
+import { readNBT } from "./serversDat";
 import type { IImportModpack, IVersionConf } from "@/types/IVersion";
 import { stripJavaOverride } from "@/shared/javaRuntime";
 import { withoutLaunchCommands } from "@/shared/instanceSettings";

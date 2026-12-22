@@ -1353,7 +1353,6 @@
     "incompatibleShort": "Версія відрізняється від збірки",
     "nameRequired": "Дайте серверу назву",
     "nameTooLong": "Не довше {{max}} символів",
-    "nameUnsupported": "Гра не збереже ці символи: {{characters}}",
     "duplicateName": "Така назва вже є",
     "duplicateAddress": "Ця адреса вже є у списку",
     "addressProblem": {

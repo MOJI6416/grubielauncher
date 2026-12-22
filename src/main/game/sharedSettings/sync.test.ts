@@ -2,10 +2,10 @@ import os from "node:os";
 import path from "node:path";
 import { readFileSync } from "node:fs";
 import fs from "fs-extra";
-import { serialize, TagType, setPrototypeOf } from "@xmcl/nbt";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { IServer } from "@/types/ServersList";
 import type { SharedInstanceRef } from "@/types/SharedSettings";
+import { nbt, writeNbt } from "../../utilities/nbt/write";
 
 let root = "";
 
@@ -15,7 +15,7 @@ vi.mock("../../utilities/contentStore", () => ({
   copyContentFile: (source: string, target: string) => fs.copy(source, target),
 }));
 
-const { readNBT, writeNBT } = await import("../../utilities/nbt");
+const { readNBT, writeNBT } = await import("../../utilities/serversDat");
 const { createZipArchive } = await import("../../utilities/archiver");
 const sync = await import("./sync");
 const { getOption, parseOptionsText } = await import("./optionsText");
@@ -42,9 +42,7 @@ const server = (name: string, ip: string): IServer => ({
 });
 
 async function hotbar(file: string, dataVersion: number) {
-  const data = { DataVersion: dataVersion };
-  setPrototypeOf(data, { DataVersion: TagType.Int } as never);
-  await fs.outputFile(file, await serialize(data));
+  await fs.outputFile(file, writeNbt({ DataVersion: nbt.int(dataVersion) }));
 }
 
 async function pack(file: string, format: number) {

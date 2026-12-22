@@ -1,21 +1,12 @@
 import { IServer } from '@/types/ServersList'
 import { toNbtSafeText } from '@/shared/nbtText'
-import { deserialize, serialize, setPrototypeOf, TagType } from '@xmcl/nbt'
 import fs from 'fs-extra'
 import path from 'path'
 import { randomUUID } from 'crypto'
-
-const serverInfoSchema = {
-  name: TagType.String,
-  ip: TagType.String,
-  icon: TagType.String,
-  acceptTextures: TagType.Byte,
-  hidden: TagType.Byte
-}
-
-const serversDatSchema = {
-  servers: [serverInfoSchema]
-}
+import { deserialize } from './nbt/read'
+import { NBT_TAG } from './nbt/tags'
+import { fitsNbtText } from './nbt/text'
+import { nbt, writeNbt, type NbtTag } from './nbt/write'
 
 export class ServersDatParseError extends Error {
   constructor(filePath: string, cause: unknown) {
@@ -29,38 +20,27 @@ function normalizeByteFlag(value: unknown): number | null {
   return value === 0 || value === 1 ? value : null
 }
 
-export async function writeNBT(servers: IServer[], filePath: string) {
-  const data = {
-    servers: servers.map((s) => {
-      const server: {
-        name: string
-        ip: string
-        icon: string
-        acceptTextures?: number
-        hidden?: number
-      } = {
-        name: toNbtSafeText(s.name),
-        ip: toNbtSafeText(s.ip),
-        icon: toNbtSafeText(s.icon || '')
-      }
-
-      const acceptTextures = normalizeByteFlag(s.acceptTextures)
-      if (acceptTextures !== null) {
-        server.acceptTextures = acceptTextures
-      }
-
-      const hidden = normalizeByteFlag(s.hidden)
-      if (hidden !== null) {
-        server.hidden = hidden
-      }
-
-      return server
-    })
+function serverTag(server: IServer): NbtTag {
+  const icon = toNbtSafeText(server.icon || '')
+  const fields: Record<string, NbtTag> = {
+    name: nbt.string(toNbtSafeText(server.name)),
+    ip: nbt.string(toNbtSafeText(server.ip)),
+    icon: nbt.string(fitsNbtText(icon) ? icon : '')
   }
 
-  setPrototypeOf(data, serversDatSchema as any)
+  const acceptTextures = normalizeByteFlag(server.acceptTextures)
+  if (acceptTextures !== null) fields.acceptTextures = nbt.byte(acceptTextures)
 
-  const buffer = await serialize(data)
+  const hidden = normalizeByteFlag(server.hidden)
+  if (hidden !== null) fields.hidden = nbt.byte(hidden)
+
+  return nbt.compound(fields)
+}
+
+export async function writeNBT(servers: IServer[], filePath: string) {
+  const buffer = writeNbt({
+    servers: nbt.list(NBT_TAG.Compound, servers.map(serverTag))
+  })
   const tmpPath = `${filePath}.${randomUUID()}.tmp`
 
   await fs.ensureDir(path.dirname(filePath))
