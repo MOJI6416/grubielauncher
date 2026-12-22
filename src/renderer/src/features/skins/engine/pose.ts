@@ -2,7 +2,7 @@ import { BONES, BONE, BONE_COUNT, BONE_REST, type BoneName } from "./rig";
 import {
   composeTransform,
   lerp,
-  lerpAngle,
+  wrapAngle,
   multiplyInto,
   type Vec3,
 } from "./math";
@@ -85,12 +85,15 @@ export function blendPoses(
   from: Pose,
   to: Pose,
   amount: number,
+  turns: Pose = new Float32Array(out.length),
 ): void {
   for (let index = 0; index < out.length; index += 1) {
-    out[index] =
-      index % JOINT_STRIDE < 3
-        ? lerpAngle(from[index], to[index], amount)
-        : lerp(from[index], to[index], amount);
+    if (index % JOINT_STRIDE < 3) {
+      turns[index] += wrapAngle(to[index] - from[index] - turns[index]);
+      out[index] = from[index] + turns[index] * amount;
+    } else {
+      out[index] = lerp(from[index], to[index], amount);
+    }
   }
 }
 

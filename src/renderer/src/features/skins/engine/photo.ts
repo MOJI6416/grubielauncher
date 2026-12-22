@@ -1,30 +1,38 @@
-import { writeClip, type ClipName } from "./clips";
+import { clipSeconds, writeClip, type ClipName } from "./clips";
 import { GifWriter, PaletteBuilder, type GifFrame } from "./gif";
-import { TAU } from "./math";
-import { createPose } from "./pose";
+import { TAU, smoothstep } from "./math";
+import { blendPoses, createPose, type Pose } from "./pose";
 import { sharedRenderer, wakeStage } from "./stage";
 import type { SkinViewer } from "./viewer";
 
 const TILE = 1024;
 
-export const CLIP_PERIODS: Record<ClipName, number> = {
-  none: 3,
-  idle: Math.PI,
-  walk: TAU / 8,
-  run: TAU / 15,
-  fly: 3,
-  wave: 2,
-  crouch: 2.4,
-  dance: 2 / 2.2,
-};
-
 const SHORTEST_LOOP = 2.4;
+const TURN_SECONDS = 3;
 const FLY_SETTLED = 6;
+const SEAM_SHARE = 0.2;
 
 export function loopSeconds(clip: ClipName): number {
-  const period = CLIP_PERIODS[clip];
+  const period = clipSeconds(clip);
 
   return period * Math.max(1, Math.ceil(SHORTEST_LOOP / period - 1e-6));
+}
+
+const seam = createPose();
+
+export function writeLoop(
+  pose: Pose,
+  clip: ClipName,
+  share: number,
+  seconds: number,
+): void {
+  const period = clipSeconds(clip);
+  const length = period * Math.max(1, Math.round(seconds / period));
+  const at = (clip === "fly" ? FLY_SETTLED : 0) + share * length;
+  writeClip(pose, clip, at);
+  if (share <= 1 - SEAM_SHARE) return;
+  writeClip(seam, clip, at - length);
+  blendPoses(pose, pose, seam, smoothstep(1 - (1 - share) / SEAM_SHARE));
 }
 
 export interface PhotoTile {
@@ -153,7 +161,7 @@ export async function takeLoop(
       const { clipName, holding } = actor.animator;
       return Math.max(seconds, holding ? 0 : loopSeconds(clipName));
     },
-    turning ? CLIP_PERIODS.none : 0,
+    turning ? TURN_SECONDS : 0,
   );
   const count = Math.max(2, Math.round(longest * framesPerSecond));
   const { context } = openCanvas(width, height, true);
@@ -173,8 +181,7 @@ export async function takeLoop(
       actors.forEach((actor, order) => {
         const { animator, placement } = actor;
         if (!animator.holding) {
-          const start = animator.clipName === "fly" ? FLY_SETTLED : 0;
-          writeClip(scratch, animator.clipName, start + share * longest);
+          writeLoop(scratch, animator.clipName, share, longest);
           animator.show(scratch);
         }
         placement.yaw = kept[order].yaw + (turning ? share * TAU : 0);

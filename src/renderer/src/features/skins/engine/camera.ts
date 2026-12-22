@@ -13,7 +13,7 @@ export const MAX_DISTANCE = 256;
 
 const DEPTH_OFFSET = 4.5;
 const REFERENCE_HALF_HEIGHT = 16.5;
-const HALF_FOV_TANGENT = Math.tan(CAMERA_FOV / 2);
+export const HALF_FOV_TANGENT = Math.tan(CAMERA_FOV / 2);
 const WHEEL_STEP = 0.95;
 
 export interface Camera {
