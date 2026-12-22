@@ -13,7 +13,6 @@ import {
   pushIpcFailure,
   showFailureToast,
 } from "@renderer/utilities/failures";
-import { playSound } from "@renderer/utilities/sounds";
 import { describeUpdateError } from "@renderer/features/appUpdate/updateError";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 import { openGroupChat } from "@renderer/features/friends/chatHandoff";
@@ -96,7 +95,6 @@ export function SystemEventsHost() {
   useEffect(() => {
     const unsubscribeUpdateFailed = api.events.onUpdateFailed((payload) => {
       window.setTimeout(() => {
-        playSound("error");
         if (payload?.reason === "loop") {
           toast.warning(tRef.current("app.updateLoopTitle"), {
             id: "update-loop",
@@ -139,7 +137,6 @@ export function SystemEventsHost() {
         pendingNotices.delete(timer);
         if (isFailureHandled(entry)) return;
 
-        playSound("error");
         const local = ["disk", "game", "launcher"].includes(
           payload.failure?.side ?? "disk",
         );
@@ -169,7 +166,6 @@ export function SystemEventsHost() {
           return;
         }
 
-        playSound("error");
         toast.error(tRef.current("serverManager.syncFailed"), {
           description: entries || notice.reason,
           details: entries ? notice.reason : undefined,

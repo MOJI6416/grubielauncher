@@ -1,5 +1,6 @@
 import { useEffect, type ReactElement, type ReactNode } from "react";
 import { toast as sonner } from "sonner";
+import { playSound, type SoundId } from "./sound";
 import {
   ToastCard,
   type ToastAction,
@@ -24,6 +25,7 @@ export interface ToastOptions {
   dismissible?: boolean;
   onDismiss?: () => void;
   onAutoClose?: () => void;
+  sound?: SoundId | null;
 }
 
 interface Entry {
@@ -45,6 +47,14 @@ const ACTION_MIN_MS = 8000;
 const FREE_CHARS = 60;
 const READ_MS_PER_CHAR = 50;
 const MAX_MS = 15000;
+
+const TONE_SOUND: Record<ToastTone, SoundId | null> = {
+  success: "success",
+  info: "info",
+  warning: "warning",
+  error: "error",
+  progress: null,
+};
 
 const entries = new Map<ToastId, Entry>();
 
@@ -164,6 +174,8 @@ function show(tone: ToastTone, title: string, options: ToastOptions = {}): Toast
   };
   entries.set(id, entry);
   render(id, entry);
+  const sound = options.sound === undefined ? TONE_SOUND[tone] : options.sound;
+  if (sound && (repeated || previous?.tone !== tone)) playSound(sound);
   return id;
 }
 

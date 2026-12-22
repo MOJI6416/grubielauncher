@@ -41,7 +41,7 @@ import {
   micIssueTitleKey,
 } from "@renderer/features/voice/errors";
 import { showFailureToast } from "@renderer/utilities/failures";
-import { playVoiceSound } from "@renderer/utilities/sounds";
+import { testSound } from "@renderer/utilities/sound";
 import {
   voiceGetDevices,
   voiceGetSavedDevice,
@@ -495,7 +495,7 @@ export function SpeakerTest() {
       variant="outline"
       size="sm"
       className="shrink-0"
-      onClick={() => playVoiceSound("join", { force: true })}
+      onClick={() => testSound("voice-join")}
     >
       <Volume2 className="size-3.5" />
       {t("voice.speakerTest")}

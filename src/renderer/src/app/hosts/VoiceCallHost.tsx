@@ -16,10 +16,22 @@ import {
 import { showErrorToast } from "@renderer/utilities/errorToast";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
-import { startCallSound, stopCallSound } from "@renderer/utilities/voiceCallSounds";
+import { loopSound, playSound } from "@renderer/utilities/sound";
 import { voiceConnect } from "@renderer/utilities/voiceClient";
 
 const api = window.api;
+
+let stopRinging: (() => void) | null = null;
+
+function ring(sound: "call-incoming" | "call-outgoing") {
+  stopRinging?.();
+  stopRinging = loopSound(sound);
+}
+
+function stopRing() {
+  stopRinging?.();
+  stopRinging = null;
+}
 
 export function VoiceCallHost() {
   const { t } = useTranslation();
@@ -51,7 +63,7 @@ export function VoiceCallHost() {
         callId: data.callId,
         peer: data.caller,
       });
-      startCallSound("incoming");
+      ring("call-incoming");
 
       await api.other.notify({
         title: tRef.current("voiceCall.notificationTitle"),
@@ -72,7 +84,7 @@ export function VoiceCallHost() {
         callId: data.callId,
         peer: data.recipient,
       });
-      startCallSound("outgoing");
+      ring("call-outgoing");
     };
 
     const onVoiceCallAccepted = async (data: {
@@ -81,7 +93,7 @@ export function VoiceCallHost() {
       grant: IVoiceTokenResponse;
       peer: IVoiceCallPeer;
     }) => {
-      stopCallSound();
+      stopRing();
       setVoiceCall(INITIAL_VOICE_CALL);
 
       try {
@@ -101,7 +113,8 @@ export function VoiceCallHost() {
       const current = store.get(voiceCallAtom);
       if (current.status === "idle" || current.callId !== data?.callId) return;
 
-      stopCallSound();
+      stopRing();
+      if (data.reason !== "error") playSound("call-end");
       setVoiceCall(INITIAL_VOICE_CALL);
 
       const nickname = current.peer?.nickname || "";
@@ -127,7 +140,7 @@ export function VoiceCallHost() {
     };
 
     const onVoiceCallError = (data: { code?: string }) => {
-      stopCallSound();
+      stopRing();
       setVoiceCall(INITIAL_VOICE_CALL);
 
       if (data?.code === "busy") {
@@ -150,7 +163,7 @@ export function VoiceCallHost() {
     };
 
     const onDisconnect = () => {
-      stopCallSound();
+      stopRing();
       setVoiceCall(INITIAL_VOICE_CALL);
     };
 
@@ -168,7 +181,7 @@ export function VoiceCallHost() {
       friendSocket.off("voiceCallEnded", onVoiceCallEnded);
       friendSocket.off("voiceCallError", onVoiceCallError);
       friendSocket.off("disconnect", onDisconnect);
-      stopCallSound();
+      stopRing();
     };
   }, [friendSocket, localFriendsRef, setVoiceCall, tRef]);
 

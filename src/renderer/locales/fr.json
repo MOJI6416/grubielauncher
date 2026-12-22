@@ -1774,7 +1774,18 @@
     "packAnalyticsDescription": "L’auteur du modpack ne voit que des totaux sans pseudos : joueurs, temps de jeu et plantages",
     "aiLogAnalysis": "Envoyer les journaux de plantage à l’analyse IA sans demander",
     "aiLogAnalysisDescription": "Avant l’envoi, chemins, pseudos et données de connexion sont retirés du journal",
-    "sounds": "Sons des notifications",
+    "sounds": "Sons",
+    "sound": {
+      "set": "Jeu de sons",
+      "gameMissing": "Disponibles une fois le jeu installé, en attendant, sons Grubie",
+      "listen": "Écouter : {{name}}",
+      "groups": {
+        "interface": "Boutons et menus",
+        "events": "Lancement et installation",
+        "messages": "Messages et demandes",
+        "voice": "Voix et appels"
+      }
+    },
     "hideServerInRpc": "Masquer le serveur dans Discord",
     "discordGroup": "Discord",
     "discordActivity": "Afficher l’activité dans Discord",
@@ -2124,8 +2135,8 @@
         "keywords": "zoom échelle taille police texte plus grand plus petit boutons grands petits"
       },
       "sounds": {
-        "title": "Sons des notifications",
-        "keywords": "son audio notification muet volume d’installation plantage invitations d’amis"
+        "title": "Sons",
+        "keywords": "son audio notification muet volume d’installation plantage invitations d’amis clics boutons minecraft appel"
       },
       "logFontSize": {
         "title": "Taille du texte des journaux",

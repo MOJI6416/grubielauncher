@@ -1753,7 +1753,18 @@
     "packAnalyticsDescription": "The modpack author sees only totals without nicknames: players, playtime and crashes",
     "aiLogAnalysis": "Send crash logs for AI analysis without asking",
     "aiLogAnalysisDescription": "Paths, nicknames and sign-in data are removed from the log before sending",
-    "sounds": "Notification sounds",
+    "sounds": "Sounds",
+    "sound": {
+      "set": "Sound set",
+      "gameMissing": "Available after the game is installed, until then Grubie sounds play",
+      "listen": "Listen: {{name}}",
+      "groups": {
+        "interface": "Buttons and menus",
+        "events": "Launch and installs",
+        "messages": "Messages and requests",
+        "voice": "Voice and calls"
+      }
+    },
     "hideServerInRpc": "Hide server in Discord",
     "discordGroup": "Discord",
     "discordActivity": "Show activity in Discord",
@@ -2100,8 +2111,8 @@
         "keywords": "zoom scale size font text bigger smaller dpi buttons"
       },
       "sounds": {
-        "title": "Notification sounds",
-        "keywords": "sound audio notification mute volume loudness install finished crash friend invites"
+        "title": "Sounds",
+        "keywords": "sound sounds audio notification mute volume loudness clicks buttons minecraft set install finished crash friend invites call"
       },
       "logFontSize": {
         "title": "Log text size",
