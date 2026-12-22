@@ -13,7 +13,8 @@ const state = vi.hoisted(() => ({
   responses: new Map<string, () => unknown>(),
   requested: [] as string[],
   files: new Map<string, string>(),
-  downloads: [] as DownloadItem[]
+  downloads: [] as DownloadItem[],
+  mojangReachable: null as boolean | null
 }))
 
 vi.mock('../utilities/other', () => ({
@@ -26,7 +27,7 @@ vi.mock('../journal/journal', () => ({
 
 vi.mock('../utilities/mirrorState', () => ({
   getDownloadSource: () => 'auto',
-  getMojangReachable: () => null,
+  getMojangReachable: () => state.mojangReachable,
   isMirrorDisabled: () => false
 }))
 
@@ -41,7 +42,7 @@ vi.mock('axios', () => ({
       state.requested.push(url)
       const respond = state.responses.get(url)
       if (!respond) throw new Error(`ENOTFOUND ${url}`)
-      return { data: respond() }
+      return { data: await respond() }
     }
   }
 }))
@@ -110,9 +111,11 @@ describe('companion manifest from the CDN', () => {
     state.requested = []
     state.files.clear()
     state.downloads = []
+    state.mojangReachable = null
   })
 
   afterEach(async () => {
+    vi.useRealTimers()
     await fs.remove(state.root)
   })
 
@@ -122,6 +125,31 @@ describe('companion manifest from the CDN', () => {
     expect(candidates[0]).toBe(COMPANION_MANIFEST_URL)
     expect(candidates).toContain(MIRROR_URL)
     expect(new Set(candidates).size).toBe(candidates.length)
+  })
+
+  it('asks the mirror first when direct addresses are known to be blocked', async () => {
+    state.mojangReachable = false
+    const { companionManifestCandidates, refreshCompanionManifest } = await freshModule()
+    expect(companionManifestCandidates().slice(0, 2)).toEqual([MIRROR_URL, COMPANION_MANIFEST_URL])
+
+    serve(MIRROR_URL, envelopeText(3))
+    expect((await refreshCompanionManifest())?.sequence).toBe(3)
+    expect(state.requested).toEqual([MIRROR_URL])
+  })
+
+  it('does not wait for a silent CDN before it asks the mirror', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    const { refreshCompanionManifest } = await freshModule()
+    state.responses.set(COMPANION_MANIFEST_URL, () => new Promise(() => {}))
+    serve(MIRROR_URL, envelopeText(3))
+
+    const refreshed = refreshCompanionManifest()
+    while (!state.requested.length) await new Promise((resolve) => setImmediate(resolve))
+    expect(state.requested).toEqual([COMPANION_MANIFEST_URL])
+
+    await vi.advanceTimersByTimeAsync(2000)
+    expect((await refreshed)?.sequence).toBe(3)
+    expect(state.requested).toEqual([COMPANION_MANIFEST_URL, MIRROR_URL])
   })
 
   it('keeps the verified envelope and its sequence', async () => {

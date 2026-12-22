@@ -7,7 +7,10 @@ import { appendServerConsole, resetServerConsole } from "../game/serverConsole";
 import { GameOutputLog } from "./gameOutputLog";
 
 vi.mock("../utilities/other", () => ({ getLauncherPaths: () => ({}) }));
-vi.mock("../utilities/connectivityTest", () => ({ runConnectivityTests: async () => [] }));
+vi.mock("../utilities/connectivityTest", () => ({
+  KNOCK_GAP_MS: 55,
+  runConnectivityTests: async () => [],
+}));
 vi.mock("../utilities/runtime", () => ({ gameRuntime: { processes: new Map() } }));
 vi.mock("../utilities/accounts", () => ({
   getAccountKey: () => "",

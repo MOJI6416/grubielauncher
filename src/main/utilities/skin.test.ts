@@ -3,6 +3,7 @@ import axios from 'axios'
 import { PNG } from 'pngjs'
 import {
   assertSkinBuffer,
+  expandCroppedCape,
   isSupportedSkinGeometry,
   readPngHeader,
   resolveElybySkinUrl
@@ -22,6 +23,30 @@ describe('readPngHeader', () => {
   it('rejects buffers that are not PNG at all', () => {
     expect(readPngHeader(Buffer.from('not a png at all, really'))).toBeNull()
     expect(readPngHeader(Buffer.alloc(4))).toBeNull()
+  })
+})
+
+describe('expandCroppedCape', () => {
+  it('puts an old cropped cape onto the full sheet', () => {
+    const cape = PNG.sync.read(expandCroppedCape(makePng(22, 17))!)
+
+    expect([cape.width, cape.height]).toEqual([64, 32])
+    expect(cape.data[3]).toBe(255)
+    expect(cape.data[(16 * 64 + 21) * 4 + 3]).toBe(255)
+    expect(cape.data[(16 * 64 + 22) * 4 + 3]).toBe(0)
+    expect(cape.data[(17 * 64 + 21) * 4 + 3]).toBe(0)
+  })
+
+  it('keeps the scale of a sharper cape', () => {
+    const size = readPngHeader(expandCroppedCape(makePng(92, 44))!)
+
+    expect(size).toEqual({ width: 128, height: 64 })
+  })
+
+  it('leaves full capes and other pictures alone', () => {
+    expect(expandCroppedCape(makePng(64, 32))).toBeNull()
+    expect(expandCroppedCape(makePng(100, 100))).toBeNull()
+    expect(expandCroppedCape(Buffer.from('not a picture'))).toBeNull()
   })
 })
 
@@ -51,9 +76,18 @@ describe('assertSkinBuffer', () => {
     expect(() => assertSkinBuffer(makePng(2000, 1000))).toThrow()
   })
 
+  it('names the reason with a code the wardrobe can explain', () => {
+    expect(() => assertSkinBuffer(makePng(22, 17), 'cape')).toThrow(
+      /^cape_image_unsupported$/
+    )
+    expect(() => assertSkinBuffer(Buffer.from('not a picture'))).toThrow(
+      /^skin_image_unsupported$/
+    )
+  })
+
   it('refuses oversized files without looking at the pixels', () => {
     expect(() => assertSkinBuffer(Buffer.alloc(2 * 1024 * 1024))).toThrow(
-      /too large/
+      /^skin_file_too_large$/
     )
   })
 })

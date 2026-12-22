@@ -4,8 +4,11 @@ import axios from "axios";
 import { DownloadSource, normalizeSettings } from "@/types/Settings";
 import { ConnectivityCheckResult } from "@/types/Connectivity";
 
+const MOJANG_RECHECK_MS = 2 * 60 * 1000;
+
 let downloadSource: DownloadSource = "auto";
 let mojangReachable: boolean | null = null;
+let mojangCheckedAt = 0;
 
 const MIRROR_FAILURE_THRESHOLD = 5;
 const MIRROR_COOLDOWN_MS = 5 * 60 * 1000;
@@ -44,11 +47,19 @@ export function setDownloadSource(source: DownloadSource): void {
 }
 
 export function getMojangReachable(): boolean | null {
+  if (
+    mojangReachable === false &&
+    Date.now() - mojangCheckedAt >= MOJANG_RECHECK_MS
+  ) {
+    mojangCheckedAt = Date.now();
+    void probeMojangReachable();
+  }
   return mojangReachable;
 }
 
 export function setMojangReachable(value: boolean | null): void {
   mojangReachable = value;
+  mojangCheckedAt = Date.now();
 }
 
 export async function probeMojangReachable(): Promise<boolean> {

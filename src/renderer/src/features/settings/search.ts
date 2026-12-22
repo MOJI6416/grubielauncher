@@ -41,8 +41,15 @@ function haystack(entry: SettingsSearchEntry): string {
   );
 }
 
+const CYRILLIC_WORD = /^[а-яіїєґ]{6,}$/;
+const CYRILLIC_ENDING = /[аеиоуыэюяйьіїє]{1,2}$/;
+
+function wordStem(word: string): string {
+  return CYRILLIC_WORD.test(word) ? word.replace(CYRILLIC_ENDING, "") : word;
+}
+
 function matches(text: string, parts: string[]): boolean {
-  return parts.every((part) => text.includes(part));
+  return parts.every((part) => text.includes(wordStem(part)));
 }
 
 export function searchSettings(
@@ -88,10 +95,11 @@ export function highlightParts(
   text: string,
   query: string,
 ): { text: string; hit: boolean }[] {
-  const needle = normalize(query);
+  const source = normalize(text);
+  const typed = normalize(query);
+  const needle = source.includes(typed) ? typed : wordStem(typed);
   if (!needle) return [{ text, hit: false }];
 
-  const source = normalize(text);
   const result: { text: string; hit: boolean }[] = [];
   let cursor = 0;
 

@@ -4,6 +4,7 @@ import fs from "fs";
 import path from "path";
 import { attachApiHostFallback } from "../utilities/apiHost";
 import { check, handleSafe } from "../utilities/ipc";
+import { openPath } from "../utilities/openPath";
 import {
   getJournalStatus,
   journal,
@@ -272,7 +273,7 @@ export function registerSupportIpc() {
     if (!status.dir) return false;
     await journal.flush();
     await fs.promises.mkdir(status.dir, { recursive: true });
-    return (await shell.openPath(status.dir)) === "";
+    return (await openPath(status.dir)) === "";
   });
 
   handleSafe<SupportReportPrepared | null>(

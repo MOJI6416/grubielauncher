@@ -348,7 +348,7 @@
     "multiSentence": 0
   },
   "manageSkins": {
-    "chars": 4916,
+    "chars": 4996,
     "explanatory": 20,
     "long": 0,
     "multiSentence": 0
@@ -720,7 +720,7 @@
     "multiSentence": 4
   },
   "_total": {
-    "chars": 170207,
+    "chars": 170287,
     "explanatory": 783,
     "long": 1,
     "multiSentence": 47

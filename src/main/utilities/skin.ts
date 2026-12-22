@@ -34,23 +34,55 @@ export function isSupportedSkinGeometry(size: PngDimensions | null): boolean {
   return size.width === size.height * 2 && size.width % 64 === 0 && size.width <= 1024
 }
 
-export function assertSkinBuffer(buffer: Buffer, label = 'skin'): PngDimensions {
+export function assertSkinBuffer(
+  buffer: Buffer,
+  label: 'skin' | 'cape' = 'skin'
+): PngDimensions {
   if (buffer.length > MAX_SKIN_FILE_BYTES) {
-    throw new Error(`Unsupported ${label}: file is too large`)
+    throw new Error(`${label}_file_too_large`)
   }
 
   const size = readPngHeader(buffer)
   if (!isSupportedSkinGeometry(size)) {
-    throw new Error(`Unsupported ${label}: expected a 64x64 or 64x32 PNG`)
+    throw new Error(`${label}_image_unsupported`)
   }
 
   return size as PngDimensions
 }
 
+const CROPPED_CAPE_SIZES = [
+  { width: 22, height: 17 },
+  { width: 46, height: 22 }
+]
+
+export function expandCroppedCape(buffer: Buffer): Buffer | null {
+  if (buffer.length > MAX_SKIN_FILE_BYTES) return null
+
+  const size = readPngHeader(buffer)
+  if (!size) return null
+
+  const base = CROPPED_CAPE_SIZES.find(
+    (entry) =>
+      size.width % entry.width === 0 &&
+      size.width * entry.height === size.height * entry.width
+  )
+  if (!base) return null
+
+  const scale = size.width / base.width
+  const full = { width: 64 * scale, height: 32 * scale }
+  if (!isSupportedSkinGeometry(full)) return null
+
+  const cropped = PNG.sync.read(buffer)
+  const cape = new PNG(full)
+  PNG.bitblt(cropped, cape, 0, 0, size.width, size.height, 0, 0)
+
+  return PNG.sync.write(cape)
+}
+
 async function readPngFile(filePath: string): Promise<PNG> {
   const stats = await fs.promises.stat(filePath)
   if (stats.size > MAX_SKIN_FILE_BYTES) {
-    throw new Error('Unsupported skin: file is too large')
+    throw new Error('skin_file_too_large')
   }
 
   const buffer = await fs.promises.readFile(filePath)
