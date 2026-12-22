@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { atom, getDefaultStore, useAtomValue } from "jotai";
+import { versionsAtom } from "@renderer/stores/atoms";
 import { forgetContinueCache } from "./continueCache";
 
 export const instanceDataRevisionAtom = atom(0);
@@ -9,6 +10,11 @@ export function bumpInstanceDataRevision(): void {
 
   forgetContinueCache();
   store.set(instanceDataRevisionAtom, store.get(instanceDataRevisionAtom) + 1);
+}
+
+export function announceSavedInstance(): void {
+  getDefaultStore().set(versionsAtom, (previous) => [...previous]);
+  bumpInstanceDataRevision();
 }
 
 let listeners = 0;
