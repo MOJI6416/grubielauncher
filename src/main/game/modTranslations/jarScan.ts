@@ -1,7 +1,6 @@
 import path from "path";
 import fs from "fs-extra";
-import yauzl from "yauzl";
-import type { Entry, ZipFile } from "yauzl";
+import { openZipBuffer, openZipFile, type ZipReader } from "../../utilities/zipReader";
 import {
   BookDoc,
   docId,
@@ -73,66 +72,14 @@ interface ScanState {
 type Read = () => Promise<Buffer>;
 type Visit = (name: string, size: number, read: Read) => Promise<void>;
 type Walker = (visit: Visit) => Promise<void>;
-type ZipOpener = (callback: (error: Error | null, zip?: ZipFile) => void) => void;
 
-const ZIP_OPTIONS = {
-  lazyEntries: true,
-  autoClose: false,
-  decodeStrings: false,
-  validateEntrySizes: true,
-} as const;
-
-function openZip(open: ZipOpener): Promise<ZipFile> {
-  return new Promise((resolve, reject) =>
-    open((error, zip) =>
-      error || !zip ? reject(error ?? new Error("Cannot open zip")) : resolve(zip),
-    ),
-  );
-}
-
-function readEntry(zip: ZipFile, entry: Entry): Promise<Buffer> {
-  return new Promise((resolve, reject) => {
-    zip.openReadStream(entry, (error, stream) => {
-      if (error || !stream) {
-        reject(error ?? new Error("Cannot read zip entry"));
-        return;
-      }
-      const chunks: Buffer[] = [];
-      stream.on("data", (chunk: Buffer) => chunks.push(chunk));
-      stream.on("error", reject);
-      stream.on("end", () => resolve(Buffer.concat(chunks)));
-    });
-  });
-}
-
-function entryName(entry: Entry): string {
-  return (entry.fileName as unknown as Buffer)
-    .toString("utf8")
-    .replace(/\\/g, "/");
-}
-
-function zipWalker(zip: ZipFile): Walker {
-  return (visit) =>
-    new Promise<void>((resolve, reject) => {
-      let failed = false;
-      zip.on("entry", (entry: Entry) => {
-        const name = entryName(entry);
-        const task = name.endsWith("/")
-          ? Promise.resolve()
-          : visit(name, entry.uncompressedSize, () => readEntry(zip, entry));
-        task
-          .then(() => zip.readEntry())
-          .catch((error) => {
-            failed = true;
-            reject(error);
-          });
-      });
-      zip.on("end", () => {
-        if (!failed) resolve();
-      });
-      zip.on("error", reject);
-      zip.readEntry();
-    });
+function zipWalker(zip: ZipReader): Walker {
+  return async (visit) => {
+    for (const record of zip.records) {
+      if (record.name.endsWith("/")) continue;
+      await visit(record.name, record.size, () => zip.read(record));
+    }
+  };
 }
 
 async function listDirectory(
@@ -314,16 +261,14 @@ async function collect(
   }
 
   for (const buffer of nestedJars) {
-    let inner: ZipFile | null = null;
+    let inner: ZipReader | null = null;
     try {
-      inner = await openZip((callback) =>
-        yauzl.fromBuffer(buffer, ZIP_OPTIONS, callback),
-      );
+      inner = await openZipBuffer(buffer);
       await collect(zipWalker(inner), state, true);
     } catch {
       continue;
     } finally {
-      inner?.close();
+      await inner?.close();
     }
   }
 
@@ -391,9 +336,7 @@ export async function scanSource(
       await collect(directoryWalker(sourcePath, assetsRoot), state, true, true),
     );
   }
-  const zip = await openZip((callback) =>
-    yauzl.open(sourcePath, ZIP_OPTIONS, callback),
-  );
+  const zip = await openZipFile(sourcePath);
   try {
     return finish(
       state,
@@ -405,7 +348,7 @@ export async function scanSource(
       ),
     );
   } finally {
-    zip.close();
+    await zip.close();
   }
 }
 
@@ -480,9 +423,7 @@ export async function scanPackCoverage(
   targetLocale: string,
 ): Promise<PackCoverage> {
   const coverage: PackCoverage = { keys: new Set(), docs: new Set() };
-  const zip = await openZip((callback) =>
-    yauzl.open(packPath, ZIP_OPTIONS, callback),
-  );
+  const zip = await openZipFile(packPath);
   try {
     await zipWalker(zip)(async (name, size, read) => {
       const bookPath = parseBookPath(name);
@@ -501,7 +442,7 @@ export async function scanPackCoverage(
       }
     });
   } finally {
-    zip.close();
+    await zip.close();
   }
   return coverage;
 }
@@ -510,9 +451,7 @@ export async function readZipFiles(
   zipPath: string,
   maxBytes: number,
 ): Promise<Array<{ name: string; data: Buffer }> | null> {
-  const zip = await openZip((callback) =>
-    yauzl.open(zipPath, ZIP_OPTIONS, callback),
-  );
+  const zip = await openZipFile(zipPath);
   const files: Array<{ name: string; data: Buffer }> = [];
   let total = 0;
   try {
@@ -524,7 +463,7 @@ export async function readZipFiles(
   } catch {
     return null;
   } finally {
-    zip.close();
+    await zip.close();
   }
   return files;
 }

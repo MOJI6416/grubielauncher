@@ -5,31 +5,33 @@ import { pipeline } from "stream/promises";
 import { setTimeout as delay } from "timers/promises";
 import { promisify } from "util";
 import { crc32, createDeflateRaw, deflateRaw, type ZlibOptions } from "zlib";
-
-const LOCAL_SIGNATURE = 0x04034b50;
-const CENTRAL_SIGNATURE = 0x02014b50;
-const END_SIGNATURE = 0x06054b50;
-const ZIP64_END_SIGNATURE = 0x06064b50;
-const ZIP64_LOCATOR_SIGNATURE = 0x07064b50;
-
-const LOCAL_HEADER_BYTES = 30;
-const CENTRAL_HEADER_BYTES = 46;
-const END_BYTES = 22;
-const ZIP64_END_BYTES = 56;
-const ZIP64_LOCATOR_BYTES = 20;
+import {
+  CENTRAL_HEADER_BYTES,
+  CENTRAL_SIGNATURE,
+  END_BYTES,
+  END_SIGNATURE,
+  LOCAL_HEADER_BYTES,
+  LOCAL_SIGNATURE,
+  MAX_UINT16,
+  MAX_UINT32,
+  METHOD_DEFLATED,
+  METHOD_STORED,
+  readFully,
+  writeFully,
+  ZIP64_END_BYTES,
+  ZIP64_END_SIGNATURE,
+  ZIP64_EXTRA_ID,
+  ZIP64_LOCATOR_BYTES,
+  ZIP64_LOCATOR_SIGNATURE,
+} from "./zipFormat";
 
 const VERSION_BASIC = 20;
 const VERSION_ZIP64 = 45;
 const MADE_BY_UNIX = (3 << 8) | VERSION_ZIP64;
 const UTF8_NAMES = 0x0800;
-const METHOD_STORED = 0;
-const METHOD_DEFLATED = 8;
-const ZIP64_EXTRA_ID = 0x0001;
 const TIMESTAMP_EXTRA_ID = 0x5455;
 const HAS_MODIFIED_TIME = 1;
 
-const MAX_UINT16 = 0xffff;
-const MAX_UINT32 = 0xffffffff;
 const MAX_INT32 = 0x7fffffff;
 const LARGE_ENTRY_BYTES = 0xf0000000;
 
@@ -284,43 +286,6 @@ function endRecords(count: number, offset: number, size: number): Buffer {
   locator.writeUInt32LE(1, 16);
 
   return Buffer.concat([wide, locator, end]);
-}
-
-async function writeFully(
-  handle: fsp.FileHandle,
-  data: Buffer,
-  position: number,
-): Promise<void> {
-  let written = 0;
-  while (written < data.length) {
-    const { bytesWritten } = await handle.write(
-      data,
-      written,
-      data.length - written,
-      position + written,
-    );
-    if (bytesWritten === 0) throw new Error("Cannot write the zip archive");
-    written += bytesWritten;
-  }
-}
-
-async function readFully(
-  handle: fsp.FileHandle,
-  target: Buffer,
-  position: number,
-): Promise<Buffer> {
-  let filled = 0;
-  while (filled < target.length) {
-    const { bytesRead } = await handle.read(
-      target,
-      filled,
-      target.length - filled,
-      position + filled,
-    );
-    if (bytesRead === 0) break;
-    filled += bytesRead;
-  }
-  return target.subarray(0, filled);
 }
 
 class ZipOutput {
