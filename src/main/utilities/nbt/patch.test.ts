@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { deserialize } from "@xmcl/nbt";
-import { patchNbtString, readNbtString } from "./nbtPatch";
+import { deserialize } from "./read";
+import { patchNbtString, readNbtString } from "./patch";
 
 function tagName(name: string): Buffer {
   const encoded = Buffer.from(name, "utf8");
@@ -67,6 +67,20 @@ describe("patchNbtString", () => {
 
     const parsed: any = await deserialize(patched as Buffer);
     expect(parsed.Data.LevelName).toBe(longName);
+  });
+
+  it("writes emoji the way Java reads them", () => {
+    const patched = patchNbtString(makeLevelDat("a"), "LevelName", "Мир 🗡");
+
+    expect(readNbtString(patched as Buffer, "LevelName")).toBe("Мир 🗡");
+    expect(patched?.includes(Buffer.from("eda0bdedb7a1", "hex"))).toBe(true);
+    expect(patched?.includes(Buffer.from("🗡", "utf8"))).toBe(false);
+  });
+
+  it("refuses a name longer than the format allows", () => {
+    expect(
+      patchNbtString(makeLevelDat("a"), "LevelName", "x".repeat(65536)),
+    ).toBeNull();
   });
 
   it("keeps every sibling tag intact", async () => {

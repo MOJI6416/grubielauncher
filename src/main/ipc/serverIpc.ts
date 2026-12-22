@@ -26,7 +26,7 @@ import {
   setServerAikarFlags,
   updateServerProperty
 } from '../utilities/serverManager'
-import { readNBT, writeNBT } from '../utilities/nbt'
+import { readNBT, writeNBT } from '../utilities/serversDat'
 import { noteServersWritten } from '../game/sharedSettings/sync'
 import { IServer } from '@/types/ServersList'
 import { LOADERS, Loader } from '@/types/Loader'

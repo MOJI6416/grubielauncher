@@ -20,8 +20,8 @@ import {
 } from "./other";
 import { IAuth, ILocalAccount } from "@/types/Account";
 import { jwtDecode } from "jwt-decode";
-import { deserialize } from "@xmcl/nbt";
-import { patchNbtString, readNbtString } from "./nbtPatch";
+import { deserialize } from "./nbt/read";
+import { patchNbtString, readNbtString } from "./nbt/patch";
 import { WORLD_SOURCE_FILE, parseWorldSource } from "@/shared/worldSource";
 import { randomUUID } from "crypto";
 import { loadServerSnapshots } from "./serverStats";

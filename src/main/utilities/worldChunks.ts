@@ -7,7 +7,7 @@ import fs from "fs-extra";
 import path from "path";
 import zlib from "zlib";
 import { promisify } from "util";
-import { deserialize } from "@xmcl/nbt";
+import { deserialize } from "./nbt/read";
 import { WorldBackupCreateResult } from "@/types/WorldBackup";
 import {
   ChunkEditResult,
@@ -51,7 +51,7 @@ import {
   readPoiChunk,
   scanChunkNbt,
 } from "./chunkNbt";
-import { NbtScanError } from "./nbtScan";
+import { NbtError } from "./nbt/tags";
 
 const KNOWN_DIMENSIONS: { id: string; folder: string }[] = [
   { id: OVERWORLD_ID, folder: "" },
@@ -552,7 +552,7 @@ async function readChunk(
   try {
     summary = scanChunkNbt(payload);
   } catch (error) {
-    if (error instanceof NbtScanError || error instanceof RangeError) {
+    if (error instanceof NbtError || error instanceof RangeError) {
       return { raw: chunk, payload, summary: null, problem: "nbt" };
     }
     throw error;

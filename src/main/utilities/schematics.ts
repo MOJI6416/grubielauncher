@@ -9,7 +9,8 @@ import {
   SchematicInspectResult,
   SchematicTransferResult,
 } from "@/types/Schematic";
-import { NbtCompound, inflateNbt, readNbtTree } from "./nbtTree";
+import { inflateNbt } from "./nbt/inflate";
+import { NbtCompound, readNbtTree } from "./nbt/read";
 import { AIR_BLOCKS, blockBaseId, materialOf } from "@/shared/blockState";
 import { openSchematicSource } from "./schematicFormats";
 

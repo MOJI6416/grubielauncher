@@ -4,7 +4,8 @@ import path from "path";
 import fs from "fs-extra";
 import { PNG } from "pngjs";
 import { TestZip } from "./testZip";
-import { nbt, writeTestNbt } from "./testNbt";
+import { nbt } from "./nbt/write";
+import { writeTestNbt } from "./testNbt";
 
 const hoisted = vi.hoisted(() => ({ appData: "", opened: [] as string[] }));
 

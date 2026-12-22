@@ -5,14 +5,14 @@
  * compound (`Status`, `xPos`, `sections`…), before that they were wrapped in a
  * `Level` compound and used capitalised names (`Sections`, `TileEntities`).
  */
-import { deserialize } from "@xmcl/nbt";
+import { deserialize } from "./nbt/read";
 import {
   ChunkNbtFormat,
   IChunkBlockEntity,
   IChunkEntityGroup,
 } from "@/types/WorldChunks";
+import { NBT_TAG } from "./nbt/tags";
 import {
-  NBT_TAG,
   NbtTagRef,
   findNbtChild,
   readNbtCompound,
@@ -22,7 +22,7 @@ import {
   readNbtRoot,
   readNbtString,
   writeNbtLong,
-} from "./nbtScan";
+} from "./nbt/scan";
 import { legacyBiomeId, legacyBiomeName } from "./legacyChunks";
 
 export interface ChunkNbtSummary {
@@ -95,7 +95,7 @@ function byteField(
   return tag ? buffer.readInt8(tag.payloadStart) : null;
 }
 
-/** Scans the fields without building an object tree. Throws NbtScanError on garbage. */
+/** Scans the fields without building an object tree. Throws NbtError on garbage. */
 export function scanChunkNbt(buffer: Buffer): ChunkNbtSummary {
   const root = readNbtRoot(buffer);
   const rootFields = readNbtCompound(buffer, root.payloadStart);

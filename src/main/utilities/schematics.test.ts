@@ -11,12 +11,8 @@ import {
   safeSchematicSegments,
   transferSchematic,
 } from "./schematics";
-import {
-  encodeVarints,
-  nbt,
-  packLitematicStates,
-  writeTestNbt,
-} from "./testNbt";
+import { nbt } from "./nbt/write";
+import { encodeVarints, packLitematicStates, writeTestNbt } from "./testNbt";
 
 const FIXTURES = path.join(__dirname, "fixtures", "schematics");
 
