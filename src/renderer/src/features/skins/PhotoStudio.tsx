@@ -59,7 +59,8 @@ import { MotionMenuItems } from "./MotionMenu";
 import { loadPlayerSkin } from "./playerSkin";
 import { PoseBar } from "./PoseBar";
 import { SceneMenuItems } from "./SceneMenu";
-import SkinCanvas from "./SkinCanvas";
+import SkinCanvas, { type SkinCanvasUnavailable } from "./SkinCanvas";
+import { StageNotice } from "./StageNotice";
 import { photoFileName } from "./skinLibrary";
 import {
   outfitAtom,
@@ -150,7 +151,9 @@ export default function PhotoStudio({
   const [recipient, setRecipient] = useState<ChatTarget | null>(null);
   const [busy, setBusy] = useState<Busy>(null);
   const [progress, setProgress] = useState(0);
-  const [isUnavailable, setUnavailable] = useState(false);
+  const [unavailable, setUnavailable] = useState<SkinCanvasUnavailable | null>(
+    null,
+  );
 
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
   const [box, setBox] = useState({ width: 0, height: 0 });
@@ -170,6 +173,10 @@ export default function PhotoStudio({
 
     return rgb && { background: rgb.map((part) => part / 255) as Vec3 };
   }, [background, color]);
+
+  const isTransparent =
+    background === "none" ||
+    (background === "scene" && game.status === "missing");
 
   const [self, ...guests] = people;
   const selected = people.find((person) => person.key === selectedKey) ?? self;
@@ -312,7 +319,7 @@ export default function PhotoStudio({
     const bytes = await takeLoop(viewer, {
       ...photoSize(format, longEdge ?? clipEdge),
       turning,
-      transparent: background === "none",
+      transparent: isTransparent,
       framesPerSecond: FRAMES_PER_SECOND,
       onProgress: setProgress,
       isCancelled: () => viewer.isDisposed,
@@ -398,7 +405,7 @@ export default function PhotoStudio({
   const edge = kind === "photo" ? photoEdge : clipEdge;
   const output = photoSize(format, edge);
   const isBusy = busy !== null;
-  const isReady = Boolean(viewer) && !isUnavailable;
+  const isReady = Boolean(viewer) && !unavailable;
 
   return (
     <Dialog
@@ -419,7 +426,9 @@ export default function PhotoStudio({
               ref={setStage}
               className="flex h-[min(58vh,460px)] min-h-0 flex-1 items-center justify-center overflow-hidden"
             >
-              {box.width > 0 ? (
+              {unavailable ? (
+                <StageNotice reason={unavailable} />
+              ) : box.width > 0 ? (
                 <div
                   className={cn(
                     "overflow-hidden bg-surface-3",
@@ -437,7 +446,7 @@ export default function PhotoStudio({
                       background === "scene" ? sceneBackdrop : colorBackdrop
                     }
                     onReady={handleReady}
-                    onUnavailable={() => setUnavailable(true)}
+                    onUnavailable={setUnavailable}
                   />
                   {viewer
                     ? guests.map((person, index) => (
@@ -472,9 +481,7 @@ export default function PhotoStudio({
                 ) : (
                   <span className="min-w-0 flex-1 truncate px-1 text-xs text-muted-foreground tabular-nums">
                     {output.width}×{output.height}
-                    {background === "none"
-                      ? ` · ${t("skin3d.photo.transparent")}`
-                      : ""}
+                    {isTransparent ? ` · ${t("skin3d.photo.transparent")}` : ""}
                   </span>
                 )}
                 {kind === "photo" ? (

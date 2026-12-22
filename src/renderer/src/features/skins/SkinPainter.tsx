@@ -35,7 +35,8 @@ import {
 import { PaintTool, type PaintSettings } from "./engine/paintTool";
 import { loadSkin } from "./engine/skinSource";
 import type { SkinViewer } from "./engine/viewer";
-import SkinCanvas from "./SkinCanvas";
+import SkinCanvas, { type SkinCanvasUnavailable } from "./SkinCanvas";
+import { StageNotice } from "./StageNotice";
 import { StudioSection } from "./StudioParts";
 
 const TOOLS = ["brush", "eraser", "fill", "picker"] as const;
@@ -151,7 +152,9 @@ export default function SkinPainter({
   const { t } = useTranslation();
   const [viewer, setViewer] = useState<SkinViewer | null>(null);
   const [history, setHistory] = useState<PaintHistory | null>(null);
-  const [isUnavailable, setUnavailable] = useState(false);
+  const [unavailable, setUnavailable] = useState<SkinCanvasUnavailable | null>(
+    null,
+  );
   const [, setRevision] = useState(0);
   const [tool, setTool] = useState<Tool>("brush");
   const [layer, setLayer] = useState<Layer>("body");
@@ -304,7 +307,9 @@ export default function SkinPainter({
         <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_15rem] gap-3">
           <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl bg-surface-2">
             <div className="h-[min(56vh,430px)] min-h-0 flex-1 overflow-hidden">
-              {history ? (
+              {unavailable ? (
+                <StageNotice reason={unavailable} />
+              ) : history ? (
                 <SkinCanvas
                   model={skin.model}
                   outerLayer={layer === "outer" ? "volume" : "hidden"}
@@ -313,7 +318,7 @@ export default function SkinPainter({
                   height={280}
                   fillContainer
                   onReady={setViewer}
-                  onUnavailable={() => setUnavailable(true)}
+                  onUnavailable={setUnavailable}
                 />
               ) : (
                 <Skeleton className="size-full rounded-none" />
@@ -482,7 +487,7 @@ export default function SkinPainter({
                 {t("common.cancel")}
               </Button>
               <Button
-                disabled={!isChanged || isSaving || isUnavailable}
+                disabled={!isChanged || isSaving || unavailable !== null}
                 onClick={() => void save()}
               >
                 {isSaving ? <Loader2 className="animate-spin" /> : null}
