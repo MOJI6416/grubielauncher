@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
-import { FaDiscord } from "react-icons/fa";
-import { ChevronRight, History } from "@/components/icons";
+import { ChevronRight, DiscordLogo, History } from "@/components/icons";
 import { useTranslation } from "react-i18next";
 import { ILauncherReleaseNote } from "@/types/LauncherRelease";
 import { Button } from "@/components/ui/button";
@@ -168,7 +167,7 @@ export function WhatsNewModal({
               )
             }
           >
-            <FaDiscord />
+            <DiscordLogo />
             {release?.discordCta || t("whatsNew.discordCta")}
           </Button>
           <Button onClick={onClose}>{t("common.ok")}</Button>

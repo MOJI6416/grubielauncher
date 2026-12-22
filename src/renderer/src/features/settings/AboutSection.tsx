@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
-import { BadgePlus, Heart, Loader2 } from "@/components/icons";
-import { FaDiscord } from "react-icons/fa";
+import { BadgePlus, DiscordLogo, Heart, Loader2 } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { showFailureToast } from "@renderer/utilities/failures";
@@ -121,7 +120,7 @@ export function CommunityRows({ query }: { query: string }) {
         query={query}
         control={
           <Button variant="ghost" size="sm" onClick={() => open(DISCORD_URL)}>
-            <FaDiscord className="size-3.5" />
+            <DiscordLogo className="size-3.5" />
             {t("settings.about.openLink")}
           </Button>
         }

@@ -1,6 +1,7 @@
 import { createIcon } from "./createIcon";
 
 export type { IconComponent, IconNode, IconProps } from "./createIcon";
+export { CurseForgeLogo, DiscordLogo, ModrinthLogo, TelegramLogo } from "./brands";
 
 export const Activity = /* @__PURE__ */ createIcon("activity-01", [["path",{"d":"M12 21c-4.243 0-6.364 0-7.682-1.318S3 16.242 3 12s0-6.364 1.318-7.682S7.758 3 12 3s6.364 0 7.682 1.318S21 7.758 21 12s0 6.364-1.318 7.682S16.242 21 12 21"}],["path",{"d":"m7 14l2-2c.409-.409.613-.613.834-.723a1.5 1.5 0 0 1 1.332 0c.22.11.425.314.834.723s.613.613.834.723a1.5 1.5 0 0 0 1.332 0c.22-.11.425-.314.834-.723l2-2"}]]);
 export const AlertCircle = /* @__PURE__ */ createIcon("alert-circle", [["circle",{"cx":"12","cy":"12","r":"10"}],["path",{"d":"M12 8v4m.125 3.75H12m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"}]]);

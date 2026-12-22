@@ -78,6 +78,7 @@ const lines = [
   'import { createIcon } from "./createIcon";',
   "",
   'export type { IconComponent, IconNode, IconProps } from "./createIcon";',
+  'export { CurseForgeLogo, DiscordLogo, ModrinthLogo, TelegramLogo } from "./brands";',
   "",
 ];
 for (const [exported, target] of Object.entries(ICON_MAP)) {
