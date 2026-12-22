@@ -3,11 +3,9 @@ import { DISCORD_CLIENT_ID } from '@/shared/config'
 import { RpcAccountContext, RpcPackLink, RpcRendererContext } from '@/types/Rpc'
 import { buildRpcButtons } from '@/shared/siteLinks'
 import { ShareState } from '@/types/Share'
-import * as DiscordRPC from 'discord-rpc'
+import { DiscordIpcClient, type DiscordPresence } from './discordIpc'
 import { gameRuntime } from './runtime'
-import { linkDiscordIpcSocket } from './discordIpcSocket'
 import { getApiBaseUrl } from './apiHost'
-import { isPortable } from './portable'
 
 type SupportedRpcLanguage = 'en' | 'ru' | 'uk' | 'de' | 'es' | 'fr' | 'pl' | 'pt' | 'tr'
 
@@ -104,18 +102,8 @@ function packLinkMap(links: RpcPackLink[] | undefined): Map<string, string> {
   return map
 }
 
-function toPresenceSignature(activity: DiscordRPC.Presence): string {
-  return JSON.stringify({
-    ...activity,
-    startTimestamp:
-      activity.startTimestamp instanceof Date
-        ? activity.startTimestamp.getTime()
-        : activity.startTimestamp
-  })
-}
-
 export class RPC {
-  private client: DiscordRPC.Client | null = null
+  private client: DiscordIpcClient | null = null
   private isReady = false
   private isConnecting = false
   private isDisposed = false
@@ -141,12 +129,6 @@ export class RPC {
     this.isDisposed = false
     this.clearReconnectTimer()
 
-    if (!isPortable()) {
-      try {
-        DiscordRPC.register(DISCORD_CLIENT_ID)
-      } catch {}
-    }
-
     if (!this.client) {
       this.client = this.createClient()
     }
@@ -169,13 +151,8 @@ export class RPC {
         await client.clearActivity()
       } catch {}
 
-      try {
-        client.removeAllListeners()
-      } catch {}
-
-      try {
-        await client.destroy()
-      } catch {}
+      client.removeAllListeners()
+      await client.destroy()
     }
   }
 
@@ -299,8 +276,8 @@ export class RPC {
     return gameRuntime.makeKey(versionName, instance)
   }
 
-  private createClient(): DiscordRPC.Client {
-    const client = new DiscordRPC.Client({ transport: 'ipc' })
+  private createClient(): DiscordIpcClient {
+    const client = new DiscordIpcClient(DISCORD_CLIENT_ID)
 
     client.on('ready', () => {
       this.isReady = true
@@ -311,22 +288,12 @@ export class RPC {
       void this.queuePresenceSync()
     })
 
-    client.on('disconnected', () => {
+    client.on('disconnected', (reason) => {
       this.isReady = false
       this.lastPresenceSignature = ''
 
       if (!this.isDisposed) {
-        console.warn('Discord RPC disconnected')
-        this.scheduleReconnect()
-      }
-    })
-
-    client.on('error', (error) => {
-      this.isReady = false
-      this.lastPresenceSignature = ''
-
-      if (!this.isDisposed) {
-        console.warn('Discord RPC error', error)
+        console.warn('Discord RPC disconnected', reason)
         this.scheduleReconnect()
       }
     })
@@ -344,8 +311,7 @@ export class RPC {
     this.isConnecting = true
 
     try {
-      await linkDiscordIpcSocket()
-      await this.client.login({ clientId: DISCORD_CLIENT_ID })
+      await this.client.connect()
     } catch (error) {
       if (!this.isDisposed) {
         console.warn('Failed to connect to Discord RPC', error)
@@ -391,13 +357,8 @@ export class RPC {
     this.client = null
     this.isReady = false
 
-    try {
-      client.removeAllListeners()
-    } catch {}
-
-    try {
-      await client.destroy()
-    } catch {}
+    client.removeAllListeners()
+    await client.destroy()
   }
 
   private clearReconnectTimer() {
@@ -433,7 +394,7 @@ export class RPC {
     }
 
     const activity = this.buildActivity()
-    const signature = toPresenceSignature(activity)
+    const signature = JSON.stringify(activity)
 
     if (signature === this.lastPresenceSignature) return
 
@@ -486,14 +447,13 @@ export class RPC {
       : `${base}?v=${encodeURIComponent(String(this.skinVersion))}`
   }
 
-  private buildActivity(): DiscordRPC.Presence {
+  private buildActivity(): DiscordPresence {
     const locale = rpcLocales[this.lang]
-    const activity: DiscordRPC.Presence = {
+    const activity: DiscordPresence = {
       details: locale.details.launcher,
       state: locale.states.idle,
       largeImageKey: 'icon',
-      largeImageText: locale.details.launcher,
-      instance: false
+      largeImageText: locale.details.launcher
     }
 
     const runningGame = this.getMostRecentRunningGame()

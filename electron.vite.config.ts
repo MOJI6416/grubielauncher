@@ -13,12 +13,7 @@ export default defineConfig(() => {
     main: {
       plugins: [
         externalizeDepsPlugin({
-          include: [
-            "bufferutil",
-            "utf-8-validate",
-            "encoding",
-            "register-scheme",
-          ],
+          include: ["bufferutil", "utf-8-validate"],
         }),
       ],
       resolve: {
