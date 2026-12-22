@@ -85,7 +85,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import type { RefObject } from "react";
@@ -105,6 +104,7 @@ import type { ModFileStates } from "./useModFileStates";
 import { useCatalogPresence } from "./useCatalogPresence";
 import type { ReactVirtualizer, VirtualItem } from "@tanstack/react-virtual";
 import { countFeature } from "@renderer/features/usage/usage";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 function catalogSourceName(scope: Scope): string {
   return scope === Provider.CURSEFORGE ? "CurseForge" : "Modrinth";
@@ -582,9 +582,7 @@ export function ContentListPane({
           ) : catalog.error && scope !== "library" ? (
             <Empty className="h-full rounded-xl bg-surface-2">
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <CircleAlert className="text-destructive" />
-                </EmptyMedia>
+                <GrubieMedia icon={CircleAlert} mood="offline" />
                 <EmptyTitle>
                   {t("modManager.searchFailedSource", {
                     source: catalogSourceName(scope),
@@ -603,9 +601,7 @@ export function ContentListPane({
           ) : isEmptyLibrary ? (
             <Empty className="h-full rounded-xl bg-surface-2">
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <Package />
-                </EmptyMedia>
+                <GrubieMedia icon={Package} mood="build" />
                 <EmptyTitle>
                   {t("modManager.emptyInstalled")}
                 </EmptyTitle>
@@ -628,9 +624,7 @@ export function ContentListPane({
           ) : (
             <Empty className="h-full rounded-xl bg-surface-2">
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <Search />
-                </EmptyMedia>
+                <GrubieMedia icon={Search} mood="search" />
                 <EmptyTitle>{t("common.notFound")}</EmptyTitle>
                 <EmptyDescription>{t("modManager.notFoundHint")}</EmptyDescription>
               </EmptyHeader>

@@ -725,6 +725,7 @@
       "nature": "Natur und Essen"
     },
     "stickerPacks": {
+      "grubie": "Grubie",
       "noto": "Animierte Emoji"
     },
     "stickerCredit": "Noto Emoji Animation © Google",
@@ -1820,7 +1821,18 @@
     "packAnalyticsDescription": "Der Modpack-Autor sieht nur Summen ohne Nicknames: wie viele spielen, wie lange und Abstürze",
     "aiLogAnalysis": "Absturz-Logs ohne Nachfrage zur KI-Analyse senden",
     "aiLogAnalysisDescription": "Vor dem Senden werden Pfade, Namen und Anmeldedaten aus dem Log entfernt",
-    "sounds": "Benachrichtigungstöne",
+    "sounds": "Töne",
+    "sound": {
+      "set": "Klangset",
+      "gameMissing": "Verfügbar, sobald das Spiel installiert ist, bis dahin klingt Grubie",
+      "listen": "Anhören: {{name}}",
+      "groups": {
+        "interface": "Tasten und Menüs",
+        "events": "Start und Installation",
+        "messages": "Nachrichten und Anfragen",
+        "voice": "Sprache und Anrufe"
+      }
+    },
     "hideServerInRpc": "Server in Discord verbergen",
     "discordGroup": "Discord",
     "discordActivity": "Aktivität in Discord anzeigen",
@@ -2120,6 +2132,7 @@
         "graphite": "Graphit"
       },
       "seasonalDecor": "Festtagsdekoration",
+      "mascot": "Maskottchen Grubie",
       "gamepad": "Steuerung mit Gamepad",
       "gamepadDescription": "Stick oder Steuerkreuz bewegen den Fokus, A drückt, B geht zurück, ☰ startet die Instanz",
       "bigMode": "Großer Modus",
@@ -2177,8 +2190,8 @@
         "keywords": "zoom skalierung größe schrift text größer kleiner schaltflächen oder"
       },
       "sounds": {
-        "title": "Benachrichtigungstöne",
-        "keywords": "ton sound audio benachrichtigung stumm lautstärke installation fertig absturz einladungen freunden"
+        "title": "Töne",
+        "keywords": "ton sound audio benachrichtigung stumm lautstärke installation fertig absturz einladungen freunden töne klicks tasten minecraft set anruf"
       },
       "logFontSize": {
         "title": "Textgröße in Logs",
@@ -2327,6 +2340,10 @@
       "seasonalDecor": {
         "title": "Festtagsdekoration",
         "keywords": "halloween feiertag saison event thema dekoration kürbis fledermäuse neujahr weihnachten dekorationen launcher-fenster"
+      },
+      "mascot": {
+        "title": "Maskottchen Grubie",
+        "keywords": "grubie maskottchen golem figur animation leere bildschirme"
       },
       "sidebarCollapsed": {
         "title": "Eingeklappte Seitenleiste",
@@ -3856,6 +3873,8 @@
       "cape_file_missing": "Die Umhang-Datei wurde auf der Festplatte nicht gefunden",
       "skin_file_too_large": "Die Skin-Datei ist zu groß",
       "cape_file_too_large": "Die Umhang-Datei ist zu groß",
+      "skin_image_unsupported": "Der Skin muss eine PNG-Datei mit 64×64 oder 64×32 Pixeln sein",
+      "cape_image_unsupported": "Der Umhang muss eine PNG-Datei mit 64×32 Pixeln sein",
       "skin_url_rejected": "Dieser Skin-Link wird nicht unterstützt",
       "cape_url_rejected": "Dieser Umhang-Link wird nicht unterstützt",
       "community_publish_no_token": "Melden Sie sich an, um im Katalog zu veröffentlichen",
@@ -3941,7 +3960,7 @@
     "catalogLoadError": "Katalog konnte nicht geladen werden",
     "catalogLoadErrorHint": "Der Grubie-Server antwortet nicht: Versuchen Sie es in einer Minute erneut.",
     "catalogLoadErrorAuth": "Melden Sie sich erneut an, um Ihre veröffentlichten Skins zu sehen.",
-    "removeFromGalleryConfirm": "„{{name}}“ kehrt erst nach erneuter Veröffentlichung und Moderation in die Galerie zurück.",
+    "removeFromGalleryConfirm": "„{{name}}“ erscheint erst nach erneuter Veröffentlichung und Moderation in der Galerie.",
     "removeFromGalleryError": "Aus der Galerie nicht entfernt",
     "removedFromGallery": "Aus der Galerie entfernt",
     "deleteCapeConfirm": "Der Umhang „{{name}}“ wird samt Datei aus dem Launcher gelöscht.",
@@ -6167,7 +6186,55 @@
       "fly": "Fliegen",
       "wave": "Winken",
       "crouch": "Schleichen",
-      "dance": "Tanzen"
+      "dance": "Tanzen",
+      "sneaks": "Schnelles Ducken",
+      "sixSeven": "Six seven",
+      "dab": "Dab",
+      "floss": "Floss",
+      "heelTap": "Fersentanz",
+      "boatDance": "Bootstanz",
+      "tPose": "T-Pose",
+      "ninjaRun": "Ninja-Lauf",
+      "goal": "Tor",
+      "jawline": "Mewing",
+      "whirl": "Drehwurm",
+      "airGuitar": "Luftgitarre",
+      "chicken": "Ententanz",
+      "macarena": "Macarena",
+      "robot": "Roboter",
+      "disco": "Disco",
+      "twist": "Twist",
+      "shuffle": "Shuffle",
+      "lasso": "Lasso",
+      "squatDance": "Kasatschok",
+      "highKicks": "Cancan",
+      "sprinkler": "Sprinkler",
+      "zombieDance": "Zombietanz",
+      "rave": "Rave",
+      "ballet": "Ballett",
+      "moonwalk": "Moonwalk",
+      "applause": "Applaus",
+      "cry": "Weinen",
+      "facepalm": "Facepalm",
+      "shrug": "Keine Ahnung",
+      "cheer": "Jubeln",
+      "airKiss": "Kusshand",
+      "takeBow": "Verbeugen",
+      "think": "Nachdenken",
+      "tantrum": "Wutanfall",
+      "chill": "Entspannen",
+      "meditate": "Meditation",
+      "doze": "Einnicken",
+      "backflip": "Salto",
+      "cartwheel": "Radschlag",
+      "handstand": "Handstand",
+      "headspin": "Breakdance",
+      "pushUps": "Liegestütze",
+      "starJumps": "Hampelmann",
+      "boxing": "Boxen",
+      "spinKick": "Drehkick",
+      "mining": "Abbauen",
+      "swordStrike": "Sprungangriff"
     },
     "autoRotate": "Automatisch drehen",
     "outerLayer": "Zweite Ebene",
@@ -6226,9 +6293,19 @@
     },
     "motion": {
       "title": "Bewegungen und Posen",
-      "moves": "Bewegungen",
+      "search": "Bewegung suchen",
+      "random": "Zufällige Bewegung",
+      "favourites": "Favoriten",
+      "recent": "Zuletzt",
+      "memes": "Memes",
+      "dances": "Tänze",
+      "emotions": "Emotionen",
+      "tricks": "Tricks",
+      "basic": "Einfache",
       "poses": "Posen",
-      "saved": "Gespeicherte Posen",
+      "nothing": "Nichts gefunden",
+      "noFavourites": "Markiere eine Bewegung mit dem Stern",
+      "noRecent": "Hier erscheinen gewählte Bewegungen",
       "own": "Eigene Pose einstellen",
       "ownShort": "Eigene Pose"
     },

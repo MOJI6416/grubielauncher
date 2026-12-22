@@ -212,7 +212,7 @@ vi.mock("livekit-client", () => ({
 }));
 vi.mock("@renderer/i18n", () => ({ default: { t: (key: string) => key } }));
 vi.mock("@renderer/utilities/toast", () => ({ toast: h.toast }));
-vi.mock("./sounds", () => ({ playVoiceSound: vi.fn() }));
+vi.mock("./sound", () => ({ playSound: vi.fn() }));
 vi.mock("./journal", () => ({
   uiJournal: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
 }));

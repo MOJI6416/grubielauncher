@@ -50,6 +50,7 @@ export const NO_GEAR: Gear = {
 };
 
 const NAME_TAG_HEIGHT = 20;
+const NAME_TAG_GAP = 3;
 const GLINT_SPEED = 4;
 
 const SHIFT_PROBES: { bone: number; point: Vec3 }[] = [
@@ -286,10 +287,26 @@ export class Actor {
     }
     bones[at + 12] = placement.x;
     bones[at + 13] =
-      NAME_TAG_HEIGHT +
-      Math.min(0, bones[root + 13] - placement.y) +
-      placement.y;
+      placement.y +
+      Math.max(
+        NAME_TAG_HEIGHT + Math.min(0, bones[root + 13] - placement.y),
+        this.headTop() - placement.y + NAME_TAG_GAP,
+      );
     bones[at + 14] = placement.z;
+  }
+
+  private headTop(): number {
+    const { bones } = this;
+    const at = BONE.head * 16;
+
+    return (
+      bones[at + 13] +
+      bones[at + 5] * 4 +
+      (Math.abs(bones[at + 1]) +
+        Math.abs(bones[at + 5]) +
+        Math.abs(bones[at + 9])) *
+        4
+    );
   }
 
   shiftSinceDrawn(): number {

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Socket } from "socket.io-client";
 import { useTranslation } from "react-i18next";
+import { playSound } from "@renderer/utilities/sound";
 import { toast } from "@renderer/utilities/toast";
 import { operationErrorMessage } from "./useVoicePing";
 import type { ILocalAccount } from "@/types/Account";
@@ -589,6 +590,7 @@ export function useGroupChat({
       );
       setReplyMessage(null);
       emitMessage(localId, message);
+      playSound("send");
       return true;
     },
     [emitMessage, socket, groupIdRef, ownUserIdRef, replyRef],

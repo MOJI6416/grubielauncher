@@ -10,7 +10,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import {
@@ -30,6 +29,7 @@ import {
 } from "@renderer/features/skins/WardrobeSkeleton";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { countFeature } from "@renderer/features/usage/usage";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 
@@ -202,9 +202,7 @@ export function ManageSkins({
         ) : !data || !account || !authData ? (
           <Empty className="surface-lit h-full rounded-xl bg-surface-2">
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <ShieldAlert />
-              </EmptyMedia>
+              <GrubieMedia icon={ShieldAlert} mood="broken" />
               <EmptyTitle>{t("manageSkins.loadErrorTitle")}</EmptyTitle>
               <EmptyDescription>
                 {t("manageSkins.loadErrorHint")}

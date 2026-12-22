@@ -40,7 +40,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
@@ -91,6 +90,7 @@ import {
 } from "@renderer/features/friends/ServerFriends";
 import { friendsOn } from "@renderer/features/friends/friendsOnServers";
 import { SearchField } from "@renderer/components/SearchField";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 
@@ -522,9 +522,7 @@ export function ServersPanel({
           {!servers.length ? (
             <Empty className="h-full rounded-xl bg-surface-2">
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <ServerIcon />
-                </EmptyMedia>
+                <GrubieMedia icon={ServerIcon} mood="flag" />
                 <EmptyTitle>{t("servers.noServers")}</EmptyTitle>
                 <EmptyDescription>
                   {t("servers.noServersHint")}
@@ -535,9 +533,7 @@ export function ServersPanel({
           ) : !visible.length ? (
             <Empty className="h-full rounded-xl bg-surface-2">
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <Search />
-                </EmptyMedia>
+                <GrubieMedia icon={Search} mood="search" />
                 <EmptyTitle>{t("common.notFound")}</EmptyTitle>
               </EmptyHeader>
               <EmptyContent>

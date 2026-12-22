@@ -46,7 +46,7 @@ import {
   groupInviteReasonKey,
 } from "@renderer/utilities/groupJoin";
 import { showFailureToast } from "@renderer/utilities/failures";
-import { playSound } from "@renderer/utilities/sounds";
+import { playSound } from "@renderer/utilities/sound";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 import { voiceConnect } from "@renderer/utilities/voiceClient";
 import { showOverlayToast } from "@renderer/features/overlay/overlayToasts";
@@ -138,6 +138,7 @@ export function FriendsEventsHost() {
 
       if (data.type == "recipient") {
         toast.info(tRef.current("friends.newRequest"), {
+          sound: "request",
           subject: data.user.nickname,
           action: {
             label: tRef.current("friends.openRequests"),
@@ -188,7 +189,10 @@ export function FriendsEventsHost() {
               ? "friends.requestAccepted"
               : "friends.requestDeclined",
           ),
-          { subject: user.nickname },
+          {
+            subject: user.nickname,
+            sound: type == "accept" ? "request" : undefined,
+          },
         );
         await api.other.notify({
           title: tRef.current(
@@ -222,6 +226,7 @@ export function FriendsEventsHost() {
       if (user._id == store.get(selectedFriendAtom) && document.hasFocus()) {
         return;
       }
+      playSound("message");
 
       const shown = await showOverlayToast({
         id: `message:${user._id}`,
@@ -243,6 +248,7 @@ export function FriendsEventsHost() {
         );
       }
       toast.info(tRef.current("friends.newMessage"), {
+        sound: null,
         id: `message:${user._id}`,
         subject: user.nickname,
         action: {
@@ -294,6 +300,7 @@ export function FriendsEventsHost() {
         (x) => x.id == invite.inviter._id,
       );
       if (lf?.isMuted) return;
+      playSound("request");
 
       const description = tRef.current("groupInvite.body", {
         nickname: invite.inviter.nickname,
@@ -310,6 +317,7 @@ export function FriendsEventsHost() {
       });
 
       toast.info(tRef.current("groupInvite.title"), {
+        sound: null,
         subject: invite.group.name,
         description: tRef.current("groupInvite.from", {
           nickname: invite.inviter.nickname,
@@ -408,7 +416,7 @@ export function FriendsEventsHost() {
       const lf = localFriendsRef.current.find((x) => x.id == senderId);
       if (lf?.isMuted) return;
       if (!isMention && mutedGroupsRef.current.includes(groupId)) return;
-      playSound("notify");
+      playSound("message");
       if (!group) return;
 
       const title = tRef.current(
@@ -417,6 +425,7 @@ export function FriendsEventsHost() {
       const noticeId = `${isMention ? "mention" : "group"}:${groupId}`;
 
       toast.info(title, {
+        sound: null,
         id: noticeId,
         subject: group.name,
         description: nickname
@@ -501,6 +510,7 @@ export function FriendsEventsHost() {
       });
 
       toast.info(tRef.current("groups.voicePingTitle"), {
+        sound: null,
         subject: group.name,
         description: tRef.current("groups.voicePingFrom", {
           nickname: sender.nickname,
@@ -510,7 +520,7 @@ export function FriendsEventsHost() {
           onClick: () => void joinVoice(),
         },
       });
-      playSound("notify");
+      playSound("invite");
       const shown = await showOverlayToast({
         id: `voicePing:${group._id}`,
         kind: "invite",

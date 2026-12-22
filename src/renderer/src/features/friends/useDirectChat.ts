@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Socket } from "socket.io-client";
 import { useTranslation } from "react-i18next";
+import { playSound } from "@renderer/utilities/sound";
 import { toast } from "@renderer/utilities/toast";
 import { operationErrorMessage } from "@renderer/features/voice/useVoicePing";
 import type { ILocalAccount } from "@/types/Account";
@@ -663,6 +664,7 @@ export function useDirectChat({
       setReplyMessage(null);
       stopTypingNow();
       emitMessage(localId, message);
+      playSound("send");
       return true;
     },
     [emitMessage, socket, stopTypingNow],

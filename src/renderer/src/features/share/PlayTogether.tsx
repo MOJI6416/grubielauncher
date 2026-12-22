@@ -29,7 +29,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
@@ -101,6 +100,7 @@ import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 import { countFeature } from "@renderer/features/usage/usage";
 import { SearchField } from "@renderer/components/SearchField";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 
@@ -593,9 +593,7 @@ export function PlayTogether() {
     return (
       <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
         <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <UserX />
-          </EmptyMedia>
+          <GrubieMedia icon={UserX} mood="think" />
           <EmptyTitle>{t("share.panel.otherAccount.title")}</EmptyTitle>
           <EmptyDescription>
             {t("share.panel.otherAccount.description")}
@@ -1073,9 +1071,7 @@ export function PlayTogether() {
           {inviteCandidates.length === 0 ? (
             <Empty className="min-h-0 flex-1">
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <Users />
-                </EmptyMedia>
+                <GrubieMedia icon={Users} mood="call" size={1} />
                 <EmptyDescription>
                   {friends.length === 0
                     ? t("share.panel.invite.empty")

@@ -39,6 +39,7 @@ import {
 import { askAgent } from "@renderer/features/agent/openAgent";
 import { agentBlockReason } from "@renderer/navigation/access";
 import { Hint } from "@renderer/components/Hint";
+import { Grubie } from "@renderer/features/grubie/Grubie";
 import { CrashCard } from "@renderer/features/logs/CrashCard";
 import { describeExitCode } from "@renderer/features/logs/runs";
 import { formatBytes } from "@renderer/utilities/file";
@@ -453,8 +454,15 @@ export function AiCrashAnalysis({
 
           {stage === "loading" && (
             <div className="flex shrink-0 flex-col gap-2.5">
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Loader2 className="size-3.5 shrink-0 animate-spin" />
+              <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                <Grubie
+                  size={1}
+                  mood="think"
+                  className="ml-1"
+                  fallback={
+                    <Loader2 className="size-3.5 shrink-0 animate-spin" />
+                  }
+                />
                 {t("aiCrash.loading")}
               </div>
               <Skeleton className="h-24 w-full rounded-xl bg-surface-1" />

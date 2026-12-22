@@ -32,7 +32,7 @@ import {
 import { showErrorToast } from "@renderer/utilities/errorToast";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
-import { startCallSound, stopCallSound } from "@renderer/utilities/voiceCallSounds";
+import { loopSound, playSound } from "@renderer/utilities/sound";
 import {
   onVoiceDropped,
   voiceConnect,
@@ -44,6 +44,17 @@ const api = window.api;
 let graceTimer: ReturnType<typeof setTimeout> | undefined;
 let ringTimer: ReturnType<typeof setTimeout> | undefined;
 let lostCall: IVoiceCallState | null = null;
+let stopRinging: (() => void) | null = null;
+
+function ring(sound: "call-incoming" | "call-outgoing") {
+  stopRinging?.();
+  stopRinging = loopSound(sound);
+}
+
+function stopRing() {
+  stopRinging?.();
+  stopRinging = null;
+}
 
 function clearCallTimers() {
   clearTimeout(graceTimer);
@@ -52,7 +63,7 @@ function clearCallTimers() {
 
 function resetCall() {
   clearCallTimers();
-  stopCallSound();
+  stopRing();
   getDefaultStore().set(voiceCallAtom, INITIAL_VOICE_CALL);
 }
 
@@ -93,7 +104,7 @@ export function VoiceCallHost() {
   useEffect(
     () => () => {
       clearCallTimers();
-      stopCallSound();
+      stopRing();
     },
     [],
   );
@@ -129,7 +140,7 @@ export function VoiceCallHost() {
         peer: data.caller,
       });
       watchRing(data.callId);
-      startCallSound("incoming");
+      ring("call-incoming");
 
       await api.other.notify({
         title: tRef.current("voiceCall.notificationTitle"),
@@ -152,7 +163,7 @@ export function VoiceCallHost() {
         peer: data.recipient,
       });
       watchRing(data.callId);
-      startCallSound("outgoing");
+      ring("call-outgoing");
     };
 
     const onVoiceCallAccepted = async (data: {
@@ -183,6 +194,7 @@ export function VoiceCallHost() {
       if (current.status === "idle" || current.callId !== data?.callId) return;
 
       resetCall();
+      if (data.reason !== "error") playSound("call-end");
 
       const nickname = current.peer?.nickname || "";
       if (current.status === "outgoing") {

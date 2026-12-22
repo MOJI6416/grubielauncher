@@ -7,13 +7,15 @@ import {
   findSticker,
   stickerValue,
 } from "./catalog";
+import { CLIP_NAMES } from "@renderer/features/grubie/engine/clips";
 import { hasStickerData, stickerPoster } from "./stickerData";
 
 const ASSETS = path.resolve(__dirname, "../../assets/stickers");
 
 describe("sticker catalog", () => {
   it("ships an animation for every sticker and no stray files", () => {
-    for (const pack of STICKER_PACKS) {
+    const drawn = STICKER_PACKS.filter((pack) => pack.id !== "grubie");
+    for (const pack of drawn) {
       const files = fs
         .readdirSync(path.join(ASSETS, pack.id))
         .filter((file) => file.endsWith(".json"))
@@ -25,6 +27,15 @@ describe("sticker catalog", () => {
         expect(stickerPoster(item)).toBeTruthy();
       }
     }
+  });
+
+  it("plays every Grubie sticker with a clip of his own", () => {
+    const clips = STICKER_PACKS.find((pack) => pack.id === "grubie")!.items.map(
+      (item) => item.clip,
+    );
+    expect(clips).toHaveLength(20);
+    expect(new Set(clips).size).toBe(clips.length);
+    for (const clip of clips) expect(CLIP_NAMES).toContain(clip);
   });
 
   it("builds values the server accepts", () => {

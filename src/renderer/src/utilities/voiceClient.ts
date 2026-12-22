@@ -10,7 +10,7 @@ import type {
   Room,
 } from "livekit-client";
 import i18n from "@renderer/i18n";
-import { playVoiceSound } from "./sounds";
+import { playSound } from "./sound";
 import {
   type VoiceDeviceKind,
   voiceGetSavedDevice,
@@ -156,14 +156,14 @@ api.voice.onPttDown(() => {
   const wasPressed = pttPressed;
   cancelPttRelease();
   pttPressed = true;
-  if (!wasPressed && canTransmitByPtt()) playVoiceSound("pttOn");
+  if (!wasPressed && canTransmitByPtt()) playSound("voice-ptt-on");
   if (isInCall()) setLiveSession({ pttPressed: true });
   void applyMicState();
 });
 
 api.voice.onPttUp(() => {
   if (!pttPressed) return;
-  if (canTransmitByPtt()) playVoiceSound("pttOff");
+  if (canTransmitByPtt()) playSound("voice-ptt-off");
 
   cancelPttRelease();
   pttReleaseTimer = setTimeout(() => {
@@ -846,7 +846,7 @@ function endVoiceRuntime() {
 function cleanup() {
   const previousState = liveSession().state;
   if (previousState === "connected" || previousState === "reconnecting") {
-    playVoiceSound("leave");
+    playSound("voice-leave");
   }
 
   discardJoin(pendingJoin);
@@ -1058,13 +1058,13 @@ function openRoom(lk: LivekitModule, join: PendingJoin): Room {
     .on(RoomEvent.ParticipantConnected, () => {
       if (room !== nextRoom) return;
       syncParticipants();
-      if (!intent.deafened) playVoiceSound("join");
+      if (!intent.deafened) playSound("voice-join");
     })
     .on(RoomEvent.ParticipantDisconnected, (participant) => {
       if (room !== nextRoom) return;
       qualities.delete(participant.identity);
       syncParticipants();
-      if (!intent.deafened) playVoiceSound("leave");
+      if (!intent.deafened) playSound("voice-leave");
     })
     .on(
       RoomEvent.ConnectionQualityChanged,
@@ -1153,7 +1153,7 @@ async function enterRoom(
   await applySavedDevices(nextRoom);
   if (room !== nextRoom) return false;
   setLiveSession({ state: "connected", connectedAt: Date.now() });
-  playVoiceSound("join");
+  playSound("voice-join");
   void api.voice.setSessionActive(true).catch(ignoreFailure);
   startLevelSampling();
   startQualityTracking(nextRoom);
@@ -1198,14 +1198,20 @@ export async function voiceRetryMic() {
 
 export async function voiceSetMicMuted(muted: boolean) {
   if (!room && !pendingJoin) return;
-  if (getSession().isMicMuted !== muted) {
-    playVoiceSound(muted ? "mute" : "unmute");
+  const { isMicMuted, isDeafened } = getSession();
+  if (!muted && isDeafened) {
+    playSound("voice-undeafen");
+  } else if (isMicMuted !== muted) {
+    playSound(muted ? "voice-mute" : "voice-unmute");
   }
   await applyIntent(withMicMuted(intent, muted));
 }
 
 export async function voiceSetDeafened(deafened: boolean) {
   if (!room && !pendingJoin) return;
+  if (getSession().isDeafened !== deafened) {
+    playSound(deafened ? "voice-deafen" : "voice-undeafen");
+  }
   await applyIntent(withDeafened(intent, deafened));
 }
 

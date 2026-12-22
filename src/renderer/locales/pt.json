@@ -726,6 +726,7 @@
       "nature": "Natureza e comida"
     },
     "stickerPacks": {
+      "grubie": "Grubie",
       "noto": "Emojis animados"
     },
     "stickerCredit": "Noto Emoji Animation © Google",
@@ -1842,7 +1843,18 @@
     "packAnalyticsDescription": "O autor do modpack vê só totais, sem nicks: quantos jogam, por quanto tempo e os crashes",
     "aiLogAnalysis": "Enviar logs de crash para a análise com IA sem perguntar",
     "aiLogAnalysisDescription": "Antes do envio, caminhos, nomes e dados de login são removidos do log",
-    "sounds": "Sons de notificação",
+    "sounds": "Sons",
+    "sound": {
+      "set": "Conjunto",
+      "gameMissing": "Disponíveis após instalar o jogo, até lá tocam os sons do Grubie",
+      "listen": "Ouvir: {{name}}",
+      "groups": {
+        "interface": "Botões e menus",
+        "events": "Início e instalação",
+        "messages": "Mensagens e pedidos",
+        "voice": "Voz e chamadas"
+      }
+    },
     "hideServerInRpc": "Ocultar servidor no Discord",
     "discordGroup": "Discord",
     "discordActivity": "Mostrar atividade no Discord",
@@ -2145,6 +2157,7 @@
         "graphite": "Grafite"
       },
       "seasonalDecor": "Decoração de feriados",
+      "mascot": "Mascote Grubie",
       "gamepad": "Controle por gamepad",
       "gamepadDescription": "O analógico ou o direcional movem o foco, A pressiona, B volta e ☰ joga a instância",
       "bigMode": "Modo grande",
@@ -2202,8 +2215,8 @@
         "keywords": "zoom escala tamanho fonte texto maior menor botões maiores menores"
       },
       "sounds": {
-        "title": "Sons de notificação",
-        "keywords": "som áudio notificação silenciar sound volume instalação concluída crash convites amigos"
+        "title": "Sons",
+        "keywords": "som áudio notificação silenciar sound volume instalação concluída crash convites amigos cliques botões minecraft conjunto chamada"
       },
       "logFontSize": {
         "title": "Tamanho do texto dos logs",
@@ -2352,6 +2365,10 @@
       "seasonalDecor": {
         "title": "Decoração de feriados",
         "keywords": "halloween feriado temporada evento tema decoração abóbora morcegos ano novo natal janela launcher ano-novo"
+      },
+      "mascot": {
+        "title": "Mascote Grubie",
+        "keywords": "grubie mascote golem personagem animação telas vazias"
       },
       "sidebarCollapsed": {
         "title": "Barra lateral recolhida",
@@ -3892,6 +3909,8 @@
       "cape_file_missing": "O arquivo da capa não foi encontrado no disco",
       "skin_file_too_large": "O arquivo da skin é grande demais",
       "cape_file_too_large": "O arquivo da capa é grande demais",
+      "skin_image_unsupported": "A skin deve ser um arquivo PNG de 64×64 ou 64×32",
+      "cape_image_unsupported": "A capa deve ser um arquivo PNG de 64×32",
       "skin_url_rejected": "Este link de skin não é suportado",
       "cape_url_rejected": "Este link de capa não é suportado",
       "community_publish_no_token": "Entre para publicar no catálogo",
@@ -3977,7 +3996,7 @@
     "catalogLoadError": "Não foi possível carregar o catálogo",
     "catalogLoadErrorHint": "O servidor do Grubie não respondeu: tente de novo em um minuto.",
     "catalogLoadErrorAuth": "Entre de novo para ver as skins que você publicou.",
-    "removeFromGalleryConfirm": "“{{name}}” só volta à galeria depois de uma nova publicação e moderação.",
+    "removeFromGalleryConfirm": "“{{name}}” só aparece na galeria depois de uma nova publicação e moderação.",
     "removeFromGalleryError": "Não foi possível remover da galeria",
     "removedFromGallery": "Removida da galeria",
     "deleteCapeConfirm": "A capa “{{name}}” será excluída do launcher junto com o arquivo dela.",
@@ -6225,7 +6244,55 @@
       "fly": "Voar",
       "wave": "Acenar",
       "crouch": "Agachar",
-      "dance": "Dançar"
+      "dance": "Dançar",
+      "sneaks": "Agachadas",
+      "sixSeven": "Six seven",
+      "dab": "Dab",
+      "floss": "Floss",
+      "heelTap": "Calcanhares",
+      "boatDance": "Dança do barco",
+      "tPose": "Pose em T",
+      "ninjaRun": "Corrida ninja",
+      "goal": "Gol",
+      "jawline": "Mewing",
+      "whirl": "Rodopio",
+      "airGuitar": "Guitarra",
+      "chicken": "Passarinhos",
+      "macarena": "Macarena",
+      "robot": "Robô",
+      "disco": "Disco",
+      "twist": "Twist",
+      "shuffle": "Shuffle",
+      "lasso": "Laço",
+      "squatDance": "Dança cossaca",
+      "highKicks": "Cancã",
+      "sprinkler": "Irrigador",
+      "zombieDance": "Dança zumbi",
+      "rave": "Rave",
+      "ballet": "Balé",
+      "moonwalk": "Moonwalk",
+      "applause": "Aplausos",
+      "cry": "Chorar",
+      "facepalm": "Facepalm",
+      "shrug": "Sei lá",
+      "cheer": "Comemorar",
+      "airKiss": "Beijo",
+      "takeBow": "Reverência",
+      "think": "Pensar",
+      "tantrum": "Birra",
+      "chill": "Relaxar",
+      "meditate": "Meditar",
+      "doze": "Cochilo",
+      "backflip": "Mortal",
+      "cartwheel": "Estrelinha",
+      "handstand": "Parada de mão",
+      "headspin": "Breakdance",
+      "pushUps": "Flexões",
+      "starJumps": "Polichinelos",
+      "boxing": "Boxe",
+      "spinKick": "Chute giratório",
+      "mining": "Minerar",
+      "swordStrike": "Ataque no pulo"
     },
     "autoRotate": "Girar sozinho",
     "outerLayer": "Segunda camada",
@@ -6284,9 +6351,19 @@
     },
     "motion": {
       "title": "Movimentos e poses",
-      "moves": "Movimentos",
+      "search": "Buscar movimento",
+      "random": "Movimento aleatório",
+      "favourites": "Favoritos",
+      "recent": "Recentes",
+      "memes": "Memes",
+      "dances": "Danças",
+      "emotions": "Emoções",
+      "tricks": "Truques",
+      "basic": "Básicos",
       "poses": "Poses",
-      "saved": "Poses salvas",
+      "nothing": "Nada encontrado",
+      "noFavourites": "Marque um movimento com a estrela",
+      "noRecent": "Os movimentos escolhidos aparecem aqui",
       "own": "Criar uma pose própria",
       "ownShort": "Pose própria"
     },

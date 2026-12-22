@@ -100,6 +100,10 @@ export const START_SCREENS: StartScreen[] = [
 ];
 export const DEFAULT_SOUND_VOLUME = 40;
 
+export type SoundSet = "minecraft" | "grubie";
+
+export const SOUND_SETS: SoundSet[] = ["minecraft", "grubie"];
+
 export type InterfaceLayout = {
   hidden: string[];
   navOrder: string[];
@@ -221,6 +225,7 @@ export type TSettings = {
   themeId: string;
   accentOverride: string;
   seasonalDecor: boolean;
+  mascot: boolean;
   closeToTray: boolean | null;
   uiScale: number;
   logFontSize: number;
@@ -231,6 +236,11 @@ export type TSettings = {
   gamepad: boolean;
   bigModeOnStart: boolean;
   soundVolume: number;
+  soundSet: SoundSet;
+  soundInterface: boolean;
+  soundEvents: boolean;
+  soundMessages: boolean;
+  soundVoice: boolean;
   gameWindow: GameWindowMode;
   restoreAfterGame: boolean;
   startScreen: StartScreen;
@@ -307,6 +317,7 @@ export const DEFAULT_SETTINGS: TSettings = {
   themeId: DEFAULT_THEME_ID,
   accentOverride: "",
   seasonalDecor: true,
+  mascot: true,
   closeToTray: null,
   uiScale: DEFAULT_UI_SCALE,
   logFontSize: DEFAULT_LOG_FONT_SIZE,
@@ -317,6 +328,11 @@ export const DEFAULT_SETTINGS: TSettings = {
   gamepad: true,
   bigModeOnStart: false,
   soundVolume: DEFAULT_SOUND_VOLUME,
+  soundSet: "minecraft",
+  soundInterface: true,
+  soundEvents: true,
+  soundMessages: true,
+  soundVoice: true,
   gameWindow: "minimize",
   restoreAfterGame: true,
   startScreen: "home",
@@ -384,6 +400,10 @@ export function normalizeSettings(
       typeof value?.seasonalDecor === "boolean"
         ? value.seasonalDecor
         : DEFAULT_SETTINGS.seasonalDecor,
+    mascot:
+      typeof value?.mascot === "boolean"
+        ? value.mascot
+        : DEFAULT_SETTINGS.mascot,
     closeToTray:
       typeof value?.closeToTray === "boolean"
         ? value.closeToTray
@@ -403,6 +423,17 @@ export function normalizeSettings(
       DEFAULT_SETTINGS.bigModeOnStart,
     ),
     soundVolume: normalizeSoundVolume(value?.soundVolume),
+    soundSet: oneOf(value?.soundSet, SOUND_SETS, DEFAULT_SETTINGS.soundSet),
+    soundInterface: booleanOr(
+      value?.soundInterface,
+      DEFAULT_SETTINGS.soundInterface,
+    ),
+    soundEvents: booleanOr(value?.soundEvents, DEFAULT_SETTINGS.soundEvents),
+    soundMessages: booleanOr(
+      value?.soundMessages,
+      DEFAULT_SETTINGS.soundMessages,
+    ),
+    soundVoice: booleanOr(value?.soundVoice, DEFAULT_SETTINGS.soundVoice),
     gameWindow: oneOf(
       value?.gameWindow,
       GAME_WINDOW_MODES,

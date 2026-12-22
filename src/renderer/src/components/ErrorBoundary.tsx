@@ -3,6 +3,8 @@ import i18n from "../i18n";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { reportLauncherError } from "../utilities/clientErrorReport";
 import { recordError } from "../utilities/errorToast";
+import { Grubie } from "../features/grubie/Grubie";
+import { LocalErrorBoundary } from "./LocalErrorBoundary";
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -68,7 +70,14 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 
     return (
       <div className="flex h-screen w-screen items-center justify-center bg-background p-8">
-        <div className="surface-lit flex w-full max-w-lg flex-col gap-4 rounded-xl border border-destructive/35 bg-surface-2 p-5">
+        <div className="surface-lit relative flex w-full max-w-lg flex-col gap-4 rounded-xl border border-destructive/35 bg-surface-2 p-5">
+          <LocalErrorBoundary fallback={null}>
+            <Grubie
+              mood="broken"
+              greeting="crash"
+              className="absolute bottom-full left-5 -mb-1"
+            />
+          </LocalErrorBoundary>
           <div className="flex flex-col gap-1.5">
             <p className="text-base font-semibold text-foreground">
               {i18n.t("errorBoundary.title")}

@@ -9,7 +9,7 @@ import {
 } from "@renderer/stores/atoms";
 import { recordError } from "@renderer/utilities/errorToast";
 import { lazyWithPreload } from "@renderer/utilities/lazyPreload";
-import { playSound } from "@renderer/utilities/sounds";
+import { playSound } from "@renderer/utilities/sound";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 import { splitFirstSentence, toast } from "@renderer/utilities/toast";
 import { countFeature } from "@renderer/features/usage/usage";
@@ -58,8 +58,9 @@ export function CrashHost() {
         }));
 
         const { head, tail } = splitFirstSentence(message);
-        playSound("error");
+        playSound("crash");
         toast.error(title, {
+          sound: null,
           subject: versionName,
           description: head,
           details: [
@@ -96,8 +97,9 @@ export function CrashHost() {
 
       recordError(`${title}: ${payload.versionName}`, details, key);
 
-      playSound("error");
+      playSound("crash");
       toast.error(title, {
+          sound: null,
         subject: payload.versionName,
         description: details,
         duration: 30000,

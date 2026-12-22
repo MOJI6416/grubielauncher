@@ -204,7 +204,7 @@
     "multiSentence": 0
   },
   "friends": {
-    "chars": 9480,
+    "chars": 9485,
     "explanatory": 33,
     "long": 0,
     "multiSentence": 0
@@ -348,7 +348,7 @@
     "multiSentence": 0
   },
   "manageSkins": {
-    "chars": 4916,
+    "chars": 4996,
     "explanatory": 20,
     "long": 0,
     "multiSentence": 0
@@ -528,7 +528,7 @@
     "multiSentence": 0
   },
   "settings": {
-    "chars": 11999,
+    "chars": 12143,
     "explanatory": 46,
     "long": 0,
     "multiSentence": 0
@@ -558,13 +558,13 @@
     "multiSentence": 0
   },
   "skin3d": {
-    "chars": 1387,
+    "chars": 1517,
     "explanatory": 5,
     "long": 0,
     "multiSentence": 4
   },
   "skinStage": {
-    "chars": 298,
+    "chars": 689,
     "explanatory": 0,
     "long": 0,
     "multiSentence": 0
@@ -720,7 +720,7 @@
     "multiSentence": 4
   },
   "_total": {
-    "chars": 172300,
+    "chars": 173050,
     "explanatory": 793,
     "long": 1,
     "multiSentence": 47

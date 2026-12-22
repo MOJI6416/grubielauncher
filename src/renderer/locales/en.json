@@ -725,6 +725,7 @@
       "nature": "Nature and food"
     },
     "stickerPacks": {
+      "grubie": "Grubie",
       "noto": "Animated emoji"
     },
     "stickerCredit": "Noto Emoji Animation © Google",
@@ -1820,7 +1821,18 @@
     "packAnalyticsDescription": "The modpack author sees only totals without nicknames: players, playtime and crashes",
     "aiLogAnalysis": "Send crash logs for AI analysis without asking",
     "aiLogAnalysisDescription": "Paths, nicknames and sign-in data are removed from the log before sending",
-    "sounds": "Notification sounds",
+    "sounds": "Sounds",
+    "sound": {
+      "set": "Sound set",
+      "gameMissing": "Available after the game is installed, until then Grubie sounds play",
+      "listen": "Listen: {{name}}",
+      "groups": {
+        "interface": "Buttons and menus",
+        "events": "Launch and installs",
+        "messages": "Messages and requests",
+        "voice": "Voice and calls"
+      }
+    },
     "hideServerInRpc": "Hide server in Discord",
     "discordGroup": "Discord",
     "discordActivity": "Show activity in Discord",
@@ -2120,6 +2132,7 @@
         "graphite": "Graphite"
       },
       "seasonalDecor": "Holiday decorations",
+      "mascot": "Grubie the mascot",
       "gamepad": "Gamepad control",
       "gamepadDescription": "Stick or D-pad moves the focus, A presses, B goes back, ☰ plays the instance",
       "bigMode": "Big mode",
@@ -2177,8 +2190,8 @@
         "keywords": "zoom scale size font text bigger smaller dpi buttons"
       },
       "sounds": {
-        "title": "Notification sounds",
-        "keywords": "sound audio notification mute volume loudness install finished crash friend invites"
+        "title": "Sounds",
+        "keywords": "sound sounds audio notification mute volume loudness clicks buttons minecraft set install finished crash friend invites call"
       },
       "logFontSize": {
         "title": "Log text size",
@@ -2327,6 +2340,10 @@
       "seasonalDecor": {
         "title": "Holiday decorations",
         "keywords": "halloween holiday season event theme decorations pumpkin bats new year christmas launcher window"
+      },
+      "mascot": {
+        "title": "Grubie the mascot",
+        "keywords": "grubie mascot golem character animation empty screens"
       },
       "sidebarCollapsed": {
         "title": "Collapsed sidebar",
@@ -3856,6 +3873,8 @@
       "cape_file_missing": "The cape file was not found on disk",
       "skin_file_too_large": "The skin file is too large",
       "cape_file_too_large": "The cape file is too large",
+      "skin_image_unsupported": "The skin must be a 64×64 or 64×32 PNG file",
+      "cape_image_unsupported": "The cape must be a 64×32 PNG file",
       "skin_url_rejected": "This skin link is not supported",
       "cape_url_rejected": "This cape link is not supported",
       "community_publish_no_token": "Sign in to publish to the catalog",
@@ -3941,7 +3960,7 @@
     "catalogLoadError": "Could not load the catalog",
     "catalogLoadErrorHint": "The Grubie server didn't respond: try again in a minute.",
     "catalogLoadErrorAuth": "Sign in again to see the skins you published.",
-    "removeFromGalleryConfirm": "\"{{name}}\" returns to the gallery only after a new publication and moderation.",
+    "removeFromGalleryConfirm": "\"{{name}}\" will appear in the gallery only after a new publication and moderation.",
     "removeFromGalleryError": "Couldn't remove from the gallery",
     "removedFromGallery": "Removed from the gallery",
     "deleteCapeConfirm": "The cape \"{{name}}\" will be deleted from the launcher along with its file.",
@@ -6167,7 +6186,55 @@
       "fly": "Fly",
       "wave": "Wave",
       "crouch": "Sneak",
-      "dance": "Dance"
+      "dance": "Dance",
+      "sneaks": "Quick crouch",
+      "sixSeven": "Six seven",
+      "dab": "Dab",
+      "floss": "Floss",
+      "heelTap": "Heel tap",
+      "boatDance": "Boat dance",
+      "tPose": "T-pose",
+      "ninjaRun": "Ninja run",
+      "goal": "Goal",
+      "jawline": "Mewing",
+      "whirl": "Spin around",
+      "airGuitar": "Air guitar",
+      "chicken": "Chicken dance",
+      "macarena": "Macarena",
+      "robot": "Robot",
+      "disco": "Disco",
+      "twist": "Twist",
+      "shuffle": "Shuffle",
+      "lasso": "Lasso",
+      "squatDance": "Squat dance",
+      "highKicks": "Can-can",
+      "sprinkler": "Sprinkler",
+      "zombieDance": "Zombie dance",
+      "rave": "Rave",
+      "ballet": "Ballet",
+      "moonwalk": "Moonwalk",
+      "applause": "Applause",
+      "cry": "Cry",
+      "facepalm": "Facepalm",
+      "shrug": "Shrug",
+      "cheer": "Cheer",
+      "airKiss": "Blow a kiss",
+      "takeBow": "Take a bow",
+      "think": "Think",
+      "tantrum": "Tantrum",
+      "chill": "Chill",
+      "meditate": "Meditate",
+      "doze": "Doze off",
+      "backflip": "Backflip",
+      "cartwheel": "Cartwheel",
+      "handstand": "Handstand",
+      "headspin": "Breakdance",
+      "pushUps": "Push-ups",
+      "starJumps": "Jumping jacks",
+      "boxing": "Boxing",
+      "spinKick": "Spin kick",
+      "mining": "Mining",
+      "swordStrike": "Jump attack"
     },
     "autoRotate": "Auto-rotate",
     "outerLayer": "Second layer",
@@ -6226,9 +6293,19 @@
     },
     "motion": {
       "title": "Moves and poses",
-      "moves": "Moves",
+      "search": "Find a move",
+      "random": "Random move",
+      "favourites": "Favorites",
+      "recent": "Recent",
+      "memes": "Memes",
+      "dances": "Dances",
+      "emotions": "Emotions",
+      "tricks": "Tricks",
+      "basic": "Basic",
       "poses": "Poses",
-      "saved": "Saved poses",
+      "nothing": "Nothing found",
+      "noFavourites": "Star a move to keep it here",
+      "noRecent": "Moves you pick show up here",
       "own": "Make your own pose",
       "ownShort": "Own pose"
     },

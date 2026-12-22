@@ -10,6 +10,7 @@ import { ConsoleHost } from "./hosts/ConsoleHost";
 import { CrashHost } from "./hosts/CrashHost";
 import { DeepLinkHost } from "./hosts/DeepLinkHost";
 import { FileDropHost } from "./hosts/FileDropHost";
+import { UiSoundHost } from "./hosts/UiSoundHost";
 import { FriendsEventsHost } from "./hosts/FriendsEventsHost";
 import { FriendsSocketHost } from "./hosts/FriendsSocketHost";
 import { FriendWatchHost } from "./hosts/FriendWatchHost";
@@ -88,6 +89,7 @@ export function AppHosts() {
       <BisectHost />
       <ModpackInfectedHost />
       <FileDropHost />
+      <UiSoundHost />
       <UnsavedCloseHost />
       <CloseChoiceHost />
       <UsageStatsHost />

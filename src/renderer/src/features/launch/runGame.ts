@@ -38,6 +38,7 @@ import {
   showFailureToast,
 } from "@renderer/utilities/failures";
 import { uiJournal } from "@renderer/utilities/journal";
+import { playSound } from "@renderer/utilities/sound";
 import { isBisectActive } from "@renderer/features/bisect/bisectStore";
 import { checkDiffenceUpdateData } from "@renderer/utilities/version";
 import { isOwnInstance } from "@renderer/utilities/versionPure";
@@ -198,6 +199,8 @@ export async function runGame(params: RunGameParams): Promise<void> {
       modded: launchVersion.version.loader?.name !== "vanilla",
     }),
   });
+
+  if (!skipUpdate && !params.skipMemoryCheck) playSound("launch");
 
   const startedAt = Date.now();
   const since = () => Date.now() - startedAt;
@@ -411,7 +414,6 @@ export async function runGame(params: RunGameParams): Promise<void> {
       }
     }
 
-    launchVersion.version.lastLaunch = new Date();
     const trackStatistics = isOwnInstance(launchVersion.version, account);
 
     store.set(consolesAtom, (prev) => {
@@ -489,6 +491,7 @@ export async function runGame(params: RunGameParams): Promise<void> {
       ms: since(),
     });
     if (!started) throw new Error("Game process did not start");
+    launchVersion.version.lastLaunch = new Date();
     setLaunchStage("java");
 
     const nextPresence = {

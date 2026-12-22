@@ -50,7 +50,10 @@ import {
 } from "./notificationPrefs";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
-import { readOAuthCallback } from "@renderer/features/accounts/authErrors";
+import {
+  describeAuthFailure,
+  readOAuthCallback,
+} from "@renderer/features/accounts/authErrors";
 import { formatClock } from "@renderer/utilities/duration";
 import { countFeature } from "@renderer/features/usage/usage";
 import { connectionsRequestedAtom } from "./connectionsRequest";
@@ -193,6 +196,7 @@ export function ProfileConnections({
       toast.success(t("connections.discordLinked"));
     } catch (cause) {
       if (!isCurrent(attempt)) return;
+      if (describeAuthFailure(cause, "discord").silent) return;
 
       failRow(
         "discord",

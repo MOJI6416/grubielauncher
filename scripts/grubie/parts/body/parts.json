@@ -1,0 +1,840 @@
+{
+  "grid": 64,
+  "ground": 60,
+  "center": 31.5,
+  "parts": {
+    "head-front": {
+      "file": "head-front.png",
+      "w": 38,
+      "h": 27,
+      "pivot": [
+        19,
+        26
+      ]
+    },
+    "head-tilt-l": {
+      "file": "head-tilt-l.png",
+      "w": 38,
+      "h": 30,
+      "pivot": [
+        20,
+        27
+      ]
+    },
+    "head-tilt-r": {
+      "file": "head-tilt-r.png",
+      "w": 38,
+      "h": 30,
+      "pivot": [
+        18,
+        27
+      ]
+    },
+    "head-down": {
+      "file": "head-down.png",
+      "w": 38,
+      "h": 26,
+      "pivot": [
+        19,
+        25
+      ]
+    },
+    "head-up": {
+      "file": "head-up.png",
+      "w": 38,
+      "h": 28,
+      "pivot": [
+        19,
+        27
+      ]
+    },
+    "head-side": {
+      "file": "head-side.png",
+      "w": 37,
+      "h": 27,
+      "pivot": [
+        19,
+        26
+      ]
+    },
+    "head-back": {
+      "file": "head-back.png",
+      "w": 38,
+      "h": 27,
+      "pivot": [
+        19,
+        26
+      ]
+    },
+    "eye-open": {
+      "file": "eye-open.png",
+      "w": 4,
+      "h": 8,
+      "pivot": [
+        2,
+        4
+      ]
+    },
+    "eye-half": {
+      "file": "eye-half.png",
+      "w": 4,
+      "h": 8,
+      "pivot": [
+        2,
+        4
+      ]
+    },
+    "eye-closed": {
+      "file": "eye-closed.png",
+      "w": 5,
+      "h": 2,
+      "pivot": [
+        2,
+        1
+      ]
+    },
+    "eye-happy": {
+      "file": "eye-happy.png",
+      "w": 6,
+      "h": 4,
+      "pivot": [
+        3,
+        2
+      ]
+    },
+    "eye-wide": {
+      "file": "eye-wide.png",
+      "w": 5,
+      "h": 9,
+      "pivot": [
+        2,
+        4
+      ]
+    },
+    "eye-focus-l": {
+      "file": "eye-focus-l.png",
+      "w": 5,
+      "h": 8,
+      "pivot": [
+        2,
+        4
+      ]
+    },
+    "eye-focus-r": {
+      "file": "eye-focus-r.png",
+      "w": 5,
+      "h": 8,
+      "pivot": [
+        2,
+        4
+      ]
+    },
+    "eye-sad-l": {
+      "file": "eye-sad-l.png",
+      "w": 5,
+      "h": 8,
+      "pivot": [
+        2,
+        4
+      ]
+    },
+    "eye-sad-r": {
+      "file": "eye-sad-r.png",
+      "w": 5,
+      "h": 8,
+      "pivot": [
+        2,
+        4
+      ]
+    },
+    "eye-dizzy": {
+      "file": "eye-dizzy.png",
+      "w": 6,
+      "h": 6,
+      "pivot": [
+        3,
+        3
+      ]
+    },
+    "eye-heart": {
+      "file": "eye-heart.png",
+      "w": 6,
+      "h": 6,
+      "pivot": [
+        3,
+        3
+      ]
+    },
+    "eye-spark": {
+      "file": "eye-spark.png",
+      "w": 6,
+      "h": 7,
+      "pivot": [
+        3,
+        3
+      ]
+    },
+    "mouth-smile": {
+      "file": "mouth-smile.png",
+      "w": 7,
+      "h": 3,
+      "pivot": [
+        3,
+        1
+      ]
+    },
+    "mouth-grin": {
+      "file": "mouth-grin.png",
+      "w": 8,
+      "h": 5,
+      "pivot": [
+        4,
+        2
+      ]
+    },
+    "mouth-flat": {
+      "file": "mouth-flat.png",
+      "w": 7,
+      "h": 2,
+      "pivot": [
+        3,
+        1
+      ]
+    },
+    "mouth-worry": {
+      "file": "mouth-worry.png",
+      "w": 9,
+      "h": 3,
+      "pivot": [
+        4,
+        1
+      ]
+    },
+    "mouth-o": {
+      "file": "mouth-o.png",
+      "w": 4,
+      "h": 5,
+      "pivot": [
+        2,
+        2
+      ]
+    },
+    "mouth-talk": {
+      "file": "mouth-talk.png",
+      "w": 8,
+      "h": 4,
+      "pivot": [
+        4,
+        2
+      ]
+    },
+    "mouth-effort": {
+      "file": "mouth-effort.png",
+      "w": 8,
+      "h": 4,
+      "pivot": [
+        4,
+        2
+      ]
+    },
+    "mouth-yawn": {
+      "file": "mouth-yawn.png",
+      "w": 6,
+      "h": 7,
+      "pivot": [
+        3,
+        3
+      ]
+    },
+    "torso": {
+      "file": "torso.png",
+      "w": 17,
+      "h": 16,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    "torso-side": {
+      "file": "torso-side.png",
+      "w": 16,
+      "h": 16,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    "torso-back": {
+      "file": "torso-back.png",
+      "w": 17,
+      "h": 16,
+      "pivot": [
+        8,
+        16
+      ]
+    },
+    "g-on": {
+      "file": "g-on.png",
+      "w": 7,
+      "h": 8,
+      "pivot": [
+        3,
+        4
+      ]
+    },
+    "g-dim": {
+      "file": "g-dim.png",
+      "w": 7,
+      "h": 8,
+      "pivot": [
+        3,
+        4
+      ]
+    },
+    "g-bright": {
+      "file": "g-bright.png",
+      "w": 7,
+      "h": 8,
+      "pivot": [
+        3,
+        4
+      ]
+    },
+    "g-side": {
+      "file": "g-side.png",
+      "w": 6,
+      "h": 8,
+      "pivot": [
+        3,
+        4
+      ]
+    },
+    "arm-l": {
+      "file": "arm-l.png",
+      "w": 11,
+      "h": 10,
+      "pivot": [
+        8,
+        2
+      ]
+    },
+    "arm-r": {
+      "file": "arm-r.png",
+      "w": 11,
+      "h": 10,
+      "pivot": [
+        2,
+        2
+      ]
+    },
+    "fist-l": {
+      "file": "fist-l.png",
+      "w": 12,
+      "h": 11,
+      "pivot": [
+        8,
+        1
+      ]
+    },
+    "fist-r": {
+      "file": "fist-r.png",
+      "w": 12,
+      "h": 11,
+      "pivot": [
+        3,
+        1
+      ]
+    },
+    "hand-open-l": {
+      "file": "hand-open-l.png",
+      "w": 12,
+      "h": 12,
+      "pivot": [
+        7,
+        11
+      ]
+    },
+    "hand-open-r": {
+      "file": "hand-open-r.png",
+      "w": 12,
+      "h": 12,
+      "pivot": [
+        5,
+        11
+      ]
+    },
+    "hand-point-l": {
+      "file": "hand-point-l.png",
+      "w": 14,
+      "h": 10,
+      "pivot": [
+        12,
+        5
+      ]
+    },
+    "hand-point-r": {
+      "file": "hand-point-r.png",
+      "w": 14,
+      "h": 10,
+      "pivot": [
+        2,
+        5
+      ]
+    },
+    "hand-grip-back": {
+      "file": "hand-grip-back.png",
+      "w": 11,
+      "h": 11,
+      "pivot": [
+        5,
+        10
+      ]
+    },
+    "hand-grip-front": {
+      "file": "hand-grip-front.png",
+      "w": 11,
+      "h": 7,
+      "pivot": [
+        5,
+        7
+      ]
+    },
+    "hand-under-l": {
+      "file": "hand-under-l.png",
+      "w": 12,
+      "h": 7,
+      "pivot": [
+        10,
+        5
+      ]
+    },
+    "hand-under-r": {
+      "file": "hand-under-r.png",
+      "w": 12,
+      "h": 7,
+      "pivot": [
+        2,
+        5
+      ]
+    },
+    "leg-l": {
+      "file": "leg-l.png",
+      "w": 8,
+      "h": 7,
+      "pivot": [
+        5,
+        1
+      ]
+    },
+    "leg-r": {
+      "file": "leg-r.png",
+      "w": 8,
+      "h": 7,
+      "pivot": [
+        3,
+        1
+      ]
+    },
+    "foot-l": {
+      "file": "foot-l.png",
+      "w": 13,
+      "h": 7,
+      "pivot": [
+        8,
+        1
+      ]
+    },
+    "foot-r": {
+      "file": "foot-r.png",
+      "w": 13,
+      "h": 7,
+      "pivot": [
+        4,
+        1
+      ]
+    },
+    "foot-side": {
+      "file": "foot-side.png",
+      "w": 13,
+      "h": 7,
+      "pivot": [
+        4,
+        1
+      ]
+    },
+    "foot-side-up": {
+      "file": "foot-side-up.png",
+      "w": 13,
+      "h": 7,
+      "pivot": [
+        4,
+        2
+      ]
+    },
+    "sole-l": {
+      "file": "sole-l.png",
+      "w": 13,
+      "h": 7,
+      "pivot": [
+        8,
+        1
+      ]
+    },
+    "sole-r": {
+      "file": "sole-r.png",
+      "w": 13,
+      "h": 7,
+      "pivot": [
+        4,
+        1
+      ]
+    },
+    "cube-0": {
+      "file": "cube-0.png",
+      "w": 9,
+      "h": 9,
+      "pivot": [
+        4,
+        4
+      ]
+    },
+    "cube-1": {
+      "file": "cube-1.png",
+      "w": 9,
+      "h": 9,
+      "pivot": [
+        4,
+        4
+      ]
+    },
+    "cube-2": {
+      "file": "cube-2.png",
+      "w": 9,
+      "h": 9,
+      "pivot": [
+        4,
+        4
+      ]
+    },
+    "cube-3": {
+      "file": "cube-3.png",
+      "w": 9,
+      "h": 9,
+      "pivot": [
+        4,
+        4
+      ]
+    },
+    "cube-4": {
+      "file": "cube-4.png",
+      "w": 9,
+      "h": 9,
+      "pivot": [
+        4,
+        4
+      ]
+    },
+    "cube-5": {
+      "file": "cube-5.png",
+      "w": 9,
+      "h": 9,
+      "pivot": [
+        4,
+        4
+      ]
+    },
+    "cube-face": {
+      "file": "cube-face.png",
+      "w": 8,
+      "h": 8,
+      "pivot": [
+        4,
+        4
+      ]
+    },
+    "cube-off": {
+      "file": "cube-off.png",
+      "w": 9,
+      "h": 9,
+      "pivot": [
+        4,
+        4
+      ]
+    },
+    "crumb-1": {
+      "file": "crumb-1.png",
+      "w": 2,
+      "h": 2,
+      "pivot": [
+        1,
+        1
+      ]
+    },
+    "crumb-2": {
+      "file": "crumb-2.png",
+      "w": 3,
+      "h": 3,
+      "pivot": [
+        1,
+        1
+      ]
+    },
+    "crumb-3": {
+      "file": "crumb-3.png",
+      "w": 4,
+      "h": 4,
+      "pivot": [
+        2,
+        2
+      ]
+    },
+    "crumb-4": {
+      "file": "crumb-4.png",
+      "w": 4,
+      "h": 3,
+      "pivot": [
+        2,
+        1
+      ]
+    },
+    "socket-l": {
+      "file": "socket-l.png",
+      "w": 7,
+      "h": 7,
+      "pivot": [
+        4,
+        3
+      ]
+    },
+    "socket-r": {
+      "file": "socket-r.png",
+      "w": 7,
+      "h": 7,
+      "pivot": [
+        3,
+        3
+      ]
+    }
+  },
+  "heads": {
+    "head-front": {
+      "eyeL": [
+        14,
+        16
+      ],
+      "eyeR": [
+        27,
+        16
+      ],
+      "mouth": [
+        21,
+        21
+      ],
+      "cube": [
+        40,
+        3
+      ],
+      "hat": [
+        19,
+        0
+      ]
+    },
+    "head-tilt-l": {
+      "eyeL": [
+        14,
+        18
+      ],
+      "eyeR": [
+        27,
+        15
+      ],
+      "mouth": [
+        21,
+        22
+      ],
+      "cube": [
+        42,
+        2
+      ],
+      "hat": [
+        18,
+        2
+      ]
+    },
+    "head-tilt-r": {
+      "eyeL": [
+        15,
+        16
+      ],
+      "eyeR": [
+        28,
+        18
+      ],
+      "mouth": [
+        21,
+        23
+      ],
+      "cube": [
+        41,
+        6
+      ],
+      "hat": [
+        20,
+        2
+      ]
+    },
+    "head-down": {
+      "eyeL": [
+        14,
+        18
+      ],
+      "eyeR": [
+        27,
+        18
+      ],
+      "mouth": [
+        21,
+        22
+      ],
+      "cube": [
+        40,
+        3
+      ],
+      "hat": [
+        19,
+        0
+      ]
+    },
+    "head-up": {
+      "eyeL": [
+        14,
+        13
+      ],
+      "eyeR": [
+        27,
+        13
+      ],
+      "mouth": [
+        21,
+        18
+      ],
+      "cube": [
+        40,
+        2
+      ],
+      "hat": [
+        19,
+        0
+      ]
+    },
+    "head-side": {
+      "eyeL": [
+        22,
+        15
+      ],
+      "eyeR": [
+        31,
+        15
+      ],
+      "mouth": [
+        27,
+        22
+      ],
+      "cube": [
+        40,
+        2
+      ],
+      "hat": [
+        19,
+        0
+      ]
+    },
+    "head-back": {
+      "cube": [
+        -3,
+        2
+      ],
+      "hat": [
+        19,
+        0
+      ]
+    }
+  },
+  "neutral": [
+    [
+      "leg-l",
+      26,
+      49
+    ],
+    [
+      "leg-r",
+      37,
+      49
+    ],
+    [
+      "foot-l",
+      26,
+      55
+    ],
+    [
+      "foot-r",
+      37,
+      55
+    ],
+    [
+      "arm-l",
+      25,
+      37
+    ],
+    [
+      "arm-r",
+      39,
+      37
+    ],
+    [
+      "torso",
+      32,
+      51
+    ],
+    [
+      "g-on",
+      34,
+      43
+    ],
+    [
+      "fist-l",
+      23,
+      44
+    ],
+    [
+      "fist-r",
+      41,
+      44
+    ],
+    [
+      "head-front",
+      32,
+      36
+    ],
+    [
+      "eye-open",
+      27,
+      26
+    ],
+    [
+      "eye-open",
+      40,
+      26
+    ],
+    [
+      "mouth-smile",
+      34,
+      31
+    ],
+    [
+      "cube-0",
+      53,
+      13
+    ]
+  ]
+}

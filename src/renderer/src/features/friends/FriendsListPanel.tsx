@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Panel } from "@renderer/components/layout/Panel";
@@ -30,6 +29,7 @@ import {
   FRIEND_FILTER_LABEL,
   FriendsListSkeleton,
 } from "./FriendsSkeleton";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const SECTION_HEIGHT = 28;
 const ROW_HEIGHT = 52;
@@ -229,9 +229,7 @@ export function FriendsListPanel({
       {panelRows.length === 0 ? (
         <Empty className="min-h-0 gap-3 px-4">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <SearchX />
-            </EmptyMedia>
+            <GrubieMedia icon={SearchX} mood="search" />
             <EmptyTitle>{t("friends.nothingFound")}</EmptyTitle>
           </EmptyHeader>
           <Button

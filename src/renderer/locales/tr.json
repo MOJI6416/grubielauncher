@@ -725,6 +725,7 @@
       "nature": "Doğa ve yiyecek"
     },
     "stickerPacks": {
+      "grubie": "Grubie",
       "noto": "Hareketli emoji"
     },
     "stickerCredit": "Noto Emoji Animation © Google",
@@ -1820,7 +1821,18 @@
     "packAnalyticsDescription": "Mod paketi yazarı yalnızca takma adsız toplamları görür: oyuncu sayısı, süre ve çökmeler",
     "aiLogAnalysis": "Çökme günlüklerini sormadan yapay zekâ analizine gönder",
     "aiLogAnalysisDescription": "Göndermeden önce günlükten yollar, adlar ve giriş bilgileri çıkarılır",
-    "sounds": "Bildirim sesleri",
+    "sounds": "Sesler",
+    "sound": {
+      "set": "Ses seti",
+      "gameMissing": "Oyun kurulunca gelir, o zamana kadar Grubie sesleri çalar",
+      "listen": "Dinle: {{name}}",
+      "groups": {
+        "interface": "Düğmeler ve menüler",
+        "events": "Başlatma ve kurulum",
+        "messages": "Mesajlar ve istekler",
+        "voice": "Ses ve aramalar"
+      }
+    },
     "hideServerInRpc": "Sunucuyu Discord’da gizle",
     "discordGroup": "Discord",
     "discordActivity": "Etkinliği Discord’da göster",
@@ -2120,6 +2132,7 @@
         "graphite": "Grafit"
       },
       "seasonalDecor": "Bayram süslemeleri",
+      "mascot": "Maskot Grubie",
       "gamepad": "Oyun kumandasıyla kontrol",
       "gamepadDescription": "Çubuk veya yön tuşları odağı taşır, A basar, B geri döner, ☰ kurulumu başlatır",
       "bigMode": "Büyük mod",
@@ -2177,8 +2190,8 @@
         "keywords": "zoom ölçek boyut yazı tipi metin büyük küçük daha veya düğmeler"
       },
       "sounds": {
-        "title": "Bildirim sesleri",
-        "keywords": "ses sound bildirim sessiz ses düzeyi kurulum bitti çökme arkadaş davetleri"
+        "title": "Sesler",
+        "keywords": "ses sound bildirim sessiz ses düzeyi kurulum bitti çökme arkadaş davetleri tıklama düğme minecraft set arama"
       },
       "logFontSize": {
         "title": "Günlüklerde metin boyutu",
@@ -2327,6 +2340,10 @@
       "seasonalDecor": {
         "title": "Bayram süslemeleri",
         "keywords": "cadılar bayramı halloween bayram sezon etkinlik tema süsleme balkabağı yarasa yılbaşı noel yılbaşında başlatıcı penceresi"
+      },
+      "mascot": {
+        "title": "Maskot Grubie",
+        "keywords": "grubie maskot golem karakter animasyon boş ekranlar"
       },
       "sidebarCollapsed": {
         "title": "Daraltılmış kenar çubuğu",
@@ -3856,6 +3873,8 @@
       "cape_file_missing": "Pelerin dosyası diskte bulunamadı",
       "skin_file_too_large": "Skin dosyası çok büyük",
       "cape_file_too_large": "Pelerin dosyası çok büyük",
+      "skin_image_unsupported": "Skin 64×64 veya 64×32 boyutunda bir PNG dosyası olmalı",
+      "cape_image_unsupported": "Pelerin 64×32 boyutunda bir PNG dosyası olmalı",
       "skin_url_rejected": "Bu skin bağlantısı desteklenmiyor",
       "cape_url_rejected": "Bu pelerin bağlantısı desteklenmiyor",
       "community_publish_no_token": "Kataloğa yayımlamak için giriş yapın",
@@ -3941,7 +3960,7 @@
     "catalogLoadError": "Katalog yüklenemedi",
     "catalogLoadErrorHint": "Grubie sunucusu yanıt vermedi: bir dakika sonra tekrar deneyin.",
     "catalogLoadErrorAuth": "Yayımladığınız skinleri görmek için yeniden giriş yapın.",
-    "removeFromGalleryConfirm": "“{{name}}” galeriye ancak yeniden yayımlanıp moderasyondan geçince döner.",
+    "removeFromGalleryConfirm": "“{{name}}” galeride ancak yeniden yayımlanıp moderasyondan geçince görünür.",
     "removeFromGalleryError": "Galeriden kaldırılamadı",
     "removedFromGallery": "Galeriden kaldırıldı",
     "deleteCapeConfirm": "“{{name}}” pelerini dosyasıyla birlikte başlatıcıdan silinecek.",
@@ -6167,7 +6186,55 @@
       "fly": "Uçma",
       "wave": "El sallama",
       "crouch": "Eğilme",
-      "dance": "Dans"
+      "dance": "Dans",
+      "sneaks": "Hızlı eğilme",
+      "sixSeven": "Six seven",
+      "dab": "Dab",
+      "floss": "Floss",
+      "heelTap": "Topuk dansı",
+      "boatDance": "Tekne dansı",
+      "tPose": "T pozu",
+      "ninjaRun": "Ninja koşusu",
+      "goal": "Gol",
+      "jawline": "Mewing",
+      "whirl": "Dönme",
+      "airGuitar": "Hava gitarı",
+      "chicken": "Tavuk dansı",
+      "macarena": "Makarena",
+      "robot": "Robot",
+      "disco": "Disko",
+      "twist": "Twist",
+      "shuffle": "Shuffle",
+      "lasso": "Kement",
+      "squatDance": "Kazaska",
+      "highKicks": "Kankan",
+      "sprinkler": "Fıskiye",
+      "zombieDance": "Zombi dansı",
+      "rave": "Rave",
+      "ballet": "Bale",
+      "moonwalk": "Ay yürüyüşü",
+      "applause": "Alkış",
+      "cry": "Ağlama",
+      "facepalm": "Facepalm",
+      "shrug": "Omuz silkme",
+      "cheer": "Sevinç",
+      "airKiss": "Öpücük",
+      "takeBow": "Reverans",
+      "think": "Düşünme",
+      "tantrum": "Öfke nöbeti",
+      "chill": "Dinlenme",
+      "meditate": "Meditasyon",
+      "doze": "Uyuklama",
+      "backflip": "Ters takla",
+      "cartwheel": "Yan takla",
+      "handstand": "Amuda kalkma",
+      "headspin": "Breakdance",
+      "pushUps": "Şınav",
+      "starJumps": "Jumping jack",
+      "boxing": "Boks",
+      "spinKick": "Döner tekme",
+      "mining": "Kazma",
+      "swordStrike": "Zıplayarak vurma"
     },
     "autoRotate": "Otomatik döndür",
     "outerLayer": "İkinci katman",
@@ -6226,9 +6293,19 @@
     },
     "motion": {
       "title": "Hareketler ve pozlar",
-      "moves": "Hareketler",
+      "search": "Hareket ara",
+      "random": "Rastgele hareket",
+      "favourites": "Favoriler",
+      "recent": "Son seçilenler",
+      "memes": "Meme'ler",
+      "dances": "Danslar",
+      "emotions": "Duygular",
+      "tricks": "Numaralar",
+      "basic": "Temel",
       "poses": "Pozlar",
-      "saved": "Kayıtlı pozlar",
+      "nothing": "Sonuç yok",
+      "noFavourites": "Bir hareketi yıldızla işaretleyin",
+      "noRecent": "Seçtiğiniz hareketler burada görünür",
       "own": "Kendi pozunuzu yapın",
       "ownShort": "Özel poz"
     },

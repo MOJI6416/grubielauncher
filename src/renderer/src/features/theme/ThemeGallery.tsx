@@ -16,7 +16,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import type { ThemeMode } from "@/shared/themes";
@@ -53,6 +52,7 @@ import {
   myPublicationsVersionAtom,
 } from "./gallery";
 import { SearchField } from "@renderer/components/SearchField";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 
@@ -391,9 +391,10 @@ export function ThemeGallery({ accent }: { accent: string }) {
       ) : items.length === 0 ? (
         <Empty className="surface-lit rounded-xl bg-surface-2 p-5">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              {filtered ? <Search /> : <Palette />}
-            </EmptyMedia>
+            <GrubieMedia
+              icon={filtered ? Search : Palette}
+              mood={filtered ? "search" : "paint"}
+            />
             <EmptyTitle>
               {filtered ? t("theme.gallery.emptyFiltered") : t("theme.gallery.empty")}
             </EmptyTitle>

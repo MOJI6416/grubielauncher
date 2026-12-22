@@ -726,6 +726,7 @@
       "nature": "Naturaleza y comida"
     },
     "stickerPacks": {
+      "grubie": "Grubie",
       "noto": "Emoji animados"
     },
     "stickerCredit": "Noto Emoji Animation © Google",
@@ -1842,7 +1843,18 @@
     "packAnalyticsDescription": "El autor del modpack solo ve totales sin nombres: cuántos juegan, cuánto tiempo y los fallos",
     "aiLogAnalysis": "Enviar registros de fallos al análisis con IA sin preguntar",
     "aiLogAnalysisDescription": "Antes de enviarlo, se quitan del registro las rutas, los nombres y los datos de acceso",
-    "sounds": "Sonidos de notificación",
+    "sounds": "Sonidos",
+    "sound": {
+      "set": "Conjunto",
+      "gameMissing": "Disponibles al instalar el juego, mientras tanto suena Grubie",
+      "listen": "Escuchar: {{name}}",
+      "groups": {
+        "interface": "Botones y menús",
+        "events": "Inicio e instalación",
+        "messages": "Mensajes y solicitudes",
+        "voice": "Voz y llamadas"
+      }
+    },
     "hideServerInRpc": "Ocultar el servidor en Discord",
     "discordGroup": "Discord",
     "discordActivity": "Mostrar actividad en Discord",
@@ -2145,6 +2157,7 @@
         "graphite": "Grafito"
       },
       "seasonalDecor": "Decoración festiva",
+      "mascot": "Mascota Grubie",
       "gamepad": "Control con mando",
       "gamepadDescription": "El stick o la cruceta mueven el foco, A pulsa, B vuelve atrás y ☰ juega la instancia",
       "bigMode": "Modo grande",
@@ -2202,8 +2215,8 @@
         "keywords": "zoom escala tamaño fuente texto más grande más pequeño botones grandes pequeños"
       },
       "sounds": {
-        "title": "Sonidos de notificación",
-        "keywords": "sonido audio notificación silenciar volumen instalación fallo invitaciones amigos"
+        "title": "Sonidos",
+        "keywords": "sonido audio notificación silenciar volumen instalación fallo invitaciones amigos clics botones minecraft conjunto llamada"
       },
       "logFontSize": {
         "title": "Tamaño del texto de los registros",
@@ -2352,6 +2365,10 @@
       "seasonalDecor": {
         "title": "Decoración festiva",
         "keywords": "halloween festivo temporada evento tema decoración calabaza murciélagos año nuevo navidad ventana launcher"
+      },
+      "mascot": {
+        "title": "Mascota Grubie",
+        "keywords": "grubie mascota gólem personaje animación pantallas vacías"
       },
       "sidebarCollapsed": {
         "title": "Barra lateral contraída",
@@ -3892,6 +3909,8 @@
       "cape_file_missing": "No se encontró el archivo de la capa en el disco",
       "skin_file_too_large": "El archivo de la skin es demasiado grande",
       "cape_file_too_large": "El archivo de la capa es demasiado grande",
+      "skin_image_unsupported": "El skin debe ser un archivo PNG de 64×64 o 64×32",
+      "cape_image_unsupported": "La capa debe ser un archivo PNG de 64×32",
       "skin_url_rejected": "Este enlace de skin no es compatible",
       "cape_url_rejected": "Este enlace de capa no es compatible",
       "community_publish_no_token": "Inicie sesión para publicar en el catálogo",
@@ -3977,7 +3996,7 @@
     "catalogLoadError": "No se pudo cargar el catálogo",
     "catalogLoadErrorHint": "El servidor de Grubie no respondió: inténtelo dentro de un minuto.",
     "catalogLoadErrorAuth": "Vuelva a iniciar sesión para ver las skins que publicó.",
-    "removeFromGalleryConfirm": "«{{name}}» solo volverá a la galería tras publicarla de nuevo y pasar moderación.",
+    "removeFromGalleryConfirm": "«{{name}}» solo aparecerá en la galería tras publicarla de nuevo y pasar moderación.",
     "removeFromGalleryError": "No se pudo quitar de la galería",
     "removedFromGallery": "Quitada de la galería",
     "deleteCapeConfirm": "La capa «{{name}}» se eliminará del launcher junto con su archivo.",
@@ -6225,7 +6244,55 @@
       "fly": "Volar",
       "wave": "Saludar",
       "crouch": "Agacharse",
-      "dance": "Bailar"
+      "dance": "Bailar",
+      "sneaks": "Agachones",
+      "sixSeven": "Six seven",
+      "dab": "Dab",
+      "floss": "Floss",
+      "heelTap": "Talones",
+      "boatDance": "Baile del bote",
+      "tPose": "Pose en T",
+      "ninjaRun": "Carrera ninja",
+      "goal": "Gol",
+      "jawline": "Mewing",
+      "whirl": "Dar vueltas",
+      "airGuitar": "Guitarra",
+      "chicken": "Pajaritos",
+      "macarena": "Macarena",
+      "robot": "Robot",
+      "disco": "Disco",
+      "twist": "Twist",
+      "shuffle": "Shuffle",
+      "lasso": "Lazo",
+      "squatDance": "Kazachok",
+      "highKicks": "Cancán",
+      "sprinkler": "Aspersor",
+      "zombieDance": "Baile zombi",
+      "rave": "Rave",
+      "ballet": "Ballet",
+      "moonwalk": "Moonwalk",
+      "applause": "Aplausos",
+      "cry": "Llorar",
+      "facepalm": "Facepalm",
+      "shrug": "Ni idea",
+      "cheer": "Celebrar",
+      "airKiss": "Beso",
+      "takeBow": "Reverencia",
+      "think": "Pensar",
+      "tantrum": "Rabieta",
+      "chill": "Relax",
+      "meditate": "Meditar",
+      "doze": "Dormitar",
+      "backflip": "Mortal",
+      "cartwheel": "Voltereta",
+      "handstand": "Pino",
+      "headspin": "Breakdance",
+      "pushUps": "Flexiones",
+      "starJumps": "Jumping jacks",
+      "boxing": "Boxeo",
+      "spinKick": "Patada giratoria",
+      "mining": "Minar",
+      "swordStrike": "Ataque en salto"
     },
     "autoRotate": "Girar solo",
     "outerLayer": "Segunda capa",
@@ -6284,9 +6351,19 @@
     },
     "motion": {
       "title": "Movimientos y poses",
-      "moves": "Movimientos",
+      "search": "Buscar movimiento",
+      "random": "Movimiento al azar",
+      "favourites": "Favoritos",
+      "recent": "Recientes",
+      "memes": "Memes",
+      "dances": "Bailes",
+      "emotions": "Emociones",
+      "tricks": "Trucos",
+      "basic": "Básicos",
       "poses": "Poses",
-      "saved": "Poses guardadas",
+      "nothing": "No hay resultados",
+      "noFavourites": "Marca un movimiento con la estrella",
+      "noRecent": "Aquí aparecerán los movimientos elegidos",
       "own": "Crear una pose propia",
       "ownShort": "Pose propia"
     },

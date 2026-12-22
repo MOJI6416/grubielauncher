@@ -22,7 +22,6 @@ import {
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
@@ -47,6 +46,7 @@ import { useAtomValue } from "jotai";
 import { internetAtom, settingsAtom } from "@renderer/stores/atoms";
 import { countFeature } from "@renderer/features/usage/usage";
 import { SearchField } from "@renderer/components/SearchField";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 
@@ -215,9 +215,7 @@ export function CatalogScreen() {
         {!isOnline ? (
           <Empty className="h-full">
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <CloudOff />
-              </EmptyMedia>
+              <GrubieMedia icon={CloudOff} mood="offline" />
               <EmptyTitle>{t("catalog.offline")}</EmptyTitle>
             </EmptyHeader>
           </Empty>
@@ -226,6 +224,7 @@ export function CatalogScreen() {
         ) : catalog.error && catalog.items.length === 0 ? (
           <Empty className="h-full">
             <EmptyHeader>
+              <GrubieMedia icon={CloudOff} mood="offline" />
               <EmptyTitle>{t("catalog.failed", { source: sourceName })}</EmptyTitle>
             </EmptyHeader>
             <Button size="sm" variant="outline" onClick={catalog.reload}>
@@ -236,9 +235,7 @@ export function CatalogScreen() {
         ) : catalog.items.length === 0 ? (
           <Empty className="h-full">
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <SearchX />
-              </EmptyMedia>
+              <GrubieMedia icon={SearchX} mood="search" />
               <EmptyTitle>{t("common.notFound")}</EmptyTitle>
             </EmptyHeader>
           </Empty>

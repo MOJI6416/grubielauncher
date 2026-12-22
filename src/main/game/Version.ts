@@ -123,6 +123,7 @@ import {
   versionLibraryPaths,
 } from "./loaderInstallerSeed";
 import { seedClientJar } from "./clientJarSeed";
+import { fillLaunchArgument } from "./launchArguments";
 import {
   directLegacyLaunch,
   legacyAssetsDir,
@@ -1903,24 +1904,16 @@ export class Version {
       path.join(launchVersionPath, gameJar),
     ];
 
-    jvm = jvm.map((arg) => {
-      if (!this.manifest) return "";
-
-      return arg
-        .replace(
-          /\${natives_directory}/g,
-          path.join(launchVersionPath, "natives"),
-        )
-        .replace(/\${launcher_name}/g, "GrubieLauncher")
-        .replace(/\${launcher_version}/g, app.getVersion())
-        .replace(/\${classpath}/g, paths.join(separator))
-        .replace(
-          /\${library_directory}/g,
-          path.join(this.minecraftPath, "libraries"),
-        )
-        .replace(/\${classpath_separator}/g, separator)
-        .replace(/\${version_name}/g, this.version.version.id);
-    });
+    const jvmValues = {
+      natives_directory: path.join(launchVersionPath, "natives"),
+      launcher_name: "GrubieLauncher",
+      launcher_version: app.getVersion(),
+      classpath: paths.join(separator),
+      library_directory: path.join(this.minecraftPath, "libraries"),
+      classpath_separator: separator,
+      version_name: this.version.version.id,
+    };
+    jvm = jvm.map((arg) => fillLaunchArgument(arg, jvmValues));
 
     if (!authData) {
       const uuid = generateCanonicalOfflineUUID(account.nickname);
@@ -1958,44 +1951,37 @@ export class Version {
       (account.type === "yggdrasil" ? activeAuthData.auth.uuid : undefined) ||
       activeAuthData.uuid;
 
-    game = game.map((arg) => {
-      if (!this.manifest) return "";
+    let accessToken = activeAuthData.auth.accessToken;
+    if (account.type == "discord")
+      accessToken = gameToken || activeAuthData.uuid;
+    if (!accessToken) accessToken = "0";
 
-      let accessToken = activeAuthData.auth.accessToken;
-      if (account.type == "discord")
-        accessToken = gameToken || activeAuthData.uuid;
-      if (!accessToken) accessToken = "0";
+    let accountType = "mojang";
+    if (account.type == "microsoft") accountType = "msa";
+    else if (account.type == "plain") accountType = "legacy";
 
-      let accountType = "mojang";
-      if (account.type == "microsoft") accountType = "msa";
-      else if (account.type == "plain") accountType = "legacy";
-
-      return arg
-        .replace(/\${auth_player_name}/g, playerName)
-        .replace(/\${version_name}/g, this.version.version.id)
-        .replace(/\${game_directory}/g, launchVersionPath)
-        .replace(/\${assets_root}/g, path.join(this.minecraftPath, "assets"))
-        .replace(/\${assets_index_name}/g, this.manifest.assetIndex.id)
-        .replace(/\${auth_uuid}/g, gameUuid)
-        .replace(/\${auth_access_token}/g, accessToken)
-        .replace(/\${clientid}/g, "grubie-launcher")
-        .replace(/\${auth_xuid}/g, gameUuid)
-        .replace(/\${user_type}/g, accountType)
-        .replace(/\${version_type}/g, this.manifest.type)
-        .replace(/\${user_properties}/g, "{}")
-        .replace(
-          /\${game_assets}/g,
-          legacyAssets ?? path.join(this.minecraftPath, "assets"),
-        )
-        .replace(
-          /\${auth_session}/g,
-          legacySessionArgument(
-            account.type !== "plain",
-            accessToken,
-            gameUuid,
-          ),
-        );
-    });
+    const assetsPath = path.join(this.minecraftPath, "assets");
+    const gameValues = {
+      auth_player_name: playerName,
+      version_name: this.version.version.id,
+      game_directory: launchVersionPath,
+      assets_root: assetsPath,
+      assets_index_name: this.manifest.assetIndex.id,
+      auth_uuid: gameUuid,
+      auth_access_token: accessToken,
+      clientid: "grubie-launcher",
+      auth_xuid: gameUuid,
+      user_type: accountType,
+      version_type: this.manifest.type,
+      user_properties: "{}",
+      game_assets: legacyAssets ?? assetsPath,
+      auth_session: legacySessionArgument(
+        account.type !== "plain",
+        accessToken,
+        gameUuid,
+      ),
+    };
+    game = game.map((arg) => fillLaunchArgument(arg, gameValues));
 
     if (this.version.runArguments) {
       const customJvm = filterRunArguments(

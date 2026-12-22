@@ -8,6 +8,7 @@ import { changeAppLanguage } from "@renderer/i18n";
 import { formatBytes } from "@renderer/utilities/file";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { Hint } from "@renderer/components/Hint";
+import { WindowGrubie } from "@renderer/features/grubie/WindowGrubie";
 import { applyWindowAppearance } from "@renderer/features/theme/windowAppearance";
 import { PathRows } from "./PathRows";
 import type {
@@ -55,11 +56,14 @@ export function DataLocationWindow() {
   const { t } = useTranslation();
   const [state, setState] = useState<DataLocationWindowState | null>(null);
   const [lang, setLang] = useState<string | null>(null);
+  const [mascot, setMascot] = useState(false);
 
   useEffect(() => {
     document.documentElement.style.background = "transparent";
     document.body.style.background = "transparent";
-    void applyWindowAppearance();
+    void applyWindowAppearance().then((appearance) =>
+      setMascot(appearance?.mascot ?? false),
+    );
 
     void api.dataLocationWindow
       .getState()
@@ -110,12 +114,21 @@ export function DataLocationWindow() {
       <>
         <Header
           badge={
-            <img
-              src={icon}
-              alt=""
-              draggable={false}
-              className="size-10 shrink-0 rounded-xl"
-            />
+            mascot ? (
+              <WindowGrubie
+                size={1}
+                mood={counting ? "search" : "carry"}
+                progress={percent / 100}
+                className="app-no-drag"
+              />
+            ) : (
+              <img
+                src={icon}
+                alt=""
+                draggable={false}
+                className="size-10 shrink-0 rounded-xl"
+              />
+            )
           }
           title={t("dataLocation.window.movingTitle")}
           description={t("dataLocation.window.movingDescription")}

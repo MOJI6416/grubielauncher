@@ -727,6 +727,7 @@
       "nature": "Natura i jedzenie"
     },
     "stickerPacks": {
+      "grubie": "Grubie",
       "noto": "Animowane emoji"
     },
     "stickerCredit": "Noto Emoji Animation © Google",
@@ -1864,7 +1865,18 @@
     "packAnalyticsDescription": "Autor modpacka widzi tylko łączne liczby bez nicków: ile osób gra, jak długo i awarie",
     "aiLogAnalysis": "Wysyłaj logi awarii do analizy AI bez pytania",
     "aiLogAnalysisDescription": "Przed wysłaniem z logu usuwane są ścieżki, nicki i dane logowania",
-    "sounds": "Dźwięki powiadomień",
+    "sounds": "Dźwięki",
+    "sound": {
+      "set": "Zestaw",
+      "gameMissing": "Pojawią się po zainstalowaniu gry, na razie słychać dźwięki Grubie",
+      "listen": "Posłuchaj: {{name}}",
+      "groups": {
+        "interface": "Przyciski i menu",
+        "events": "Uruchamianie i instalacja",
+        "messages": "Wiadomości i zaproszenia",
+        "voice": "Głos i połączenia"
+      }
+    },
     "hideServerInRpc": "Ukryj serwer w Discordzie",
     "discordGroup": "Discord",
     "discordActivity": "Pokazuj aktywność w Discordzie",
@@ -2167,6 +2179,7 @@
         "graphite": "Grafitowy"
       },
       "seasonalDecor": "Świąteczne dekoracje",
+      "mascot": "Maskotka Grubie",
       "gamepad": "Sterowanie padem",
       "gamepadDescription": "Gałka lub krzyżak przesuwa fokus, A naciska, B cofa, ☰ uruchamia instancję",
       "bigMode": "Tryb duży",
@@ -2224,8 +2237,8 @@
         "keywords": "zoom skala rozmiar czcionka tekst większy mniejszy przyciski"
       },
       "sounds": {
-        "title": "Dźwięki powiadomień",
-        "keywords": "dźwięk audio powiadomienie wycisz głośność koniec instalacji awaria zaproszenia znajomych"
+        "title": "Dźwięki",
+        "keywords": "dźwięk audio powiadomienie wycisz głośność koniec instalacji awaria zaproszenia znajomych kliknięcia przyciski minecraft zestaw połączenie"
       },
       "logFontSize": {
         "title": "Rozmiar tekstu w logach",
@@ -2374,6 +2387,10 @@
       "seasonalDecor": {
         "title": "Świąteczne dekoracje",
         "keywords": "halloween święto sezon wydarzenie motyw dekoracje dynia nietoperze nowy rok boże narodzenie okna launchera"
+      },
+      "mascot": {
+        "title": "Maskotka Grubie",
+        "keywords": "grubie maskotka golem postać animacja puste ekrany"
       },
       "sidebarCollapsed": {
         "title": "Zwinięty panel boczny",
@@ -3925,6 +3942,8 @@
       "cape_file_missing": "Nie znaleziono pliku peleryny na dysku",
       "skin_file_too_large": "Plik skina jest za duży",
       "cape_file_too_large": "Plik peleryny jest za duży",
+      "skin_image_unsupported": "Skin musi być plikiem PNG 64×64 lub 64×32",
+      "cape_image_unsupported": "Peleryna musi być plikiem PNG 64×32",
       "skin_url_rejected": "Ten link do skina nie jest obsługiwany",
       "cape_url_rejected": "Ten link do peleryny nie jest obsługiwany",
       "community_publish_no_token": "Zaloguj się, aby publikować w katalogu",
@@ -4010,7 +4029,7 @@
     "catalogLoadError": "Nie udało się wczytać katalogu",
     "catalogLoadErrorHint": "Serwer Grubie nie odpowiedział: spróbuj za minutę.",
     "catalogLoadErrorAuth": "Zaloguj się ponownie, aby zobaczyć opublikowane skiny.",
-    "removeFromGalleryConfirm": "„{{name}}” wróci do galerii dopiero po ponownej publikacji i moderacji.",
+    "removeFromGalleryConfirm": "„{{name}}” pojawi się w galerii dopiero po ponownej publikacji i moderacji.",
     "removeFromGalleryError": "Nie udało się usunąć z galerii",
     "removedFromGallery": "Usunięto z galerii",
     "deleteCapeConfirm": "Peleryna „{{name}}” zostanie usunięta z launchera razem z plikiem.",
@@ -6288,7 +6307,55 @@
       "fly": "Lot",
       "wave": "Machanie",
       "crouch": "Skradanie",
-      "dance": "Taniec"
+      "dance": "Taniec",
+      "sneaks": "Szybkie kucanie",
+      "sixSeven": "Six seven",
+      "dab": "Dab",
+      "floss": "Floss",
+      "heelTap": "Na piętach",
+      "boatDance": "Taniec na łodzi",
+      "tPose": "T-poza",
+      "ninjaRun": "Bieg ninja",
+      "goal": "Gol",
+      "jawline": "Mewing",
+      "whirl": "Wirowanie",
+      "airGuitar": "Gitara",
+      "chicken": "Kaczuszki",
+      "macarena": "Macarena",
+      "robot": "Robot",
+      "disco": "Disco",
+      "twist": "Twist",
+      "shuffle": "Shuffle",
+      "lasso": "Lasso",
+      "squatDance": "Kozak",
+      "highKicks": "Kankan",
+      "sprinkler": "Zraszacz",
+      "zombieDance": "Taniec zombie",
+      "rave": "Rave",
+      "ballet": "Balet",
+      "moonwalk": "Moonwalk",
+      "applause": "Brawa",
+      "cry": "Płacz",
+      "facepalm": "Facepalm",
+      "shrug": "Nie wiem",
+      "cheer": "Radość",
+      "airKiss": "Całus",
+      "takeBow": "Ukłon",
+      "think": "Namysł",
+      "tantrum": "Histeria",
+      "chill": "Relaks",
+      "meditate": "Medytacja",
+      "doze": "Drzemka",
+      "backflip": "Salto",
+      "cartwheel": "Gwiazda",
+      "handstand": "Stanie na rękach",
+      "headspin": "Breakdance",
+      "pushUps": "Pompki",
+      "starJumps": "Pajacyki",
+      "boxing": "Boks",
+      "spinKick": "Kopnięcie z obrotu",
+      "mining": "Kopanie",
+      "swordStrike": "Atak z wyskoku"
     },
     "autoRotate": "Automatyczny obrót",
     "outerLayer": "Druga warstwa",
@@ -6347,9 +6414,19 @@
     },
     "motion": {
       "title": "Ruchy i pozy",
-      "moves": "Ruchy",
+      "search": "Znajdź ruch",
+      "random": "Losowy ruch",
+      "favourites": "Ulubione",
+      "recent": "Ostatnie",
+      "memes": "Memy",
+      "dances": "Tańce",
+      "emotions": "Emocje",
+      "tricks": "Triki",
+      "basic": "Zwykłe",
       "poses": "Pozy",
-      "saved": "Zapisane pozy",
+      "nothing": "Nic nie znaleziono",
+      "noFavourites": "Oznacz ruch gwiazdką",
+      "noRecent": "Tu pojawią się wybrane ruchy",
       "own": "Ustaw własną pozę",
       "ownShort": "Własna poza"
     },

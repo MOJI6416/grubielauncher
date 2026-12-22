@@ -61,7 +61,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -174,6 +173,7 @@ import { useDropSpot } from "@renderer/utilities/useDropSpot";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 import { useProgressiveCount } from "@renderer/utilities/useProgressiveCount";
 import { SearchField } from "@renderer/components/SearchField";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 
@@ -918,9 +918,7 @@ export function InstanceLibrary({
       ) : versionsUnreadable ? (
         <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <FolderSearch className="text-destructive" />
-            </EmptyMedia>
+            <GrubieMedia icon={FolderSearch} mood="broken" />
             <EmptyTitle>{t("versions.libraryUnreadable")}</EmptyTitle>
           </EmptyHeader>
           <p className="max-w-md text-sm whitespace-pre-line text-muted-foreground">
@@ -944,9 +942,7 @@ export function InstanceLibrary({
       ) : !hasInstances ? (
         <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <PackagePlus />
-            </EmptyMedia>
+            <GrubieMedia icon={PackagePlus} mood="build" />
             <EmptyTitle>{t("versions.noVersions")}</EmptyTitle>
             <EmptyDescription className="max-w-sm">
               {account
@@ -1009,9 +1005,7 @@ export function InstanceLibrary({
       ) : visible.length === 0 ? (
         <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <SearchX />
-            </EmptyMedia>
+            <GrubieMedia icon={SearchX} mood="search" />
             <EmptyTitle>{t("versions.noResults")}</EmptyTitle>
           </EmptyHeader>
           <Button variant="outline" className="mt-1" onClick={reset}>

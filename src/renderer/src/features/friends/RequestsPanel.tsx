@@ -25,7 +25,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
@@ -42,6 +41,7 @@ import { MsRequestRow } from "./MsRequests";
 import { keepPendingIds } from "./pendingIds";
 import { RequestsSkeleton } from "./FriendsSkeleton";
 import { operationErrorMessage } from "@renderer/features/voice/useVoicePing";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const ANSWER_TIMEOUT_MS = 15000;
 
@@ -387,9 +387,7 @@ export function RequestsPanel({
     return (
       <Empty className={EMPTY}>
         <EmptyHeader>
-          <EmptyMedia variant="icon" className="text-warning">
-            <PlugZap />
-          </EmptyMedia>
+          <GrubieMedia icon={PlugZap} mood="offline" />
           <EmptyTitle>{t("friends.sessionLost")}</EmptyTitle>
           <EmptyDescription>{t("friends.sessionLostHint")}</EmptyDescription>
         </EmptyHeader>
@@ -408,9 +406,7 @@ export function RequestsPanel({
     return (
       <Empty className={EMPTY}>
         <EmptyHeader>
-          <EmptyMedia variant="icon" className="text-warning">
-            <CircleAlert />
-          </EmptyMedia>
+          <GrubieMedia icon={CircleAlert} mood="broken" />
           <EmptyTitle>{t("friends.requestsLoadError")}</EmptyTitle>
           <EmptyDescription>
             {operationErrorMessage(t, listError)}
@@ -430,9 +426,7 @@ export function RequestsPanel({
     return (
       <Empty className={EMPTY}>
         <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <Inbox />
-          </EmptyMedia>
+          <GrubieMedia icon={Inbox} mood="mail" />
           <EmptyTitle>{t("friends.noRequests")}</EmptyTitle>
           <EmptyDescription>{t("friends.noRequestsHint")}</EmptyDescription>
         </EmptyHeader>

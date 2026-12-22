@@ -15,7 +15,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
@@ -41,6 +40,7 @@ import { useScreenshotFeed } from "./useScreenshotFeed";
 import { useThumbnail } from "./thumbnails";
 import { ScreenshotGridSkeleton } from "./ScreenshotsSkeleton";
 import { SearchField } from "@renderer/components/SearchField";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const GAP = 12;
 const CAPTION = 36;
@@ -240,9 +240,7 @@ export function ScreenshotFeed({ instance }: { instance?: string }) {
         ) : total === 0 ? (
           <Empty className="h-full">
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <Camera />
-              </EmptyMedia>
+              <GrubieMedia icon={Camera} mood="photo" />
               <EmptyTitle>{t("versions.screenshots.empty")}</EmptyTitle>
               <EmptyDescription>
                 {t("screenshots.feed.emptyHint")}
@@ -260,9 +258,7 @@ export function ScreenshotFeed({ instance }: { instance?: string }) {
         ) : visible.length === 0 ? (
           <Empty className="h-full">
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <Search />
-              </EmptyMedia>
+              <GrubieMedia icon={Search} mood="search" />
               <EmptyTitle>{t("common.notFound")}</EmptyTitle>
             </EmptyHeader>
             {isFiltered && (

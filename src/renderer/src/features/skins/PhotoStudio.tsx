@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtom, useAtomValue } from "jotai";
 import {
@@ -45,6 +45,7 @@ import { RecipientPicker } from "@renderer/features/screenshots/RecipientPicker"
 import { friendsAtom, pathsAtom } from "@renderer/stores/atoms";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
+import { playSound } from "@renderer/utilities/sound";
 import { toast } from "@renderer/utilities/toast";
 import type { Actor } from "./engine/actor";
 import { EMPTY_OUTFIT, isBareOutfit } from "./engine/gear";
@@ -55,7 +56,7 @@ import { restShape, type PoseShape } from "./engine/poseShape";
 import { loadSkin } from "./engine/skinSource";
 import type { SkinViewer } from "./engine/viewer";
 import { GearPicker } from "./GearPicker";
-import { MotionMenuItems } from "./MotionMenu";
+import { MotionPopover } from "./MotionPicker";
 import { loadPlayerSkin } from "./playerSkin";
 import { PoseBar } from "./PoseBar";
 import { SceneMenuItems } from "./SceneMenu";
@@ -156,6 +157,7 @@ export default function PhotoStudio({
   );
 
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
+  const motionRowRef = useRef<HTMLDivElement | null>(null);
   const [box, setBox] = useState({ width: 0, height: 0 });
 
   const chosenScene = settings.scene === "none" ? "grass" : settings.scene;
@@ -367,6 +369,7 @@ export default function PhotoStudio({
 
       toast.success(t("skin3d.photo.saved"), {
         subject: name,
+        sound: "shutter",
         action: {
           label: t("versions.screenshots.showInFolder"),
           onClick: () =>
@@ -380,7 +383,7 @@ export default function PhotoStudio({
       if (!(await api.clipboard.writeImageData(await shoot()))) {
         throw new Error("clipboard:writeImageData returned false");
       }
-      toast.success(t("common.copied"));
+      toast.success(t("common.copied"), { sound: "shutter" });
     });
 
   const send = () =>
@@ -393,6 +396,7 @@ export default function PhotoStudio({
       const file = new File([bytes], fileName(), {
         type: kind === "photo" ? "image/png" : "image/gif",
       });
+      playSound("shutter");
       onClose();
       handOffToChat(recipient, [file]);
     });
@@ -564,9 +568,25 @@ export default function PhotoStudio({
                   ) : null}
                 </div>
 
-                <div className="flex gap-1">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
+                <div ref={motionRowRef} className="flex gap-1">
+                  <MotionPopover
+                    motion={selected.motion}
+                    look={{
+                      skinUrl: selected.look.skinUrl,
+                      capeUrl: selected.look.capeUrl,
+                      model: selected.look.model,
+                      outer: settings.outer,
+                      back: selected.look.backEquipment,
+                    }}
+                    onChange={(motion) => {
+                      setPosing(false);
+                      change({ motion });
+                    }}
+                    anchor={motionRowRef}
+                    side="bottom"
+                    modal
+                  >
+                    <PopoverTrigger asChild>
                       <Button
                         size="sm"
                         variant="outline"
@@ -577,17 +597,8 @@ export default function PhotoStudio({
                         <MotionLabel motion={selected.motion} />
                         <ChevronDown />
                       </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="start">
-                      <MotionMenuItems
-                        motion={selected.motion}
-                        onChange={(motion) => {
-                          setPosing(false);
-                          change({ motion });
-                        }}
-                      />
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                    </PopoverTrigger>
+                  </MotionPopover>
 
                   <Hint content={t("skin3d.motion.own")}>
                     <Button

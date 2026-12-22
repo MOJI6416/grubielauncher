@@ -1,4 +1,5 @@
 import i18n from "@renderer/i18n";
+import { playSound } from "./sound";
 import { toast, type ToastId } from "./toast";
 
 export const UNDO_TOAST_MS = 8000;
@@ -22,9 +23,13 @@ export function showUndoToast(
     description: options.description,
     details: options.details,
     duration: UNDO_TOAST_MS,
+    sound: "remove",
     action: {
       label: options.actionLabel ?? i18n.t("common.undo"),
-      onClick: () => void onUndo(),
+      onClick: () => {
+        playSound("undo");
+        void onUndo();
+      },
     },
   });
 }

@@ -55,7 +55,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { PingBars, StatusDot, formatPlayers } from "../ServerVisuals";
@@ -80,6 +79,7 @@ import {
 } from "@renderer/features/friends/ServerFriends";
 import { friendsOn } from "@renderer/features/friends/friendsOnServers";
 import { SearchField } from "@renderer/components/SearchField";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 
@@ -407,13 +407,18 @@ export function ServerDiscovery({
             ) : items.length === 0 ? (
               <Empty className="h-full rounded-xl bg-surface-2">
                 <EmptyHeader>
-                  <EmptyMedia variant="icon">
-                    {discovery.error || offlineReason ? (
-                      <CircleAlert className="text-destructive" />
-                    ) : (
-                      <Search />
-                    )}
-                  </EmptyMedia>
+                  <GrubieMedia
+                    icon={
+                      discovery.error || offlineReason
+                        ? CircleAlert
+                        : Search
+                    }
+                    mood={
+                      discovery.error || offlineReason
+                        ? "offline"
+                        : "search"
+                    }
+                  />
                   <EmptyTitle>
                     {offlineReason
                       ? t("shell.offline.internet")
@@ -562,9 +567,7 @@ export function ServerDiscovery({
           {!active ? (
             <Empty className="h-full">
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <ServerIcon />
-                </EmptyMedia>
+                <GrubieMedia icon={ServerIcon} mood="sit" />
                 <EmptyTitle>{t("servers.selectHint")}</EmptyTitle>
               </EmptyHeader>
             </Empty>

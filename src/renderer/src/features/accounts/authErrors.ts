@@ -89,6 +89,10 @@ export function describeAuthFailure(
     return { reason: "timeout", code: info.code, silent: false };
   }
 
+  if (message.includes("oauth provider error")) {
+    return { reason: "provider", code: info.code, silent: false };
+  }
+
   if (message.includes("eaddrinuse") || message.includes("address already in use")) {
     return { reason: "portBusy", code: info.code, silent: false };
   }

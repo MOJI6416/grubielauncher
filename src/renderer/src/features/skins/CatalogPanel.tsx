@@ -29,7 +29,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
@@ -76,6 +75,7 @@ import type { StudioStart } from "./studioStart";
 import { useHoverIntent } from "./useHoverIntent";
 import { SkinCatalogGridSkeleton } from "./WardrobeSkeleton";
 import { formatCompactNumber, formatNumber } from "@renderer/utilities/numbers";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 const PAGE_SIZE = 60;
@@ -574,15 +574,10 @@ export function CatalogPanel({
           ) : items.length === 0 ? (
             <Empty className="min-h-0 flex-1">
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  {isFailed ? (
-                    <ServerCrash />
-                  ) : isOnline ? (
-                    <ImageOff />
-                  ) : (
-                    <WifiOff />
-                  )}
-                </EmptyMedia>
+                <GrubieMedia
+                  icon={isFailed ? ServerCrash : isOnline ? ImageOff : WifiOff}
+                  mood={isFailed ? "broken" : isOnline ? "paint" : "offline"}
+                />
                 <EmptyTitle>
                   {isFailed
                     ? t("manageSkins.catalogLoadError")
@@ -817,21 +812,19 @@ export function CatalogPanel({
                         </p>
                       </div>
                     ) : null}
-                    {selected.status === "rejected" ? (
-                      <Button
-                        variant="destructive"
-                        size="sm"
-                        disabled={deletingId !== null}
-                        onClick={() => setConfirmDelete(selected)}
-                      >
-                        {deletingId === selected.id ? (
-                          <Loader2 className="animate-spin" />
-                        ) : (
-                          <Trash2 />
-                        )}
-                        {t("manageSkins.removeFromGallery")}
-                      </Button>
-                    ) : null}
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      disabled={!isOnline || deletingId !== null}
+                      onClick={() => setConfirmDelete(selected)}
+                    >
+                      {deletingId === selected.id ? (
+                        <Loader2 className="animate-spin" />
+                      ) : (
+                        <Trash2 />
+                      )}
+                      {t("manageSkins.removeFromGallery")}
+                    </Button>
                   </>
                 ) : (
                   <Button

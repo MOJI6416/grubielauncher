@@ -1,9 +1,12 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
+import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { CircleCheck, HelpCircle, TriangleAlert } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Hint } from "@renderer/components/Hint";
+import { Grubie } from "@renderer/features/grubie/Grubie";
+import { mascotEnabledAtom } from "@renderer/features/grubie/look";
 import { CrashFixes } from "./CrashFixes";
 import { ExitCodeInfo } from "./runs";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
@@ -31,6 +34,8 @@ export function CrashCard({
 }) {
   const { t } = useTranslation();
   const redact = useRedact();
+  const withGrubie = useAtomValue(mascotEnabledAtom) && tone !== "clean";
+  const [fixed, setFixed] = useState(false);
 
   const Icon =
     tone === "crash"
@@ -41,15 +46,29 @@ export function CrashCard({
 
   return (
     <div className="surface-lit flex shrink-0 flex-col gap-3 rounded-xl bg-surface-2 p-4">
-      <div className="flex min-w-0 items-start gap-2.5">
-        <Icon
-          className={cn(
-            "mt-0.5 size-4 shrink-0",
-            tone === "crash" && "text-destructive",
-            tone === "unknown" && "text-warning",
-            tone === "clean" && "text-success",
-          )}
-        />
+      <div
+        className={cn(
+          "flex min-w-0",
+          withGrubie ? "items-center gap-4" : "items-start gap-2.5",
+        )}
+      >
+        {withGrubie ? (
+          <Grubie
+            size={1}
+            mood={fixed ? "idle" : tone === "crash" ? "broken" : "think"}
+            greeting={tone === "crash" ? "crash" : undefined}
+            className="ml-1"
+          />
+        ) : (
+          <Icon
+            className={cn(
+              "mt-0.5 size-4 shrink-0",
+              tone === "crash" && "text-destructive",
+              tone === "unknown" && "text-warning",
+              tone === "clean" && "text-success",
+            )}
+          />
+        )}
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="text-sm leading-snug font-medium text-foreground">
@@ -114,6 +133,7 @@ export function CrashCard({
         versionName={versionName}
         ruleId={ruleId}
         culprits={culprits}
+        onFixed={setFixed}
       />
     </div>
   );

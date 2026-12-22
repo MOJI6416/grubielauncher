@@ -19,6 +19,7 @@ import { MilestoneMark } from "@renderer/features/settings/AboutSection";
 import { featureLinksFor } from "@renderer/features/whatsNew/featureLinks";
 import { FeatureLinkButton } from "@renderer/features/whatsNew/FeatureLinkButton";
 import { OWN_PROFILE_ID } from "@renderer/features/profile/loadProfileUser";
+import { Grubie } from "@renderer/features/grubie/Grubie";
 
 const api = window.api;
 const DEFAULT_DISCORD_URL = "https://discord.gg/URrKha9hk7";
@@ -156,7 +157,12 @@ export function WhatsNewModal({
           )}
         </DialogBody>
 
-        <DialogFooter>
+        <DialogFooter className="relative">
+          <Grubie
+            size={1}
+            greeting={isMilestone ? "trophy" : "cheer"}
+            className="absolute bottom-3 left-5"
+          />
           <Button
             variant="outline"
             onClick={() =>
