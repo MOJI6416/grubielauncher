@@ -6,10 +6,14 @@ import {
   ZoomIn,
   ZoomOut,
 } from "@/components/icons";
-import { createRef, useEffect, useState } from "react";
-import Cropper, { ReactCropperElement } from "react-cropper";
+import {
+  type KeyboardEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
-import "cropperjs/dist/cropper.css";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -20,10 +24,38 @@ import {
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { showFailureToast } from "@renderer/utilities/failures";
+import { useLatestRef } from "@renderer/utilities/useLatestRef";
+import { CropStage } from "./crop/CropStage";
+import {
+  type CropView,
+  type Point,
+  type Size,
+  initialView,
+  panView,
+  rotateView,
+  sameView,
+  zoomView,
+} from "./crop/cropGeometry";
+import {
+  type Gesture,
+  type History,
+  commit,
+  continueGesture,
+  startHistory,
+} from "./crop/cropHistory";
+import { cropKeyAction } from "./crop/cropKeys";
+import { type CropEdit, renderCrop } from "./crop/cropPaint";
+import { type CropPicture, loadPicture } from "./crop/cropPicture";
 import { Hint } from "./Hint";
-import { getLocalPathFromFileUrl } from "@renderer/utilities/exportVersion";
 
-const api = window.api;
+const ZOOM_STEP = 1.1;
+
+interface EditorState {
+  history: History<CropEdit>;
+  isAnimated: boolean;
+}
+
+type ViewChange = (view: CropView, picture: CropPicture) => CropView;
 
 export function ImageCropper({
   title,
@@ -43,64 +75,105 @@ export function ImageCropper({
   changeImage?: (url: string) => void;
   changeImageBlob?: (blob: Blob) => boolean | Promise<boolean>;
 }) {
-  const cropperRef = createRef<ReactCropperElement>();
   const { t } = useTranslation();
+  const tRef = useLatestRef(t);
+  const output = useMemo<Size>(
+    () => ({ width: size.width, height: size.height }),
+    [size.width, size.height],
+  );
   const [isSaving, setIsSaving] = useState(false);
-  const [resolvedSrc, setResolvedSrc] = useState<string | null>(null);
+  const [editor, setEditor] = useState<EditorState | null>(null);
   const [isUnreadable, setUnreadable] = useState(false);
+  const gestureRef = useRef<Gesture | null>(null);
+  const edit = editor?.history.present ?? null;
 
   useEffect(() => {
     let active = true;
-    let objectUrl: string | null = null;
 
-    setResolvedSrc(null);
+    setEditor(null);
     setUnreadable(false);
     void (async () => {
-      let source = image;
-
-      if (!/^(https?:|data:|blob:)/i.test(image)) {
-        const localPath = image.startsWith("file://")
-          ? getLocalPathFromFileUrl(image)
-          : image;
-        const buffer = await api.fs.readFileBuffer(localPath);
+      try {
+        const picture = await loadPicture(image);
         if (!active) return;
-        if (!buffer) {
+        if (!picture) {
           setUnreadable(true);
           return;
         }
-        objectUrl = URL.createObjectURL(new Blob([buffer]));
-        source = objectUrl;
+        setEditor({
+          history: startHistory({ picture, view: initialView(picture) }),
+          isAnimated: false,
+        });
+      } catch (error) {
+        if (!active) return;
+        setUnreadable(true);
+        showFailureToast(tRef.current("imageCropper.loadFailed"), error);
       }
-
-      const probe = new Image();
-      probe.src = source;
-      try {
-        await probe.decode();
-      } catch {
-        if (active) setUnreadable(true);
-        return;
-      }
-
-      if (!active) return;
-      setResolvedSrc(source);
     })();
 
     return () => {
       active = false;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [image]);
+  }, [image, tRef]);
 
-  const getCropData = async () => {
-    const cropper = cropperRef.current?.cropper;
-    if (!cropper) return;
+  const changeView = (
+    change: ViewChange,
+    options: { gesture?: string; isAnimated?: boolean } = {},
+  ) => {
+    setEditor((current) => {
+      if (!current) return current;
+      const { present } = current.history;
+      const view = change(present.view, present.picture);
+      if (sameView(view, present.view)) return current;
+      return {
+        history: commit(
+          current.history,
+          { ...present, view },
+          options.gesture ?? null,
+        ),
+        isAnimated: options.isAnimated ?? false,
+      };
+    });
+  };
+
+  const gestureId = (kind: string) => {
+    gestureRef.current = continueGesture(
+      gestureRef.current,
+      kind,
+      performance.now(),
+    );
+    return gestureRef.current.id;
+  };
+
+  const pan = (shift: Point, gesture: string) =>
+    changeView((view, picture) => panView(view, picture, output, shift), {
+      gesture,
+    });
+
+  const zoom = (factor: number, at?: Point, gesture?: string) =>
+    changeView((view, picture) => zoomView(view, picture, output, factor, at), {
+      gesture,
+      isAnimated: !gesture,
+    });
+
+  const rotate = (degrees: number) =>
+    changeView(
+      (view, picture) =>
+        rotateView(view, picture, output, view.angle + degrees),
+      { isAnimated: true },
+    );
+
+  const reset = () =>
+    changeView((_, picture) => initialView(picture), { isAnimated: true });
+
+  const save = async () => {
+    if (!edit || isSaving) return;
 
     setIsSaving(true);
     try {
+      const canvas = renderCrop(edit, output);
       const blob = await new Promise<Blob | null>((resolve) =>
-        cropper
-          .getCroppedCanvas({ width: size.width, height: size.height })
-          .toBlob(resolve),
+        canvas.toBlob(resolve, "image/png"),
       );
       if (!blob) {
         showFailureToast(
@@ -127,6 +200,27 @@ export function ImageCropper({
     }
   };
 
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const { target, currentTarget } = event;
+    if (event.isDefaultPrevented() || isSaving || !edit) return;
+    if (!(target instanceof Element) || !currentTarget.contains(target)) return;
+
+    if (event.key === "Enter" && target instanceof HTMLCanvasElement) {
+      event.preventDefault();
+      void save();
+      return;
+    }
+
+    const action = cropKeyAction(event, Math.min(output.width, output.height));
+    if (action?.type === "pan") {
+      event.preventDefault();
+      pan(action.shift, gestureId("arrows"));
+    } else if (action?.type === "zoom") {
+      event.preventDefault();
+      zoom(action.factor, undefined, gestureId("keys"));
+    }
+  };
+
   const control = (
     label: string,
     icon: React.ReactNode,
@@ -138,7 +232,7 @@ export function ImageCropper({
         size="icon-sm"
         variant="ghost"
         aria-label={label}
-        disabled={isSaving || !resolvedSrc}
+        disabled={isSaving || !edit}
         onClick={action}
       >
         {icon}
@@ -157,6 +251,7 @@ export function ImageCropper({
         aria-describedby={undefined}
         showCloseButton={!isSaving}
         className="sm:max-w-md"
+        onKeyDown={onKeyDown}
       >
         <DialogHeader className="pr-8">
           <Hint content={title} variant="text" truncatedOnly>
@@ -164,23 +259,20 @@ export function ImageCropper({
           </Hint>
         </DialogHeader>
 
-        <div className="relative overflow-hidden rounded-xl bg-background">
-          <Cropper
-            ref={cropperRef}
-            style={{ height: 320, width: "100%" }}
-            initialAspectRatio={size.width / size.height}
-            src={resolvedSrc ?? undefined}
-            viewMode={1}
-            minCropBoxHeight={size.height}
-            minCropBoxWidth={size.width}
-            cropBoxResizable={false}
-            background={false}
-            responsive={false}
-            checkOrientation={false}
-            guides={true}
-            dragMode="move"
-            rotatable={true}
-          />
+        <div className="relative h-80 overflow-hidden rounded-xl bg-background">
+          {edit && (
+            <CropStage
+              edit={edit}
+              output={output}
+              isAnimated={editor?.isAnimated ?? false}
+              isLocked={isSaving}
+              label={title}
+              onPan={pan}
+              onZoom={(factor, at, gesture) =>
+                zoom(factor, at, gesture ?? gestureId("wheel"))
+              }
+            />
+          )}
 
           {isUnreadable && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-background p-6 text-center">
@@ -193,7 +285,7 @@ export function ImageCropper({
             </div>
           )}
 
-          {!resolvedSrc && !isUnreadable && (
+          {!edit && !isUnreadable && (
             <div
               aria-busy
               className="absolute inset-0 flex items-center justify-center bg-background p-6"
@@ -212,29 +304,40 @@ export function ImageCropper({
         </div>
 
         <div className="flex items-center gap-1">
-          {control(t("imageCropper.zoomIn"), <ZoomIn />, () =>
-            cropperRef.current?.cropper.zoom(0.1),
-          )}
+          {control(t("imageCropper.zoomIn"), <ZoomIn />, () => zoom(ZOOM_STEP))}
           {control(t("imageCropper.zoomOut"), <ZoomOut />, () =>
-            cropperRef.current?.cropper.zoom(-0.1),
+            zoom(1 / ZOOM_STEP),
           )}
           {control(t("imageCropper.rotateLeft"), <RotateCcw />, () =>
-            cropperRef.current?.cropper.rotate(-90),
+            rotate(-90),
           )}
           {control(t("imageCropper.rotateRight"), <RotateCw />, () =>
-            cropperRef.current?.cropper.rotate(90),
+            rotate(90),
           )}
 
           <span className="ml-auto text-xs text-faint tabular-nums">
             {size.width}×{size.height}
           </span>
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            disabled={
+              isSaving ||
+              !edit ||
+              sameView(edit.view, initialView(edit.picture))
+            }
+            onClick={reset}
+          >
+            {t("common.reset")}
+          </Button>
         </div>
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={isSaving}>
             {t("common.cancel")}
           </Button>
-          <Button onClick={getCropData} disabled={isSaving || !resolvedSrc}>
+          <Button onClick={() => void save()} disabled={isSaving || !edit}>
             {isSaving ? <Loader2 className="animate-spin" /> : <Save />}
             {t("common.save")}
           </Button>
