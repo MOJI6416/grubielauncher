@@ -3804,6 +3804,8 @@
       "cape_file_missing": "No se encontró el archivo de la capa en el disco",
       "skin_file_too_large": "El archivo de la skin es demasiado grande",
       "cape_file_too_large": "El archivo de la capa es demasiado grande",
+      "skin_image_unsupported": "El skin debe ser un archivo PNG de 64×64 o 64×32",
+      "cape_image_unsupported": "La capa debe ser un archivo PNG de 64×32",
       "skin_url_rejected": "Este enlace de skin no es compatible",
       "cape_url_rejected": "Este enlace de capa no es compatible",
       "community_publish_no_token": "Inicie sesión para publicar en el catálogo",

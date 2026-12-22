@@ -3769,6 +3769,8 @@
       "cape_file_missing": "Die Umhang-Datei wurde auf der Festplatte nicht gefunden",
       "skin_file_too_large": "Die Skin-Datei ist zu groß",
       "cape_file_too_large": "Die Umhang-Datei ist zu groß",
+      "skin_image_unsupported": "Der Skin muss eine PNG-Datei mit 64×64 oder 64×32 Pixeln sein",
+      "cape_image_unsupported": "Der Umhang muss eine PNG-Datei mit 64×32 Pixeln sein",
       "skin_url_rejected": "Dieser Skin-Link wird nicht unterstützt",
       "cape_url_rejected": "Dieser Umhang-Link wird nicht unterstützt",
       "community_publish_no_token": "Melden Sie sich an, um im Katalog zu veröffentlichen",

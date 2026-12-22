@@ -57,6 +57,22 @@ describe("searchSettings", () => {
     ).toBe(1);
   });
 
+  it("finds another ending of the same word", () => {
+    const updates: SettingsSearchEntry[] = [
+      {
+        id: "modUpdateChannel",
+        section: "downloads",
+        title: "Обновления модов",
+        keywords: "канал бета",
+      },
+    ];
+
+    for (const query of ["обновление", "обновления", "обновлений модов"]) {
+      expect(searchSettings(updates, query).total).toBe(1);
+    }
+    expect(searchSettings(updates, "обновить").total).toBe(0);
+  });
+
   it("recovers from a wrong keyboard layout", () => {
     expect([...searchSettings(entries, "gfvznm").matchedIds]).toEqual(["memory"]);
   });

@@ -3836,6 +3836,8 @@
       "cape_file_missing": "Nie znaleziono pliku peleryny na dysku",
       "skin_file_too_large": "Plik skina jest za duży",
       "cape_file_too_large": "Plik peleryny jest za duży",
+      "skin_image_unsupported": "Skin musi być plikiem PNG 64×64 lub 64×32",
+      "cape_image_unsupported": "Peleryna musi być plikiem PNG 64×32",
       "skin_url_rejected": "Ten link do skina nie jest obsługiwany",
       "cape_url_rejected": "Ten link do peleryny nie jest obsługiwany",
       "community_publish_no_token": "Zaloguj się, aby publikować w katalogu",

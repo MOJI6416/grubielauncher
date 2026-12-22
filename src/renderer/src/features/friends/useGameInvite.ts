@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "@renderer/utilities/toast";
 import type { Socket } from "socket.io-client";
 import type { ShareState } from "@/types/Share";
 import type { IUpdateStatus } from "@/types/IFriend";
+import type { GameInviteResult } from "@/types/GameInvite";
 import { countFeature } from "@renderer/features/usage/usage";
+import { createInviteTimers } from "./inviteTimers";
 
 const STARTING_PHASES = [
   "share_starting",
@@ -12,8 +14,6 @@ const STARTING_PHASES = [
   "pending",
   "reconnecting",
 ];
-
-const ANSWER_TIMEOUT_MS = 15000;
 
 export interface InviteGuide {
   title: string;
@@ -37,31 +37,29 @@ export function useGameInvite({
 }: GameInviteOptions) {
   const { t } = useTranslation();
   const [inviteGuide, setInviteGuide] = useState<InviteGuide | null>(null);
-  const [sentInvites, setSentInvites] = useState(0);
+  const timers = useMemo(
+    () =>
+      createInviteTimers(() => {
+        toast.warning(t("friends.inviteErrors.unknown"), {
+          description: t("friends.toastErrors.timeout"),
+        });
+      }),
+    [t],
+  );
+
+  useEffect(() => () => timers.clear(), [timers]);
 
   useEffect(() => {
     if (!socket) return;
 
-    const handleResult = () => setSentInvites(0);
+    const handleResult = (result: GameInviteResult) =>
+      timers.settle(result?.recipientId);
     socket.on("gameInviteResult", handleResult);
 
     return () => {
       socket.off("gameInviteResult", handleResult);
     };
-  }, [socket]);
-
-  useEffect(() => {
-    if (sentInvites === 0) return;
-
-    const timer = window.setTimeout(() => {
-      setSentInvites(0);
-      toast.warning(t("friends.inviteErrors.unknown"), {
-        description: t("friends.toastErrors.timeout"),
-      });
-    }, ANSWER_TIMEOUT_MS);
-
-    return () => window.clearTimeout(timer);
-  }, [sentInvites, t]);
+  }, [socket, timers]);
 
   const showGuide = useCallback(
     (key: string, canOpenShare = false) => {
@@ -107,7 +105,7 @@ export function useGameInvite({
           recipientId,
           target: { type: "server" },
         });
-        setSentInvites((count) => count + 1);
+        timers.start(recipientId);
         return;
       }
 
@@ -129,7 +127,7 @@ export function useGameInvite({
             visibility: shareState.visibility,
           },
         });
-        setSentInvites((count) => count + 1);
+        timers.start(recipientId);
         return;
       }
 
@@ -145,7 +143,7 @@ export function useGameInvite({
 
       showGuide("worldLan");
     },
-    [canManageShare, ownPresence, shareState, showGuide, socket, t],
+    [canManageShare, ownPresence, shareState, showGuide, socket, t, timers],
   );
 
   const closeGuide = useCallback(() => setInviteGuide(null), []);

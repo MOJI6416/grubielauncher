@@ -41,8 +41,15 @@ function haystack(entry: SettingsSearchEntry): string {
   );
 }
 
+const CYRILLIC_WORD = /^[а-яіїєґ]{6,}$/;
+const CYRILLIC_ENDING = /[аеиоуыэюяйьіїє]{1,2}$/;
+
+function wordStem(word: string): string {
+  return CYRILLIC_WORD.test(word) ? word.replace(CYRILLIC_ENDING, "") : word;
+}
+
 function matches(text: string, parts: string[]): boolean {
-  return parts.every((part) => text.includes(part));
+  return parts.every((part) => text.includes(wordStem(part)));
 }
 
 export function searchSettings(

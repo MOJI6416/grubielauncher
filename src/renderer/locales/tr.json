@@ -3769,6 +3769,8 @@
       "cape_file_missing": "Pelerin dosyası diskte bulunamadı",
       "skin_file_too_large": "Skin dosyası çok büyük",
       "cape_file_too_large": "Pelerin dosyası çok büyük",
+      "skin_image_unsupported": "Skin 64×64 veya 64×32 boyutunda bir PNG dosyası olmalı",
+      "cape_image_unsupported": "Pelerin 64×32 boyutunda bir PNG dosyası olmalı",
       "skin_url_rejected": "Bu skin bağlantısı desteklenmiyor",
       "cape_url_rejected": "Bu pelerin bağlantısı desteklenmiyor",
       "community_publish_no_token": "Kataloğa yayımlamak için giriş yapın",

@@ -55,6 +55,8 @@ import { RecipientPicker } from "./RecipientPicker";
 
 const api = window.api;
 
+const CHAT_IMAGE_LIMIT_BYTES = MAX_CHAT_IMAGE_BYTES - 1024 * 1024;
+
 export type EditorMode = "send" | "edit";
 type Tool = "blur" | "crop";
 
@@ -105,6 +107,7 @@ async function renderOutput(
   bitmap: ImageBitmap,
   crop: Rect | null,
   blurs: Rect[],
+  maxBytes = Infinity,
 ): Promise<Blob> {
   const natural = { width: bitmap.width, height: bitmap.height };
   const usableCrop = isUsableRect(crop) ? crop : null;
@@ -131,7 +134,7 @@ async function renderOutput(
   }
 
   const png = await canvas.convertToBlob({ type: "image/png" });
-  if (png.size <= MAX_CHAT_IMAGE_BYTES - 1024 * 1024) return png;
+  if (png.size <= maxBytes) return png;
   return canvas.convertToBlob({ type: "image/jpeg", quality: 0.9 });
 }
 
@@ -310,7 +313,12 @@ export function ScreenshotEditor({
     setBusy(true);
 
     try {
-      const blob = await renderOutput(bitmap, crop, blurs);
+      const blob = await renderOutput(
+        bitmap,
+        crop,
+        blurs,
+        mode === "send" ? CHAT_IMAGE_LIMIT_BYTES : undefined,
+      );
 
       if (mode === "send" && recipient) {
         const extension = blob.type === "image/jpeg" ? "jpg" : "png";

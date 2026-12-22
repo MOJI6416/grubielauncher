@@ -3825,6 +3825,8 @@
       "cape_file_missing": "Файл плаща не найден на диске",
       "skin_file_too_large": "Файл скина слишком большой",
       "cape_file_too_large": "Файл плаща слишком большой",
+      "skin_image_unsupported": "Нужен PNG-файл скина размером 64×64 или 64×32",
+      "cape_image_unsupported": "Нужен PNG-файл плаща размером 64×32",
       "skin_url_rejected": "Эта ссылка на скин не поддерживается",
       "cape_url_rejected": "Эта ссылка на плащ не поддерживается",
       "community_publish_no_token": "Войдите в аккаунт, чтобы опубликовать в каталоге",

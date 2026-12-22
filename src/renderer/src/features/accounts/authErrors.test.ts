@@ -131,3 +131,23 @@ describe("readOAuthCallback", () => {
     });
   });
 });
+
+describe("describeAuthFailure after the provider page", () => {
+  it("stays silent when the player refused there", () => {
+    const failure = describeAuthFailure(
+      new Error("OAuth sign-in was cancelled on the page."),
+      "discord",
+    );
+
+    expect(failure).toMatchObject({ reason: "cancelled", silent: true });
+  });
+
+  it("blames the provider when its page returned an error", () => {
+    const failure = describeAuthFailure(
+      wrappedIpcError("Error: OAuth provider error: server_error"),
+      "microsoft",
+    );
+
+    expect(failure).toMatchObject({ reason: "provider", silent: false });
+  });
+});
