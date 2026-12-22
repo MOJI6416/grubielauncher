@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAtomValue } from "jotai";
 import { ChevronRight, Copy, Terminal } from "@/components/icons";
@@ -26,6 +26,17 @@ const LEVEL_CLASS: { pattern: RegExp; className: string }[] = [
   { pattern: /^\[launcher\]/, className: "text-faint" },
 ];
 
+const BOTTOM_THRESHOLD = 24;
+
+export function isScrolledToEnd(
+  element: Pick<HTMLElement, "scrollHeight" | "scrollTop" | "clientHeight">,
+): boolean {
+  return (
+    element.scrollHeight - element.scrollTop - element.clientHeight <=
+    BOTTOM_THRESHOLD
+  );
+}
+
 function lineClass(line: string) {
   return (
     LEVEL_CLASS.find((entry) => entry.pattern.test(line))?.className ??
@@ -48,16 +59,19 @@ export function ServerConsole({
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   const [cursor, setCursor] = useState<number | null>(null);
-  const endRef = useRef<HTMLDivElement | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const followRef = useRef(true);
 
-  useEffect(() => {
-    endRef.current?.scrollIntoView({ block: "end" });
-  }, [lines]);
+  useLayoutEffect(() => {
+    const element = scrollRef.current;
+    if (element && followRef.current) element.scrollTop = element.scrollHeight;
+  }, [lines, logFontSize]);
 
   const send = async () => {
     const command = value.trim();
     if (!command || !canSend) return;
 
+    followRef.current = true;
     setValue("");
     setCursor(null);
     setHistory((prev) =>
@@ -93,7 +107,13 @@ export function ServerConsole({
         </Hint>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-2">
+      <div
+        ref={scrollRef}
+        className="min-h-0 flex-1 overflow-y-auto px-3 py-2"
+        onScroll={(event) => {
+          followRef.current = isScrolledToEnd(event.currentTarget);
+        }}
+      >
         {lines.length ? (
           <div
             className="font-mono leading-[1.45] select-text"
@@ -107,7 +127,6 @@ export function ServerConsole({
                 {redact.text(line)}
               </p>
             ))}
-            <div ref={endRef} />
           </div>
         ) : (
           <Empty className="h-full border-0 bg-transparent p-4">

@@ -15,6 +15,15 @@ export class OAuthCancelledError extends Error {
   }
 }
 
+function callbackError(code: string | null): Error {
+  if (code === "access_denied") {
+    return new OAuthCancelledError("OAuth sign-in was cancelled on the page.");
+  }
+
+  const reason = code && /^[a-z_]{1,64}$/.test(code) ? code : "missing code";
+  return new Error(`OAuth provider error: ${reason}`);
+}
+
 function parseExpectedState(expectedState: string): OAuthCallbackProvider {
   const [provider, nonce] = expectedState.split(":", 2);
 
@@ -148,7 +157,7 @@ export function startOAuthServer(expectedState: string): Promise<{
         if (!code) {
           redirect(res, "https://grubielauncher.com/auth/failed");
           await closeServer();
-          return safeReject(new Error("Invalid request. Missing code."));
+          return safeReject(callbackError(url.searchParams.get("error")));
         }
 
         safeResolve({

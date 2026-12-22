@@ -17,8 +17,8 @@ import {
   verifyCompanionEnvelope
 } from './companionManifest'
 
-const MANIFEST_TIMEOUT_MS = 4000
 const MANIFEST_DEADLINE_MS = 8000
+const NEXT_ADDRESS_DELAY_MS = 2000
 const MAX_ENVELOPE_BYTES = 1024 * 1024
 const BACKGROUND_REFRESH_DELAY_MS = 20000
 const JAR_DEADLINE_MS = 60000
@@ -73,50 +73,74 @@ async function acceptedSequence(cached: CompanionManifest | null): Promise<numbe
 }
 
 export function companionManifestCandidates(): string[] {
-  const mirrored = resolveDownloadCandidates(
+  return resolveDownloadCandidates(
     COMPANION_MANIFEST_URL,
     getDownloadSource(),
     getMojangReachable(),
     isMirrorDisabled()
   )
-  return [COMPANION_MANIFEST_URL, ...mirrored.filter((url) => url !== COMPANION_MANIFEST_URL)]
 }
 
-async function fetchManifest(
-  floor: number
-): Promise<{ envelope: CompanionEnvelope; manifest: CompanionManifest } | null> {
-  const deadline = AbortSignal.timeout(MANIFEST_DEADLINE_MS)
-  const failures: string[] = []
-  for (const url of companionManifestCandidates()) {
-    if (deadline.aborted) break
-    let body: unknown
-    try {
-      const response = await axios.get<string>(url, {
-        responseType: 'text',
-        transformResponse: (data) => data,
-        timeout: MANIFEST_TIMEOUT_MS,
-        maxContentLength: MAX_ENVELOPE_BYTES,
-        signal: deadline
-      })
-      body = JSON.parse(response.data)
-    } catch (error) {
-      failures.push(`${url}: ${String(error)}`)
-      continue
-    }
-    const envelope = parseCompanionEnvelope(body)
-    const manifest = envelope ? verifyCompanionEnvelope(envelope) : null
-    if (!envelope || !manifest) {
-      failures.push(`${url}: invalid or unsigned`)
-      continue
-    }
-    if (manifest.sequence < floor) {
-      failures.push(`${url}: sequence ${manifest.sequence} is older than ${floor}`)
-      continue
-    }
-    return { envelope, manifest }
+interface FetchedManifest {
+  envelope: CompanionEnvelope
+  manifest: CompanionManifest
+}
+
+async function readManifest(
+  url: string,
+  floor: number,
+  signal: AbortSignal
+): Promise<FetchedManifest> {
+  const response = await axios.get<string>(url, {
+    responseType: 'text',
+    transformResponse: (data) => data,
+    timeout: MANIFEST_DEADLINE_MS,
+    maxContentLength: MAX_ENVELOPE_BYTES,
+    signal
+  })
+  const envelope = parseCompanionEnvelope(JSON.parse(response.data))
+  const manifest = envelope ? verifyCompanionEnvelope(envelope) : null
+  if (!envelope || !manifest) throw new Error('invalid or unsigned')
+  if (manifest.sequence < floor) {
+    throw new Error(`sequence ${manifest.sequence} is older than ${floor}`)
   }
-  journal.warn('companion', 'manifest not refreshed', { failures })
-  return null
+  return { envelope, manifest }
+}
+
+async function fetchManifest(floor: number): Promise<FetchedManifest | null> {
+  const answered = new AbortController()
+  const signal = AbortSignal.any([AbortSignal.timeout(MANIFEST_DEADLINE_MS), answered.signal])
+  const failures: string[] = []
+  const attempts: Promise<FetchedManifest>[] = []
+
+  companionManifestCandidates().forEach((url, index) => {
+    const turn = index
+      ? Promise.race([
+          attempts[index - 1].catch(() => undefined),
+          new Promise((resolve) => setTimeout(resolve, index * NEXT_ADDRESS_DELAY_MS))
+        ])
+      : Promise.resolve()
+    attempts.push(
+      turn.then(async () => {
+        signal.throwIfAborted()
+        try {
+          const fetched = await readManifest(url, floor, signal)
+          answered.abort()
+          return fetched
+        } catch (error) {
+          failures.push(`${url}: ${String(error)}`)
+          throw error
+        }
+      })
+    )
+  })
+
+  try {
+    return await Promise.any(attempts)
+  } catch {
+    journal.warn('companion', 'manifest not refreshed', { failures })
+    return null
+  }
 }
 
 async function storeManifest(envelope: CompanionEnvelope, manifest: CompanionManifest): Promise<void> {

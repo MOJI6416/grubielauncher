@@ -24,7 +24,7 @@ import {
   getSelectedAccount,
   readAccountsConfig,
 } from "../utilities/accounts";
-import { runConnectivityTests } from "../utilities/connectivityTest";
+import { KNOCK_GAP_MS, runConnectivityTests } from "../utilities/connectivityTest";
 import { findGameOutputFiles, gameOutputDir } from "./gameOutputLog";
 import { gameRuntime } from "../utilities/runtime";
 import { readServerConsole, recentServerPaths } from "../game/serverConsole";
@@ -451,7 +451,10 @@ async function collectConnectivity(): Promise<ConnectivityCheckResult[] | null> 
   });
 
   try {
-    return await Promise.race([runConnectivityTests().catch(() => null), timeout]);
+    return await Promise.race([
+      runConnectivityTests({ gapMs: KNOCK_GAP_MS }).catch(() => null),
+      timeout,
+    ]);
   } finally {
     if (timer) clearTimeout(timer);
   }
