@@ -167,6 +167,7 @@
   --loader-foxloader: oklch(0.79 0.14 62);
   --loader-cleanroom: oklch(0.74 0.08 228);
 
+  --mc-ground: oklch(0.19 0.003 265);
   --mc-0: oklch(0.42 0.003 265);
   --mc-1: #4a4aff;
   --mc-2: #2ea82e;

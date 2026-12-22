@@ -45,9 +45,7 @@ export function normalizeAngle(angle: number): number {
 
 export function snapAngle(angle: number, threshold = SNAP_DEGREES): number {
   const quarter = Math.round(angle / 90) * 90;
-  return normalizeAngle(
-    Math.abs(angle - quarter) <= threshold ? quarter : angle,
-  );
+  return (Math.abs(angle - quarter) <= threshold ? quarter : angle) + 0;
 }
 
 function rotationOf(angle: number): { cos: number; sin: number } {

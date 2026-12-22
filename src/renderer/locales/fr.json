@@ -6298,7 +6298,27 @@
     "rotateRight": "Pivoter à droite",
     "cropFailed": "Impossible de préparer l’image",
     "loadFailed": "Impossible de lire le fichier image",
-    "cropFailedHint": "Choisissez une autre image"
+    "cropFailedHint": "Choisissez une autre image",
+    "preview": "Aperçu",
+    "flipHorizontal": "Retourner horizontalement",
+    "flipVertical": "Retourner verticalement",
+    "redo": "Rétablir",
+    "angle": "Rotation",
+    "fitWhole": "Image entière",
+    "fill": "Remplir le cadre",
+    "background": {
+      "title": "Fond",
+      "none": "Aucun",
+      "color": "Couleur",
+      "blur": "Flou",
+      "hidden": "Invisible : l'image couvre le cadre"
+    },
+    "pixelated": "Pixels nets",
+    "pixelatedHint": "Sans lissage, pour le pixel art",
+    "fromScreenshots": "Depuis les captures",
+    "sourceHint": "Ctrl+V ou déposez un fichier",
+    "drop": "Déposez l'image",
+    "pasteEmpty": "Aucune image dans le presse-papiers"
   },
   "newInstance": {
     "sources": {

@@ -1242,7 +1242,7 @@ export function InstanceScreen({
         </Suspense>
       )}
 
-      {isCropping && (
+      {isCropping && version && (
         <Suspense fallback={null}>
           <LazyImageCropper
             onClose={() => {
@@ -1252,6 +1252,13 @@ export function InstanceScreen({
             title={t("common.editingLogo")}
             image={croppedImage}
             size={{ width: 256, height: 256 }}
+            instanceFolder={version.versionPath}
+            preview={{
+              kind: "instance",
+              name: version.version.name,
+              loader: version.version.loader.name,
+              version: version.version.version.id,
+            }}
             changeImage={async (url: string) => {
               draft.setImage((prev) => revokePreviousBlobUrl(prev, url) ?? "");
               draft.setIsLogoChanged(true);

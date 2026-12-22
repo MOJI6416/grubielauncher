@@ -6234,7 +6234,27 @@
     "rotateRight": "Nach rechts drehen",
     "cropFailed": "Das Bild konnte nicht vorbereitet werden",
     "loadFailed": "Die Bilddatei konnte nicht gelesen werden",
-    "cropFailedHint": "Wählen Sie ein anderes Bild"
+    "cropFailedHint": "Wählen Sie ein anderes Bild",
+    "preview": "Vorschau",
+    "flipHorizontal": "Horizontal spiegeln",
+    "flipVertical": "Vertikal spiegeln",
+    "redo": "Wiederholen",
+    "angle": "Drehung",
+    "fitWhole": "Ganz einpassen",
+    "fill": "Rahmen füllen",
+    "background": {
+      "title": "Hintergrund",
+      "none": "Keiner",
+      "color": "Farbe",
+      "blur": "Unschärfe",
+      "hidden": "Nicht sichtbar: Das Bild füllt den Rahmen"
+    },
+    "pixelated": "Scharfe Pixel",
+    "pixelatedHint": "Ohne Glättung, für Pixelgrafik",
+    "fromScreenshots": "Aus Screenshots",
+    "sourceHint": "Strg+V oder Datei ablegen",
+    "drop": "Bild loslassen",
+    "pasteEmpty": "Kein Bild in der Zwischenablage"
   },
   "newInstance": {
     "sources": {

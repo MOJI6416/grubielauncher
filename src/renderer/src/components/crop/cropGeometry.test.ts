@@ -266,7 +266,7 @@ describe("rotating", () => {
     expect(snapAngle(87)).toBe(90);
     expect(snapAngle(-94)).toBe(-90);
     expect(snapAngle(178)).toBe(180);
-    expect(snapAngle(-178)).toBe(180);
+    expect(snapAngle(-178)).toBe(-180);
     expect(snapAngle(5)).toBe(5);
     expect(snapAngle(45)).toBe(45);
     expect(Object.is(normalizeAngle(-360), -0)).toBe(false);

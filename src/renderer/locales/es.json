@@ -6294,7 +6294,27 @@
     "rotateRight": "Girar a la derecha",
     "cropFailed": "No se pudo preparar la imagen",
     "loadFailed": "No se pudo leer el archivo de imagen",
-    "cropFailedHint": "Elija otra imagen"
+    "cropFailedHint": "Elija otra imagen",
+    "preview": "Vista previa",
+    "flipHorizontal": "Voltear en horizontal",
+    "flipVertical": "Voltear en vertical",
+    "redo": "Rehacer",
+    "angle": "Rotación",
+    "fitWhole": "Encajar entera",
+    "fill": "Llenar el marco",
+    "background": {
+      "title": "Fondo",
+      "none": "Ninguno",
+      "color": "Color",
+      "blur": "Difuso",
+      "hidden": "No se ve: la imagen cubre el marco"
+    },
+    "pixelated": "Píxeles nítidos",
+    "pixelatedHint": "Sin suavizado, para pixel art",
+    "fromScreenshots": "De las capturas",
+    "sourceHint": "Ctrl+V o arrastra un archivo",
+    "drop": "Suelta la imagen",
+    "pasteEmpty": "No hay ninguna imagen en el portapapeles"
   },
   "newInstance": {
     "sources": {

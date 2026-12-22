@@ -6234,7 +6234,27 @@
     "rotateRight": "Rotate right",
     "cropFailed": "Could not prepare the image",
     "loadFailed": "Could not read the image file",
-    "cropFailedHint": "Pick another picture"
+    "cropFailedHint": "Pick another picture",
+    "preview": "Preview",
+    "flipHorizontal": "Flip horizontally",
+    "flipVertical": "Flip vertically",
+    "redo": "Redo",
+    "angle": "Rotation",
+    "fitWhole": "Fit whole",
+    "fill": "Fill the frame",
+    "background": {
+      "title": "Background",
+      "none": "None",
+      "color": "Colour",
+      "blur": "Blur",
+      "hidden": "Not visible: the picture covers the frame"
+    },
+    "pixelated": "Crisp pixels",
+    "pixelatedHint": "No smoothing, for pixel art",
+    "fromScreenshots": "From screenshots",
+    "sourceHint": "Ctrl+V or drop a file",
+    "drop": "Drop the picture",
+    "pasteEmpty": "No picture in the clipboard"
   },
   "newInstance": {
     "sources": {

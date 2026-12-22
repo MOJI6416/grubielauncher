@@ -6,20 +6,11 @@ import {
   useState,
 } from "react";
 import { cn } from "@/lib/utils";
-import { useReducedMotionPreference } from "@/lib/motionPreference";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
-import {
-  type CropView,
-  type Point,
-  type Size,
-  blendViews,
-  stageFrame,
-  wheelFactor,
-} from "./cropGeometry";
+import { type Point, type Size, stageFrame, wheelFactor } from "./cropGeometry";
 import { type CropEdit, paintStage } from "./cropPaint";
 
 const FRAME_MARGIN = 24;
-const ANIMATION_MS = 180;
 
 const middle = (points: Point[]): Point => ({
   x: points.reduce((sum, point) => sum + point.x, 0) / points.length,
@@ -32,7 +23,6 @@ const spread = ([first, second]: Point[]): number =>
 export function CropStage({
   edit,
   output,
-  isAnimated,
   isLocked,
   label,
   onPan,
@@ -40,20 +30,16 @@ export function CropStage({
 }: {
   edit: CropEdit;
   output: Size;
-  isAnimated: boolean;
   isLocked: boolean;
   label: string;
   onPan: (shift: Point, gesture: string) => void;
   onZoom: (factor: number, at: Point, gesture?: string) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const shownRef = useRef<CropEdit | null>(null);
   const pointersRef = useRef(new Map<number, Point>());
   const gestureRef = useRef("");
-  const isMotionReduced = useReducedMotionPreference();
   const [stage, setStage] = useState<Size | null>(null);
   const [isDragging, setDragging] = useState(false);
-  const { picture, view } = edit;
 
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
@@ -73,33 +59,8 @@ export function CropStage({
     const canvas = canvasRef.current;
     if (!canvas || !stage || !stage.width || !stage.height) return;
     const frame = stageFrame(stage, output, FRAME_MARGIN);
-    const paint = (shown: CropView) => {
-      const next = { ...edit, view: shown };
-      shownRef.current = next;
-      paintStage(canvas, next, output, stage, frame);
-    };
-
-    const previous = shownRef.current;
-    if (!isAnimated || isMotionReduced || previous?.picture !== picture) {
-      paint(view);
-      return;
-    }
-
-    const from = previous.view;
-    const startedAt = performance.now();
-    let request = 0;
-    const step = () => {
-      const progress = Math.min(
-        1,
-        (performance.now() - startedAt) / ANIMATION_MS,
-      );
-      const eased = 1 - Math.pow(1 - progress, 3);
-      paint(blendViews(from, view, picture, output, eased));
-      if (progress < 1) request = requestAnimationFrame(step);
-    };
-    step();
-    return () => cancelAnimationFrame(request);
-  }, [edit, isAnimated, isMotionReduced, output, picture, stage, view]);
+    paintStage(canvas, edit, output, stage, frame);
+  }, [edit, output, stage]);
 
   const unit = stage
     ? stageFrame(stage, output, FRAME_MARGIN).width / output.width
