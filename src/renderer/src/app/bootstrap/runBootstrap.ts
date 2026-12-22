@@ -21,7 +21,15 @@ import {
   versionsUnreadableAtom,
 } from "@renderer/stores/atoms";
 import { showFailureToast } from "@renderer/utilities/failures";
-import { patchSettings } from "@renderer/utilities/persistSettings";
+import { showErrorToast } from "@renderer/utilities/errorToast";
+import {
+  patchSettings,
+  settingsRecovery,
+} from "@renderer/utilities/persistSettings";
+import {
+  BROKEN_SETTINGS_FILE,
+  readSettingsFile,
+} from "@renderer/utilities/settingsFile";
 import {
   claimUnownedInstances,
   InstanceLibraryUnreadableError,
@@ -50,14 +58,9 @@ async function loadSettings(launcherPath: string): Promise<TSettings> {
   ]);
   const settingsConfPath = await api.path.join(launcherPath, "settings.json");
 
-  let rawData: Partial<TSettings> | null = null;
-  if (await api.fs.pathExists(settingsConfPath)) {
-    try {
-      rawData = await api.fs.readJSON(settingsConfPath, "utf-8");
-    } catch {
-      rawData = null;
-    }
-  }
+  const read = await readSettingsFile(launcherPath);
+  const rawData = read.status === "ok" ? read.data : null;
+  const isLocked = read.status === "broken" && !read.isSaved;
 
   const normalized = normalizeSettings(
     rawData,
@@ -75,7 +78,7 @@ async function loadSettings(launcherPath: string): Promise<TSettings> {
       totalMb,
     });
   }
-  if (rawData === null || data.xmx !== normalized.xmx) {
+  if (!isLocked && (rawData === null || data.xmx !== normalized.xmx)) {
     await api.fs.writeJSON(settingsConfPath, data);
   }
 
@@ -84,6 +87,18 @@ async function loadSettings(launcherPath: string): Promise<TSettings> {
     changeAppLanguage(data.lang),
     startStreamingWatch(data.streamerModeAuto),
   ]);
+  if (read.status === "broken") {
+    uiJournal.warn("settings", "settings.json could not be read", {
+      isSaved: read.isSaved,
+    });
+    settingsRecovery.launcherPath = isLocked ? launcherPath : null;
+    showErrorToast(i18n.t("settings.readFailed"), {
+      id: "settings-file-read",
+      description: read.isSaved
+        ? i18n.t("settings.readFailedSaved", { file: BROKEN_SETTINGS_FILE })
+        : undefined,
+    });
+  }
   return data;
 }
 

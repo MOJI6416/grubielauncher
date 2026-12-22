@@ -3,11 +3,13 @@ import { getDefaultStore, useAtom, useAtomValue } from "jotai";
 import {
   applyPresenceUpdate,
   sharePresenceKey,
+  withShareCode,
 } from "@renderer/features/friends/ownPresence";
 import {
   friendSocketAtom,
   ownPresenceAtom,
   shareStateAtom,
+  versionsAtom,
 } from "@renderer/stores/atoms";
 
 const api = window.api;
@@ -18,11 +20,12 @@ export function PresenceHost() {
   const previousBroadcastRef = useRef("offline");
 
   useEffect(() => {
-    return api.events.onFriendUpdate((data) => {
+    return api.events.onFriendUpdate((update) => {
+      const store = getDefaultStore();
+      const data = withShareCode(update, store.get(versionsAtom));
+
       setOwnPresence((prev) => applyPresenceUpdate(prev, data));
-      getDefaultStore()
-        .get(friendSocketAtom)
-        ?.emit("friendUpdate", { ...data });
+      store.get(friendSocketAtom)?.emit("friendUpdate", { ...data });
     });
   }, [setOwnPresence]);
 

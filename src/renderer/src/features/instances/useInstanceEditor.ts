@@ -25,7 +25,6 @@ import {
   settingsAtom,
   versionsAtom,
 } from "@renderer/stores/atoms";
-import { Mods } from "@renderer/classes/Mods";
 import {
   applyBlockedModFilePaths,
   checkBlockedMods,
@@ -89,8 +88,8 @@ import { useVersionChanges } from "./useVersionChanges";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { downloadImage } from "@renderer/utilities/imageDownload";
 import { VERSION_INSTALL_CANCELLED } from "@/types/InstallationProgress";
-import { VERSION_FILE_STAGES, contentPlan } from "@/shared/installPlan";
 import { loaderChangeErrorKey } from "./loaderUpdate";
+import { repairInstanceFiles } from "./repairFiles";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { countFeature } from "@renderer/features/usage/usage";
 
@@ -306,23 +305,7 @@ export function useInstanceEditor({
         setBlockedMods([]);
       }
 
-      const plan = [
-        ...VERSION_FILE_STAGES,
-        ...contentPlan(version.version.loader.mods, server),
-      ];
-
-      await version.install(account, settings, [], {
-        operation: "integrity",
-        keepProgressOpen: true,
-        plan,
-      });
-
-      const versionMods = new Mods(settings, version.version, server);
-      const repaired = await versionMods.check({
-        operation: "integrity",
-        plan,
-      });
-      if (repaired > 0) await version.save();
+      await repairInstanceFiles({ version, account, settings, server });
 
       toast.success(t("versions.integrityOk"), {
         subject: version.version.name,

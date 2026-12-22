@@ -71,6 +71,7 @@ export interface ILocalProject {
   updatedAt?: string;
   loader?: Loader;
   pinned?: boolean;
+  standalone?: boolean;
 }
 
 export interface ILocalVersion {

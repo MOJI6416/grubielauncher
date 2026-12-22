@@ -14,11 +14,13 @@ import {
   buildDownloadRequestHeaders,
   modrinthRequestHeaders,
   canSkipChecksumVerification,
+  ChecksumMismatchError,
   dedupeDownloadItemsBy,
   describeDownloadFailureHosts,
   DownloadFilesOptions,
   isDownloadAbortError,
   isEncodedResponse,
+  isLocalDiskError,
   isNonRetryableDownloadError,
   isTruncatedDownload,
   readRangeValidator,
@@ -245,6 +247,7 @@ export class Downloader {
     let failedItems = 0;
     let wasCancelled = false;
     const failures: DownloadFailure[] = [];
+    let diskErrorCode: string | undefined;
 
     try {
       const { present, invalid } = await this.findPresentItems(
@@ -364,22 +367,6 @@ export class Downloader {
                 });
                 throwIfAborted();
 
-                if (downloadedPath && expectedChecksum) {
-                  const actualChecksum = await this.getFileHash(
-                    downloadedPath,
-                    expectedChecksumType,
-                  );
-                  if (
-                    actualChecksum.toLowerCase() !==
-                    expectedChecksum.toLowerCase()
-                  ) {
-                    await fs.remove(downloadedPath).catch(() => {});
-                    throw new Error(
-                      `Checksum mismatch for ${fileName} (expected ${expectedChecksumType})`,
-                    );
-                  }
-                }
-
                 if (downloadedPath && downloadedPath !== destination) {
                   await fs.move(downloadedPath, destination, {
                     overwrite: true,
@@ -448,6 +435,7 @@ export class Downloader {
                 err instanceof Error ? err.message : String(err);
 
               console.error(`Download error ${item.url}:`, err);
+              if (isLocalDiskError(err)) diskErrorCode = err.code;
               failures.push({ item, error: errorMessage });
               failedItems++;
               this.sendInfo(
@@ -527,13 +515,16 @@ export class Downloader {
           failures.map((failure) => failure.item.url),
         );
 
-        throw new Error(
+        const failure = new Error(
           `Failed to download ${failures.length} file(s): ${failures
-            .map((failure) =>
-              path.basename(failure.item.destination || failure.item.url),
+            .map((failed) =>
+              path.basename(failed.item.destination || failed.item.url),
             )
             .join(", ")}${hosts ? ` from ${hosts}` : ""}`,
         );
+        throw diskErrorCode
+          ? Object.assign(failure, { code: diskErrorCode })
+          : failure;
       }
 
       return failuresInfo;
@@ -803,6 +794,7 @@ export class Downloader {
       const stats = await fs.stat(localFilePath);
       await detachHardLink(destination);
       await fs.copy(localFilePath, destination, { overwrite: true });
+      await this.verifyChecksum(item, destination);
       this.downloadedBytes += stats.size;
       if (!item.size) {
         this.totalBytes += stats.size;
@@ -854,14 +846,14 @@ export class Downloader {
             ) {
               const stats = await fs.stat(partialPath);
               startByte = stats.size;
-              writer = fs.createWriteStream(partialPath, { flags: "a" });
+              writer = await this.openWriter(partialPath, "a");
             } else {
               startByte = 0;
               if (countedExistingBytes > 0) {
                 this.downloadedBytes -= countedExistingBytes;
                 countedExistingBytes = 0;
               }
-              writer = fs.createWriteStream(partialPath);
+              writer = await this.openWriter(partialPath, "w");
             }
 
             if (startByte > countedExistingBytes) {
@@ -899,7 +891,7 @@ export class Downloader {
               countedExistingBytes = 0;
 
               startByte = 0;
-              writer = fs.createWriteStream(partialPath);
+              writer = await this.openWriter(partialPath, "w");
 
               response = await makeRequest(0);
             }
@@ -1060,6 +1052,9 @@ export class Downloader {
               });
               writer!.on("error", (e) => {
                 cleanup();
+                try {
+                  response.data.destroy();
+                } catch {}
                 reject(e);
               });
               response.data.on("error", (e: any) => {
@@ -1075,6 +1070,7 @@ export class Downloader {
               );
             }
 
+            await this.verifyChecksum(item, partialPath);
             await fs.move(partialPath, destination, { overwrite: true });
 
             if (url.startsWith(MIRROR_BASE)) reportMirrorSuccess();
@@ -1089,8 +1085,14 @@ export class Downloader {
               throw lastError;
             }
 
-            if (isNonRetryableDownloadError(error)) {
+            const isDiskError = isLocalDiskError(error);
+            const hasOtherSource = candidateIndex < candidates.length - 1;
+            if (isDiskError || isNonRetryableDownloadError(error)) {
               attempts = maxRetries;
+            } else if (error instanceof ChecksumMismatchError) {
+              attempts = hasOtherSource
+                ? maxRetries
+                : Math.max(attempts + 1, maxRetries - 1);
             } else {
               attempts++;
             }
@@ -1101,8 +1103,11 @@ export class Downloader {
 
             if (attempts >= maxRetries) {
               await this.removePartialFile(partialPath);
+              this.downloadedBytes -= countedExistingBytes;
 
-              if (url.startsWith(MIRROR_BASE)) reportMirrorFailure();
+              if (!isDiskError && url.startsWith(MIRROR_BASE)) {
+                reportMirrorFailure();
+              }
 
               if (!item.size && addedToTotalBytes > 0) {
                 this.totalBytes -= addedToTotalBytes;
@@ -1120,7 +1125,8 @@ export class Downloader {
       } catch (error) {
         if (
           isDownloadAbortError(error) ||
-          this.abortController?.signal.aborted
+          this.abortController?.signal.aborted ||
+          isLocalDiskError(error)
         ) {
           throw error;
         }
@@ -1308,6 +1314,38 @@ export class Downloader {
 
     this.directoryCreationCache.add(dir);
     void sweepStalePartFiles(dir);
+  };
+
+  private openWriter = async (
+    filePath: string,
+    flags: "a" | "w",
+  ): Promise<fs.WriteStream> => {
+    const writer = fs.createWriteStream(filePath, { flags });
+    await new Promise<void>((resolve, reject) => {
+      writer.once("error", reject);
+      writer.once("open", () => {
+        writer.off("error", reject);
+        resolve();
+      });
+    });
+    return writer;
+  };
+
+  private verifyChecksum = async (
+    item: DownloadItem,
+    filePath: string,
+  ): Promise<void> => {
+    const [checksum, checksumType] = expectedChecksumOf(item);
+    if (!checksum) return;
+
+    const actual = await this.getFileHash(filePath, checksumType);
+    if (actual.toLowerCase() === checksum.toLowerCase()) return;
+
+    await fs.remove(filePath).catch(() => {});
+    throw new ChecksumMismatchError(
+      path.basename(item.destination),
+      checksumType,
+    );
   };
 
   private closeWriter = async (

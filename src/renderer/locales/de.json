@@ -88,7 +88,8 @@
     "removeFailed": "Das Konto wurde nicht entfernt",
     "switchFailed": "Konto konnte nicht gewechselt werden",
     "loadFailedTitle": "Kontoliste konnte nicht gelesen werden",
-    "loadFailedHint": "Ihre Konten sind nicht gelöscht: Versuchen Sie es erneut, sobald accounts.json verfügbar ist.",
+    "loadFailedHint": "Versuchen Sie es erneut oder melden Sie sich neu an: Die alte Liste bleibt in accounts.broken.json.",
+    "startOver": "Neu anmelden",
     "uuid": "UUID",
     "friendCode": "Freundescode",
     "capabilities": "Was dieses Konto bietet",
@@ -830,7 +831,7 @@
     "disable": "Deaktivieren",
     "incompatible": "Keine passende Datei für diese Version",
     "incompatibleOn": "{{provider}} hat keine Datei für Minecraft {{version}} – von dort kommen keine Updates",
-    "notDownloaded": "Noch nicht heruntergeladen",
+    "notDownloaded": "Datei fehlt",
     "translate": "Beschreibung übersetzen",
     "selectedCount_one": "{{count}} ausgewählt",
     "selectedCount_other": "{{count}} ausgewählt",
@@ -1225,6 +1226,7 @@
     "linkNotFoundHint": "Nicht auf Modrinth oder CurseForge",
     "linkUnsupportedHint": "Nutzen Sie den Link zu einer Modrinth- oder CurseForge-Seite",
     "applyCancelledHint": "Die Instanz ist unverändert",
+    "applyDropped": "Die vorige Änderung wurde nicht gespeichert – bitte wiederholen",
     "applyBlockedSkippedHint": "Die Datei muss manuell heruntergeladen werden"
   },
   "nav": {
@@ -1691,6 +1693,8 @@
     "highPriority": "Hohe Spielpriorität",
     "saved": "Gespeichert",
     "saveFailed": "Einstellungen konnten nicht gespeichert werden",
+    "readFailed": "Einstellungen nicht lesbar, Standardwerte aktiv",
+    "readFailedSaved": "Die alte Datei ist als {{file}} gespeichert",
     "language": "Sprache der Oberfläche",
     "mb": "MB",
     "devMode": "Fehler anzeigen",
@@ -2633,6 +2637,9 @@
     },
     "repair": "Reparieren",
     "repairHint": "Spieldateien fehlen, sie werden neu geladen.",
+    "startsAfterDownload": "Das Spiel startet, sobald seine Dateien geladen sind",
+    "worldBusy": "Eine Welt wird noch bearbeitet",
+    "worldBusyHint": "Warten Sie, bis es fertig ist, und starten Sie das Spiel erneut",
     "integrityHint": "Lädt fehlende und beschädigte Spiel- und Mod-Dateien neu",
     "integrityBlocked": {
       "noAccount": "Wählen Sie ein Konto, um die Dateien zu prüfen",
@@ -2751,6 +2758,9 @@
     "notSavedAsk": "Ohne Speichern verlassen?",
     "configNotSavedAsk": "Verlassen, ohne die Datei zu speichern?",
     "closeUnsavedQuestion": "Launcher ohne Speichern schließen?",
+    "closeGameQuestion": "Launcher und Spiel schließen?",
+    "closeGameHint": "Was die Welt noch nicht gespeichert hat, geht verloren.",
+    "closeGameAndQuit": "Beides schließen",
     "updateBeforeLaunchQuestion": "Instanz vor dem Start aktualisieren?",
     "updateCheckFailedQuestion": "Update erneut prüfen?",
     "playAsk": {
@@ -3514,7 +3524,9 @@
         "publicHint": "Eine Netzwerkwelt prüft keine Konten: Wer die Adresse kennt, kann unter beliebigem Spielernamen hinein.",
         "invite": "Eingeladene",
         "inviteHint": "Nur Freunde auf der Liste treten bei, sie bleibt für diese Welt gespeichert.",
-        "publicShort": "Öffentlich"
+        "publicShort": "Öffentlich",
+        "strangersLeft": "Über die Adresse beigetretene Spieler wurden getrennt",
+        "strangersLeftHint": "Freunde können über den Launcher wieder beitreten"
       },
       "address": {
         "copy": "Adresse kopieren",
@@ -3985,6 +3997,8 @@
     "exported": "Welt exportiert",
     "exportError": "Welt konnte nicht exportiert werden",
     "import": "Importieren",
+    "dropHint": "Weltarchiv .zip hier ablegen",
+    "dropUnsupported": "Im Tab „Welten“ kann nur ein Weltarchiv .zip abgelegt werden",
     "imported": "Welt importiert",
     "importError": "Welt konnte nicht importiert werden",
     "transferErrors": {
@@ -4257,6 +4271,8 @@
     "deleteError": "Backup konnte nicht gelöscht werden",
     "empty": "Noch keine Backups",
     "emptyHint": "Manuell erstellen oder Auto-Backups in den Einstellungen einschalten.",
+    "loadError": "Liste der Sicherungen konnte nicht gelesen werden",
+    "loadErrorHint": "Die Sicherungen selbst liegen weiterhin auf dem Datenträger.",
     "autoOn": "Auto-Backups an, die letzten {{keep}} bleiben",
     "autoOff": "Auto-Backups aus",
     "triggers": {
@@ -4294,7 +4310,11 @@
     "restoreQuestion": "Welt aus diesem Backup wiederherstellen?",
     "deleteQuestion": "Dieses Backup löschen?",
     "preservedDeleteQuestion": "Aufbewahrte Weltdateien löschen?",
-    "failedHint": "Prüfen Sie den freien Speicherplatz"
+    "failedHint": "Prüfen Sie den freien Speicherplatz",
+    "lostTitle": "Gelöschte Welten",
+    "lostHint": "Die Welt ist gelöscht, ihre Backups sind noch da",
+    "lostCount_one": "{{count}} Backup",
+    "lostCount_other": "{{count}} Backups"
   },
   "achievements": {
     "title": "Erfolge",
@@ -5484,6 +5504,7 @@
       "updates": "Updates",
       "nothingToCheck": "Nichts zu prüfen",
       "allCurrent": "Alles ist aktuell",
+      "updatesUnchecked": "Nicht geprüft: {{count}}",
       "keepBackups": "Aufbewahrte Backups",
       "name": "Name",
       "skin": "Skin",
@@ -5723,7 +5744,8 @@
     "runToCreate": "Spiel starten",
     "pickFile": "Datei auswählen",
     "saved": "Datei gespeichert",
-    "savedOverExternal": "Die Version von der Festplatte liegt unter „Dateikopien“",
+    "changedOnDisk": "Die Datei wurde während der Bearbeitung geändert",
+    "changedOnDiskHint": "Prüfen Sie die Änderungen und speichern Sie erneut",
     "saveFailed": "Datei konnte nicht gespeichert werden",
     "saveFailedHint": "Schließen Sie das Spiel oder das Programm, das die Datei nutzt",
     "backupFailedHint": "Keine Kopie möglich, die Datei ist unverändert",
@@ -6692,6 +6714,7 @@
     "fileFilter": "Jar-Mods",
     "importFailed": "Datei konnte nicht hinzugefügt werden",
     "saveFailed": "Jar-Mods konnten nicht gespeichert werden",
+    "removeFailed": "Datei konnte nicht entfernt werden",
     "card": {
       "count": "Jar-Mods: {{active}} von {{total}} aktiviert",
       "none": "Keine Jar-Mods",
@@ -6704,7 +6727,8 @@
       "missing": "Datei nicht gefunden",
       "moveUp": "Nach oben",
       "moveDown": "Nach unten",
-      "remove": "Entfernen"
+      "remove": "Entfernen",
+      "removed": "Jar-Mod entfernt"
     },
     "base": {
       "title": "Spielbasis",
@@ -6713,7 +6737,9 @@
       "replacing": "Ersetzt client.jar",
       "replacementOff": "Aus – die Vanilla-client.jar wird verwendet",
       "replace": "Durch eine Datei ersetzen…",
-      "restore": "Zurück zu Vanilla"
+      "restore": "Zurück zu Vanilla",
+      "replaced": "Spielbasis ersetzt",
+      "restored": "Vanilla-Spieldatei wiederhergestellt"
     },
     "notes": {
       "title": "So funktioniert es",
@@ -7463,6 +7489,8 @@
     },
     "open": "Öffnen",
     "progressTitle": "Instanzen werden übernommen",
+    "reviewWaiting": "Der Import wartet auf Sie",
+    "reviewOpen": "Prüfen",
     "finishedTitle": "Übernahme abgeschlossen",
     "footer": {
       "running": "{{count}} von {{total}} fertig – Sie können das Fenster minimieren, es geht weiter",

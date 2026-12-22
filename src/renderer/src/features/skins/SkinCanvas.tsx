@@ -13,6 +13,7 @@ import {
 import { resolveLocalImage } from "@renderer/utilities/localMedia";
 import { LocalErrorBoundary } from "@renderer/components/LocalErrorBoundary";
 import { FlatSkin } from "./FlatSkin";
+import { limitFrames } from "./frameLimit";
 import { stageExtents, stageZoom } from "./stageCamera";
 
 export type SkinAnimation =
@@ -216,6 +217,7 @@ function SkinCanvasView({
       return;
     }
 
+    limitFrames(viewer);
     viewerRef.current = viewer;
     onReadyRef.current?.({ viewer, canvas });
 

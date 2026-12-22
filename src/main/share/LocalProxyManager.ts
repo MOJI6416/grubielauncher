@@ -111,6 +111,16 @@ export class LocalProxyManager {
     return closed
   }
 
+  public closeUnverifiedStreams(reason: string): number {
+    let closed = 0
+    for (const record of [...this.streams.values()]) {
+      if (record.statusPing || record.guestUserId) continue
+      this.closeStream(record.streamId, reason)
+      closed += 1
+    }
+    return closed
+  }
+
   public onPeersChanged(listener: (peers: SharePeerInfo[]) => void): void {
     this.peersChangedListener = listener
   }

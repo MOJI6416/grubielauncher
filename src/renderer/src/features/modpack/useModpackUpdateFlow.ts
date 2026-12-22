@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { useAtomValue } from "jotai";
+import { useEffect, useRef, useState } from "react";
+import { getDefaultStore, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "@renderer/utilities/toast";
 import type { ILocalAccount } from "@/types/Account";
@@ -12,6 +12,7 @@ import type { IServerConf } from "@/types/Server";
 import { Version } from "@renderer/classes/Version";
 import type { IBlockedMod } from "@renderer/components/Modals/BlockedMods";
 import type { ModpackDownloadStage } from "@renderer/features/newInstance/downloadModpack";
+import { withLauncherTemp } from "@renderer/features/instances/launcherTemp";
 import { pathsAtom, settingsAtom } from "@renderer/stores/atoms";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { showNotEnoughSpaceToast } from "@renderer/utilities/diskRoom";
@@ -26,6 +27,11 @@ import {
   type ModpackPrepareResult,
   type PreparedModpackUpdate,
 } from "./modpackUpdate";
+import {
+  modpackActivityAtom,
+  runModpackActivity,
+  type ModpackActivity,
+} from "./modpackActivity";
 import { modpackVersionLabel } from "./modpackVersions";
 import type { ModpackSourceState } from "./useModpackSource";
 import { countFeature } from "@renderer/features/usage/usage";
@@ -46,8 +52,7 @@ export type ModpackFlowPhase =
   | "idle"
   | "preparing"
   | "preview"
-  | "applying"
-  | "rollingBack";
+  | ModpackActivity;
 
 export interface ModpackFlowInput {
   instance: Version;
@@ -65,8 +70,14 @@ export function useModpackUpdateFlow(input: ModpackFlowInput) {
   const settings = useAtomValue(settingsAtom);
   const paths = useAtomValue(pathsAtom);
   const { instance, state, site } = input;
+  const versionPath = instance.versionPath;
 
-  const [phase, setPhase] = useState<ModpackFlowPhase>("idle");
+  const activity = useAtomValue(modpackActivityAtom)[versionPath] ?? null;
+  const activityRef = useRef(activity);
+  const isOwnActivityRef = useRef(false);
+  const isMountedRef = useRef(true);
+  const [ownPhase, setPhase] = useState<ModpackFlowPhase>("idle");
+  const phase = activity ?? ownPhase;
   const [stage, setStage] = useState<ModpackDownloadStage>(null);
   const [extractPercent, setExtractPercent] = useState<number | null>(null);
   const [downloadInfo, setDownloadInfo] = useState<DownloaderInfo | null>(null);
@@ -120,13 +131,36 @@ export function useModpackUpdateFlow(input: ModpackFlowInput) {
     return api.events.onDownloaderInfo(setDownloadInfo);
   }, [phase]);
 
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
   const preparedRoot = prepared?.pack.folderPath;
   useEffect(() => {
     if (!preparedRoot) return;
     return () => {
+      if (getDefaultStore().get(modpackActivityAtom)[versionPath]) return;
       void api.fs.rimraf(preparedRoot).catch(ignoreFailure);
     };
-  }, [preparedRoot]);
+  }, [preparedRoot, versionPath]);
+
+  useEffect(() => {
+    const hasEnded = activityRef.current !== null && activity === null;
+    activityRef.current = activity;
+    if (!hasEnded || isOwnActivityRef.current) return;
+
+    state.reload();
+    input.onUpdated();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activity]);
+
+  const discardIfLeft = (root: string | undefined) => {
+    if (isMountedRef.current || !root) return;
+    void api.fs.rimraf(root).catch(ignoreFailure);
+  };
 
   const report = (
     result: ModpackPrepareResult,
@@ -182,6 +216,7 @@ export function useModpackUpdateFlow(input: ModpackFlowInput) {
   };
 
   const showPrepared = (next: PreparedModpackUpdate | null) => {
+    discardIfLeft(next?.pack.folderPath);
     setRestoreRemoved(false);
     setInstallUnknown(new Set());
     setPrepared(next);
@@ -196,14 +231,16 @@ export function useModpackUpdateFlow(input: ModpackFlowInput) {
     setPhase("preparing");
     setDownloadInfo(null);
     try {
-      const result = await prepareModpackUpdate({
-        instance,
-        project,
-        target,
-        blockedFilePath,
-        onStage: setStage,
-        onExtractPercent: setExtractPercent,
-      });
+      const result = await withLauncherTemp(() =>
+        prepareModpackUpdate({
+          instance,
+          project,
+          target,
+          blockedFilePath,
+          onStage: setStage,
+          onExtractPercent: setExtractPercent,
+        }),
+      );
 
       if (result.status === "blockedPack") {
         setBlockedPack({ blocked: result.blocked, project, target });
@@ -232,14 +269,17 @@ export function useModpackUpdateFlow(input: ModpackFlowInput) {
     setPhase("preparing");
     setStage("extract");
     try {
-      const result = await prepareModpackUpdateFromFile({
-        instance,
-        project,
-        versions,
-        filePath,
-        tempPath: await api.path.join(paths.launcher, "temp"),
-        onExtractPercent: setExtractPercent,
-      });
+      const tempPath = await api.path.join(paths.launcher, "temp");
+      const result = await withLauncherTemp(() =>
+        prepareModpackUpdateFromFile({
+          instance,
+          project,
+          versions,
+          filePath,
+          tempPath,
+          onExtractPercent: setExtractPercent,
+        }),
+      );
       showPrepared(report(result));
     } finally {
       setStage(null);
@@ -256,16 +296,19 @@ export function useModpackUpdateFlow(input: ModpackFlowInput) {
     setPhase("preparing");
     setDownloadInfo(null);
     try {
-      const result = await prepareModpackUpdateFromUrl({
-        instance,
-        project,
-        versions,
-        url,
-        tempPath: await api.path.join(paths.launcher, "temp"),
-        downloadLimit: settings.downloadLimit,
-        onStage: setStage,
-        onExtractPercent: setExtractPercent,
-      });
+      const tempPath = await api.path.join(paths.launcher, "temp");
+      const result = await withLauncherTemp(() =>
+        prepareModpackUpdateFromUrl({
+          instance,
+          project,
+          versions,
+          url,
+          tempPath,
+          downloadLimit: settings.downloadLimit,
+          onStage: setStage,
+          onExtractPercent: setExtractPercent,
+        }),
+      );
       let host = url;
       try {
         host = new URL(url).host;
@@ -289,21 +332,28 @@ export function useModpackUpdateFlow(input: ModpackFlowInput) {
   };
 
   const apply = async (resolved?: IBlockedMod[]) => {
-    if (!prepared || !input.account) return;
+    const account = input.account;
+    if (!prepared || !account || activity) return;
 
+    isOwnActivityRef.current = true;
     setPhase("applying");
     try {
-      const outcome = await applyModpackUpdate({
-        instance,
-        update: skipUnknownJars(
-          prepared,
-          skippedJarKeys(jarCheck.unknown, installUnknown),
+      const outcome = await runModpackActivity(versionPath, "applying", () =>
+        withLauncherTemp(() =>
+          applyModpackUpdate({
+            instance,
+            update: skipUnknownJars(
+              prepared,
+              skippedJarKeys(jarCheck.unknown, installUnknown),
+            ),
+            account,
+            settings,
+            server: input.server,
+            resolvedBlocked: resolved,
+          }),
         ),
-        account: input.account,
-        settings,
-        server: input.server,
-        resolvedBlocked: resolved,
-      });
+      );
+      if (!outcome) return;
 
       if (outcome.status === "blockedMods") {
         setBlockedMods(outcome.blocked);
@@ -345,21 +395,28 @@ export function useModpackUpdateFlow(input: ModpackFlowInput) {
       setPhase("idle");
       state.reload();
       input.onUpdated();
+    } finally {
+      discardIfLeft(prepared.pack.folderPath);
     }
   };
 
   const rollback = async () => {
-    if (!input.account) return;
+    const account = input.account;
+    if (!account || activity) return;
 
     const previous = state.rollback?.fromVersion ?? "";
+    isOwnActivityRef.current = true;
     setPhase("rollingBack");
     try {
-      const done = await rollbackModpackUpdate({
-        instance,
-        account: input.account,
-        settings,
-        server: input.server,
-      });
+      const done = await runModpackActivity(versionPath, "rollingBack", () =>
+        rollbackModpackUpdate({
+          instance,
+          account,
+          settings,
+          server: input.server,
+        }),
+      );
+      if (done === null) return;
       if (done) {
         countFeature("modpack.rollback");
         toast.success(t("modpack.rollback.done"), {

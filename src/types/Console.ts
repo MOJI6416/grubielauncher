@@ -9,6 +9,12 @@ export interface IConsole {
   publicAddress?: string
 }
 
+export interface IRunningGame {
+  versionName: string
+  instance: number
+  startedAt: number
+}
+
 export interface IConsoleMessage {
   type: 'info' | 'error' | 'success'
   message: string

@@ -42,7 +42,7 @@ async function undoMods(
   const before = conf.loader.mods;
   conf.loader.mods = applyModsDelta(before, undo.put, undo.drop);
 
-  const syncError = await syncMods(version);
+  const syncError = await syncMods(version, before);
   if (syncError) {
     conf.loader.mods = before;
     return { ok: false, error: syncError };

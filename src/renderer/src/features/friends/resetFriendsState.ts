@@ -15,7 +15,7 @@ import {
 import { forgetChatDrafts } from "./chatDrafts";
 import { resetFriendShareWatch } from "./friendShareWatch";
 import { clearOutgoing } from "./outgoingSends";
-import { incomingInviteAtom } from "./gameInvite";
+import { incomingInvitesAtom } from "./gameInvite";
 
 export function resetFriendsState(): void {
   const store = getDefaultStore();
@@ -29,7 +29,7 @@ export function resetFriendsState(): void {
   store.set(groupInvitesAtom, []);
   store.set(selectedFriendAtom, undefined);
   store.set(openGroupChatIdAtom, null);
-  store.set(incomingInviteAtom, null);
+  store.set(incomingInvitesAtom, []);
   store.set(pendingFriendChatAtom, null);
   store.set(pendingFriendRequestAtom, null);
 

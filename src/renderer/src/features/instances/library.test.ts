@@ -7,6 +7,7 @@ import {
   buildLibraryEntries,
   countFilters,
   filterLibrary,
+  firstScreenCount,
   listFilters,
   matchesQuery,
   mergeManualOrder,
@@ -457,5 +458,13 @@ describe("sectionLibraryEntries", () => {
     expect(sections).toHaveLength(1);
     expect(sections[0].header).toBeUndefined();
     expect(sections[0].items.map((item) => item.key)).toEqual(["/a", "/b"]);
+  });
+});
+
+describe("firstScreenCount", () => {
+  it("covers the window in every view", () => {
+    expect(firstScreenCount("list", 1280, 720)).toBe(13);
+    expect(firstScreenCount("compact", 1280, 720)).toBe(18);
+    expect(firstScreenCount("grid", 1280, 720)).toBe(30);
   });
 });

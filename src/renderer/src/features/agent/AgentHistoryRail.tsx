@@ -45,12 +45,12 @@ import {
   syncChats,
   togglePinned,
 } from "@renderer/agent/history";
-import { leaveRunningChat } from "@renderer/agent/loop";
 import {
   agentChatsAtom,
   agentChatsLoadedAtom,
   agentCurrentChatAtom,
   agentSyncFailedAtom,
+  discardChatRun,
 } from "@renderer/agent/store";
 import type { AgentChatSummary } from "@/types/Agent";
 import { filterChats, groupChats } from "./chatGroups";
@@ -144,7 +144,7 @@ export function AgentHistoryRail({
 
   const remove = async (chat: AgentChatSummary) => {
     try {
-      if (chat.id === currentId) await leaveRunningChat(false);
+      await discardChatRun(chat.id);
       await deleteChat(chat.id);
     } catch (error) {
       showFailureToast(t("agent.chatDeleteFailed"), error, {

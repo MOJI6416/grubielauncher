@@ -288,6 +288,24 @@ async function writeAccountsConfig(config: IAccountConf): Promise<void> {
   );
 }
 
+async function setAsideUnreadable(filePath: string): Promise<void> {
+  try {
+    await fs.readJSON(filePath, "utf-8");
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) return;
+    await fs.move(filePath, filePath.replace(/\.json$/, ".broken.json"), {
+      overwrite: true,
+    });
+  }
+}
+
+export function setAsideUnreadableAccounts(): Promise<void> {
+  return withAccountsLock(async () => {
+    await setAsideUnreadable(getAccountsPath());
+    await setAsideUnreadable(getAccountSecretsPath());
+  });
+}
+
 export function saveAccountsConfig(config: IAccountConf): Promise<void> {
   return withAccountsLock(() => writeAccountsConfig(config));
 }

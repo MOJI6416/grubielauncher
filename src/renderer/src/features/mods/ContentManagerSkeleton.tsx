@@ -62,7 +62,9 @@ function ContentRowSkeleton({
           ) : (
             <Skeleton className="mx-1 h-[1.15rem] w-8 rounded-full" />
           )}
-          <span className="size-8 shrink-0" />
+          <span
+            className={cn("shrink-0", variant === "catalog" ? "size-7" : "size-8")}
+          />
         </div>
       </div>
     </div>

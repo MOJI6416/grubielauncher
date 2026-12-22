@@ -663,23 +663,28 @@ export async function createZipArchive(
   extraEntries?: readonly ArchiveExtraEntry[],
   onProgress?: (processedBytes: number) => void,
   entryPrefix = "",
+  signal?: AbortSignal,
 ): Promise<void> {
+  signal?.throwIfAborted();
   await fs.ensureDir(path.dirname(outputPath));
   const output = fs.createWriteStream(outputPath);
   const archive = archiver("zip", { zlib: { level: compressionLevel } });
 
   return new Promise((resolve, reject) => {
     let settled = false;
+    const onAbort = () => safeReject(signal?.reason);
 
     const safeResolve = () => {
       if (settled) return;
       settled = true;
+      signal?.removeEventListener("abort", onAbort);
       resolve();
     };
 
     const safeReject = (err: unknown) => {
       if (settled) return;
       settled = true;
+      signal?.removeEventListener("abort", onAbort);
       archive.abort();
       if (output.closed) {
         reject(err);
@@ -689,6 +694,8 @@ export async function createZipArchive(
       output.destroy();
     };
 
+    signal?.addEventListener("abort", onAbort, { once: true });
+    if (signal?.aborted) onAbort();
     output.on("close", safeResolve);
     output.on("error", safeReject);
 
@@ -707,6 +714,7 @@ export async function createZipArchive(
     archive.pipe(output);
     (async () => {
       for (const file of files) {
+        if (settled) return;
         if (await fs.pathExists(file)) {
           const entryName = getArchiveEntryName(file, basePath);
           if (shouldSkipEntry?.(entryName)) continue;

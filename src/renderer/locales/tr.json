@@ -88,7 +88,8 @@
     "removeFailed": "Hesap kaldırılmadı",
     "switchFailed": "Hesap değiştirilemedi",
     "loadFailedTitle": "Hesap listesi okunamadı",
-    "loadFailedHint": "Hesaplarınız silinmedi. accounts.json erişilebilir olduğunda tekrar deneyin.",
+    "loadFailedHint": "Yeniden deneyin veya tekrar giriş yapın: eski liste accounts.broken.json dosyasında kalır.",
+    "startOver": "Yeniden giriş yap",
     "uuid": "UUID",
     "friendCode": "Arkadaş kodu",
     "capabilities": "Bu hesap neler sağlar",
@@ -830,7 +831,7 @@
     "disable": "Devre dışı bırak",
     "incompatible": "Bu sürüm için uygun dosya yok",
     "incompatibleOn": "{{provider}} üzerinde Minecraft {{version}} için dosya yok — oradan güncelleme gelmez",
-    "notDownloaded": "Henüz indirilmedi",
+    "notDownloaded": "Dosya yok",
     "translate": "Açıklamayı çevir",
     "selectedCount_one": "{{count}} seçili",
     "selectedCount_other": "{{count}} seçili",
@@ -1225,6 +1226,7 @@
     "linkNotFoundHint": "Modrinth veya CurseForge'da yok",
     "linkUnsupportedHint": "Modrinth veya CurseForge sayfa bağlantısı kullanın",
     "applyCancelledHint": "Kurulum değişmedi",
+    "applyDropped": "Önceki değişiklik kaydedilmedi — işlemi tekrarlayın",
     "applyBlockedSkippedHint": "Dosyası elle indirilmeli"
   },
   "nav": {
@@ -1691,6 +1693,8 @@
     "highPriority": "Yüksek oyun önceliği",
     "saved": "Kaydedildi",
     "saveFailed": "Ayarlar kaydedilemedi",
+    "readFailed": "Ayarlar okunamadı, varsayılanlar kullanılıyor",
+    "readFailedSaved": "Eski dosya {{file}} olarak kaydedildi",
     "language": "Arayüz dili",
     "mb": "MB",
     "devMode": "Hataları göster",
@@ -2633,6 +2637,9 @@
     },
     "repair": "Onar",
     "repairHint": "Oyun dosyaları eksik: yeniden indirilecek.",
+    "startsAfterDownload": "Dosyaları indirilince oyun başlar",
+    "worldBusy": "Bir dünya hâlâ işleniyor",
+    "worldBusyHint": "Bitmesini bekleyin ve oyunu yeniden başlatın",
     "integrityHint": "Eksik ve bozuk oyun ve mod dosyalarını yeniden indirir",
     "integrityBlocked": {
       "noAccount": "Dosyaları denetlemek için hesap seçin",
@@ -2751,6 +2758,9 @@
     "notSavedAsk": "Kaydetmeden çıkılsın mı?",
     "configNotSavedAsk": "Dosya kaydedilmeden çıkılsın mı?",
     "closeUnsavedQuestion": "Başlatıcı kaydetmeden kapatılsın mı?",
+    "closeGameQuestion": "Başlatıcı ve oyun kapatılsın mı?",
+    "closeGameHint": "Dünyanın henüz kaydetmediği her şey kaybolur.",
+    "closeGameAndQuit": "İkisini de kapat",
     "updateBeforeLaunchQuestion": "Kurulum başlatmadan önce güncellensin mi?",
     "updateCheckFailedQuestion": "Güncelleme yeniden denetlensin mi?",
     "playAsk": {
@@ -3514,7 +3524,9 @@
         "publicHint": "Ağ dünyası hesapları denetlemez: adresi öğrenen herkes herhangi bir kullanıcı adıyla girebilir.",
         "invite": "Davetliler",
         "inviteHint": "Yalnızca listedeki arkadaşlar katılır: liste bu dünya için saklanır.",
-        "publicShort": "Herkese açık"
+        "publicShort": "Herkese açık",
+        "strangersLeft": "Adresle katılan oyuncuların bağlantısı kesildi",
+        "strangersLeftHint": "Arkadaşlar launcher üzerinden yeniden katılabilir"
       },
       "address": {
         "copy": "Adresi kopyala",
@@ -3985,6 +3997,8 @@
     "exported": "Dünya dışa aktarıldı",
     "exportError": "Dünya dışa aktarılamadı",
     "import": "İçe aktar",
+    "dropHint": "Dünya .zip arşivini bırakın",
+    "dropUnsupported": "Dünyalar sekmesine yalnızca bir dünya .zip arşivi bırakılabilir",
     "imported": "Dünya içe aktarıldı",
     "importError": "Dünya içe aktarılamadı",
     "transferErrors": {
@@ -4257,6 +4271,8 @@
     "deleteError": "Yedek silinemedi",
     "empty": "Henüz yedek yok",
     "emptyHint": "Elle oluşturun veya ayarlardan otomatik yedeklemeyi açın.",
+    "loadError": "Yedek listesi okunamadı",
+    "loadErrorHint": "Yedeklerin kendisi hâlâ diskte.",
     "autoOn": "Otomatik yedekler açık, son {{keep}} tanesi saklanır",
     "autoOff": "Otomatik yedekler kapalı",
     "triggers": {
@@ -4294,7 +4310,11 @@
     "restoreQuestion": "Dünya bu yedekten geri yüklensin mi?",
     "deleteQuestion": "Bu yedek silinsin mi?",
     "preservedDeleteQuestion": "Saklanan dünya dosyaları silinsin mi?",
-    "failedHint": "Diskteki boş alanı kontrol edin"
+    "failedHint": "Diskteki boş alanı kontrol edin",
+    "lostTitle": "Silinen dünyalar",
+    "lostHint": "Dünya silindi ama yedekleri duruyor",
+    "lostCount_one": "{{count}} yedek",
+    "lostCount_other": "{{count}} yedek"
   },
   "achievements": {
     "title": "Başarımlar",
@@ -5484,6 +5504,7 @@
       "updates": "Güncellemeler",
       "nothingToCheck": "Denetlenecek bir şey yok",
       "allCurrent": "Her şey güncel",
+      "updatesUnchecked": "Denetlenemedi: {{count}}",
       "keepBackups": "Saklanan yedekler",
       "name": "Ad",
       "skin": "Skin",
@@ -5723,7 +5744,8 @@
     "runToCreate": "Oyunu başlat",
     "pickFile": "Bir dosya seçin",
     "saved": "Dosya kaydedildi",
-    "savedOverExternal": "Diskteki sürüm “Dosya kopyaları”nda saklandı",
+    "changedOnDisk": "Dosya siz düzenlerken değişti",
+    "changedOnDiskHint": "Değişiklikleri kontrol edip yeniden kaydedin",
     "saveFailed": "Dosya kaydedilemedi",
     "saveFailedHint": "Oyunu veya bu dosyayı kullanan programı kapatın",
     "backupFailedHint": "Kopya alınamadı, dosya değişmedi",
@@ -6692,6 +6714,7 @@
     "fileFilter": "Jar modları",
     "importFailed": "Dosya eklenemedi",
     "saveFailed": "Jar modları kaydedilemedi",
+    "removeFailed": "Dosya kaldırılamadı",
     "card": {
       "count": "Jar modları: {{total}} modun {{active}} tanesi etkin",
       "none": "Jar modu yok",
@@ -6704,7 +6727,8 @@
       "missing": "Dosya bulunamadı",
       "moveUp": "Yukarı taşı",
       "moveDown": "Aşağı taşı",
-      "remove": "Kaldır"
+      "remove": "Kaldır",
+      "removed": "Jar modu kaldırıldı"
     },
     "base": {
       "title": "Oyun tabanı",
@@ -6713,7 +6737,9 @@
       "replacing": "client.jar yerine geçer",
       "replacementOff": "Kapalı — vanilla client.jar kullanılıyor",
       "replace": "Bir dosyayla değiştir…",
-      "restore": "Vanilla’ya dön"
+      "restore": "Vanilla’ya dön",
+      "replaced": "Oyun temeli değiştirildi",
+      "restored": "Oyunun vanilla dosyası geri geldi"
     },
     "notes": {
       "title": "Nasıl çalışır",
@@ -7463,6 +7489,8 @@
     },
     "open": "Aç",
     "progressTitle": "Kurulumlar taşınıyor",
+    "reviewWaiting": "İçe aktarma sizi bekliyor",
+    "reviewOpen": "İncele",
     "finishedTitle": "Taşıma tamamlandı",
     "footer": {
       "running": "{{total}} kurulumdan {{count}} tanesi hazır; küçültebilirsiniz, taşıma sürer",

@@ -13,10 +13,9 @@ import {
   withArchive,
   type ArchiveExtraEntry,
 } from "../utilities/archiver";
-import { JAR_MOD_EXTENSIONS } from "@/shared/jarMods";
+import { JAR_MOD_EXTENSIONS, JAR_MODS_FOLDER } from "@/shared/jarMods";
 import { BTA_VANILLA_JAR, shipsOwnClientJar } from "@/shared/btaLoader";
 
-export const JAR_MODS_FOLDER = "jarmods";
 export const PATCHED_JAR_FOLDER = path.join("storage", "patched-jar");
 
 const SIGNATURE_ENTRY =

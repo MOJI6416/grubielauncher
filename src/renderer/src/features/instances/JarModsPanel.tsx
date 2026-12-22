@@ -15,7 +15,7 @@ import {
   type IconComponent,
 } from "@/components/icons";
 import type { IJarMod } from "@/types/IVersion";
-import { JAR_MOD_EXTENSIONS } from "@/shared/jarMods";
+import { JAR_MOD_EXTENSIONS, JAR_MODS_FOLDER } from "@/shared/jarMods";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
@@ -27,7 +27,13 @@ import {
 } from "@renderer/utilities/failures";
 import { SectionCard } from "./SectionCard";
 import { bumpInstanceDataRevision } from "./instanceRevision";
-import { moveJarMod, setJarModEnabled, withoutJarMod } from "./jarMods";
+import {
+  insertJarMod,
+  moveJarMod,
+  setJarModEnabled,
+  withoutJarMod,
+} from "./jarMods";
+import { removeWithUndo } from "@renderer/utilities/removeWithUndo";
 import { Empty, EmptyDescription, EmptyMedia } from "@/components/ui/empty";
 import { SubViewHeader } from "@renderer/features/settings/SettingsPrimitives";
 
@@ -146,9 +152,35 @@ export function JarModsPanel({
     return false;
   }
 
-  async function discardFile(file: string) {
-    await api.version.removeJarMod(instance.versionPath, file);
-    setFilesRevision((value) => value + 1);
+  const refreshFiles = () => setFilesRevision((value) => value + 1);
+
+  async function discardFile(
+    mod: IJarMod,
+    title: string,
+    restore: () => Promise<unknown>,
+  ) {
+    const target = api.path.join(
+      instance.versionPath,
+      JAR_MODS_FOLDER,
+      mod.file,
+    );
+    if (!(await api.fs.pathExists(target))) {
+      refreshFiles();
+      return;
+    }
+
+    await removeWithUndo({
+      target,
+      parkDir: instance.versionPath,
+      title,
+      subject: mod.name,
+      failTitle: t("jarMods.removeFailed"),
+      onRemoved: refreshFiles,
+      onRestored: () => {
+        refreshFiles();
+        void restore();
+      },
+    });
   }
 
   async function importFiles(multi: boolean) {
@@ -197,7 +229,9 @@ export function JarModsPanel({
 
       const previous = mainJar;
       if ((await persist(mods, imported[0])) && previous) {
-        await discardFile(previous.file);
+        await discardFile(previous, t("jarMods.base.replaced"), () =>
+          persist(conf.jarMods ?? [], previous),
+        );
       }
     });
 
@@ -205,14 +239,19 @@ export function JarModsPanel({
     run("base", async () => {
       const previous = mainJar;
       if (previous && (await persist(mods, undefined))) {
-        await discardFile(previous.file);
+        await discardFile(previous, t("jarMods.base.restored"), () =>
+          persist(conf.jarMods ?? [], previous),
+        );
       }
     });
 
   const removeMod = (mod: IJarMod) =>
     run("mods", async () => {
+      const index = mods.findIndex((item) => item.file === mod.file);
       if (await persist(withoutJarMod(mods, mod.file), mainJar)) {
-        await discardFile(mod.file);
+        await discardFile(mod, t("jarMods.list.removed"), () =>
+          persist(insertJarMod(conf.jarMods ?? [], mod, index), conf.mainJar),
+        );
       }
     });
 

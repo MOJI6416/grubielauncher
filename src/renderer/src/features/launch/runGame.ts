@@ -7,7 +7,7 @@ import { IConsole } from "@/types/Console";
 import { IServer } from "@/types/ServersList";
 import { diffModpackProjects } from "@/shared/modpackDiff";
 import { resolveInstanceSettings } from "@/shared/instanceSettings";
-import { isLaunchRefusal } from "@/shared/launchCommand";
+import { isLaunchRefusal, isWorldBusyRefusal } from "@/shared/launchCommand";
 import {
   accountIdentity,
   decodeAccountToken,
@@ -66,6 +66,8 @@ import { checkJarUrlName } from "./jarUrlName";
 import { launchMemoryShortfall } from "./launchMemory";
 import { toTotalMemoryMb } from "@renderer/features/settings/memory";
 import { prepareJavaForLaunch } from "@renderer/features/java/javaLaunch";
+import { modpackActivityAtom } from "@renderer/features/modpack/modpackActivity";
+import { downloadThenPlay } from "./downloadThenPlay";
 import type { RunGameParams } from "./types";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 
@@ -89,6 +91,14 @@ function markConsoleFailed(versionName: string, instance: number) {
   });
 }
 
+function dropConsole(versionName: string, instance: number) {
+  getDefaultStore().set(consolesAtom, (prev) => ({
+    consoles: prev.consoles.filter(
+      (c) => c.versionName !== versionName || c.instance !== instance,
+    ),
+  }));
+}
+
 export async function runGame(params: RunGameParams): Promise<void> {
   const store = getDefaultStore();
   const { skipUpdate, version, instance, quick } = params;
@@ -101,7 +111,12 @@ export async function runGame(params: RunGameParams): Promise<void> {
   const p0 = store.get(pathsAtom);
 
   const block = resolveLaunchBlock({
-    installActive: store.get(installActiveAtom),
+    installActive:
+      store.get(installActiveAtom) ||
+      Boolean(
+        launchVersion &&
+          store.get(modpackActivityAtom)[launchVersion.versionPath],
+      ),
     hasVersion: !!launchVersion,
     hasAccount: !!a0,
     hasSettings: !!s0,
@@ -114,8 +129,18 @@ export async function runGame(params: RunGameParams): Promise<void> {
       versionName: launchVersion?.version.name,
       block,
     });
+    if (block.kind === "download" && launchVersion && a0 && s0) {
+      await downloadThenPlay({
+        version: launchVersion,
+        account: a0,
+        settings: s0,
+        play: () => runGame({ ...params, version: launchVersion }),
+      });
+      return;
+    }
     if (block.kind === "busy") toast.warning(t(block.messageKey));
-    else showErrorToast(t(block.titleKey), { description: t(block.hintKey) });
+    else if (block.kind === "error")
+      showErrorToast(t(block.titleKey), { description: t(block.hintKey) });
     return;
   }
 
@@ -141,6 +166,13 @@ export async function runGame(params: RunGameParams): Promise<void> {
   const setSelectedAccount = (next: typeof account) => {
     if (!params.account) store.set(accountAtom, next);
   };
+
+  const resumeParams = (): RunGameParams => ({
+    ...params,
+    version: launchVersion,
+    instance: _instance,
+    ...(params.account ? { account } : {}),
+  });
 
   if (launchInFlight) {
     uiJournal.info("launch", "ignored: another launch is in progress", {
@@ -257,7 +289,7 @@ export async function runGame(params: RunGameParams): Promise<void> {
           ms: since(),
         });
         store.set(launchCheckFailedAtom, {
-          params: { ...params, version: launchVersion, instance: _instance },
+          params: resumeParams(),
           failure,
         });
         store.set(isRunningAtom, false);
@@ -303,11 +335,7 @@ export async function runGame(params: RunGameParams): Promise<void> {
               (server) => server.ip || "",
             ),
           );
-          store.set(pendingLaunchAtom, {
-            version: launchVersion,
-            instance: _instance,
-            quick,
-          });
+          store.set(pendingLaunchAtom, resumeParams());
           store.set(selectedVersionAtom, launchVersion);
           store.set(launchUpdateOpenAtom, true);
           store.set(isRunningAtom, false);
@@ -348,7 +376,7 @@ export async function runGame(params: RunGameParams): Promise<void> {
     }
 
     const generationReady = await checkOrnitheGeneration(launchVersion, () =>
-      void runGame({ ...params, version: launchVersion, skipUpdate: true }),
+      void runGame({ ...resumeParams(), skipUpdate: true }),
     );
     if (!generationReady) {
       store.set(isRunningAtom, false);
@@ -375,12 +403,7 @@ export async function runGame(params: RunGameParams): Promise<void> {
           ms: since(),
         });
         store.set(launchMemoryWarningAtom, {
-          params: {
-            ...params,
-            version: launchVersion,
-            instance: _instance,
-            skipUpdate: true,
-          },
+          params: { ...resumeParams(), skipUpdate: true },
           shortfall,
         });
         store.set(isRunningAtom, false);
@@ -433,6 +456,17 @@ export async function runGame(params: RunGameParams): Promise<void> {
       _instance,
       quick,
     );
+    if (isWorldBusyRefusal(started)) {
+      uiJournal.info("launch", "launch refused while a world is being changed", {
+        ms: since(),
+      });
+      toast.warning(t("versions.worldBusy"), {
+        description: t("versions.worldBusyHint"),
+      });
+      dropConsole(launchVersion.version.name, _instance);
+      store.set(isRunningAtom, false);
+      return;
+    }
     if (isLaunchRefusal(started)) {
       uiJournal.warn("launch", "pre-launch command refused the launch", {
         exitCode: started.exitCode,

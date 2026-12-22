@@ -32,12 +32,14 @@ export function Confirmation({
   content,
   buttons,
   reversible,
+  closable = false,
   children,
 }: {
   onClose: () => void;
   title: string;
   children?: ReactNode;
   reversible?: boolean;
+  closable?: boolean;
   content: {
     text: string;
     color?: Tone;
@@ -91,7 +93,7 @@ export function Confirmation({
       <DialogContent
         role="alertdialog"
         framed={framed}
-        showCloseButton={false}
+        showCloseButton={closable}
         {...(content.length === 0 ? { "aria-describedby": undefined } : {})}
         onPointerDownOutside={(event) => event.preventDefault()}
         onInteractOutside={(event) => event.preventDefault()}
@@ -106,7 +108,9 @@ export function Confirmation({
         }}
       >
         <DialogHeader className="min-w-0 [overflow-wrap:anywhere]">
-          <DialogTitle className="pr-0">{title}</DialogTitle>
+          <DialogTitle className={closable ? undefined : "pr-0"}>
+            {title}
+          </DialogTitle>
 
           {content.map((item, index) =>
             index === 0 ? (

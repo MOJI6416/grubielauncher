@@ -304,7 +304,9 @@ export function FriendsEventsHost() {
       if (!groupId) return;
       if (data.message?.sender === store.get(authDataAtom)?.sub) return;
       if (data.message?.sender === "system") return;
-      if (openGroupChatIdRef.current === groupId) return;
+      if (openGroupChatIdRef.current === groupId && document.hasFocus()) {
+        return;
+      }
 
       setGroupUnreads((prev) => {
         const next = { ...prev, [groupId]: (prev[groupId] || 0) + 1 };
@@ -326,7 +328,7 @@ export function FriendsEventsHost() {
       });
     };
 
-    const onGroupVoicePinged = (data: {
+    const onGroupVoicePinged = async (data: {
       sender?: IVoiceCallPeer;
       group?: { _id: string; name: string };
     }) => {
@@ -376,7 +378,7 @@ export function FriendsEventsHost() {
         },
       });
       playSound("notify");
-      void showOverlayToast({
+      const shown = await showOverlayToast({
         id: `voicePing:${group._id}`,
         kind: "invite",
         title: sender.nickname,
@@ -384,6 +386,15 @@ export function FriendsEventsHost() {
         face: { _id: sender._id, nickname: sender.nickname },
         accept: () => void joinVoice(),
       });
+      if (shown) return;
+
+      await api.other.notify(
+        {
+          title: tRef.current("groups.voicePingTitle"),
+          body: description,
+        },
+        { type: "group_chat", groupId: group._id },
+      );
     };
 
     const onGroupInviteResult = (result: { ok: boolean; code?: string }) => {

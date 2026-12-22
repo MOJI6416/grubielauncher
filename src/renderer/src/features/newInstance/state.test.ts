@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { IVersion } from "@/types/IVersion";
-import { ProjectType, Provider } from "@/types/ModManager";
+import {
+  ILocalProject,
+  ProjectType,
+  Provider,
+} from "@/types/ModManager";
 import {
   EMPTY_ARGUMENTS,
   NewInstanceState,
@@ -378,5 +382,17 @@ describe("newInstanceReducer", () => {
     expect(
       newInstanceReducer(initial, { type: "selectSource", source: "code" }),
     ).toBe(initial);
+  });
+
+  it("forgets the mods of a set when the loader changes", () => {
+    const withMods = newInstanceReducer(createInitialState("custom"), {
+      type: "setMods",
+      mods: [{ id: "sodium" } as ILocalProject],
+    });
+
+    expect(
+      newInstanceReducer(withMods, { type: "selectLoader", loader: "fabric" })
+        .mods,
+    ).toEqual([]);
   });
 });

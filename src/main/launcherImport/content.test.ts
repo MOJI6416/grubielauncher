@@ -126,6 +126,23 @@ describe("collectCopyItems", () => {
   });
 });
 
+describe("linked folders", () => {
+  it("brings worlds from a linked folder and does not loop", async () => {
+    const { instance } = await prismFabric();
+    const shared = await tempDir("shared-worlds");
+    cleanup.push(shared);
+    await fs.outputFile(path.join(shared, "Linked", "level.dat"), "world");
+    await fs.symlink(shared, path.join(shared, "Linked", "again"), "junction");
+    await fs.symlink(instance.gameDir, path.join(shared, "back"), "junction");
+    await fs.remove(path.join(instance.gameDir, "saves"));
+    await fs.symlink(shared, path.join(instance.gameDir, "saves"), "junction");
+
+    const items = await collectCopyItems(instance, new Set<ImportPart>(["worlds"]));
+
+    expect(targets(items)).toEqual(["saves/Linked/level.dat"]);
+  });
+});
+
 describe("copyItems", () => {
   it("copies files, keeps their dates and never touches the source", async () => {
     const { instance } = await prismFabric();

@@ -4,32 +4,39 @@ import { useTranslation } from "react-i18next";
 import { CopyPlus, Play } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Version } from "@renderer/classes/Version";
+import { isInnerControl } from "@renderer/utilities/openLayer";
 import type { AccountType } from "@/types/Account";
 import { AccountHead } from "@renderer/features/accounts/AccountHead";
 import { Hint } from "@renderer/components/Hint";
 import { getLoaderInfo } from "@renderer/components/Loaders";
-import { formatRelative } from "@renderer/utilities/date";
 import { installingVersionAtom } from "@renderer/features/install/installUi";
 import { launchingVersionAtom } from "@renderer/features/launch/launchProgress";
-import { countMods } from "./contentCounts";
 import { InstanceCover } from "./InstanceCover";
 import { InstanceStatusChip } from "./InstanceStatusChip";
 import { InstanceUpdateBadge } from "./InstanceUpdateBadge";
 import { InstanceStatusKind } from "./instanceStatus";
 import { formatDuration } from "@renderer/utilities/duration";
 
-export interface InstanceCardProps {
-  instance: Version;
+export interface InstanceCardFacts {
   itemKey: string;
+  name: string;
+  image?: string;
+  folder: string;
+  loader: string;
+  gameVersion: string;
+  modsCount: number;
+  isDownloaded?: boolean;
   active: boolean;
-  statuses: InstanceStatusKind[];
+  status?: InstanceStatusKind;
   tags: string[];
   playtime?: number;
-  lastLaunchedAt: Date | null;
+  lastLaunched: string | null;
   ownerNickname?: string;
   ownerImage?: string;
   canPlay: boolean;
+}
+
+export interface InstanceCardProps extends InstanceCardFacts {
   menu: ReactNode;
   onSelect: () => void;
   onOpen: () => void;
@@ -93,32 +100,23 @@ function WaitSweep({ name }: { name: string }) {
 }
 
 function Meta({
-  instance,
+  loader: loaderName,
+  gameVersion,
+  modsCount,
   tags,
-  className,
-}: {
-  instance: Version;
-  tags: string[];
-  className?: string;
-}) {
+}: Pick<InstanceCardFacts, "loader" | "gameVersion" | "modsCount" | "tags">) {
   const { t } = useTranslation();
-  const modsCount = countMods(instance.version.loader.mods);
   const tagList = tags.map((tag) => `#${tag}`).join(" ");
-  const loader = getLoaderInfo(instance.version.loader.name);
+  const loader = getLoaderInfo(loaderName);
 
   return (
-    <span
-      className={cn(
-        "flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground",
-        className,
-      )}
-    >
+    <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
       <span
         aria-hidden
         className={`size-1.5 shrink-0 rounded-full ${loader.dot}`}
       />
       <span className="shrink-0">
-        {loader.name} {instance.version.version.id}
+        {loader.name} {gameVersion}
       </span>
       {modsCount > 0 && (
         <span className="shrink-0">
@@ -140,7 +138,7 @@ export function InstanceRow({
   ...props
 }: InstanceCardProps & { compact?: boolean }) {
   const { t } = useTranslation();
-  const isRunning = props.statuses.includes("running");
+  const isRunning = props.status === "running";
   const playLabel = isRunning
     ? t("versions.playAnotherInstance")
     : t("nav.play");
@@ -150,10 +148,11 @@ export function InstanceRow({
       role="option"
       tabIndex={0}
       aria-selected={props.active}
-      aria-label={props.instance.version.name}
+      aria-label={props.name}
       onClick={props.onSelect}
       onDoubleClick={props.onOpen}
       onKeyDown={(event) => {
+        if (isInnerControl(event)) return;
         if (event.key === "Enter") {
           event.preventDefault();
           props.onOpen();
@@ -179,9 +178,9 @@ export function InstanceRow({
       <div className="relative shrink-0">
         <InstanceCover
           morph={`library:${props.itemKey}`}
-          image={props.instance.version.image}
-          folder={props.instance.versionPath}
-          loader={props.instance.version.loader.name}
+          image={props.image}
+          folder={props.folder}
+          loader={props.loader}
           className={compact ? "size-6 rounded-md" : "size-9 rounded-lg"}
         />
         {props.ownerNickname && (
@@ -199,46 +198,40 @@ export function InstanceRow({
           compact ? "items-center gap-3" : "flex-col gap-0.5",
         )}
       >
-        <Hint
-          content={props.instance.version.name}
-          variant="text"
-          truncatedOnly
-        >
+        <Hint content={props.name} variant="text" truncatedOnly>
           <span
             className={cn(
               "truncate text-sm text-foreground",
               compact ? "font-medium" : "font-semibold",
             )}
           >
-            {props.instance.version.name}
+            {props.name}
           </span>
         </Hint>
-        <Meta instance={props.instance} tags={props.tags} />
+        <Meta
+          loader={props.loader}
+          gameVersion={props.gameVersion}
+          modsCount={props.modsCount}
+          tags={props.tags}
+        />
       </div>
 
-      {props.statuses
-        .slice(0, 1)
-        .map((kind) =>
-          kind === "update" ? (
-            <InstanceUpdateBadge
-              key={kind}
-              itemKey={props.itemKey}
-              isDownloaded={props.instance.version.downloadedVersion}
-              onOpen={props.onOpen}
-            />
-          ) : (
-            <InstanceStatusChip key={kind} kind={kind} />
-          ),
-        )}
+      {props.status === "update" ? (
+        <InstanceUpdateBadge
+          itemKey={props.itemKey}
+          isDownloaded={props.isDownloaded}
+          onOpen={props.onOpen}
+        />
+      ) : (
+        props.status && <InstanceStatusChip kind={props.status} />
+      )}
 
       <span className="hidden w-16 shrink-0 text-right text-body whitespace-nowrap text-muted-foreground tabular-nums xl:block">
         {formatDuration(props.playtime, { empty: "" })}
       </span>
 
       <span className="w-24 shrink-0 text-right text-xs whitespace-nowrap text-faint tabular-nums">
-        {props.lastLaunchedAt
-          ? formatRelative(props.lastLaunchedAt)
-          : t("versions.never")}
+        {props.lastLaunched ?? t("versions.never")}
       </span>
 
       <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
@@ -247,7 +240,7 @@ export function InstanceRow({
             variant="ghost"
             size="icon-sm"
             disabled={!props.canPlay}
-            aria-label={`${playLabel} — ${props.instance.version.name}`}
+            aria-label={`${playLabel} — ${props.name}`}
             onClick={(event) => {
               event.stopPropagation();
               props.onPlay();
@@ -259,14 +252,14 @@ export function InstanceRow({
         {props.menu}
       </div>
 
-      <WaitSweep name={props.instance.version.name} />
+      <WaitSweep name={props.name} />
     </div>
   );
 }
 
 export function InstanceTile(props: InstanceCardProps) {
   const { t } = useTranslation();
-  const isRunning = props.statuses.includes("running");
+  const isRunning = props.status === "running";
   const playLabel = isRunning
     ? t("versions.playAnotherInstance")
     : t("nav.play");
@@ -276,10 +269,11 @@ export function InstanceTile(props: InstanceCardProps) {
       role="option"
       tabIndex={0}
       aria-selected={props.active}
-      aria-label={props.instance.version.name}
+      aria-label={props.name}
       onClick={props.onSelect}
       onDoubleClick={props.onOpen}
       onKeyDown={(event) => {
+        if (isInnerControl(event)) return;
         if (event.key === "Enter") {
           event.preventDefault();
           props.onOpen();
@@ -309,9 +303,9 @@ export function InstanceTile(props: InstanceCardProps) {
       <div className="relative h-23 shrink-0 overflow-hidden bg-surface-3">
         <InstanceCover
           morph={`library:${props.itemKey}`}
-          image={props.instance.version.image}
-          folder={props.instance.versionPath}
-          loader={props.instance.version.loader.name}
+          image={props.image}
+          folder={props.folder}
+          loader={props.loader}
           className="absolute top-1/2 left-1/2 size-14 -translate-x-1/2 -translate-y-1/2 rounded-xl"
         />
 
@@ -321,7 +315,7 @@ export function InstanceTile(props: InstanceCardProps) {
               variant="ghost"
               size="icon"
               disabled={!props.canPlay}
-              aria-label={`${playLabel} — ${props.instance.version.name}`}
+              aria-label={`${playLabel} — ${props.name}`}
               onClick={(event) => {
                 event.stopPropagation();
                 props.onPlay();
@@ -334,24 +328,20 @@ export function InstanceTile(props: InstanceCardProps) {
         </div>
 
         <div className="absolute bottom-1.5 left-1.5 flex gap-1">
-          {props.statuses
-            .slice(0, 1)
-            .map((kind) =>
-              kind === "update" ? (
-                <InstanceUpdateBadge
-                  key={kind}
-                  itemKey={props.itemKey}
-                  isDownloaded={props.instance.version.downloadedVersion}
-                  onOpen={props.onOpen}
-                />
-              ) : (
-                <InstanceStatusChip
-                  key={kind}
-                  kind={kind}
-                  className="pointer-events-none"
-                />
-              ),
-            )}
+          {props.status === "update" ? (
+            <InstanceUpdateBadge
+              itemKey={props.itemKey}
+              isDownloaded={props.isDownloaded}
+              onOpen={props.onOpen}
+            />
+          ) : (
+            props.status && (
+              <InstanceStatusChip
+                kind={props.status}
+                className="pointer-events-none"
+              />
+            )
+          )}
         </div>
 
         {props.ownerNickname && (
@@ -364,19 +354,20 @@ export function InstanceTile(props: InstanceCardProps) {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-2.5">
-        <Hint
-          content={props.instance.version.name}
-          variant="text"
-          truncatedOnly
-        >
+        <Hint content={props.name} variant="text" truncatedOnly>
           <span className="truncate text-body font-medium text-foreground">
-            {props.instance.version.name}
+            {props.name}
           </span>
         </Hint>
-        <Meta instance={props.instance} tags={props.tags} />
+        <Meta
+          loader={props.loader}
+          gameVersion={props.gameVersion}
+          modsCount={props.modsCount}
+          tags={props.tags}
+        />
       </div>
 
-      <WaitSweep name={props.instance.version.name} />
+      <WaitSweep name={props.name} />
     </article>
   );
 }

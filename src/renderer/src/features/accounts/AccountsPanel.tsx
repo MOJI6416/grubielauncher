@@ -49,6 +49,8 @@ import {
   runningAccountIdentities,
   sortAccounts,
 } from "./list";
+import { showErrorToast } from "@renderer/utilities/errorToast";
+import { showFailureToast } from "@renderer/utilities/failures";
 import { isNicknameGameSafe } from "./nickname";
 import {
   isProviderAvailable,
@@ -57,7 +59,7 @@ import {
 } from "./providers";
 import { readAccountSession } from "./session";
 import { addAccountRequestAtom } from "./addAccountRequest";
-import { loadAccounts } from "./loadAccounts";
+import { loadAccounts, startAccountsOver } from "./loadAccounts";
 import { useAccountsController } from "./useAccountsController";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
 import { MOD_KEY } from "@renderer/utilities/platform";
@@ -207,6 +209,21 @@ export function AccountsPanel() {
 
   const header = <PageHeader title={t("accounts.accounts")} />;
 
+  const reload = async (load: () => Promise<boolean>) => {
+    setReloading(true);
+    try {
+      if (!(await load())) {
+        showErrorToast(t("accounts.loadFailedTitle"), {
+          id: "accounts-unreadable",
+        });
+      }
+    } catch (error) {
+      showFailureToast(t("accounts.loadFailedTitle"), error);
+    } finally {
+      setReloading(false);
+    }
+  };
+
   if (accountsUnreadable && accounts.length === 0) {
     return (
       <div className="flex h-full min-h-0 flex-col gap-3">
@@ -219,22 +236,22 @@ export function AccountsPanel() {
             <EmptyTitle>{t("accounts.loadFailedTitle")}</EmptyTitle>
             <EmptyDescription>{t("accounts.loadFailedHint")}</EmptyDescription>
           </EmptyHeader>
-          <EmptyContent>
+          <EmptyContent className="flex-row justify-center">
             <Button
               variant="outline"
               size="sm"
               disabled={reloading}
-              onClick={async () => {
-                setReloading(true);
-                try {
-                  await loadAccounts();
-                } finally {
-                  setReloading(false);
-                }
-              }}
+              onClick={() => void reload(loadAccounts)}
             >
               <RefreshCw className={reloading ? "animate-spin" : undefined} />
               {t("common.retry")}
+            </Button>
+            <Button
+              size="sm"
+              disabled={reloading}
+              onClick={() => void reload(startAccountsOver)}
+            >
+              {t("accounts.startOver")}
             </Button>
           </EmptyContent>
         </Empty>

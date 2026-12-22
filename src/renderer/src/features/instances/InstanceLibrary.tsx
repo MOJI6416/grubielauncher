@@ -1,6 +1,6 @@
 import {
-  DragEvent,
   Fragment,
+  useDeferredValue,
   useEffect,
   useMemo,
   useRef,
@@ -42,10 +42,6 @@ import {
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuSeparator,
-  ContextMenuShortcut,
-  ContextMenuSub,
-  ContextMenuSubContent,
-  ContextMenuSubTrigger,
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
 import {
@@ -57,7 +53,6 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
-  DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -103,13 +98,9 @@ import type { InstancesView } from "@/types/Settings";
 import type { InstanceTab } from "@renderer/navigation/routes";
 import type { RunGameParams } from "@renderer/features/launch/types";
 import { GroupDialog } from "./GroupDialog";
-import { InstanceRow, InstanceTile } from "./InstanceCard";
+import { LibraryItem, type LibraryItemActions } from "./LibraryItem";
 import { OrphanFolders, useOrphanFolders } from "./OrphanFolders";
 import { RejectedInstances } from "./RejectedInstances";
-import { duplicateInstance } from "./duplicateInstance";
-import { openPortDialog } from "@renderer/features/port/portStore";
-import { buildInstanceActions } from "./instanceActions";
-import { requestInstanceDelete } from "./deleteStore";
 import {
   instanceGroupsAtom,
   instanceOrderAtom,
@@ -118,7 +109,7 @@ import {
   ungroupedCollapsedAtom,
   updateInstancesFile,
 } from "./instancesStore";
-import { instanceLastLaunch } from "./contentCounts";
+import { countMods, instanceLastLaunch } from "./contentCounts";
 import {
   instanceLastLaunchAtom,
   instancePlaytimeAtom,
@@ -138,6 +129,7 @@ import {
   reorderKeys,
 } from "./selectors";
 import { instanceUpdatesAtom } from "./updateCheck";
+import { withModpackUpdates } from "./instanceStatus";
 import { modpackUpdatesAtom } from "@renderer/features/modpack/modpackCatalog";
 import { useModpackUpdateCheck } from "@renderer/features/modpack/useModpackSource";
 import { useInstanceUpdateCheck } from "./useInstanceUpdateCheck";
@@ -151,6 +143,7 @@ import {
   buildLibraryEntries,
   sectionLibraryEntries,
   countFilters,
+  firstScreenCount,
   listFilters,
   mergeManualOrder,
   moveFocus,
@@ -164,6 +157,9 @@ import { showUndoToast } from "@renderer/utilities/undoToast";
 import { openAddAccount } from "@renderer/features/accounts/addAccountRequest";
 import { PopularModpacks } from "./PopularModpacks";
 import { countFeature } from "@renderer/features/usage/usage";
+import { formatRelative } from "@renderer/utilities/date";
+import { useLatestRef } from "@renderer/utilities/useLatestRef";
+import { useProgressiveCount } from "@renderer/utilities/useProgressiveCount";
 import { SearchField } from "@renderer/components/SearchField";
 
 const api = window.api;
@@ -173,6 +169,8 @@ const VIEW_LABELS: Record<InstancesView, string> = {
   compact: "versions.viewCompact",
   grid: "versions.viewGrid",
 };
+
+const NO_TAGS: string[] = [];
 
 const VIEW_MODES: InstancesView[] = ["list", "compact", "grid"];
 
@@ -210,7 +208,11 @@ export function InstanceLibrary({
   const isInternetOnline = useAtomValue(internetAtom);
   const modpackUpdates = useAtomValue(modpackUpdatesAtom);
   const settings = useAtomValue(settingsAtom);
-  const updates = useAtomValue(instanceUpdatesAtom);
+  const instanceUpdates = useAtomValue(instanceUpdatesAtom);
+  const updates = useMemo(
+    () => withModpackUpdates(instanceUpdates, modpackUpdates),
+    [instanceUpdates, modpackUpdates],
+  );
   const tags = useAtomValue(instanceTagsAtom);
   const groups = useAtomValue(instanceGroupsAtom);
   const organizeUnreadable = useAtomValue(instancesFileUnreadableAtom);
@@ -264,10 +266,12 @@ export function InstanceLibrary({
       .map(instanceKey);
   }, [sessions, versions]);
 
+  const search = useDeferredValue(query);
+
   const visible = useMemo(
     () =>
       selectLibrary(versions, {
-        query,
+        query: search,
         filters,
         tags,
         updates,
@@ -279,7 +283,7 @@ export function InstanceLibrary({
       }),
     [
       versions,
-      query,
+      search,
       filters,
       tags,
       updates,
@@ -291,7 +295,7 @@ export function InstanceLibrary({
     ],
   );
 
-  const isFiltering = query.trim().length > 0 || countFilters(filters) > 0;
+  const isFiltering = search.trim().length > 0 || countFilters(filters) > 0;
 
   const entries = useMemo(
     () =>
@@ -302,6 +306,11 @@ export function InstanceLibrary({
         expandGroups: isFiltering,
       }),
     [visible, groups, isUngroupedCollapsed, isFiltering, t],
+  );
+
+  const shownCount = useProgressiveCount(
+    entries.length,
+    firstScreenCount(view, window.innerWidth, window.innerHeight),
   );
 
   const loaders = useMemo(() => availableLoaders(versions), [versions]);
@@ -473,9 +482,13 @@ export function InstanceLibrary({
     updateInstancesFile((file) => assignToGroup(file, key, groupId));
   };
 
-  const dragProps = (itemKey: string) => ({
-    draggable: true,
-    onDragStart: (event: DragEvent<HTMLElement>) => {
+  const itemActions = useLatestRef<LibraryItemActions>({
+    select,
+    open,
+    play,
+    manageTags: onManageTags,
+    createGroup: onCreateGroup,
+    startDrag: (itemKey, event) => {
       dragKeyRef.current = itemKey;
       setIsDragging(true);
       event.dataTransfer.effectAllowed = "move";
@@ -483,13 +496,13 @@ export function InstanceLibrary({
         event.dataTransfer.setData("text/plain", itemKey);
       } catch {}
     },
-    onDragEnd: () => setIsDragging(false),
-    onDragOver: (event: DragEvent<HTMLElement>) => {
+    endDrag: () => setIsDragging(false),
+    allowDrop: (event) => {
       if (sort !== "manual") return;
       event.preventDefault();
       event.dataTransfer.dropEffect = "move";
     },
-    onDrop: (event: DragEvent<HTMLElement>) => {
+    drop: (itemKey, event) => {
       if (sort !== "manual") return;
       event.preventDefault();
       const from = dragKeyRef.current;
@@ -515,26 +528,6 @@ export function InstanceLibrary({
 
     nodes[Number(next)].focus();
     return true;
-  };
-
-  const renderMenu = (instance: Version, itemKey: string) => {
-    const isRunningInstance = runningKeys.includes(itemKey);
-
-    return buildInstanceActions({
-      instance,
-      t,
-      canPlay: !!account && !isLaunching,
-      isRunningInstance,
-      onPlay: () => play(instance),
-      onPlayAnother: () => play(instance),
-      onManageTags: () => onManageTags(itemKey, instance.version.name),
-      onDuplicate: () => void duplicateInstance(instance),
-      onPort: () => openPortDialog(instance),
-      onDelete: () => requestInstanceDelete(instance),
-      account,
-      isBusy: isLaunching || isInstallActive,
-      deleteShortcut: "Del",
-    });
   };
 
   const importFromFile = async () => {
@@ -582,35 +575,6 @@ export function InstanceLibrary({
       onSelect: onCreateGroup,
     },
   ];
-
-  const groupItems = (itemKey: string) => (
-    <>
-      <ContextMenuItem
-        onSelect={() =>
-          updateInstancesFile((file) => assignToGroup(file, itemKey, null))
-        }
-      >
-        {t("versions.groups.none")}
-      </ContextMenuItem>
-      {groups.map((group) => (
-        <ContextMenuItem
-          key={group.id}
-          onSelect={() =>
-            updateInstancesFile((file) =>
-              assignToGroup(file, itemKey, group.id),
-            )
-          }
-        >
-          {group.name}
-        </ContextMenuItem>
-      ))}
-      <ContextMenuSeparator />
-      <ContextMenuItem onSelect={onCreateGroup}>
-        <FolderPlus />
-        <span>{t("versions.groups.create")}</span>
-      </ContextMenuItem>
-    </>
-  );
 
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -1037,247 +1001,131 @@ export function InstanceLibrary({
             }}
             className="flex flex-col gap-3 pr-2.5"
           >
-            {sectionLibraryEntries(entries).map((section) => {
-              const renderEntry = (entry: (typeof entries)[number]) => {
-                if (entry.kind === "header") {
-                  const header = (
-                    <div
-                      key={entry.key}
-                      onDragOver={(event) => {
-                        event.preventDefault();
-                        event.dataTransfer.dropEffect = "move";
-                      }}
-                      onDrop={(event) => {
-                        event.preventDefault();
-                        dropIntoGroup(entry.id);
-                      }}
-                      className={cn(
-                        "sticky top-0 z-10 flex h-7 shrink-0 items-center gap-2 bg-background px-1",
-                        isDragging && "rounded-lg bg-row-hover",
-                      )}
-                    >
-                      {isFiltering ? (
-                        <span className="flex min-w-0 flex-1 items-center gap-1.5 pl-5">
-                          <Hint
-                            content={entry.name}
-                            variant="text"
-                            truncatedOnly
-                          >
-                            <span className="truncate text-xs font-medium text-muted-foreground">
-                              {entry.name}
-                            </span>
-                          </Hint>
-                          <span className="shrink-0 text-xs text-faint tabular-nums">
-                            {entry.count}
-                          </span>
-                        </span>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateInstancesFile((file) =>
-                              entry.id
-                                ? toggleGroup(file, entry.id as string)
-                                : toggleUngrouped(file),
-                            )
-                          }
-                          className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
-                        >
-                          <ChevronRight
-                            className={cn(
-                              "size-3.5 shrink-0 text-faint transition-transform",
-                              !entry.collapsed && "rotate-90",
-                            )}
-                          />
-                          <Hint
-                            content={entry.name}
-                            variant="text"
-                            truncatedOnly
-                          >
-                            <span className="truncate text-xs font-medium text-muted-foreground">
-                              {entry.name}
-                            </span>
-                          </Hint>
-                          <span className="shrink-0 text-xs text-faint tabular-nums">
-                            {entry.count}
-                          </span>
-                        </button>
-                      )}
-
-                      {entry.id && (
-                        <DropdownMenu>
-                          <Hint content={t("common.more")}>
-                            <DropdownMenuTrigger asChild>
-                              <Button
-                                size="icon-sm"
-                                variant="ghost"
-                                className="shrink-0 text-faint"
-                                aria-label={`${t("common.more")} — ${entry.name}`}
-                              >
-                                <Ellipsis className="size-3.5" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                          </Hint>
-                          <DropdownMenuContent align="end" className="min-w-52">
-                            {groupActions(entry.id, entry.name).map(
-                              (action) => (
-                                <Fragment key={action.id}>
-                                  {action.destructive && (
-                                    <DropdownMenuSeparator />
-                                  )}
-                                  <DropdownMenuItem
-                                    variant={
-                                      action.destructive
-                                        ? "destructive"
-                                        : "default"
-                                    }
-                                    disabled={action.disabled}
-                                    onSelect={action.onSelect}
-                                  >
-                                    <action.icon />
-                                    <span>{action.label}</span>
-                                  </DropdownMenuItem>
-                                </Fragment>
-                              ),
-                            )}
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      )}
-                    </div>
-                  );
-
-                  if (!entry.id) return header;
-
-                  return (
-                    <ContextMenu key={entry.key}>
-                      <ContextMenuTrigger asChild>{header}</ContextMenuTrigger>
-                      <ContextMenuContent className="min-w-52">
-                        {groupActions(entry.id, entry.name).map((action) => (
-                          <Fragment key={action.id}>
-                            {action.destructive && <ContextMenuSeparator />}
-                            <ContextMenuItem
-                              variant={
-                                action.destructive ? "destructive" : "default"
-                              }
-                              disabled={action.disabled}
-                              onSelect={action.onSelect}
-                            >
-                              <action.icon />
-                              <span>{action.label}</span>
-                            </ContextMenuItem>
-                          </Fragment>
-                        ))}
-                      </ContextMenuContent>
-                    </ContextMenu>
-                  );
-                }
-
-                const instance = entry.instance;
-                const itemKey = entry.key;
-                const ownerMark = resolveOwnerMark(instance, account, accounts);
-
-                const actions = renderMenu(instance, itemKey);
-                const deleteAction = actions
-                  .flat()
-                  .find((action) => action.id === "delete");
-
-                const menu = (
-                  <DropdownMenu>
-                    <Hint content={t("common.more")}>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon-sm"
-                          aria-label={`${t("common.more")} — ${instance.version.name}`}
-                          onClick={(event) => event.stopPropagation()}
-                        >
-                          <Ellipsis />
-                        </Button>
-                      </DropdownMenuTrigger>
-                    </Hint>
-                    <DropdownMenuContent
-                      align="end"
-                      className="min-w-56"
-                      onClick={(event) => event.stopPropagation()}
-                    >
-                      {actions.slice(1).map((group, index) => (
-                        <div key={group[0]?.id ?? index}>
-                          {index > 0 && <DropdownMenuSeparator />}
-                          {group.map((action) => (
-                            <DropdownMenuItem
-                              key={action.id}
-                              variant={
-                                action.destructive ? "destructive" : "default"
-                              }
-                              disabled={action.disabled}
-                              onSelect={action.onSelect}
-                            >
-                              <action.icon />
-                              <span>{action.label}</span>
-                              {action.shortcut && (
-                                <DropdownMenuShortcut>
-                                  {action.shortcut}
-                                </DropdownMenuShortcut>
-                              )}
-                            </DropdownMenuItem>
-                          ))}
-                        </div>
-                      ))}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                );
-
-                const cardProps = {
-                  instance,
-                  itemKey,
-                  active: !!selected && instanceKey(selected) === itemKey,
-                  statuses: resolveInstanceStatuses({
-                    running: runningKeys.includes(itemKey),
-                    installed: instance.hasManifest,
-                    update:
-                      updates[itemKey] ??
-                      (modpackUpdates[itemKey] ? "behind" : undefined),
-                  }),
-                  tags: tags[itemKey] ?? [],
-                  playtime: playtime[itemKey],
-                  lastLaunchedAt: instanceLastLaunch(
-                    instance.version.lastLaunch,
-                    stats[itemKey],
-                  ),
-                  ownerNickname: ownerMark?.nickname,
-                  ownerImage: ownerMark?.image,
-                  canPlay: !!account && !isLaunching,
-                  menu,
-                  onSelect: () => select(instance),
-                  onOpen: () => open(instance),
-                  onPlay: () => play(instance),
-                  onDelete:
-                    deleteAction && !deleteAction.disabled
-                      ? deleteAction.onSelect
-                      : undefined,
-                  dragProps: dragProps(itemKey),
-                };
-
-                return (
-                  <RemovalItem key={itemKey} itemKey={itemKey}>
-                    <ContextMenu>
-                      <ContextMenuTrigger className="contents">
-                        {view === "grid" ? (
-                          <InstanceTile {...cardProps} />
-                        ) : (
-                          <InstanceRow
-                            {...cardProps}
-                            compact={view === "compact"}
-                          />
+            {sectionLibraryEntries(entries.slice(0, shownCount)).map(
+              (section) => {
+                const renderEntry = (entry: (typeof entries)[number]) => {
+                  if (entry.kind === "header") {
+                    const header = (
+                      <div
+                        key={entry.key}
+                        onDragOver={(event) => {
+                          event.preventDefault();
+                          event.dataTransfer.dropEffect = "move";
+                        }}
+                        onDrop={(event) => {
+                          event.preventDefault();
+                          dropIntoGroup(entry.id);
+                        }}
+                        className={cn(
+                          "sticky top-0 z-10 flex h-7 shrink-0 items-center gap-2 bg-background px-1",
+                          isDragging && "rounded-lg bg-row-hover",
                         )}
-                      </ContextMenuTrigger>
-                      <ContextMenuContent className="min-w-56">
-                        {actions.map((group, index) => (
-                          <div key={group[0]?.id ?? index}>
-                            {index > 0 && <ContextMenuSeparator />}
-                            {group.map((action) => (
+                      >
+                        {isFiltering ? (
+                          <span className="flex min-w-0 flex-1 items-center gap-1.5 pl-5">
+                            <Hint
+                              content={entry.name}
+                              variant="text"
+                              truncatedOnly
+                            >
+                              <span className="truncate text-xs font-medium text-muted-foreground">
+                                {entry.name}
+                              </span>
+                            </Hint>
+                            <span className="shrink-0 text-xs text-faint tabular-nums">
+                              {entry.count}
+                            </span>
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateInstancesFile((file) =>
+                                entry.id
+                                  ? toggleGroup(file, entry.id as string)
+                                  : toggleUngrouped(file),
+                              )
+                            }
+                            className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
+                          >
+                            <ChevronRight
+                              className={cn(
+                                "size-3.5 shrink-0 text-faint transition-transform",
+                                !entry.collapsed && "rotate-90",
+                              )}
+                            />
+                            <Hint
+                              content={entry.name}
+                              variant="text"
+                              truncatedOnly
+                            >
+                              <span className="truncate text-xs font-medium text-muted-foreground">
+                                {entry.name}
+                              </span>
+                            </Hint>
+                            <span className="shrink-0 text-xs text-faint tabular-nums">
+                              {entry.count}
+                            </span>
+                          </button>
+                        )}
+
+                        {entry.id && (
+                          <DropdownMenu>
+                            <Hint content={t("common.more")}>
+                              <DropdownMenuTrigger asChild>
+                                <Button
+                                  size="icon-sm"
+                                  variant="ghost"
+                                  className="shrink-0 text-faint"
+                                  aria-label={`${t("common.more")} — ${entry.name}`}
+                                >
+                                  <Ellipsis className="size-3.5" />
+                                </Button>
+                              </DropdownMenuTrigger>
+                            </Hint>
+                            <DropdownMenuContent
+                              align="end"
+                              className="min-w-52"
+                            >
+                              {groupActions(entry.id, entry.name).map(
+                                (action) => (
+                                  <Fragment key={action.id}>
+                                    {action.destructive && (
+                                      <DropdownMenuSeparator />
+                                    )}
+                                    <DropdownMenuItem
+                                      variant={
+                                        action.destructive
+                                          ? "destructive"
+                                          : "default"
+                                      }
+                                      disabled={action.disabled}
+                                      onSelect={action.onSelect}
+                                    >
+                                      <action.icon />
+                                      <span>{action.label}</span>
+                                    </DropdownMenuItem>
+                                  </Fragment>
+                                ),
+                              )}
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        )}
+                      </div>
+                    );
+
+                    if (!entry.id) return header;
+
+                    return (
+                      <ContextMenu key={entry.key}>
+                        <ContextMenuTrigger asChild>
+                          {header}
+                        </ContextMenuTrigger>
+                        <ContextMenuContent className="min-w-52">
+                          {groupActions(entry.id, entry.name).map((action) => (
+                            <Fragment key={action.id}>
+                              {action.destructive && <ContextMenuSeparator />}
                               <ContextMenuItem
-                                key={action.id}
                                 variant={
                                   action.destructive ? "destructive" : "default"
                                 }
@@ -1286,63 +1134,98 @@ export function InstanceLibrary({
                               >
                                 <action.icon />
                                 <span>{action.label}</span>
-                                {action.shortcut && (
-                                  <ContextMenuShortcut>
-                                    {action.shortcut}
-                                  </ContextMenuShortcut>
-                                )}
                               </ContextMenuItem>
-                            ))}
-                            {index === 2 && (
-                              <ContextMenuSub>
-                                <ContextMenuSubTrigger>
-                                  <FolderPlus />
-                                  <span>{t("versions.groups.addTo")}</span>
-                                </ContextMenuSubTrigger>
-                                <ContextMenuSubContent>
-                                  {groupItems(itemKey)}
-                                </ContextMenuSubContent>
-                              </ContextMenuSub>
-                            )}
-                          </div>
-                        ))}
-                      </ContextMenuContent>
-                    </ContextMenu>
-                  </RemovalItem>
-                );
-              };
+                            </Fragment>
+                          ))}
+                        </ContextMenuContent>
+                      </ContextMenu>
+                    );
+                  }
 
-              return (
-                <div
-                  key={section.key}
-                  role={section.header ? "group" : undefined}
-                  aria-label={section.header?.name}
-                  className={cn(
-                    "flex flex-col",
-                    view === "grid"
-                      ? "gap-3"
-                      : view === "compact"
-                        ? "gap-1"
-                        : "gap-1.5",
-                  )}
-                >
-                  {section.header && renderEntry(section.header)}
-                  {view === "grid" ? (
-                    section.items.length > 0 && (
-                      <div className="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-3">
-                        <RemovalList sourceKeys={instanceKeys}>
-                          {section.items.map(renderEntry)}
-                        </RemovalList>
-                      </div>
-                    )
-                  ) : (
-                    <RemovalList sourceKeys={instanceKeys}>
-                      {section.items.map(renderEntry)}
-                    </RemovalList>
-                  )}
-                </div>
-              );
-            })}
+                  const instance = entry.instance;
+                  const itemKey = entry.key;
+                  const conf = instance.version;
+                  const ownerMark = resolveOwnerMark(
+                    instance,
+                    account,
+                    accounts,
+                  );
+                  const lastLaunched = instanceLastLaunch(
+                    conf.lastLaunch,
+                    stats[itemKey],
+                  );
+                  const [status] = resolveInstanceStatuses({
+                    running: runningKeys.includes(itemKey),
+                    installed: instance.hasManifest,
+                    update: updates[itemKey],
+                  });
+
+                  return (
+                    <RemovalItem key={itemKey} itemKey={itemKey}>
+                      <LibraryItem
+                        instance={instance}
+                        itemKey={itemKey}
+                        name={conf.name}
+                        image={conf.image}
+                        folder={instance.versionPath}
+                        loader={conf.loader.name}
+                        gameVersion={conf.version.id}
+                        modsCount={countMods(conf.loader.mods)}
+                        isDownloaded={conf.downloadedVersion}
+                        active={!!selected && instanceKey(selected) === itemKey}
+                        status={status}
+                        tags={tags[itemKey] ?? NO_TAGS}
+                        playtime={playtime[itemKey]}
+                        lastLaunched={
+                          lastLaunched ? formatRelative(lastLaunched) : null
+                        }
+                        ownerNickname={ownerMark?.nickname}
+                        ownerImage={ownerMark?.image}
+                        canPlay={!!account && !isLaunching}
+                        canDelete={
+                          status !== "running" &&
+                          !isLaunching &&
+                          !isInstallActive
+                        }
+                        view={view}
+                        actions={itemActions}
+                      />
+                    </RemovalItem>
+                  );
+                };
+
+                return (
+                  <div
+                    key={section.key}
+                    role={section.header ? "group" : undefined}
+                    aria-label={section.header?.name}
+                    className={cn(
+                      "flex flex-col",
+                      view === "grid"
+                        ? "gap-3"
+                        : view === "compact"
+                          ? "gap-1"
+                          : "gap-1.5",
+                    )}
+                  >
+                    {section.header && renderEntry(section.header)}
+                    {view === "grid" ? (
+                      section.items.length > 0 && (
+                        <div className="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-3">
+                          <RemovalList sourceKeys={instanceKeys}>
+                            {section.items.map(renderEntry)}
+                          </RemovalList>
+                        </div>
+                      )
+                    ) : (
+                      <RemovalList sourceKeys={instanceKeys}>
+                        {section.items.map(renderEntry)}
+                      </RemovalList>
+                    )}
+                  </div>
+                );
+              },
+            )}
           </div>
         </ScrollArea>
       )}

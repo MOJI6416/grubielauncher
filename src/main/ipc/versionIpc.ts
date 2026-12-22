@@ -18,6 +18,7 @@ import { ArchiveExtractProgress } from "@/types/Archive";
 import { uploadJarMods, uploadMods } from "../utilities/share";
 import { check, handleSafe } from "../utilities/ipc";
 import { assertReadablePath, assertWritablePath } from "../utilities/safePath";
+import { claimWorldsForLaunch } from "../utilities/worldWork";
 import {
   DownloadPauseState,
   Downloader,
@@ -64,7 +65,6 @@ import {
   importJarMods,
   jarModDownloads,
   listJarModFiles,
-  removeJarModFile,
   removeUnusedJarModFiles,
 } from "../game/jarMods";
 import { checkOrnitheMods, ensureOrnitheMapping } from "../game/ornitheMods";
@@ -126,7 +126,6 @@ const isLoaderVersionId = check.pattern(LOADER_VERSION_ID_PATTERN, 128);
 const isModdedLoaderName = check.oneOf(
   ...LOADERS.filter((loader) => loader !== "vanilla"),
 );
-const isJarModFile = check.pattern(/^[A-Za-z0-9._+-]+$/, 128);
 const isVersionId = check.pattern(/^[A-Za-z0-9._+-]+$/, 64);
 const isFilePaths = check.arrayOf(isPath, 64);
 
@@ -365,17 +364,6 @@ export function registerVersionIpc() {
     },
   );
 
-  handleSafe(
-    "version:removeJarMod",
-    false,
-    [isPath, isJarModFile],
-    async (_, versionPath: string, file: string) => {
-      assertWritablePath(versionPath, "version:removeJarMod");
-      await removeJarModFile(versionPath, file);
-      return true;
-    },
-  );
-
   handleSafe<string[]>(
     "version:jarModFiles",
     [],
@@ -526,24 +514,31 @@ export function registerVersionIpc() {
     ) => {
       const vm = new Version(versionConf);
       await vm.init();
-      await prepareModTranslationsForLaunch(vm.versionPath, {
-        launcherLang: settings.lang,
-        token: account?.accessToken,
-      }).catch(() => undefined);
-      const shared = {
-        versionPath: vm.versionPath,
-        mcVersion: versionConf.version.id,
-        loader: versionConf.loader.name,
-        shareCode: versionConf.shareCode || undefined,
-      };
-      await syncBeforeLaunch(shared).catch((error) =>
-        journal.warn("shared-settings", "sync before launch failed", {
-          error: String(error),
-        }),
-      );
-      const outcome = await vm.run(account, settings, authData, instance, quick);
-      if (outcome === true) captureWhenClosed(versionConf.name, instance, shared);
-      return outcome;
+      const releaseWorlds = await claimWorldsForLaunch(vm.versionPath);
+      if (!releaseWorlds) return { refused: "worldBusy" as const };
+
+      try {
+        await prepareModTranslationsForLaunch(vm.versionPath, {
+          launcherLang: settings.lang,
+          token: account?.accessToken,
+        }).catch(() => undefined);
+        const shared = {
+          versionPath: vm.versionPath,
+          mcVersion: versionConf.version.id,
+          loader: versionConf.loader.name,
+          shareCode: versionConf.shareCode || undefined,
+        };
+        await syncBeforeLaunch(shared).catch((error) =>
+          journal.warn("shared-settings", "sync before launch failed", {
+            error: String(error),
+          }),
+        );
+        const outcome = await vm.run(account, settings, authData, instance, quick);
+        if (outcome === true) captureWhenClosed(versionConf.name, instance, shared);
+        return outcome;
+      } finally {
+        releaseWorlds();
+      }
     },
   );
 

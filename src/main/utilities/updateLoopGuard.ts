@@ -7,10 +7,12 @@ export interface UpdateAttempt {
   from: string;
   exe: string;
   at: number;
+  count?: number;
 }
 
 const ATTEMPT_FILE = "update-attempt.json";
 export const UPDATE_LOOP_WINDOW_MS = 15 * 60 * 1000;
+const LOOP_ATTEMPTS = 2;
 
 function versionParts(version: string): number[] {
   return String(version)
@@ -45,7 +47,7 @@ function isAttempt(value: unknown): value is UpdateAttempt {
   );
 }
 
-export function isUpdateLoop(
+export function isUnfinishedUpdate(
   attempt: UpdateAttempt | null,
   current: { version: string; exe: string },
   now: number,
@@ -55,6 +57,31 @@ export function isUpdateLoop(
   if (now - attempt.at > UPDATE_LOOP_WINDOW_MS) return false;
   if (attempt.from !== current.version) return false;
   return isVersionBelow(current.version, attempt.target);
+}
+
+export function isUpdateLoop(
+  attempt: UpdateAttempt | null,
+  current: { version: string; exe: string },
+  now: number,
+): boolean {
+  return (
+    isUnfinishedUpdate(attempt, current, now) &&
+    (attempt?.count ?? 1) >= LOOP_ATTEMPTS
+  );
+}
+
+export function nextUpdateAttempt(
+  previous: UpdateAttempt | null,
+  attempt: Omit<UpdateAttempt, "count">,
+): UpdateAttempt {
+  const isRepeat =
+    previous?.target === attempt.target &&
+    isUnfinishedUpdate(
+      previous,
+      { version: attempt.from, exe: attempt.exe },
+      attempt.at,
+    );
+  return { ...attempt, count: isRepeat ? (previous.count ?? 1) + 1 : 1 };
 }
 
 function attemptPath(dir: string): string {

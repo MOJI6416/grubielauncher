@@ -7,6 +7,7 @@ import type { ILocalAccount } from "@/types/Account";
 import type { IModpack } from "@/types/Backend";
 import type { IMessage } from "@/types/IMessage";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
+import { createReadMarker } from "./readMarker";
 import { useChatImageUpload } from "./useChatImageUpload";
 import {
   applyReactions,
@@ -235,6 +236,10 @@ export function useDirectChat({
   useEffect(() => {
     if (!socket || !friendId) return;
 
+    const readMarker = createReadMarker(() =>
+      socket.emit("markMessagesRead", { friendId }),
+    );
+
     const requestHistory = () => {
       olderRequestRef.current = false;
       historyRequestRef.current = true;
@@ -278,7 +283,7 @@ export function useDirectChat({
       historyRequestRef.current = false;
       setPeerReadSeq((current) => mergeReadSeq(current, data.peerReadSeq));
       setIsLoadingHistory(false);
-      socket.emit("markMessagesRead", { friendId });
+      readMarker.mark();
     };
 
     const handleMessagesRead = (data: {
@@ -310,9 +315,7 @@ export function useDirectChat({
 
       setEntries((prev) => resolveEcho(prev, message, own));
 
-      if (isFromPeer) {
-        socket.emit("markMessagesRead", { friendId: message.sender });
-      }
+      if (isFromPeer) readMarker.mark();
     };
 
     const handleDeleteMessage = (data: { messageId: string }) => {
@@ -407,11 +410,13 @@ export function useDirectChat({
     socket.on("messageReaction", handleReaction);
     socket.on("friendOperationError", handleOperationError);
     socket.on("connect", requestHistory);
+    window.addEventListener("focus", readMarker.flush);
 
     if (socket.connected) requestHistory();
     else setIsLoadingHistory(true);
 
     return () => {
+      window.removeEventListener("focus", readMarker.flush);
       socket.off("getMessages", handleGetMessages);
       socket.off("messagesRead", handleMessagesRead);
       socket.off("sendMessage", handleSendMessage);

@@ -80,6 +80,13 @@ export function ModSetPicker({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected?.id, selected?.updatedAt, minecraftVersion, loader]);
 
+  useEffect(
+    () => () => {
+      requestRef.current += 1;
+    },
+    [],
+  );
+
   const hasSets = !!sets && sets.length > 0;
 
   const status = !hasSets ? (

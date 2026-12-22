@@ -95,6 +95,8 @@ import { ConfigTextEditor, ConfigTextEditorHandle } from "./ConfigTextEditor";
 import { ConfigFormView } from "./ConfigFormView";
 import { ConfigDiffView } from "./ConfigDiffView";
 import { MOD_KEY } from "@renderer/utilities/platform";
+import { useLatestRef } from "@renderer/utilities/useLatestRef";
+import { useInstanceDataRevision } from "@renderer/features/instances/instanceRevision";
 import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
@@ -258,6 +260,48 @@ export function ConfigsPanel({
       cancelled = true;
     };
   }, [versionPath]);
+
+  const dataRevision = useInstanceDataRevision();
+  const draftsRef = useLatestRef(drafts);
+  const pathRef = useLatestRef(versionPath);
+  const readFromDisk = useLatestRef(async () => {
+    if (!entries || isSaving) return;
+
+    const found = await collectInstanceConfigs(
+      api.fs.readdirWithTypes,
+      api.fs.pathExists,
+      api.path.join,
+      versionPath,
+    );
+    const fresh = new Map<string, string>();
+    for (const entry of found) {
+      const known = originals[entry.relative];
+      if (known === undefined || drafts[entry.relative] !== undefined) continue;
+
+      const read = await readConfigText(entryPath(entry)).catch(ignoreFailure);
+      if (read?.state !== "ok" || read.text.length > MAX_CONFIG_BYTES) continue;
+      if (read.text !== known) fresh.set(entry.relative, read.text);
+    }
+
+    if (pathRef.current !== versionPath) return;
+    setEntries(found);
+
+    const updates = [...fresh].filter(
+      ([key]) => draftsRef.current[key] === undefined,
+    );
+    if (updates.length === 0) return;
+    setOriginals((prev) => ({ ...prev, ...Object.fromEntries(updates) }));
+  });
+
+  useEffect(() => {
+    void readFromDisk.current();
+  }, [dataRevision, readFromDisk]);
+
+  useEffect(() => {
+    const onFocus = () => void readFromDisk.current();
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
+  }, [readFromDisk]);
 
   const diskKeys = new Set((entries ?? []).map((entry) => entry.relative));
   const missingEntries: ConfigEntry[] = Object.keys(backups.files)
@@ -464,6 +508,21 @@ export function ConfigsPanel({
 
       const previous = read.state === "ok" ? read.text : null;
 
+      if (
+        previous !== null &&
+        originals[key] !== undefined &&
+        previous !== originals[key] &&
+        previous !== text
+      ) {
+        setOriginals((prev) => ({ ...prev, [key]: previous }));
+        setView({ kind: "changes" });
+        toast.warning(t("configs.changedOnDisk"), {
+          id: "config-changed-on-disk",
+          description: t("configs.changedOnDiskHint"),
+        });
+        return;
+      }
+
       if (previous !== null && previous !== text) {
         const next = await captureSnapshot(
           storage,
@@ -496,11 +555,6 @@ export function ConfigsPanel({
         return;
       }
 
-      const wasChangedOnDisk =
-        previous !== null &&
-        originals[key] !== undefined &&
-        previous !== originals[key];
-
       setOriginals((prev) => ({ ...prev, [key]: text }));
       setDrafts((prev) => withoutKey(prev, key));
       setEntries((prev) =>
@@ -509,13 +563,6 @@ export function ConfigsPanel({
           : prev,
       );
       setView(null);
-
-      if (wasChangedOnDisk) {
-        toast.warning(t("configs.saved"), {
-          description: t("configs.savedOverExternal"),
-        });
-        return;
-      }
 
       setSavedAt(Date.now());
     } catch (error) {

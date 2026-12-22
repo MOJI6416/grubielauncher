@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAtomValue } from "jotai";
 import { IWorld } from "@/types/World";
+import { ILostWorld } from "@/types/WorldBackup";
 import { ILocalProject, ProjectType } from "@/types/ModManager";
 import { Version } from "@renderer/classes/Version";
 import { accountAtom } from "@renderer/stores/atoms";
@@ -17,6 +18,7 @@ interface WorldsSnapshot {
   worlds: IWorld[];
   sizes: Record<string, number>;
   backups: Record<string, number>;
+  lost: ILostWorld[];
 }
 
 const knownWorlds = new Map<string, WorldsSnapshot>();
@@ -44,6 +46,7 @@ export function useWorldsData(version: Version | undefined) {
   const [backups, setBackups] = useState<Record<string, number>>(
     known?.backups ?? {},
   );
+  const [lost, setLost] = useState<ILostWorld[]>(known?.lost ?? []);
 
   const mounted = useRef(true);
   useEffect(() => {
@@ -57,15 +60,17 @@ export function useWorldsData(version: Version | undefined) {
   const loadCounters = useCallback(async () => {
     if (!version) return;
 
-    const [nextSizes, nextBackups] = await Promise.all([
+    const [nextSizes, nextBackups, nextLost] = await Promise.all([
       api.worlds.folderSizes(version.versionPath).catch(ignoreFailure),
       api.worlds.countBackups(version.versionPath).catch(ignoreFailure),
+      api.worlds.listLost(version.versionPath).catch(ignoreFailure),
     ]);
 
     if (!mounted.current) return;
 
     setSizes(nextSizes ?? {});
     setBackups(nextBackups ?? {});
+    setLost(nextLost ?? []);
   }, [version]);
 
   const load = useCallback(async (quiet = false) => {
@@ -121,8 +126,8 @@ export function useWorldsData(version: Version | undefined) {
 
   useEffect(() => {
     if (!version || status !== "ready") return;
-    knownWorlds.set(version.versionPath, { worlds, sizes, backups });
-  }, [version, status, worlds, sizes, backups]);
+    knownWorlds.set(version.versionPath, { worlds, sizes, backups, lost });
+  }, [version, status, worlds, sizes, backups, lost]);
 
   const seenRevision = useRef(revision);
 
@@ -160,6 +165,7 @@ export function useWorldsData(version: Version | undefined) {
     status,
     sizes,
     backups,
+    lost,
     reload: load,
     reloadCounters: loadCounters,
     refreshWorld,

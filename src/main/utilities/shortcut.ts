@@ -9,6 +9,7 @@ import { isSafeRemoteFetchUrl } from "./safeUrl";
 import { isReadablePath } from "./safePath";
 import { isInsidePath } from "./dataRoot";
 import { assertSafeVersionName } from "@/shared/versionName";
+import { linuxExecutable } from "./launchAtLogin";
 import { signLaunchServer } from "./launchSignature";
 import {
   buildLaunchDeepLink,
@@ -297,7 +298,7 @@ export async function createInstanceShortcut(
       "Type=Application",
       `Name=${toDesktopEntryValue(displayName)}`,
       "Comment=GrubieLauncher",
-      `Exec="${process.execPath}" "${deepLink}"`,
+      `Exec="${linuxExecutable() ?? process.execPath}" "${deepLink}"`,
       "Terminal=false",
     ];
     if (iconPath) lines.push(`Icon=${iconPath}`);

@@ -1,15 +1,11 @@
 import { waitForUser } from "../pending";
-import {
-  nextId,
-  patchTimelineItem,
-  pushTimeline,
-  readChat,
-  updateChat,
-} from "../store";
+import { nextId } from "../store";
 import { AgentTool, PlanStep, PlanStepStatus } from "../types";
 
 const MAX_OPTIONS = 6;
 const MAX_PLAN_STEPS = 12;
+
+const NO_RUN = { ok: false, error: "There is no conversation to show it in" };
 
 const PLAN_STATUSES: PlanStepStatus[] = ["pending", "active", "done"];
 
@@ -56,13 +52,14 @@ export const askUser: AgentTool = {
     required: ["question"],
   },
   summarize: () => ({ key: "agent.tools.askUser" }),
-  run: async (input) => {
+  run: async (input, run) => {
+    if (!run) return NO_RUN;
     const question = String(input?.question ?? "").trim();
     if (question === "") return { ok: false, error: "question is required" };
 
     const id = nextId("question");
 
-    pushTimeline({
+    run.pushTimeline({
       kind: "question",
       id,
       question,
@@ -71,10 +68,10 @@ export const askUser: AgentTool = {
       answer: null,
     });
 
-    const answer = await waitForUser(id);
+    const answer = await waitForUser(id, run.chatId);
 
     if (answer === null) {
-      patchTimelineItem(id, (item) =>
+      run.patchTimelineItem(id, (item) =>
         item.kind === "question" ? { ...item, answer: "" } : item,
       );
       return {
@@ -83,7 +80,7 @@ export const askUser: AgentTool = {
       };
     }
 
-    patchTimelineItem(id, (item) =>
+    run.patchTimelineItem(id, (item) =>
       item.kind === "question" ? { ...item, answer } : item,
     );
 
@@ -114,20 +111,21 @@ export const updatePlan: AgentTool = {
     required: ["steps"],
   },
   summarize: () => ({ key: "agent.tools.updatePlan" }),
-  run: async (input) => {
+  run: async (input, run) => {
+    if (!run) return NO_RUN;
     const steps = normalizeSteps(input?.steps);
     if (steps.length === 0) return { ok: false, error: "steps is required" };
 
-    const existingId = readChat().planItemId;
+    const existingId = run.read().planItemId;
 
     if (existingId) {
-      patchTimelineItem(existingId, (item) =>
+      run.patchTimelineItem(existingId, (item) =>
         item.kind === "plan" ? { ...item, steps } : item,
       );
     } else {
       const id = nextId("plan");
-      pushTimeline({ kind: "plan", id, steps });
-      updateChat((state) => ({ ...state, planItemId: id }));
+      run.pushTimeline({ kind: "plan", id, steps });
+      run.update((state) => ({ ...state, planItemId: id }));
     }
 
     return { ok: true, data: { steps: steps.length } };

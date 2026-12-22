@@ -46,6 +46,11 @@ import {
 } from "@renderer/utilities/mod";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { showUndoToast } from "@renderer/utilities/undoToast";
+import {
+  hasOpenLayerOver,
+  isInnerControl,
+} from "@renderer/utilities/openLayer";
+import { isRowFocused } from "./rowFocus";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 import { parseProjectLink } from "./projectLinks";
 import {
@@ -76,6 +81,8 @@ import {
   entryKey,
   canToggleType,
   fromCatalogProject,
+  installedEntry,
+  installedKey,
   isSameLocalProject,
   withInstalled,
 } from "./entries";
@@ -152,6 +159,7 @@ import {
   forgetModFiles,
   listModFiles,
 } from "./modFiles";
+import { requiredWithoutFile } from "./requiredFiles";
 import { TrashEntry, listTrash, trashFolder, trashPaths } from "./trash";
 import { useDetailPanelWidth } from "./detailWidth";
 import { installQueue } from "@renderer/features/install/installQueue";
@@ -276,6 +284,7 @@ function toModVersion(mod: ILocalProject): ModVersion[] {
 export function ContentManager({
   mods,
   commitMods,
+  awaitedKeys = null,
   onClose,
   version,
   loader,
@@ -290,6 +299,7 @@ export function ContentManager({
 }: {
   mods: ILocalProject[];
   commitMods: CommitMods;
+  awaitedKeys?: ReadonlySet<string> | null;
   onClose: (modpack?: IModpack) => void;
   version: IVersion | undefined;
   loader: Loader | undefined;
@@ -732,6 +742,10 @@ export function ContentManager({
   const installingVersion = useAtomValue(installingVersionAtom);
   const isInstalling =
     Boolean(instanceConf) && installingVersion === instanceConf?.version.name;
+  const isBeingInstalled = useCallback(
+    (key: string) => (awaitedKeys ? awaitedKeys.has(key) : isInstalling),
+    [awaitedKeys, isInstalling],
+  );
   const [instanceChannel, setInstanceChannel] = useState<UpdateChannel | null>(
     () => instanceConf?.version.updateChannel ?? null,
   );
@@ -1328,7 +1342,11 @@ export function ContentManager({
 
   const installProject = useCallback(
     async (entry: ContentEntry, explicit?: ModVersion) => {
-      if (!version || isLocked(entry.projectType)) return;
+      if (!version) return;
+      if (isLocked(entry.projectType)) {
+        warnLocked(entry.projectType);
+        return;
+      }
 
       setBusyKey(entry.key);
       setIsBusy(true);
@@ -1375,18 +1393,18 @@ export function ContentManager({
         let next = [...mods];
 
         if (explicit) {
-          const installedKey = entry.installed
-            ? entryKey(entry.installed.provider, entry.installed.id)
-            : entry.key;
+          const currentKey = installedKey(entry);
           const installLoader = installOverride ?? entry.installed?.loader;
           const local = toLocalProject(source, explicit, {
             disabled:
               fileStates.disabled.has(entry.key) ||
-              fileStates.disabled.has(installedKey) ||
+              fileStates.disabled.has(currentKey) ||
               entry.markedDisabled,
             loader: installLoader,
           });
           if (entry.installed?.pinned) local.pinned = true;
+          if (!entry.installed || entry.installed.standalone)
+            local.standalone = true;
           const ownIndex = next.findIndex(
             (item) => entryKey(item.provider, item.id) === entry.key,
           );
@@ -1394,7 +1412,7 @@ export function ContentManager({
             ownIndex !== -1
               ? ownIndex
               : next.findIndex(
-                  (item) => entryKey(item.provider, item.id) === installedKey,
+                  (item) => entryKey(item.provider, item.id) === currentKey,
                 );
           const index =
             installedIndex !== -1
@@ -1442,8 +1460,9 @@ export function ContentManager({
                   loader: installOverride,
                   dependencies: !skipsDependencies(loader, installOverride),
                   channel: effectiveChannel,
+                  standalone: true,
                 }
-              : { channel: effectiveChannel },
+              : { channel: effectiveChannel, standalone: true },
           );
           if (plan.skippedDependencies) skippedDepsRef.current = true;
           missingDependencies.push(...plan.missingDependencies);
@@ -1468,7 +1487,11 @@ export function ContentManager({
 
         const isUpdate = Boolean(explicit && entry.installed);
         countFeature(isUpdate ? "mods.installVersion" : "mods.install");
-        const dependencies = added.slice(1);
+        const refetch =
+          instancePath && !skippedDepsRef.current
+            ? await requiredWithoutFile(instancePath, next, added)
+            : [];
+        const dependencies = [...added.slice(1), ...refetch];
         const notes = [
           dependencies.length > 0
             ? t("modManager.done.withDependencies", {
@@ -1506,8 +1529,9 @@ export function ContentManager({
           failTitle: t(
             isUpdate ? "modManager.failed.update" : "modManager.failed.install",
           ),
+          refetch,
           downloadReasons: Object.fromEntries(
-            added.map((item, index) => [
+            [...added, ...refetch].map((item, index) => [
               item.id,
               index > 0 ? "dependency" : isUpdate ? "update" : "standalone",
             ]),
@@ -1537,6 +1561,7 @@ export function ContentManager({
       fetchers,
       fileStates.disabled,
       forgetRemoved,
+      instancePath,
       isLocked,
       makeFetchers,
       mods,
@@ -1545,7 +1570,32 @@ export function ContentManager({
       resolveInstallLoader,
       t,
       version,
+      warnLocked,
     ],
+  );
+
+  const fetchMissing = useCallback(
+    (targets: ContentEntry[]) => {
+      if (!canEdit || targets.some((entry) => isLocked(entry.projectType)))
+        return;
+      const keys = new Set(targets.map(installedKey));
+      const items = mods.filter((item) =>
+        keys.has(entryKey(item.provider, item.id)),
+      );
+      if (items.length === 0) return;
+
+      countFeature("mods.install");
+      void commitMods(mods, {
+        ...doneTitle("installed", items),
+        failTitle: t("modManager.failed.install"),
+        refetch: items,
+        undo: false,
+        downloadReasons: Object.fromEntries(
+          items.map((item) => [item.id, "standalone"]),
+        ),
+      });
+    },
+    [canEdit, commitMods, doneTitle, isLocked, mods, t],
   );
 
   const applyDeletion = useCallback(
@@ -1612,7 +1662,8 @@ export function ContentManager({
   );
 
   const removeEntries = useCallback(
-    async (targets: ContentEntry[]) => {
+    async (requested: ContentEntry[]) => {
+      const targets = requested.map(installedEntry);
       if (
         !canEdit ||
         isBusy ||
@@ -1892,7 +1943,8 @@ export function ContentManager({
   );
 
   const setEnabledFor = useCallback(
-    async (requested: ContentEntry[], enabled: boolean, isUndo = false) => {
+    async (entriesToSet: ContentEntry[], enabled: boolean, isUndo = false) => {
+      const requested = entriesToSet.map(installedEntry);
       if (
         !instancePath ||
         requested.some((entry) => isLocked(entry.projectType))
@@ -2197,8 +2249,10 @@ export function ContentManager({
     };
   }, [canUseTrash, instancePath, projectType, fileRevision]);
 
+  const watchesFolder = canEdit && !isModpacks;
+
   useEffect(() => {
-    if (!canUseTrash || !instancePath) return;
+    if (!watchesFolder || !instancePath) return;
 
     const onFocus = () => {
       forgetAllModFiles(instancePath);
@@ -2207,7 +2261,7 @@ export function ContentManager({
 
     window.addEventListener("focus", onFocus);
     return () => window.removeEventListener("focus", onFocus);
-  }, [canUseTrash, instancePath]);
+  }, [watchesFolder, instancePath]);
 
   const foreignFiles = useMemo(() => {
     if (!folderState || folderState.projectType !== projectType) return [];
@@ -3039,6 +3093,10 @@ export function ContentManager({
       hasUpdate: (entry) => updateCheck.updatable.has(entry.key),
       hasFile: (entry) =>
         Boolean(instancePath) && fileStates.present.has(entry.key),
+      isFileMissing: (entry) =>
+        Boolean(instancePath) &&
+        fileStates.missing.has(entry.key) &&
+        !isBeingInstalled(entry.key),
       groups: canGroup ? modGroups.groups.groups : null,
       canFindCulprit,
       onUpdate: (entries) => applyUpdateFor(entries.map((entry) => entry.key)),
@@ -3059,6 +3117,7 @@ export function ContentManager({
       },
       onRestore: restoreEntry,
       onInstall: (entry) => void installProject(entry),
+      onFetch: fetchMissing,
       onOpenPage: (entry) => {
         if (entry.url) void api.shell.openExternal(entry.url);
       },
@@ -3074,8 +3133,10 @@ export function ContentManager({
       canFindCulprit,
       canGroup,
       createGroupFor,
+      fetchMissing,
       fileStates,
       installProject,
+      isBeingInstalled,
       instancePath,
       isBusy,
       isModpacks,
@@ -3139,7 +3200,9 @@ export function ContentManager({
       onOpen: openRow,
       onSelect: selectRow,
       onInstall: (entry: ContentEntry) => void installProject(entry),
-      onUpdate: (entry: ContentEntry) => applyUpdateFor([entry.key]),
+      onFetch: (entry: ContentEntry) => fetchMissing([entry]),
+      onDelete: (entry: ContentEntry) => void removeEntries([entry]),
+      onUpdate: (entry: ContentEntry) => applyUpdateFor([installedKey(entry)]),
       onRestore: restoreEntry,
       onToggleEnabled: (entry: ContentEntry, enabled: boolean) =>
         void setEnabledFor([entry], enabled),
@@ -3155,11 +3218,13 @@ export function ContentManager({
     [
       applyUpdateFor,
       endRowDrag,
+      fetchMissing,
       filterByAuthor,
       installProject,
       menuFor,
       onMenuAction,
       openRow,
+      removeEntries,
       restoreEntry,
       selectRow,
       setEnabledFor,
@@ -3305,6 +3370,8 @@ export function ContentManager({
         return;
       }
 
+      if (isInnerControl(event)) return;
+
       if (event.key === "Enter" && rows[activeIndex]) {
         event.preventDefault();
         openRow(rows[activeIndex]);
@@ -3325,7 +3392,7 @@ export function ContentManager({
     const targets =
       selectedEntries.length > 0
         ? selectedEntries
-        : focused && listElement?.contains(document.activeElement)
+        : focused && isRowFocused(listElement, document.activeElement)
           ? [focused]
           : [];
     const removable = targets.filter(
@@ -3338,14 +3405,7 @@ export function ContentManager({
   });
 
   useEffect(() => {
-    const isCoveredByLayer = () => {
-      const root = rootRef.current;
-      return [
-        ...document.querySelectorAll<HTMLElement>(
-          '[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]',
-        ),
-      ].some((layer) => !root || !layer.contains(root));
-    };
+    const isCoveredByLayer = () => hasOpenLayerOver(rootRef.current);
 
     const onGlobalKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -3557,6 +3617,10 @@ export function ContentManager({
               : showConnectorHint
                 ? "connector"
                 : null;
+  const showUpdatesBelow =
+    canShowUpdateBar &&
+    updatableCount > 0 &&
+    (bar === "conflicts" || bar === "foreign" || bar === "duplicates");
   const listBusy =
     scope === "library" ? false : catalog.isLoading || !isCatalogReady;
   const isResultWave = useEntranceWave(listBusy, scope !== "library");
@@ -3714,6 +3778,7 @@ export function ContentManager({
           uncheckedCount={uncheckedCount}
           updatableCount={updatableCount}
           updateCheck={updateCheck}
+          showUpdatesBelow={showUpdatesBelow}
         />
 
         <ContentListPane
@@ -3761,7 +3826,7 @@ export function ContentManager({
           installProject={installProject}
           instancePath={instancePath}
           isBusy={isBusy}
-          isInstalling={isInstalling}
+          isBeingInstalled={isBeingInstalled}
           lockedHint={lockedHint}
           detailLockedHint={
             detailEntry ? lockedHintFor(detailEntry.projectType) : undefined

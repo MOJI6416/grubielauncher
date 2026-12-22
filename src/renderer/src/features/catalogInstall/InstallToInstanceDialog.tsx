@@ -45,6 +45,7 @@ import {
   INSTALL_BLOCKED,
   commitInstallInto,
   findInInstance,
+  findWithoutFile,
   instanceFetchers,
   pickModpackVersion,
   planInstallInto,
@@ -87,6 +88,7 @@ export function InstallToInstanceDialog({
   const [fits, setFits] = useState<Record<string, Fit>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [done, setDone] = useState<Set<string>>(new Set());
+  const [withoutFile, setWithoutFile] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     if (request.kind !== "link") return;
@@ -172,15 +174,39 @@ export function InstallToInstanceDialog({
     };
   }, [project, targets]);
 
+  useEffect(() => {
+    if (!project) return;
+    let cancelled = false;
+
+    void Promise.all(
+      targets.map(async (instance) =>
+        (await findWithoutFile(instance, project).catch(ignoreFailure))
+          ? instanceKey(instance)
+          : null,
+      ),
+    ).then((keys) => {
+      if (!cancelled)
+        setWithoutFile(new Set(keys.filter((key) => key !== null)));
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [project, targets]);
+
   const rows = useMemo(() => {
     if (!project) return [];
     const rank = (instance: Version) => {
-      if (done.has(instanceKey(instance)) || findInInstance(instance, project))
+      const key = instanceKey(instance);
+      if (
+        done.has(key) ||
+        (!withoutFile.has(key) && findInInstance(instance, project))
+      )
         return 1;
       return fits[groupKey(instance)] === "missing" ? 2 : 0;
     };
     return [...targets].sort((a, b) => rank(a) - rank(b));
-  }, [done, fits, project, targets]);
+  }, [done, fits, project, targets, withoutFile]);
 
   const install = async (instance: Version) => {
     if (!project) return;
@@ -352,7 +378,9 @@ export function InstallToInstanceDialog({
                     const key = instanceKey(instance);
                     const conf = instance.version;
                     const installed =
-                      done.has(key) || !!findInInstance(instance, project);
+                      done.has(key) ||
+                      (!withoutFile.has(key) &&
+                        !!findInInstance(instance, project));
                     const running = consoles.some(
                       (meta) =>
                         meta.versionName === conf.name &&

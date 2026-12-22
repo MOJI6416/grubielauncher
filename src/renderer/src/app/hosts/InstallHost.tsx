@@ -99,6 +99,7 @@ export function InstallHost() {
       store.set(installProgressAtom, null);
       store.set(downloaderInfoAtom, null);
       store.set(installCancellingAtom, false);
+      store.set(cancelInstallAskedAtom, false);
       store.set(installPausedAtom, false);
       store.set(installPauseStateAtom, "off");
       store.set(installSpeedAtom, null);

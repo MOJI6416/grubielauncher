@@ -8,3 +8,10 @@ export function loadAutoUpdater(): Promise<AppUpdater> {
   );
   return loading;
 }
+
+export async function prepareAutoUpdater(): Promise<AppUpdater> {
+  const autoUpdater = await loadAutoUpdater();
+  autoUpdater.disableDifferentialDownload = true;
+  autoUpdater.autoInstallOnAppQuit = false;
+  return autoUpdater;
+}

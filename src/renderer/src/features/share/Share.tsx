@@ -31,7 +31,7 @@ import {
   versionsAtom,
   versionServersAtom,
 } from "@renderer/stores/atoms";
-import { useAtom, useSetAtom } from "jotai";
+import { getDefaultStore, useAtom, useAtomValue, useSetAtom } from "jotai";
 import {
   ArrowUpFromLine,
   Copy,
@@ -87,6 +87,14 @@ import {
   showFailureToast,
 } from "@renderer/utilities/failures";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
+import {
+  dismissPublishActivity,
+  finishPublishActivity,
+  publishActivityAtom,
+  setPublishActivityProgress,
+  startPublishActivity,
+  type SharePublishProgress,
+} from "./publishActivity";
 import { announceShareCode } from "./publishPresence";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 import { withoutOverrides } from "@/shared/instanceSettings";
@@ -108,17 +116,6 @@ import {
 import { countFeature } from "@renderer/features/usage/usage";
 const api = window.api;
 
-interface SharePublishProgress {
-  stage: PublishStage;
-  percent: number;
-  loaded?: number;
-  total?: number;
-  errorCode?: PublishErrorCode;
-  errorDetail?: string;
-  statusCode?: number;
-  failedStage?: PublishStage;
-}
-
 export function Share({
   closeModal,
   modpack,
@@ -134,9 +131,15 @@ export function Share({
 }) {
   const { t } = useTranslation();
   const redact = useRedact();
-  const [isLoading, setIsLoading] = useState(false);
-  const [loadingType, setLoadingType] = useState<"share" | "delete" | "size">();
+  const [isWorking, setIsLoading] = useState(false);
+  const [workType, setLoadingType] = useState<"delete" | "size">();
   const [selectedVersion, setSelectedVersion] = useAtom(selectedVersionAtom);
+  const instancePath = selectedVersion?.versionPath ?? "";
+  const publishActivity = useAtomValue(publishActivityAtom)[instancePath];
+  const isPublishing = publishActivity?.running === true;
+  const publishProgress = publishActivity?.progress ?? null;
+  const isLoading = isWorking || isPublishing;
+  const loadingType = isPublishing ? "share" : workType;
 
   const [selection, setSelection] = useState<PublishSelection>(() =>
     emptyPublishSelection(),
@@ -171,20 +174,17 @@ export function Share({
   const [account] = useAtom(accountAtom);
   const setOwnerVersion = useSetAtom(isOwnerVersionAtom);
   const [globalPaths] = useAtom(pathsAtom);
-  const [versions, setVersions] = useAtom(versionsAtom);
+  const setVersions = useSetAtom(versionsAtom);
   const [authData] = useAtom(authDataAtom);
 
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   const defaultedFieldsRef = useRef(new Set<PublishFieldId>());
-  const uploadProgressIdRef = useRef<string | null>(null);
   const uploadProgressRef = useRef<UploadFileProgress | null>(null);
   const publishErrorRef = useRef<PublishErrorCode | null>(null);
   const publishFailureRef = useRef<unknown>(null);
   const publishCommittedRef = useRef(false);
   const progressRef = useRef<HTMLDivElement | null>(null);
   const publishStageRef = useRef<PublishStage | null>(null);
-  const [publishProgress, setPublishProgress] =
-    useState<SharePublishProgress | null>(null);
 
   useEffect(() => {
     if (!publishProgress) return;
@@ -202,26 +202,7 @@ export function Share({
     return () => window.clearTimeout(timer);
   }, [publishProgress]);
 
-  useEffect(() => {
-    return api.backend.onUploadFileProgress((progress) => {
-      if (progress.id !== uploadProgressIdRef.current) return;
-      uploadProgressRef.current = progress;
-      setPublishProgress((current) => {
-        if (!current || current.stage !== "uploadingOther") return current;
-        return {
-          ...current,
-          percent: uploadStagePercent(progress.percent),
-          loaded: progress.loaded,
-          total: progress.total,
-          statusCode: progress.statusCode,
-          errorCode:
-            progress.status === "error" && progress.statusCode === 413
-              ? "payloadTooLarge"
-              : current.errorCode,
-        };
-      });
-    });
-  }, []);
+  useEffect(() => () => dismissPublishActivity(instancePath), [instancePath]);
 
   useEffect(() => {
     const token = account?.accessToken;
@@ -632,15 +613,47 @@ export function Share({
       other: nextPaths.length > 0 || hadPublishedOther,
     }));
     uploadProgressRef.current = null;
-    setPublishProgress(null);
+    dismissPublishActivity(instancePath);
     setView("plan");
   }
 
-  function updatePublishProgress(progress: SharePublishProgress | null) {
-    if (progress && progress.stage !== "error") {
-      publishStageRef.current = progress.stage;
-    }
-    setPublishProgress(progress);
+  function updatePublishProgress(progress: SharePublishProgress) {
+    if (progress.stage !== "error") publishStageRef.current = progress.stage;
+    setPublishActivityProgress(instancePath, () => progress);
+  }
+
+  function trackUpload(id: string) {
+    return api.backend.onUploadFileProgress((progress) => {
+      if (progress.id !== id) return;
+      uploadProgressRef.current = progress;
+      setPublishActivityProgress(instancePath, (current) =>
+        current?.stage === "uploadingOther"
+          ? {
+              ...current,
+              percent: uploadStagePercent(progress.percent),
+              loaded: progress.loaded,
+              total: progress.total,
+              statusCode: progress.statusCode,
+              errorCode:
+                progress.status === "error" && progress.statusCode === 413
+                  ? "payloadTooLarge"
+                  : current.errorCode,
+            }
+          : current,
+      );
+    });
+  }
+
+  function isStillSelected() {
+    return (
+      getDefaultStore().get(selectedVersionAtom)?.versionPath === instancePath
+    );
+  }
+
+  function listedInstance() {
+    return getDefaultStore()
+      .get(versionsAtom)
+      .find((item) => item.version.name === selectedVersion?.version.name);
   }
 
   function getPublishErrorToast(errorCode: PublishErrorCode | null) {
@@ -777,11 +790,7 @@ export function Share({
     if (!selectedVersion || !account || !authData) return false;
 
     const versionPath = selectedVersion.versionPath;
-
-    if (!silentMode) {
-      setIsLoading(true);
-      setLoadingType("share");
-    }
+    if (!silentMode && !startPublishActivity(instancePath)) return false;
 
     if (selection.world) {
       await adoptCatalogWorlds(selectedVersion).catch(ignoreFailure);
@@ -841,9 +850,6 @@ export function Share({
       }
 
       let other: ILoader["other"] | null = null;
-      const versionIndex = versions.findIndex(
-        (v) => v.version.name === selectedVersion.version.name,
-      );
 
       const worldPlan: WorldPublishPlan | null = selection.world
         ? await planPublishedWorlds(versionPath)
@@ -922,7 +928,6 @@ export function Share({
           }
 
           const progressId = `other-${shareCode}-${Date.now()}`;
-          uploadProgressIdRef.current = progressId;
           const initialUploadProgress: UploadFileProgress = {
             id: progressId,
             status: "preparing",
@@ -938,14 +943,17 @@ export function Share({
             total: computedTotalSize ?? undefined,
           });
 
-          const url = await api.backend.uploadFileFromPath(
-            account.accessToken!,
-            tmpZipPath,
-            undefined,
-            `modpacks/${shareCode}`,
-            progressId,
-            true,
-          );
+          const stopTracking = trackUpload(progressId);
+          const url = await api.backend
+            .uploadFileFromPath(
+              account.accessToken!,
+              tmpZipPath,
+              undefined,
+              `modpacks/${shareCode}`,
+              progressId,
+              true,
+            )
+            .finally(stopTracking);
 
           await api.fs.rimraf(tmpZipPath);
 
@@ -1105,20 +1113,20 @@ export function Share({
       selectedVersion.version.build = nextBuild;
       isUpdateVersionLocal = true;
 
-      if (versionIndex !== -1) {
-        versions[versionIndex].version.build = nextBuild;
-        versions[versionIndex].version.description = nextDescription;
+      const listed = listedInstance();
+      if (listed) {
+        listed.version.build = nextBuild;
+        listed.version.description = nextDescription;
         if (shouldUpdateLocalMods) {
-          versions[versionIndex].version.loader.mods = mods;
-          if (jar) applyJarModSet(versions[versionIndex].version, jar);
+          listed.version.loader.mods = mods;
+          if (jar) applyJarModSet(listed.version, jar);
         }
         if (shouldUpdateLocalOther) {
-          if (other) versions[versionIndex].version.loader.other = other;
-          else delete versions[versionIndex].version.loader.other;
+          if (other) listed.version.loader.other = other;
+          else delete listed.version.loader.other;
         }
-        if (shouldUpdateLocalImage)
-          versions[versionIndex].version.image = updateImage;
-        setVersions([...versions]);
+        if (shouldUpdateLocalImage) listed.version.image = updateImage;
+        setVersions((previous) => [...previous]);
       }
 
       if (isUpdateVersionLocal) {
@@ -1129,7 +1137,7 @@ export function Share({
         if (!(await selectedVersion.save())) {
           throw new Error("conf_not_saved");
         }
-        setSelectedVersion(selectedVersion);
+        if (isStillSelected()) setSelectedVersion(selectedVersion);
       }
 
       updatePublishProgress({
@@ -1140,7 +1148,7 @@ export function Share({
         toast.success(t("versions.published"), {
           subject: selectedVersion.version.name,
         });
-        onPublished?.(shareCode);
+        if (isStillSelected()) onPublished?.(shareCode);
       }
       return true;
     } catch (error) {
@@ -1167,8 +1175,7 @@ export function Share({
       if (!silentMode) showPublishFailure(errorCode, error);
       return false;
     } finally {
-      setIsLoading(false);
-      setLoadingType(undefined);
+      if (!silentMode) finishPublishActivity(instancePath);
     }
   }
 
@@ -1201,13 +1208,13 @@ export function Share({
     }
 
     const shareCode = selectedVersion.version.shareCode;
-    const index = versions.findIndex(
-      (v) => v.version.name === selectedVersion.version.name,
-    );
-    const listed =
-      index !== -1 && versions[index].version.shareCode === shareCode
-        ? versions[index]
-        : null;
+    const listed = getDefaultStore()
+      .get(versionsAtom)
+      .find(
+        (item) =>
+          item.version.name === selectedVersion.version.name &&
+          item.version.shareCode === shareCode,
+      );
 
     applyUnpublish(selectedVersion.version, shareCode);
     if (listed && listed !== selectedVersion) {
@@ -1217,7 +1224,7 @@ export function Share({
     const isConfSaved = await selectedVersion.save();
     announceShareCode(selectedVersion.version.name, "");
 
-    if (listed) setVersions([...versions]);
+    if (listed) setVersions((previous) => [...previous]);
 
     setIsLoading(false);
     setLoadingType(undefined);
@@ -1236,7 +1243,7 @@ export function Share({
     toast.success(t("ownModpacks.deleted"), {
       subject: selectedVersion.version.name,
     });
-  }, [selectedVersion, account, authData, versions, closeModal, t]);
+  }, [selectedVersion, account, authData, setVersions, closeModal, t]);
 
   async function handlePublish() {
     if (!selectedVersion || !account || !authData) return;
@@ -1248,16 +1255,16 @@ export function Share({
       );
       if (isUpdated) {
         countFeature("modpack.republish");
-        closeModal();
+        if (isStillSelected()) closeModal();
       }
       return;
     }
 
+    if (!startPublishActivity(instancePath)) return;
+
     let createdShareCode: string | null = null;
     let isPublished = false;
     try {
-      setLoadingType("share");
-      setIsLoading(true);
       publishErrorRef.current = null;
       publishFailureRef.current = null;
       publishCommittedRef.current = false;
@@ -1301,9 +1308,7 @@ export function Share({
       const isUpdated = await updateShare(true, shareCode);
       if (!isUpdated) throw new Error("not updated");
 
-      const index = versions.findIndex(
-        (v) => v.version.name === selectedVersion.version.name,
-      );
+      const listed = listedInstance();
       const previousShareCode = selectedVersion.version.shareCode;
       const previousShortCode = selectedVersion.version.shortCode;
       const previousOwner = {
@@ -1317,37 +1322,39 @@ export function Share({
       selectedVersion.version.shareCode = shareCode;
       selectedVersion.version.shortCode = shortCode;
       Object.assign(selectedVersion.version, publisher);
-      if (index !== -1) {
-        versions[index].version.shareCode = shareCode;
-        versions[index].version.shortCode = shortCode;
-        Object.assign(versions[index].version, publisher);
-        setVersions([...versions]);
+      if (listed) {
+        listed.version.shareCode = shareCode;
+        listed.version.shortCode = shortCode;
+        Object.assign(listed.version, publisher);
+        setVersions((previous) => [...previous]);
       }
 
       if (!(await selectedVersion.save())) {
         selectedVersion.version.shareCode = previousShareCode;
         selectedVersion.version.shortCode = previousShortCode;
         Object.assign(selectedVersion.version, previousOwner);
-        if (index !== -1) {
-          versions[index].version.shareCode = previousShareCode;
-          versions[index].version.shortCode = previousShortCode;
-          Object.assign(versions[index].version, previousOwner);
-          setVersions([...versions]);
+        if (listed) {
+          listed.version.shareCode = previousShareCode;
+          listed.version.shortCode = previousShortCode;
+          Object.assign(listed.version, previousOwner);
+          setVersions((previous) => [...previous]);
         }
         throw new Error("conf_not_saved");
       }
 
-      setOwnerVersion(true);
-      setSelectedVersion(selectedVersion);
+      if (isStillSelected()) {
+        setOwnerVersion(true);
+        setSelectedVersion(selectedVersion);
+      }
       const released = await api.sharedSettings
         .release(sharedRefOf(selectedVersion))
         .catch(ignoreFailure);
       if (released) {
         const own = await readInstanceServers(selectedVersion.versionPath);
-        if (own) setServers(own);
+        if (own && isStillSelected()) setServers(own);
       }
       announceShareCode(selectedVersion.version.name, shareCode);
-      onPublished?.(shareCode);
+      if (isStillSelected()) onPublished?.(shareCode);
       void copyWithFeedback(buildPackShareUrl(shortCode || shareCode));
 
       countFeature("modpack.publish");
@@ -1365,10 +1372,19 @@ export function Share({
       const errorCode =
         publishErrorRef.current || resolvePublishErrorCode(cause);
       showPublishFailure(errorCode, cause);
+      if (publishFailureRef.current === null) {
+        updatePublishProgress({
+          stage: "error",
+          percent: 100,
+          errorCode,
+          errorDetail:
+            errorCode === "nameTaken" ? t("share.nameTakenHint") : undefined,
+          failedStage: publishStageRef.current ?? undefined,
+        });
+      }
     } finally {
-      setIsLoading(false);
-      setLoadingType(undefined);
-      if (isPublished) closeModal();
+      finishPublishActivity(instancePath);
+      if (isPublished && isStillSelected()) closeModal();
     }
   }
 
@@ -1379,8 +1395,6 @@ export function Share({
   const shareUrl = selectedVersion?.version.shareCode
     ? buildPackShareUrl(shortCode || selectedVersion.version.shareCode)
     : "";
-
-  const isPublishing = isLoading && loadingType === "share";
 
   const isPublishDisabled =
     isLoading || !isNetwork || isOverLimit || readiness !== "ready";

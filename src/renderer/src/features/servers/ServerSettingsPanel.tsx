@@ -252,13 +252,17 @@ export function ServerSettingsPanel({
   conf,
   resourcePacks,
   runningPort,
+  hidden = false,
   onSaved,
+  onPendingChange,
 }: {
   serverPath: string;
   conf: IServerConf;
   resourcePacks: ILocalProject[];
   runningPort?: number;
+  hidden?: boolean;
   onSaved: (conf: IServerConf) => void;
+  onPendingChange: (changes: number) => void;
 }) {
   const { t } = useTranslation();
   const redact = useRedact();
@@ -322,6 +326,11 @@ export function ServerSettingsPanel({
     [draft, baseline],
   );
   const isDirty = changed.length > 0;
+  const pendingCount = changed.length;
+
+  useEffect(() => {
+    onPendingChange(pendingCount);
+  }, [onPendingChange, pendingCount]);
   const statusText = [
     isDirty
       ? t("serverManager.pendingChanges", { total: changed.length })
@@ -541,7 +550,9 @@ export function ServerSettingsPanel({
   ];
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3">
+    <div
+      className={cn("flex h-full min-h-0 flex-col gap-3", hidden && "hidden")}
+    >
       <div className="grid min-h-0 flex-1 grid-cols-3 gap-3 overflow-y-auto">
         <div className="grid content-start gap-3">
           <Section

@@ -6,6 +6,16 @@ export interface InstanceStatusInput {
   update?: string;
 }
 
+export function withModpackUpdates<T extends string>(
+  updates: Record<string, T>,
+  modpackUpdates: Record<string, string>,
+): Record<string, T | "behind"> {
+  const behind = Object.keys(modpackUpdates).map(
+    (key) => [key, "behind"] as const,
+  );
+  return { ...Object.fromEntries(behind), ...updates };
+}
+
 export function resolveInstanceStatuses(
   input: InstanceStatusInput,
 ): InstanceStatusKind[] {

@@ -69,6 +69,7 @@ export function toLocalProject(
     keepLocalPath?: boolean;
     updatedAt?: string;
     loader?: Loader;
+    standalone?: boolean;
   } = {},
 ): ILocalProject {
   const files = version.files.map((file) => ({
@@ -96,6 +97,7 @@ export function toLocalProject(
     },
     updatedAt: options.updatedAt ?? new Date().toISOString(),
     ...(options.loader ? { loader: options.loader } : {}),
+    ...(options.standalone ? { standalone: true } : {}),
   };
 }
 
@@ -115,6 +117,7 @@ export function applyUpdates(
     return toLocalProject(mod, version, {
       disabled: disabledKeys.has(key),
       loader: mod.loader,
+      standalone: mod.standalone,
     });
   });
 
@@ -164,6 +167,7 @@ export async function planQuickInstall(
     dependencies?: boolean;
     requiredBy?: ModVersion;
     channel?: UpdateChannel;
+    standalone?: boolean;
   } = {},
 ): Promise<QuickInstallPlan> {
   const withDependencies = options.dependencies !== false;
@@ -239,7 +243,11 @@ export async function planQuickInstall(
       toLocalProject(
         project,
         { ...latest, dependencies },
-        { disabled: false, loader: options.loader },
+        {
+          disabled: false,
+          loader: options.loader,
+          standalone: options.standalone === true && project === root,
+        },
       ),
     );
 

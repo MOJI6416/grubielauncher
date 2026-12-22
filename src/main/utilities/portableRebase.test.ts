@@ -1,8 +1,10 @@
 import os from "os";
 import path from "path";
+import { pathToFileURL } from "url";
 import fs from "fs-extra";
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  rebaseMovedData,
   rebasePortableData,
   rebaseString,
   rebaseValue,
@@ -158,6 +160,21 @@ describe("rebasePortableData", () => {
       from: TO,
       files: 0,
     });
+  });
+
+  it("fixes stored paths after the data folder was moved", async () => {
+    dir = await fs.mkdtemp(path.join(os.tmpdir(), "grubie-moved-"));
+    const from = path.join(dir, "old");
+    const to = path.join(dir, "new");
+    const logo = (root: string) =>
+      pathToFileURL(path.join(root, "minecraft", "versions", "A", "logo.png"))
+        .href;
+    const conf = path.join(to, "minecraft", "versions", "A", "version.json");
+    await fs.outputJson(conf, { image: logo(from), name: "A" });
+
+    expect(await rebaseMovedData(from, to)).toBe(1);
+    expect(await fs.readJSON(conf)).toEqual({ image: logo(to), name: "A" });
+    expect(await rebaseMovedData(from, to)).toBe(0);
   });
 
   it("only remembers the root on the first portable start", async () => {

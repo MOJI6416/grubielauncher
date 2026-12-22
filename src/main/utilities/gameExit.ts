@@ -88,14 +88,14 @@ export interface GameExit {
   send: (channel: string, ...args: unknown[]) => void;
 }
 
-export async function reportGameExit(exit: GameExit): Promise<void> {
+export async function reportGameExit(exit: GameExit): Promise<boolean> {
   const { versionPath, versionName, instance, code, trace, send } = exit;
 
   const freshCrashReport = await hasCrashReportSince(
     versionPath,
     trace.startedAt,
   );
-  if (!needsCrashAnalysis(code, trace, freshCrashReport)) return;
+  if (!needsCrashAnalysis(code, trace, freshCrashReport)) return false;
 
   const analysis = await analyzeGameCrash(
     versionPath,
@@ -117,7 +117,7 @@ export async function reportGameExit(exit: GameExit): Promise<void> {
       instance,
       code,
     });
-    return;
+    return false;
   }
 
   journal.info("game", "crash analysis", {
@@ -134,8 +134,9 @@ export async function reportGameExit(exit: GameExit): Promise<void> {
       versionPath,
       exitCode: code,
     });
-    return;
+    return code !== 0;
   }
 
   send("crashAnalysis", versionName, instance, analysis);
+  return code !== 0;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
   Check,
@@ -63,6 +63,7 @@ import {
   openSettingsEntry,
   settingsFocusAtom,
 } from "@renderer/features/settings/settingsFocus";
+import { themeDraftAtom } from "@renderer/features/theme/themesStore";
 import { useSlidingIndicator } from "@renderer/utilities/useSlidingIndicator";
 import { SlidingIndicator } from "@renderer/components/SlidingIndicator";
 import { SearchField } from "@renderer/components/SearchField";
@@ -88,6 +89,7 @@ export function SettingsScreen({
   const searchRef = useRef<HTMLInputElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [focus, setFocus] = useAtom(settingsFocusAtom);
+  const isEditingTheme = useAtomValue(themeDraftAtom) !== null;
 
   const resolved = resolveSettingsSection(section);
   const active: SettingsSectionId = resolved ?? "game";
@@ -143,7 +145,14 @@ export function SettingsScreen({
     if (changedIds.length === 0) setOnlyChanged(false);
   }, [changedIds.length]);
 
-  const isFiltering = query.trim().length > 0 || onlyChanged;
+  useEffect(() => {
+    if (!isEditingTheme) return;
+    setQuery("");
+    setOnlyChanged(false);
+  }, [isEditingTheme]);
+
+  const isFiltering =
+    !isEditingTheme && (query.trim().length > 0 || onlyChanged);
 
   const matchedIds = useMemo(() => {
     if (!onlyChanged) return result.matchedIds;
@@ -270,47 +279,49 @@ export function SettingsScreen({
         title={t("settings.title")}
         meta={<SaveIndicator status={status} />}
         actions={
-          <>
-            <Button
-              variant="outline"
-              size="sm"
-              aria-pressed={onlyChanged}
-              disabled={changedIds.length === 0}
-              onClick={() => setOnlyChanged((value) => !value)}
-              className={cn(
-                "text-muted-foreground",
-                onlyChanged && "bg-row-selected text-foreground",
-              )}
-            >
-              <span className="size-1.5 rounded-full bg-info" />
-              {t("settings.onlyChanged")}
-              <span className="tabular-nums text-faint">
-                {changedIds.length}
-              </span>
-            </Button>
-            <Hint content={t("settings.resetAll")}>
+          !isEditingTheme && (
+            <>
               <Button
                 variant="outline"
-                size="icon-sm"
-                className="text-muted-foreground"
-                aria-label={t("settings.resetAll")}
+                size="sm"
+                aria-pressed={onlyChanged}
                 disabled={changedIds.length === 0}
-                onClick={resetAll}
+                onClick={() => setOnlyChanged((value) => !value)}
+                className={cn(
+                  "text-muted-foreground",
+                  onlyChanged && "bg-row-selected text-foreground",
+                )}
               >
-                <RotateCcw />
+                <span className="size-1.5 rounded-full bg-info" />
+                {t("settings.onlyChanged")}
+                <span className="tabular-nums text-faint">
+                  {changedIds.length}
+                </span>
               </Button>
-            </Hint>
-            <SearchField
-              ref={searchRef}
-              className="w-64"
-              inputClassName="text-sm"
-              value={query}
-              onValueChange={setQuery}
-              clearLabel={t("settings.search.clear")}
-              placeholder={t("settings.search.placeholder")}
-              aria-label={t("settings.search.placeholder")}
-            />
-          </>
+              <Hint content={t("settings.resetAll")}>
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  className="text-muted-foreground"
+                  aria-label={t("settings.resetAll")}
+                  disabled={changedIds.length === 0}
+                  onClick={resetAll}
+                >
+                  <RotateCcw />
+                </Button>
+              </Hint>
+              <SearchField
+                ref={searchRef}
+                className="w-64"
+                inputClassName="text-sm"
+                value={query}
+                onValueChange={setQuery}
+                clearLabel={t("settings.search.clear")}
+                placeholder={t("settings.search.placeholder")}
+                aria-label={t("settings.search.placeholder")}
+              />
+            </>
+          )
         }
       />
 

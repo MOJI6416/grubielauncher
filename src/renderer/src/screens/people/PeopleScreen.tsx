@@ -24,6 +24,7 @@ import type { IModpack } from "@/types/Backend";
 import type { Version } from "@renderer/classes/Version";
 import type {
   JoinFriendWorldParams,
+  JoinOutcome,
   RunGameParams,
 } from "@renderer/features/launch/types";
 import {
@@ -140,7 +141,7 @@ export function PeopleScreen({
   joinFriendWorld,
 }: {
   runGame: (params: RunGameParams) => Promise<void>;
-  joinFriendWorld: (params: JoinFriendWorldParams) => Promise<void>;
+  joinFriendWorld: (params: JoinFriendWorldParams) => Promise<JoinOutcome>;
 }) {
   const { t } = useTranslation();
   const redact = useRedact();

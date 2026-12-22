@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { findStreamingApp, parsePs, parseTasklist } from "./streamingApps";
+import {
+  findStreamingApp,
+  isStreamingCheckDue,
+  parsePs,
+  parseTasklist,
+} from "./streamingApps";
 
 describe("parseTasklist", () => {
   it("reads image names from the CSV output", () => {
@@ -37,5 +42,25 @@ describe("findStreamingApp", () => {
     expect(
       findStreamingApp(["javaw.exe", "Discord.exe", "obsidian"]),
     ).toBeNull();
+  });
+});
+
+describe("isStreamingCheckDue", () => {
+  const quiet = {
+    sinceLastCheck: 15_000,
+    launcherVisible: false,
+    gameRunning: false,
+  };
+
+  it("checks on every tick while there is something to hide", () => {
+    expect(isStreamingCheckDue({ ...quiet, launcherVisible: true })).toBe(true);
+    expect(isStreamingCheckDue({ ...quiet, gameRunning: true })).toBe(true);
+  });
+
+  it("checks once a minute while the launcher waits in the tray", () => {
+    expect(isStreamingCheckDue(quiet)).toBe(false);
+    expect(isStreamingCheckDue({ ...quiet, sinceLastCheck: 60_000 })).toBe(
+      true,
+    );
   });
 });

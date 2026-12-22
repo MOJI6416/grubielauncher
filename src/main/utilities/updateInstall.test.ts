@@ -15,7 +15,9 @@ vi.mock("electron", () => ({
   app: { getPath: () => "user-data", getVersion: () => "2.0.5" },
 }));
 vi.mock("electron-updater", () => ({ autoUpdater: mocks.updater }));
-vi.mock("./updateLoopGuard", () => ({
+vi.mock("./updateLoopGuard", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./updateLoopGuard")>()),
+  readUpdateAttempt: vi.fn(async () => null),
   writeUpdateAttempt: mocks.writeAttempt,
   clearUpdateAttempt: mocks.clearAttempt,
 }));

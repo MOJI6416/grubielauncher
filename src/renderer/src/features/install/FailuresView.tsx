@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useAtomValue, useSetAtom, useStore } from "jotai";
+import { useAtom, useAtomValue, useSetAtom, useStore } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
   ArrowLeft,
@@ -30,6 +30,7 @@ import {
   installFailuresSeenAtom,
   openConnectivityCheck,
   taskCenterViewAtom,
+  viewedFailuresAtom,
 } from "./installUi";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { useLoadOnScroll } from "@renderer/utilities/useLoadOnScroll";
@@ -42,6 +43,7 @@ export function FailuresView({ info }: { info: DownloaderFailuresInfo }) {
   const setView = useSetAtom(taskCenterViewAtom);
   const setFailures = useSetAtom(installFailuresAtom);
   const setFailuresSeen = useSetAtom(installFailuresSeenAtom);
+  const [viewed, setViewed] = useAtom(viewedFailuresAtom);
   const versions = useAtomValue(versionsAtom);
   const account = useAtomValue(accountAtom);
   const settings = useAtomValue(settingsAtom);
@@ -49,9 +51,10 @@ export function FailuresView({ info }: { info: DownloaderFailuresInfo }) {
   const [fileLimit, setFileLimit] = useState(FILES_PREVIEW);
   const { t } = useTranslation();
 
+  const isCurrent = viewed === null;
   useEffect(() => {
-    setFailuresSeen(true);
-  }, [setFailuresSeen]);
+    if (isCurrent) setFailuresSeen(true);
+  }, [isCurrent, setFailuresSeen]);
 
   const groups = groupFailures(info.failures);
   const largestGroup = groups.reduce(
@@ -81,6 +84,7 @@ export function FailuresView({ info }: { info: DownloaderFailuresInfo }) {
     setRetrying(true);
     try {
       await target.install(account, settings);
+      setViewed(null);
 
       if (store.get(installFailuresAtom)) {
         setFailuresSeen(true);
@@ -110,7 +114,10 @@ export function FailuresView({ info }: { info: DownloaderFailuresInfo }) {
             variant="ghost"
             size="icon-sm"
             aria-label={t("shell.back")}
-            onClick={() => setView("tasks")}
+            onClick={() => {
+              setViewed(null);
+              setView("tasks");
+            }}
           >
             <ArrowLeft />
           </Button>

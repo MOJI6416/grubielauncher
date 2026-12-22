@@ -50,8 +50,12 @@ import {
   managedNamesFromMods,
   mergeManaged,
   readManagedFiles,
+  readPlacedFiles,
+  withoutManaged,
   writeManagedFiles,
   isForeignFile,
+  isRemovedByHand,
+  enabledFileName,
 } from "./managedFiles";
 import { fileStem, moveFilesToTrash } from "./trash";
 import { changedFileSet, isSameCopy } from "./contentDelta";
@@ -83,6 +87,12 @@ interface ServerModFile {
   isServerFile: boolean;
   clientSupported: boolean;
   disabled: boolean;
+}
+
+interface AwaitedFile {
+  type: ProjectType;
+  filename: string;
+  destination: string;
 }
 
 type ModsRuntimeOptions = VersionInstallOptions & {
@@ -303,6 +313,8 @@ export class Mods {
     this.files = [];
 
     const managedBaseline = await readManagedFiles(this.version.versionPath);
+    const placed = await readPlacedFiles(this.version.versionPath);
+    const awaited: AwaitedFile[] = [];
     const storagePath = path.join(this.version.versionPath, "storage");
 
     const downloadFiles: DownloadItem[] = [];
@@ -390,10 +402,12 @@ export class Mods {
         const disabledPath = `${filepath}${DISABLED_SUFFIX}`;
         const existsDisabled =
           clientSupported && (await fs.pathExists(disabledPath));
+        const exists =
+          existsDisabled ||
+          (clientSupported && (await fs.pathExists(filepath)));
         const disabled =
           clientSupported &&
-          (existsDisabled ||
-            (file.disabled === true && !(await fs.pathExists(filepath))));
+          (existsDisabled || (file.disabled === true && !exists));
 
         if (clientSupported) {
           this.files.push({
@@ -401,8 +415,18 @@ export class Mods {
             type: mod.projectType,
           });
 
-          if (!disabled || !existsDisabled) {
+          const isLeftOut =
+            !exists &&
+            isRemovedByHand(
+              { type: mod.projectType, filename },
+              placed,
+              this.changedFiles,
+            );
+
+          if (!isLeftOut && !existsDisabled) {
             const destination = disabled ? disabledPath : filepath;
+            if (!exists)
+              awaited.push({ type: mod.projectType, filename, destination });
             const url = file.localPath
               ? pathToFileURL(file.localPath).href
               : file.url;
@@ -534,7 +558,10 @@ export class Mods {
     const quarantined = (await Promise.all(tasks)).flat();
     this.sendQuarantineNotice(quarantined);
     await this.rememberManagedFiles(
-      managedNamesFromMods(this.version.version.loader.mods),
+      withoutManaged(
+        managedNamesFromMods(this.version.version.loader.mods),
+        await this.undelivered(awaited),
+      ),
     );
     await this.installCheckpoint();
     await this.pruneTrash();
@@ -564,6 +591,15 @@ export class Mods {
     }
 
     return url;
+  }
+
+  private async undelivered(awaited: AwaitedFile[]): Promise<ManagedFiles> {
+    const result: ManagedFiles = {};
+    for (const file of awaited) {
+      if (await fs.pathExists(file.destination)) continue;
+      (result[file.type] ??= []).push(enabledFileName(file.filename));
+    }
+    return result;
   }
 
   private async rememberManagedFiles(managed: ManagedFiles) {
@@ -929,6 +965,8 @@ export class Mods {
 
     const downloadFiles: DownloadItem[] = [];
     const metaFor = await this.modrinthMetaResolver();
+    const placed = await readPlacedFiles(this.version.versionPath);
+    const awaited: AwaitedFile[] = [];
 
     for (const mod of this.version.version.loader.mods) {
       if (!mod.version) continue;
@@ -950,7 +988,20 @@ export class Mods {
         const safeName = toSafeFileName(file.filename, "mod file name");
         const filepath = path.join(folderPath, safeName);
         if (await fs.pathExists(`${filepath}${DISABLED_SUFFIX}`)) continue;
-        if (file.disabled === true && !(await fs.pathExists(filepath))) continue;
+        const exists = await fs.pathExists(filepath);
+        if (file.disabled === true && !exists) continue;
+        if (!exists) {
+          const type = mod.projectType;
+          if (
+            isRemovedByHand(
+              { type, filename: safeName },
+              placed,
+              this.changedFiles,
+            )
+          )
+            continue;
+          awaited.push({ type, filename: safeName, destination: filepath });
+        }
 
         const modrinthMeta = file.localPath ? undefined : metaFor(mod);
         downloadFiles.push({
@@ -982,9 +1033,12 @@ export class Mods {
       ),
     );
     await this.rememberManagedFiles(
-      mergeManaged(
-        (await readManagedFiles(this.version.versionPath)) ?? {},
-        livePacks,
+      withoutManaged(
+        mergeManaged(
+          (await readManagedFiles(this.version.versionPath)) ?? {},
+          livePacks,
+        ),
+        await this.undelivered(awaited),
       ),
     );
     await this.installCheckpoint();

@@ -24,6 +24,7 @@ import { InstanceScreenSkeleton } from "@renderer/features/instances/InstanceScr
 import { NewsFeedSkeleton } from "@renderer/features/news/NewsFeedSkeleton";
 import type {
   JoinFriendWorldParams,
+  JoinOutcome,
   RunGameParams,
 } from "@renderer/features/launch/types";
 import { WardrobeSkeleton } from "@renderer/features/skins/WardrobeSkeleton";
@@ -52,7 +53,7 @@ import { AccountsScreen } from "./accounts/AccountsScreen";
 
 type RouterProps = {
   runGame: (params: RunGameParams) => Promise<void>;
-  joinFriendWorld: (params: JoinFriendWorldParams) => Promise<void>;
+  joinFriendWorld: (params: JoinFriendWorldParams) => Promise<JoinOutcome>;
   onShowWhatsNew: () => void;
 };
 

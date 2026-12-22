@@ -168,7 +168,10 @@ export function ContentDetails({
   latestVersion,
   isEnabled,
   canToggle,
+  fileMissing,
+  isInstalling,
   onToggleEnabled,
+  onFetch,
   onUpdate,
   moreActions,
   onMenuAction,
@@ -218,7 +221,10 @@ export function ContentDetails({
   latestVersion: ModVersion | null;
   isEnabled: boolean;
   canToggle: boolean;
+  fileMissing: boolean;
+  isInstalling: boolean;
   onToggleEnabled: (enabled: boolean) => void;
+  onFetch: () => void;
   onUpdate: () => void;
   moreActions: ContentActionSections;
   onMenuAction: (action: ContentAction) => void;
@@ -462,14 +468,27 @@ export function ContentDetails({
             disabled: false,
             run: () => onInstall(selectedVersion),
           }
-        : latestLabel && !entry.pendingRemoved
+        : fileMissing
           ? {
-              label: t("modManager.updateTo", { version: latestLabel }),
-              icon: <CircleArrowUp />,
-              disabled: false,
-              run: onUpdate,
+              label: t(
+                isInstalling ? "modManager.installing" : "modManager.install",
+              ),
+              icon: isInstalling ? (
+                <Loader2 className="animate-spin" />
+              ) : (
+                <Plus />
+              ),
+              disabled: isInstalling,
+              run: onFetch,
             }
-          : null;
+          : latestLabel && !entry.pendingRemoved
+            ? {
+                label: t("modManager.updateTo", { version: latestLabel }),
+                icon: <CircleArrowUp />,
+                disabled: false,
+                run: onUpdate,
+              }
+            : null;
 
   return (
     <aside
@@ -674,8 +693,8 @@ export function ContentDetails({
                   >
                     <Button
                       size="icon"
-                      variant="ghost"
-                      className="text-destructive hover:bg-destructive/15 hover:text-destructive"
+                      variant="outline"
+                      className="hover:text-destructive"
                       disabled={isBusy || Boolean(lockedHint)}
                       aria-label={t("common.delete")}
                       onClick={onDelete}

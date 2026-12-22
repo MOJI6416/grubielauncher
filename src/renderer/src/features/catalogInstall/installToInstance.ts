@@ -7,7 +7,6 @@ import {
   ProjectType,
   Provider,
 } from "@/types/ModManager";
-import type { IServerConf } from "@/types/Server";
 import type { Loader } from "@/types/Loader";
 import type { TSettings } from "@/types/Settings";
 import {
@@ -29,8 +28,14 @@ import {
   type QuickInstallFetchers,
 } from "@renderer/features/mods/updates";
 import { sharedTagLoader } from "@renderer/features/mods/catalogLoader";
+import { entryKey } from "@renderer/features/mods/entries";
 import { forgetAllModFiles } from "@renderer/features/mods/modFiles";
+import {
+  filesToSync,
+  itemsWithoutFile,
+} from "@renderer/features/mods/requiredFiles";
 import { bumpInstanceDataRevision } from "@renderer/features/instances/instanceRevision";
+import { readServerConf } from "@renderer/features/instances/serverConf";
 
 const api = window.api;
 
@@ -90,15 +95,14 @@ export function findInInstance(
   );
 }
 
-async function readServerConf(
+export async function findWithoutFile(
   instance: Version,
-): Promise<IServerConf | undefined> {
-  const file = await api.path.join(instance.versionPath, "server", "conf.json");
-  if (!(await api.fs.pathExists(file).catch(ignoreFailure))) return undefined;
-  return (
-    (await api.fs.readJSON<IServerConf>(file, "utf-8").catch(ignoreFailure)) ??
-    undefined
-  );
+  project: Pick<IProject, "provider" | "id" | "title" | "projectType">,
+): Promise<ILocalProject | undefined> {
+  const installed = findInInstance(instance, project);
+  if (!installed) return undefined;
+  const [absent] = await itemsWithoutFile(instance.versionPath, [installed]);
+  return absent;
 }
 
 export async function planInstallInto(
@@ -108,7 +112,12 @@ export async function planInstallInto(
   globalChannel: UpdateChannel = DEFAULT_UPDATE_CHANNEL,
 ): Promise<InstallOutcome> {
   const mods = instance.version.loader.mods ?? [];
-  if (findInInstance(instance, project)) return { status: "already" };
+  if (findInInstance(instance, project)) {
+    const absent = await findWithoutFile(instance, project);
+    return absent
+      ? { status: "installed", added: [absent], missingDependencies: [] }
+      : { status: "already" };
+  }
 
   const fetchers = instanceFetchers(instance);
   const channel = resolveUpdateChannel({
@@ -121,7 +130,10 @@ export async function planInstallInto(
     const versions = await fetchers.fetchVersions(project);
     const explicit = versions.find((item) => item.id === versionId);
     if (explicit) {
-      const local = toLocalProject(project, explicit, { disabled: false });
+      const local = toLocalProject(project, explicit, {
+        disabled: false,
+        standalone: true,
+      });
       let next = [...mods, local];
       const added = [local];
       const missingDependencies: IProject[] = [];
@@ -145,7 +157,10 @@ export async function planInstallInto(
     }
   }
 
-  const plan = await planQuickInstall(project, mods, fetchers, { channel });
+  const plan = await planQuickInstall(project, mods, fetchers, {
+    channel,
+    standalone: true,
+  });
   if (plan.added.length === 0) {
     return plan.rootMissingVersion
       ? { status: "noVersion" }
@@ -165,8 +180,12 @@ export async function commitInstallInto(
 ): Promise<void> {
   const conf = instance.version;
   const previous = conf.loader.mods ?? [];
+  const known = new Set(previous.map((mod) => entryKey(mod.provider, mod.id)));
   const checked = await checkBlockedMods(
-    [...previous, ...added],
+    [
+      ...previous,
+      ...added.filter((mod) => !known.has(entryKey(mod.provider, mod.id))),
+    ],
     instance.versionPath,
   );
   if (checked.blockedMods.length > 0) throw new Error(INSTALL_BLOCKED);
@@ -175,6 +194,12 @@ export async function commitInstallInto(
   try {
     const server = await readServerConf(instance);
     await new Mods(settings, conf, server).check({
+      changedFiles: await filesToSync(
+        instance.versionPath,
+        previous,
+        checked.mods,
+        added,
+      ),
       downloadReasons: Object.fromEntries(
         added.map((mod, index) => [
           mod.id,

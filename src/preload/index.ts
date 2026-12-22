@@ -113,6 +113,7 @@ import {
   ServerRunStatus,
   ServerSyncNotice,
 } from "@/types/Server";
+import type { IRunningGame } from "@/types/Console";
 import type {
   ServerAdminAction,
   ServerAdminEvent,
@@ -171,7 +172,9 @@ import type {
   SchematicVolumeResult,
 } from "@/types/Schematic";
 import {
+  ILostWorld,
   IWorldBackupList,
+  LostWorldRestoreResult,
   WorldBackupCreateResult,
   WorldBackupDeleteResult,
   WorldBackupProgress,
@@ -618,7 +621,6 @@ export interface IElectronAPI {
       versionPath: string,
       filePaths: string[],
     ) => Promise<IJarMod[] | null>;
-    removeJarMod: (versionPath: string, file: string) => Promise<boolean>;
     jarModFiles: (versionPath: string) => Promise<string[]>;
     syncJarMods: (versionPath: string, jar: IJarModSet) => Promise<boolean>;
     checkOrnitheMods: (
@@ -675,6 +677,7 @@ export interface IElectronAPI {
   };
   accounts: {
     load: () => Promise<IAccountConf | null>;
+    setAsideUnreadable: () => Promise<boolean>;
     save: (
       accounts: IAccountConf["accounts"],
       lastPlayed: string | null,
@@ -1022,6 +1025,7 @@ export interface IElectronAPI {
   };
   game: {
     closeGame: (versionName: string, instance: number) => Promise<boolean>;
+    listRunning: () => Promise<IRunningGame[]>;
   };
   journal: {
     write: (entries: JournalUiEntry[]) => void;
@@ -1128,6 +1132,7 @@ export interface IElectronAPI {
     setTitleBarColors: (color: string, symbolColor: string) => Promise<void>;
     onCloseRequested: (
       callback: (reason: {
+        game: boolean;
         unsaved: boolean;
         servers: boolean;
         install: boolean;
@@ -1519,7 +1524,7 @@ export interface IElectronAPI {
       disabledDatapacks?: string[],
     ) => Promise<IWorldAdvancements | null>;
     archiveName: (zipPath: string) => Promise<string | null>;
-    listBackups: (worldPath: string) => Promise<IWorldBackupList>;
+    listBackups: (worldPath: string) => Promise<IWorldBackupList | null>;
     countBackups: (versionPath: string) => Promise<Record<string, number>>;
     createBackup: (
       worldPath: string,
@@ -1530,6 +1535,11 @@ export interface IElectronAPI {
       worldPath: string,
       keep: number,
     ) => Promise<WorldBackupRestoreResult>;
+    listLost: (versionPath: string) => Promise<ILostWorld[]>;
+    restoreLost: (
+      backupId: string,
+      versionPath: string,
+    ) => Promise<LostWorldRestoreResult>;
     deleteBackup: (backupId: string) => Promise<WorldBackupDeleteResult>;
     deletePreserved: (targetPath: string) => Promise<WorldBackupDeleteResult>;
   };
@@ -2130,8 +2140,6 @@ export const api: IElectronAPI = {
       invoke("version:loaderRequirements", versionPath, loader),
     importJarMods: (versionPath: string, filePaths: string[]) =>
       invoke("version:importJarMods", versionPath, filePaths),
-    removeJarMod: (versionPath: string, file: string) =>
-      invoke("version:removeJarMod", versionPath, file),
     jarModFiles: (versionPath: string) =>
       invoke("version:jarModFiles", versionPath),
     syncJarMods: (versionPath: string, jar: IJarModSet) =>
@@ -2197,6 +2205,7 @@ export const api: IElectronAPI = {
   },
   accounts: {
     load: () => invoke("accounts:load"),
+    setAsideUnreadable: () => invoke("accounts:setAsideUnreadable"),
     save: (accounts: IAccountConf["accounts"], lastPlayed: string | null) =>
       invoke("accounts:save", accounts, lastPlayed),
   },
@@ -2475,6 +2484,7 @@ export const api: IElectronAPI = {
   game: {
     closeGame: (versionName: string, instance: number) =>
       invoke("game:closeGame", versionName, instance),
+    listRunning: () => invoke("game:listRunning"),
   },
   journal: {
     write: (entries: JournalUiEntry[]) => {
@@ -2559,6 +2569,7 @@ export const api: IElectronAPI = {
       invoke("other:setTitleBarColors", color, symbolColor),
     onCloseRequested: (
       callback: (reason: {
+        game: boolean;
         unsaved: boolean;
         servers: boolean;
         install: boolean;
@@ -2566,9 +2577,15 @@ export const api: IElectronAPI = {
     ) => {
       const listener = (
         _event: Electron.IpcRendererEvent,
-        reason?: { unsaved: boolean; servers: boolean; install?: boolean },
+        reason?: {
+          game?: boolean;
+          unsaved: boolean;
+          servers: boolean;
+          install?: boolean;
+        },
       ) =>
         callback({
+          game: reason?.game ?? false,
           unsaved: reason?.unsaved ?? true,
           servers: reason?.servers ?? false,
           install: reason?.install ?? false,
@@ -3007,6 +3024,9 @@ export const api: IElectronAPI = {
       invoke("worlds:createBackup", worldPath, keep),
     restoreBackup: (backupId: string, worldPath: string, keep: number) =>
       invoke("worlds:restoreBackup", backupId, worldPath, keep),
+    listLost: (versionPath: string) => invoke("worlds:listLost", versionPath),
+    restoreLost: (backupId: string, versionPath: string) =>
+      invoke("worlds:restoreLost", backupId, versionPath),
     deleteBackup: (backupId: string) => invoke("worlds:deleteBackup", backupId),
     deletePreserved: (targetPath: string) =>
       invoke("worlds:deletePreserved", targetPath),

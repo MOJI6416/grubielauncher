@@ -1,3 +1,4 @@
+import type { InstancesView } from "@/types/Settings";
 import { InstanceLike, activityTime, instanceKey } from "./selectors";
 
 export type LibrarySort = "activity" | "playtime" | "name" | "manual";
@@ -326,6 +327,19 @@ export function sectionLibraryEntries<T>(
   }
 
   return sections;
+}
+
+const ROW_HEIGHTS = { list: 58, compact: 40 } as const;
+const TILE_HEIGHT = 164;
+const TILE_WIDTH = 220;
+
+export function firstScreenCount(
+  view: InstancesView,
+  width: number,
+  height: number,
+): number {
+  if (view !== "grid") return Math.ceil(height / ROW_HEIGHTS[view]);
+  return Math.ceil(height / TILE_HEIGHT) * Math.ceil(width / TILE_WIDTH);
 }
 
 export function mergeManualOrder(

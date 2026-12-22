@@ -1,42 +1,17 @@
 import { useMemo } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { ChevronRight, Ellipsis, EyeOff, Pin, Plus } from "@/components/icons";
-import { Button } from "@/components/ui/button";
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuSeparator,
-  ContextMenuTrigger,
-} from "@/components/ui/context-menu";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { ChevronRight, Pin, Plus } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
-import { getLoaderInfo } from "@renderer/components/Loaders";
 import { SlidingIndicator } from "@renderer/components/SlidingIndicator";
 import {
-  accountAtom,
-  installActiveAtom,
   isRunningAtom,
   selectedVersionAtom,
   versionsAtom,
 } from "@renderer/stores/atoms";
-import type { Version } from "@renderer/classes/Version";
 import type { RunGameParams } from "@renderer/features/launch/types";
-import {
-  buildInstanceActions,
-  type InstanceAction,
-} from "@renderer/features/instances/instanceActions";
 import { InstanceCover } from "@renderer/features/instances/InstanceCover";
-import { duplicateInstance } from "@renderer/features/instances/duplicateInstance";
-import { requestInstanceDelete } from "@renderer/features/instances/deleteStore";
 import { instancePinnedAtom } from "@renderer/features/instances/instancesStore";
 import { runningSessionsAtom } from "@renderer/features/instances/instanceStats";
 import { openNewInstance } from "@renderer/features/instances/newInstance";
@@ -44,8 +19,6 @@ import {
   activityTime,
   instanceKey,
 } from "@renderer/features/instances/selectors";
-import { selectInstance } from "@renderer/features/instances/selectInstance";
-import { openPortDialog } from "@renderer/features/port/portStore";
 import { countFeature } from "@renderer/features/usage/usage";
 import {
   dockEntries,
@@ -64,39 +37,8 @@ import { SlotToggle } from "@renderer/features/layout/SlotToggle";
 import { currentRouteAtom } from "@renderer/navigation/store";
 import { navigate } from "@renderer/navigation/navigate";
 import { useSlidingIndicator } from "@renderer/utilities/useSlidingIndicator";
+import { DockRow } from "./DockRow";
 import { useSidebarCollapsed } from "./sidebarCollapse";
-
-const ROW_CLASS =
-  "group relative flex h-10 w-full items-center rounded-lg transition-colors not-data-[indicator-active=true]:hover:bg-row-hover";
-
-function MenuItems({
-  groups,
-  kind,
-}: {
-  groups: InstanceAction[][];
-  kind: "context" | "dropdown";
-}) {
-  const Item = kind === "context" ? ContextMenuItem : DropdownMenuItem;
-  const Separator =
-    kind === "context" ? ContextMenuSeparator : DropdownMenuSeparator;
-
-  return groups.map((group, index) => (
-    <div key={group[0]?.id ?? index}>
-      {index > 0 && <Separator />}
-      {group.map((action) => (
-        <Item
-          key={action.id}
-          variant={action.destructive ? "destructive" : "default"}
-          disabled={action.disabled}
-          onSelect={action.onSelect}
-        >
-          <action.icon />
-          <span>{action.label}</span>
-        </Item>
-      ))}
-    </div>
-  ));
-}
 
 export function InstanceDock({
   runGame,
@@ -106,8 +48,6 @@ export function InstanceDock({
   const versions = useAtomValue(versionsAtom);
   const sessions = useAtomValue(runningSessionsAtom);
   const isLaunching = useAtomValue(isRunningAtom);
-  const account = useAtomValue(accountAtom);
-  const isInstallActive = useAtomValue(installActiveAtom);
   const route = useAtomValue(currentRouteAtom);
   const selected = useAtomValue(selectedVersionAtom);
   const pinned = useAtomValue(instancePinnedAtom);
@@ -149,41 +89,6 @@ export function InstanceDock({
       : isHome && selected
         ? instanceKey(selected)
         : null;
-
-  const activate = (instance: Version, key: string) => {
-    countFeature("sidebar.instance");
-    if (isHome) {
-      void selectInstance(instance, account);
-      return;
-    }
-    navigate({ name: "instance", id: key });
-  };
-
-  const actionsFor = (instance: Version, key: string): InstanceAction[][] => {
-    const groups = buildInstanceActions({
-      instance,
-      t,
-      canPlay: !!account && !isLaunching,
-      isRunningInstance: running.has(instance.version.name),
-      onPlay: () => void runGame({ version: instance }),
-      onPlayAnother: () => void runGame({ version: instance }),
-      onDuplicate: () => void duplicateInstance(instance),
-      onPort: () => openPortDialog(instance),
-      onDelete: () => requestInstanceDelete(instance),
-      account,
-      isBusy: isLaunching || isInstallActive,
-    });
-    const hide: InstanceAction = {
-      id: "dock-hide",
-      label: t("layout.hideFromSidebar"),
-      icon: EyeOff,
-      onSelect: () => setDockVisible(key, instance.version.name, false),
-    };
-
-    return groups.map((group) =>
-      group.some((action) => action.id === "pin") ? [...group, hide] : group,
-    );
-  };
 
   if (editing) {
     return (
@@ -313,129 +218,26 @@ export function InstanceDock({
         />
         {ordered.map((instance) => {
           const key = instanceKey(instance);
-          const name = instance.version.name;
-          const loader = getLoaderInfo(instance.version.loader.name);
-          const isActive = key === activeKey;
-          const isPinned = pinned.includes(key);
-          const isRunning = running.has(name);
-          const groups = actionsFor(instance, key);
-
-          const cover = (
-            <span className="relative shrink-0">
-              <InstanceCover
-                image={instance.version.image}
-                folder={instance.versionPath}
-                loader={instance.version.loader.name}
-                className={
-                  collapsed ? "size-8 rounded-lg" : "size-7 rounded-lg"
-                }
-              />
-              {collapsed && isRunning && (
-                <span className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full bg-success ring-2 ring-sidebar" />
-              )}
-            </span>
-          );
 
           return (
-            <ContextMenu key={key}>
-              <ContextMenuTrigger asChild>
-                <div
-                  data-indicator-active={isActive}
-                  className={cn(ROW_CLASS, "shrink-0")}
-                >
-                  {collapsed ? (
-                    <Hint content={name} side="right">
-                      <button
-                        type="button"
-                        aria-label={name}
-                        aria-current={
-                          isActive ? (isHome ? "true" : "page") : undefined
-                        }
-                        onClick={() => activate(instance, key)}
-                        onDoubleClick={() =>
-                          isHome && navigate({ name: "instance", id: key })
-                        }
-                        className="flex size-full items-center justify-center rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                      >
-                        {cover}
-                      </button>
-                    </Hint>
-                  ) : (
-                    <>
-                      <button
-                        type="button"
-                        aria-current={
-                          isActive ? (isHome ? "true" : "page") : undefined
-                        }
-                        onClick={() => activate(instance, key)}
-                        onDoubleClick={() =>
-                          isHome && navigate({ name: "instance", id: key })
-                        }
-                        className="flex h-full min-w-0 flex-1 items-center gap-2.5 rounded-lg pr-1 pl-2 text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                      >
-                        {cover}
-                        <span className="flex min-w-0 flex-1 flex-col">
-                          <Hint
-                            content={name}
-                            variant="text"
-                            side="right"
-                            truncatedOnly
-                          >
-                            <span className="truncate text-body leading-4 font-medium text-foreground">
-                              {name}
-                            </span>
-                          </Hint>
-                          <span className="flex min-w-0 items-center gap-1.5 text-xs leading-4 text-faint">
-                            <span
-                              aria-hidden
-                              className={`size-1.5 shrink-0 rounded-full ${loader.dot}`}
-                            />
-                            <span className="truncate">
-                              {instance.version.version.id}
-                            </span>
-                          </span>
-                        </span>
-                        <span className="flex shrink-0 items-center gap-1.5 group-focus-within:hidden group-hover:hidden group-has-aria-expanded:hidden">
-                          {isPinned && (
-                            <Pin
-                              aria-label={t("layout.pin")}
-                              className="size-3 text-faint"
-                            />
-                          )}
-                          {isRunning && (
-                            <span className="size-1.5 rounded-full bg-success" />
-                          )}
-                        </span>
-                      </button>
-                      <DropdownMenu>
-                        <Hint content={t("common.more")}>
-                          <DropdownMenuTrigger asChild>
-                            <Button
-                              variant="ghost"
-                              size="icon-xs"
-                              aria-label={`${t("common.more")} — ${name}`}
-                              className="mr-1 hidden shrink-0 group-focus-within:flex group-hover:flex aria-expanded:flex"
-                            >
-                              <Ellipsis />
-                            </Button>
-                          </DropdownMenuTrigger>
-                        </Hint>
-                        <DropdownMenuContent
-                          side="right"
-                          align="start"
-                          className="min-w-56"
-                        >
-                          <MenuItems groups={groups} kind="dropdown" />
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </>
-                  )}
-                </div>
-              </ContextMenuTrigger>
-              <ContextMenuContent className="min-w-56">
-                <MenuItems groups={groups} kind="context" />
-              </ContextMenuContent>
-            </ContextMenu>
+            <DockRow
+              key={key}
+              instance={instance}
+              itemKey={key}
+              name={instance.version.name}
+              image={instance.version.image}
+              folder={instance.versionPath}
+              loader={instance.version.loader.name}
+              gameVersion={instance.version.version.id}
+              current={
+                key === activeKey ? (isHome ? "true" : "page") : undefined
+              }
+              isPinned={pinned.includes(key)}
+              isRunning={running.has(instance.version.name)}
+              collapsed={collapsed}
+              t={t}
+              runGame={runGame}
+            />
           );
         })}
 

@@ -3,6 +3,8 @@ import { GameInvite } from "@/types/GameInvite";
 import {
   describeIncomingInvite,
   describeInviteNotification,
+  withInvite,
+  withoutInvite,
 } from "./gameInvite";
 import { MASK } from "@renderer/features/streamer/redact";
 
@@ -28,6 +30,27 @@ const worldInvite: GameInvite = {
     publicAddress: "1.2.3.4",
   },
 };
+
+describe("incoming invites", () => {
+  const from = (senderId: string, inviteId: string): GameInvite => ({
+    ...serverInvite,
+    inviteId,
+    sender: { ...base.sender, _id: senderId },
+  });
+
+  it("keeps the first invite on screen when another friend invites", () => {
+    const invites = withInvite([from("a", "1")], from("b", "2"));
+
+    expect(invites.map((invite) => invite.inviteId)).toEqual(["1", "2"]);
+    expect(withoutInvite(invites, "1")[0].inviteId).toBe("2");
+  });
+
+  it("replaces an older invite of the same friend", () => {
+    const invites = withInvite([from("a", "1")], from("a", "2"));
+
+    expect(invites.map((invite) => invite.inviteId)).toEqual(["2"]);
+  });
+});
 
 describe("describeIncomingInvite", () => {
   it("names the server address for server invites", () => {

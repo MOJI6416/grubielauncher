@@ -8,5 +8,9 @@ export type NotificationClickAction =
       inviteId: string;
     }
   | {
+      type: "group_chat";
+      groupId: string;
+    }
+  | {
       type: "share_open";
     };

@@ -73,6 +73,7 @@ export interface ContentStatusBarProps {
   uncheckedCount: number;
   updatableCount: number;
   updateCheck: UpdateCheckResult;
+  showUpdatesBelow: boolean;
 }
 
 function ActionButton({
@@ -137,11 +138,38 @@ export function ContentStatusBar({
   uncheckedCount,
   updatableCount,
   updateCheck,
+  showUpdatesBelow,
 }: ContentStatusBarProps) {
   const locked = Boolean(lockedHint);
   const runSelection = (action: ContentAction) => {
     onMenuAction(action);
   };
+  const updatesLine = (
+    <StatusLine
+      icon={<CircleArrowUp className="text-success" />}
+      text={t("modManager.availableUpdates", { count: updatableCount })}
+    >
+      {!libraryFacets.includes("update") && (
+        <Button
+          size="xs"
+          variant="ghost"
+          onClick={() => setLibraryFacets(["update"])}
+        >
+          {t("modManager.updatesShow")}
+        </Button>
+      )}
+      <Hint content={lockedHint}>
+        <Button
+          size="xs"
+          variant="outline"
+          disabled={isBusy || locked}
+          onClick={() => applyUpdateFor([...updateCheck.updatable])}
+        >
+          {t("modManager.updateAll")}
+        </Button>
+      </Hint>
+    </StatusLine>
+  );
 
   return (
     <>
@@ -255,30 +283,7 @@ export function ContentStatusBar({
               </Hint>
             </StatusLine>
           ) : bar === "updates" ? (
-            <StatusLine
-              icon={<CircleArrowUp className="text-success" />}
-              text={t("modManager.availableUpdates", { count: updatableCount })}
-            >
-              {!libraryFacets.includes("update") && (
-                <Button
-                  size="xs"
-                  variant="ghost"
-                  onClick={() => setLibraryFacets(["update"])}
-                >
-                  {t("modManager.updatesShow")}
-                </Button>
-              )}
-              <Hint content={lockedHint}>
-                <Button
-                  size="xs"
-                  variant="outline"
-                  disabled={isBusy || locked}
-                  onClick={() => applyUpdateFor([...updateCheck.updatable])}
-                >
-                  {t("modManager.updateAll")}
-                </Button>
-              </Hint>
-            </StatusLine>
+            updatesLine
           ) : bar === "unchecked" ? (
             <StatusLine
               icon={<CloudOff />}
@@ -379,6 +384,10 @@ export function ContentStatusBar({
             </StatusLine>
           ) : null}
         </div>
+      </Collapse>
+
+      <Collapse show={showUpdatesBelow}>
+        <div className="pb-2">{updatesLine}</div>
       </Collapse>
     </>
   );

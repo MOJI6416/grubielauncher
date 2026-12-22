@@ -30,6 +30,7 @@ import {
 } from "../utilities/worlds";
 import { IVersionConf } from "@/types/IVersion";
 import { IWorldStatistics } from "@/types/World";
+import { normalizeWorldStatistics } from "@/shared/worldStatistics";
 import { IGuestWorldStatsUpload } from "@/types/Achievements";
 import {
   isValidGatewayUrl,
@@ -543,6 +544,11 @@ export class LanShareService extends EventEmitter {
         this.stateStore.patch({
           visibility,
         });
+
+        if (state.visibility === "public" && visibility !== "public") {
+          this.proxyManager.closeUnverifiedStreams("guest_access_closed");
+          this.enforceHostControls();
+        }
 
         return {
           ok: true,
@@ -1495,11 +1501,11 @@ export class LanShareService extends EventEmitter {
 
         let data: IWorldStatistics | null = null;
         try {
-          data = await fs.readJSON(filePath);
+          data = normalizeWorldStatistics(await fs.readJSON(filePath));
         } catch {
           continue;
         }
-        if (!data?.stats) continue;
+        if (!data) continue;
 
         players.push({ uuid, stats: reduceStatsToAchievementStats(data) });
       }

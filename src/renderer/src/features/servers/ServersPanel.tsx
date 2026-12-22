@@ -272,20 +272,26 @@ export function ServersPanel({
       const removed = servers[index];
       if (!removed) return;
 
+      const wasQuickConnect =
+        quickConnectIp === removed.ip &&
+        !servers.some((entry, i) => i !== index && entry.ip === removed.ip);
+
       setServers((prev) => prev.filter((_, i) => i !== index));
       setSelected((current) => (index < current ? current - 1 : current));
       setMode("details");
+      if (wasQuickConnect) setQuickConnectIp("");
 
-      showUndoToast(t("servers.deleted"), () =>
+      showUndoToast(t("servers.deleted"), () => {
         setServers((prev) => {
           if (prev.includes(removed)) return prev;
           const next = [...prev];
           next.splice(Math.min(index, next.length), 0, removed);
           return next;
-        }),
-      );
+        });
+        if (wasQuickConnect) setQuickConnectIp(removed.ip);
+      });
     },
-    [servers, setServers, t],
+    [quickConnectIp, servers, setQuickConnectIp, setServers, t],
   );
 
   const move = useCallback(
@@ -696,6 +702,9 @@ export function ServersPanel({
                   onSubmit={(server) => {
                     if (mode !== "edit") countFeature("servers.add");
                     if (mode === "edit") {
+                      if (current && quickConnectIp === current.ip) {
+                        setQuickConnectIp(server.ip);
+                      }
                       setServers((prev) =>
                         prev.map((entry, index) =>
                           index === selected ? server : entry,

@@ -15,6 +15,7 @@ import { createInstance } from "@renderer/features/newInstance/createInstance";
 import { resolvePackVersions } from "@renderer/features/newInstance/resolvePackVersions";
 import { suggestInstanceName } from "@renderer/features/newInstance/nameValidation";
 import { instanceKey } from "@renderer/features/instances/selectors";
+import { openNewInstance } from "@renderer/features/instances/newInstance";
 import { loaderRequiresBackend } from "@renderer/utilities/connectivity";
 import { describeNotEnoughSpace, isNotEnoughSpace } from "@renderer/utilities/diskRoom";
 import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
@@ -74,6 +75,43 @@ export function answerUnknownJars(
   reviews.get(id)?.(install);
 }
 
+const REVIEW_TOAST = "launcher-import-review";
+const REVIEW_TOAST_DELAY_MS = 400;
+let shownReviews = 0;
+
+export function trackShownReview(): () => void {
+  shownReviews += 1;
+  toast.dismiss(REVIEW_TOAST);
+
+  return () => {
+    shownReviews -= 1;
+    remindOfReview();
+  };
+}
+
+function remindOfReview(): void {
+  window.setTimeout(() => {
+    if (reviews.size === 0 || shownReviews > 0) return;
+
+    const title = i18n.t("launcherImport.reviewWaiting");
+    toast.warning(title, {
+      id: REVIEW_TOAST,
+      duration: Infinity,
+      description: i18n.t("launcherImport.status.reviewing"),
+      action: {
+        label: i18n.t("launcherImport.reviewOpen"),
+        onClick: () => openNewInstance({ source: "launchers" }),
+      },
+    });
+    if (!document.hasFocus()) {
+      void api.other.notify({
+        title,
+        body: i18n.t("launcherImport.status.reviewing"),
+      });
+    }
+  }, REVIEW_TOAST_DELAY_MS);
+}
+
 function waitForReview(
   id: string,
   signal: AbortSignal,
@@ -81,10 +119,12 @@ function waitForReview(
   return new Promise((resolve) => {
     const finish = (install: ReadonlySet<string> | null) => {
       reviews.delete(id);
+      if (reviews.size === 0) toast.dismiss(REVIEW_TOAST);
       resolve(install);
     };
     if (signal.aborted) return finish(null);
     reviews.set(id, finish);
+    remindOfReview();
     signal.addEventListener("abort", () => finish(null), { once: true });
   });
 }

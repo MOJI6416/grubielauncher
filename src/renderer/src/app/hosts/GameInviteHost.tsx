@@ -5,7 +5,9 @@ import { GameInvite } from "@/types/GameInvite";
 import { GameInviteDialog } from "@renderer/features/friends/GameInviteDialog";
 import {
   describeInviteNotification,
-  incomingInviteAtom,
+  incomingInvitesAtom,
+  withInvite,
+  withoutInvite,
 } from "@renderer/features/friends/gameInvite";
 import { friendSocketAtom, localFriendsAtom } from "@renderer/stores/atoms";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
@@ -21,7 +23,7 @@ export function GameInviteHost() {
   const friendSocket = useAtomValue(friendSocketAtom);
   const localFriends = useAtomValue(localFriendsAtom);
   const localFriendsRef = useLatestRef(localFriends);
-  const [invite, setInvite] = useAtom(incomingInviteAtom);
+  const [invites, setInvites] = useAtom(incomingInvitesAtom);
 
   useEffect(() => {
     if (!friendSocket) return;
@@ -32,7 +34,7 @@ export function GameInviteHost() {
       );
       if (lf?.isMuted) return;
 
-      setInvite(incoming);
+      setInvites((list) => withInvite(list, incoming));
 
       const notification = describeInviteNotification(
         incoming,
@@ -45,7 +47,7 @@ export function GameInviteHost() {
         body: () => tRef.current(notification.messageKey, notification.params),
         face: { _id: incoming.sender._id, nickname: incoming.sender.nickname },
         accept: () => {
-          setInvite(null);
+          setInvites((list) => withoutInvite(list, incoming.inviteId));
           void acceptGameInvite(incoming);
         },
       });
@@ -66,9 +68,18 @@ export function GameInviteHost() {
     return () => {
       friendSocket.off("gameInvite", onGameInvite);
     };
-  }, [friendSocket, localFriendsRef, setInvite, tRef]);
+  }, [friendSocket, localFriendsRef, setInvites, tRef]);
 
+  const invite = invites[0];
   if (!invite) return null;
 
-  return <GameInviteDialog invite={invite} onClose={() => setInvite(null)} />;
+  return (
+    <GameInviteDialog
+      key={invite.inviteId}
+      invite={invite}
+      onClose={() =>
+        setInvites((list) => withoutInvite(list, invite.inviteId))
+      }
+    />
+  );
 }

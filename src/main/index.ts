@@ -15,6 +15,7 @@ import {
   createMainWindow,
   mainWindow,
   revealMainWindow,
+  setGameEndsWithLauncherProbe,
   showMainWindow,
   wasMainWindowCreated,
 } from "./windows/mainWindow";
@@ -32,6 +33,7 @@ import { initMirrorState } from "./utilities/mirrorState";
 import { scheduleApiRouteProbe } from "./utilities/apiRouteProbe";
 import {
   clearUpdateAttempt,
+  isUnfinishedUpdate,
   isUpdateLoop,
   readUpdateAttempt,
 } from "./utilities/updateLoopGuard";
@@ -51,7 +53,7 @@ import {
 } from "./utilities/backgroundUpdates";
 import { recoverWindowsStartup } from "./utilities/windowsStartup";
 import { scheduleUpdateInstall } from "./utilities/updateInstall";
-import { loadAutoUpdater } from "./utilities/autoUpdater";
+import { prepareAutoUpdater } from "./utilities/autoUpdater";
 import { verifyDownloadedUpdate } from "./utilities/updateSignature";
 import { getDataRoot } from "./utilities/dataRoot";
 import { getPortableRoot, isPortable } from "./utilities/portable";
@@ -482,6 +484,10 @@ if (!gotTheLock) {
     handleDeepLinkUrl(url);
   });
 
+  setGameEndsWithLauncherProbe(
+    () => process.platform === "win32" && gameRuntime.processes.size > 0,
+  );
+
   app.whenReady().then(async () => {
     electronApp.setAppUserModelId("com.grubielauncher");
     installAppMenu();
@@ -580,17 +586,26 @@ if (!gotTheLock) {
         );
       }
       flushPendingDeepLinks();
+      await prepareAutoUpdater();
+      startBackgroundUpdateChecks({
+        onInstall: (pending) => {
+          isUpdateInstallPending = pending;
+        },
+      });
       return;
     }
 
-    if (updateAttempt) await clearUpdateAttempt(updateAttemptDir);
+    if (
+      updateAttempt &&
+      !isUnfinishedUpdate(updateAttempt, runningCopy, Date.now())
+    ) {
+      await clearUpdateAttempt(updateAttemptDir);
+    }
 
     if (!startHidden) createUpdaterWindow();
     createMainWindow({ deferShow: true });
 
-    const autoUpdater = await loadAutoUpdater();
-    autoUpdater.disableDifferentialDownload = true;
-    autoUpdater.autoInstallOnAppQuit = false;
+    const autoUpdater = await prepareAutoUpdater();
 
     let updateFlowSettled = false;
     let mirrorFeedTried = false;

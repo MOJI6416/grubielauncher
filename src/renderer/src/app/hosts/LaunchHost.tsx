@@ -134,6 +134,7 @@ export function LaunchHost() {
 
       {checkFailed && (
         <Confirmation
+          closable
           onClose={() => setCheckFailed(null)}
           title={t("versions.updateCheckFailedQuestion")}
           content={[
@@ -163,6 +164,7 @@ export function LaunchHost() {
 
       {isUpdateOpen && (
         <Confirmation
+          closable
           onClose={() => {
             if (isLoading) return;
             takePendingLaunch();
@@ -198,7 +200,9 @@ export function LaunchHost() {
                 const store = getDefaultStore();
                 const sv = store.get(selectedVersionAtom);
                 const s0 = store.get(settingsAtom);
-                const acc = store.get(accountAtom);
+                const acc =
+                  store.get(pendingLaunchAtom)?.account ??
+                  store.get(accountAtom);
                 if (!sv || !s0) return;
 
                 setIsLoading(true);
@@ -314,17 +318,23 @@ export function LaunchHost() {
               const s0 = store.get(settingsAtom);
               if (!sv || !s0) return;
 
-              const hasBlockedPaths = applyBlockedModFilePaths(
-                sv.version.loader.mods,
-                bMods,
-              );
-              if (hasBlockedPaths) await sv.save();
+              try {
+                const hasBlockedPaths = applyBlockedModFilePaths(
+                  sv.version.loader.mods,
+                  bMods,
+                );
+                if (hasBlockedPaths) await sv.save();
 
-              const versionMods = new Mods(s0, sv.version);
-              await versionMods.check();
-
-              setIsUpdateOpen(false);
-              setIsLoading(false);
+                const versionMods = new Mods(s0, sv.version);
+                await versionMods.check();
+              } catch (error) {
+                takePendingLaunch();
+                showFailureToast(t("versions.updateError"), error);
+                return;
+              } finally {
+                setIsUpdateOpen(false);
+                setIsLoading(false);
+              }
 
               await runGame({
                 ...takePendingLaunch(),

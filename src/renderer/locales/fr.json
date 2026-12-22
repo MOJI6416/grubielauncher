@@ -88,7 +88,8 @@
     "removeFailed": "Le compte n’a pas été supprimé",
     "switchFailed": "Impossible de changer de compte",
     "loadFailedTitle": "Impossible de lire la liste des comptes",
-    "loadFailedHint": "Vos comptes ne sont pas supprimés : réessayez quand accounts.json sera accessible.",
+    "loadFailedHint": "Réessayez ou reconnectez-vous : l'ancienne liste restera dans accounts.broken.json.",
+    "startOver": "Se reconnecter",
     "uuid": "UUID",
     "friendCode": "Code ami",
     "capabilities": "Ce que ce compte permet",
@@ -359,7 +360,7 @@
     "applyAfterRestart": "prend effet après le redémarrage du serveur",
     "runErrorChosenJava": "La Java choisie est indisponible, changez-la dans les paramètres",
     "viewLabel": "Section du serveur",
-    "closeQuestion": "Arrêter le serveur et fermer le launcher \u0001",
+    "closeQuestion": "Arrêter le serveur et fermer le launcher ?",
     "addressFriends": "Pour les amis",
     "friendsAction": "Ouvrir aux amis via Grubie",
     "friendsNeedsRun": "Démarrez le serveur pour l’ouvrir à vos amis",
@@ -831,7 +832,7 @@
     "disable": "Désactiver",
     "incompatible": "Aucun fichier adapté à cette version",
     "incompatibleOn": "{{provider}} n’a aucun fichier pour Minecraft {{version}} — pas de mises à jour de là",
-    "notDownloaded": "Pas encore téléchargé",
+    "notDownloaded": "Fichier absent",
     "translate": "Traduire la description",
     "selectedCount_one": "{{count}} sélectionné",
     "selectedCount_many": "{{count}} sélectionnés",
@@ -1242,6 +1243,7 @@
     "linkNotFoundHint": "Ni sur Modrinth ni sur CurseForge",
     "linkUnsupportedHint": "Utilisez un lien vers une page Modrinth ou CurseForge",
     "applyCancelledHint": "L’instance est restée telle quelle",
+    "applyDropped": "La modification précédente n'a pas été enregistrée : recommencez",
     "applyBlockedSkippedHint": "Son fichier est à télécharger manuellement"
   },
   "nav": {
@@ -1712,6 +1714,8 @@
     "highPriority": "Priorité élevée du jeu",
     "saved": "Enregistré",
     "saveFailed": "Impossible d’enregistrer les paramètres",
+    "readFailed": "Paramètres illisibles : valeurs par défaut utilisées",
+    "readFailedSaved": "L’ancien fichier est enregistré sous {{file}}",
     "language": "Langue de l’interface",
     "mb": "Mo",
     "devMode": "Afficher les erreurs",
@@ -2658,6 +2662,9 @@
     },
     "repair": "Réparer",
     "repairHint": "Fichiers du jeu manquants : ils seront retéléchargés.",
+    "startsAfterDownload": "Le jeu se lancera une fois ses fichiers téléchargés",
+    "worldBusy": "Un monde est encore en cours de traitement",
+    "worldBusyHint": "Attendez la fin, puis relancez le jeu",
     "integrityHint": "Retélécharge les fichiers du jeu et des mods manquants ou abîmés",
     "integrityBlocked": {
       "noAccount": "Choisissez un compte pour vérifier les fichiers",
@@ -2775,8 +2782,11 @@
     "publicUpdateAsk": "Mettre à jour la publication pour tout le monde ?",
     "notSavedAsk": "Quitter sans enregistrer ?",
     "configNotSavedAsk": "Quitter sans enregistrer le fichier ?",
-    "closeUnsavedQuestion": "Fermer le launcher sans enregistrer \u0001",
-    "updateBeforeLaunchQuestion": "Mettre à jour l’instance avant le lancement \u0001",
+    "closeUnsavedQuestion": "Fermer le launcher sans enregistrer ?",
+    "closeGameQuestion": "Fermer le launcher et le jeu ?",
+    "closeGameHint": "Ce que le monde n’a pas encore enregistré sera perdu.",
+    "closeGameAndQuit": "Fermer les deux",
+    "updateBeforeLaunchQuestion": "Mettre à jour l’instance avant le lancement ?",
     "updateCheckFailedQuestion": "Vérifier à nouveau la mise à jour ?",
     "playAsk": {
       "title": "Enregistrer les modifications et jouer ?",
@@ -3548,7 +3558,9 @@
         "publicHint": "Un monde en réseau ne vérifie pas les comptes : quiconque connaît l’adresse peut entrer sous n’importe quel pseudo.",
         "invite": "Invités",
         "inviteHint": "Seuls les amis de la liste entrent : elle est gardée pour ce monde.",
-        "publicShort": "Public"
+        "publicShort": "Public",
+        "strangersLeft": "Les joueurs arrivés par l'adresse ont été déconnectés",
+        "strangersLeftHint": "Vos amis peuvent revenir depuis le launcher"
       },
       "address": {
         "copy": "Copier l’adresse",
@@ -4021,6 +4033,8 @@
     "exported": "Monde exporté",
     "exportError": "Impossible d’exporter le monde",
     "import": "Importer",
+    "dropHint": "Déposez l'archive .zip du monde",
+    "dropUnsupported": "Seule l'archive .zip d'un monde peut être déposée dans l'onglet Mondes",
     "imported": "Monde importé",
     "importError": "Impossible d’importer le monde",
     "transferErrors": {
@@ -4257,8 +4271,8 @@
       "reset": "Le temps d’occupation de {{count, number}} chunks dans {{regions}} régions sera remis à zéro.",
       "backup": "Créer d’abord une sauvegarde",
       "backupHint": "Tout le monde est archivé avant toute modification. Les grands mondes prennent du temps.",
-      "deleteQuestion": "Supprimer les chunks sélectionnés \u0001",
-      "resetQuestion": "Réinitialiser le temps à proximité des chunks sélectionnés \u0001"
+      "deleteQuestion": "Supprimer les chunks sélectionnés ?",
+      "resetQuestion": "Réinitialiser le temps à proximité des chunks sélectionnés ?"
     },
     "done": {
       "delete_one": "{{count, number}} chunk supprimé",
@@ -4303,6 +4317,8 @@
     "deleteError": "Impossible de supprimer la sauvegarde",
     "empty": "Aucune sauvegarde pour l’instant",
     "emptyHint": "Créez-en une manuellement ou activez les sauvegardes auto dans les paramètres.",
+    "loadError": "Impossible de lire la liste des sauvegardes",
+    "loadErrorHint": "Les sauvegardes elles-mêmes sont toujours sur le disque.",
     "autoOn": "Sauvegardes auto activées, les {{keep}} dernières sont gardées",
     "autoOff": "Sauvegardes auto désactivées",
     "triggers": {
@@ -4337,10 +4353,15 @@
     "coversLastSession": "Plus récente que votre dernière session — rien n’est perdu",
     "behindWorld": "La restauration ramène le monde {{time}} en arrière",
     "deleteConfirmDated": "La sauvegarde du {{date}} sera supprimée du disque.",
-    "restoreQuestion": "Restaurer le monde depuis cette sauvegarde \u0001",
-    "deleteQuestion": "Supprimer cette sauvegarde \u0001",
-    "preservedDeleteQuestion": "Supprimer les fichiers du monde conservés \u0001",
-    "failedHint": "Vérifiez l’espace libre sur le disque"
+    "restoreQuestion": "Restaurer le monde depuis cette sauvegarde ?",
+    "deleteQuestion": "Supprimer cette sauvegarde ?",
+    "preservedDeleteQuestion": "Supprimer les fichiers du monde conservés ?",
+    "failedHint": "Vérifiez l’espace libre sur le disque",
+    "lostTitle": "Mondes supprimés",
+    "lostHint": "Le monde est supprimé, mais ses sauvegardes sont conservées",
+    "lostCount_one": "{{count}} sauvegarde",
+    "lostCount_many": "{{count}} sauvegardes",
+    "lostCount_other": "{{count}} sauvegardes"
   },
   "achievements": {
     "title": "Succès",
@@ -5535,6 +5556,7 @@
       "updates": "Mises à jour",
       "nothingToCheck": "Rien à vérifier",
       "allCurrent": "Tout est à jour",
+      "updatesUnchecked": "Non vérifiés : {{count}}",
       "keepBackups": "Sauvegardes conservées",
       "name": "Nom",
       "skin": "Skin",
@@ -5778,7 +5800,8 @@
     "runToCreate": "Lancer le jeu",
     "pickFile": "Choisissez un fichier",
     "saved": "Fichier enregistré",
-    "savedOverExternal": "La version du disque est dans « Copies du fichier »",
+    "changedOnDisk": "Le fichier a changé pendant votre édition",
+    "changedOnDiskHint": "Vérifiez les changements puis enregistrez à nouveau",
     "saveFailed": "Impossible d’enregistrer le fichier",
     "saveFailedHint": "Fermez le jeu ou le programme qui utilise ce fichier",
     "backupFailedHint": "Copie non créée, le fichier est inchangé",
@@ -6089,7 +6112,7 @@
     "closeHint": "L’installation s’arrête et l’instance devra être réinstallée.",
     "closeHintNamed": "L’installation de « {{name}} » s’arrête et devra être refaite.",
     "closeStopAndQuit": "Interrompre et fermer",
-    "closeQuestion": "Interrompre l’installation et fermer le launcher \u0001",
+    "closeQuestion": "Interrompre l’installation et fermer le launcher ?",
     "cancelInstallTitle": "Annuler l’installation de « {{name}} » ?",
     "cancelTaskTitle": "Interrompre la tâche pour « {{name}} » ?",
     "cancelTaskBody": "La tâche s’arrête à l’étape en cours et peut être relancée.",
@@ -6760,6 +6783,7 @@
     "fileFilter": "Mods jar",
     "importFailed": "Impossible d’ajouter le fichier",
     "saveFailed": "Impossible d’enregistrer les mods jar",
+    "removeFailed": "Impossible de supprimer le fichier",
     "card": {
       "count": "Mods jar : {{active}} activés sur {{total}}",
       "none": "Aucun mod jar",
@@ -6772,7 +6796,8 @@
       "missing": "Fichier introuvable",
       "moveUp": "Monter",
       "moveDown": "Descendre",
-      "remove": "Retirer"
+      "remove": "Retirer",
+      "removed": "Mod jar supprimé"
     },
     "base": {
       "title": "Base du jeu",
@@ -6781,7 +6806,9 @@
       "replacing": "Remplace client.jar",
       "replacementOff": "Désactivé — le client.jar vanilla est utilisé",
       "replace": "Remplacer par un fichier…",
-      "restore": "Revenir au vanilla"
+      "restore": "Revenir au vanilla",
+      "replaced": "Base du jeu remplacée",
+      "restored": "Fichier vanilla du jeu rétabli"
     },
     "notes": {
       "title": "Comment ça marche",
@@ -7544,6 +7571,8 @@
     },
     "open": "Ouvrir",
     "progressTitle": "Transfert des instances",
+    "reviewWaiting": "L'import attend votre réponse",
+    "reviewOpen": "Vérifier",
     "finishedTitle": "Transfert terminé",
     "footer": {
       "running": "{{count}} sur {{total}} terminées : vous pouvez réduire, le transfert continue",

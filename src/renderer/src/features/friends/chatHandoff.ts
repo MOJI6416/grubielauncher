@@ -32,7 +32,11 @@ export function handOffToChat(target: ChatTarget, files: File[]) {
     return;
   }
 
-  store.set(openGroupChatIdAtom, target.id);
+  openGroupChat(target.id);
+}
+
+export function openGroupChat(groupId: string) {
+  getDefaultStore().set(openGroupChatIdAtom, groupId);
   navigate({ name: "people", section: "groups" });
 }
 

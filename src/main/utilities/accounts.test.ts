@@ -29,6 +29,7 @@ import {
   mutateAccountsConfig,
   readAccountsConfig,
   saveAccountsConfig,
+  setAsideUnreadableAccounts,
 } from "./accounts";
 import { IAccountConf } from "@/types/Account";
 
@@ -323,6 +324,29 @@ describe("unreadable store never gets overwritten", () => {
 
     expect(await fs.readFile(accountsPath, "utf-8")).toBe(accountsBefore);
     expect(await fs.readFile(secretsPath, "utf-8")).toBe("not json at all");
+  });
+
+  it("sets a broken list aside so the player can sign in again", async () => {
+    await seedOneAccount();
+    const secretsBefore = await fs.readFile(secretsPath, "utf-8");
+    await fs.writeFile(accountsPath, "{ broken json");
+
+    await setAsideUnreadableAccounts();
+
+    expect((await loadAccountsConfig()).accounts).toEqual([]);
+    expect(
+      await fs.readFile(
+        path.join(launcherDir, "accounts.broken.json"),
+        "utf-8",
+      ),
+    ).toBe("{ broken json");
+    expect(await fs.readFile(secretsPath, "utf-8")).toBe(secretsBefore);
+  });
+
+  it("leaves a readable list where it is", async () => {
+    await seedOneAccount();
+    await setAsideUnreadableAccounts();
+    expect((await loadAccountsConfig()).accounts).toHaveLength(1);
   });
 
   it("keeps saving once the store is readable again", async () => {

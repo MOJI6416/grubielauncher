@@ -2,6 +2,8 @@ import type { IJarMod, IJarModSet, ILaunchOverride } from "@/types/IVersion";
 
 export const JAR_MOD_EXTENSIONS = ["jar", "zip"];
 
+export const JAR_MODS_FOLDER = "jarmods";
+
 interface JarModHolder {
   jarMods?: IJarMod[];
   mainJar?: IJarMod;

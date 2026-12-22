@@ -146,7 +146,19 @@ export interface LaunchHookRefusal {
   timedOut: boolean;
 }
 
-export type LaunchOutcome = boolean | LaunchHookRefusal;
+export interface WorldBusyRefusal {
+  refused: "worldBusy";
+}
+
+export type LaunchOutcome = boolean | LaunchHookRefusal | WorldBusyRefusal;
+
+export function isWorldBusyRefusal(value: unknown): value is WorldBusyRefusal {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    (value as { refused?: unknown }).refused === "worldBusy"
+  );
+}
 
 export function isLaunchRefusal(value: unknown): value is LaunchHookRefusal {
   return (

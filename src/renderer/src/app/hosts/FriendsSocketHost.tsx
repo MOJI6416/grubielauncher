@@ -107,6 +107,10 @@ export function FriendsSocketHost() {
     resetFriendShareWatch();
     const handleSharePresence = () => void checkFriendShares();
     const requestFriends = () => socketIo.emit("getFriends");
+    const announcePresence = () => {
+      const presence = store.get(ownPresenceAtom);
+      if (presence.versionName) socketIo.emit("friendUpdate", { ...presence });
+    };
     const requestGroups = () => {
       socketIo.emit("getGroupInvites");
       void loadGroups();
@@ -119,6 +123,7 @@ export function FriendsSocketHost() {
       flushChatDrafts(socketIo, ad.sub, store.get(selectedFriendAtom));
 
     socketIo.on("connect", handleSharePresence);
+    socketIo.on("connect", announcePresence);
     socketIo.on("connect", requestFriends);
     socketIo.on("connect", requestGroups);
     socketIo.on("connect", sendQueuedMessages);
@@ -135,6 +140,7 @@ export function FriendsSocketHost() {
       unbindOutbox();
       socketIo.off("connect_error", refreshSession);
       socketIo.off("connect", handleSharePresence);
+      socketIo.off("connect", announcePresence);
       socketIo.off("connect", requestFriends);
       socketIo.off("connect", requestGroups);
       socketIo.off("connect", sendQueuedMessages);

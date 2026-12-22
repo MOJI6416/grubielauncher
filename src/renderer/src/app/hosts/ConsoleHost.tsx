@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { useSetAtom } from "jotai";
 import { IConsoleMessage } from "@/types/Console";
 import { consolesAtom } from "@renderer/stores/atoms";
+import { withRunningGames } from "@renderer/features/launch/runningGames";
+import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 
 const api = window.api;
 const MAX_CONSOLE_MESSAGES = 1000;
@@ -24,6 +26,16 @@ export function ConsoleHost() {
         });
       },
     );
+
+    void api.game
+      .listRunning()
+      .then((running) =>
+        setConsoles((prev) => {
+          const consoles = withRunningGames(prev.consoles, running);
+          return consoles === prev.consoles ? prev : { consoles };
+        }),
+      )
+      .catch(ignoreFailure);
 
     const pendingMessages = new Map<string, IConsoleMessage[]>();
     let flushHandle: number | null = null;

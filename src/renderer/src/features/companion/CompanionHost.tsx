@@ -108,14 +108,15 @@ async function joinFromGame(friendId: string): Promise<Outcome> {
   const share = store.get(activeFriendSharesAtom).find((entry) => entry.hostUserId === friendId);
   const presence = friendPresence(friend, share);
   if (presence.kind !== "playing" || !presence.hasJoinTarget) return failed("not_found");
-  await joinFriendWorld({
+  const outcome = await joinFriendWorld({
     versionCode: presence.joinVersionCode,
     hostNickname: friend.user.nickname,
     slug: share?.slug,
     address: friend.serverAddress || undefined,
     hostUserId: friendId,
   });
-  return { ok: true };
+  if (outcome === "joined") return { ok: true };
+  return failed(outcome === "unfinished" ? "unknown" : outcome);
 }
 
 async function sendScreenshotFromGame(path: string, friendId: string): Promise<Outcome> {

@@ -137,6 +137,7 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
   const [view, setView] = useState<"console" | "players" | "settings">(
     "console",
   );
+  const [pendingSettings, setPendingSettings] = useState(0);
   const [runState, setRunState] = useState<ServerRunState>("stopped");
   const [isOpeningForFriends, setIsOpeningForFriends] = useState(false);
   const admin = useServerAdmin(serverPath, runState === "running");
@@ -669,6 +670,14 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
                 (value) => ({
                   value,
                   label: t(`serverManager.view.${value}`),
+                  ...(value === "settings" && pendingSettings > 0
+                    ? {
+                        count: pendingSettings,
+                        hint: t("serverManager.pendingChanges", {
+                          total: pendingSettings,
+                        }),
+                      }
+                    : {}),
                 }),
               )}
               onChange={setView}
@@ -728,17 +737,11 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
           </div>
         </header>
 
-        {view === "players" && serverPath ? (
-          <ServerPlayersPanel
-            snapshot={admin.snapshot}
-            isRunning={runState === "running" && !isForeign}
-            perform={admin.perform}
-            refresh={admin.refresh}
-          />
-        ) : view === "settings" && serverPath ? (
+        {serverPath && (view === "settings" || pendingSettings > 0) && (
           <ServerSettingsPanel
             serverPath={serverPath}
             conf={server}
+            hidden={view !== "settings"}
             runningPort={isRunning ? port : undefined}
             resourcePacks={
               version?.version.loader.mods.filter(
@@ -749,8 +752,18 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
               setServer(next);
               void readSettings();
             }}
+            onPendingChange={setPendingSettings}
           />
-        ) : (
+        )}
+
+        {view === "players" && serverPath ? (
+          <ServerPlayersPanel
+            snapshot={admin.snapshot}
+            isRunning={runState === "running" && !isForeign}
+            perform={admin.perform}
+            refresh={admin.refresh}
+          />
+        ) : view === "settings" && serverPath ? null : (
           <div className="grid min-h-0 grid-cols-[minmax(0,1fr)_19rem] gap-3">
             <ServerConsole
               lines={log}

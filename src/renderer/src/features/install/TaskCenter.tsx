@@ -19,6 +19,7 @@ import {
   installQueuedAtom,
   taskCenterOpenAtom,
   taskCenterViewAtom,
+  viewedFailuresAtom,
 } from "./installUi";
 
 function ProgressRing({
@@ -74,6 +75,7 @@ function ProgressRing({
 export function TaskCenter() {
   const [isOpen, setOpen] = useAtom(taskCenterOpenAtom);
   const setView = useSetAtom(taskCenterViewAtom);
+  const setViewedFailures = useSetAtom(viewedFailuresAtom);
   const progress = useAtomValue(installProgressAtom);
   const queued = useAtomValue(installQueuedAtom);
   const failures = useAtomValue(installFailuresAtom);
@@ -107,7 +109,9 @@ export function TaskCenter() {
       open={isOpen}
       onOpenChange={(next) => {
         setOpen(next);
-        if (next) setView(hasUnseenFailures ? "failures" : "tasks");
+        if (!next) return;
+        setViewedFailures(null);
+        setView(hasUnseenFailures ? "failures" : "tasks");
       }}
     >
       <Hint content={triggerLabel} side="bottom">

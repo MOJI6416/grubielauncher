@@ -349,12 +349,20 @@ export function PlayTogether() {
           shareState.sessionId &&
           shareState.visibility !== target.visibility
         ) {
+          const strangers =
+            shareState.visibility === "public"
+              ? sharePeers.filter((peer) => !peer.guestUserId).length
+              : 0;
           const result = await api.share.updateShareVisibility(
             target.visibility,
           );
           if (!result.ok) {
             revert();
             reportError(result.error);
+          } else if (strangers > 0) {
+            toast.info(t("share.panel.access.strangersLeft"), {
+              description: t("share.panel.access.strangersLeftHint"),
+            });
           }
         }
       } finally {
@@ -367,8 +375,10 @@ export function PlayTogether() {
       hasTarget,
       hostRef,
       reportError,
+      sharePeers,
       shareState.sessionId,
       shareState.visibility,
+      t,
     ],
   );
 

@@ -43,6 +43,13 @@ export async function listModFiles(
   return pending;
 }
 
+export function isInListing(
+  listing: ReadonlySet<string>,
+  fileName: string,
+): boolean {
+  return listing.has(fileName) || listing.has(`${fileName}.disabled`);
+}
+
 export function forgetAllModFiles(versionPath: string): void {
   const prefix = `${versionPath}|`;
   for (const key of [...listings.keys()]) {

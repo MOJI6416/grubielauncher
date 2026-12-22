@@ -2,6 +2,7 @@ import { type DragEvent, memo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Ban,
+  CircleAlert,
   CircleArrowUp,
   CloudOff,
   Copy,
@@ -13,6 +14,7 @@ import {
   Pin,
   Plus,
   ShieldQuestion,
+  Trash2,
   Undo2,
 } from "@/components/icons";
 import { Provider } from "@/types/ModManager";
@@ -60,6 +62,8 @@ export interface ContentRowActions {
   onOpen: (entry: ContentEntry) => void;
   onSelect: (entry: ContentEntry, gesture: SelectionGesture) => void;
   onInstall: (entry: ContentEntry) => void;
+  onFetch: (entry: ContentEntry) => void;
+  onDelete: (entry: ContentEntry) => void;
   onUpdate: (entry: ContentEntry) => void;
   onRestore: (entry: ContentEntry) => void;
   onToggleEnabled: (entry: ContentEntry, enabled: boolean) => void;
@@ -179,12 +183,13 @@ export const ContentRow = memo(function ContentRow({
   const isOff = isLibrary && !isEnabled && !entry.pendingRemoved;
   const sections = menuOpen || contextOpen ? actions.menuFor(entry) : [];
 
-  const isDownloading = isLibrary && fileMissing && isInstalling;
+  const isDownloading = fileMissing && isInstalling;
+  const isAbsent = fileMissing && !isDownloading && !entry.pendingRemoved;
   const subline = entry.pendingRemoved
     ? t("modManager.deleted")
-    : isDownloading
+    : isLibrary && isDownloading
       ? t("modManager.installing")
-      : isLibrary && fileMissing
+      : isLibrary && isAbsent
         ? t("modManager.notDownloaded")
         : isOff
           ? t("modManager.disabledState")
@@ -202,6 +207,20 @@ export const ContentRow = memo(function ContentRow({
       ? `${change.from} → ${change.to}`
       : change.to
     : t("common.update");
+
+  const fetchButton = (
+    <Hint content={lockedHint}>
+      <Button
+        size="xs"
+        variant="outline"
+        disabled={isBusy || locked}
+        onClick={() => actions.onFetch(entry)}
+      >
+        <Plus />
+        {t("modManager.install")}
+      </Button>
+    </Hint>
+  );
 
   return (
     <ContextMenu onOpenChange={setContextOpen}>
@@ -307,15 +326,12 @@ export const ContentRow = memo(function ContentRow({
               <span
                 className={cn(
                   "flex min-w-0 items-center gap-1 text-xs",
-                  isLibrary &&
-                    fileMissing &&
-                    !isDownloading &&
-                    !entry.pendingRemoved
+                  isLibrary && isAbsent
                     ? "text-warning"
                     : "text-muted-foreground",
                 )}
               >
-                {isDownloading && (
+                {isLibrary && isDownloading && (
                   <Loader2 className="size-3 shrink-0 animate-spin" />
                 )}
                 <span className="min-w-0 truncate">{subline}</span>
@@ -324,6 +340,14 @@ export const ContentRow = memo(function ContentRow({
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 text-faint">
+            {!isLibrary && downloads && (
+              <Hint content={t("modManager.facts.downloads")} variant="text">
+                <span className="flex min-w-16 shrink-0 items-center justify-end gap-1 text-xs whitespace-nowrap tabular-nums">
+                  <Download className="size-3.5 shrink-0" />
+                  {downloads}
+                </span>
+              </Hint>
+            )}
             {isPinned && (
               <Mark
                 hint={
@@ -386,20 +410,24 @@ export const ContentRow = memo(function ContentRow({
                 <Copy />
               </Mark>
             )}
-            {!isLibrary && installed && (
-              <span className="flex shrink-0 items-center gap-1 text-xs text-success">
-                <PackageCheck className="size-3.5" />
-                {t("modManager.installed")}
-              </span>
-            )}
-            {!isLibrary && downloads && (
-              <Hint content={t("modManager.facts.downloads")} variant="text">
-                <span className="flex min-w-16 shrink-0 items-center justify-end gap-1 text-xs whitespace-nowrap tabular-nums">
-                  <Download className="size-3.5 shrink-0" />
-                  {downloads}
+            {!isLibrary &&
+              installed &&
+              (isAbsent ? (
+                <span className="ml-1.5 flex shrink-0 items-center gap-1 text-xs text-warning">
+                  <CircleAlert className="size-3.5" />
+                  {t("modManager.notDownloaded")}
                 </span>
-              </Hint>
-            )}
+              ) : isDownloading ? (
+                <span className="ml-1.5 flex shrink-0 items-center gap-1 text-xs text-muted-foreground">
+                  <Loader2 className="size-3.5 animate-spin" />
+                  {t("modManager.installing")}
+                </span>
+              ) : (
+                <span className="ml-1.5 flex shrink-0 items-center gap-1 text-xs text-success">
+                  <PackageCheck className="size-3.5" />
+                  {t("modManager.installed")}
+                </span>
+              ))}
             {metric === "size" && entry.size > 0 && (
               <span className="w-16 shrink-0 text-right text-xs whitespace-nowrap tabular-nums">
                 {formatBytes(entry.size, sizeUnits, 1)}
@@ -433,6 +461,7 @@ export const ContentRow = memo(function ContentRow({
               )
             ) : isLibrary ? (
               <>
+                {isAbsent && canEdit && fetchButton}
                 {hasUpdate && canEdit && (
                   <Hint content={lockedHint ?? updateLabel}>
                     <Button
@@ -469,7 +498,23 @@ export const ContentRow = memo(function ContentRow({
                   </Hint>
                 )}
               </>
-            ) : canEdit && !installed ? (
+            ) : canEdit && installed ? (
+              <>
+                {isAbsent && fetchButton}
+                <Hint content={lockedHint ?? t("common.delete")}>
+                  <Button
+                    size="icon-xs"
+                    variant="outline"
+                    className="hover:text-destructive"
+                    disabled={isBusy || isDownloading || locked}
+                    aria-label={`${t("common.delete")} — ${title}`}
+                    onClick={() => actions.onDelete(entry)}
+                  >
+                    <Trash2 />
+                  </Button>
+                </Hint>
+              </>
+            ) : canEdit ? (
               <Button
                 size="xs"
                 variant="outline"
@@ -486,11 +531,12 @@ export const ContentRow = memo(function ContentRow({
               <Hint content={t("common.more")}>
                 <DropdownMenuTrigger asChild>
                   <Button
-                    size="icon-sm"
-                    variant="ghost"
+                    size={isLibrary ? "icon-sm" : "icon-xs"}
+                    variant={isLibrary ? "ghost" : "outline"}
                     aria-label={`${t("common.more")} — ${title}`}
                     className={cn(
-                      "text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100",
+                      "opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100",
+                      isLibrary && "text-muted-foreground",
                       (menuOpen || isDetailOpen) && "opacity-100",
                     )}
                   >

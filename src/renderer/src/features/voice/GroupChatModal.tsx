@@ -82,13 +82,20 @@ export function GroupChatModal({
   );
 
   useEffect(() => {
-    setGroupUnreads((prev) => {
-      if (!prev[group._id]) return prev;
-      const next = { ...prev };
-      delete next[group._id];
-      saveGroupUnreads(next);
-      return next;
-    });
+    const clear = () => {
+      if (!document.hasFocus()) return;
+      setGroupUnreads((prev) => {
+        if (!prev[group._id]) return prev;
+        const next = { ...prev };
+        delete next[group._id];
+        saveGroupUnreads(next);
+        return next;
+      });
+    };
+    clear();
+
+    window.addEventListener("focus", clear);
+    return () => window.removeEventListener("focus", clear);
   }, [group._id, chat.entries.length, setGroupUnreads]);
 
   const versionsByShareCode = useMemo(() => {

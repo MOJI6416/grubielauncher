@@ -429,7 +429,10 @@ export function Sidebar({
         LazySettingsScreen.preload,
         LazyInstanceScreen.preload,
         LazyAgentScreen.preload,
+        LazyCatalogScreen.preload,
+        LazyScreenshotsScreen.preload,
         preloadProfileScreen,
+        LazyWardrobeScreen.preload,
       ],
       2500,
     );

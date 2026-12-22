@@ -54,6 +54,7 @@ import {
 import { navigate } from "@renderer/navigation/navigate";
 import { instanceKey } from "@renderer/features/instances/selectors";
 import { openTaskCenter } from "@renderer/features/install/installUi";
+import { withLauncherTemp } from "@renderer/features/instances/launcherTemp";
 import {
   lazyWithPreload,
   schedulePreload,
@@ -995,34 +996,39 @@ export function NewInstancePanel({
       setBusy("install");
 
       try {
-        const skipped = skippedJarKeys(jarCheck.unknown, installUnknown);
-        if (skipped.size > 0 && state.pack) {
-          for (const file of await skippedJarFiles(
-            mods,
-            skipped,
-            state.pack,
-            api.path.join,
-          )) {
-            await api.fs.rimraf(file).catch(ignoreFailure);
-          }
-        }
+        const { minecraftVersion } = state;
+        const { instance, extraFilesFailed } = await withLauncherTemp(
+          async () => {
+            const skipped = skippedJarKeys(jarCheck.unknown, installUnknown);
+            if (skipped.size > 0 && state.pack) {
+              for (const file of await skippedJarFiles(
+                mods,
+                skipped,
+                state.pack,
+                api.path.join,
+              )) {
+                await api.fs.rimraf(file).catch(ignoreFailure);
+              }
+            }
 
-        const { instance, extraFilesFailed } = await createInstance({
-          name: state.name,
-          image: state.image,
-          loader: state.loader,
-          loaderVersion: state.loaderVersion,
-          minecraftVersion: state.minecraftVersion,
-          mods: withoutSkipped(mods, skipped),
-          servers: state.servers,
-          options: state.options,
-          runArguments: state.runArguments,
-          quickServer: state.quickServer,
-          pack: state.pack,
-          blockedMods: resolvedBlocked,
-          optifine: state.optifine,
-          signal: controller.signal,
-        });
+            return createInstance({
+              name: state.name,
+              image: state.image,
+              loader: state.loader,
+              loaderVersion: state.loaderVersion,
+              minecraftVersion,
+              mods: withoutSkipped(mods, skipped),
+              servers: state.servers,
+              options: state.options,
+              runArguments: state.runArguments,
+              quickServer: state.quickServer,
+              pack: state.pack,
+              blockedMods: resolvedBlocked,
+              optifine: state.optifine,
+              signal: controller.signal,
+            });
+          },
+        );
 
         setBlockedMods([]);
         const createFeature = CREATE_FEATURES[state.source];
@@ -1098,7 +1104,9 @@ export function NewInstancePanel({
         "versions",
         state.name.trim(),
       );
-      const result = await checkBlockedMods(state.mods, versionPath);
+      const result = await withLauncherTemp(() =>
+        checkBlockedMods(state.mods, versionPath),
+      );
 
       if (controller.signal.aborted) {
         installAbortRef.current = null;

@@ -61,6 +61,7 @@ import {
   entryKey,
   fromCatalogProject,
   canToggleType,
+  installedKey,
 } from "./entries";
 import { TRASH_MAX_AGE_DAYS, TrashEntry } from "./trash";
 import { StatusLine } from "./StatusLine";
@@ -156,7 +157,7 @@ export interface ContentListPaneProps {
   installProject: (entry: ContentEntry, explicit?: ModVersion) => Promise<void>;
   instancePath: string | undefined;
   isBusy: boolean;
-  isInstalling: boolean;
+  isBeingInstalled: (key: string) => boolean;
   lockedHint?: string;
   detailLockedHint?: string;
   isEmptyLibrary: boolean;
@@ -252,7 +253,7 @@ export function ContentListPane({
   installProject,
   instancePath,
   isBusy,
-  isInstalling,
+  isBeingInstalled,
   lockedHint,
   detailLockedHint,
   isEmptyLibrary,
@@ -444,6 +445,7 @@ export function ContentListPane({
 
                 const entry = item.entry;
                 const latest = updateCheck.latest.get(entry.key);
+                const stateKey = installedKey(entry);
 
                 return (
                   <div
@@ -471,7 +473,7 @@ export function ContentListPane({
                       isSelectable={canSelectRows}
                       isEnabled={
                         fileStates.ready
-                          ? !fileStates.disabled.has(entry.key)
+                          ? !fileStates.disabled.has(stateKey)
                           : !entry.markedDisabled
                       }
                       canEdit={canEdit && !isModpacks}
@@ -479,12 +481,10 @@ export function ContentListPane({
                         canEdit &&
                         canToggleType(projectType) &&
                         Boolean(instancePath) &&
-                        fileStates.present.has(entry.key)
+                        fileStates.present.has(stateKey)
                       }
-                      fileMissing={
-                        fileStates.ready && !fileStates.present.has(entry.key)
-                      }
-                      isInstalling={isInstalling}
+                      fileMissing={fileStates.missing.has(stateKey)}
+                      isInstalling={isBeingInstalled(stateKey)}
                       hasUpdate={updateCheck.updatable.has(entry.key)}
                       latestVersion={
                         updateCheck.updatable.has(entry.key) && latest
@@ -765,7 +765,8 @@ export function ContentListPane({
           isTranslating={isTranslating}
           deletionBlockers={deletionPlan.blockers}
           alsoRemoves={deletionPlan.remove.filter(
-            (item) => entryKey(item.provider, item.id) !== detailEntry.key,
+            (item) =>
+              entryKey(item.provider, item.id) !== installedKey(detailEntry),
           )}
           origin={
             scope === "library"
@@ -780,7 +781,7 @@ export function ContentListPane({
           }
           isEnabled={
             fileStates.ready
-              ? !fileStates.disabled.has(detailEntry.key)
+              ? !fileStates.disabled.has(installedKey(detailEntry))
               : !detailEntry.markedDisabled
           }
           canToggle={
@@ -790,8 +791,11 @@ export function ContentListPane({
             !detailEntry.pendingRemoved &&
             canToggleType(detailEntry.projectType) &&
             Boolean(instancePath) &&
-            fileStates.present.has(detailEntry.key)
+            fileStates.present.has(installedKey(detailEntry))
           }
+          fileMissing={fileStates.missing.has(installedKey(detailEntry))}
+          isInstalling={isBeingInstalled(installedKey(detailEntry))}
+          onFetch={() => rowActions.onFetch(detailEntry)}
           onToggleEnabled={(enabled) =>
             rowActions.onToggleEnabled(detailEntry, enabled)
           }

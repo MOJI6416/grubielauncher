@@ -19,17 +19,21 @@ import {
   deleteWorldBackup,
   getVersionPathFromWorldPath,
   getWorldBackupList,
-  isVersionRunning,
+  listLostWorlds,
   reassignPreservedCopies,
   reassignWorldBackups,
+  restoreLostWorld,
   restoreWorldBackup,
 } from '../utilities/worldBackups'
+import { runWorldWork } from '../utilities/worldWork'
 import type { WebContents } from 'electron'
 import { check, handleSafe } from '../utilities/ipc'
 import { sendProgress, throttleProgress } from '../utilities/progressEvents'
 import { assertReadablePath, assertWritablePath } from '../utilities/safePath'
 import {
+  ILostWorld,
   IWorldBackupList,
+  LostWorldRestoreResult,
   WorldBackupCreateResult,
   WorldBackupDeleteResult,
   WorldBackupProgressUpdate,
@@ -59,17 +63,15 @@ import { describeBlocks } from '../utilities/blockInfo'
 import { bakeBlockModels } from '../utilities/blockModels'
 import { readSchematicThumbnail, saveSchematicThumbnail } from '../utilities/schematicThumbnails'
 
-const LIST_FALLBACK: IWorldBackupList = {
-  backups: [],
-  skipReason: null,
-  preserved: [],
-}
 const CREATE_FALLBACK: WorldBackupCreateResult = { ok: false, error: 'failed' }
 const RESTORE_FALLBACK: WorldBackupRestoreResult = { ok: false, error: 'failed' }
 const DELETE_FALLBACK: WorldBackupDeleteResult = { ok: false, error: 'failed' }
 const DUPLICATE_FALLBACK: WorldDuplicateResult = { ok: false, error: 'failed' }
 const EXPORT_FALLBACK: WorldExportResult = { ok: false, error: 'failed' }
 const IMPORT_FALLBACK: WorldImportResult = { ok: false, error: 'failed' }
+const LOST_RESTORE_FALLBACK: LostWorldRestoreResult = { ok: false, error: 'failed' }
+const NO_LOST_WORLDS: ILostWorld[] = []
+const GAME_USES_WORLDS = { ok: false, error: 'versionRunning' } as const
 const INSPECT_FALLBACK: SchematicInspectResult = { ok: false, error: 'unreadable' }
 const TRANSFER_FALLBACK: SchematicTransferResult = { ok: false, error: 'failed' }
 const NO_SCHEMATICS: ISchematicFile[] = []
@@ -115,20 +117,21 @@ export function registerWorldIpc() {
     assertWritablePath(worldPath, 'worlds:writeName')
 
     const versionPath = getVersionPathFromWorldPath(worldPath)
-    if (isVersionRunning(versionPath)) return null
 
-    const nextPath = await writeWorldName(worldPath, newName)
-    if (!nextPath) return null
+    return await runWorldWork<string | null>(versionPath, null, async () => {
+      const nextPath = await writeWorldName(worldPath, newName)
+      if (!nextPath) return null
 
-    const fromFolder = path.basename(path.resolve(worldPath))
-    const toFolder = path.basename(nextPath)
+      const fromFolder = path.basename(path.resolve(worldPath))
+      const toFolder = path.basename(nextPath)
 
-    if (fromFolder !== toFolder) {
-      await reassignWorldBackups(versionPath, fromFolder, toFolder, newName)
-      await reassignPreservedCopies(path.dirname(nextPath), fromFolder, toFolder)
-    }
+      if (fromFolder !== toFolder) {
+        await reassignWorldBackups(versionPath, fromFolder, toFolder, newName)
+        await reassignPreservedCopies(path.dirname(nextPath), fromFolder, toFolder)
+      }
 
-    return nextPath
+      return nextPath
+    })
   })
 
   handleSafe<number | null, [string]>('worlds:count', null, [isPath], async (_, versionPath: string) => {
@@ -148,11 +151,11 @@ export function registerWorldIpc() {
     async (_, worldPath: string, newName: string) => {
       assertWritablePath(worldPath, 'worlds:duplicate')
 
-      if (isVersionRunning(getVersionPathFromWorldPath(worldPath))) {
-        return { ok: false, error: 'versionRunning' } as WorldDuplicateResult
-      }
-
-      return await duplicateWorld(worldPath, newName)
+      return await runWorldWork<WorldDuplicateResult>(
+        getVersionPathFromWorldPath(worldPath),
+        GAME_USES_WORLDS,
+        () => duplicateWorld(worldPath, newName),
+      )
     },
   )
 
@@ -164,11 +167,11 @@ export function registerWorldIpc() {
       assertReadablePath(worldPath, 'worlds:export')
       assertWritablePath(destinationDir, 'worlds:export')
 
-      if (isVersionRunning(getVersionPathFromWorldPath(worldPath))) {
-        return { ok: false, error: 'versionRunning' } as WorldExportResult
-      }
-
-      return await exportWorld(worldPath, destinationDir)
+      return await runWorldWork<WorldExportResult>(
+        getVersionPathFromWorldPath(worldPath),
+        GAME_USES_WORLDS,
+        () => exportWorld(worldPath, destinationDir),
+      )
     },
   )
 
@@ -180,11 +183,11 @@ export function registerWorldIpc() {
       assertReadablePath(zipPath, 'worlds:import')
       assertWritablePath(versionPath, 'worlds:import')
 
-      if (isVersionRunning(versionPath)) {
-        return { ok: false, error: 'versionRunning' } as WorldImportResult
-      }
-
-      return await importWorldArchive(zipPath, versionPath, { freeName: freeName === true })
+      return await runWorldWork<WorldImportResult>(
+        versionPath,
+        GAME_USES_WORLDS,
+        () => importWorldArchive(zipPath, versionPath, { freeName: freeName === true }),
+      )
     },
   )
 
@@ -275,7 +278,7 @@ export function registerWorldIpc() {
     },
   )
 
-  handleSafe('worlds:listBackups', LIST_FALLBACK, [isPath], async (_, worldPath: string) => {
+  handleSafe<IWorldBackupList | null, [string]>('worlds:listBackups', null, [isPath], async (_, worldPath: string) => {
     assertReadablePath(worldPath, 'worlds:listBackups')
     return await getWorldBackupList(worldPath)
   })
@@ -287,11 +290,16 @@ export function registerWorldIpc() {
 
   handleSafe('worlds:createBackup', CREATE_FALLBACK, [isPath, isKeep], async (event, worldPath: string, keep: number) => {
     assertWritablePath(worldPath, 'worlds:createBackup')
-    return await createWorldBackup(
-      worldPath,
-      'manual',
-      keep,
-      backupProgressReporter(event.sender, worldPath),
+    return await runWorldWork<WorldBackupCreateResult>(
+      getVersionPathFromWorldPath(worldPath),
+      GAME_USES_WORLDS,
+      () =>
+        createWorldBackup(
+          worldPath,
+          'manual',
+          keep,
+          backupProgressReporter(event.sender, worldPath),
+        ),
     )
   })
 
@@ -301,11 +309,33 @@ export function registerWorldIpc() {
     [isBackupId, isPath, isKeep],
     async (event, backupId: string, worldPath: string, keep: number) => {
       assertWritablePath(worldPath, 'worlds:restoreBackup')
-      return await restoreWorldBackup(
-        backupId,
-        worldPath,
-        keep,
-        backupProgressReporter(event.sender, worldPath),
+      return await runWorldWork<WorldBackupRestoreResult>(
+        getVersionPathFromWorldPath(worldPath),
+        GAME_USES_WORLDS,
+        () =>
+          restoreWorldBackup(
+            backupId,
+            worldPath,
+            keep,
+            backupProgressReporter(event.sender, worldPath),
+          ),
+      )
+    },
+  )
+
+  handleSafe('worlds:listLost', NO_LOST_WORLDS, [isPath], async (_, versionPath: string) => {
+    assertReadablePath(versionPath, 'worlds:listLost')
+    return await listLostWorlds(versionPath)
+  })
+
+  handleSafe(
+    'worlds:restoreLost',
+    LOST_RESTORE_FALLBACK,
+    [isBackupId, isPath],
+    async (event, backupId: string, versionPath: string) => {
+      assertWritablePath(versionPath, 'worlds:restoreLost')
+      return await runWorldWork<LostWorldRestoreResult>(versionPath, GAME_USES_WORLDS, () =>
+        restoreLostWorld(backupId, versionPath, backupProgressReporter(event.sender, versionPath)),
       )
     },
   )

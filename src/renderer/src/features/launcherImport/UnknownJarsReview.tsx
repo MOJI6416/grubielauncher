@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { ProjectType, Provider } from "@/types/ModManager";
@@ -6,7 +6,7 @@ import {
   PackContentList,
   type PackContentItem,
 } from "@renderer/features/newInstance/PackContentList";
-import { answerUnknownJars } from "./importJob";
+import { answerUnknownJars, trackShownReview } from "./importJob";
 import type { ImportUnknownJar } from "./unknownJarReview";
 
 export function UnknownJarsReview({
@@ -18,6 +18,8 @@ export function UnknownJarsReview({
 }) {
   const { t } = useTranslation();
   const [install, setInstall] = useState<ReadonlySet<string>>(new Set());
+  useEffect(trackShownReview, []);
+
   const items: PackContentItem[] = jars.map((jar) => ({
     key: jar.key,
     title: jar.title,

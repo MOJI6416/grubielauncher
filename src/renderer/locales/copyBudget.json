@@ -6,13 +6,13 @@
     "multiSentence": 0
   },
   "accounts": {
-    "chars": 7376,
+    "chars": 7398,
     "explanatory": 21,
     "long": 0,
     "multiSentence": 0
   },
   "achievements": {
-    "chars": 5352,
+    "chars": 5332,
     "explanatory": 124,
     "long": 0,
     "multiSentence": 0
@@ -24,7 +24,7 @@
     "multiSentence": 0
   },
   "agent": {
-    "chars": 9303,
+    "chars": 9334,
     "explanatory": 40,
     "long": 0,
     "multiSentence": 0
@@ -114,8 +114,8 @@
     "multiSentence": 0
   },
   "configs": {
-    "chars": 2860,
-    "explanatory": 12,
+    "chars": 2893,
+    "explanatory": 13,
     "long": 0,
     "multiSentence": 0
   },
@@ -264,7 +264,7 @@
     "multiSentence": 0
   },
   "jarMods": {
-    "chars": 729,
+    "chars": 815,
     "explanatory": 1,
     "long": 0,
     "multiSentence": 0
@@ -312,7 +312,7 @@
     "multiSentence": 0
   },
   "launcherImport": {
-    "chars": 2192,
+    "chars": 2224,
     "explanatory": 5,
     "long": 0,
     "multiSentence": 0
@@ -372,7 +372,7 @@
     "multiSentence": 0
   },
   "modManager": {
-    "chars": 8472,
+    "chars": 8523,
     "explanatory": 37,
     "long": 0,
     "multiSentence": 0
@@ -528,14 +528,14 @@
     "multiSentence": 0
   },
   "settings": {
-    "chars": 11342,
+    "chars": 11419,
     "explanatory": 44,
     "long": 0,
     "multiSentence": 0
   },
   "share": {
-    "chars": 7290,
-    "explanatory": 30,
+    "chars": 7364,
+    "explanatory": 31,
     "long": 0,
     "multiSentence": 7
   },
@@ -648,8 +648,8 @@
     "multiSentence": 0
   },
   "versions": {
-    "chars": 8449,
-    "explanatory": 51,
+    "chars": 8645,
+    "explanatory": 53,
     "long": 0,
     "multiSentence": 5
   },
@@ -684,8 +684,8 @@
     "multiSentence": 0
   },
   "worldBackups": {
-    "chars": 1852,
-    "explanatory": 4,
+    "chars": 2021,
+    "explanatory": 6,
     "long": 0,
     "multiSentence": 7
   },
@@ -708,14 +708,14 @@
     "multiSentence": 0
   },
   "worlds": {
-    "chars": 2068,
-    "explanatory": 8,
+    "chars": 2147,
+    "explanatory": 9,
     "long": 0,
     "multiSentence": 4
   },
   "_total": {
-    "chars": 167106,
-    "explanatory": 770,
+    "chars": 167936,
+    "explanatory": 777,
     "long": 1,
     "multiSentence": 43
   }

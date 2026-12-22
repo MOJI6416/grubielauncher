@@ -75,6 +75,18 @@ describe("importWorldArchive", () => {
     expect(await fs.pathExists(path.join(savesPath, "NotAWorld"))).toBe(false);
   });
 
+  it("leaves no half-written world after a failed import", async () => {
+    writeArchive({
+      "Broken/level.dat": "world",
+      "Broken/data": "a file",
+      "Broken/data/raids.dat": "inside the file",
+    });
+
+    const result = await importWorldArchive(zipPath, versionPath);
+    expect(result.ok).toBe(false);
+    expect(await fs.pathExists(path.join(savesPath, "Broken"))).toBe(false);
+  });
+
   it("imports a world archive larger than the in-memory zip limit", async () => {
     writeArchive({ "Big/level.dat": "big world" });
 

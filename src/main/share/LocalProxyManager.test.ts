@@ -100,4 +100,32 @@ describe("LocalProxyManager peers", () => {
 
     expect(peers.map((peer) => peer.streamId)).toEqual([4]);
   });
+
+  it("drops only the guests without an identity when the world stops being public", async () => {
+    let peers: SharePeerInfo[] = [];
+    manager.onPeersChanged((next) => {
+      peers = next;
+    });
+
+    await manager.openStream({
+      type: "OPEN_STREAM",
+      streamId: 5,
+      peerIp: "203.0.113.14",
+      peerPort: 51238,
+      initialDataBase64: "",
+      guestUserId: "64b7f0c2e1a4d9f3b2c10a55",
+      guestUsername: "Steve",
+    });
+    await manager.openStream({
+      type: "OPEN_STREAM",
+      streamId: 6,
+      peerIp: "203.0.113.15",
+      peerPort: 51239,
+      initialDataBase64: "",
+      guestUsername: "Alex",
+    });
+
+    expect(manager.closeUnverifiedStreams("guest_access_closed")).toBe(1);
+    expect(peers.map((peer) => peer.streamId)).toEqual([5]);
+  });
 });

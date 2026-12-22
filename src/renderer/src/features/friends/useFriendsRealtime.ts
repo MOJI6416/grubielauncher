@@ -277,7 +277,8 @@ export function useFriendsRealtime({
       );
       setTyping((prev) => clearTyping(prev, peerId));
 
-      if (message.sender === own || message.sender === open) return;
+      if (message.sender === own) return;
+      if (message.sender === open && document.hasFocus()) return;
       setUnread((prev) => bumpUnread(prev, message.sender));
     };
 
@@ -419,7 +420,12 @@ export function useFriendsRealtime({
   useEffect(() => {
     if (!openFriendId) return;
     readWhileAskingRef.current.add(openFriendId);
-    setUnread((prev) => clearUnread(prev, openFriendId));
+
+    const clear = () => setUnread((prev) => clearUnread(prev, openFriendId));
+    clear();
+
+    window.addEventListener("focus", clear);
+    return () => window.removeEventListener("focus", clear);
   }, [openFriendId]);
 
   const markRead = useCallback((friendId: string) => {

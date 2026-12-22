@@ -1,5 +1,10 @@
 import { app } from "electron";
-import { clearUpdateAttempt, writeUpdateAttempt } from "./updateLoopGuard";
+import {
+  clearUpdateAttempt,
+  nextUpdateAttempt,
+  readUpdateAttempt,
+  writeUpdateAttempt,
+} from "./updateLoopGuard";
 import { clearHiddenRelaunch, markHiddenRelaunch } from "./launchAtLogin";
 import { loadAutoUpdater } from "./autoUpdater";
 
@@ -31,12 +36,15 @@ export async function scheduleUpdateInstall(options: {
     });
   };
 
-  await writeUpdateAttempt(dir, {
-    target: options.version,
-    from: app.getVersion(),
-    exe: process.execPath,
-    at: Date.now(),
-  });
+  await writeUpdateAttempt(
+    dir,
+    nextUpdateAttempt(await readUpdateAttempt(dir), {
+      target: options.version,
+      from: app.getVersion(),
+      exe: process.execPath,
+      at: Date.now(),
+    }),
+  );
   autoUpdater.once("error", fail);
   if (options.hidden) markHiddenRelaunch();
   options.onInstall();

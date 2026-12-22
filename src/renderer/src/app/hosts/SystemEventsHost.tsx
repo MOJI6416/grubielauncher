@@ -16,6 +16,7 @@ import {
 import { playSound } from "@renderer/utilities/sounds";
 import { describeUpdateError } from "@renderer/features/appUpdate/updateError";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
+import { openGroupChat } from "@renderer/features/friends/chatHandoff";
 import { toast } from "@renderer/utilities/toast";
 import { unexpectedQuarantine } from "@renderer/features/mods/expectedQuarantine";
 
@@ -74,6 +75,12 @@ export function SystemEventsHost() {
 
       if (action.type === "share_open") {
         setShareModalOpen(true);
+        return;
+      }
+
+      if (action.type === "group_chat") {
+        openGroupChat(action.groupId);
+        void api.other.restoreWindow();
         return;
       }
 

@@ -23,6 +23,8 @@ import { jwtDecode } from "jwt-decode";
 import { deserialize } from "@xmcl/nbt";
 import { patchNbtString, readNbtString } from "./nbtPatch";
 import { WORLD_SOURCE_FILE, parseWorldSource } from "@/shared/worldSource";
+import { normalizeWorldStatistics } from "@/shared/worldStatistics";
+import { isLocalDiskError } from "./downloaderPure";
 import { randomUUID } from "crypto";
 import { loadServerSnapshots } from "./serverStats";
 import {
@@ -93,6 +95,10 @@ async function resolveStatsFile(
   return freshest;
 }
 
+async function readStatsFile(file: string): Promise<IWorldStatistics | null> {
+  return normalizeWorldStatistics(await fs.readJSON(file));
+}
+
 export async function loadStatistics(
   worldPath: string,
   account: ILocalAccount,
@@ -103,8 +109,7 @@ export async function loadStatistics(
   if (!statisticsPath) return null;
 
   try {
-    const stats: IWorldStatistics = await fs.readJSON(statisticsPath.path);
-    return stats;
+    return await readStatsFile(statisticsPath.path);
   } catch (error) {
     console.error("Failed to load world statistics:", error);
     return null;
@@ -161,6 +166,34 @@ export async function readWorldDisplayName(worldPath: string): Promise<string> {
   } catch {
     return fallback;
   }
+}
+
+export const WORLD_SEED_FILES = [
+  "level.dat",
+  "data/minecraft/world_gen_settings.dat",
+] as const;
+
+export async function readSeedFromFiles(
+  readFile: (relativePath: string) => Promise<Buffer | null>,
+): Promise<string> {
+  for (const relativePath of WORLD_SEED_FILES) {
+    try {
+      const raw = await readFile(relativePath);
+      if (!raw) continue;
+      const seed = getWorldSeed(await deserialize(await decompressNbt(raw)));
+      if (seed) return seed;
+    } catch {
+      continue;
+    }
+  }
+
+  return "";
+}
+
+export async function readWorldSeed(worldPath: string): Promise<string> {
+  return readSeedFromFiles((relativePath) =>
+    fs.readFile(path.join(worldPath, relativePath)).catch(() => null),
+  );
 }
 
 export async function readWorld(
@@ -385,7 +418,7 @@ export async function loadVersionWorldStatistics(
     if (!statsFile) continue;
     let data: IWorldStatistics | null = null;
     try {
-      data = await fs.readJSON(statsFile.path);
+      data = await readStatsFile(statsFile.path);
     } catch {
       continue;
     }
@@ -483,7 +516,8 @@ export function reduceStatsToAchievementStats(
   data: IWorldStatistics,
 ): IAchievementStats {
   const stats: IAchievementStats = { ...EMPTY_ACHIEVEMENT_STATS };
-  if (data?.stats) accumulateWorldStats(stats, data);
+  const normalized = normalizeWorldStatistics(data);
+  if (normalized) accumulateWorldStats(stats, normalized);
   return stats;
 }
 
@@ -541,8 +575,8 @@ async function getCachedWorldStats(
   };
 
   try {
-    const data: IWorldStatistics = await fs.readJSON(statsFile.path);
-    if (data?.stats) {
+    const data = await readStatsFile(statsFile.path);
+    if (data) {
       entry.stats = reduceStatsToAchievementStats(data);
       entry.worldKey = await readWorldKey(worldPath);
     }
@@ -741,8 +775,8 @@ export async function archiveWorldStatsBeforeRemoval(
 
     for (const [uuid, file] of files) {
       try {
-        const data: IWorldStatistics = await fs.readJSON(file.path);
-        if (!data?.stats) continue;
+        const data = await readStatsFile(file.path);
+        if (!data) continue;
         records.push({
           key,
           uuid,
@@ -878,16 +912,33 @@ export async function extractWorldArchive(
   const { LARGE_ARCHIVE_LIMITS, extractZipEntries, getSafeExtractPath } =
     await import("./archiver");
 
-  const extracted = await extractZipEntries(
-    zipPath,
-    (entryName) =>
-      entryName.startsWith(prefix) && entryName.length > prefix.length
-        ? getSafeExtractPath(destination, entryName.slice(prefix.length))
-        : null,
-    LARGE_ARCHIVE_LIMITS,
-  );
+  const wasThere = await fs.pathExists(destination);
+  const dropPartial = async () => {
+    if (wasThere) return;
+    await fs
+      .remove(destination)
+      .catch((error) =>
+        console.error(`Could not remove a partial world ${destination}:`, error),
+      );
+  };
 
-  return extracted > 0 ? destination : null;
+  try {
+    const extracted = await extractZipEntries(
+      zipPath,
+      (entryName) =>
+        entryName.startsWith(prefix) && entryName.length > prefix.length
+          ? getSafeExtractPath(destination, entryName.slice(prefix.length))
+          : null,
+      LARGE_ARCHIVE_LIMITS,
+    );
+    if (extracted > 0) return destination;
+  } catch (error) {
+    await dropPartial();
+    throw error;
+  }
+
+  await dropPartial();
+  return null;
 }
 
 const VOLATILE_WORLD_FILES = new Set([
@@ -1063,7 +1114,7 @@ export async function exportWorld(
   }
 }
 
-async function freeWorldFolder(
+export async function freeWorldFolder(
   savesPath: string,
   worldName: string,
 ): Promise<string | null> {
@@ -1122,6 +1173,9 @@ export async function importWorldArchive(
     };
   } catch (error) {
     console.error("Failed to import a world archive:", error);
-    return { ok: false, error: "archiveInvalid" };
+    return {
+      ok: false,
+      error: isLocalDiskError(error) ? "failed" : "archiveInvalid",
+    };
   }
 }

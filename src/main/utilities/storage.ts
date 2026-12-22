@@ -291,10 +291,15 @@ export async function clearCaches(): Promise<StorageClearResult> {
 interface ManifestScan {
   majors: Set<number>;
   inUseLibs: Set<string>;
+  builtFor: Set<string>;
   versionCount: number;
   allParsed: boolean;
   majorsComplete: boolean;
 }
+
+const INSTALLER_LOADERS = new Set(["forge", "neoforge"]);
+const INSTALLER_GROUPS =
+  /^(?:net\/minecraft|net\/minecraftforge|net\/neoforged|de\/oceanlabs)\//;
 
 function normLib(relPath: string): string {
   return relPath.replace(/\\/g, "/").toLowerCase();
@@ -311,10 +316,43 @@ export function mavenToRelPath(name: string): string | null {
   return [...group.split("."), artifact, version, file].join("/");
 }
 
+function loaderBuilds(data: any): string[] {
+  const builds: unknown[] = [];
+
+  if (INSTALLER_LOADERS.has(data?.loader?.name)) {
+    builds.push(data.version?.id, data.loader.version?.id);
+  }
+
+  const gameArguments: unknown[] = Array.isArray(data?.arguments?.game)
+    ? data.arguments.game
+    : [];
+  gameArguments.forEach((argument, index) => {
+    if (typeof argument === "string" && /^--fml\.\w+Version$/.test(argument)) {
+      builds.push(gameArguments[index + 1]);
+    }
+  });
+
+  return builds.filter(
+    (build): build is string => typeof build === "string" && build !== "",
+  );
+}
+
+function isBuiltByInstaller(relPath: string, builds: Set<string>): boolean {
+  if (!INSTALLER_GROUPS.test(relPath)) return false;
+
+  const parts = (relPath.split("/").at(-2) ?? "").split("-");
+  return parts.some((_, start) =>
+    parts.some((_part, end) =>
+      builds.has(parts.slice(start, end + 1).join("-")),
+    ),
+  );
+}
+
 async function scanManifests(versionsPath: string): Promise<ManifestScan> {
   const dirs = await listVersionDirs(versionsPath);
   const majors = new Set<number>();
   const inUseLibs = new Set<string>();
+  const builtFor = new Set<string>();
   let allParsed = true;
   let majorsComplete = true;
 
@@ -341,6 +379,10 @@ async function scanManifests(versionsPath: string): Promise<ManifestScan> {
         continue;
       }
 
+      for (const build of loaderBuilds(data)) {
+        builtFor.add(build.toLowerCase());
+      }
+
       if (typeof data?.javaVersion?.majorVersion === "number") {
         majors.add(data.javaVersion.majorVersion);
       }
@@ -355,6 +397,12 @@ async function scanManifests(versionsPath: string): Promise<ManifestScan> {
           const artifactPath = lib?.downloads?.artifact?.path;
           if (typeof artifactPath === "string")
             inUseLibs.add(normLib(artifactPath));
+          for (const classifier of Object.values<{ path?: unknown } | null>(
+            lib?.downloads?.classifiers ?? {},
+          )) {
+            if (typeof classifier?.path === "string")
+              inUseLibs.add(normLib(classifier.path));
+          }
           if (typeof lib?.name === "string") {
             const maven = mavenToRelPath(lib.name);
             if (maven) inUseLibs.add(normLib(maven));
@@ -381,6 +429,7 @@ async function scanManifests(versionsPath: string): Promise<ManifestScan> {
   return {
     majors,
     inUseLibs,
+    builtFor,
     versionCount: dirs.length,
     allParsed,
     majorsComplete,
@@ -501,7 +550,10 @@ async function computeOrphanLibraries(
   const orphans: string[] = [];
   for (const file of files) {
     const rel = normLib(path.relative(librariesPath, file));
-    if (!scan.inUseLibs.has(rel)) orphans.push(file);
+    if (scan.inUseLibs.has(rel) || isBuiltByInstaller(rel, scan.builtFor)) {
+      continue;
+    }
+    orphans.push(file);
   }
   return orphans;
 }

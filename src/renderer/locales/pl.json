@@ -88,7 +88,8 @@
     "removeFailed": "Nie usunięto konta",
     "switchFailed": "Nie udało się przełączyć konta",
     "loadFailedTitle": "Nie udało się odczytać listy kont",
-    "loadFailedHint": "Konta nie zostały usunięte: spróbuj ponownie, gdy plik accounts.json będzie dostępny.",
+    "loadFailedHint": "Spróbuj ponownie lub zaloguj się od nowa: stara lista zostanie w pliku accounts.broken.json.",
+    "startOver": "Zaloguj się od nowa",
     "uuid": "UUID",
     "friendCode": "Kod znajomego",
     "capabilities": "Co daje to konto",
@@ -832,7 +833,7 @@
     "disable": "Wyłącz",
     "incompatible": "Brak pasującego pliku dla tej wersji",
     "incompatibleOn": "Na {{provider}} nie ma pliku dla Minecraft {{version}} — stamtąd nie będzie aktualizacji",
-    "notDownloaded": "Jeszcze nie pobrano",
+    "notDownloaded": "Brak pliku",
     "translate": "Przetłumacz opis",
     "selectedCount_one": "Wybrano: {{count}}",
     "selectedCount_few": "Wybrano: {{count}}",
@@ -1259,6 +1260,7 @@
     "linkNotFoundHint": "Ani na Modrinth, ani na CurseForge",
     "linkUnsupportedHint": "Podaj link do strony Modrinth lub CurseForge",
     "applyCancelledHint": "Instancja pozostała bez zmian",
+    "applyDropped": "Poprzednia zmiana nie została zapisana — powtórz działanie",
     "applyBlockedSkippedHint": "Jego plik trzeba pobrać ręcznie"
   },
   "nav": {
@@ -1733,6 +1735,8 @@
     "highPriority": "Wysoki priorytet gry",
     "saved": "Zapisano",
     "saveFailed": "Nie udało się zapisać ustawień",
+    "readFailed": "Nie udało się odczytać ustawień, działają domyślne",
+    "readFailedSaved": "Poprzedni plik zapisano jako {{file}}",
     "language": "Język interfejsu",
     "mb": "MB",
     "devMode": "Pokazuj błędy",
@@ -2680,6 +2684,9 @@
     },
     "repair": "Napraw",
     "repairHint": "Brakuje plików gry: zostaną pobrane ponownie.",
+    "startsAfterDownload": "Gra uruchomi się, gdy pobiorą się jej pliki",
+    "worldBusy": "Świat jest jeszcze przetwarzany",
+    "worldBusyHint": "Proszę poczekać do końca i uruchomić grę ponownie",
     "integrityHint": "Pobiera ponownie brakujące i uszkodzone pliki gry i modów",
     "integrityBlocked": {
       "noAccount": "Wybierz konto, aby sprawdzić pliki",
@@ -2798,6 +2805,9 @@
     "notSavedAsk": "Wyjść bez zapisywania?",
     "configNotSavedAsk": "Wyjść bez zapisania pliku?",
     "closeUnsavedQuestion": "Zamknąć launcher bez zapisywania?",
+    "closeGameQuestion": "Zamknąć launcher razem z grą?",
+    "closeGameHint": "To, czego świat nie zdążył zapisać, przepadnie.",
+    "closeGameAndQuit": "Zamknij oba",
     "updateBeforeLaunchQuestion": "Zaktualizować instancję przed uruchomieniem?",
     "updateCheckFailedQuestion": "Sprawdzić aktualizację ponownie?",
     "playAsk": {
@@ -3579,7 +3589,9 @@
         "publicHint": "Świat w sieci nie sprawdza kont: każdy, kto pozna adres, może wejść pod dowolnym nickiem.",
         "invite": "Zaproszeni",
         "inviteHint": "Wejdą tylko znajomi z listy: zapamiętujemy ją dla tego świata.",
-        "publicShort": "Publiczny"
+        "publicShort": "Publiczny",
+        "strangersLeft": "Gracze, którzy weszli przez adres, zostali rozłączeni",
+        "strangersLeftHint": "Znajomi mogą wejść ponownie z launchera"
       },
       "address": {
         "copy": "Kopiuj adres",
@@ -4054,6 +4066,8 @@
     "exported": "Wyeksportowano świat",
     "exportError": "Nie udało się wyeksportować świata",
     "import": "Importuj",
+    "dropHint": "Upuść tutaj archiwum świata .zip",
+    "dropUnsupported": "Na kartę „Światy” można upuścić tylko archiwum świata .zip",
     "imported": "Zaimportowano świat",
     "importError": "Nie udało się zaimportować świata",
     "transferErrors": {
@@ -4346,6 +4360,8 @@
     "deleteError": "Nie udało się usunąć kopii zapasowej",
     "empty": "Brak kopii zapasowych",
     "emptyHint": "Utwórz kopię ręcznie lub włącz automatyczne kopie w ustawieniach.",
+    "loadError": "Nie udało się odczytać listy kopii",
+    "loadErrorHint": "Same kopie nadal są na dysku.",
     "autoOn": "Automatyczne kopie włączone, ostatnie {{keep}} zostają",
     "autoOff": "Automatyczne kopie wyłączone",
     "triggers": {
@@ -4383,7 +4399,13 @@
     "restoreQuestion": "Przywrócić świat z tej kopii zapasowej?",
     "deleteQuestion": "Usunąć tę kopię zapasową?",
     "preservedDeleteQuestion": "Usunąć zachowane pliki świata?",
-    "failedHint": "Sprawdź wolne miejsce na dysku"
+    "failedHint": "Sprawdź wolne miejsce na dysku",
+    "lostTitle": "Usunięte światy",
+    "lostHint": "Świat został usunięty, ale jego kopie zostały",
+    "lostCount_one": "{{count}} kopia",
+    "lostCount_few": "{{count}} kopie",
+    "lostCount_many": "{{count}} kopii",
+    "lostCount_other": "{{count}} kopii"
   },
   "achievements": {
     "title": "Osiągnięcia",
@@ -5583,6 +5605,7 @@
       "updates": "Aktualizacje",
       "nothingToCheck": "Nie ma czego sprawdzać",
       "allCurrent": "Wszystko jest aktualne",
+      "updatesUnchecked": "Nie udało się sprawdzić: {{count}}",
       "keepBackups": "Przechowywane kopie",
       "name": "Nazwa",
       "skin": "Skin",
@@ -5830,7 +5853,8 @@
     "runToCreate": "Uruchom grę",
     "pickFile": "Wybierz plik",
     "saved": "Zapisano plik",
-    "savedOverExternal": "Wersja z dysku jest w „Kopiach pliku”",
+    "changedOnDisk": "Plik zmienił się podczas edycji",
+    "changedOnDiskHint": "Sprawdź zmiany i zapisz ponownie",
     "saveFailed": "Nie udało się zapisać pliku",
     "saveFailedHint": "Zamknij grę lub program używający tego pliku",
     "backupFailedHint": "Nie utworzono kopii, plik bez zmian",
@@ -6825,6 +6849,7 @@
     "fileFilter": "Mody jar",
     "importFailed": "Nie udało się dodać pliku",
     "saveFailed": "Nie udało się zapisać modów jar",
+    "removeFailed": "Nie udało się usunąć pliku",
     "card": {
       "count": "Mody jar: włączone {{active}} z {{total}}",
       "none": "Brak modów jar",
@@ -6837,7 +6862,8 @@
       "missing": "Nie znaleziono pliku",
       "moveUp": "Przesuń w górę",
       "moveDown": "Przesuń w dół",
-      "remove": "Usuń"
+      "remove": "Usuń",
+      "removed": "Mod jar usunięty"
     },
     "base": {
       "title": "Baza gry",
@@ -6846,7 +6872,9 @@
       "replacing": "Zastępuje client.jar",
       "replacementOff": "Wyłączone — używany jest czysty client.jar",
       "replace": "Zastąp plikiem…",
-      "restore": "Wróć do czystej gry"
+      "restore": "Wróć do czystej gry",
+      "replaced": "Podstawa gry zastąpiona",
+      "restored": "Przywrócono waniliowy plik gry"
     },
     "notes": {
       "title": "Jak to działa",
@@ -7622,6 +7650,8 @@
     },
     "open": "Otwórz",
     "progressTitle": "Przenosimy instancje",
+    "reviewWaiting": "Import instancji czeka na Ciebie",
+    "reviewOpen": "Sprawdź",
     "finishedTitle": "Przenoszenie zakończone",
     "footer": {
       "running": "Gotowe {{count}} z {{total}} — możesz zminimalizować, przenoszenie trwa dalej",

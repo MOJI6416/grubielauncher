@@ -20,7 +20,28 @@ import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
 
+const RETRY_UNKNOWN_MS = 60_000;
+
 const cache = new Map<string, UpdateState>();
+const unknownAt = new Map<string, number>();
+
+export function needsCheck(key: string, now = Date.now()): boolean {
+  const state = cache.get(key);
+  if (!state) return true;
+  if (state.status !== "unknown") return false;
+
+  return now - (unknownAt.get(key) ?? 0) >= RETRY_UNKNOWN_MS;
+}
+
+export function rememberState(
+  key: string,
+  state: UpdateState,
+  now = Date.now(),
+): void {
+  cache.set(key, state);
+  if (state.status === "unknown") unknownAt.set(key, now);
+  else unknownAt.delete(key);
+}
 
 function cacheKey(
   key: string,
@@ -67,6 +88,7 @@ export function useUpdateCheck({
 }): UpdateCheckResult {
   const [revision, setRevision] = useState(0);
   const [isChecking, setIsChecking] = useState(false);
+  const [failedRuns, setFailedRuns] = useState(0);
   const runIdRef = useRef(0);
 
   const checkable = useMemo(
@@ -116,7 +138,7 @@ export function useUpdateCheck({
     const pending = [...groups]
       .map(([groupLoader, items]) => ({
         groupLoader,
-        missing: items.filter((item) => !cache.has(keyOf(item, groupLoader))),
+        missing: items.filter((item) => needsCheck(keyOf(item, groupLoader))),
       }))
       .filter((group) => group.missing.length > 0);
 
@@ -126,6 +148,7 @@ export function useUpdateCheck({
     }
 
     const runId = ++runIdRef.current;
+    let hasFailed = false;
     setIsChecking(true);
     const modByKey = new Map(
       checkable.map((mod) => [entryKey(mod.provider, mod.id), mod]),
@@ -145,6 +168,8 @@ export function useUpdateCheck({
           .catch(ignoreFailure);
 
         if (runId !== runIdRef.current) return;
+
+        if (!response) hasFailed = true;
 
         const verdicts = readUpdateVerdicts(chunk, response?.items);
         const outcomes =
@@ -166,7 +191,7 @@ export function useUpdateCheck({
             !current ||
             (await keepsUpdate(current, state.latest));
           if (runId !== runIdRef.current) return;
-          cache.set(
+          rememberState(
             cacheKey(
               key,
               versionByKey.get(key) ?? "",
@@ -181,7 +206,9 @@ export function useUpdateCheck({
       }
     }
 
-    if (runId === runIdRef.current) setIsChecking(false);
+    if (runId !== runIdRef.current) return;
+    setIsChecking(false);
+    if (hasFailed) setFailedRuns((value) => value + 1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [channel, gameVersion, keepsUpdate, loader, signature]);
 
@@ -198,6 +225,13 @@ export function useUpdateCheck({
       runIdRef.current += 1;
     };
   }, [enabled, run]);
+
+  useEffect(() => {
+    if (!enabled || failedRuns === 0) return;
+
+    const timer = window.setTimeout(() => void run(), RETRY_UNKNOWN_MS);
+    return () => window.clearTimeout(timer);
+  }, [enabled, failedRuns, run]);
 
   return useMemo(() => {
     const states = new Map<string, UpdateState>();
@@ -259,4 +293,5 @@ export function useUpdateCheck({
 
 export function forgetUpdateCache(): void {
   cache.clear();
+  unknownAt.clear();
 }

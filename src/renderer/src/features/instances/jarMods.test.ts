@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { IJarMod, IVersionConf } from "@/types/IVersion";
 import {
+  insertJarMod,
   moveJarMod,
   setJarModEnabled,
   showsJarModsCard,
@@ -72,5 +73,15 @@ describe("showsJarModsCard", () => {
     expect(
       showsJarModsCard(conf("1.21.1", { jarMods: [mod("a", false)] })),
     ).toBe(true);
+  });
+});
+
+describe("insertJarMod", () => {
+  it("puts a removed mod back where it was", () => {
+    const list = [mod("a"), mod("b"), mod("c")];
+
+    expect(insertJarMod(withoutJarMod(list, "b"), mod("b"), 1)).toEqual(list);
+    expect(insertJarMod(list, mod("b"), 0)).toBe(list);
+    expect(insertJarMod([], mod("a"), 5)).toEqual([mod("a")]);
   });
 });

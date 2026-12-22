@@ -141,7 +141,13 @@ async function planAdditions(
     }
 
     plan.rootKeys.add(rootKey);
-    plan.added.push(...resolved.added);
+    plan.added.push(
+      ...resolved.added.map((mod) =>
+        `${mod.provider}:${mod.id}` === rootKey
+          ? { ...mod, standalone: true }
+          : mod,
+      ),
+    );
   }
 
   return plan;
@@ -261,7 +267,7 @@ export const addMods: AgentTool = {
 
     conf.loader.mods = [...installed, ...addedAll];
 
-    const syncError = await syncMods(version);
+    const syncError = await syncMods(version, installed);
     if (syncError) {
       conf.loader.mods = installed;
       return { ok: false, error: syncError };
@@ -427,7 +433,7 @@ export const removeMods: AgentTool = {
 
     conf.loader.mods = current;
 
-    const syncError = await syncMods(version);
+    const syncError = await syncMods(version, before);
     if (syncError) {
       conf.loader.mods = before;
       return { ok: false, error: syncError };

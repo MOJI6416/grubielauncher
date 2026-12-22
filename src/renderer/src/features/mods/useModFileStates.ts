@@ -1,17 +1,24 @@
 import { useEffect, useState } from "react";
 import { ProjectType } from "@/types/ModManager";
-import { ContentEntry, canToggleType } from "./entries";
-import { folderNameForType, forgetModFiles, listModFiles } from "./modFiles";
+import { ContentEntry, isTrackedOnDisk } from "./entries";
+import {
+  folderNameForType,
+  forgetModFiles,
+  isInListing,
+  listModFiles,
+} from "./modFiles";
 
 export interface ModFileStates {
   disabled: Set<string>;
   present: Set<string>;
+  missing: Set<string>;
   ready: boolean;
 }
 
 const EMPTY: ModFileStates = {
   disabled: new Set(),
   present: new Set(),
+  missing: new Set(),
   ready: false,
 };
 
@@ -26,7 +33,7 @@ export function useModFileStates(
   const signature = entries.map((entry) => `${entry.key}|${entry.fileName}`).join(",");
 
   useEffect(() => {
-    if (!versionPath || !canToggleType(projectType)) {
+    if (!versionPath || !isTrackedOnDisk(projectType)) {
       setStates(EMPTY);
       return;
     }
@@ -39,18 +46,17 @@ export function useModFileStates(
 
       const disabled = new Set<string>();
       const present = new Set<string>();
+      const missing = new Set<string>();
 
       for (const entry of entries) {
         if (!entry.fileName) continue;
 
-        const hasEnabled = listing.has(entry.fileName);
-        const hasDisabled = listing.has(`${entry.fileName}.disabled`);
-
-        if (hasEnabled || hasDisabled) present.add(entry.key);
-        if (hasDisabled) disabled.add(entry.key);
+        if (isInListing(listing, entry.fileName)) present.add(entry.key);
+        else missing.add(entry.key);
+        if (listing.has(`${entry.fileName}.disabled`)) disabled.add(entry.key);
       }
 
-      setStates({ disabled, present, ready: true });
+      setStates({ disabled, present, missing, ready: true });
     })().catch(() => {
       if (!cancelled) setStates({ ...EMPTY, ready: true });
     });

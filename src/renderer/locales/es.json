@@ -88,7 +88,8 @@
     "removeFailed": "No se eliminó la cuenta",
     "switchFailed": "No se pudo cambiar de cuenta",
     "loadFailedTitle": "No se pudo leer la lista de cuentas",
-    "loadFailedHint": "Sus cuentas no se han eliminado: vuelva a intentarlo cuando accounts.json esté disponible.",
+    "loadFailedHint": "Inténtelo de nuevo o vuelva a iniciar sesión: la lista anterior quedará en accounts.broken.json.",
+    "startOver": "Volver a entrar",
     "uuid": "UUID",
     "friendCode": "Código de amigo",
     "capabilities": "Qué ofrece esta cuenta",
@@ -831,7 +832,7 @@
     "disable": "Desactivar",
     "incompatible": "No hay un archivo para esta versión",
     "incompatibleOn": "{{provider}} no tiene archivo para Minecraft {{version}}: no llegarán actualizaciones de ahí",
-    "notDownloaded": "Aún no descargado",
+    "notDownloaded": "Falta el archivo",
     "translate": "Traducir descripción",
     "selectedCount_one": "{{count}} seleccionado",
     "selectedCount_many": "{{count}} seleccionados",
@@ -1242,6 +1243,7 @@
     "linkNotFoundHint": "No está en Modrinth ni en CurseForge",
     "linkUnsupportedHint": "Use un enlace de página de Modrinth o CurseForge",
     "applyCancelledHint": "La instancia no cambió",
+    "applyDropped": "El cambio anterior no se guardó: repita la acción",
     "applyBlockedSkippedHint": "Su archivo debe descargarse manualmente"
   },
   "nav": {
@@ -1712,6 +1714,8 @@
     "highPriority": "Prioridad alta del juego",
     "saved": "Guardado",
     "saveFailed": "No se pudo guardar la configuración",
+    "readFailed": "No se pudieron leer los ajustes: se usan los predeterminados",
+    "readFailedSaved": "El archivo anterior se guardó como {{file}}",
     "language": "Idioma de la interfaz",
     "mb": "MB",
     "devMode": "Mostrar errores",
@@ -2658,6 +2662,9 @@
     },
     "repair": "Reparar",
     "repairHint": "Faltan archivos del juego: se volverán a descargar.",
+    "startsAfterDownload": "El juego se abrirá cuando se descarguen sus archivos",
+    "worldBusy": "Todavía se está procesando un mundo",
+    "worldBusyHint": "Espere a que termine y vuelva a iniciar el juego",
     "integrityHint": "Vuelve a descargar archivos del juego y mods que faltan o están dañados",
     "integrityBlocked": {
       "noAccount": "Elija una cuenta para comprobar los archivos",
@@ -2776,6 +2783,9 @@
     "notSavedAsk": "¿Salir sin guardar?",
     "configNotSavedAsk": "¿Salir sin guardar el archivo?",
     "closeUnsavedQuestion": "¿Cerrar el launcher sin guardar?",
+    "closeGameQuestion": "¿Cerrar el launcher y el juego?",
+    "closeGameHint": "Lo que el mundo aún no haya guardado se perderá.",
+    "closeGameAndQuit": "Cerrar ambos",
     "updateBeforeLaunchQuestion": "¿Actualizar la instancia antes de iniciarla?",
     "updateCheckFailedQuestion": "¿Volver a buscar la actualización?",
     "playAsk": {
@@ -3548,7 +3558,9 @@
         "publicHint": "Un mundo en red no verifica cuentas: cualquiera que sepa la dirección puede entrar con cualquier nombre.",
         "invite": "Invitados",
         "inviteHint": "Solo entran los amigos de la lista; se guarda para este mundo.",
-        "publicShort": "Público"
+        "publicShort": "Público",
+        "strangersLeft": "Se desconectó a los jugadores que entraron por la dirección",
+        "strangersLeftHint": "Los amigos pueden volver a entrar desde el launcher"
       },
       "address": {
         "copy": "Copiar dirección",
@@ -4021,6 +4033,8 @@
     "exported": "Mundo exportado",
     "exportError": "No se pudo exportar el mundo",
     "import": "Importar",
+    "dropHint": "Suelta aquí el .zip del mundo",
+    "dropUnsupported": "En la pestaña Mundos solo se puede soltar el .zip de un mundo",
     "imported": "Mundo importado",
     "importError": "No se pudo importar el mundo",
     "transferErrors": {
@@ -4303,6 +4317,8 @@
     "deleteError": "No se pudo eliminar la copia de seguridad",
     "empty": "Todavía no hay copias de seguridad",
     "emptyHint": "Crea una a mano o activa las copias automáticas en los ajustes.",
+    "loadError": "No se pudo leer la lista de copias",
+    "loadErrorHint": "Las copias siguen en el disco.",
     "autoOn": "Copias automáticas activadas, se guardan las últimas {{keep}}",
     "autoOff": "Copias automáticas desactivadas",
     "triggers": {
@@ -4340,7 +4356,12 @@
     "restoreQuestion": "¿Restaurar el mundo desde esta copia de seguridad?",
     "deleteQuestion": "¿Eliminar esta copia de seguridad?",
     "preservedDeleteQuestion": "¿Eliminar los archivos del mundo guardados?",
-    "failedHint": "Revise el espacio libre en disco"
+    "failedHint": "Revise el espacio libre en disco",
+    "lostTitle": "Mundos eliminados",
+    "lostHint": "El mundo se eliminó, pero sus copias siguen aquí",
+    "lostCount_one": "{{count}} copia",
+    "lostCount_many": "{{count}} copias",
+    "lostCount_other": "{{count}} copias"
   },
   "achievements": {
     "title": "Logros",
@@ -5535,6 +5556,7 @@
       "updates": "Actualizaciones",
       "nothingToCheck": "No hay nada que revisar",
       "allCurrent": "Todo está actualizado",
+      "updatesUnchecked": "No se pudo comprobar: {{count}}",
       "keepBackups": "Copias que se conservan",
       "name": "Nombre",
       "skin": "Skin",
@@ -5778,7 +5800,8 @@
     "runToCreate": "Iniciar el juego",
     "pickFile": "Elija un archivo",
     "saved": "Archivo guardado",
-    "savedOverExternal": "La versión del disco está en «Copias del archivo»",
+    "changedOnDisk": "El archivo cambió mientras lo editaba",
+    "changedOnDiskHint": "Revise los cambios y guarde de nuevo",
     "saveFailed": "No se pudo guardar el archivo",
     "saveFailedHint": "Cierre el juego o el programa que use este archivo",
     "backupFailedHint": "No se pudo hacer una copia, el archivo no cambió",
@@ -6756,6 +6779,7 @@
     "fileFilter": "Mods jar",
     "importFailed": "No se pudo agregar el archivo",
     "saveFailed": "No se pudieron guardar los mods jar",
+    "removeFailed": "No se pudo eliminar el archivo",
     "card": {
       "count": "Mods jar: {{active}} de {{total}} activados",
       "none": "Sin mods jar",
@@ -6768,7 +6792,8 @@
       "missing": "Archivo no encontrado",
       "moveUp": "Subir",
       "moveDown": "Bajar",
-      "remove": "Quitar"
+      "remove": "Quitar",
+      "removed": "Mod jar eliminado"
     },
     "base": {
       "title": "Base del juego",
@@ -6777,7 +6802,9 @@
       "replacing": "Reemplaza client.jar",
       "replacementOff": "Desactivado: se usa el client.jar vanilla",
       "replace": "Reemplazar con un archivo…",
-      "restore": "Volver a vanilla"
+      "restore": "Volver a vanilla",
+      "replaced": "Base del juego reemplazada",
+      "restored": "Se restauró el archivo vanilla del juego"
     },
     "notes": {
       "title": "Cómo funciona",
@@ -7540,6 +7567,8 @@
     },
     "open": "Abrir",
     "progressTitle": "Trayendo instancias",
+    "reviewWaiting": "La importación espera su respuesta",
+    "reviewOpen": "Revisar",
     "finishedTitle": "Traspaso terminado",
     "footer": {
       "running": "Listas {{count}} de {{total}}: puede minimizarlo, el traspaso continúa",

@@ -16,7 +16,7 @@ export interface LaunchAtLoginState {
   enabled: boolean;
 }
 
-function linuxExecutable(): string | null {
+export function linuxExecutable(): string | null {
   return process.env["APPIMAGE"] || (app.isPackaged ? process.execPath : null);
 }
 

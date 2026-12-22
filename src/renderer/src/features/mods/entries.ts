@@ -32,6 +32,20 @@ export function entryKey(provider: Provider, id: string): string {
   return `${provider}:${id}`;
 }
 
+export function installedKey(
+  entry: Pick<ContentEntry, "key" | "installed">,
+): string {
+  return entry.installed
+    ? entryKey(entry.installed.provider, entry.installed.id)
+    : entry.key;
+}
+
+export function installedEntry(entry: ContentEntry): ContentEntry {
+  return !entry.installed || installedKey(entry) === entry.key
+    ? entry
+    : fromLocalProject(entry.installed, entry.pendingRemoved);
+}
+
 export function getModSide(files: ILocalFile[] | undefined): ModSide {
   if (!files || files.length === 0) return "both";
 
@@ -67,6 +81,14 @@ export function applyDisabledState(
 export function canToggleType(projectType: ProjectType): boolean {
   return (
     projectType !== ProjectType.WORLD && projectType !== ProjectType.DATAPACK
+  );
+}
+
+export function isTrackedOnDisk(projectType: ProjectType): boolean {
+  return (
+    projectType === ProjectType.MOD ||
+    projectType === ProjectType.RESOURCEPACK ||
+    projectType === ProjectType.SHADER
   );
 }
 

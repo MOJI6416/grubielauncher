@@ -45,11 +45,9 @@ describe("resolveLaunchBlock", () => {
     });
   });
 
-  it("blocks a launch when the game files are missing", () => {
+  it("downloads the game files first when they are missing", () => {
     expect(resolveLaunchBlock({ ...ready, isInstalled: false })).toEqual({
-      kind: "error",
-      titleKey: "versions.state.notInstalled",
-      hintKey: "versions.repairHint",
+      kind: "download",
     });
     expect(resolveLaunchBlock({ ...ready, isInstalled: true })).toBeNull();
   });

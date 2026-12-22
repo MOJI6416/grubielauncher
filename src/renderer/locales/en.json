@@ -88,7 +88,8 @@
     "removeFailed": "The account was not removed",
     "switchFailed": "Could not switch the account",
     "loadFailedTitle": "Could not read the account list",
-    "loadFailedHint": "Your accounts are not deleted: try again once accounts.json is available.",
+    "loadFailedHint": "Try again or sign in anew: the old list stays in accounts.broken.json.",
+    "startOver": "Sign in again",
     "uuid": "UUID",
     "friendCode": "Friend code",
     "capabilities": "What this account gives",
@@ -830,7 +831,7 @@
     "disable": "Disable",
     "incompatible": "No matching file for this version",
     "incompatibleOn": "{{provider}} has no file for Minecraft {{version}} — no updates will come from there",
-    "notDownloaded": "Not downloaded yet",
+    "notDownloaded": "File is missing",
     "translate": "Translate description",
     "selectedCount_one": "{{count}} selected",
     "selectedCount_other": "{{count}} selected",
@@ -1225,6 +1226,7 @@
     "linkNotFoundHint": "Not on Modrinth or CurseForge",
     "linkUnsupportedHint": "Use a Modrinth or CurseForge page link",
     "applyCancelledHint": "The instance is unchanged",
+    "applyDropped": "The previous change was not saved — try again",
     "applyBlockedSkippedHint": "Its file has to be downloaded manually"
   },
   "nav": {
@@ -1691,6 +1693,8 @@
     "highPriority": "High game priority",
     "saved": "Saved",
     "saveFailed": "Failed to save settings",
+    "readFailed": "Settings could not be read, defaults are in use",
+    "readFailedSaved": "The old file is saved as {{file}}",
     "language": "Interface language",
     "mb": "MB",
     "devMode": "Show errors",
@@ -2633,6 +2637,9 @@
     },
     "repair": "Repair",
     "repairHint": "Game files are missing, so they will download again.",
+    "startsAfterDownload": "The game starts once its files are downloaded",
+    "worldBusy": "A world is still being processed",
+    "worldBusyHint": "Wait until it finishes, then start the game again",
     "integrityHint": "Re-downloads missing and broken game and mod files",
     "integrityBlocked": {
       "noAccount": "Pick an account to check the files",
@@ -2751,6 +2758,9 @@
     "notSavedAsk": "Leave without saving?",
     "configNotSavedAsk": "Leave without saving the file?",
     "closeUnsavedQuestion": "Close the launcher without saving?",
+    "closeGameQuestion": "Close the launcher and the game?",
+    "closeGameHint": "Anything the world hasn’t saved yet is lost.",
+    "closeGameAndQuit": "Close both",
     "updateBeforeLaunchQuestion": "Update the instance before launching?",
     "updateCheckFailedQuestion": "Check for the update again?",
     "playAsk": {
@@ -3514,7 +3524,9 @@
         "publicHint": "A network world does not check accounts: anyone who learns the address can walk in under any nickname.",
         "invite": "Invited",
         "inviteHint": "Only friends on the list can join, and it's kept for this world.",
-        "publicShort": "Public"
+        "publicShort": "Public",
+        "strangersLeft": "Players who joined by address were disconnected",
+        "strangersLeftHint": "Friends can join again from the launcher"
       },
       "address": {
         "copy": "Copy address",
@@ -3985,6 +3997,8 @@
     "exported": "World exported",
     "exportError": "Couldn't export the world",
     "import": "Import",
+    "dropHint": "Drop the world .zip here",
+    "dropUnsupported": "Only a world .zip can be dropped on the Worlds tab",
     "imported": "World imported",
     "importError": "Couldn't import the world",
     "transferErrors": {
@@ -4257,6 +4271,8 @@
     "deleteError": "Couldn't delete the backup",
     "empty": "No backups yet",
     "emptyHint": "Create one manually or turn on auto backups in settings.",
+    "loadError": "Couldn't read the list of backups",
+    "loadErrorHint": "The backups themselves are still on the disk.",
     "autoOn": "Auto backups on, last {{keep}} kept",
     "autoOff": "Auto backups off",
     "triggers": {
@@ -4294,7 +4310,11 @@
     "restoreQuestion": "Restore the world from this backup?",
     "deleteQuestion": "Delete this backup?",
     "preservedDeleteQuestion": "Delete the kept world files?",
-    "failedHint": "Check free disk space"
+    "failedHint": "Check free disk space",
+    "lostTitle": "Deleted worlds",
+    "lostHint": "The world is deleted, but its backups are still here",
+    "lostCount_one": "{{count}} backup",
+    "lostCount_other": "{{count}} backups"
   },
   "achievements": {
     "title": "Achievements",
@@ -5484,6 +5504,7 @@
       "updates": "Updates",
       "nothingToCheck": "Nothing to check",
       "allCurrent": "Everything is up to date",
+      "updatesUnchecked": "Could not check: {{count}}",
       "keepBackups": "Backups kept",
       "name": "Name",
       "skin": "Skin",
@@ -5723,7 +5744,8 @@
     "runToCreate": "Launch the game",
     "pickFile": "Pick a file",
     "saved": "File saved",
-    "savedOverExternal": "The version from disk is kept in File copies",
+    "changedOnDisk": "The file changed while you were editing",
+    "changedOnDiskHint": "Check the changes and save again",
     "saveFailed": "Failed to save the file",
     "saveFailedHint": "Close the game or the program using this file",
     "backupFailedHint": "Couldn't make a copy, the file is unchanged",
@@ -6692,6 +6714,7 @@
     "fileFilter": "Jar mods",
     "importFailed": "Could not add the file",
     "saveFailed": "Could not save the jar mods",
+    "removeFailed": "Couldn't remove the file",
     "card": {
       "count": "Jar mods: {{active}} of {{total}} enabled",
       "none": "No jar mods",
@@ -6704,7 +6727,8 @@
       "missing": "File not found",
       "moveUp": "Move up",
       "moveDown": "Move down",
-      "remove": "Remove"
+      "remove": "Remove",
+      "removed": "Jar mod removed"
     },
     "base": {
       "title": "Game base",
@@ -6713,7 +6737,9 @@
       "replacing": "Replaces client.jar",
       "replacementOff": "Off — the vanilla client.jar is used",
       "replace": "Replace with a file…",
-      "restore": "Back to vanilla"
+      "restore": "Back to vanilla",
+      "replaced": "Game base replaced",
+      "restored": "Vanilla game file is back"
     },
     "notes": {
       "title": "How it works",
@@ -7463,6 +7489,8 @@
     },
     "open": "Open",
     "progressTitle": "Moving instances",
+    "reviewWaiting": "The instance import is waiting for you",
+    "reviewOpen": "Review",
     "finishedTitle": "Move finished",
     "footer": {
       "running": "Done {{count}} of {{total}} — you can minimise it, the move goes on",

@@ -4,7 +4,7 @@ import { getDefaultStore, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "@renderer/utilities/toast";
 import { LazyNewInstanceScreen } from "@renderer/screens/lazyScreens";
-import { incomingInviteAtom } from "@renderer/features/friends/gameInvite";
+import { incomingInvitesAtom } from "@renderer/features/friends/gameInvite";
 import { loadGroups } from "@renderer/features/friends/groups";
 import { openNewInstance } from "@renderer/features/instances/newInstance";
 import { openCatalogInstall } from "@renderer/features/catalogInstall/catalogInstallStore";
@@ -204,7 +204,7 @@ export function DeepLinkHost() {
         }
 
         openNewInstance({ modpack: modpackData.data });
-        getDefaultStore().set(incomingInviteAtom, null);
+        getDefaultStore().set(incomingInvitesAtom, []);
         void api.other.restoreWindow();
       } catch (error) {
         console.error(error);

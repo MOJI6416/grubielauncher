@@ -159,6 +159,32 @@ describe("normalizeProjectTitle", () => {
   });
 });
 
+describe("findInstalledProject across content types", () => {
+  it("does not take a mod for a resource pack with the same title", () => {
+    const mod = localMod({ id: "create", title: "Create" });
+    const index = buildInstalledIndex([mod]);
+    const namesake = {
+      id: "42",
+      title: "Create",
+      provider: Provider.CURSEFORGE,
+    };
+
+    expect(
+      findInstalledProject(index, {
+        ...namesake,
+        projectType: ProjectType.RESOURCEPACK,
+      }),
+    ).toBeUndefined();
+    expect(
+      findInstalledProject(index, {
+        ...namesake,
+        projectType: ProjectType.MOD,
+      }),
+    ).toBe(mod);
+    expect(findInstalledProject(index, namesake)).toBe(mod);
+  });
+});
+
 describe("findInstalledProject", () => {
   it("matches the same mod across providers by normalized title", () => {
     const modrinthJei = localMod({
@@ -264,6 +290,30 @@ function modWithDeps(
 const titles = (mods: ILocalProject[]) => mods.map((m) => m.title).sort();
 
 describe("planDeletion", () => {
+  it("keeps a library the player installed on purpose", () => {
+    const requires = (id: string) => ({
+      id: "v",
+      files: [],
+      dependencies: [
+        { title: id, projectId: id, relationType: DependencyType.REQUIRED },
+      ],
+    });
+    const library = localMod({ id: "library", title: "Library" });
+    const chosen = { ...library, standalone: true };
+    const user = localMod({
+      id: "user",
+      title: "User",
+      version: requires("library"),
+    });
+
+    expect(planDeletion([library, user], user).remove).toEqual([library, user]);
+    expect(planDeletion([chosen, user], user).remove).toEqual([user]);
+    expect(planDeletion([chosen, user], [chosen, user]).remove).toEqual([
+      chosen,
+      user,
+    ]);
+  });
+
   it("lets one of two copies of a mod go without blocking or cascading", () => {
     const terra = (provider: Provider, id: string, title: string) =>
       localMod({

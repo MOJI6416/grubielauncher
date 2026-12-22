@@ -174,6 +174,93 @@ describe("cape entries", () => {
   });
 });
 
+describe("refresh from the provider", () => {
+  async function openWardrobe() {
+    const worn = await writeAsset(".", "Worn", pngBuffer(64, 64, 10));
+    const picked = await writeAsset(".", "Picked", pngBuffer(64, 64, 200));
+    await fs.writeJSON(indexPath(), {
+      skins: [
+        {
+          id: "Worn",
+          name: "Worn",
+          model: "classic",
+          remoteId: "remote-worn",
+          url: pathToFileURL(worn).href,
+        },
+        {
+          id: "Picked",
+          name: "Picked",
+          model: "classic",
+          remoteId: "remote-picked",
+          url: pathToFileURL(picked).href,
+        },
+      ],
+      capes: [],
+    });
+
+    const manager = new SkinsManager(
+      root,
+      "microsoft",
+      "user-1",
+      "Nick",
+      "token",
+    );
+    let activeId = "remote-worn";
+    vi.spyOn(
+      (manager as unknown as { api: { get: () => Promise<unknown> } }).api,
+      "get",
+    ).mockImplementation(async () => ({
+      data: {
+        name: "Nick",
+        capes: [],
+        skins: ["remote-worn", "remote-picked"].map((id) => ({
+          id,
+          state: id === activeId ? "ACTIVE" : "INACTIVE",
+          url: "",
+          variant: "CLASSIC",
+        })),
+      },
+    }));
+    await manager.load();
+
+    const idOf = (name: string) =>
+      manager.getData().skins.skins.find((skin) => skin.name === name)!.id;
+    return {
+      manager,
+      worn: idOf("Worn"),
+      picked: idOf("Picked"),
+      wearElsewhere: (id: string) => {
+        activeId = id;
+      },
+    };
+  }
+
+  it("keeps the skin the player picked but has not put on yet", async () => {
+    const { manager, worn, picked } = await openWardrobe();
+    expect(manager.getData().selectedSkin).toBe(worn);
+
+    manager.selectedSkin = picked;
+    await manager.changeModel("slim");
+    await manager.syncFromProvider();
+
+    const data = manager.getData();
+    expect(data.activeSkin).toBe(worn);
+    expect(data.selectedSkin).toBe(picked);
+    expect(data.skins.skins.find((skin) => skin.id === picked)?.model).toBe(
+      "slim",
+    );
+  });
+
+  it("follows a skin changed outside the launcher when nothing is pending", async () => {
+    const { manager, picked, wearElsewhere } = await openWardrobe();
+
+    wearElsewhere("remote-picked");
+    await manager.syncFromProvider();
+
+    expect(manager.getData().selectedSkin).toBe(picked);
+  });
+});
+
 describe("microsoft cape choice", () => {
   it("does not bring back a cape the player took off", async () => {
     const skin = await writeAsset(".", "Mine", pngBuffer(64, 64));

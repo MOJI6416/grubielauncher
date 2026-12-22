@@ -147,6 +147,26 @@ describe("reportGameExit", () => {
     );
   });
 
+  it("tells whether the exit counts as a crash", async () => {
+    const report = (code: number, trace: GameExitTrace) =>
+      reportGameExit({
+        versionPath,
+        versionName: "NeoForge 1.21.1",
+        instance: 0,
+        code,
+        trace,
+        send: vi.fn(),
+      });
+
+    analyzeGameCrash.mockResolvedValue(null);
+    expect(await report(0, traceOf([]))).toBe(false);
+    expect(await report(1, traceOf(["[main/INFO]: Stopping!"]))).toBe(false);
+    expect(await report(1, traceOf(["[main/INFO]: Loading"]))).toBe(true);
+
+    analyzeGameCrash.mockResolvedValue(ANALYSIS);
+    expect(await report(1, traceOf(["[main/INFO]: Stopping!"]))).toBe(true);
+  });
+
   it("offers the unresolved card for an unexplained crash", async () => {
     analyzeGameCrash.mockResolvedValue(null);
     const send = await exit(1, traceOf(["[main/INFO]: Loading"]));

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ProjectType, Provider, type ILocalProject } from "@/types/ModManager";
 import {
+  awaitedKeys,
   changedFileNames,
   diffContent,
   invertContent,
@@ -64,6 +65,19 @@ describe("changedFileNames", () => {
 
   it("names nothing for a commit that only removes content", () => {
     expect(changedFileNames(diffContent([mod("a"), mod("b")], [mod("a")]))).toEqual([]);
+  });
+});
+
+describe("content asked for again", () => {
+  it("counts as changed although the list stays the same", () => {
+    const [a, b] = [mod("a"), mod("b")];
+    const same = [a, b];
+
+    expect(changedFileNames(diffContent(same, same), [b])).toEqual(
+      b.version?.files.map((file) => file.filename),
+    );
+    expect(awaitedKeys(same, same, [b])).toEqual([`${b.provider}:${b.id}`]);
+    expect(awaitedKeys(same, same)).toEqual([]);
   });
 });
 

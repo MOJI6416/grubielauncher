@@ -64,6 +64,7 @@ import {
   mirrorModeAtom,
   openConnectivityCheck,
   taskCenterViewAtom,
+  viewedFailuresAtom,
 } from "./installUi";
 import {
   Empty,
@@ -470,7 +471,7 @@ function StageLog() {
 
 function HistoryRow({ record }: { record: TaskRecord }) {
   const setView = useSetAtom(taskCenterViewAtom);
-  const setFailures = useSetAtom(installFailuresAtom);
+  const setViewedFailures = useSetAtom(viewedFailuresAtom);
   const versions = useAtomValue(versionsAtom);
   const format = useInstallFormatters();
   const { t } = useTranslation();
@@ -517,7 +518,7 @@ function HistoryRow({ record }: { record: TaskRecord }) {
           type="button"
           className="shrink-0 text-xs text-warning underline-offset-2 hover:underline"
           onClick={() => {
-            setFailures(record.failures ?? null);
+            setViewedFailures(record.failures ?? null);
             setView("failures");
           }}
         >
@@ -572,10 +573,14 @@ export function TaskCenterPanel() {
   const queued = useAtomValue(installQueuedAtom);
   const history = useAtomValue(installHistoryAtom);
   const failures = useAtomValue(installFailuresAtom);
+  const viewedFailures = useAtomValue(viewedFailuresAtom);
   const setView = useSetAtom(taskCenterViewAtom);
   const { t } = useTranslation();
 
-  if (view === "failures" && failures) return <FailuresView info={failures} />;
+  const shownFailures = viewedFailures ?? failures;
+  if (view === "failures" && shownFailures) {
+    return <FailuresView info={shownFailures} />;
+  }
 
   const isEmpty = !progress && queued.length === 0 && history.length === 0;
 

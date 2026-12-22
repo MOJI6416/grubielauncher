@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type ReactNode,
 } from "react";
 import { getDefaultStore, useAtomValue } from "jotai";
 import { historyAtom } from "@renderer/navigation/store";
@@ -72,6 +73,7 @@ import {
 } from "./worldsList";
 import { useDatapackOptions, useWorldsData } from "./useWorldsData";
 import { WorldDetail } from "./WorldDetail";
+import { LostWorldDetail } from "./LostWorldDetail";
 import { WorldIcon } from "./WorldIcon";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
 import { useWorldActions, WorldMenuItems } from "./worldActions";
@@ -82,6 +84,7 @@ import { SchematicsView, useSchematics } from "./SchematicsView";
 import { adoptCatalogWorlds } from "./catalogWorlds";
 import { SearchField } from "@renderer/components/SearchField";
 import { WorldsSkeleton } from "./WorldsSkeleton";
+import { WorldDropZone } from "./WorldDropZone";
 
 type PanelView = "worlds" | "schematics";
 
@@ -118,6 +121,7 @@ export function Worlds({
       : null;
   });
   const [selected, setSelected] = useState<string | null>(chunksReturn);
+  const [selectedLost, setSelectedLost] = useState<string | null>(null);
   const [isImporting, setIsImporting] = useState(false);
   const [renameRequest, setRenameRequest] = useState<string | null>(null);
 
@@ -131,6 +135,7 @@ export function Worlds({
     status,
     sizes,
     backups,
+    lost,
     reload,
     reloadCounters,
     refreshWorld,
@@ -183,9 +188,16 @@ export function Worlds({
     setQuery("");
     setFilter("all");
     setCatalogOpen(false);
+    setSelectedLost(null);
     setSelected(folderName);
   }, []);
 
+  const lostWorld = lost.find((entry) => entry.key === selectedLost) ?? null;
+  const needle = query.trim().toLowerCase();
+  const visibleLost =
+    filter === "all"
+      ? lost.filter((entry) => entry.name.toLowerCase().includes(needle))
+      : [];
   const selectedFolder = pickSelectedFolder(items, selected);
   const selectedWorld =
     worlds.find((world) => world.folderName === selectedFolder) ?? null;
@@ -256,38 +268,57 @@ export function Worlds({
       ? t("worlds.notOwnerHint")
       : undefined;
 
-  const handleImport = useCallback(async () => {
-    if (!version) return;
+  const importArchives = useCallback(
+    async (archives: string[]) => {
+      if (!version) return;
+      countFeature("worlds.import");
 
+      setIsImporting(true);
+
+      try {
+        for (const archive of archives) {
+          const result = await api.worlds.import(archive, version.versionPath);
+
+          if (result?.ok) {
+            toast.success(t("worlds.imported"), { subject: result.name });
+            revealWorld(api.path.basename(result.path));
+            bumpInstanceDataRevision();
+          } else {
+            showFailureToast(t("worlds.importError"), undefined, {
+              subject:
+                archives.length > 1 ? api.path.basename(archive) : undefined,
+              channels: ["worlds:import"],
+              fallbackDescription: t(
+                `worlds.transferErrors.${result?.error ?? "failed"}`,
+              ),
+            });
+          }
+        }
+      } catch (error) {
+        showFailureToast(t("worlds.importError"), error);
+      } finally {
+        setIsImporting(false);
+      }
+    },
+    [revealWorld, t, version],
+  );
+
+  const importQueue = useRef(Promise.resolve());
+  const queueArchives = useCallback(
+    (archives: string[]) => {
+      importQueue.current = importQueue.current.then(() =>
+        importArchives(archives),
+      );
+    },
+    [importArchives],
+  );
+
+  const handleImport = useCallback(async () => {
     const picked = await api.other.openFileDialog(false, [
       { name: "Minecraft world", extensions: ["zip"] },
     ]);
-    if (!picked?.length) return;
-    countFeature("worlds.import");
-
-    setIsImporting(true);
-
-    try {
-      const result = await api.worlds.import(picked[0], version.versionPath);
-
-      if (result?.ok) {
-        toast.success(t("worlds.imported"), { subject: result.name });
-        revealWorld(api.path.basename(result.path));
-        bumpInstanceDataRevision();
-      } else {
-        showFailureToast(t("worlds.importError"), undefined, {
-          channels: ["worlds:import"],
-          fallbackDescription: t(
-            `worlds.transferErrors.${result?.error ?? "failed"}`,
-          ),
-        });
-      }
-    } catch (error) {
-      showFailureToast(t("worlds.importError"), error);
-    } finally {
-      setIsImporting(false);
-    }
-  }, [revealWorld, t, version]);
+    if (picked?.length) queueArchives(picked);
+  }, [queueArchives]);
 
   const installWorld = useCallback(
     async (project: IProject) => {
@@ -449,16 +480,25 @@ export function Worlds({
     );
   }
 
-  if (!worlds.length && !hasSchematics && catalogOpen) {
-    return (
+  const framed = (content: ReactNode) => (
+    <WorldDropZone
+      blockedReason={importBlockedReason}
+      onArchives={queueArchives}
+    >
+      {content}
+    </WorldDropZone>
+  );
+
+  if (!worlds.length && !lost.length && !hasSchematics && catalogOpen) {
+    return framed(
       <div className="surface-lit h-full min-h-0 rounded-xl bg-surface-2 p-3">
         {catalogNode}
-      </div>
+      </div>,
     );
   }
 
-  if (!worlds.length && !hasSchematics) {
-    return (
+  if (!worlds.length && !lost.length && !hasSchematics) {
+    return framed(
       <Empty className="h-full rounded-xl bg-surface-2">
         <div className="w-64">{viewSwitch}</div>
         <EmptyHeader>
@@ -501,11 +541,11 @@ export function Worlds({
         {importBlockedReason && (
           <p className="text-xs text-faint">{importBlockedReason}</p>
         )}
-      </Empty>
+      </Empty>,
     );
   }
 
-  return (
+  return framed(
     <div className="grid h-full min-h-0 grid-cols-[17rem_minmax(0,1fr)] gap-3">
       <div className="surface-lit flex min-h-0 flex-col gap-2 rounded-xl bg-surface-2 p-2">
         {viewSwitch}
@@ -573,7 +613,7 @@ export function Worlds({
               </p>
             )}
 
-            {items.length === 0 && worlds.length > 0 && (
+            {items.length === 0 && worlds.length > 0 && !visibleLost.length && (
               <Empty className="gap-3 p-4">
                 <EmptyHeader>
                   <EmptyTitle>{t("worlds.notFound")}</EmptyTitle>
@@ -594,7 +634,8 @@ export function Worlds({
             <RemovalList sourceKeys={worldPaths}>
               {items.map((item, index) => {
                 const world = item.world;
-                const isActive = world.folderName === selectedFolder;
+                const isActive =
+                  !lostWorld && world.folderName === selectedFolder;
 
                 return (
                   <RemovalItem key={world.path} itemKey={world.path}>
@@ -608,9 +649,13 @@ export function Worlds({
                           style={{ "--wave-index": index } as CSSProperties}
                           onClick={() => {
                             setCatalogOpen(false);
+                            setSelectedLost(null);
                             setSelected(world.folderName);
                           }}
-                          onContextMenu={() => setSelected(world.folderName)}
+                          onContextMenu={() => {
+                            setSelectedLost(null);
+                            setSelected(world.folderName);
+                          }}
                           className="flex h-13 w-full min-w-0 shrink-0 items-center gap-3 rounded-lg px-2 text-left transition-colors hover:bg-row-hover aria-selected:bg-row-selected"
                         >
                           <WorldIcon
@@ -700,6 +745,45 @@ export function Worlds({
               })}
             </RemovalList>
           </div>
+
+          {visibleLost.length > 0 && (
+            <div className="mt-2 flex flex-col gap-0.5 pr-1">
+              <p className="px-2 py-1 text-xs text-faint">
+                {t("worldBackups.lostTitle")}
+              </p>
+              {visibleLost.map((entry) => (
+                <button
+                  key={entry.key}
+                  type="button"
+                  aria-pressed={entry.key === lostWorld?.key}
+                  onClick={() => {
+                    setCatalogOpen(false);
+                    setSelectedLost(entry.key);
+                  }}
+                  className="flex h-13 w-full min-w-0 shrink-0 items-center gap-3 rounded-lg px-2 text-left transition-colors hover:bg-row-hover aria-pressed:bg-row-selected"
+                >
+                  <WorldIcon
+                    icon={undefined}
+                    size={36}
+                    className="size-9 rounded-md opacity-60"
+                    iconClassName="size-4"
+                  />
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <Hint content={entry.name} variant="text" truncatedOnly>
+                      <span className="truncate text-body font-medium text-muted-foreground">
+                        {entry.name}
+                      </span>
+                    </Hint>
+                    <span className="truncate text-xs text-faint">
+                      {t("worldBackups.lostCount", {
+                        count: entry.backups.length,
+                      })}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {importBlockedReason && (
@@ -760,6 +844,18 @@ export function Worlds({
 
       {catalogOpen ? (
         <div className="surface-lit min-h-0 rounded-xl bg-surface-2 p-3">{catalogNode}</div>
+      ) : lostWorld ? (
+        <LostWorldDetail
+          key={lostWorld.key}
+          lost={lostWorld}
+          versionPath={version.versionPath}
+          isVersionRunning={isVersionRunning}
+          onChanged={() => void reloadCounters()}
+          onRestored={(worldPath) => {
+            revealWorld(api.path.basename(worldPath));
+            bumpInstanceDataRevision();
+          }}
+        />
       ) : selectedWorld ? (
         <WorldDetail
           key={selectedWorld.path}
@@ -822,6 +918,6 @@ export function Worlds({
           {t("worlds.selectWorld")}
         </div>
       )}
-    </div>
+    </div>,
   );
 }

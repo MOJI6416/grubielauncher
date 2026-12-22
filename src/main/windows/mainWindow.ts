@@ -16,6 +16,7 @@ import {
   uiScaleOptions,
   type UiScaleState,
 } from "@/shared/uiScale";
+import { createRendererRecovery } from "./rendererRecovery";
 
 export let mainWindow: BrowserWindow | null = null;
 
@@ -66,6 +67,7 @@ let hasUnsavedChanges = false;
 let isCloseConfirmed = false;
 let runningServersProbe: (() => boolean) | null = null;
 let installActiveProbe: (() => boolean) | null = null;
+let gameEndsWithLauncherProbe: (() => boolean) | null = null;
 let hideToTrayHandler: (() => boolean) | null = null;
 let trayHider: (() => boolean) | null = null;
 let requestedUiScale = DEFAULT_UI_SCALE;
@@ -100,6 +102,10 @@ export function setInstallActiveProbe(probe: () => boolean): void {
   installActiveProbe = probe;
 }
 
+export function setGameEndsWithLauncherProbe(probe: () => boolean): void {
+  gameEndsWithLauncherProbe = probe;
+}
+
 export function confirmWindowClose(): void {
   isCloseConfirmed = true;
   hasUnsavedChanges = false;
@@ -110,7 +116,11 @@ app.on("before-quit", () => {
   isCloseConfirmed = true;
 });
 
+const RENDERER_RELOAD_DELAY_MS = 300;
+let isRendererGone = false;
+
 interface CloseReasons {
+  game: boolean;
   unsaved: boolean;
   servers: boolean;
   install: boolean;
@@ -125,14 +135,15 @@ function probe(check: (() => boolean) | null): boolean {
 }
 
 function pendingCloseReasons(): CloseReasons | null {
+  if (isRendererGone) return null;
+
   const reasons = {
+    game: probe(gameEndsWithLauncherProbe),
     unsaved: hasUnsavedChanges,
     servers: probe(runningServersProbe),
     install: probe(installActiveProbe),
   };
-  return reasons.unsaved || reasons.servers || reasons.install
-    ? reasons
-    : null;
+  return Object.values(reasons).some(Boolean) ? reasons : null;
 }
 
 function askBeforeClosing(reasons: CloseReasons): void {
@@ -434,8 +445,20 @@ export function createMainWindow(options: { deferShow?: boolean } = {}): void {
     mainWindow = null;
   });
 
-  mainWindow.webContents.on("render-process-gone", () => {
+  const recovery = createRendererRecovery();
+  mainWindow.webContents.on("render-process-gone", (_event, details) => {
     hasUnsavedChanges = false;
+    isRendererGone = true;
+    if (!recovery.shouldReload(details.reason, Date.now())) return;
+
+    setTimeout(() => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.reload();
+      }
+    }, RENDERER_RELOAD_DELAY_MS);
+  });
+  mainWindow.webContents.on("did-finish-load", () => {
+    isRendererGone = false;
   });
 
   mainWindow.once("ready-to-show", () => {

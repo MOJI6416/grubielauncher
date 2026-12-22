@@ -544,7 +544,28 @@ export class SkinsManager extends BaseService {
     return Date.now() - this.providerSyncedAt >= ttlMs
   }
 
+  private unappliedChoice(): Pick<ISkinEntry, 'id' | 'model' | 'capeId'> | null {
+    const skin = this.findSkinById(this.selectedSkin)
+    if (!skin) return null
+
+    const isApplied =
+      skin.id === this.activeSkin &&
+      skin.capeId === this.activeCape &&
+      skin.model === this.activeModel
+    return isApplied ? null : { id: skin.id, model: skin.model, capeId: skin.capeId }
+  }
+
+  private restoreChoice(choice: Pick<ISkinEntry, 'id' | 'model' | 'capeId'> | null) {
+    const skin = this.findSkinById(choice?.id)
+    if (!choice || !skin) return
+
+    this.selectedSkin = skin.id
+    skin.model = choice.model
+    skin.capeId = choice.capeId
+  }
+
   public async syncFromProvider() {
+    const choice = this.unappliedChoice()
     let providerAnswered = true
 
     if (this.platform === 'microsoft') {
@@ -554,6 +575,7 @@ export class SkinsManager extends BaseService {
       await this.getGrubieSkin()
     }
 
+    this.restoreChoice(choice)
     await this.checkSkins(providerAnswered)
     await this.saveSkins()
     if (providerAnswered) this.providerSyncedAt = Date.now()

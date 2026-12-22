@@ -22,8 +22,10 @@ import {
   agentSyncFailedAtom,
   nextId,
   readChat,
+  runningChatState,
 } from "./store";
 import { AgentChatState, emptyChatState, TimelineItem } from "./types";
+import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 
 const api = window.api;
 
@@ -117,7 +119,25 @@ export function timelineFromMessages(messages: AgentChatMessage[]): TimelineItem
   return items;
 }
 
+const chatWork = new Map<string, Promise<unknown>>();
+
+function inChatOrder<T>(chatId: string, work: () => Promise<T>): Promise<T> {
+  const previous = chatWork.get(chatId) ?? Promise.resolve();
+  const next = previous.catch(ignoreFailure).then(work);
+
+  chatWork.set(chatId, next);
+  const forget = () => {
+    if (chatWork.get(chatId) === next) chatWork.delete(chatId);
+  };
+  void next.then(forget, forget);
+
+  return next;
+}
+
+let chatSwitches = 0;
+
 export function startNewChat(): string {
+  chatSwitches += 1;
   const id = nextId("chat");
   const store = getDefaultStore();
 
@@ -136,11 +156,23 @@ export async function refreshChats(): Promise<void> {
 
 export async function persistCurrentChat(): Promise<void> {
   const id = currentChatId();
-  if (!id) return;
+  if (id) await persistChat(id, readChat());
+}
 
-  const state = readChat();
+export async function persistChat(
+  id: string,
+  state: AgentChatState,
+): Promise<void> {
   if (state.messages.length === 0) return;
 
+  await inChatOrder(id, () => writeChatState(id, state));
+  await refreshChats();
+}
+
+async function writeChatState(
+  id: string,
+  state: AgentChatState,
+): Promise<void> {
   const stored = await api.agent.chats.read(id);
   const firstUser = state.messages.find((message) => message.role === "user");
   const fallbackTitle =
@@ -172,51 +204,59 @@ export async function persistCurrentChat(): Promise<void> {
   };
 
   await api.agent.chats.write(chat);
-  await refreshChats();
 }
 
 export async function openChat(chatId: string): Promise<void> {
-  const stored = await api.agent.chats.read(chatId);
-  const store = getDefaultStore();
+  chatSwitches += 1;
+  const request = chatSwitches;
+  const stored = await inChatOrder(chatId, () => api.agent.chats.read(chatId));
+  if (request !== chatSwitches) return;
 
+  const store = getDefaultStore();
   store.set(agentCurrentChatAtom, chatId);
-  store.set(agentChatAtom, {
-    ...emptyChatState(),
-    messages: (stored?.messages ?? []) as AgentChatState["messages"],
-    timeline: (stored?.timeline ?? []) as TimelineItem[],
-  });
+  store.set(
+    agentChatAtom,
+    runningChatState(chatId) ?? {
+      ...emptyChatState(),
+      messages: (stored?.messages ?? []) as AgentChatState["messages"],
+      timeline: (stored?.timeline ?? []) as TimelineItem[],
+    },
+  );
 }
 
 async function patchChat(
   chatId: string,
-  patch: Partial<AgentStoredChat>,
+  patch: (stored: AgentStoredChat) => Partial<AgentStoredChat>,
 ): Promise<void> {
-  const stored = await api.agent.chats.read(chatId);
-  if (!stored) return;
-
-  await api.agent.chats.write({ ...stored, ...patch, updatedAt: Date.now() });
-  await refreshChats();
+  await inChatOrder(chatId, async () => {
+    const stored = await api.agent.chats.read(chatId);
+    if (stored) await api.agent.chats.write({ ...stored, ...patch(stored) });
+  });
 }
 
 export async function renameChat(chatId: string, title: string): Promise<void> {
   const clean = deriveTitle(title);
   if (clean === "") return;
 
-  await patchChat(chatId, { title: clean });
+  await patchChat(chatId, () => ({ title: clean, updatedAt: Date.now() }));
+  await refreshChats();
 }
 
 export async function togglePinned(chatId: string): Promise<void> {
-  const stored = await api.agent.chats.read(chatId);
-  if (!stored) return;
-
-  await patchChat(chatId, { pinned: !stored.pinned });
+  await patchChat(chatId, (stored) => ({
+    pinned: !stored.pinned,
+    updatedAt: Date.now(),
+  }));
+  await refreshChats();
 }
 
 export async function deleteChat(chatId: string): Promise<void> {
-  const stored = await api.agent.chats.read(chatId);
   const token = accessToken();
-
-  await api.agent.chats.remove(chatId);
+  const stored = await inChatOrder(chatId, async () => {
+    const chat = await api.agent.chats.read(chatId);
+    await api.agent.chats.remove(chatId);
+    return chat;
+  });
 
   if (stored?.remoteId && token && canSync()) {
     const removed = await api.agent.chats.remoteRemove(token, stored.remoteId);
@@ -297,14 +337,13 @@ async function runSync(): Promise<void> {
     const chat = stored.get(link.id);
     if (!chat) continue;
 
-    const linked: AgentStoredChat = {
-      ...chat,
+    const linkTo = (current: AgentStoredChat) => ({
       remoteId: link.remoteId,
-      syncedSeq: Math.max(chat.syncedSeq, link.syncedSeq),
-    };
+      syncedSeq: Math.max(current.syncedSeq, link.syncedSeq),
+    });
 
-    await api.agent.chats.write(linked);
-    stored.set(link.id, linked);
+    await patchChat(link.id, linkTo);
+    stored.set(link.id, { ...chat, ...linkTo(chat) });
   }
 
   await pullMissingChats(

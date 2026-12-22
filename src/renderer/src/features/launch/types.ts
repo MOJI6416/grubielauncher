@@ -20,3 +20,5 @@ export interface JoinFriendWorldParams {
   address?: string;
   hostUserId?: string;
 }
+
+export type JoinOutcome = "joined" | "unfinished" | "not_found" | "busy";

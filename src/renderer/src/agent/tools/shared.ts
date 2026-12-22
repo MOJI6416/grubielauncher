@@ -8,6 +8,7 @@ import {
   versionsAtom,
 } from "@renderer/stores/atoms";
 import { Version } from "@renderer/classes/Version";
+import { filesToSync } from "@renderer/features/mods/requiredFiles";
 import { isBisectActive } from "@renderer/features/bisect/bisectStore";
 import i18n from "@renderer/i18n";
 import { formatBytes } from "@renderer/utilities/file";
@@ -105,8 +106,22 @@ export async function saveInstance(version: Version): Promise<string | null> {
   return (await version.save()) ? null : SAVE_FAILED;
 }
 
-export async function syncMods(version: Version): Promise<string | null> {
-  const result = await api.mods.check(settings(), version.version);
+export async function syncMods(
+  version: Version,
+  previous?: readonly ILocalProject[],
+): Promise<string | null> {
+  const result = await api.mods.check(
+    settings(),
+    version.version,
+    undefined,
+    previous && {
+      changedFiles: await filesToSync(
+        version.versionPath,
+        previous,
+        version.version.loader.mods,
+      ),
+    },
+  );
 
   if (!result) return "The launcher did not answer the mod sync request";
   if (result.cancelled) return "The mod sync was cancelled";

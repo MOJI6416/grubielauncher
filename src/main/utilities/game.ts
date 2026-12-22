@@ -1,10 +1,11 @@
-import { ChildProcessWithoutNullStreams, execFile, spawn } from "child_process";
+import { execFile, spawn } from "child_process";
 import os from "os";
 import path from "path";
 import fs from "fs-extra";
 import { GameExitTrace, reportGameExit } from "./gameExit";
 import { clearConsoleOutput, recordConsoleOutput } from "./consoleBuffer";
-import { gameProcesses, gameRuntime } from "./runtime";
+import { gameProcesses, gameRuntime, type GameProcess } from "./runtime";
+import { adoptRunningGames, forgetGame, rememberGame } from "./runningGames";
 import { mainWindow } from "../windows/mainWindow";
 import { IConsoleMessage } from "@/types/Console";
 import { listTcpConnections } from "./tcpConnections";
@@ -33,6 +34,7 @@ import {
   type SessionContext,
 } from "./statistics";
 import { hideWindowForGame, returnWindowAfterGame } from "./gameWindow";
+import { presenceOf, shownGame } from "./gamePresence";
 import { GameMetricsRecorder } from "./gameMetrics";
 
 function safeSend(channel: string, ...args: any[]) {
@@ -64,7 +66,7 @@ function safeRestoreIfMinimized() {
 }
 
 function waitForExit(
-  child: ChildProcessWithoutNullStreams,
+  child: GameProcess,
   timeoutMs: number,
 ): Promise<boolean> {
   if (child.exitCode !== null || child.signalCode !== null) {
@@ -170,7 +172,7 @@ async function killUnixProcessTree(
 }
 
 async function terminateProcessTree(
-  child: ChildProcessWithoutNullStreams,
+  child: GameProcess,
 ): Promise<void> {
   const pid = child.pid;
   if (!pid) return;
@@ -475,6 +477,22 @@ export async function closeGame(versionName: string, instance: number) {
   await terminateProcessTree(javaProcess.process);
 }
 
+export async function adoptSurvivingGames(): Promise<void> {
+  const adopted = await adoptRunningGames(({ versionName, instance }) => {
+    safeSend("consoleChangeStatus", versionName, instance, "stopped");
+    safeSend("friendUpdate", presenceOf(shownGame(gameProcesses)));
+    safeSend("launch");
+  });
+
+  for (const game of adopted) {
+    journal.info("game", "still running after a launcher restart", {
+      versionName: game.versionName,
+      instance: game.instance,
+      pid: game.pid,
+    });
+  }
+}
+
 export function runGame(
   command: string,
   args: string[],
@@ -541,17 +559,41 @@ export function runGame(
     serverAddress,
   });
 
-  const javaProcess = spawn(command, args, {
-    cwd: workingDirectory || versionPath,
-    env: { ...childProcessEnv(), ...extraEnv },
-  });
+  const startProcess = () => {
+    try {
+      return spawn(command, args, {
+        cwd: workingDirectory || versionPath,
+        env: { ...childProcessEnv(), ...extraEnv },
+      });
+    } catch (error) {
+      processFinalized = true;
+      watch.failedToStart(error);
+      void outputLog?.close({
+        error: error instanceof Error ? error.message : String(error),
+      });
+      rpc.clearGameContext(versionName, instance);
+      throw error;
+    }
+  };
+  const javaProcess = startProcess();
   const metrics = new GameMetricsRecorder({
     pid: javaProcess.pid,
     gcLogPath: stats?.trackStatistics ? (stats.gcLogPath ?? null) : null,
   });
 
+  const startedAt = Date.now();
+
   javaProcess.once("spawn", () => {
     watch.spawned(javaProcess.pid);
+    if (javaProcess.pid) {
+      void rememberGame({
+        pid: javaProcess.pid,
+        versionName,
+        versionPath,
+        instance,
+        startedAt,
+      });
+    }
     if (stats?.trackStatistics) metrics.start();
     safeTaskbarProgress("indeterminate");
     if (highPriority && javaProcess.pid && process.platform === "win32") {
@@ -574,6 +616,7 @@ export function runGame(
     versionPath,
     serverPort: null,
     accessToken,
+    startedAt,
   });
   gameRuntime.emitStarted({
     key: instanceKey,
@@ -593,6 +636,29 @@ export function runGame(
       pack: stats.pack,
     });
   }
+
+  const sendServerPresence = (serverAddress: string) => {
+    const record = gameProcesses.get(instanceKey);
+    if (!record) return;
+
+    record.serverAddress = serverAddress;
+    if (shownGame(gameProcesses) === record) {
+      safeSend("friendUpdate", { serverAddress });
+    }
+  };
+
+  const leaveRuntime = (code: number) => {
+    const wasShown =
+      shownGame(gameProcesses) === gameProcesses.get(instanceKey);
+
+    void forgetGame(javaProcess.pid);
+    gameRuntime.unregister(versionName, instance, javaProcess);
+    gameRuntime.emitClose({ key: instanceKey, versionName, instance, code });
+
+    if (wasShown) {
+      safeSend("friendUpdate", presenceOf(shownGame(gameProcesses)));
+    }
+  };
 
   let netstatInFlight = false;
   let intervalId: NodeJS.Timeout | null = null;
@@ -626,7 +692,7 @@ export function runGame(
           : matching.length > 0;
         if (connected) return;
 
-        safeSend("friendUpdate", { serverAddress: "" });
+        sendServerPresence("");
         stillData.serverPort = null;
         rpc.updateGameServer(versionName, instance);
       })
@@ -684,9 +750,9 @@ export function runGame(
       serverAddress: connection.serverAddress,
       serverPort: connection.serverPort,
     });
-    safeSend("friendUpdate", {
-      serverAddress: `${connection.serverAddress}:${connection.serverPort}`,
-    });
+    sendServerPresence(
+      `${connection.serverAddress}:${connection.serverPort}`,
+    );
     rpc.updateGameServer(
       versionName,
       instance,
@@ -770,14 +836,7 @@ export function runGame(
       safeSend("playtimeRecorded"),
     );
     onExit?.(1);
-
-    gameRuntime.unregister(versionName, instance, javaProcess);
-    gameRuntime.emitClose({
-      key: instanceKey,
-      versionName,
-      instance,
-      code: 1,
-    });
+    leaveRuntime(1);
 
     const msg: IConsoleMessage = {
       type: "error",
@@ -793,12 +852,6 @@ export function runGame(
 
     safeSend("launch");
     rpc.clearGameContext(versionName, instance);
-
-    safeSend("friendUpdate", {
-      versionName: "",
-      versionCode: "",
-      serverAddress: "",
-    });
   });
 
   javaProcess.on("close", (c, signal) => {
@@ -824,10 +877,22 @@ export function runGame(
     });
 
     const endedSession = detachSession(versionName, instance);
-    void metrics
-      .finish()
-      .catch(() => null)
-      .then((resources) => finishSession(endedSession, code, { resources }))
+    const isShutdown = code !== 0 && exitTrace.shutdownStarted;
+    const exitReport = reportGameExit({
+      versionPath,
+      versionName,
+      instance,
+      code,
+      trace: exitTrace,
+      send: safeSend,
+    }).catch(() => code !== 0);
+    void Promise.all([metrics.finish().catch(() => null), exitReport])
+      .then(([resources, crashed]) => {
+        if (crashed && isShutdown) {
+          safeSend("consoleChangeStatus", versionName, instance, "error");
+        }
+        return finishSession(endedSession, code, { resources, crashed });
+      })
       .finally(() => safeSend("playtimeRecorded"));
 
     const msg: IConsoleMessage = {
@@ -839,43 +904,23 @@ export function runGame(
     if (code === 0) {
       safeSend("consoleChangeStatus", versionName, instance, "stopped");
       msg.type = "success";
+    } else if (isShutdown) {
+      safeSend("consoleChangeStatus", versionName, instance, "stopped");
     } else {
       safeSend("consoleChangeStatus", versionName, instance, "error");
       msg.type = "error";
       msg.tips.push("checkIntegrity");
     }
 
-    void reportGameExit({
-      versionPath,
-      versionName,
-      instance,
-      code,
-      trace: exitTrace,
-      send: safeSend,
-    });
-
     safeSend("consoleMessage", versionName, instance, msg);
 
     if (intervalId) clearInterval(intervalId);
-
-    gameRuntime.unregister(versionName, instance, javaProcess);
-    gameRuntime.emitClose({
-      key: instanceKey,
-      versionName,
-      instance,
-      code,
-    });
+    leaveRuntime(code);
 
     safeTaskbarProgress("none");
-    returnWindowAfterGame({ force: code !== 0 });
+    returnWindowAfterGame({ force: code !== 0 && !isShutdown });
 
     safeSend("launch");
     rpc.clearGameContext(versionName, instance);
-
-    safeSend("friendUpdate", {
-      versionName: "",
-      versionCode: "",
-      serverAddress: "",
-    });
   });
 }

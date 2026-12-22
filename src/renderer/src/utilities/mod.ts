@@ -59,6 +59,10 @@ export function normalizeProjectTitle(title: string): string {
     .replace(/[^a-z0-9]+/g, "");
 }
 
+function typedTitle(projectType: ProjectType, title: string): string {
+  return `${projectType}:${title}`;
+}
+
 export interface InstalledIndex {
   byProviderId: Map<string, ILocalProject>;
   byId: Map<string, ILocalProject>;
@@ -77,7 +81,11 @@ export function buildInstalledIndex(mods: ILocalProject[]): InstalledIndex {
     if (mod.id && !byId.has(mod.id)) byId.set(mod.id, mod);
 
     const title = normalizeProjectTitle(mod.title);
-    if (title && !byTitle.has(title)) byTitle.set(title, mod);
+    if (title) {
+      if (!byTitle.has(title)) byTitle.set(title, mod);
+      const typed = typedTitle(mod.projectType, title);
+      if (!byTitle.has(typed)) byTitle.set(typed, mod);
+    }
 
     for (const file of mod.version?.files ?? []) {
       if (file.sha1 && !bySha1.has(file.sha1)) bySha1.set(file.sha1, mod);
@@ -91,6 +99,7 @@ export interface MatchableProject {
   id: string;
   title: string;
   provider?: Provider;
+  projectType?: ProjectType;
   version?: { files?: { sha1?: string }[] } | null;
 }
 
@@ -117,7 +126,9 @@ export function findInstalledProject(
 
   const title = normalizeProjectTitle(item.title);
   if (title) {
-    const match = index.byTitle.get(title);
+    const match = index.byTitle.get(
+      item.projectType ? typedTitle(item.projectType, title) : title,
+    );
     if (match) return match;
   }
 
@@ -362,6 +373,7 @@ export function planDeletion(
       if (hasReplacement(key, explicit)) continue;
       for (const dependency of dependencies.get(key) ?? []) {
         if (removeKeys.has(dependency)) continue;
+        if (byKey.get(dependency)?.standalone) continue;
         removeKeys.add(dependency);
         queue.push(dependency);
       }

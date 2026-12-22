@@ -11,7 +11,37 @@ import {
 
 const api = window.api;
 
-type CloseReason = { unsaved: boolean; servers: boolean; install: boolean };
+type CloseReason = {
+  game: boolean;
+  unsaved: boolean;
+  servers: boolean;
+  install: boolean;
+};
+
+const COPY = {
+  game: {
+    title: "versions.closeGameQuestion",
+    confirm: "versions.closeGameAndQuit",
+  },
+  servers: {
+    title: "serverManager.closeQuestion",
+    confirm: "serverManager.closeStopAndQuit",
+  },
+  install: {
+    title: "taskCenter.closeQuestion",
+    confirm: "taskCenter.closeStopAndQuit",
+  },
+  unsaved: {
+    title: "versions.closeUnsavedQuestion",
+    confirm: "versions.closeAnyway",
+  },
+} as const;
+
+function mainReason(reason: CloseReason): keyof typeof COPY {
+  if (reason.game) return "game";
+  if (reason.servers) return "servers";
+  return reason.install ? "install" : "unsaved";
+}
 
 export function UnsavedCloseHost() {
   const { t } = useTranslation();
@@ -32,89 +62,38 @@ export function UnsavedCloseHost() {
 
   if (!reason) return null;
 
-  const installHint = progress?.versionName
-    ? t("taskCenter.closeHintNamed", { name: progress.versionName })
-    : t("taskCenter.closeHint");
-
-  if (reason.servers) {
-    return (
-      <Confirmation
-        title={t("serverManager.closeQuestion")}
-        content={[
-          { text: t("serverManager.closeHint"), color: "warning" },
-          ...(reason.install
-            ? [{ text: installHint, color: "warning" as const }]
-            : []),
-          ...(reason.unsaved ? [{ text: t("versions.notSavedHint") }] : []),
-        ]}
-        onClose={() => setReason(null)}
-        buttons={[
-          {
-            text: t("versions.willReturn"),
-            color: "secondary",
-            onClick: async () => setReason(null),
-          },
-          {
-            color: "danger",
-            text: t("serverManager.closeStopAndQuit"),
-            onClick: async () => {
-              if (reason.install) await cancelActiveInstall();
-              await api.server.stopAll();
-              setReason(null);
-              await api.other.confirmClose();
-            },
-          },
-        ]}
-      />
-    );
-  }
-
-  if (reason.install) {
-    return (
-      <Confirmation
-        title={t("taskCenter.closeQuestion")}
-        reversible={false}
-        content={[
-          { text: installHint, color: "warning" },
-          ...(reason.unsaved ? [{ text: t("versions.notSavedHint") }] : []),
-        ]}
-        onClose={() => setReason(null)}
-        buttons={[
-          {
-            text: t("versions.willReturn"),
-            color: "secondary",
-            onClick: async () => setReason(null),
-          },
-          {
-            color: "danger",
-            text: t("taskCenter.closeStopAndQuit"),
-            onClick: async () => {
-              await cancelActiveInstall();
-              setReason(null);
-              await api.other.confirmClose();
-            },
-          },
-        ]}
-      />
-    );
-  }
+  const main = mainReason(reason);
+  const losses = [
+    reason.game && t("versions.closeGameHint"),
+    reason.servers && t("serverManager.closeHint"),
+    reason.install &&
+      (progress?.versionName
+        ? t("taskCenter.closeHintNamed", { name: progress.versionName })
+        : t("taskCenter.closeHint")),
+    reason.unsaved && t("versions.notSavedHint"),
+  ].filter((text): text is string => Boolean(text));
 
   return (
     <Confirmation
-      content={[{ text: t("versions.notSavedHint"), color: "warning" }]}
+      title={t(COPY[main].title)}
+      reversible={main === "install" || main === "unsaved" ? false : undefined}
+      content={losses.map((text, index) => ({
+        text,
+        ...(index === 0 ? { color: "warning" as const } : {}),
+      }))}
       onClose={() => setReason(null)}
-      title={t("versions.closeUnsavedQuestion")}
-      reversible={false}
       buttons={[
         {
           text: t("versions.willReturn"),
           color: "secondary",
-          onClick: async () => setReason(null),
+          onClick: () => setReason(null),
         },
         {
           color: "danger",
-          text: t("versions.closeAnyway"),
+          text: t(COPY[main].confirm),
           onClick: async () => {
+            if (reason.install) await cancelActiveInstall();
+            if (reason.servers) await api.server.stopAll();
             setReason(null);
             await api.other.confirmClose();
           },

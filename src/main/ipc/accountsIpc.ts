@@ -4,6 +4,7 @@ import {
   loadAccountsConfig,
   mergeIncomingAccounts,
   mutateAccountsConfig,
+  setAsideUnreadableAccounts,
 } from "../utilities/accounts";
 
 const MAX_ACCOUNTS = 256;
@@ -11,6 +12,11 @@ const MAX_ACCOUNTS = 256;
 export function registerAccountsIpc() {
   handleSafe<IAccountConf | null>("accounts:load", null, async () => {
     return await loadAccountsConfig();
+  });
+
+  handleSafe<boolean>("accounts:setAsideUnreadable", false, async () => {
+    await setAsideUnreadableAccounts();
+    return true;
   });
 
   handleSafe<boolean, [IAccountConf["accounts"], string | null]>(

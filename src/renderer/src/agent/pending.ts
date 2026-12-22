@@ -1,32 +1,41 @@
 export const STOP_ANSWER = "__stopped__";
 
-const waiters = new Map<string, (value: string | null) => void>();
+interface Waiter {
+  owner: string | undefined;
+  resolve: (value: string | null) => void;
+}
 
-export function waitForUser(id: string): Promise<string | null> {
+const waiters = new Map<string, Waiter>();
+
+export function waitForUser(
+  id: string,
+  owner?: string,
+): Promise<string | null> {
   return new Promise((resolve) => {
-    waiters.set(id, resolve);
+    waiters.set(id, { owner, resolve });
   });
 }
 
 export function answerUser(id: string, value: string | null): void {
-  const resolve = waiters.get(id);
-  if (!resolve) return;
+  const waiter = waiters.get(id);
+  if (!waiter) return;
 
   waiters.delete(id);
-  resolve(value);
+  waiter.resolve(value);
 }
 
-function releaseAll(value: string | null): void {
-  for (const [id, resolve] of [...waiters.entries()]) {
+function release(value: string | null, owner: string | undefined): void {
+  for (const [id, waiter] of [...waiters.entries()]) {
+    if (owner !== undefined && waiter.owner !== owner) continue;
     waiters.delete(id);
-    resolve(value);
+    waiter.resolve(value);
   }
 }
 
-export function cancelAllWaiters(): void {
-  releaseAll(null);
+export function cancelWaiters(owner?: string): void {
+  release(null, owner);
 }
 
-export function stopAllWaiters(): void {
-  releaseAll(STOP_ANSWER);
+export function stopWaiters(owner?: string): void {
+  release(STOP_ANSWER, owner);
 }

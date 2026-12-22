@@ -184,6 +184,53 @@ describe("computeCleanup of FoxLoader libraries", () => {
   });
 });
 
+describe("computeCleanup of Forge and NeoForge files", () => {
+  it("keeps what the loader installer built for an installed instance", async () => {
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "storage-forge-"));
+    const versionsPath = path.join(root, "versions");
+    const librariesPath = path.join(root, "libraries");
+    const built = [
+      "net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar",
+      "net/minecraftforge/forge/1.20.1-47.2.0/forge-1.20.1-47.2.0-client.jar",
+      "de/oceanlabs/mcp/mcp_config/1.20.1-20230612.114412/mcp_config-1.20.1-20230612.114412-mappings.txt",
+      "net/neoforged/neoforge/21.1.77-beta/neoforge-21.1.77-beta-client.jar",
+      "net/neoforged/neoform/1.21.1-20240808.144430/neoform-1.21.1-20240808.144430-mappings.txt",
+    ];
+    const stale = [
+      "net/minecraft/client/1.18.2-20220404.173914/client-1.18.2-20220404.173914-srg.jar",
+      "net/neoforged/neoforge/20.4.10/neoforge-20.4.10-client.jar",
+      "org/example/tool/1.20.1/tool-1.20.1.jar",
+    ];
+
+    await fs.ensureDir(path.join(root, "java"));
+    for (const file of [...built, ...stale]) {
+      await fs.outputFile(path.join(librariesPath, file), "jar");
+    }
+    await fs.outputJSON(path.join(versionsPath, "Forge", "1.20.1.json"), {
+      libraries: [],
+      arguments: {
+        game: ["--fml.mcVersion", "1.20.1", "--fml.mcpVersion", "20230612.114412"],
+      },
+    });
+    await fs.outputJSON(path.join(versionsPath, "Neo", "1.21.1.json"), {
+      libraries: [],
+    });
+    await fs.outputJSON(path.join(versionsPath, "Neo", "version.json"), {
+      version: { id: "1.21.1" },
+      loader: { name: "neoforge", version: { id: "21.1.77-beta" } },
+    });
+
+    const cleanup = await computeCleanup(
+      versionsPath,
+      librariesPath,
+      path.join(root, "java"),
+    );
+    expect(cleanup.libraries.count).toBe(stale.length);
+
+    await fs.remove(root);
+  });
+});
+
 describe("cleanupStorage of world backups", () => {
   const ALIVE = "11111111-1111-4111-8111-111111111111";
   const STRANDED = "22222222-2222-4222-8222-222222222222";

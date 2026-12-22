@@ -30,13 +30,14 @@ import {
   expectQuarantine,
   fileNamesOf,
 } from "@renderer/features/mods/expectedQuarantine";
+import { filesToSync } from "@renderer/features/mods/requiredFiles";
 import { touchesLockedContent } from "@renderer/features/mods/runningLock";
 import {
   createContentApplier,
   type ContentApplierState,
 } from "./contentApplier";
 import {
-  changedFileNames,
+  awaitedKeys,
   diffContent,
   invertContent,
   planTrashRestore,
@@ -55,7 +56,10 @@ interface ApplyOptions {
   sync: boolean;
   restore?: { items: ILocalProject[]; since: number };
   downloadReasons?: Record<string, ModrinthDownloadReason>;
+  refetch?: ILocalProject[];
 }
+
+const NOTHING_AWAITED: ReadonlySet<string> = new Set();
 
 async function restoreFromTrash(
   versionPath: string,
@@ -134,6 +138,8 @@ export function useInstanceContent({
     applying: false,
   }));
 
+  const [awaited, setAwaited] = useState(NOTHING_AWAITED);
+
   const applier = useMemo(() => {
     if (!version) return null;
 
@@ -171,7 +177,12 @@ export function useInstanceContent({
           if (options?.sync !== false) {
             const content = new Mods(current.settings, conf, current.server);
             const install = {
-              changedFiles: changedFileNames(diff),
+              changedFiles: await filesToSync(
+                version.versionPath,
+                previous,
+                resolved,
+                options?.refetch,
+              ),
               ...(options?.downloadReasons
                 ? { downloadReasons: options.downloadReasons }
                 : {}),
@@ -215,9 +226,18 @@ export function useInstanceContent({
         return false;
       }
 
+      const keys = awaitedKeys(before, next, options.refetch);
+      setAwaited((prev) => new Set([...prev, ...keys]));
+
       try {
         const outcome = await applier.apply(next, options);
-        if (outcome === "dropped") return false;
+        if (outcome === "dropped") {
+          toast.warning(commit.failTitle, {
+            subject: commit.subject,
+            description: translate("modManager.applyDropped"),
+          });
+          return false;
+        }
       } catch (error) {
         const message = error instanceof Error ? error.message : "";
         if (message === VERSION_INSTALL_CANCELLED) {
@@ -235,6 +255,8 @@ export function useInstanceContent({
           });
         }
         return false;
+      } finally {
+        if (!applier.isApplying()) setAwaited(NOTHING_AWAITED);
       }
 
       forgetAllModFiles(version.versionPath);
@@ -296,6 +318,7 @@ export function useInstanceContent({
       apply(next, commit, {
         sync: commit.sync !== false,
         downloadReasons: commit.downloadReasons,
+        refetch: commit.refetch,
         restore:
           commit.restoreFromTrash && applier
             ? { items: restoredItems(applier.current(), next), since: 0 }
@@ -312,6 +335,7 @@ export function useInstanceContent({
   return {
     mods: state.mods,
     isApplying: state.applying,
+    awaitedKeys: state.applying ? awaited : null,
     commitMods,
     idle,
   };

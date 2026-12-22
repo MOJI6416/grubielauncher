@@ -463,7 +463,11 @@ export function detachSession(
 export async function finishSession(
   session: DetachedSession | null,
   exitCode: number,
-  options?: { recovered?: boolean; resources?: ISessionResources | null },
+  options?: {
+    recovered?: boolean;
+    resources?: ISessionResources | null;
+    crashed?: boolean;
+  },
 ): Promise<void> {
   if (!session) return;
 
@@ -498,7 +502,7 @@ export async function finishSession(
     endedAt: new Date(endedAtMs).toISOString(),
     durationSec,
     exitCode,
-    crashed: exitCode !== 0,
+    crashed: options?.crashed ?? exitCode !== 0,
     recovered: options?.recovered ? true : undefined,
     account: session.accountLabel,
     server: session.server,

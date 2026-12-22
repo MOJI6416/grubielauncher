@@ -47,17 +47,20 @@ import {
   getVersionPathFromWorldPath,
   getWorldBackupList,
   isValidBackupId,
+  listLostWorlds,
   normalizeBackupEntry,
   pickArchiveRoot,
   reassignPreservedCopies,
   reassignWorldBackups,
   recoverPendingRestore,
+  restoreLostWorld,
   restoreWorldBackup,
   runAutoBackupForVersion,
   selectPrunableBackups,
   shouldAutoBackup,
 } from "./worldBackups";
 import { gameProcesses } from "./runtime";
+import { claimWorldsForLaunch } from "./worldWork";
 import { INSTANCE_ID_FILE } from "@/shared/instancePrivacy";
 import { IWorldBackup, normalizeWorldBackupKeep } from "@/types/WorldBackup";
 
@@ -1301,5 +1304,127 @@ describe("automatic backups that keep failing", () => {
         );
       } catch {}
     }
+  });
+});
+
+describe("backups of a deleted world", () => {
+  async function seedNamedWorld(seed: string, marker: string): Promise<void> {
+    await seedWorld(marker);
+    const key = Buffer.from("RandomSeed");
+    const name = Buffer.from("Data");
+    const value = Buffer.alloc(8);
+    value.writeBigInt64BE(BigInt(seed));
+    const length = (text: Buffer) => {
+      const size = Buffer.alloc(2);
+      size.writeUInt16BE(text.length);
+      return size;
+    };
+
+    await fs.writeFile(
+      path.join(worldPath, "level.dat"),
+      Buffer.concat([
+        Buffer.from([10, 0, 0, 10]),
+        length(name),
+        name,
+        Buffer.from([4]),
+        length(key),
+        key,
+        value,
+        Buffer.from([0, 0]),
+      ]),
+    );
+  }
+
+  it("lists them and brings the world back", async () => {
+    await seedNamedWorld("111", "old");
+    const created = await createWorldBackup(worldPath, "manual", 5);
+    expect(created.ok && created.backup.seed).toBe("111");
+    if (!created.ok) return;
+    expect(await listLostWorlds(versionPath)).toEqual([]);
+
+    await fs.remove(worldPath);
+    const lost = await listLostWorlds(versionPath);
+    expect(lost).toHaveLength(1);
+    expect(lost[0]).toMatchObject({ folderName: WORLD_FOLDER });
+    expect(lost[0].backups.map((entry) => entry.id)).toEqual([
+      created.backup.id,
+    ]);
+
+    expect(await restoreLostWorld(created.backup.id, versionPath)).toEqual({
+      ok: true,
+      path: worldPath,
+    });
+    expect(await readMarker()).toBe("old");
+    expect(await listLostWorlds(versionPath)).toEqual([]);
+  });
+
+  it("does not hand them to a new world with the same folder", async () => {
+    await seedNamedWorld("111", "old");
+    const old = await createWorldBackup(worldPath, "auto", 1);
+    await seedNamedWorld("222", "new");
+    const fresh = await createWorldBackup(worldPath, "auto", 1);
+    expect(old.ok && fresh.ok).toBe(true);
+    if (!old.ok || !fresh.ok) return;
+
+    expect(
+      (await getWorldBackupList(worldPath)).backups.map((entry) => entry.id),
+    ).toEqual([fresh.backup.id]);
+    expect((await countWorldBackups(versionPath))[WORLD_FOLDER]).toBe(1);
+    expect(
+      (await listLostWorlds(versionPath)).map((world) =>
+        world.backups.map((entry) => entry.id),
+      ),
+    ).toEqual([[old.backup.id]]);
+
+    const restored = await restoreLostWorld(old.backup.id, versionPath);
+    expect(restored).toEqual({
+      ok: true,
+      path: path.join(savesPath, `${WORLD_FOLDER} (2)`),
+    });
+    expect(await readMarker()).toBe("new");
+    expect(await readMarker(`${WORLD_FOLDER} (2)`)).toBe("old");
+    expect(await listLostWorlds(versionPath)).toEqual([]);
+    expect(await countWorldBackups(versionPath)).toEqual({
+      [WORLD_FOLDER]: 1,
+      [`${WORLD_FOLDER} (2)`]: 1,
+    });
+  });
+
+  it("recognizes a world by a copy made before seeds were recorded", async () => {
+    await seedNamedWorld("111", "old");
+    const old = await createWorldBackup(worldPath, "manual", 5);
+    expect(old.ok).toBe(true);
+
+    const indexPath = path.join(backupsDir, "index.json");
+    const index = (await fs.readJSON(indexPath)) as IWorldBackup[];
+    await fs.writeJSON(
+      indexPath,
+      index.map((entry) => ({ ...entry, seed: undefined })),
+    );
+
+    await seedNamedWorld("222", "new");
+    expect((await getWorldBackupList(worldPath)).backups).toEqual([]);
+    expect(await listLostWorlds(versionPath)).toHaveLength(1);
+  });
+});
+
+describe("a launch during an automatic backup", () => {
+  it("drops the unfinished copy without leaving a failure note", async () => {
+    await seedWorld("big");
+    await fs.writeFile(
+      path.join(worldPath, "region", "r.1.0.mca"),
+      Buffer.alloc(8 * 1024 * 1024, 7),
+    );
+
+    const backup = runAutoBackupForVersion(versionPath, 5, 0);
+    const release = await claimWorldsForLaunch(versionPath);
+
+    expect(release).not.toBeNull();
+    expect(await backup).toBe(0);
+    expect(await listBackupZips()).toEqual([]);
+    expect((await getWorldBackupList(worldPath)).skipReason).toBeNull();
+    release?.();
+
+    expect(await runAutoBackupForVersion(versionPath, 5, 0)).toBe(1);
   });
 });

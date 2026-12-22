@@ -88,7 +88,8 @@
     "removeFailed": "Аккаунт не удалён",
     "switchFailed": "Не удалось переключить аккаунт",
     "loadFailedTitle": "Не удалось прочитать список аккаунтов",
-    "loadFailedHint": "Аккаунты не удалены: повторите, когда файл accounts.json станет доступен.",
+    "loadFailedHint": "Повторите или войдите заново: старый список останется в файле accounts.broken.json.",
+    "startOver": "Войти заново",
     "uuid": "UUID",
     "friendCode": "Код друга",
     "capabilities": "Что даёт аккаунт",
@@ -832,7 +833,7 @@
     "disable": "Выключить",
     "incompatible": "Нет подходящего файла для этой версии",
     "incompatibleOn": "На {{provider}} нет файла для Minecraft {{version}} — обновлений оттуда не будет",
-    "notDownloaded": "Ещё не скачано",
+    "notDownloaded": "Нет файла",
     "translate": "Перевести описание",
     "selectedCount_one": "Выбран {{count}}",
     "selectedCount_few": "Выбрано {{count}}",
@@ -1257,6 +1258,7 @@
     "linkNotFoundHint": "Ни на Modrinth, ни на CurseForge",
     "linkUnsupportedHint": "Нужна страница Modrinth или CurseForge",
     "applyCancelledHint": "Сборка осталась как была",
+    "applyDropped": "Предыдущее изменение не сохранилось — повторите действие",
     "applyBlockedSkippedHint": "Его файл нужно скачать вручную"
   },
   "nav": {
@@ -1727,6 +1729,8 @@
     "highPriority": "Высокий приоритет игры",
     "saved": "Сохранено",
     "saveFailed": "Не удалось сохранить настройки",
+    "readFailed": "Настройки не прочитались, действуют обычные",
+    "readFailedSaved": "Прежний файл сохранён как {{file}}",
     "language": "Язык интерфейса",
     "mb": "МБ",
     "devMode": "Показывать ошибки",
@@ -2674,6 +2678,9 @@
     },
     "repair": "Починить",
     "repairHint": "Файлов игры нет: лаунчер скачает их заново.",
+    "startsAfterDownload": "Игра запустится, когда скачаются её файлы",
+    "worldBusy": "Мир ещё обрабатывается",
+    "worldBusyHint": "Дождитесь конца и запустите игру снова",
     "integrityHint": "Докачает недостающие и испорченные файлы игры и модов",
     "integrityBlocked": {
       "noAccount": "Выберите аккаунт, чтобы проверить файлы",
@@ -2792,6 +2799,9 @@
     "notSavedAsk": "Уйти без сохранения?",
     "configNotSavedAsk": "Уйти, не сохранив файл?",
     "closeUnsavedQuestion": "Закрыть лаунчер без сохранения?",
+    "closeGameQuestion": "Закрыть лаунчер вместе с игрой?",
+    "closeGameHint": "Всё, что мир не успел сохранить, пропадёт.",
+    "closeGameAndQuit": "Закрыть вместе с игрой",
     "updateBeforeLaunchQuestion": "Обновить сборку перед запуском?",
     "updateCheckFailedQuestion": "Повторить проверку обновления?",
     "playAsk": {
@@ -3568,7 +3578,9 @@
         "publicHint": "Мир по сети не проверяет аккаунты: зайти сможет любой, кто узнает адрес, под любым ником.",
         "invite": "Приглашённые",
         "inviteHint": "Зайдут только друзья из списка (он запоминается для этого мира).",
-        "publicShort": "По адресу"
+        "publicShort": "По адресу",
+        "strangersLeft": "Игроки, вошедшие по адресу, отключены",
+        "strangersLeftHint": "Друзья смогут зайти снова из лаунчера"
       },
       "address": {
         "copy": "Скопировать адрес",
@@ -4043,6 +4055,8 @@
     "exported": "Мир выгружен",
     "exportError": "Не удалось выгрузить мир",
     "import": "Импорт",
+    "dropHint": "Отпустите архив мира .zip",
+    "dropUnsupported": "На вкладку «Миры» можно бросить только архив мира .zip",
     "imported": "Мир импортирован",
     "importError": "Не удалось импортировать мир",
     "transferErrors": {
@@ -4335,6 +4349,8 @@
     "deleteError": "Не удалось удалить резервную копию",
     "empty": "Резервных копий пока нет",
     "emptyHint": "Создайте копию вручную или включите автокопии в настройках.",
+    "loadError": "Не удалось прочитать список копий",
+    "loadErrorHint": "Сами копии остались на диске.",
     "autoOn": "Автокопии включены, хранятся последние {{keep}}",
     "autoOff": "Автокопии выключены",
     "triggers": {
@@ -4372,7 +4388,13 @@
     "restoreQuestion": "Восстановить мир из резервной копии?",
     "deleteQuestion": "Удалить резервную копию?",
     "preservedDeleteQuestion": "Удалить сохранённые файлы мира?",
-    "failedHint": "Проверьте свободное место на диске"
+    "failedHint": "Проверьте свободное место на диске",
+    "lostTitle": "Удалённые миры",
+    "lostHint": "Мир удалён, но его копии остались",
+    "lostCount_one": "{{count}} копия",
+    "lostCount_few": "{{count}} копии",
+    "lostCount_many": "{{count}} копий",
+    "lostCount_other": "{{count}} копии"
   },
   "achievements": {
     "title": "Достижения",
@@ -5567,6 +5589,7 @@
       "updates": "Обновления",
       "nothingToCheck": "Проверять нечего",
       "allCurrent": "Всё уже обновлено",
+      "updatesUnchecked": "Не удалось проверить: {{count}}",
       "keepBackups": "Хранится резервных копий",
       "name": "Название",
       "skin": "Скин",
@@ -5810,7 +5833,8 @@
     "runToCreate": "Запустить игру",
     "pickFile": "Выберите файл",
     "saved": "Файл сохранён",
-    "savedOverExternal": "Версия с диска сохранена в «Копиях файла»",
+    "changedOnDisk": "Файл изменился, пока вы его правили",
+    "changedOnDiskHint": "Проверьте изменения и сохраните ещё раз",
     "saveFailed": "Не удалось сохранить файл",
     "saveFailedHint": "Закройте игру или программу с этим файлом",
     "backupFailedHint": "Копия не создана, файл не изменён",
@@ -6803,6 +6827,7 @@
     "fileFilter": "Jar-моды",
     "importFailed": "Не удалось добавить файл",
     "saveFailed": "Не удалось сохранить jar-моды",
+    "removeFailed": "Не удалось удалить файл",
     "card": {
       "count": "Jar-моды: включено {{active}} из {{total}}",
       "none": "Jar-модов нет",
@@ -6815,7 +6840,8 @@
       "missing": "Файл не найден",
       "moveUp": "Переместить выше",
       "moveDown": "Переместить ниже",
-      "remove": "Удалить"
+      "remove": "Удалить",
+      "removed": "Jar-мод удалён"
     },
     "base": {
       "title": "Основа игры",
@@ -6824,7 +6850,9 @@
       "replacing": "Заменяет client.jar",
       "replacementOff": "Выключено — используется ванильный client.jar",
       "replace": "Заменить файлом…",
-      "restore": "Вернуть ванильный"
+      "restore": "Вернуть ванильный",
+      "replaced": "Основа игры заменена",
+      "restored": "Возвращён ванильный файл игры"
     },
     "notes": {
       "title": "Как это работает",
@@ -7600,6 +7628,8 @@
     },
     "open": "Открыть",
     "progressTitle": "Переносим сборки",
+    "reviewWaiting": "Перенос сборки ждёт вас",
+    "reviewOpen": "Проверить",
     "finishedTitle": "Перенос завершён",
     "footer": {
       "running": "Готово {{count}} из {{total}} — можно свернуть, перенос продолжится",

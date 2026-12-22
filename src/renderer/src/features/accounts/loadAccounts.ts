@@ -8,6 +8,11 @@ import {
 } from "@renderer/stores/atoms";
 import { accountIdentity } from "./identity";
 
+export async function startAccountsOver(): Promise<boolean> {
+  await window.api.accounts.setAsideUnreadable();
+  return loadAccounts();
+}
+
 export async function loadAccounts(): Promise<boolean> {
   const store = getDefaultStore();
   const data: IAccountConf | null = await window.api.accounts.load();

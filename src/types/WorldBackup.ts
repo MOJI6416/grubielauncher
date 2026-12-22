@@ -21,7 +21,19 @@ export interface IWorldBackup {
   createdAt: number;
   size: number;
   trigger: WorldBackupTrigger;
+  seed?: string;
 }
+
+export interface ILostWorld {
+  key: string;
+  name: string;
+  folderName: string;
+  backups: IWorldBackup[];
+}
+
+export type LostWorldRestoreResult =
+  | { ok: true; path: string }
+  | { ok: false; error: WorldBackupErrorCode };
 
 export interface IWorldBackupsSummary {
   count: number;

@@ -90,6 +90,22 @@ export function describeDownloadFailureHosts(urls: string[]): string {
   return origins.join(", ");
 }
 
+const LOCAL_DISK_ERROR_CODES = new Set(["ENOSPC", "EDQUOT", "EROFS"]);
+
+export function isLocalDiskError(
+  error: unknown,
+): error is NodeJS.ErrnoException {
+  const code = (error as NodeJS.ErrnoException | null)?.code;
+  return typeof code === "string" && LOCAL_DISK_ERROR_CODES.has(code);
+}
+
+export class ChecksumMismatchError extends Error {
+  constructor(fileName: string, checksumType: string) {
+    super(`Checksum mismatch for ${fileName} (expected ${checksumType})`);
+    this.name = "ChecksumMismatchError";
+  }
+}
+
 const NON_RETRYABLE_STATUS_CODES = new Set([400, 401, 403, 404, 410, 451]);
 
 export function isNonRetryableDownloadError(error: unknown) {

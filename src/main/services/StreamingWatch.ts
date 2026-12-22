@@ -3,8 +3,10 @@ import { execFile } from "child_process";
 import { promisify } from "util";
 import { app } from "electron";
 import { childProcessEnv } from "../utilities/childEnv";
+import { gameProcesses } from "../utilities/runtime";
 import {
   findStreamingApp,
+  isStreamingCheckDue,
   parsePs,
   parseTasklist,
 } from "../utilities/streamingApps";
@@ -74,11 +76,32 @@ function check(): Promise<string | null> {
   return inflight;
 }
 
+function isLauncherVisible(): boolean {
+  return Boolean(
+    mainWindow &&
+      !mainWindow.isDestroyed() &&
+      mainWindow.isVisible() &&
+      !mainWindow.isMinimized(),
+  );
+}
+
+function isCheckDue(): boolean {
+  return isStreamingCheckDue({
+    sinceLastCheck: Date.now() - lastCheckAt,
+    launcherVisible: isLauncherVisible(),
+    gameRunning: gameProcesses.size > 0,
+  });
+}
+
 function schedule(): void {
   if (timer) clearTimeout(timer);
   timer = setTimeout(() => {
     timer = null;
     if (!watching) return;
+    if (!isCheckDue()) {
+      schedule();
+      return;
+    }
     void check().finally(() => {
       if (watching) schedule();
     });

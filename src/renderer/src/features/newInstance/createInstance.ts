@@ -403,6 +403,9 @@ export async function createInstance(
     if (importData) {
       assertWritten(await api.fs.copy(importData.path, versionPath));
     } else if (importModpack) {
+      if (!foreign && importModpack.folderPath) {
+        assertWritten(await api.fs.pathExists(importModpack.folderPath));
+      }
       if (foreign) {
         const copied = await api.launcherImport.copy(
           foreign.id,

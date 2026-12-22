@@ -1,5 +1,17 @@
 import { IUpdateStatus } from "@/types/IFriend";
 
+export function withShareCode(
+  update: IUpdateStatus,
+  instances: readonly { version: { name: string; shareCode?: string } }[],
+): IUpdateStatus {
+  if (!update.versionName || update.versionCode !== undefined) return update;
+
+  const instance = instances.find(
+    (item) => item.version.name === update.versionName,
+  );
+  return { ...update, versionCode: instance?.version.shareCode || "" };
+}
+
 export function applyPresenceUpdate(
   previous: Required<IUpdateStatus>,
   update: IUpdateStatus,

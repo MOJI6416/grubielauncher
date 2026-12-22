@@ -1,7 +1,12 @@
 import { atom, getDefaultStore } from "jotai";
 import { AgentChatSummary, AiModelInfo, AiProvidersState } from "@/types/Agent";
-import { stopAllWaiters } from "./pending";
-import { AgentChatState, emptyChatState, TimelineItem } from "./types";
+import { stopWaiters } from "./pending";
+import {
+  AgentChatState,
+  AgentRun,
+  emptyChatState,
+  TimelineItem,
+} from "./types";
 
 export const MAX_STEPS = 24;
 
@@ -27,54 +32,106 @@ export function readChat(): AgentChatState {
   return getDefaultStore().get(agentChatAtom);
 }
 
-let runOwnerChatId: string | null | undefined;
+type ChatPatch = (state: AgentChatState) => AgentChatState;
 
-export function bindRunToCurrentChat(): void {
-  runOwnerChatId = getDefaultStore().get(agentCurrentChatAtom);
+interface RunEntry extends AgentRun {
+  state: AgentChatState;
+  isDiscarded: boolean;
 }
 
-export function releaseRunOwner(): void {
-  runOwnerChatId = undefined;
+const runs = new Map<string, RunEntry>();
+
+function isOpenChat(chatId: string): boolean {
+  return getDefaultStore().get(agentCurrentChatAtom) === chatId;
 }
 
-function runOwnsOpenChat(): boolean {
-  return (
-    runOwnerChatId === undefined ||
-    getDefaultStore().get(agentCurrentChatAtom) === runOwnerChatId
-  );
+function patchItem(
+  id: string,
+  patch: (item: TimelineItem) => TimelineItem,
+): ChatPatch {
+  return (state) => ({
+    ...state,
+    timeline: state.timeline.map((item) =>
+      item.id === id ? patch(item) : item,
+    ),
+  });
 }
 
-export function updateChat(
-  patch: (state: AgentChatState) => AgentChatState,
-): void {
-  if (!runOwnsOpenChat()) return;
+export function beginRun(chatId: string): AgentRun {
+  const entry: RunEntry = {
+    chatId,
+    state: isOpenChat(chatId) ? readChat() : emptyChatState(),
+    isDiscarded: false,
+    read: () => entry.state,
+    update: (patch) => {
+      entry.state = patch(entry.state);
+      if (isOpenChat(chatId)) {
+        getDefaultStore().set(agentChatAtom, entry.state);
+      }
+    },
+    pushTimeline: (item) =>
+      entry.update((state) => ({
+        ...state,
+        timeline: [...state.timeline, item],
+      })),
+    patchTimelineItem: (id, patch) => entry.update(patchItem(id, patch)),
+  };
 
+  runs.set(chatId, entry);
+  return entry;
+}
+
+export function endRun(run: AgentRun): void {
+  if (runs.get(run.chatId) === run) runs.delete(run.chatId);
+}
+
+export function runningChatState(chatId: string): AgentChatState | null {
+  return runs.get(chatId)?.state ?? null;
+}
+
+export function isRunDiscarded(run: AgentRun): boolean {
+  return runs.get(run.chatId)?.isDiscarded === true;
+}
+
+export function updateChat(patch: ChatPatch): void {
   const store = getDefaultStore();
-  store.set(agentChatAtom, patch(store.get(agentChatAtom)));
-}
+  const chatId = store.get(agentCurrentChatAtom);
+  const run = chatId === null ? undefined : runs.get(chatId);
+  if (run) {
+    run.update(patch);
+    return;
+  }
 
-export function pushTimeline(item: TimelineItem): void {
-  updateChat((state) => ({ ...state, timeline: [...state.timeline, item] }));
+  store.set(agentChatAtom, patch(store.get(agentChatAtom)));
 }
 
 export function patchTimelineItem(
   id: string,
   patch: (item: TimelineItem) => TimelineItem,
 ): void {
-  updateChat((state) => ({
-    ...state,
-    timeline: state.timeline.map((item) =>
-      item.id === id ? patch(item) : item,
-    ),
-  }));
+  updateChat(patchItem(id, patch));
+}
+
+async function stopRun(run: RunEntry): Promise<void> {
+  if (!run.state.running) return;
+
+  run.update((state) => ({ ...state, stopping: true }));
+  stopWaiters(run.chatId);
+
+  const runId = run.state.runId;
+  if (runId) await window.api.agent.chat.abort(runId);
 }
 
 export async function abortAgentRun(): Promise<void> {
-  if (!readChat().running) return;
+  const chatId = getDefaultStore().get(agentCurrentChatAtom);
+  const run = chatId === null ? undefined : runs.get(chatId);
+  if (run) await stopRun(run);
+}
 
-  updateChat((state) => ({ ...state, stopping: true }));
-  stopAllWaiters();
+export async function discardChatRun(chatId: string): Promise<void> {
+  const run = runs.get(chatId);
+  if (!run) return;
 
-  const runId = readChat().runId;
-  if (runId) await window.api.agent.chat.abort(runId);
+  run.isDiscarded = true;
+  await stopRun(run);
 }

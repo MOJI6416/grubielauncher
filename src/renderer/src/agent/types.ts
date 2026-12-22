@@ -59,6 +59,17 @@ export type ToolPreview = {
   loss?: string;
 };
 
+export interface AgentRun {
+  chatId: string;
+  read: () => AgentChatState;
+  update: (patch: (state: AgentChatState) => AgentChatState) => void;
+  pushTimeline: (item: TimelineItem) => void;
+  patchTimelineItem: (
+    id: string,
+    patch: (item: TimelineItem) => TimelineItem,
+  ) => void;
+}
+
 export type AgentTool = {
   name: string;
   risk: AgentRisk;
@@ -66,7 +77,7 @@ export type AgentTool = {
   parameters: Record<string, unknown>;
   summarize: (input: any) => ToolStepLabel;
   preview?: (input: any) => Promise<ToolPreview | null>;
-  run: (input: any) => Promise<ToolResult>;
+  run: (input: any, run?: AgentRun) => Promise<ToolResult>;
 };
 
 export type PermissionDecision = "once" | "always" | "deny";

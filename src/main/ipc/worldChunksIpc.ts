@@ -16,13 +16,14 @@ import {
 import {
   createWorldBackup,
   getVersionPathFromWorldPath,
-  isVersionRunning,
 } from "../utilities/worldBackups";
+import { runWorldWork } from "../utilities/worldWork";
 import { renderRegionSurface } from "../utilities/surfaceRender";
 import { ArgCheck, check, handleSafe } from "../utilities/ipc";
 import { assertReadablePath, assertWritablePath } from "../utilities/safePath";
 
 const EDIT_FALLBACK: ChunkEditResult = { ok: false, error: "failed" };
+const EDIT_REFUSED: ChunkEditResult = { ok: false, error: "versionRunning" };
 
 /** Chunk coordinates stay far inside this in every Minecraft version. */
 const MAX_CHUNK_COORDINATE = 1 << 26;
@@ -131,15 +132,16 @@ export function registerWorldChunksIpc() {
     ) => {
       assertWritablePath(worldPath, "worldChunks:delete");
 
-      if (isVersionRunning(getVersionPathFromWorldPath(worldPath))) {
-        return { ok: false, error: "versionRunning" } as ChunkEditResult;
-      }
-
-      return await deleteChunks(
-        worldPath,
-        dimension,
-        coords,
-        editContext(worldPath, options),
+      return await runWorldWork(
+        getVersionPathFromWorldPath(worldPath),
+        EDIT_REFUSED,
+        () =>
+          deleteChunks(
+            worldPath,
+            dimension,
+            coords,
+            editContext(worldPath, options),
+          ),
       );
     },
   );
@@ -157,15 +159,16 @@ export function registerWorldChunksIpc() {
     ) => {
       assertWritablePath(worldPath, "worldChunks:resetInhabited");
 
-      if (isVersionRunning(getVersionPathFromWorldPath(worldPath))) {
-        return { ok: false, error: "versionRunning" } as ChunkEditResult;
-      }
-
-      return await resetChunkInhabitedTime(
-        worldPath,
-        dimension,
-        coords,
-        editContext(worldPath, options),
+      return await runWorldWork(
+        getVersionPathFromWorldPath(worldPath),
+        EDIT_REFUSED,
+        () =>
+          resetChunkInhabitedTime(
+            worldPath,
+            dimension,
+            coords,
+            editContext(worldPath, options),
+          ),
       );
     },
   );

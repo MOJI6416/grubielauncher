@@ -10,6 +10,7 @@ export interface ContentCommit {
   failTitle: string;
   sync?: boolean;
   restoreFromTrash?: boolean;
+  refetch?: ILocalProject[];
   undo?: false | (() => void | Promise<void>);
   downloadReasons?: Record<string, ModrinthDownloadReason>;
 }

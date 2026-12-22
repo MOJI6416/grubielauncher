@@ -3,7 +3,11 @@ import { execFile } from "child_process";
 import { promisify } from "util";
 import path from "path";
 import { HIDDEN_START_FLAG, WINDOWS_LOGIN_ITEM_NAME } from "./launchAtLogin";
-import { isUpdateLoop, isVersionBelow, UpdateAttempt } from "./updateLoopGuard";
+import {
+  isUnfinishedUpdate,
+  isVersionBelow,
+  UpdateAttempt,
+} from "./updateLoopGuard";
 import { isPortable } from "./portable";
 
 export interface InstalledLauncher {
@@ -47,7 +51,7 @@ export function selectInstalledLauncher(
   attempt: UpdateAttempt | null,
   now: number,
 ): InstalledLauncher | undefined {
-  const loop = isUpdateLoop(attempt, running, now);
+  const loop = isUnfinishedUpdate(attempt, running, now);
   return copies
     .filter(
       (copy) =>

@@ -5,10 +5,16 @@ const modsCheck = vi.fn(async () => {});
 const runGameMock = vi.fn(async (..._args: unknown[]) => {});
 const syncShareMock = vi.fn();
 const checkBlockedModsMock = vi.fn();
-const connectToFriendShare = vi.fn(async () => ({
-  ok: true,
-  data: { connectHost: "share.grubielauncher.com:25565" },
-}));
+const connectToFriendShare = vi.fn(
+  async (): Promise<{
+    ok: boolean;
+    data?: { connectHost: string };
+    error?: { code: string };
+  }> => ({
+    ok: true,
+    data: { connectHost: "share.grubielauncher.com:25565" },
+  }),
+);
 const openGuestLink = vi.fn(async (..._args: unknown[]) => null as unknown);
 const serversWrite = vi.fn(async () => true);
 const expectPlace = vi.fn(async (..._args: unknown[]) => undefined);
@@ -58,7 +64,7 @@ vi.mock("@renderer/utilities/toast", () => {
   toast.info = vi.fn();
   toast.loading = vi.fn(() => "toast-id");
   toast.progress = vi.fn(() => "toast-id");
-  return { toast };
+  return { toast, splitFirstSentence: (text: string) => ({ head: text }) };
 });
 
 vi.mock("@renderer/i18n", () => ({
@@ -161,7 +167,7 @@ describe("joinFriendWorld transport", () => {
     store.set(atoms.accountAtom, { accessToken: "token" } as never);
     store.set(atoms.consolesAtom, { consoles: [] });
 
-    await joinFriendWorld({
+    return joinFriendWorld({
       versionCode: "SHARE-1",
       hostNickname: "Kituk",
       slug: "abc",
@@ -194,6 +200,23 @@ describe("joinFriendWorld transport", () => {
       expect.any(String),
       "world",
     );
+  });
+
+  it("tells the caller whether the player really got into the game", async () => {
+    await expect(joinUpToDatePack()).resolves.toBe("joined");
+
+    connectToFriendShare.mockResolvedValueOnce({
+      ok: false,
+      error: { code: "join_share_not_found" },
+    });
+    await expect(joinUpToDatePack()).resolves.toBe("not_found");
+
+    connectToFriendShare.mockResolvedValueOnce({
+      ok: false,
+      error: { code: "unknown" },
+    });
+    await expect(joinUpToDatePack()).resolves.toBe("unfinished");
+    expect(runGameMock).toHaveBeenCalledTimes(1);
   });
 
   it("keeps the relay address when the direct link is not available", async () => {

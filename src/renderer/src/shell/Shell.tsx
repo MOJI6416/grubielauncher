@@ -17,6 +17,8 @@ import { isAgentShortcut, isSidebarShortcut } from "./shortcuts";
 import { toggleSidebar } from "./sidebarCollapse";
 import { LayoutEditBar } from "@renderer/features/layout/LayoutEditBar";
 import { describeEditTarget } from "@renderer/features/editMenu/editTarget";
+import { hasOpenWindow } from "@renderer/utilities/openLayer";
+import { useLatestRef } from "@renderer/utilities/useLatestRef";
 
 export function Shell({
   runGame,
@@ -30,9 +32,14 @@ export function Shell({
   const [isPaletteOpen, setPaletteOpen] = useState(false);
   const settings = useAtomValue(settingsAtom);
   const [paletteQuery, setPaletteQuery] = useState("");
+  const isPaletteOpenRef = useLatestRef(isPaletteOpen);
 
   useEffect(() => {
+    const isCovered = () => hasOpenWindow() && !isPaletteOpenRef.current;
+
     const onKeyDown = (event: KeyboardEvent) => {
+      if (isCovered()) return;
+
       const withModifier = event.ctrlKey || event.metaKey;
 
       if (withModifier && !event.shiftKey && event.code === "KeyK") {
@@ -77,7 +84,7 @@ export function Shell({
         return;
       }
 
-      if (!event.altKey) return;
+      if (!event.altKey || hasOpenWindow()) return;
       if (describeEditTarget(event.target, "").isEditable) return;
 
       if (event.key === "ArrowLeft") {
@@ -91,6 +98,7 @@ export function Shell({
     };
 
     const onMouseUp = (event: MouseEvent) => {
+      if (hasOpenWindow()) return;
       if (event.button === 3) goBack();
       if (event.button === 4) goForward();
     };

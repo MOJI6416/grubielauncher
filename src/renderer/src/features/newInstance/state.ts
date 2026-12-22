@@ -238,6 +238,7 @@ export function newInstanceReducer(
       return {
         ...state,
         loader: action.loader,
+        mods: [],
         versions: [],
         loaderVersions: [],
         minecraftVersion: undefined,
@@ -253,6 +254,7 @@ export function newInstanceReducer(
       return {
         ...state,
         loader: action.loader,
+        mods: [],
         versions: [],
         loaderVersions: [],
         minecraftVersion: {

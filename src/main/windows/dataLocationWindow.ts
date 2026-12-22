@@ -27,6 +27,7 @@ import {
   removeOldDataRoot,
 } from "../utilities/dataMove";
 import { getSystemRoots } from "../utilities/safePath";
+import { rebaseMovedData } from "../utilities/portableRebase";
 import { rebaseShortcutIcons } from "../utilities/shortcut";
 import { getSystemLocale } from "../utilities/systemLocale";
 import { appPageUrl } from "./appPages";
@@ -260,6 +261,7 @@ async function runPendingMove(
     });
     movedAcrossDrives = outcome === "copied";
     await fs.remove(path.join(to, MOVE_MARKER)).catch(() => undefined);
+    await rebaseMovedData(from, to).catch(() => 0);
     await rebaseShortcutIcons(from, to).catch(() => 0);
   } catch (error) {
     moveAbort = null;

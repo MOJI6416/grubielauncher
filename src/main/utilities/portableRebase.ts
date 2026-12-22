@@ -24,18 +24,23 @@ export function rebaseWindowsPath(
   return startsWithPath(value, from) ? to + value.slice(from.length) : null;
 }
 
-function rebaseFileUrl(value: string, from: string, to: string): string | null {
+function rebaseFileUrl(
+  value: string,
+  from: string,
+  to: string,
+  windows: boolean,
+): string | null {
   let url: URL;
   let local: string;
   try {
     url = new URL(value);
-    local = fileURLToPath(url, { windows: true });
+    local = fileURLToPath(url, { windows });
   } catch {
     return null;
   }
   const rebased = rebaseWindowsPath(local, from, to);
   if (rebased === null) return null;
-  const next = pathToFileURL(rebased, { windows: true });
+  const next = pathToFileURL(rebased, { windows });
   next.search = url.search;
   next.hash = url.hash;
   return next.href;
@@ -62,8 +67,11 @@ export function rebaseString(
   value: string,
   from: string,
   to: string,
+  windows = true,
 ): string | null {
-  if (value.startsWith("file:")) return rebaseFileUrl(value, from, to);
+  if (value.startsWith("file:")) {
+    return rebaseFileUrl(value, from, to, windows);
+  }
   if (value.startsWith(MEDIA_PREFIX)) return rebaseMediaUrl(value, from, to);
   return rebaseWindowsPath(value, from, to);
 }
@@ -72,9 +80,10 @@ export function rebaseValue(
   value: unknown,
   from: string,
   to: string,
+  windows = true,
 ): { value: unknown; changed: boolean } {
   if (typeof value === "string") {
-    const rebased = rebaseString(value, from, to);
+    const rebased = rebaseString(value, from, to, windows);
     return rebased === null || rebased === value
       ? { value, changed: false }
       : { value: rebased, changed: true };
@@ -83,7 +92,7 @@ export function rebaseValue(
   if (Array.isArray(value)) {
     let changed = false;
     const next = value.map((item) => {
-      const result = rebaseValue(item, from, to);
+      const result = rebaseValue(item, from, to, windows);
       changed ||= result.changed;
       return result.value;
     });
@@ -94,7 +103,7 @@ export function rebaseValue(
     let changed = false;
     const next: Record<string, unknown> = {};
     for (const [key, item] of Object.entries(value)) {
-      const result = rebaseValue(item, from, to);
+      const result = rebaseValue(item, from, to, windows);
       changed ||= result.changed;
       next[key] = result.value;
     }
@@ -108,6 +117,7 @@ async function rebaseJsonFile(
   file: string,
   from: string,
   to: string,
+  windows = true,
 ): Promise<boolean> {
   const stat = await fs.stat(file).catch(() => null);
   if (!stat?.isFile() || stat.size > MAX_JSON_BYTES) return false;
@@ -122,7 +132,7 @@ async function rebaseJsonFile(
     return false;
   }
 
-  const result = rebaseValue(parsed, from, to);
+  const result = rebaseValue(parsed, from, to, windows);
   if (!result.changed) return false;
 
   const indent = /^[{[]\r?\n([ \t]+)/.exec(text)?.[1];
@@ -163,10 +173,14 @@ export async function launcherJsonFiles(
   dataRoot: string,
   userData: string,
 ): Promise<string[]> {
-  const files = [
+  return [
     ...(await jsonFiles(userData, 0)),
-    ...(await jsonFiles(dataRoot, 0)),
+    ...(await dataJsonFiles(dataRoot)),
   ];
+}
+
+async function dataJsonFiles(dataRoot: string): Promise<string[]> {
+  const files = await jsonFiles(dataRoot, 0);
   for (const dir of ["themes", "sync", "java", "backups", "skins"]) {
     files.push(...(await jsonFiles(path.join(dataRoot, dir), 0)));
   }
@@ -210,4 +224,20 @@ export async function rebasePortableData(options: {
   }
 
   return { from: previous, files };
+}
+
+export async function rebaseMovedData(
+  from: string,
+  to: string,
+): Promise<number> {
+  const windows = process.platform === "win32";
+  let files = 0;
+
+  for (const file of await dataJsonFiles(to)) {
+    if (await rebaseJsonFile(file, from, to, windows).catch(() => false)) {
+      files += 1;
+    }
+  }
+
+  return files;
 }

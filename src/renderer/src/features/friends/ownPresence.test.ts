@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyPresenceUpdate, sharePresenceKey } from "./ownPresence";
+import { applyPresenceUpdate, sharePresenceKey, withShareCode } from "./ownPresence";
 
 const previous = {
   versionName: "Fabulously Optimized",
@@ -33,6 +33,17 @@ describe("sharePresenceKey", () => {
     expect(sharePresenceKey({ phase: "online", publicAddress: "1.2.3.4" })).toBe(
       "offline",
     );
+  });
+
+  it("adds the share code of the game that is still running", () => {
+    const instances = [{ version: { name: "Survival", shareCode: "abc" } }];
+
+    expect(
+      withShareCode({ versionName: "Survival", serverAddress: "" }, instances),
+    ).toEqual({ versionName: "Survival", versionCode: "abc", serverAddress: "" });
+    expect(withShareCode({ serverAddress: "x" }, instances)).toEqual({
+      serverAddress: "x",
+    });
   });
 
   it("changes when the session, slug or visibility change", () => {

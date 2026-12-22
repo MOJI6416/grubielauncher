@@ -1,18 +1,23 @@
 import { getDefaultStore } from "jotai";
-import { Loader } from "@/types/Loader";
-import {
-  ILocalProject,
-  IVersion,
-  ProjectType,
-  Provider,
-} from "@/types/ModManager";
+import { ILocalProject, IVersion, ProjectType } from "@/types/ModManager";
 import { accountAtom, settingsAtom } from "@renderer/stores/atoms";
 import type { Version } from "@renderer/classes/Version";
 import i18n from "@renderer/i18n";
 import { AgentTool, ToolPreview } from "../types";
 import { projectKey } from "../modsDelta";
 import { forgetAllModFiles } from "@renderer/features/mods/modFiles";
-import { localTitle } from "@renderer/features/mods/entries";
+import { entryKey, localTitle } from "@renderer/features/mods/entries";
+import {
+  checkModUpdates,
+  findDisabledKeys,
+} from "@renderer/features/mods/checkModUpdates";
+import { createOrnitheVersionGuard } from "@renderer/features/mods/ornitheVersions";
+import {
+  applyUpdates,
+  isCheckableProject,
+} from "@renderer/features/mods/updates";
+import { resolveUpdateChannel } from "@/shared/updateChannel";
+import { splitOrnitheGeneration } from "@/shared/profileLoaders";
 import { findInstance } from "./instances";
 import {
   busyError,
@@ -21,15 +26,14 @@ import {
   previewList,
   refreshVersions,
   saveInstance,
+  settings,
   syncMods,
 } from "./shared";
 
 const api = window.api;
 
 const UNTOGGLEABLE = [ProjectType.WORLD, ProjectType.DATAPACK];
-const MAX_UPDATE_CHECKS = 60;
 const MAX_PREVIEW_UPDATES = 8;
-const UPDATE_CONCURRENCY = 4;
 
 function findProject(
   mods: ILocalProject[],
@@ -53,6 +57,8 @@ type UpdatePlan = {
   candidates: number;
   next: ILocalProject[];
   updated: UpdateEntry[];
+  pinned: string[];
+  unchecked: string[];
 };
 
 const updatePlans = createPlanCache<UpdatePlan>();
@@ -79,86 +85,80 @@ async function planUpdates(
   titles: unknown,
 ): Promise<UpdatePlan> {
   const conf = version.version;
-  const loader: Loader = conf.loader.name;
-  const wanted = Array.isArray(titles) ? titles : null;
-  const before = [...conf.loader.mods];
-
-  const candidates = before
-    .filter((mod) => mod.provider !== Provider.LOCAL)
-    .filter(
-      (mod) =>
-        !wanted ||
-        wanted.some(
-          (title) =>
-            String(title).toLowerCase() === localTitle(mod).toLowerCase(),
-        ),
-    )
-    .slice(0, MAX_UPDATE_CHECKS);
-
-  const latest: (IVersion | null)[] = new Array(candidates.length).fill(null);
-  let cursor = 0;
-
-  await Promise.all(
-    Array.from(
-      { length: Math.min(UPDATE_CONCURRENCY, candidates.length) },
-      async () => {
-        while (cursor < candidates.length) {
-          const index = cursor++;
-          const mod = candidates[index];
-          const versions = await api.modManager.getVersions(
-            mod.provider,
-            mod.id,
-            {
-              loader,
-              version: conf.version.id,
-              projectType: mod.projectType,
-              modUrl: mod.url,
-            },
-          );
-          latest[index] = versions[0] ?? null;
-        }
-      },
-    ),
+  const wanted = Array.isArray(titles)
+    ? new Set(titles.map((title) => String(title).toLowerCase()))
+    : null;
+  const mods = [...conf.loader.mods];
+  const candidates = mods.filter(
+    (mod) =>
+      isCheckableProject(mod) &&
+      (!wanted || wanted.has(localTitle(mod).toLowerCase())),
   );
 
-  const next = [...before];
+  const guard =
+    conf.loader.name === "ornithe"
+      ? createOrnitheVersionGuard({
+          minecraftVersion: conf.version.id,
+          instanceGeneration: splitOrnitheGeneration(
+            conf.loader.version?.id ?? "",
+          ).generation,
+          probe: api.modManager.ornitheGeneration,
+        })
+      : undefined;
+  const states = await checkModUpdates({
+    mods: candidates,
+    gameVersion: conf.version.id,
+    loader: conf.loader.name,
+    channel: resolveUpdateChannel({
+      instance: conf.updateChannel,
+      global: settings().modUpdateChannel,
+      gameVersionType: conf.version.type,
+    }),
+    keepsUpdate: guard?.keepsGeneration,
+  });
+
+  const updates = new Map<string, IVersion>();
   const updated: UpdateEntry[] = [];
+  const pinned: string[] = [];
+  const unchecked: string[] = [];
 
-  candidates.forEach((mod, candidateIndex) => {
-    const newest = latest[candidateIndex];
-    if (!newest || newest.id === mod.version?.id) return;
+  for (const mod of candidates) {
+    const key = entryKey(mod.provider, mod.id);
+    const state = states.get(key);
 
-    const index = next.findIndex(
-      (entry) => entry.provider === mod.provider && entry.id === mod.id,
-    );
-    if (index < 0) return;
+    if (!state || state.status === "unknown") {
+      unchecked.push(localTitle(mod));
+      continue;
+    }
+    if (state.status !== "update" || !state.latest) continue;
+    if (mod.pinned) {
+      pinned.push(localTitle(mod));
+      continue;
+    }
 
-    next[index] = {
-      ...mod,
-      version: {
-        id: newest.id,
-        files: newest.files.map((file) => ({
-          filename: file.filename,
-          size: file.size,
-          isServer: file.isServer,
-          isClient: file.isClient,
-          url: file.url,
-          sha1: file.sha1,
-        })),
-        dependencies: mod.version?.dependencies ?? [],
-      },
-    };
-
+    updates.set(key, state.latest);
     updated.push({
       title: mod.title,
       from: mod.version?.id ?? null,
-      to: newest.id,
+      to: state.latest.id,
       fromLabel: mod.version?.files?.[0]?.filename ?? null,
-      toLabel: versionLabel(newest),
+      toLabel: versionLabel(state.latest),
     });
-  });
+  }
 
-  return { candidates: candidates.length, next, updated };
+  forgetAllModFiles(version.versionPath);
+  const disabledKeys = await findDisabledKeys(
+    version.versionPath,
+    candidates.filter((mod) => updates.has(entryKey(mod.provider, mod.id))),
+  );
+
+  return {
+    candidates: candidates.length,
+    next: applyUpdates(mods, updates, disabledKeys).mods,
+    updated,
+    pinned,
+    unchecked,
+  };
 }
 
 export const toggleMods: AgentTool = {
@@ -316,7 +316,7 @@ export const updateMods: AgentTool = {
   name: "update_mods",
   risk: "write",
   description:
-    "Update installed projects of an instance to their newest release compatible with its Minecraft version and loader. Pass titles to update only those, or omit them to update everything that has a newer build. Locally added files are left alone.",
+    "Update installed projects of an instance to their newest build compatible with its Minecraft version and loader, on the update channel the user chose. Pass titles to update only those, or omit them to update everything that has a newer build. Locally added files and mods the user pinned are left alone: tell the user which pinned mods were skipped, and which could not be checked.",
   parameters: {
     type: "object",
     properties: {
@@ -349,7 +349,10 @@ export const updateMods: AgentTool = {
             value: i18n.t(
               plan.candidates === 0
                 ? "agent.preview.nothingToCheck"
-                : "agent.preview.allCurrent",
+                : plan.unchecked.length > 0
+                  ? "agent.preview.updatesUnchecked"
+                  : "agent.preview.allCurrent",
+              { count: plan.unchecked.length },
             ),
           },
         ],
@@ -406,13 +409,33 @@ export const updateMods: AgentTool = {
       to,
     }));
 
+    const skipped = {
+      ...(plan.pinned.length ? { pinnedByUser: plan.pinned } : {}),
+      ...(plan.unchecked.length ? { notChecked: plan.unchecked } : {}),
+    };
+
     if (updated.length === 0) {
-      return { ok: true, data: { updated: [], note: "Everything is current" } };
+      if (plan.unchecked.length === plan.candidates) {
+        return {
+          ok: false,
+          error: "The update service did not answer, nothing was checked",
+        };
+      }
+      return {
+        ok: true,
+        data: {
+          updated: [],
+          ...skipped,
+          ...(Object.keys(skipped).length === 0
+            ? { note: "Everything is current" }
+            : {}),
+        },
+      };
     }
 
     conf.loader.mods = next;
 
-    const syncError = await syncMods(version);
+    const syncError = await syncMods(version, before);
     if (syncError) {
       conf.loader.mods = before;
       return { ok: false, error: syncError };
@@ -437,7 +460,7 @@ export const updateMods: AgentTool = {
 
     return {
       ok: true,
-      data: { updated },
+      data: { updated, ...skipped },
       undo: {
         op: "mods",
         instance: conf.name,

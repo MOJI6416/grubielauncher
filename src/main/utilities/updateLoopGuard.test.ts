@@ -6,8 +6,10 @@ import {
   UPDATE_LOOP_WINDOW_MS,
   UpdateAttempt,
   clearUpdateAttempt,
+  isUnfinishedUpdate,
   isUpdateLoop,
   isVersionBelow,
+  nextUpdateAttempt,
   readUpdateAttempt,
   writeUpdateAttempt,
 } from "./updateLoopGuard";
@@ -34,10 +36,20 @@ describe("isVersionBelow", () => {
 });
 
 describe("isUpdateLoop", () => {
-  it("catches the same old copy starting again right after installing", () => {
+  it("catches the same old copy starting again after a second install", () => {
     expect(
-      isUpdateLoop(attempt(), { version: "2.0.3", exe: "anything" }, now),
+      isUpdateLoop(
+        attempt({ count: 2 }),
+        { version: "2.0.3", exe: "anything" },
+        now,
+      ),
     ).toBe(true);
+  });
+
+  it("lets one failed install be tried again", () => {
+    const current = { version: "2.0.3", exe: "anything" };
+    expect(isUpdateLoop(attempt(), current, now)).toBe(false);
+    expect(isUnfinishedUpdate(attempt(), current, now)).toBe(true);
   });
 
   it("is not a loop once the new version is running", () => {
@@ -49,7 +61,7 @@ describe("isUpdateLoop", () => {
   it("forgets an old attempt", () => {
     expect(
       isUpdateLoop(
-        attempt({ at: now - UPDATE_LOOP_WINDOW_MS - 1 }),
+        attempt({ at: now - UPDATE_LOOP_WINDOW_MS - 1, count: 2 }),
         { version: "2.0.3", exe: "anything" },
         now,
       ),
@@ -59,7 +71,7 @@ describe("isUpdateLoop", () => {
   it("ignores an attempt made from another version", () => {
     expect(
       isUpdateLoop(
-        attempt({ from: "2.0.2" }),
+        attempt({ from: "2.0.2", count: 2 }),
         { version: "2.0.3", exe: "anything" },
         now,
       ),
@@ -69,8 +81,8 @@ describe("isUpdateLoop", () => {
 
   it("ignores timestamps in the future or non-finite timestamps", () => {
     const current = { version: "2.0.3", exe: "x" };
-    expect(isUpdateLoop(attempt({ at: now + 1 }), current, now)).toBe(false);
-    expect(isUpdateLoop(attempt({ at: NaN }), current, now)).toBe(false);
+    expect(isUpdateLoop(attempt({ at: now + 1, count: 2 }), current, now)).toBe(false);
+    expect(isUpdateLoop(attempt({ at: NaN, count: 2 }), current, now)).toBe(false);
   });
 });
 
@@ -98,5 +110,27 @@ describe("update attempt file", () => {
   it("ignores a damaged file", async () => {
     await fs.writeFile(path.join(dir, "update-attempt.json"), "{ nope");
     expect(await readUpdateAttempt(dir)).toBeNull();
+  });
+});
+
+describe("nextUpdateAttempt", () => {
+  const { count: _count, ...fresh } = attempt({ at: now });
+
+  it("counts repeated installs of the same version by the same copy", () => {
+    expect(nextUpdateAttempt(null, fresh).count).toBe(1);
+    expect(nextUpdateAttempt(attempt(), fresh).count).toBe(2);
+    expect(nextUpdateAttempt(attempt({ count: 2 }), fresh).count).toBe(3);
+  });
+
+  it("starts over for another version or after a while", () => {
+    expect(
+      nextUpdateAttempt(attempt({ target: "2.0.5", count: 2 }), fresh).count,
+    ).toBe(1);
+    expect(
+      nextUpdateAttempt(
+        attempt({ at: now - UPDATE_LOOP_WINDOW_MS - 1, count: 2 }),
+        fresh,
+      ).count,
+    ).toBe(1);
   });
 });

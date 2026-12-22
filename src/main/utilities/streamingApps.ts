@@ -56,3 +56,18 @@ export function findStreamingApp(processNames: string[]): string | null {
   }
   return null;
 }
+
+const QUIET_CHECK_MS = 60_000;
+
+export function isStreamingCheckDue({
+  sinceLastCheck,
+  launcherVisible,
+  gameRunning,
+}: {
+  sinceLastCheck: number;
+  launcherVisible: boolean;
+  gameRunning: boolean;
+}): boolean {
+  if (launcherVisible || gameRunning) return true;
+  return sinceLastCheck >= QUIET_CHECK_MS;
+}

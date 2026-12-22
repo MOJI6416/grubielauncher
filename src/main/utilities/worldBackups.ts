@@ -4,10 +4,12 @@ import path from "path";
 import { randomUUID } from "crypto";
 import {
   DEFAULT_WORLD_BACKUP_KEEP,
+  ILostWorld,
   IWorldBackup,
   IWorldBackupList,
   IWorldBackupsSummary,
   IWorldPreservedCopy,
+  LostWorldRestoreResult,
   MAX_AUTO_BACKUP_WORLD_BYTES,
   MAX_BACKUP_WORLD_BYTES,
   MAX_RESTORE_ARCHIVE_BYTES,
@@ -22,10 +24,23 @@ import {
 import { getLauncherPaths } from "./other";
 import { ensureInstanceId, readInstanceId } from "./instanceId";
 import { writeJsonAtomic } from "./atomicJson";
-import { createZipArchive, extractZip, listZipEntries } from "./archiver";
+import {
+  createZipArchive,
+  extractZip,
+  listZipEntries,
+  readZipEntries,
+} from "./archiver";
 import { getFreeBytes, hasRoomFor } from "./diskSpace";
-import { readWorldDisplayName } from "./worlds";
-import { gameProcesses } from "./runtime";
+import {
+  freeWorldFolder,
+  readSeedFromFiles,
+  readWorldDisplayName,
+  readWorldSeed,
+  WORLD_SEED_FILES,
+} from "./worlds";
+import { isVersionRunning, runWorldWork } from "./worldWork";
+
+export { isVersionRunning } from "./worldWork";
 
 const INDEX_FILE_NAME = "index.json";
 const SKIP_STATE_FILE_NAME = "skipped.json";
@@ -123,6 +138,9 @@ export function normalizeBackupEntry(value: unknown): IWorldBackup | null {
     createdAt: Number.isFinite(createdAt) && createdAt > 0 ? createdAt : 0,
     size: Number.isFinite(size) && size >= 0 ? size : 0,
     trigger: normalizeTrigger(entry.trigger),
+    ...(typeof entry.seed === "string" && entry.seed
+      ? { seed: entry.seed }
+      : {}),
   };
 }
 
@@ -299,6 +317,66 @@ function sortBackups(entries: IWorldBackup[]): IWorldBackup[] {
     .map((item) => item.entry);
 }
 
+const archivedSeeds = new Map<string, string>();
+
+async function readArchivedSeed(backupId: string): Promise<string> {
+  const known = archivedSeeds.get(backupId);
+  if (known !== undefined) return known;
+
+  const backupFile = getBackupFilePath(backupId);
+  const entries = await listZipEntries(backupFile, RESTORE_ARCHIVE_LIMITS).catch(
+    () => null,
+  );
+  if (!entries) return "";
+
+  const levelDat = entries
+    .map((entry) => entry.name)
+    .filter((name) => /^(?:[^/]+\/)?level\.dat$/.test(name))
+    .sort((a, b) => a.length - b.length)[0];
+  const root = levelDat?.slice(0, -"level.dat".length) ?? "";
+  const files = await readZipEntries(
+    backupFile,
+    new Set(WORLD_SEED_FILES.map((name) => `${root}${name}`)),
+    RESTORE_ARCHIVE_LIMITS,
+  ).catch(() => new Map<string, Buffer>());
+
+  const seed = await readSeedFromFiles(
+    async (name) => files.get(`${root}${name}`) ?? null,
+  );
+  archivedSeeds.set(backupId, seed);
+  return seed;
+}
+
+async function backupSeed(entry: IWorldBackup): Promise<string> {
+  return entry.seed ?? (await readArchivedSeed(entry.id));
+}
+
+async function keepBackupsWithSeed(
+  entries: IWorldBackup[],
+  worldSeed: string,
+): Promise<IWorldBackup[]> {
+  if (!worldSeed) return entries;
+
+  const kept: IWorldBackup[] = [];
+  for (const entry of entries) {
+    const seed = await backupSeed(entry);
+    if (!seed || seed === worldSeed) kept.push(entry);
+  }
+
+  return kept;
+}
+
+async function selectBackupsOfWorld(
+  entries: IWorldBackup[],
+  instanceId: string,
+  worldPath: string,
+): Promise<IWorldBackup[]> {
+  return await keepBackupsWithSeed(
+    selectBackupsForWorld(entries, instanceId, path.basename(worldPath)),
+    await readWorldSeed(worldPath),
+  );
+}
+
 function selectBackupsForWorld(
   entries: IWorldBackup[],
   instanceId: string,
@@ -396,23 +474,13 @@ export function backupSizeLimit(trigger: WorldBackupTrigger): number {
     : MAX_BACKUP_WORLD_BYTES;
 }
 
-export function isVersionRunning(versionPath: string): boolean {
-  const target = path.resolve(versionPath);
-
-  for (const record of gameProcesses.values()) {
-    if (record.process.exitCode !== null) continue;
-    if (path.resolve(record.versionPath) === target) return true;
-  }
-
-  return false;
-}
-
 async function createBackupUnsafe(
   worldPath: string,
   trigger: WorldBackupTrigger,
   keep: number,
   protectedIds?: Iterable<string>,
   onProgress?: (progress: WorldBackupProgressUpdate) => void,
+  signal?: AbortSignal,
 ): Promise<WorldBackupCreateResult> {
   const resolvedWorldPath = path.resolve(worldPath);
   const worldFolder = path.basename(resolvedWorldPath);
@@ -488,9 +556,12 @@ async function createBackupUnsafe(
               totalBytes: sourceSize,
             })
         : undefined,
+      undefined,
+      signal,
     );
   } catch (error) {
     await fs.remove(targetPath).catch(() => {});
+    if (signal?.aborted) return { ok: false, error: "versionRunning" };
     throw error;
   }
 
@@ -506,6 +577,7 @@ async function createBackupUnsafe(
     return { ok: false, error: "worldTooLarge" };
   }
 
+  const seed = await readWorldSeed(resolvedWorldPath);
   const backup: IWorldBackup = {
     id,
     worldName: await readWorldDisplayName(resolvedWorldPath),
@@ -515,12 +587,13 @@ async function createBackupUnsafe(
     createdAt: Date.now(),
     size: stats.size,
     trigger,
+    ...(seed ? { seed } : {}),
   };
 
   entries.push(backup);
 
   const prunable = selectPrunableBackups(
-    selectBackupsForWorld(entries, instanceId, worldFolder),
+    await selectBackupsOfWorld(entries, instanceId, resolvedWorldPath),
     keep,
     [backup.id, ...(protectedIds ?? [])],
   );
@@ -560,8 +633,18 @@ export function createWorldBackup(
   trigger: WorldBackupTrigger = "manual",
   keep: number = DEFAULT_WORLD_BACKUP_KEEP,
   onProgress?: (progress: WorldBackupProgressUpdate) => void,
+  signal?: AbortSignal,
 ): Promise<WorldBackupCreateResult> {
-  return enqueue(async () => {
+  const yielded: WorldBackupCreateResult = {
+    ok: false,
+    error: "versionRunning",
+  };
+  let isStarted = false;
+
+  const run = enqueue(async (): Promise<WorldBackupCreateResult> => {
+    if (signal?.aborted) return yielded;
+    isStarted = true;
+
     try {
       const result = await createBackupUnsafe(
         worldPath,
@@ -569,6 +652,7 @@ export function createWorldBackup(
         keep,
         undefined,
         onProgress,
+        signal,
       );
 
       if (trigger === "auto" && !result.ok && result.error === "failed") {
@@ -582,6 +666,18 @@ export function createWorldBackup(
       return { ok: false, error: "failed" } as WorldBackupCreateResult;
     }
   });
+  if (!signal) return run;
+
+  return new Promise((resolve, reject) => {
+    signal.addEventListener(
+      "abort",
+      () => {
+        if (!isStarted) resolve(yielded);
+      },
+      { once: true },
+    );
+    run.then(resolve, reject);
+  });
 }
 
 async function listBackupsForWorld(
@@ -593,10 +689,10 @@ async function listBackupsForWorld(
   const instanceId = await readInstanceId(versionPath);
   if (!instanceId) return [];
 
-  const worldBackups = selectBackupsForWorld(
+  const worldBackups = await selectBackupsOfWorld(
     entries,
     instanceId,
-    path.basename(resolvedWorldPath),
+    resolvedWorldPath,
   );
 
   const versionName = path.basename(versionPath);
@@ -797,10 +893,10 @@ export function reassignWorldBackups(
 
     let changed = false;
 
-    for (const entry of entries) {
-      if (entry.instanceId !== instanceId) continue;
-      if (entry.worldFolder !== fromFolder) continue;
-
+    for (const entry of await keepBackupsWithSeed(
+      selectBackupsForWorld(entries, instanceId, fromFolder),
+      await readWorldSeed(path.join(versionPath, "saves", toFolder)),
+    )) {
       entry.worldFolder = toFolder;
       entry.worldName = worldName || toFolder;
       changed = true;
@@ -843,15 +939,81 @@ export async function countWorldBackups(
   if (!instanceId) return {};
 
   const counts: Record<string, number> = {};
+  const folders = new Set(
+    entries
+      .filter((entry) => entry.instanceId === instanceId)
+      .map((entry) => entry.worldFolder),
+  );
 
-  for (const entry of entries) {
-    if (entry.instanceId !== instanceId) continue;
-    if (!(await fs.pathExists(getBackupFilePath(entry.id)))) continue;
+  for (const folder of folders) {
+    const worldBackups = await selectBackupsOfWorld(
+      entries,
+      instanceId,
+      path.join(versionPath, "saves", folder),
+    );
 
-    counts[entry.worldFolder] = (counts[entry.worldFolder] ?? 0) + 1;
+    for (const entry of worldBackups) {
+      if (!(await fs.pathExists(getBackupFilePath(entry.id)))) continue;
+      counts[folder] = (counts[folder] ?? 0) + 1;
+    }
   }
 
   return counts;
+}
+
+export async function listLostWorlds(
+  versionPath: string,
+): Promise<ILostWorld[]> {
+  const resolvedVersionPath = path.resolve(versionPath);
+  const entries = await readIndex();
+  const instanceId = await readInstanceId(resolvedVersionPath);
+  if (!instanceId) return [];
+
+  const versionName = path.basename(resolvedVersionPath);
+  const seeds = new Map<string, string | null>();
+  const lost = new Map<string, ILostWorld>();
+
+  for (const entry of sortBackups(entries)) {
+    if (entry.instanceId !== instanceId) continue;
+    if (!isPlainFolderName(entry.worldFolder)) continue;
+    if (!(await fs.pathExists(getBackupFilePath(entry.id)))) continue;
+
+    const worldPath = path.join(
+      resolvedVersionPath,
+      "saves",
+      entry.worldFolder,
+    );
+    if (!seeds.has(entry.worldFolder)) {
+      seeds.set(
+        entry.worldFolder,
+        (await fs.pathExists(path.join(worldPath, "level.dat")))
+          ? await readWorldSeed(worldPath)
+          : null,
+      );
+    }
+
+    const liveSeed = seeds.get(entry.worldFolder) ?? null;
+    const seed = await backupSeed(entry);
+    if (liveSeed !== null && (!liveSeed || !seed || liveSeed === seed)) {
+      continue;
+    }
+
+    const key = `${entry.worldFolder}::${seed}`;
+    const world = lost.get(key);
+    if (world) {
+      world.backups.push({ ...entry, versionName });
+      continue;
+    }
+
+    lost.set(key, {
+      key,
+      name: entry.worldName,
+      folderName: entry.worldFolder,
+      backups: [{ ...entry, versionName }],
+    });
+  }
+
+  return [...lost.values()];
 }
 
 export function pickArchiveRoot(
@@ -884,6 +1046,7 @@ async function restoreBackupUnsafe(
   worldPath: string,
   keep: number,
   onProgress?: (progress: WorldBackupProgressUpdate) => void,
+  isNewFolder = false,
 ): Promise<WorldBackupRestoreResult> {
   if (!isValidBackupId(backupId)) {
     return { ok: false, error: "backupMissing" };
@@ -901,7 +1064,7 @@ async function restoreBackupUnsafe(
   const instanceId = await readInstanceId(versionPath);
 
   if (
-    backup.worldFolder !== worldFolder ||
+    (!isNewFolder && backup.worldFolder !== worldFolder) ||
     !instanceId ||
     backup.instanceId !== instanceId
   ) {
@@ -1053,6 +1216,52 @@ export function restoreWorldBackup(
     } catch (error) {
       console.error("Failed to restore world backup:", error);
       return { ok: false, error: "failed" } as WorldBackupRestoreResult;
+    }
+  });
+}
+
+export function restoreLostWorld(
+  backupId: string,
+  versionPath: string,
+  onProgress?: (progress: WorldBackupProgressUpdate) => void,
+): Promise<LostWorldRestoreResult> {
+  return enqueue(async (): Promise<LostWorldRestoreResult> => {
+    try {
+      const resolvedVersionPath = path.resolve(versionPath);
+      const savesPath = path.join(resolvedVersionPath, "saves");
+      const backup = (await readIndex()).find((entry) => entry.id === backupId);
+      if (!backup || !isPlainFolderName(backup.worldFolder)) {
+        return { ok: false, error: "backupMissing" };
+      }
+
+      const folder = await freeWorldFolder(savesPath, backup.worldFolder);
+      if (!folder) return { ok: false, error: "failed" };
+
+      const worldPath = path.join(savesPath, folder);
+      const restored = await restoreBackupUnsafe(
+        backupId,
+        worldPath,
+        DEFAULT_WORLD_BACKUP_KEEP,
+        onProgress,
+        true,
+      );
+      if (!restored.ok) return restored;
+
+      if (folder !== backup.worldFolder && backup.instanceId) {
+        const entries = await readIndex();
+        for (const entry of await keepBackupsWithSeed(
+          selectBackupsForWorld(entries, backup.instanceId, backup.worldFolder),
+          await readWorldSeed(worldPath),
+        )) {
+          entry.worldFolder = folder;
+        }
+        await writeIndex(entries);
+      }
+
+      return { ok: true, path: worldPath };
+    } catch (error) {
+      console.error("Failed to restore a deleted world:", error);
+      return { ok: false, error: "failed" };
     }
   });
 }
@@ -1256,9 +1465,21 @@ export async function runAutoBackupForVersion(
   keep: number,
   changedSince = 0,
 ): Promise<number> {
-  const resolvedVersionPath = path.resolve(versionPath);
-  if (isVersionRunning(resolvedVersionPath)) return 0;
+  return await runWorldWork(
+    versionPath,
+    0,
+    (signal) =>
+      backupChangedWorlds(path.resolve(versionPath), keep, changedSince, signal),
+    { yieldsToLaunch: true },
+  );
+}
 
+async function backupChangedWorlds(
+  resolvedVersionPath: string,
+  keep: number,
+  changedSince: number,
+  signal: AbortSignal,
+): Promise<number> {
   const savesPath = path.join(resolvedVersionPath, "saves");
   if (!(await fs.pathExists(savesPath))) return 0;
 
@@ -1272,6 +1493,7 @@ export async function runAutoBackupForVersion(
   let created = 0;
 
   for (const folder of folders) {
+    if (signal.aborted) break;
     if (!folder.isDirectory()) continue;
     if (folder.name === DISPLACED_DIR_NAME) continue;
 
@@ -1285,14 +1507,20 @@ export async function runAutoBackupForVersion(
     const entries = await readIndex();
     const instanceId = await readInstanceId(resolvedVersionPath);
     const worldBackups = instanceId
-      ? selectBackupsForWorld(entries, instanceId, folder.name)
+      ? await selectBackupsOfWorld(entries, instanceId, worldPath)
       : [];
 
     if (!shouldAutoBackup(levelDatStats.mtimeMs, worldBackups, changedSince)) {
       continue;
     }
 
-    const result = await createWorldBackup(worldPath, "auto", keep);
+    const result = await createWorldBackup(
+      worldPath,
+      "auto",
+      keep,
+      undefined,
+      signal,
+    );
     if (result.ok) created += 1;
   }
 

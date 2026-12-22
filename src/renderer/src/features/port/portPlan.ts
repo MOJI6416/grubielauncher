@@ -152,7 +152,11 @@ export function planPort(input: PortPlanInput): PortItem[] {
         status: "updated",
         viaLoader,
         latest,
-        project: toLocalProject(mod, latest, { disabled, loader: viaLoader }),
+        project: toLocalProject(mod, latest, {
+          disabled,
+          loader: viaLoader,
+          standalone: mod.standalone,
+        }),
       });
       continue;
     }

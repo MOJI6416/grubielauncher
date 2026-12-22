@@ -35,7 +35,7 @@ import {
   DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Hint } from "@renderer/components/Hint";
-import { ContentEntry } from "./entries";
+import { ContentEntry, installedEntry } from "./entries";
 import { isCheckableProject } from "./updates";
 import { type ModGroup, UNGROUPED_ID } from "./modGroups";
 
@@ -123,6 +123,7 @@ export interface ContentActionContext {
   canToggle: (entry: ContentEntry) => boolean;
   hasUpdate: (entry: ContentEntry) => boolean;
   hasFile: (entry: ContentEntry) => boolean;
+  isFileMissing: (entry: ContentEntry) => boolean;
   groups: ModGroup[] | null;
   canFindCulprit: boolean;
   onUpdate: (entries: ContentEntry[]) => void;
@@ -135,6 +136,7 @@ export interface ContentActionContext {
   onDelete: (entries: ContentEntry[]) => void;
   onRestore: (entry: ContentEntry) => void;
   onInstall: (entry: ContentEntry) => void;
+  onFetch: (entries: ContentEntry[]) => void;
   onOpenPage: (entry: ContentEntry) => void;
   onShowFile: (entry: ContentEntry) => void;
   onInstallElsewhere?: (entry: ContentEntry) => void;
@@ -167,15 +169,27 @@ export function installedContentActions(
   const installed = targets.filter(
     (entry) => entry.installed && !entry.pendingRemoved,
   );
+  const single = installed.length === 1 ? installed[0] : null;
+  const open: ContentAction[] = [];
+  if (single?.url)
+    open.push(action(t, "page", () => context.onOpenPage(single)));
+  if (single && context.hasFile(single))
+    open.push(action(t, "file", () => context.onShowFile(single)));
+
   if (installed.length === 0 || !context.canEdit)
-    return { main: [], more: [], remove: null };
+    return { main: [], more: open.length > 0 ? [open] : [], remove: null };
 
   const locked = Boolean(context.lockedHint);
   const blocked = context.isBusy || locked;
   const lockedExtra = { disabled: blocked, hint: context.lockedHint };
-  const single = installed.length === 1 ? installed[0] : null;
 
   const main: ContentAction[] = [];
+  const missing = installed.filter(context.isFileMissing);
+  if (missing.length > 0)
+    main.push(
+      action(t, "install", () => context.onFetch(missing), lockedExtra),
+    );
+
   const withUpdate = installed.filter(context.hasUpdate);
   if (withUpdate.length > 0)
     main.push(
@@ -275,12 +289,6 @@ export function installedContentActions(
       }),
     );
 
-  const open: ContentAction[] = [];
-  if (single?.url)
-    open.push(action(t, "page", () => context.onOpenPage(single)));
-  if (single && context.hasFile(single))
-    open.push(action(t, "file", () => context.onShowFile(single)));
-
   const remove = action(t, "delete", () => context.onDelete(installed), {
     ...lockedExtra,
     destructive: true,
@@ -320,8 +328,21 @@ export function rowContentActions(
     );
   }
 
+  const elsewhere = context.onInstallElsewhere
+    ? [action(t, "elsewhere", () => context.onInstallElsewhere?.(entry))]
+    : [];
+
+  if (context.canEdit && entry.installed) {
+    const { main, more, remove } = installedContentActions(context, [
+      installedEntry(entry),
+    ]);
+    return [main, ...more, elsewhere, remove ? [remove] : []].filter(
+      (section) => section.length > 0,
+    );
+  }
+
   const first: ContentAction[] = [];
-  if (context.canEdit && !entry.installed)
+  if (context.canEdit)
     first.push(
       action(t, "install", () => context.onInstall(entry), {
         disabled: context.isBusy,
@@ -329,10 +350,7 @@ export function rowContentActions(
     );
   const open: ContentAction[] = [];
   if (entry.url) open.push(action(t, "page", () => context.onOpenPage(entry)));
-  if (context.onInstallElsewhere)
-    open.push(
-      action(t, "elsewhere", () => context.onInstallElsewhere?.(entry)),
-    );
+  open.push(...elsewhere);
   return [first, open].filter((section) => section.length > 0);
 }
 
@@ -349,7 +367,9 @@ export function detailContentActions(
   const sections: ContentActionSections = [];
 
   if (entry.installed && !entry.pendingRemoved) {
-    sections.push(...installedContentActions(context, [entry]).more);
+    sections.push(
+      ...installedContentActions(context, [installedEntry(entry)]).more,
+    );
   } else if (entry.url) {
     sections.push([action(t, "page", () => context.onOpenPage(entry))]);
   }

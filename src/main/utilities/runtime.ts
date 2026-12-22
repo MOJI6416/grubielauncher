@@ -1,13 +1,20 @@
-import { ChildProcessWithoutNullStreams } from "child_process";
 import { EventEmitter } from "events";
 
+export interface GameProcess extends EventEmitter {
+  readonly pid?: number;
+  readonly exitCode: number | null;
+  readonly signalCode: NodeJS.Signals | null;
+}
+
 export interface GameProcessRecord {
-  process: ChildProcessWithoutNullStreams;
+  process: GameProcess;
   versionName: string;
   instance: number;
   versionPath: string;
   serverPort: number | null;
+  serverAddress?: string;
   accessToken: string;
+  startedAt?: number;
   killedByUser?: boolean;
 }
 
@@ -79,7 +86,7 @@ class GameRuntime extends EventEmitter {
   public unregister(
     versionName: string,
     instance: number,
-    process?: ChildProcessWithoutNullStreams,
+    process?: GameProcess,
   ): void {
     const key = this.makeKey(versionName, instance);
     const existing = this.processes.get(key);

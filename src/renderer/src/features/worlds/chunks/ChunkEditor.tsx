@@ -577,7 +577,7 @@ export function ChunkEditor({
               <Select
                 value={dimension ?? ""}
                 onValueChange={setDimension}
-                disabled={dimensions.length === 0}
+                disabled={busy || dimensions.length === 0}
               >
                 <SelectTrigger
                   size="sm"

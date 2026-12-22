@@ -46,17 +46,36 @@ export function diffContent(
   };
 }
 
-export function changedFileNames(diff: ContentDiff): string[] {
+export function changedFileNames(
+  diff: ContentDiff,
+  refetch: readonly ILocalProject[] = [],
+): string[] {
   const names = new Set<string>();
-  for (const mod of [
-    ...diff.added,
-    ...diff.changed.map((change) => change.after),
-  ]) {
+  for (const mod of awaitedItems(diff, refetch)) {
     for (const file of mod.version?.files ?? []) {
       if (file.filename) names.add(file.filename);
     }
   }
   return [...names];
+}
+
+function awaitedItems(
+  diff: ContentDiff,
+  refetch: readonly ILocalProject[],
+): ILocalProject[] {
+  return [
+    ...diff.added,
+    ...diff.changed.map((change) => change.after),
+    ...refetch,
+  ];
+}
+
+export function awaitedKeys(
+  before: readonly ILocalProject[],
+  after: readonly ILocalProject[],
+  refetch: readonly ILocalProject[] = [],
+): string[] {
+  return awaitedItems(diffContent(before, after), refetch).map(contentKey);
 }
 
 export function isEmptyDiff(diff: ContentDiff): boolean {

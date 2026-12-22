@@ -42,3 +42,14 @@ export function showsJarModsCard(conf: IVersionConf): boolean {
   if (conf.loader.name === "foxloader") return false;
   return mcVersionToJavaMajor(conf.version.id) <= 8;
 }
+
+export function insertJarMod(
+  mods: IJarMod[],
+  mod: IJarMod,
+  index: number,
+): IJarMod[] {
+  if (mods.some((item) => item.file === mod.file)) return mods;
+
+  const at = Math.min(Math.max(index, 0), mods.length);
+  return [...mods.slice(0, at), mod, ...mods.slice(at)];
+}

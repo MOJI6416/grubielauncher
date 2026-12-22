@@ -1123,6 +1123,7 @@ export function InstanceScreen({
               <LazyModManager
                 mods={content.mods}
                 commitMods={content.commitMods}
+                awaitedKeys={content.awaitedKeys}
                 onClose={() => setActiveTab("overview")}
                 loader={version.version.loader.name}
                 version={version.version.version}

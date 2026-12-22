@@ -28,10 +28,12 @@ export const installQueuedAtom = atom<InstallTaskMeta[]>([]);
 export const installHistoryAtom = atom<TaskRecord[]>([]);
 export const installFailuresAtom = atom<DownloaderFailuresInfo | null>(null);
 export const installFailuresSeenAtom = atom(true);
+export const viewedFailuresAtom = atom<DownloaderFailuresInfo | null>(null);
 export const mirrorModeAtom = atom<MirrorMode | null>(null);
 
 export function openTaskCenter(view: TaskCenterView = "tasks"): void {
   const store = getDefaultStore();
+  store.set(viewedFailuresAtom, null);
   store.set(taskCenterViewAtom, view);
   store.set(taskCenterOpenAtom, true);
   if (view === "failures") store.set(installFailuresSeenAtom, true);

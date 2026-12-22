@@ -3,7 +3,6 @@ import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
   FolderOpen,
-  HardDriveDownload,
   Loader2,
   Plus,
   Trash,
@@ -28,20 +27,25 @@ import {
 import { cn } from "@/lib/utils";
 import { HelpHint } from "@renderer/components/layout/HelpHint";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Progress } from "@/components/ui/progress";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { Hint } from "@renderer/components/Hint";
 import { settingsAtom } from "@renderer/stores/atoms";
-import { formatDate, formatRelative } from "@renderer/utilities/date";
+import { formatDate } from "@renderer/utilities/date";
 import { formatBytes } from "@renderer/utilities/file";
 import { holdBusy } from "@renderer/utilities/busy";
-import { progressPercent } from "@renderer/utilities/archiveProgress";
 import { showFailureToast } from "@renderer/utilities/failures";
-import { splitFirstSentence, toast } from "@renderer/utilities/toast";
+import { toast } from "@renderer/utilities/toast";
 import { backupFreshness } from "./worldFacts";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
 import { formatDuration } from "@renderer/utilities/duration";
 import { countFeature } from "@renderer/features/usage/usage";
+import {
+  BackupProgressBar,
+  BackupRow,
+  DeleteBackupDialog,
+  reportBackupError,
+  useSizeLabels,
+} from "./BackupParts";
 
 const api = window.api;
 
@@ -71,6 +75,7 @@ export function WorldBackupsTab({
     null,
   );
   const [isLoading, setIsLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [progress, setProgress] = useState<WorldBackupProgress | null>(null);
@@ -105,29 +110,21 @@ export function WorldBackupsTab({
     });
   }, [isBusy, world.path]);
 
-  const sizeLabels = [
-    t("sizes.0"),
-    t("sizes.1"),
-    t("sizes.2"),
-    t("sizes.3"),
-    t("sizes.4"),
-  ];
+  const sizeLabels = useSizeLabels();
 
   const load = useCallback(async () => {
     try {
       const result = await api.worlds.listBackups(world.path);
       if (!mounted.current) return;
 
-      setBackups(result?.backups ?? []);
-      setSkipReason(result?.skipReason ?? null);
-      setPreserved(result?.preserved ?? []);
+      setLoadFailed(!result);
+      if (!result) return;
+      setBackups(result.backups);
+      setSkipReason(result.skipReason);
+      setPreserved(result.preserved);
     } catch (error) {
       console.error(error);
-      if (!mounted.current) return;
-
-      setBackups([]);
-      setSkipReason(null);
-      setPreserved([]);
+      if (mounted.current) setLoadFailed(true);
     } finally {
       if (mounted.current) setIsLoading(false);
     }
@@ -138,18 +135,8 @@ export function WorldBackupsTab({
     void load();
   }, [load]);
 
-  const reportError = (code: WorldBackupErrorCode, title: string) => {
-    const { head, tail } = splitFirstSentence(
-      code === "failed"
-        ? t("worldBackups.failedHint")
-        : t(`worldBackups.errors.${code}`),
-    );
-    showFailureToast(title, undefined, {
-      channels: ["worlds:"],
-      fallbackDescription: head,
-      details: tail,
-    });
-  };
+  const reportError = (code: WorldBackupErrorCode, title: string) =>
+    reportBackupError(t, code, title);
 
   const handleCreate = async () => {
     if (creatingRef.current) return;
@@ -271,10 +258,6 @@ export function WorldBackupsTab({
     });
   };
 
-  const progressValue = progress
-    ? progressPercent(progress.processedBytes, progress.totalBytes)
-    : 0;
-
   const totalSize = backups.reduce((sum, entry) => sum + entry.size, 0);
   const status = [
     settings.autoWorldBackup
@@ -325,32 +308,29 @@ export function WorldBackupsTab({
           </Alert>
         )}
 
-        {isBusy && (
-          <div className="flex shrink-0 flex-col gap-1.5">
-            <div className="flex min-w-0 items-center gap-2 text-body">
-              <span className="min-w-0 flex-1 truncate text-muted-foreground">
-                {progress
-                  ? t(`worldBackups.progress.${progress.phase}`)
-                  : t("worldBackups.longOperation")}
-              </span>
-              {progress && progress.totalBytes > 0 && (
-                <span className="shrink-0 text-xs whitespace-nowrap text-faint tabular-nums">
-                  {formatBytes(progress.processedBytes, sizeLabels, 1)} /{" "}
-                  {formatBytes(progress.totalBytes, sizeLabels, 1)} ·{" "}
-                  {progressValue}%
-                </span>
-              )}
-            </div>
-            {progress ? (
-              <Progress value={progressValue} max={100} className="h-1" />
-            ) : (
-              <div className="indeterminate h-1 rounded-full bg-info/15" />
-            )}
-          </div>
-        )}
+        {isBusy && <BackupProgressBar progress={progress} />}
 
         {isLoading ? (
           <BackupRowsSkeleton />
+        ) : loadFailed ? (
+          <Empty className="min-h-0 flex-1">
+            <EmptyHeader>
+              <EmptyTitle>{t("worldBackups.loadError")}</EmptyTitle>
+              <EmptyDescription>
+                {t("worldBackups.loadErrorHint")}
+              </EmptyDescription>
+            </EmptyHeader>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setIsLoading(true);
+                void load();
+              }}
+            >
+              {t("common.retry")}
+            </Button>
+          </Empty>
         ) : backups.length === 0 && preserved.length === 0 ? (
           <Empty className="min-h-0 flex-1">
             <EmptyHeader>
@@ -363,76 +343,14 @@ export function WorldBackupsTab({
             <RemovalList sourceKeys={backupIds}>
               {backups.map((backup) => (
                 <RemovalItem key={backup.id} itemKey={backup.id}>
-                  <div
-                    tabIndex={0}
-                    onKeyDown={(event) => {
-                      if (event.key !== "Delete" || isBusy) return;
-                      if (event.target !== event.currentTarget) return;
-                      event.preventDefault();
-                      setPendingDelete(backup);
-                    }}
-                    className="flex h-12 min-w-0 items-center gap-3 rounded-lg px-2 transition-colors outline-none hover:bg-row-hover focus-visible:ring-2 focus-visible:ring-ring/50"
-                  >
-                    <div className="flex min-w-0 flex-1 flex-col">
-                      <Hint
-                        variant="text"
-                        content={
-                          backup.createdAt
-                            ? formatDate(new Date(backup.createdAt))
-                            : undefined
-                        }
-                      >
-                        <span className="truncate text-sm font-medium">
-                          {backup.createdAt
-                            ? formatRelative(new Date(backup.createdAt))
-                            : t("worldBackups.unknownDate")}
-                        </span>
-                      </Hint>
-                      <span className="truncate text-xs text-muted-foreground">
-                        <span
-                          className={cn(
-                            (backup.trigger === "preRestore" ||
-                              backup.trigger === "preEdit") &&
-                              "text-warning",
-                          )}
-                        >
-                          {t(`worldBackups.triggers.${backup.trigger}`)}
-                        </span>
-                        {" · "}
-                        <span className="tabular-nums">
-                          {formatBytes(backup.size, sizeLabels, 1)}
-                        </span>
-                      </span>
-                    </div>
-
-                    <Button
-                      variant="outline"
-                      size="xs"
-                      className="shrink-0"
-                      disabled={isBusy || isVersionRunning}
-                      onClick={() => setPendingRestore(backup)}
-                    >
-                      {busyId === backup.id ? (
-                        <Loader2 className="animate-spin" />
-                      ) : (
-                        <HardDriveDownload />
-                      )}
-                      {t("worldBackups.restore")}
-                    </Button>
-
-                    <Hint content={isBusy ? undefined : t("common.delete")}>
-                      <Button
-                        variant="ghost"
-                        size="icon-xs"
-                        className="shrink-0 text-muted-foreground hover:text-destructive"
-                        disabled={isBusy}
-                        aria-label={t("common.delete")}
-                        onClick={() => setPendingDelete(backup)}
-                      >
-                        <Trash />
-                      </Button>
-                    </Hint>
-                  </div>
+                  <BackupRow
+                    backup={backup}
+                    isWorking={busyId === backup.id}
+                    isBusy={isBusy}
+                    canRestore={!isVersionRunning}
+                    onRestore={() => setPendingRestore(backup)}
+                    onDelete={() => setPendingDelete(backup)}
+                  />
                 </RemovalItem>
               ))}
             </RemovalList>
@@ -550,34 +468,9 @@ export function WorldBackupsTab({
       )}
 
       {pendingDelete && (
-        <Confirmation
-          title={t("worldBackups.deleteQuestion")}
-          reversible={false}
-          content={[
-            {
-              text: t("worldBackups.deleteConfirmDated", {
-                date: pendingDelete.createdAt
-                  ? formatDate(new Date(pendingDelete.createdAt))
-                  : t("worldBackups.unknownDate"),
-              }),
-            },
-          ]}
-          buttons={[
-            {
-              text: t("common.delete"),
-              color: "danger",
-              onClick: async () => {
-                const target = pendingDelete;
-                setPendingDelete(null);
-                await handleDelete(target);
-              },
-            },
-            {
-              text: t("common.cancel"),
-              color: "secondary",
-              onClick: () => setPendingDelete(null),
-            },
-          ]}
+        <DeleteBackupDialog
+          backup={pendingDelete}
+          onConfirm={() => handleDelete(pendingDelete)}
           onClose={() => setPendingDelete(null)}
         />
       )}

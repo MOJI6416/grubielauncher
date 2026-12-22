@@ -74,6 +74,7 @@ export function useSlidingIndicator<T extends HTMLElement>({
 
   const observerRef = useRef<ResizeObserver | null>(null);
   const mutationRef = useRef<MutationObserver | null>(null);
+  const frameRef = useRef<number | null>(null);
   const measureRef = useRef(measure);
   measureRef.current = measure;
   const measuredRef = useRef<{ active: Element | null; count: number } | null>(
@@ -103,7 +104,19 @@ export function useSlidingIndicator<T extends HTMLElement>({
     observerRef.current.observe(container);
     items.forEach((item) => observerRef.current?.observe(item));
 
-    mutationRef.current ??= new MutationObserver(() => measureRef.current());
+    mutationRef.current ??= new MutationObserver(() => {
+      const next = containerRef.current?.querySelector(activeSelector) ?? null;
+      if (measuredRef.current && measuredRef.current.active !== next) {
+        measuredRef.current = { ...measuredRef.current, active: next };
+        measureRef.current();
+        return;
+      }
+
+      frameRef.current ??= requestAnimationFrame(() => {
+        frameRef.current = null;
+        measureRef.current();
+      });
+    });
     mutationRef.current.observe(container, {
       subtree: true,
       attributeFilter: ["data-state", "data-indicator-active"],
@@ -114,6 +127,9 @@ export function useSlidingIndicator<T extends HTMLElement>({
     () => () => {
       observerRef.current?.disconnect();
       mutationRef.current?.disconnect();
+      if (frameRef.current === null) return;
+      cancelAnimationFrame(frameRef.current);
+      frameRef.current = null;
     },
     [],
   );

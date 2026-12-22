@@ -76,6 +76,38 @@ export function mergeManaged(...sources: ManagedFiles[]): ManagedFiles {
   return result;
 }
 
+export function withoutManaged(
+  managed: ManagedFiles,
+  dropped: ManagedFiles,
+): ManagedFiles {
+  const result: ManagedFiles = {};
+
+  for (const type of MANAGED_TYPES) {
+    const names = managed[type];
+    if (!names) continue;
+    const gone = new Set(dropped[type] ?? []);
+    result[type] = names.filter((name) => !gone.has(name));
+  }
+
+  return result;
+}
+
+const HAND_REMOVABLE_TYPES = new Set<ProjectType>([
+  ProjectType.MOD,
+  ProjectType.RESOURCEPACK,
+  ProjectType.SHADER,
+]);
+
+export function isRemovedByHand(
+  file: { type: ProjectType; filename: string },
+  placed: ManagedFiles | null,
+  changed: ReadonlySet<string> | null,
+): boolean {
+  if (!placed || !changed || changed.has(file.filename)) return false;
+  if (!HAND_REMOVABLE_TYPES.has(file.type)) return false;
+  return placed[file.type]?.includes(enabledFileName(file.filename)) === true;
+}
+
 async function readSavedConfMods(
   versionPath: string,
 ): Promise<ILocalProject[] | null> {
@@ -86,12 +118,18 @@ async function readSavedConfMods(
   return Array.isArray(mods) ? mods : null;
 }
 
+export async function readPlacedFiles(
+  versionPath: string,
+): Promise<ManagedFiles | null> {
+  return normalizeManaged(
+    await fs.readJSON(managedFilesPath(versionPath)).catch(() => null),
+  );
+}
+
 export async function readManagedFiles(
   versionPath: string,
 ): Promise<ManagedFiles | null> {
-  const stored = normalizeManaged(
-    await fs.readJSON(managedFilesPath(versionPath)).catch(() => null),
-  );
+  const stored = await readPlacedFiles(versionPath);
   if (stored) return stored;
 
   const savedMods = await readSavedConfMods(versionPath);

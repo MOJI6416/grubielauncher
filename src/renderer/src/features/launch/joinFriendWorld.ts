@@ -45,7 +45,7 @@ import {
 import { keepOwnServers } from "./joinServers";
 import { isInstanceRunning } from "./launchPlan";
 import { runGame } from "./runGame";
-import type { JoinFriendWorldParams } from "./types";
+import type { JoinFriendWorldParams, JoinOutcome } from "./types";
 import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
@@ -71,8 +71,8 @@ async function restoreOwnServers(
 
 export async function joinFriendWorld(
   params: JoinFriendWorldParams,
-): Promise<void> {
-  if (joinInFlight) return;
+): Promise<JoinOutcome> {
+  if (joinInFlight) return "busy";
 
   const store = getDefaultStore();
   const account = store.get(accountAtom);
@@ -84,7 +84,7 @@ export async function joinFriendWorld(
       subject: params.hostNickname,
       description: t0("friends.joinFlow.notPublishedHint"),
     });
-    return;
+    return "unfinished";
   }
 
   joinInFlight = true;
@@ -126,7 +126,7 @@ export async function joinFriendWorld(
             subject: params.hostNickname,
           });
         }
-        return;
+        return "unfinished";
       }
 
       pendingJoin = params;
@@ -145,7 +145,7 @@ export async function joinFriendWorld(
         id: toastId,
         description: t0("friends.joinFlow.continuesHint"),
       });
-      return;
+      return "unfinished";
     }
 
     if (
@@ -210,7 +210,7 @@ export async function joinFriendWorld(
           id: toastId,
           description: t0("friends.joinFlow.continuesHint"),
         });
-        return;
+        return "unfinished";
       }
     }
 
@@ -228,7 +228,9 @@ export async function joinFriendWorld(
               .join("\n") || undefined,
           id: toastId,
         });
-        return;
+        return result.error?.code === "join_share_not_found"
+          ? "not_found"
+          : "unfinished";
       }
 
       address = result.data.connectHost;
@@ -255,7 +257,7 @@ export async function joinFriendWorld(
         subject: params.hostNickname,
         description: t0("friends.friendNoJoinTargetHint"),
       });
-      return;
+      return "not_found";
     }
     countFeature(params.slug ? "share.join" : "friends.joinServer");
 
@@ -310,7 +312,7 @@ export async function joinFriendWorld(
     if (instanceRunning) {
       if (!(await writeServerEntry())) {
         reportServerEntryFailure();
-        return;
+        return "unfinished";
       }
 
       const running = store
@@ -336,14 +338,14 @@ export async function joinFriendWorld(
           id: toastId,
           subject: params.hostNickname,
         });
-        return;
+        return "joined";
       }
 
       toast.success(t0("friends.joinFlow.alreadyRunning"), {
         id: toastId,
         description: t0("friends.joinFlow.openMultiplayerHint"),
       });
-      return;
+      return "unfinished";
     }
 
     await api.companion
@@ -361,7 +363,7 @@ export async function joinFriendWorld(
         skipUpdate: true,
         quick: { multiplayer: address },
       });
-      return;
+      return "joined";
     }
 
     if (await writeServerEntry()) {
@@ -375,6 +377,7 @@ export async function joinFriendWorld(
     }
 
     await runGame({ version, skipUpdate: true });
+    return "joined";
   } catch (error) {
     console.error("[joinFriendWorld] failed:", error);
     if (!reportShareSyncInterruption(error)) {
@@ -385,6 +388,7 @@ export async function joinFriendWorld(
     } else {
       toast.dismiss(toastId);
     }
+    return "unfinished";
   } finally {
     joinInFlight = false;
   }

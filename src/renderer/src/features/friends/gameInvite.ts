@@ -2,7 +2,24 @@ import { atom } from "jotai";
 import { GameInvite } from "@/types/GameInvite";
 import { maskValue } from "@renderer/features/streamer/redact";
 
-export const incomingInviteAtom = atom<GameInvite | null>(null);
+export const incomingInvitesAtom = atom<GameInvite[]>([]);
+
+export function withInvite(
+  invites: GameInvite[],
+  incoming: GameInvite,
+): GameInvite[] {
+  return [
+    ...invites.filter((invite) => invite.sender._id !== incoming.sender._id),
+    incoming,
+  ];
+}
+
+export function withoutInvite(
+  invites: GameInvite[],
+  inviteId: string,
+): GameInvite[] {
+  return invites.filter((invite) => invite.inviteId !== inviteId);
+}
 
 export interface InviteText {
   messageKey: string;

@@ -177,6 +177,40 @@ describe("planQuickInstall", () => {
     expect(plan.added.map((item) => item.id)).toEqual(["p1"]);
   });
 
+  it("marks only the project the player chose", async () => {
+    const root = project({ id: "root", title: "Root" });
+    const plan = await planQuickInstall(
+      root,
+      [],
+      {
+        fetchVersions: async (item) => [
+          version({
+            id: `${item.id}-v`,
+            files: [],
+            dependencies:
+              item.id === "root"
+                ? [
+                    {
+                      projectId: "api",
+                      versionId: null,
+                      relationType: DependencyType.REQUIRED,
+                      project: fabricApi,
+                    },
+                  ]
+                : [],
+          }),
+        ],
+        fetchDependencies: async (_project, deps) => deps,
+      },
+      { standalone: true },
+    );
+
+    expect(plan.added.map((mod) => [mod.id, mod.standalone])).toEqual([
+      ["root", true],
+      ["api", undefined],
+    ]);
+  });
+
   it("walks required dependencies breadth-first", async () => {
     const dependency: IVersionDependency = {
       projectId: "api",

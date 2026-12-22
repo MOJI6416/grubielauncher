@@ -10,15 +10,16 @@ import { accountAtom } from "@renderer/stores/atoms";
 import { getDefaultStore } from "jotai";
 import {
   abortAgentRun,
+  agentCurrentChatAtom,
   agentModelsAtom,
   agentProvidersAtom,
-  bindRunToCurrentChat,
+  beginRun,
+  endRun,
+  isRunDiscarded,
   MAX_STEPS,
   nextId,
-  patchTimelineItem,
-  pushTimeline,
   readChat,
-  releaseRunOwner,
+  runningChatState,
   updateChat,
 } from "./store";
 import { buildSystemPrompt } from "./context";
@@ -29,9 +30,9 @@ import {
   grantScope,
   needsPermission,
 } from "./permissions";
-import { cancelAllWaiters, STOP_ANSWER, waitForUser } from "./pending";
-import { persistCurrentChat, syncChats } from "./history";
-import { AgentTool } from "./types";
+import { cancelWaiters, STOP_ANSWER, waitForUser } from "./pending";
+import { persistChat, startNewChat, syncChats } from "./history";
+import { AgentRun, AgentTool } from "./types";
 import { truncate } from "./untrusted";
 import { planToolBatches } from "./toolBatches";
 import {
@@ -59,9 +60,6 @@ function builtinAuth(providerId: string): { accessToken?: string } {
 function newRunId(): string {
   return `run${Math.random().toString(36).slice(2, 12)}`;
 }
-
-const update = updateChat;
-const readState = readChat;
 
 function serializeToolResult(result: {
   ok: boolean;
@@ -96,6 +94,7 @@ type TurnOutcome = {
 };
 
 async function streamTurn(
+  run: AgentRun,
   providerId: string,
   messages: AgentChatMessage[],
   tools: AgentTool[],
@@ -130,7 +129,7 @@ async function streamTurn(
         text += event.delta;
         if (!hasAssistantItem) {
           hasAssistantItem = true;
-          pushTimeline({
+          run.pushTimeline({
             kind: "assistant",
             id: assistantId,
             text,
@@ -138,7 +137,7 @@ async function streamTurn(
           });
           return;
         }
-        patchTimelineItem(assistantId, (item) =>
+        run.patchTimelineItem(assistantId, (item) =>
           item.kind === "assistant" ? { ...item, text } : item,
         );
         return;
@@ -147,7 +146,7 @@ async function streamTurn(
         reasoning += event.delta;
         if (!hasReasoningItem) {
           hasReasoningItem = true;
-          pushTimeline({
+          run.pushTimeline({
             kind: "reasoning",
             id: reasoningId,
             text: reasoning,
@@ -155,7 +154,7 @@ async function streamTurn(
           });
           return;
         }
-        patchTimelineItem(reasoningId, (item) =>
+        run.patchTimelineItem(reasoningId, (item) =>
           item.kind === "reasoning" ? { ...item, text: reasoning } : item,
         );
         return;
@@ -181,7 +180,7 @@ async function streamTurn(
   };
 
   const unsubscribe = api.events.onAgentStream(handle);
-  update((state) => ({ ...state, runId }));
+  run.update((state) => ({ ...state, runId }));
 
   let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -203,7 +202,7 @@ async function streamTurn(
   } finally {
     clearTimeout(timer);
     unsubscribe();
-    update((state) => ({
+    run.update((state) => ({
       ...state,
       runId: null,
       timeline: state.timeline.map((item) => {
@@ -231,6 +230,7 @@ function stoppedToolResult(call: AgentToolCall): AgentChatMessage {
 }
 
 async function runToolCall(
+  run: AgentRun,
   call: AgentToolCall,
   tools: AgentTool[],
 ): Promise<AgentChatMessage> {
@@ -238,7 +238,7 @@ async function runToolCall(
   const itemId = nextId("tool");
 
   if (!tool) {
-    pushTimeline({
+    run.pushTimeline({
       kind: "tool",
       id: itemId,
       callId: call.id,
@@ -257,7 +257,7 @@ async function runToolCall(
 
   const parsed = parseToolInput(call.arguments);
   if (!parsed.ok) {
-    pushTimeline({
+    run.pushTimeline({
       kind: "tool",
       id: itemId,
       callId: call.id,
@@ -286,8 +286,9 @@ async function runToolCall(
     const preview = tool.preview
       ? ((await tool.preview(parsed.value).catch(ignoreFailure)) ?? null)
       : null;
+    if (run.read().stopping) return stoppedToolResult(call);
 
-    pushTimeline({
+    run.pushTimeline({
       kind: "permission",
       id: permissionId,
       name: tool.name,
@@ -299,7 +300,7 @@ async function runToolCall(
       decision: null,
     });
 
-    const decision = await waitForUser(permissionId);
+    const decision = await waitForUser(permissionId, run.chatId);
     const resolved =
       decision === "once" || decision === "always"
         ? decision
@@ -307,7 +308,7 @@ async function runToolCall(
           ? "stopped"
           : "deny";
 
-    patchTimelineItem(permissionId, (item) =>
+    run.patchTimelineItem(permissionId, (item) =>
       item.kind === "permission" ? { ...item, decision: resolved } : item,
     );
 
@@ -337,7 +338,7 @@ async function runToolCall(
     }
   }
 
-  pushTimeline({
+  run.pushTimeline({
     kind: "tool",
     id: itemId,
     callId: call.id,
@@ -348,10 +349,10 @@ async function runToolCall(
   });
 
   try {
-    const result = await tool.run(parsed.value);
+    const result = await tool.run(parsed.value, run);
     const content = serializeToolResult(result);
 
-    patchTimelineItem(itemId, (item) =>
+    run.patchTimelineItem(itemId, (item) =>
       item.kind === "tool"
         ? {
             ...item,
@@ -367,7 +368,7 @@ async function runToolCall(
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
 
-    patchTimelineItem(itemId, (item) =>
+    run.patchTimelineItem(itemId, (item) =>
       item.kind === "tool"
         ? { ...item, status: "error", error: message }
         : item,
@@ -382,19 +383,20 @@ async function runToolCall(
 }
 
 async function runToolCalls(
+  run: AgentRun,
   calls: AgentToolCall[],
   tools: AgentTool[],
 ): Promise<AgentChatMessage[]> {
   const results: AgentChatMessage[] = [];
 
   for (const batch of planToolBatches(calls, tools)) {
-    if (readState().stopping) {
+    if (run.read().stopping) {
       results.push(...batch.map(stoppedToolResult));
       continue;
     }
 
     results.push(
-      ...(await Promise.all(batch.map((call) => runToolCall(call, tools)))),
+      ...(await Promise.all(batch.map((call) => runToolCall(run, call, tools)))),
     );
   }
 
@@ -419,6 +421,7 @@ function contextWindow(providerId: string, model: string | null): number {
 }
 
 async function completeText(
+  run: AgentRun,
   providerId: string,
   model: string | null,
   messages: AgentChatMessage[],
@@ -442,7 +445,7 @@ async function completeText(
     }
   });
 
-  update((state) => ({ ...state, runId }));
+  run.update((state) => ({ ...state, runId }));
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   try {
@@ -461,7 +464,7 @@ async function completeText(
   } finally {
     clearTimeout(timer);
     unsubscribe();
-    update((state) => ({ ...state, runId: null }));
+    run.update((state) => ({ ...state, runId: null }));
   }
 
   const summary = text.trim();
@@ -469,11 +472,12 @@ async function completeText(
 }
 
 async function maybeCompact(
+  run: AgentRun,
   providerId: string,
   model: string | null,
   force: boolean,
 ): Promise<void> {
-  const state = readState();
+  const state = run.read();
   const current = activeCompaction(state.timeline, state.messages);
   const plan = planCompaction(
     state.messages,
@@ -484,7 +488,7 @@ async function maybeCompact(
   if (!plan) return;
 
   const itemId = nextId("compacted");
-  pushTimeline({
+  run.pushTimeline({
     kind: "compacted",
     id: itemId,
     upto: plan.upto,
@@ -497,12 +501,12 @@ async function maybeCompact(
     state.messages.slice(plan.from, plan.upto),
     current?.summary ?? null,
   );
-  const summary = await completeText(providerId, model, [
+  const summary = await completeText(run, providerId, model, [
     { role: "system", content: COMPACTION_PROMPT },
     { role: "user", content: transcript },
   ]).catch(ignoreFailure);
 
-  patchTimelineItem(itemId, (item) =>
+  run.patchTimelineItem(itemId, (item) =>
     item.kind === "compacted"
       ? summary
         ? { ...item, summary, status: "done" }
@@ -511,55 +515,40 @@ async function maybeCompact(
   );
 }
 
-let activeRun: Promise<void> | null = null;
-
 export type SendOptions = { forceCompact?: boolean };
 
-export function sendAgentMessage(
+export async function leaveRunningChat(): Promise<void> {
+  const chatId = getDefaultStore().get(agentCurrentChatAtom);
+  const state = chatId === null ? null : runningChatState(chatId);
+  if (!chatId || !state?.running) return;
+
+  void abortAgentRun();
+  await persistChat(chatId, state);
+}
+
+export async function sendAgentMessage(
   providerId: string,
   userText: string,
   model: string | null = null,
   options: SendOptions = {},
 ): Promise<void> {
-  const run = runConversation(providerId, userText, model, options).finally(() => {
-    if (activeRun === run) {
-      activeRun = null;
-      releaseRunOwner();
-    }
-  });
-
-  activeRun = run;
-  return run;
-}
-
-export async function leaveRunningChat(keep: boolean): Promise<void> {
-  if (!activeRun || !readState().running) return;
-
-  void abortAgentRun();
-  if (keep) await persistCurrentChat();
-}
-
-async function runConversation(
-  providerId: string,
-  userText: string,
-  model: string | null,
-  options: SendOptions,
-): Promise<void> {
   const text = userText.trim();
-  if (text === "" || readState().running) return;
+  if (text === "" || readChat().running) return;
 
-  const tools = buildToolList();
-  const systemPrompt = await buildSystemPrompt();
+  const run = beginRun(
+    getDefaultStore().get(agentCurrentChatAtom) ?? startNewChat(),
+  );
 
-  bindRunToCurrentChat();
-
-  update((state) => ({
+  run.update((state) => ({
     ...state,
     running: true,
     stopping: false,
     steps: 0,
     messages: [
-      { role: "system" as const, content: systemPrompt },
+      state.messages.find((message) => message.role === "system") ?? {
+        role: "system" as const,
+        content: "",
+      },
       ...state.messages.filter((message) => message.role !== "system"),
       { role: "user" as const, content: text },
     ],
@@ -570,18 +559,31 @@ async function runConversation(
   }));
 
   try {
+    const tools = buildToolList();
+    const systemPrompt = await buildSystemPrompt();
+    run.update((state) => ({
+      ...state,
+      messages: [
+        { role: "system" as const, content: systemPrompt },
+        ...state.messages.filter((message) => message.role !== "system"),
+      ],
+    }));
+    if (run.read().stopping) return;
+
     for (let step = 0; step < MAX_STEPS; step++) {
-      update((state) => ({ ...state, steps: step + 1 }));
+      run.update((state) => ({ ...state, steps: step + 1 }));
 
       await maybeCompact(
+        run,
         providerId,
         model,
         step === 0 && options.forceCompact === true,
       );
-      if (readState().stopping) return;
+      if (run.read().stopping) return;
 
-      const current = readState();
+      const current = run.read();
       const outcome = await streamTurn(
+        run,
         providerId,
         wireMessages(
           current.messages,
@@ -592,13 +594,13 @@ async function runConversation(
       );
 
       if (outcome.usage) {
-        update((state) => ({ ...state, usage: outcome.usage ?? state.usage }));
+        run.update((state) => ({ ...state, usage: outcome.usage ?? state.usage }));
       }
 
-      const stopped = readState().stopping;
+      const stopped = run.read().stopping;
 
       if (outcome.error && !stopped) {
-        pushTimeline({
+        run.pushTimeline({
           kind: "error",
           id: nextId("error"),
           message: outcome.error.message,
@@ -618,7 +620,7 @@ async function runConversation(
 
       if (stopped) {
         if (outcome.text.trim() !== "") {
-          update((state) => ({
+          run.update((state) => ({
             ...state,
             messages: [
               ...state.messages,
@@ -629,18 +631,18 @@ async function runConversation(
         return;
       }
 
-      update((state) => ({
+      run.update((state) => ({
         ...state,
         messages: [...state.messages, assistantMessage],
       }));
 
       if (outcome.toolCalls.length === 0) {
         if (outcome.text.trim() === "") {
-          const usedToolsBefore = readState().messages.some(
+          const usedToolsBefore = run.read().messages.some(
             (message) => message.role === "tool",
           );
 
-          pushTimeline({
+          run.pushTimeline({
             kind: "error",
             id: nextId("error"),
             message: usedToolsBefore
@@ -656,38 +658,44 @@ async function runConversation(
         return;
       }
 
-      const results = await runToolCalls(outcome.toolCalls, tools);
+      const results = await runToolCalls(run, outcome.toolCalls, tools);
 
-      update((state) => ({
+      run.update((state) => ({
         ...state,
         messages: [...state.messages, ...results],
       }));
 
-      if (readState().stopping) return;
+      if (run.read().stopping) return;
     }
 
-    pushTimeline({
+    run.pushTimeline({
       kind: "error",
       id: nextId("error"),
       message: "stepLimit",
       code: "AGENT-STEPS",
     });
   } finally {
-    cancelAllWaiters();
+    cancelWaiters(run.chatId);
 
-    if (readState().stopping) {
-      pushTimeline({ kind: "stopped", id: nextId("stopped") });
+    if (run.read().stopping) {
+      run.pushTimeline({ kind: "stopped", id: nextId("stopped") });
     }
 
-    update((state) => ({
+    run.update((state) => ({
       ...state,
       running: false,
       stopping: false,
       runId: null,
     }));
 
-    await persistCurrentChat();
-    void syncChats();
+    try {
+      if (!isRunDiscarded(run)) {
+        await persistChat(run.chatId, run.read());
+        void syncChats();
+      }
+    } finally {
+      endRun(run);
+    }
   }
 }
 
@@ -696,7 +704,7 @@ export async function retryLastTurn(
   model: string | null = null,
   options: SendOptions = {},
 ): Promise<void> {
-  const state = readState();
+  const state = readChat();
   if (state.running) return;
 
   const userIndex = state.messages.findLastIndex(
@@ -711,7 +719,7 @@ export async function retryLastTurn(
     (item) => item.kind === "user" && item.text === lastUser.content,
   );
 
-  update((current) => ({
+  updateChat((current) => ({
     ...current,
     messages: current.messages.slice(0, userIndex),
     timeline:

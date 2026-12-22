@@ -125,12 +125,14 @@ export function AgentScreen({
     if (openedRef.current === chatId) return;
 
     openedRef.current = chatId;
-    void leaveRunningChat(true).then(() => openChat(chatId));
+    void leaveRunningChat();
+    void openChat(chatId);
   }, [chatId, currentChatId]);
 
   useEffect(() => {
     if (pendingDraft === null) return;
 
+    void leaveRunningChat();
     startNewChat();
     setDraft(pendingDraft);
     setPendingDraft(null);
@@ -190,9 +192,9 @@ export function AgentScreen({
     [active, canUse, chat.running, model],
   );
 
-  const newChat = useCallback(async () => {
+  const newChat = useCallback(() => {
     countFeature("agent.newChat");
-    await leaveRunningChat(true);
+    void leaveRunningChat();
     startNewChat();
     setDraft("");
     openedRef.current = null;
@@ -218,7 +220,7 @@ export function AgentScreen({
           lastCompaction?.kind === "compacted" &&
           lastCompaction.status === "failed"
         ) {
-          void newChat();
+          newChat();
           return;
         }
         if (active)
@@ -226,7 +228,7 @@ export function AgentScreen({
         return;
       }
       if (recovery === "newChat") {
-        void newChat();
+        newChat();
         return;
       }
       if (recovery === "retry" || recovery === "continue") {
@@ -321,7 +323,7 @@ export function AgentScreen({
 
       <div className="flex min-h-0 flex-1 gap-3">
         <AgentHistoryRail
-          onNewChat={() => void newChat()}
+          onNewChat={newChat}
           onOpenChat={(id) => navigate({ name: "agent", chatId: id })}
         />
 

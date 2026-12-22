@@ -11,6 +11,7 @@ export interface LaunchBlockContext {
 
 export type LaunchBlock =
   | { kind: "busy"; messageKey: string }
+  | { kind: "download" }
   | { kind: "error"; titleKey: string; hintKey: string };
 
 export function resolveLaunchBlock(
@@ -45,11 +46,7 @@ export function resolveLaunchBlock(
   }
 
   if (context.isInstalled === false) {
-    return {
-      kind: "error",
-      titleKey: "versions.state.notInstalled",
-      hintKey: "versions.repairHint",
-    };
+    return { kind: "download" };
   }
 
   return null;

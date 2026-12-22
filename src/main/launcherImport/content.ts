@@ -87,11 +87,34 @@ async function statFollow(target: string) {
   }
 }
 
+async function realPath(target: string): Promise<string | null> {
+  try {
+    return await fs.realpath(target);
+  } catch {
+    return null;
+  }
+}
+
+function holds(parent: string, child: string): boolean {
+  const relative = path.relative(parent, child);
+  return !relative.startsWith("..") && !path.isAbsolute(relative);
+}
+
+async function linkedFolder(
+  source: string,
+  parents: readonly string[],
+): Promise<string[] | null> {
+  const real = await realPath(source);
+  if (!real || parents.some((parent) => holds(real, parent))) return null;
+  return [...parents, real];
+}
+
 async function walk(
   source: string,
   target: string,
   items: CopyItem[],
   skip: (relative: string) => boolean,
+  parents: readonly string[],
   relative = "",
 ): Promise<void> {
   const entries = await fs
@@ -109,11 +132,17 @@ async function walk(
       if (stat?.isFile()) {
         items.push({ source: childSource, target: childTarget, size: stat.size, mtime: stat.mtime });
       }
+      const linked = stat?.isDirectory()
+        ? await linkedFolder(childSource, parents)
+        : null;
+      if (linked) {
+        await walk(childSource, childTarget, items, skip, linked, childRelative);
+      }
       continue;
     }
 
     if (entry.isDirectory()) {
-      await walk(childSource, childTarget, items, skip, childRelative);
+      await walk(childSource, childTarget, items, skip, parents, childRelative);
       continue;
     }
 
@@ -134,6 +163,7 @@ export async function collectCopyItems(
   parts: ReadonlySet<ImportPart>,
 ): Promise<CopyItem[]> {
   const items: CopyItem[] = [];
+  const roots = [(await realPath(instance.gameDir)) ?? instance.gameDir];
   const entries = await fs
     .readdir(instance.gameDir, { withFileTypes: true })
     .catch(() => [] as fs.Dirent[]);
@@ -148,10 +178,19 @@ export async function collectCopyItems(
     const isDir = entry.isDirectory() || !!stat?.isDirectory();
     const isFile = entry.isFile() || !!stat?.isFile();
 
-    if (isDir && !entry.isSymbolicLink()) {
+    if (isDir) {
+      const parents = entry.isSymbolicLink()
+        ? await linkedFolder(source, roots)
+        : roots;
+      if (!parents) continue;
+
       const lower = entry.name.toLowerCase();
-      await walk(source, entry.name, items, (relative) =>
-        lower === "mods" && relative.toLowerCase() === ".index",
+      await walk(
+        source,
+        entry.name,
+        items,
+        (relative) => lower === "mods" && relative.toLowerCase() === ".index",
+        parents,
       );
     } else if (isFile && !NEVER_COPY_FILES.has(entry.name.toLowerCase())) {
       const fileStat = stat ?? (await statFollow(source));
