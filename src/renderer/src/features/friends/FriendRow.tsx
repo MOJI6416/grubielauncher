@@ -2,6 +2,8 @@ import { memo } from "react";
 import type { TFunction } from "i18next";
 import { Play, Send, VolumeX } from "@/components/icons";
 import { HeadDot, PlayerHead } from "@renderer/features/accounts/AccountHead";
+import { LiveHead } from "@renderer/features/skins/LiveHead";
+import { useHoverIntent } from "@renderer/features/skins/useHoverIntent";
 import { Hint } from "@renderer/components/Hint";
 import { Button } from "@/components/ui/button";
 import {
@@ -118,6 +120,7 @@ function FriendRowComponent({
   const { friend, presence, unread, isMuted } = entry;
   const id = friend.user._id;
   const canJoin = canJoinFriend(presence, isGameRunning);
+  const { isHovered, handlers } = useHoverIntent();
   const canInvite = friend.isOnline && isGameRunning;
   const detailKind = friendRowDetail(entry);
   const streamer = useRedact().active;
@@ -140,6 +143,7 @@ function FriendRowComponent({
     <ContextMenu>
       <ContextMenuTrigger asChild>
         <div
+          {...handlers}
           className={cn(
             "group flex h-13 w-full min-w-0 items-center gap-1 rounded-xl pr-2 transition-colors",
             isActive ? "bg-row-selected" : "hover:bg-row-hover",
@@ -152,17 +156,19 @@ function FriendRowComponent({
             className="flex h-full min-w-0 flex-1 items-center gap-3 rounded-xl pl-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
             onClick={() => onOpenChat(id)}
           >
-            <PlayerHead
-              user={friend.user}
-              size={36}
-              className="rounded-lg"
-              badge={
-                <HeadDot
-                  label={presenceLabel}
-                  className={presenceDotColor(presence.kind)}
+            <span className="relative flex shrink-0">
+              <LiveHead owner={friend.user} active={isHovered}>
+                <PlayerHead
+                  user={friend.user}
+                  size={36}
+                  className="rounded-lg"
                 />
-              }
-            />
+              </LiveHead>
+              <HeadDot
+                label={presenceLabel}
+                className={presenceDotColor(presence.kind)}
+              />
+            </span>
 
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="flex min-w-0 items-center gap-1.5">
