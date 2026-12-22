@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useAtom, useSetAtom } from "jotai";
+import { getDefaultStore, useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "@renderer/utilities/toast";
 import {
@@ -11,15 +11,21 @@ import type { IFriend, IFriendRequest } from "@/types/IFriend";
 import type { IMessage } from "@/types/IMessage";
 import type { GameInviteResult } from "@/types/GameInvite";
 import { takeGameInviteResult } from "./gameInvite";
-import { friendRequestsAtom, friendsAtom } from "@renderer/stores/atoms";
+import {
+  friendRequestsAtom,
+  friendsAtom,
+  groupInvitesAtom,
+} from "@renderer/stores/atoms";
+import { acceptGroupInvite as answerGroupInvite } from "@renderer/utilities/groupJoin";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 import { applyFriendUpdate } from "./friendUpdates";
-import { keepPendingIds } from "./pendingIds";
+import { dropFailedIds, keepPendingIds } from "./pendingIds";
 import { outgoingRecipient } from "./outgoingSends";
 import {
   applyChatsSummary,
   dropPreviewMessage,
   dropPreviews,
+  editPreviewMessage,
   normalizeChatsSummary,
   previewFromMessage,
   previewOfMessage,
@@ -38,12 +44,18 @@ import {
   bumpUnread,
   clearUnread,
   dropUnknownFriends,
+  isRepeatedSeq,
   keepLocalUnread,
   loadUnread,
   totalUnread,
 } from "./unread";
 import { countFeature } from "@renderer/features/usage/usage";
-import { friendUnreadAtom, isPeopleLiveAtom } from "./unreadStore";
+import {
+  friendUnreadAtom,
+  isFriendsListKnownAtom,
+  isPeopleLiveAtom,
+  SUMMARY_REFRESH_MS,
+} from "./unreadStore";
 
 const LIST_SETTLE_MS = 8000;
 const TYPING_SWEEP_MS = 1500;
@@ -81,9 +93,11 @@ export function useFriendsRealtime({
   const [isSummaryPending, setIsSummaryPending] = useState(false);
   const [unread, setUnread] = useAtom(friendUnreadAtom);
   const setPeopleLive = useSetAtom(isPeopleLiveAtom);
+  const isListKnown = useAtomValue(isFriendsListKnownAtom);
   const [previews, setPreviews] = useState<ChatPreviews>({});
   const [typing, setTyping] = useState<TypingMap>({});
   const [pendingRequestIds, setPendingRequestIds] = useState<string[]>([]);
+  const pendingOperationsRef = useRef(new Map<string, string>());
   const [removingFriendId, setRemovingFriendId] = useState<string | null>(null);
   const [lookupState, setLookupState] = useState<"idle" | "sending">("idle");
   const [sentRequests, setSentRequests] = useState(0);
@@ -92,6 +106,8 @@ export function useFriendsRealtime({
   const ownUserIdRef = useLatestRef(ownUserId);
   const removingRef = useLatestRef(removingFriendId);
   const friendsRef = useLatestRef(friends);
+  const isListKnownRef = useLatestRef(isListKnown);
+  const unreadRef = useLatestRef(unread);
   const previewsRef = useRef<ChatPreviews>(previews);
 
   const updatePreviews = useCallback(
@@ -199,6 +215,7 @@ export function useFriendsRealtime({
     }
 
     const requestSummary = () => askSummary(socket);
+    let summaryTimer: number | undefined;
 
     const handleFriends = (data: { friends: IFriend[] }) => {
       setIsInitialLoading(false);
@@ -232,23 +249,30 @@ export function useFriendsRealtime({
       setSummaryError(null);
 
       const known = previewsRef.current;
+      const friendIds = isListKnownRef.current
+        ? friendsRef.current.map((friend) => friend.user._id)
+        : null;
 
-      updatePreviews(
-        () =>
-          applyChatsSummary(summaries, { previews: known, unread: {} })
-            .previews,
-      );
+      updatePreviews(() => {
+        const { previews: next } = applyChatsSummary(summaries, {
+          previews: known,
+          unread: {},
+        });
+        return friendIds ? dropPreviews(next, friendIds) : next;
+      });
       setUnread((prev) => {
         const applied = applyChatsSummary(summaries, {
           previews: known,
           unread: prev,
         });
         const kept = keepLocalUnread(
-          applied.unread,
+          friendIds
+            ? dropUnknownFriends(applied.unread, friendIds)
+            : applied.unread,
           prev,
           readWhileAskingRef.current,
         );
-        return open ? clearUnread(kept, open) : kept;
+        return open && document.hasFocus() ? clearUnread(kept, open) : kept;
       });
     };
 
@@ -272,23 +296,42 @@ export function useFriendsRealtime({
       if (!peerId) return;
       if (!friendsRef.current.some((f) => f.user._id === peerId)) return;
 
+      const isRepeated = isRepeatedSeq(
+        previewsRef.current[peerId]?.seq,
+        message.seq,
+      );
       updatePreviews((current) =>
         setPreview(current, peerId, previewFromMessage(message)),
       );
       setTyping((prev) => clearTyping(prev, peerId));
 
-      if (message.sender === own) return;
+      if (message.sender === own || isRepeated) return;
       if (message.sender === open && document.hasFocus()) return;
       setUnread((prev) => bumpUnread(prev, message.sender));
+    };
+
+    const handleMessageEdited = (data: {
+      messageId?: string;
+      message?: IMessage["message"];
+    }) => {
+      if (!data?.messageId || !data.message) return;
+      const { messageId, message } = data;
+      updatePreviews((current) =>
+        editPreviewMessage(current, messageId, message),
+      );
     };
 
     const handleMessageRemoved = (data: { messageId?: string }) => {
       const messageId =
         typeof data?.messageId === "string" ? data.messageId : "";
-      if (!previewOfMessage(previewsRef.current, messageId)) return;
+      const wasLast = previewOfMessage(previewsRef.current, messageId);
+      if (!wasLast && totalUnread(unreadRef.current) === 0) return;
 
       updatePreviews((current) => dropPreviewMessage(current, messageId));
-      socket.emit("getChatsSummary");
+      window.clearTimeout(summaryTimer);
+      summaryTimer = window.setTimeout(() => {
+        if (socket.connected) socket.emit("getChatsSummary");
+      }, SUMMARY_REFRESH_MS);
     };
 
     const handleTyping = (data: { friendId?: string }) => {
@@ -312,11 +355,15 @@ export function useFriendsRealtime({
       operation?: string;
       code?: string;
     }) => {
-      if (error?.operation && !LIST_OPERATIONS.has(error.operation)) return;
+      const failed = error?.operation;
+      if (failed && !LIST_OPERATIONS.has(failed)) return;
 
-      setLookupState("idle");
-      setPendingRequestIds([]);
-      setRemovingFriendId(null);
+      if (!failed || failed === "friendRequest") setLookupState("idle");
+      if (!failed || failed === "friendRemove") setRemovingFriendId(null);
+      setPendingRequestIds((prev) =>
+        dropFailedIds(prev, pendingOperationsRef.current, failed),
+      );
+      if (error?.code === "request_not_found") socket.emit("getFriends");
 
       toast.warning(operationErrorMessage(t, error?.code));
     };
@@ -364,6 +411,7 @@ export function useFriendsRealtime({
     socket.on("friendUpdate", handleFriendUpdate);
     socket.on("sendMessage", handleChatMessage);
     socket.on("deleteMessage", handleMessageRemoved);
+    socket.on("messageEdited", handleMessageEdited);
     socket.on("typing", handleTyping);
     socket.on("stopTyping", handleStopTyping);
     socket.on("friendNotFound", handleFriendNotFound);
@@ -373,12 +421,14 @@ export function useFriendsRealtime({
     socket.on("connect", requestSummary);
 
     return () => {
+      window.clearTimeout(summaryTimer);
       socket.off("friends", handleFriends);
       socket.off("friendRequests", handleRequests);
       socket.off("chatsSummary", handleChatsSummary);
       socket.off("friendUpdate", handleFriendUpdate);
       socket.off("sendMessage", handleChatMessage);
       socket.off("deleteMessage", handleMessageRemoved);
+      socket.off("messageEdited", handleMessageEdited);
       socket.off("typing", handleTyping);
       socket.off("stopTyping", handleStopTyping);
       socket.off("friendNotFound", handleFriendNotFound);
@@ -437,7 +487,7 @@ export function useFriendsRealtime({
 
   const notifyTyping = useCallback(
     (friendId: string) => {
-      if (!socket || !friendId) return;
+      if (!socket?.connected || !friendId) return;
 
       const now = Date.now();
       const last = typingPingRef.current;
@@ -456,7 +506,7 @@ export function useFriendsRealtime({
       if (typingPingRef.current?.id !== friendId) return;
 
       typingPingRef.current = null;
-      socket.emit("stopTyping", { friendId });
+      if (socket.connected) socket.emit("stopTyping", { friendId });
     },
     [socket],
   );
@@ -471,6 +521,7 @@ export function useFriendsRealtime({
   const acceptRequest = useCallback(
     (requestId: string) => {
       if (!socket || isOffline()) return;
+      pendingOperationsRef.current.set(requestId, "acceptFriendRequest");
       setPendingRequestIds((prev) => [...prev, requestId]);
       countFeature("friends.accept");
       socket.emit("acceptFriendRequest", { requestId });
@@ -481,6 +532,7 @@ export function useFriendsRealtime({
   const rejectRequest = useCallback(
     (requestId: string) => {
       if (!socket || isOffline()) return;
+      pendingOperationsRef.current.set(requestId, "rejectFriendRequest");
       setPendingRequestIds((prev) => [...prev, requestId]);
       socket.emit("rejectFriendRequest", { requestId });
     },
@@ -527,10 +579,14 @@ export function useFriendsRealtime({
   const acceptGroupInvite = useCallback(
     (inviteId: string) => {
       if (!socket || isOffline()) return false;
-      socket.emit("acceptGroupInvite", { inviteId });
+      const invite = getDefaultStore()
+        .get(groupInvitesAtom)
+        .find((item) => item._id === inviteId);
+      if (!invite) return false;
+      answerGroupInvite(socket, invite, t);
       return true;
     },
-    [isOffline, socket],
+    [isOffline, socket, t],
   );
 
   const declineGroupInvite = useCallback(
@@ -573,7 +629,7 @@ export function useFriendsRealtime({
   return {
     friends,
     requests,
-    isInitialLoading,
+    isInitialLoading: isInitialLoading && !isListKnown,
     listError,
     summaryError,
     isSummaryPending,

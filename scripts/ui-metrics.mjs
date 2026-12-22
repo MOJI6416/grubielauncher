@@ -55,6 +55,8 @@ export const GLASS_LAYERS = [
   "src/renderer/src/components/ToastCard.tsx",
   "src/renderer/src/features/configs/ConfigTextEditor.tsx",
   "src/renderer/src/features/editMenu/EditContextMenu.tsx",
+  "src/renderer/src/features/friends/ChatMentionList.tsx",
+  "src/renderer/src/features/friends/ChatMessageList.tsx",
   "src/renderer/src/features/friends/ChatSurface.tsx",
   "src/renderer/src/features/launcherImport/LauncherImportOffer.tsx",
   "src/renderer/src/features/layout/LayoutEditBar.tsx",

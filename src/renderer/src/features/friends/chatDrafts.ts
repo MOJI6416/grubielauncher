@@ -129,7 +129,7 @@ export function writeChatDraft(
   saveDraft(key, next);
 }
 
-export function chatDraftFriendIds(accountKey: string | undefined): string[] {
+function chatDraftIds(accountKey: string | undefined): string[] {
   if (!accountKey) return [];
 
   const prefix = `${STORAGE_PREFIX}.${accountKey}:`;
@@ -147,10 +147,22 @@ export function chatDraftFriendIds(accountKey: string | undefined): string[] {
       if (key?.startsWith(prefix)) ids.add(key.slice(prefix.length));
     }
   } catch {
-    return [...ids].filter((id) => !id.startsWith(GROUP_DRAFT_PREFIX));
+    return [...ids];
   }
 
-  return [...ids].filter((id) => !id.startsWith(GROUP_DRAFT_PREFIX));
+  return [...ids];
+}
+
+export function chatDraftFriendIds(accountKey: string | undefined): string[] {
+  return chatDraftIds(accountKey).filter(
+    (id) => !id.startsWith(GROUP_DRAFT_PREFIX),
+  );
+}
+
+export function chatDraftGroupIds(accountKey: string | undefined): string[] {
+  return chatDraftIds(accountKey)
+    .filter((id) => id.startsWith(GROUP_DRAFT_PREFIX))
+    .map((id) => id.slice(GROUP_DRAFT_PREFIX.length));
 }
 
 export function forgetChatDrafts(): void {

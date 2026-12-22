@@ -19,12 +19,20 @@ export function voiceGetSavedDevice(kind: VoiceDeviceKind): string {
   }
 }
 
+const listeners = new Set<() => void>();
+
+export function subscribeSavedDevices(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
 export function voiceSaveDevice(kind: VoiceDeviceKind, deviceId: string) {
   try {
     localStorage.setItem(storageKey(kind), deviceId);
   } catch {
     return;
   }
+  for (const listener of listeners) listener();
 }
 
 export function applySavedAudioOutput(audio: HTMLAudioElement) {

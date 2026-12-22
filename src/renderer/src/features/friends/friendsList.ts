@@ -8,7 +8,14 @@ import {
 } from "./presence";
 
 export type FriendFilter = "all" | "online" | "unread";
-export type FriendSort = "activity" | "name";
+export type FriendSort = "activity" | "messages" | "name";
+export type FriendSection = "pinned" | "all" | PresenceKind;
+export type ChatDraftKind = "text" | "unsent";
+
+export interface FriendDraft {
+  kind: ChatDraftKind;
+  text: string;
+}
 
 export interface FriendEntry {
   friend: IFriend;
@@ -17,24 +24,47 @@ export interface FriendEntry {
   unread: number;
   isMuted: boolean;
   isTyping: boolean;
+  isPinned: boolean;
   preview?: ChatPreview;
+  prefersPreview?: boolean;
+  draft?: FriendDraft;
 }
 
-export type FriendRowDetail = "typing" | "preview" | "presence";
+export type FriendRowDetail =
+  | "typing"
+  | "unsent"
+  | "draft"
+  | "preview"
+  | "presence";
 
 export function friendRowDetail(entry: {
   isTyping: boolean;
+  unread?: number;
   preview?: ChatPreview;
+  prefersPreview?: boolean;
+  draft?: FriendDraft;
   presence: { kind: PresenceKind };
 }): FriendRowDetail {
   if (entry.isTyping) return "typing";
-  if (entry.preview && entry.presence.kind !== "playing") return "preview";
+  if (entry.draft?.kind === "unsent") return "unsent";
+  if (entry.draft && !entry.unread) return "draft";
+  if (
+    entry.preview &&
+    (entry.prefersPreview || entry.presence.kind !== "playing")
+  ) {
+    return "preview";
+  }
   return "presence";
 }
 
 export type FriendRow =
-  | { type: "section"; key: string; kind: PresenceKind; count: number }
-  | { type: "friend"; key: string; entry: FriendEntry };
+  | { type: "section"; key: string; kind: FriendSection; count: number }
+  | {
+      type: "friend";
+      key: string;
+      section: FriendSection;
+      entry: FriendEntry;
+    };
 
 export interface FriendListInput {
   friends: IFriend[];
@@ -46,6 +76,9 @@ export interface FriendListInput {
   sort: FriendSort;
   previews?: ChatPreviews;
   typing?: Set<string>;
+  pinned?: ReadonlySet<string>;
+  drafts?: ReadonlyMap<string, FriendDraft>;
+  activeId?: string;
 }
 
 export interface FriendListResult {
@@ -57,7 +90,47 @@ export interface FriendListResult {
   unreadTotal: number;
 }
 
-const SECTION_ORDER: PresenceKind[] = ["playing", "online", "offline"];
+const SECTION_ORDER: FriendSection[] = [
+  "pinned",
+  "all",
+  "playing",
+  "online",
+  "offline",
+];
+
+type EntryRow = Extract<FriendRow, { type: "friend" }>;
+
+function withSections(items: EntryRow[]): FriendRow[] {
+  const buckets = new Map<FriendSection, EntryRow[]>();
+  for (const item of items) {
+    const bucket = buckets.get(item.section);
+    if (bucket) bucket.push(item);
+    else buckets.set(item.section, [item]);
+  }
+
+  const rows: FriendRow[] = [];
+  for (const kind of SECTION_ORDER) {
+    const bucket = buckets.get(kind);
+    if (!bucket) continue;
+
+    if (kind !== "all" || buckets.size > 1) {
+      rows.push({
+        type: "section",
+        key: `section-${kind}`,
+        kind,
+        count: bucket.length,
+      });
+    }
+    rows.push(...bucket);
+  }
+
+  return rows;
+}
+
+function sectionOf(entry: FriendEntry, sort: FriendSort): FriendSection {
+  if (entry.isPinned) return "pinned";
+  return sort === "messages" ? "all" : entry.presence.kind;
+}
 
 export function normalizeQuery(query: string): string {
   return query.trim().toLowerCase();
@@ -76,6 +149,18 @@ function byActivity(a: FriendEntry, b: FriendEntry) {
   const diff = b.presence.lastActiveAt - a.presence.lastActiveAt;
   return diff !== 0 ? diff : byName(a, b);
 }
+
+function lastMessageAt(entry: FriendEntry): number {
+  return Date.parse(entry.preview?.time ?? "") || 0;
+}
+
+function byMessages(a: FriendEntry, b: FriendEntry) {
+  const diff = lastMessageAt(b) - lastMessageAt(a);
+  return diff !== 0 ? diff : byActivity(a, b);
+}
+
+const COMPARE: Record<FriendSort, (a: FriendEntry, b: FriendEntry) => number> =
+  { activity: byActivity, messages: byMessages, name: byName };
 
 export function buildFriendList(input: FriendListInput): FriendListResult {
   const query = normalizeQuery(input.query);
@@ -99,7 +184,9 @@ export function buildFriendList(input: FriendListInput): FriendListResult {
 
     if (!matchesQuery(friend, query)) continue;
     if (input.filter === "online" && presence.kind === "offline") continue;
-    if (input.filter === "unread" && unread === 0) continue;
+    if (input.filter === "unread" && unread === 0 && id !== input.activeId) {
+      continue;
+    }
 
     entries.push({
       friend,
@@ -108,43 +195,24 @@ export function buildFriendList(input: FriendListInput): FriendListResult {
       unread,
       isMuted: input.muted.has(id),
       isTyping: input.typing?.has(id) ?? false,
+      isPinned: input.pinned?.has(id) ?? false,
       preview: input.previews?.[id],
+      prefersPreview: input.sort === "messages",
+      draft: id === input.activeId ? undefined : input.drafts?.get(id),
     });
   }
 
-  const compare = input.sort === "name" ? byName : byActivity;
-  const buckets: Record<PresenceKind, FriendEntry[]> = {
-    playing: [],
-    online: [],
-    offline: [],
-  };
-
-  for (const entry of entries) buckets[entry.presence.kind].push(entry);
-  for (const kind of SECTION_ORDER) buckets[kind].sort(compare);
-
-  const rows: FriendRow[] = [];
-  const ordered: FriendEntry[] = [];
-
-  for (const kind of SECTION_ORDER) {
-    const bucket = buckets[kind];
-    if (bucket.length === 0) continue;
-
-    rows.push({
-      type: "section",
-      key: `section-${kind}`,
-      kind,
-      count: bucket.length,
-    });
-
-    for (const entry of bucket) {
-      rows.push({
-        type: "friend",
-        key: entry.friend.user._id,
-        entry,
-      });
-      ordered.push(entry);
-    }
-  }
+  const rows = withSections(
+    entries.sort(COMPARE[input.sort]).map((entry) => ({
+      type: "friend",
+      key: entry.friend.user._id,
+      section: sectionOf(entry, input.sort),
+      entry,
+    })),
+  );
+  const ordered = rows.flatMap((row) =>
+    row.type === "friend" ? [row.entry] : [],
+  );
 
   return {
     rows,
@@ -163,7 +231,7 @@ export function steadyRows(
   if (frozen.length === 0) return rows;
 
   const byKey = new Map(rows.map((row) => [row.key, row]));
-  const kept: Extract<FriendRow, { type: "friend" }>[] = [];
+  const kept: EntryRow[] = [];
 
   for (const row of frozen) {
     if (row.type !== "friend") continue;
@@ -176,30 +244,7 @@ export function steadyRows(
     if (row.type === "friend" && !known.has(row.key)) kept.push(row);
   }
 
-  const buckets: Record<PresenceKind, typeof kept> = {
-    playing: [],
-    online: [],
-    offline: [],
-  };
-
-  for (const row of kept) buckets[row.entry.presence.kind].push(row);
-
-  const visible: FriendRow[] = [];
-
-  for (const kind of SECTION_ORDER) {
-    const bucket = buckets[kind];
-    if (bucket.length === 0) continue;
-
-    visible.push({
-      type: "section",
-      key: `section-${kind}`,
-      kind,
-      count: bucket.length,
-    });
-    visible.push(...bucket);
-  }
-
-  return visible;
+  return withSections(kept);
 }
 
 export function nextFriendIndex(

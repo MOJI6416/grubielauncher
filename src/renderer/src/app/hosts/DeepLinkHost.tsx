@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { toast } from "@renderer/utilities/toast";
 import { LazyNewInstanceScreen } from "@renderer/screens/lazyScreens";
 import { incomingInvitesAtom } from "@renderer/features/friends/gameInvite";
-import { loadGroups } from "@renderer/features/friends/groups";
 import { openNewInstance } from "@renderer/features/instances/newInstance";
 import { openCatalogInstall } from "@renderer/features/catalogInstall/catalogInstallStore";
 import {
@@ -25,7 +24,7 @@ import {
   versionsLoadedAtom,
 } from "@renderer/stores/atoms";
 import { reportIpcFailure, showFailureToast } from "@renderer/utilities/failures";
-import { reportGroupJoinFailure } from "@renderer/utilities/groupJoin";
+import { joinGroupByCode } from "@renderer/utilities/groupJoin";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 import type { LauncherDeepLink } from "@/types/DeepLink";
 import { countFeature } from "@renderer/features/usage/usage";
@@ -135,15 +134,7 @@ export function DeepLinkHost() {
 
       if (intent.kind === "groupJoin") {
         countFeature("links.group");
-        const token = linkAccount?.accessToken ?? "";
-        const group = await api.backend.groupJoinByCode(token, intent.code);
-        if (!group || typeof group === "string") {
-          reportGroupJoinFailure(group ?? null, tRef.current);
-          return;
-        }
-
-        toast.success(tRef.current("groups.joined"), { subject: group.name });
-        void loadGroups();
+        await joinGroupByCode(intent.code, tRef.current);
         return;
       }
 

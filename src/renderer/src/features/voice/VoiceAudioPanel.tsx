@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
@@ -18,7 +17,6 @@ import { cn } from "@/lib/utils";
 import type { TSettings } from "@/types/Settings";
 import { settingsAtom } from "@renderer/stores/atoms";
 import { patchSettings } from "@renderer/utilities/persistSettings";
-import { toast } from "@renderer/utilities/toast";
 import { showFailureToast } from "@renderer/utilities/failures";
 import {
   DeviceSelect,
@@ -28,8 +26,7 @@ import {
 } from "./VoiceDeviceControls";
 import { Hint } from "@renderer/components/Hint";
 import { navigate } from "@renderer/navigation/navigate";
-
-const api = window.api;
+import { useBindCapture } from "./useBindCapture";
 
 function Row({
   icon,
@@ -68,7 +65,6 @@ function Row({
 export function VoiceAudioPanel() {
   const settings = useAtomValue(settingsAtom);
   const { t } = useTranslation();
-  const [isCapturing, setCapturing] = useState(false);
 
   const save = (patch: Partial<TSettings>) => {
     void patchSettings(patch).catch((error) => {
@@ -78,38 +74,9 @@ export function VoiceAudioPanel() {
     });
   };
 
-  const capture = async () => {
-    setCapturing(true);
-    try {
-      const result = await api.voice.capturePttBind();
-      if (result?.bind) {
-        save({ voicePttBind: result.bind });
-        return;
-      }
-      if (result?.reason === "permission") {
-        toast.error(t("voice.pttPermission"), {
-          description: t("voice.pttPermissionHint"),
-          action: {
-            label: t("voice.micOpenSettings"),
-            onClick: () => void api.os.openPrivacySettings("accessibility"),
-          },
-        });
-        return;
-      }
-      if (result?.reason === "unavailable") {
-        toast.error(t("voice.pttUnavailable"), {
-          description: t("settings.voicePttCaptureUnavailable"),
-          details: t("settings.voicePttCaptureUnavailableDetails"),
-        });
-        return;
-      }
-      if (result?.reason === "timeout") {
-        toast.warning(t("settings.voicePttCaptureTimeout"));
-      }
-    } finally {
-      setCapturing(false);
-    }
-  };
+  const { isCapturing, capture } = useBindCapture((bind) =>
+    save({ voicePttBind: bind }),
+  );
 
   return (
     <div className="min-w-0 space-y-3">

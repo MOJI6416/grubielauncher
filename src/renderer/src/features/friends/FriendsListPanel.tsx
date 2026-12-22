@@ -11,7 +11,7 @@ import {
 import { Panel } from "@renderer/components/layout/Panel";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { SortMenu } from "@renderer/components/SortMenu";
-import type { MsFriend } from "@/shared/msFriends";
+import type { MsFriend, MsFriendsError } from "@/shared/msFriends";
 import type { ShareGuestLink } from "@/types/Share";
 import { FriendRow, type FriendRowActions } from "./FriendRow";
 import { MsFriendRow } from "./MsFriendRow";
@@ -35,6 +35,8 @@ const SECTION_HEIGHT = 28;
 const ROW_HEIGHT = 52;
 
 const SECTION_LABEL = {
+  pinned: "friends.pinned",
+  all: "friends.filterAll",
   playing: "friends.playing",
   online: "friends.online",
   offline: "friends.offline",
@@ -55,6 +57,7 @@ interface FriendsListPanelProps extends FriendRowActions {
   onFilterChange: (value: FriendFilter) => void;
   onSortChange: (value: FriendSort) => void;
   msFriends: MsFriend[];
+  msError?: MsFriendsError;
   guestLinks: ShareGuestLink[];
   onCopyMsNickname: (name: string) => void;
   onRemoveMsFriend: (friend: MsFriend) => void;
@@ -64,7 +67,8 @@ interface FriendsListPanelProps extends FriendRowActions {
 type PanelRow =
   | FriendListResult["rows"][number]
   | { type: "msSection"; key: string; count: number }
-  | { type: "ms"; key: string; friend: MsFriend };
+  | { type: "ms"; key: string; friend: MsFriend }
+  | { type: "msError"; key: string; error: MsFriendsError };
 
 function useSteadyRows(rows: FriendListResult["rows"]) {
   const [isFrozen, setIsFrozen] = useState(false);
@@ -99,6 +103,7 @@ export function FriendsListPanel({
   onFilterChange,
   onSortChange,
   msFriends,
+  msError,
   guestLinks,
   onCopyMsNickname,
   onRemoveMsFriend,
@@ -113,7 +118,7 @@ export function FriendsListPanel({
   rowsRef.current = rows;
   const panelRows = useMemo<PanelRow[]>(
     () =>
-      msFriends.length === 0
+      msFriends.length === 0 && !msError
         ? rows
         : [
             ...rows,
@@ -123,8 +128,11 @@ export function FriendsListPanel({
               key: `ms:${friend.profileId}`,
               friend,
             })),
+            ...(msError
+              ? [{ type: "msError" as const, key: "ms-error", error: msError }]
+              : []),
           ],
-    [rows, msFriends],
+    [rows, msFriends, msError],
   );
 
   const virtualizer = useVirtualizer({
@@ -211,6 +219,7 @@ export function FriendsListPanel({
           value={sort}
           options={[
             { value: "activity", label: t("friends.sortActivity") },
+            { value: "messages", label: t("friends.sortMessages") },
             { value: "name", label: t("friends.sortName") },
           ]}
           onChange={onSortChange}
@@ -262,9 +271,15 @@ export function FriendsListPanel({
                       {row.type === "section"
                         ? t(SECTION_LABEL[row.kind])
                         : t("friends.microsoft.section")}
-                      <span className="text-faint tabular-nums">
-                        {row.count}
-                      </span>
+                      {row.count > 0 && (
+                        <span className="text-faint tabular-nums">
+                          {row.count}
+                        </span>
+                      )}
+                    </p>
+                  ) : row.type === "msError" ? (
+                    <p className="px-2 pb-2 text-xs text-faint">
+                      {t(`friends.microsoft.errors.${row.error}`)}
                     </p>
                   ) : row.type === "ms" ? (
                     <MsFriendRow

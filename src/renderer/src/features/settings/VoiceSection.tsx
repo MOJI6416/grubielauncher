@@ -1,7 +1,5 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, Loader2, Headphones } from "@/components/icons";
-import { toast } from "@renderer/utilities/toast";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -10,14 +8,14 @@ import {
   MicLevelTest,
   SpeakerTest,
 } from "@renderer/features/voice/VoiceDeviceControls";
+import { useBindCapture } from "@renderer/features/voice/useBindCapture";
+import { VoiceBindRow } from "@renderer/features/voice/VoiceBindRow";
 import type { TSettings } from "@/types/Settings";
 import { OverlayPlacementControls } from "@renderer/features/voice/OverlayPlacementControls";
 import { Hint } from "@renderer/components/Hint";
 import { OverlayToastsSetting } from "@renderer/features/overlay/OverlayToastsSetting";
 import { SettingRow, SettingsGroup } from "./SettingsPrimitives";
 import type { SettingsEntryId } from "./catalog";
-
-const api = window.api;
 
 export function VoiceSection({
   settings,
@@ -35,40 +33,9 @@ export function VoiceSection({
   reset: (id: SettingsEntryId) => void;
 }) {
   const { t } = useTranslation();
-  const [isCapturing, setCapturing] = useState(false);
-
-  const capture = async () => {
-    setCapturing(true);
-    try {
-      const result = await api.voice.capturePttBind();
-      if (result?.bind) {
-        commit({ voicePttBind: result.bind });
-        return;
-      }
-      if (result?.reason === "permission") {
-        toast.error(t("voice.pttPermission"), {
-          description: t("voice.pttPermissionHint"),
-          action: {
-            label: t("voice.micOpenSettings"),
-            onClick: () => void api.os.openPrivacySettings("accessibility"),
-          },
-        });
-        return;
-      }
-      if (result?.reason === "unavailable") {
-        toast.error(t("voice.pttUnavailable"), {
-          description: t("settings.voicePttCaptureUnavailable"),
-          details: t("settings.voicePttCaptureUnavailableDetails"),
-        });
-        return;
-      }
-      if (result?.reason === "timeout") {
-        toast.warning(t("settings.voicePttCaptureTimeout"));
-      }
-    } finally {
-      setCapturing(false);
-    }
-  };
+  const { isCapturing, capture } = useBindCapture((bind) =>
+    commit({ voicePttBind: bind }),
+  );
 
   return (
     <SettingsGroup icon={Headphones} title={t("settings.sections.voice")}>
@@ -150,6 +117,30 @@ export function VoiceSection({
               </Button>
             </div>
           )}
+        </SettingRow>
+      )}
+
+      {visible("voiceHotkeys") && (
+        <SettingRow
+          entry="voiceHotkeys"
+          title={t("settings.voiceHotkeys")}
+          hint={t("settings.voiceHotkeysDescription")}
+          query={query}
+          changed={isChanged("voiceHotkeys")}
+          onReset={() => reset("voiceHotkeys")}
+        >
+          <div className="space-y-1.5">
+            <VoiceBindRow
+              label={t("voice.mute")}
+              bind={settings.voiceMuteBind}
+              onChange={(bind) => commit({ voiceMuteBind: bind })}
+            />
+            <VoiceBindRow
+              label={t("voice.deafen")}
+              bind={settings.voiceDeafenBind}
+              onChange={(bind) => commit({ voiceDeafenBind: bind })}
+            />
+          </div>
         </SettingRow>
       )}
 

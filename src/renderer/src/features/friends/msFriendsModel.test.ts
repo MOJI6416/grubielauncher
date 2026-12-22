@@ -3,6 +3,7 @@ import type { IFriend } from "@/types/IFriend";
 import type { MsFriend, MsFriendsSnapshot } from "@/shared/msFriends";
 import {
   listMsFriends,
+  msLoadError,
   mergeSnapshot,
   msPresenceKind,
   msStatusKey,
@@ -61,6 +62,19 @@ describe("Microsoft friends next to ours", () => {
     expect(msPresenceKind(undefined)).toBe("offline");
     expect(msStatusKey("PLAYING_HOSTED_SERVER")).toBe("friends.microsoft.status.hosted");
     expect(msStatusKey(undefined)).toBe("friends.microsoft.status.unknown");
+  });
+
+  it("reports a failed load only until the first list arrives", () => {
+    const snapshot: MsFriendsSnapshot = {
+      friends: [],
+      incoming: [],
+      outgoing: [],
+      fetchedAt: "",
+    };
+    expect(msLoadError(null, "expired")).toBe("expired");
+    expect(msLoadError(snapshot, "unavailable")).toBeUndefined();
+    expect(msLoadError(null, "unknown_profile")).toBeUndefined();
+    expect(msLoadError(null, null)).toBeUndefined();
   });
 
   it("keeps the last known status when a refresh came without presence", () => {

@@ -2,8 +2,20 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Panel } from "@renderer/components/layout/Panel";
 import { groupInitials } from "@renderer/features/voice/groupList";
 import type { TFunction } from "i18next";
+import { useAtomValue } from "jotai";
 import { toast } from "@renderer/utilities/toast";
-import { Award, Check, Inbox, Loader2, UserPlus, X } from "@/components/icons";
+import {
+  Award,
+  Ban,
+  Check,
+  CircleAlert,
+  Inbox,
+  Loader2,
+  PlugZap,
+  RotateCw,
+  UserPlus,
+  X,
+} from "@/components/icons";
 import { PlayerHead } from "@renderer/features/accounts/AccountHead";
 import { Hint } from "@renderer/components/Hint";
 import { Button } from "@/components/ui/button";
@@ -22,15 +34,25 @@ import {
   levelFromPoints,
   resolveAchievementPoints,
 } from "@renderer/utilities/achievements";
+import { askToBlock, canBlockAtom } from "./blockedUsers";
 import { PlatformIcon } from "./PlatformIcon";
 import type { MsFriend } from "@/shared/msFriends";
 import { MsRequestRow } from "./MsRequests";
 import { keepPendingIds } from "./pendingIds";
+import { RequestsSkeleton } from "./FriendsSkeleton";
+import { operationErrorMessage } from "@renderer/features/voice/useVoicePing";
 import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const ANSWER_TIMEOUT_MS = 15000;
 
+const EMPTY = "surface-lit min-h-0 flex-1 rounded-xl bg-surface-2";
+
 interface RequestsPanelProps {
+  isLoading: boolean;
+  isSignedOut: boolean;
+  listError: string | null;
+  onReload: () => void;
+  onSignIn: () => void;
   groupInvites: IGroupInvite[];
   incoming: IFriendRequest[];
   pendingRequestIds: string[];
@@ -186,6 +208,7 @@ export function RequestRow({
   isRejecting,
   onAccept,
   onReject,
+  onBlock,
   onViewProfile,
   t,
 }: {
@@ -194,6 +217,7 @@ export function RequestRow({
   isRejecting: boolean;
   onAccept: () => void;
   onReject: () => void;
+  onBlock?: () => void;
   onViewProfile: () => void;
   t: TFunction;
 }) {
@@ -243,6 +267,20 @@ export function RequestRow({
       </button>
 
       <div className="flex shrink-0 items-center gap-1">
+        {onBlock && (
+          <Hint content={t("friends.block.action")}>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              className="text-faint hover:text-destructive"
+              disabled={isPending}
+              aria-label={t("friends.block.action")}
+              onClick={onBlock}
+            >
+              <Ban />
+            </Button>
+          </Hint>
+        )}
         <Hint content={t("friends.acceptRequest")}>
           <Button
             size="icon-sm"
@@ -300,6 +338,11 @@ export function useRejectedRequests(pendingRequestIds: string[]) {
 }
 
 export function RequestsPanel({
+  isLoading,
+  isSignedOut,
+  listError,
+  onReload,
+  onSignIn,
   groupInvites,
   incoming,
   pendingRequestIds,
@@ -317,6 +360,7 @@ export function RequestsPanel({
     [pendingRequestIds],
   );
   const rejected = useRejectedRequests(pendingRequestIds);
+  const canBlock = useAtomValue(canBlockAtom);
   const answers = useInviteAnswers(
     groupInvites,
     onAcceptGroupInvite,
@@ -339,9 +383,48 @@ export function RequestsPanel({
     [incoming],
   );
 
+  if (total === 0 && isSignedOut) {
+    return (
+      <Empty className={EMPTY}>
+        <EmptyHeader>
+          <GrubieMedia icon={PlugZap} mood="offline" />
+          <EmptyTitle>{t("friends.sessionLost")}</EmptyTitle>
+          <EmptyDescription>{t("friends.sessionLostHint")}</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button variant="outline" onClick={onSignIn}>
+            {t("accounts.signIn")}
+          </Button>
+        </EmptyContent>
+      </Empty>
+    );
+  }
+
+  if (total === 0 && isLoading) return <RequestsSkeleton />;
+
+  if (total === 0 && listError) {
+    return (
+      <Empty className={EMPTY}>
+        <EmptyHeader>
+          <GrubieMedia icon={CircleAlert} mood="broken" />
+          <EmptyTitle>{t("friends.requestsLoadError")}</EmptyTitle>
+          <EmptyDescription>
+            {operationErrorMessage(t, listError)}
+          </EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button variant="outline" onClick={onReload}>
+            <RotateCw />
+            {t("common.retry")}
+          </Button>
+        </EmptyContent>
+      </Empty>
+    );
+  }
+
   if (total === 0) {
     return (
-      <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
+      <Empty className={EMPTY}>
         <EmptyHeader>
           <GrubieMedia icon={Inbox} mood="mail" />
           <EmptyTitle>{t("friends.noRequests")}</EmptyTitle>
@@ -373,6 +456,15 @@ export function RequestsPanel({
                     rejected.mark(request.requestId);
                     onReject(request.requestId);
                   }}
+                  onBlock={
+                    canBlock
+                      ? () =>
+                          askToBlock({
+                            id: request.user._id,
+                            nickname: request.user.nickname,
+                          })
+                      : undefined
+                  }
                   onViewProfile={() => onViewProfile(request.user._id)}
                   t={t}
                 />

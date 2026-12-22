@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildChatRows,
   getDayLabel,
   isSameDay,
   shouldGroupMessage,
@@ -119,5 +120,48 @@ describe("shouldGroupMessage", () => {
 
   it("has nothing to group with at the top of the list", () => {
     expect(shouldGroupMessage(base)).toBe(false);
+  });
+});
+
+describe("buildChatRows with hidden messages", () => {
+  const row = (key: string, minute: number, isHidden = false) => ({
+    key,
+    sender: isHidden ? "blocked" : "mate",
+    time: at(`2026-12-22T10:0${minute}:00`),
+    isHidden,
+  });
+
+  it("folds neighbours into one line and does not group across it", () => {
+    const rows = buildChatRows([
+      row("m1", 0),
+      row("m2", 1, true),
+      row("m3", 2, true),
+      row("m4", 3),
+    ]);
+
+    expect(rows.map((item) => item.kind)).toEqual([
+      "day",
+      "message",
+      "hidden",
+      "message",
+    ]);
+    expect(rows[2]).toMatchObject({
+      kind: "hidden",
+      entries: [{ key: "m2" }, { key: "m3" }],
+    });
+    expect(rows[3]).toMatchObject({ grouped: false });
+  });
+
+  it("starts a new line at the unread mark", () => {
+    const rows = buildChatRows([row("m1", 0, true), row("m2", 1, true)], {
+      unreadKey: "m2",
+    });
+
+    expect(rows.map((item) => item.kind)).toEqual([
+      "day",
+      "hidden",
+      "unread",
+      "hidden",
+    ]);
   });
 });

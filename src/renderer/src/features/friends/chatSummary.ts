@@ -207,6 +207,20 @@ export function dropPreviewMessage(
   return next;
 }
 
+export function editPreviewMessage<T extends ChatPreview>(
+  previews: Record<string, T>,
+  messageId: string,
+  message: IMessage["message"],
+): Record<string, T> {
+  const entry = Object.entries(previews).find(
+    ([, preview]) => messageId && preview.id === messageId,
+  );
+  if (!entry || message?._type !== "text") return previews;
+
+  const [chatId, preview] = entry;
+  return { ...previews, [chatId]: { ...preview, value: message.value } };
+}
+
 export function dropPreviews(
   previews: ChatPreviews,
   knownIds: Iterable<string>,

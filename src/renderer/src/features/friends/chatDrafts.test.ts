@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   chatDraftFriendIds,
+  chatDraftGroupIds,
   forgetChatDrafts,
   groupDraftKey,
   readChatDraft,
@@ -270,6 +271,8 @@ describe("chatDrafts", () => {
     });
 
     expect(chatDraftFriendIds("account-1")).toEqual(["friend-1"]);
+    expect(chatDraftGroupIds("account-1")).toEqual(["group-1"]);
+    expect(chatDraftGroupIds("account-2")).toEqual([]);
     expect(readChatDraft("account-1", groupDraftKey("group-1")).text).toBe(
       "napishu pozzhe",
     );
@@ -278,6 +281,7 @@ describe("chatDrafts", () => {
     const restarted = await import("./chatDrafts");
 
     expect(restarted.chatDraftFriendIds("account-1")).toEqual(["friend-1"]);
+    expect(restarted.chatDraftGroupIds("account-1")).toEqual(["group-1"]);
     expect(
       restarted.readChatDraft("account-1", restarted.groupDraftKey("group-1"))
         .unsent,

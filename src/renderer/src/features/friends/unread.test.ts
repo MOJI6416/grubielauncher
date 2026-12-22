@@ -3,9 +3,24 @@ import {
   bumpUnread,
   clearUnread,
   dropUnknownFriends,
+  isRepeatedSeq,
   keepLocalUnread,
   totalUnread,
 } from "./unread";
+
+describe("isRepeatedSeq", () => {
+  it("spots a message the server sent once more", () => {
+    expect(isRepeatedSeq(5, 5)).toBe(true);
+    expect(isRepeatedSeq(5, 4)).toBe(true);
+    expect(isRepeatedSeq(5, 6)).toBe(false);
+  });
+
+  it("counts a message it cannot place", () => {
+    expect(isRepeatedSeq(undefined, 5)).toBe(false);
+    expect(isRepeatedSeq(null, 5)).toBe(false);
+    expect(isRepeatedSeq(5, undefined)).toBe(false);
+  });
+});
 
 describe("bumpUnread", () => {
   it("starts a counter", () => {

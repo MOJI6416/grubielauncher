@@ -6,11 +6,16 @@ import type {
   Participant,
   RemoteAudioTrack,
   RemoteTrack,
+  RemoteTrackPublication,
   Room,
 } from "livekit-client";
 import i18n from "@renderer/i18n";
 import { playSound } from "./sound";
-import { voiceGetSavedDevice, voiceSaveDevice } from "./voiceDevices";
+import {
+  type VoiceDeviceKind,
+  voiceGetSavedDevice,
+  voiceSaveDevice,
+} from "./voiceDevices";
 import { countFeature } from "@renderer/features/usage/usage";
 
 export { voiceGetSavedDevice };
@@ -23,7 +28,26 @@ import {
   splitParticipantVolume,
   volumePercent,
 } from "@renderer/features/voice/participants";
-import { micIssueFromError } from "@renderer/features/voice/errors";
+import {
+  micIssueFromError,
+  voiceDropKind,
+  type VoiceDropKind,
+} from "@renderer/features/voice/errors";
+import {
+  cleanDeviceLabel,
+  deviceChangeAction,
+  isSystemDevice,
+  outputSinkId,
+} from "@renderer/features/voice/devices";
+import {
+  intentFlags,
+  OPEN_VOICE_INTENT,
+  shouldRetryMic,
+  shouldTransmit,
+  type VoiceIntent,
+  withDeafened,
+  withMicMuted,
+} from "@renderer/features/voice/micIntent";
 import {
   audioQualityWindow,
   captureSettingsSummary,
@@ -49,6 +73,7 @@ import {
   INITIAL_VOICE_SESSION,
   IVoiceSessionState,
   IVoiceTokenResponse,
+  VoiceMicIssue,
   VoiceQuality,
 } from "@/types/Voice";
 import { ignoreFailure } from "./ignoreFailure";
@@ -59,6 +84,7 @@ const LEVEL_SAMPLE_MS = 60;
 const LEVEL_PROBE_FFT = 1024;
 const PTT_RELEASE_DELAY_MS = 180;
 const DEVICE_CHANGE_DEBOUNCE_MS = 500;
+const MIC_LOSS_CHECK_MS = 400;
 const QUALITY_SAMPLE_MS = 10_000;
 const DEGRADED_LOG_COOLDOWN_MS = 60_000;
 
@@ -77,9 +103,18 @@ async function loadLivekit(): Promise<LivekitModule> {
 
 const MAX_STORED_VOLUMES = 200;
 
+interface PendingJoin {
+  room: Room | null;
+  playback: AudioContext | null;
+  processing: CaptureProcessing | null;
+  liveSession: IVoiceSessionState | null;
+}
+
 let room: Room | null = null;
+let pendingJoin: PendingJoin | null = null;
 let playbackContext: AudioContext | null = null;
-let micMutedBeforeDeafen = false;
+let intent: VoiceIntent = OPEN_VOICE_INTENT;
+let isMicReady = false;
 let pttEnabled = false;
 let pttPressed = false;
 let levelTimer: ReturnType<typeof setInterval> | null = null;
@@ -87,6 +122,7 @@ const audioElements = new Map<string, HTMLAudioElement[]>();
 const audioTracks = new Map<string, RemoteAudioTrack[]>();
 const volumes = new Map<string, number>(loadVolumes());
 const localMutes = new Set<string>(loadLocalMutes());
+let blockedIdentities: ReadonlySet<string> = new Set();
 const qualities = new Map<string, VoiceQuality>();
 const boostGains = new WeakMap<RemoteAudioTrack, GainNode>();
 const inboundCounters = new WeakMap<RemoteAudioTrack, InboundAudioCounters>();
@@ -97,8 +133,15 @@ let qualityWindows = 0;
 let degradedWindows = 0;
 
 function canTransmitByPtt(): boolean {
-  const session = getSession();
+  const session = liveSession();
   return isInCall() && pttEnabled && !session.isMicMuted && !session.isDeafened;
+}
+
+function wantsOpenMic(): boolean {
+  return shouldTransmit(liveSession(), {
+    enabled: pttEnabled,
+    pressed: pttPressed,
+  });
 }
 
 let pttReleaseTimer: ReturnType<typeof setTimeout> | null = null;
@@ -114,7 +157,7 @@ api.voice.onPttDown(() => {
   cancelPttRelease();
   pttPressed = true;
   if (!wasPressed && canTransmitByPtt()) playSound("voice-ptt-on");
-  if (isInCall()) setSession({ pttPressed: true });
+  if (isInCall()) setLiveSession({ pttPressed: true });
   void applyMicState();
 });
 
@@ -126,13 +169,20 @@ api.voice.onPttUp(() => {
   pttReleaseTimer = setTimeout(() => {
     pttReleaseTimer = null;
     pttPressed = false;
-    if (isInCall()) setSession({ pttPressed: false });
+    if (isInCall()) setLiveSession({ pttPressed: false });
     void applyMicState();
   }, PTT_RELEASE_DELAY_MS);
 });
 
+api.voice.onHotkey((action) => {
+  const session = getSession();
+  if (action === "mute") void voiceSetMicMuted(!session.isMicMuted);
+  else void voiceSetDeafened(!session.isDeafened);
+});
+
 store.sub(settingsAtom, () => {
   void syncPtt();
+  void syncHotkeys();
   void syncVoiceProcessing();
   void syncCaptureProcessing();
 });
@@ -225,7 +275,7 @@ async function handleProcessingFailure(reason: string) {
 
   const hadProcessor = voiceProcessor !== null;
   voiceProcessor = null;
-  setSession({ isNoiseSuppressionActive: false });
+  setLiveSession({ isNoiseSuppressionActive: false });
   if (hadProcessor) {
     await microphoneTrack()?.stopProcessor().catch(ignoreFailure);
   }
@@ -257,7 +307,7 @@ async function syncVoiceProcessing() {
       if (!voiceProcessor) return;
       voiceProcessor = null;
       await track.stopProcessor();
-      setSession({ isNoiseSuppressionActive: false });
+      setLiveSession({ isNoiseSuppressionActive: false });
       return;
     }
 
@@ -266,7 +316,7 @@ async function syncVoiceProcessing() {
         voiceProcessor.configure(config);
         uiJournal.info("voice", "processing changed", { ...config });
       }
-      setSession({ isNoiseSuppressionActive: config.denoise });
+      setLiveSession({ isNoiseSuppressionActive: config.denoise });
       return;
     }
 
@@ -276,7 +326,7 @@ async function syncVoiceProcessing() {
     });
     voiceProcessor = processor;
     await track.setProcessor(processor);
-    setSession({ isNoiseSuppressionActive: config.denoise });
+    setLiveSession({ isNoiseSuppressionActive: config.denoise });
     uiJournal.info("voice", "processing on", { ...config });
   } catch (error) {
     console.error("[Voice] Failed to apply microphone processing:", error);
@@ -317,7 +367,8 @@ async function syncPtt() {
     await api.voice.setPtt(null).catch(ignoreFailure);
   }
 
-  setSession({
+  if (!isInCall()) return;
+  setLiveSession({
     pttEnabled,
     pttPressed,
     pttBindLabel: pttEnabled ? (bind?.label ?? "") : "",
@@ -326,27 +377,93 @@ async function syncPtt() {
   await applyMicState();
 }
 
-async function applyMicState() {
-  if (!room) return;
+let appliedHotkeys = "";
+let hotkeyFailureReported = false;
 
-  const session = getSession();
-  const shouldEnable =
-    !session.isMicMuted && !session.isDeafened && (!pttEnabled || pttPressed);
+async function syncHotkeys() {
+  if (!isInCall()) return;
+
+  const settings = store.get(settingsAtom);
+  const hotkeys = {
+    mute: settings.voiceMuteBind,
+    deafen: settings.voiceDeafenBind,
+  };
+  const key = JSON.stringify(hotkeys);
+  if (key === appliedHotkeys) return;
+  appliedHotkeys = key;
+
+  const ready = await api.voice.setHotkeys(hotkeys).catch(ignoreFailure);
+  if (ready) {
+    hotkeyFailureReported = false;
+    return;
+  }
+
+  appliedHotkeys = "";
+  if (hotkeyFailureReported) return;
+  hotkeyFailureReported = true;
+  toast.error(i18n.t("voice.hotkeysUnavailable"), {
+    description: i18n.t("settings.voicePttCaptureUnavailable"),
+  });
+}
+
+function clearHotkeys() {
+  if (!appliedHotkeys) return;
+  appliedHotkeys = "";
+  void api.voice.setHotkeys({ mute: null, deafen: null }).catch(ignoreFailure);
+}
+
+async function applyMicState() {
+  const target = room;
+  if (!target) return;
+  if (!isMicReady) {
+    syncParticipants();
+    return;
+  }
+
+  const shouldEnable = wantsOpenMic();
 
   try {
-    await room.localParticipant.setMicrophoneEnabled(shouldEnable);
-    if (shouldEnable && getSession().micIssue !== "none") {
-      setSession({ micIssue: "none" });
+    await target.localParticipant.setMicrophoneEnabled(shouldEnable);
+    if (room !== target) return;
+    if (shouldEnable && liveSession().micIssue !== "none") {
+      applyIntentFlags("none");
     }
   } catch (error) {
     console.error("[Voice] Failed to apply microphone state:", error);
 
-    if (shouldEnable) {
-      setSession({ micIssue: micIssueFromError(error) });
-    }
+    if (room !== target) return;
+    if (shouldEnable) applyIntentFlags(micIssueFromError(error));
   }
 
   syncParticipants();
+}
+
+async function publishMicrophone(target: Room) {
+  const [track] = await target.localParticipant.createTracks({ audio: true });
+  if (!track) return;
+  if (room !== target) {
+    track.stop();
+    return;
+  }
+
+  try {
+    if (!wantsOpenMic()) await track.mute();
+    await target.localParticipant.publishTrack(track);
+  } catch (error) {
+    track.stop();
+    throw error;
+  }
+}
+
+function checkMicLoss(target: Room) {
+  setTimeout(() => {
+    if (room !== target || !wantsOpenMic() || !microphoneTrack()?.isMuted) {
+      return;
+    }
+    uiJournal.warn("voice", "microphone lost");
+    applyIntentFlags("missing");
+    syncParticipants();
+  }, MIC_LOSS_CHECK_MS);
 }
 
 function loadVolumes(): [string, number][] {
@@ -409,6 +526,23 @@ function setSession(update: Partial<IVoiceSessionState>) {
   store.set(voiceSessionAtom, { ...getSession(), ...update });
 }
 
+function liveSession(): IVoiceSessionState {
+  return pendingJoin?.liveSession ?? getSession();
+}
+
+function setLiveSession(update: Partial<IVoiceSessionState>) {
+  if (!pendingJoin) {
+    setSession(update);
+  } else if (pendingJoin.liveSession) {
+    pendingJoin.liveSession = { ...pendingJoin.liveSession, ...update };
+  }
+}
+
+function applyIntentFlags(micIssue: VoiceMicIssue) {
+  setLiveSession({ micIssue, ...intentFlags(intent, micIssue) });
+  if (pendingJoin) setSession(intentFlags(intent, "none"));
+}
+
 function getVolume(identity: string): number {
   return volumes.get(identity) ?? DEFAULT_PARTICIPANT_VOLUME;
 }
@@ -436,7 +570,10 @@ function applyTrackBoost(track: RemoteAudioTrack, boost: number) {
 }
 
 function applyTrackVolume(identity: string) {
-  const silenced = getSession().isDeafened || localMutes.has(identity);
+  const silenced =
+    intent.deafened ||
+    localMutes.has(identity) ||
+    blockedIdentities.has(identity);
   const { level, boost } = splitParticipantVolume(
     silenced ? 0 : getVolume(identity),
   );
@@ -449,7 +586,7 @@ function applyTrackVolume(identity: string) {
 function applyTrackSubscriptions() {
   if (!room || !livekit) return;
 
-  const subscribed = !getSession().isDeafened;
+  const subscribed = !intent.deafened;
   const audioKind = livekit.Track.Kind.Audio;
 
   for (const participant of room.remoteParticipants.values()) {
@@ -522,14 +659,14 @@ function syncParticipants() {
     !livekit ||
     room.state === livekit.ConnectionState.Disconnected
   ) {
-    setSession({ participants: [], isTransmitting: false });
+    setLiveSession({ participants: [], isTransmitting: false });
     return;
   }
 
   const local = room.localParticipant;
 
-  setSession({
-    isTransmitting: local.isMicrophoneEnabled && !getSession().isMicMuted,
+  setLiveSession({
+    isTransmitting: local.isMicrophoneEnabled && !liveSession().isMicMuted,
     quality: readQuality(local),
     participants: [
       {
@@ -549,7 +686,10 @@ function syncParticipants() {
         isSpeaking: speakingOf(participant.identity, participant.isSpeaking),
         isMuted: !participant.isMicrophoneEnabled,
         volume: getVolume(participant.identity),
-        isLocallyMuted: localMutes.has(participant.identity),
+        isLocallyMuted:
+          localMutes.has(participant.identity) ||
+          blockedIdentities.has(participant.identity),
+        isBlocked: blockedIdentities.has(participant.identity),
         quality: readQuality(participant),
       })),
     ],
@@ -677,7 +817,8 @@ function closePlaybackContext() {
 
 function releaseRoomResources() {
   flushParticipantVolumes();
-  micMutedBeforeDeafen = false;
+  isMicReady = false;
+  fallbackKinds.clear();
   cancelPttRelease();
   pttPressed = false;
   void voiceProcessor?.destroy();
@@ -693,84 +834,200 @@ function releaseRoomResources() {
   appliedProcessing = null;
 }
 
+function endVoiceRuntime() {
+  releaseRoomResources();
+  room = null;
+  watchDevices(false);
+  clearHotkeys();
+  void api.voice.setPtt(null).catch(ignoreFailure);
+  void api.voice.setSessionActive(false).catch(ignoreFailure);
+}
+
 function cleanup() {
-  const previousState = getSession().state;
+  const previousState = liveSession().state;
   if (previousState === "connected" || previousState === "reconnecting") {
     playSound("voice-leave");
   }
 
-  releaseRoomResources();
-  room = null;
-  watchDevices(false);
-  void api.voice.setPtt(null).catch(ignoreFailure);
-  void api.voice.setSessionActive(false).catch(ignoreFailure);
+  discardJoin(pendingJoin);
+  pendingJoin = null;
+  endVoiceRuntime();
+  intent = OPEN_VOICE_INTENT;
   store.set(voiceSessionAtom, INITIAL_VOICE_SESSION);
 }
 
-async function applySavedOutputDevice(targetRoom: Room) {
-  const outputId = voiceGetSavedDevice("audiooutput");
-  if (outputId) {
-    await targetRoom
-      .switchActiveDevice("audiooutput", outputId)
-      .catch(ignoreFailure);
-  }
+export interface VoiceRoomInfo {
+  roomId: string;
+  roomName: string;
+  isRoomOwner: boolean;
 }
 
-export async function voiceConnect(
-  grant: IVoiceTokenResponse,
-  info: { roomId: string; roomName: string; isRoomOwner: boolean },
-) {
-  if (!grant?.token || !grant?.url) {
-    throw new Error("no_token");
+export interface VoiceDrop extends VoiceRoomInfo {
+  kind: VoiceDropKind;
+  selfId: string;
+  intent: VoiceIntent;
+}
+
+const dropListeners = new Set<(drop: VoiceDrop) => void>();
+
+export function onVoiceDropped(
+  listener: (drop: VoiceDrop) => void,
+): () => void {
+  dropListeners.add(listener);
+  return () => dropListeners.delete(listener);
+}
+
+function handleRoomLost(lost: Room, reason: number | undefined) {
+  const kind = voiceDropKind(reason);
+  uiJournal.info("voice", "disconnected", { reason: reason ?? -1, kind });
+
+  if (pendingJoin) {
+    pendingJoin.liveSession = null;
+    endVoiceRuntime();
+    return;
   }
-  if (!info.roomId.startsWith("dm_")) countFeature("voice.group");
 
-  const lk = await loadLivekit();
-  const { RoomEvent, Track } = lk;
+  const { roomId, roomName, isRoomOwner } = getSession();
+  const drop: VoiceDrop = {
+    kind,
+    roomId,
+    roomName,
+    isRoomOwner,
+    selfId: lost.localParticipant.identity,
+    intent,
+  };
+  cleanup();
+  for (const listener of dropListeners) listener(drop);
+}
 
-  const previousRoom = room;
-  const previousSession = getSession();
-
-  const inputDeviceId = voiceGetSavedDevice("audioinput");
-  const nextPlayback = new AudioContext({ latencyHint: "interactive" });
-  const processing = captureProcessing();
-  const nextRoom = new lk.Room({
-    webAudioMix: { audioContext: nextPlayback },
-    audioCaptureDefaults: {
-      ...(inputDeviceId ? { deviceId: { ideal: inputDeviceId } } : {}),
-      ...processing,
-    },
-  });
+function beginJoin(info: VoiceRoomInfo & { intent?: VoiceIntent }) {
+  const join: PendingJoin = {
+    room: null,
+    playback: null,
+    processing: null,
+    liveSession: room ? liveSession() : null,
+  };
+  discardJoin(pendingJoin);
+  pendingJoin = join;
+  if (info.intent) intent = info.intent;
 
   store.set(voiceSessionAtom, {
     ...INITIAL_VOICE_SESSION,
+    ...intentFlags(intent, "none"),
     state: "connecting",
     roomId: info.roomId,
     roomName: info.roomName,
     isRoomOwner: info.isRoomOwner,
   });
+  return join;
+}
+
+function discardJoin(join: PendingJoin | null) {
+  if (!join) return;
+  void join.room?.disconnect().catch(ignoreFailure);
+  if (join.playback && join.playback.state !== "closed") {
+    void join.playback.close().catch(ignoreFailure);
+  }
+}
+
+function failJoin(join: PendingJoin) {
+  discardJoin(join);
+  pendingJoin = null;
+
+  if (room && join.liveSession) {
+    store.set(voiceSessionAtom, {
+      ...join.liveSession,
+      ...intentFlags(intent, join.liveSession.micIssue),
+    });
+    syncParticipants();
+    return;
+  }
+
+  intent = OPEN_VOICE_INTENT;
+  store.set(voiceSessionAtom, INITIAL_VOICE_SESSION);
+}
+
+function attachRemoteTrack(
+  track: RemoteTrack,
+  publication: RemoteTrackPublication,
+  participant: Participant,
+) {
+  if (!livekit || track.kind !== livekit.Track.Kind.Audio) return;
+  if (intent.deafened) {
+    publication.setSubscribed(false);
+    return;
+  }
+
+  const audioTrack = track as RemoteAudioTrack;
+  const existingTracks = audioTracks.get(participant.identity) || [];
+  if (existingTracks.includes(audioTrack)) return;
+
+  const element = track.attach();
+  document.body.appendChild(element);
+  const existing = audioElements.get(participant.identity) || [];
+  audioElements.set(participant.identity, [...existing, element]);
+  audioTracks.set(participant.identity, [...existingTracks, audioTrack]);
+  applyTrackVolume(participant.identity);
+  attachLevelProbe(participant.identity, audioTrack.mediaStreamTrack);
+}
+
+function attachPresentTracks(target: Room) {
+  for (const participant of target.remoteParticipants.values()) {
+    for (const publication of participant.trackPublications.values()) {
+      const { track } = publication;
+      if (track) attachRemoteTrack(track, publication, participant);
+    }
+  }
+}
+
+export async function voiceConnect(
+  grant: IVoiceTokenResponse,
+  info: VoiceRoomInfo & { intent?: VoiceIntent },
+): Promise<boolean> {
+  if (!grant?.token || !grant?.url) {
+    throw new Error("no_token");
+  }
+  if (!info.roomId.startsWith("dm_")) countFeature("voice.group");
+
+  const join = beginJoin(info);
+  let nextRoom: Room;
+  try {
+    const lk = await loadLivekit();
+    if (pendingJoin !== join) return false;
+
+    nextRoom = openRoom(lk, join);
+    await nextRoom.connect(grant.url, grant.token);
+  } catch (error) {
+    if (pendingJoin !== join) return false;
+    failJoin(join);
+    throw error;
+  }
+
+  if (pendingJoin !== join) return false;
+  return enterRoom(nextRoom, join, info.roomId);
+}
+
+function openRoom(lk: LivekitModule, join: PendingJoin): Room {
+  const { RoomEvent, Track } = lk;
+  const inputDeviceId = voiceGetSavedDevice("audioinput");
+  const nextPlayback = new AudioContext({ latencyHint: "interactive" });
+  join.playback = nextPlayback;
+  join.processing = captureProcessing();
+  const nextRoom = new lk.Room({
+    webAudioMix: { audioContext: nextPlayback },
+    audioCaptureDefaults: {
+      ...(inputDeviceId ? { deviceId: { ideal: inputDeviceId } } : {}),
+      ...join.processing,
+    },
+  });
+  join.room = nextRoom;
 
   nextRoom
     .on(
       RoomEvent.TrackSubscribed,
       (track: RemoteTrack, publication, participant) => {
         if (room !== nextRoom) return;
-        if (track.kind !== Track.Kind.Audio) return;
-        if (getSession().isDeafened) {
-          publication.setSubscribed(false);
-          return;
-        }
-
-        const element = track.attach();
-        document.body.appendChild(element);
-        const existing = audioElements.get(participant.identity) || [];
-        audioElements.set(participant.identity, [...existing, element]);
-
-        const audioTrack = track as RemoteAudioTrack;
-        const existingTracks = audioTracks.get(participant.identity) || [];
-        audioTracks.set(participant.identity, [...existingTracks, audioTrack]);
-        applyTrackVolume(participant.identity);
-        attachLevelProbe(participant.identity, audioTrack.mediaStreamTrack);
+        attachRemoteTrack(track, publication, participant);
       },
     )
     .on(
@@ -801,13 +1058,13 @@ export async function voiceConnect(
     .on(RoomEvent.ParticipantConnected, () => {
       if (room !== nextRoom) return;
       syncParticipants();
-      if (!getSession().isDeafened) playSound("voice-join");
+      if (!intent.deafened) playSound("voice-join");
     })
     .on(RoomEvent.ParticipantDisconnected, (participant) => {
       if (room !== nextRoom) return;
       qualities.delete(participant.identity);
       syncParticipants();
-      if (!getSession().isDeafened) playSound("voice-leave");
+      if (!intent.deafened) playSound("voice-leave");
     })
     .on(
       RoomEvent.ConnectionQualityChanged,
@@ -821,8 +1078,14 @@ export async function voiceConnect(
       if (room !== nextRoom) return;
       syncParticipants();
     })
-    .on(RoomEvent.TrackMuted, () => {
+    .on(RoomEvent.TrackMuted, (publication, participant) => {
       if (room !== nextRoom) return;
+      if (
+        participant === nextRoom.localParticipant &&
+        publication.source === Track.Source.Microphone
+      ) {
+        checkMicLoss(nextRoom);
+      }
       syncParticipants();
     })
     .on(RoomEvent.TrackUnmuted, () => {
@@ -832,76 +1095,73 @@ export async function voiceConnect(
     .on(RoomEvent.LocalTrackPublished, () => {
       if (room !== nextRoom) return;
       syncParticipants();
+      void syncVoiceProcessing();
     })
     .on(RoomEvent.MediaDevicesError, (error: Error) => {
       if (room !== nextRoom) return;
-      setSession({ micIssue: micIssueFromError(error) });
+      applyIntentFlags(micIssueFromError(error));
     })
     .on(RoomEvent.Reconnecting, () => {
       if (room !== nextRoom) return;
-      setSession({ state: "reconnecting" });
+      setLiveSession({ state: "reconnecting" });
     })
     .on(RoomEvent.Reconnected, () => {
       if (room !== nextRoom) return;
-      setSession({ state: "connected" });
+      setLiveSession({ state: "connected" });
       syncParticipants();
       void applyMicState();
       void syncVoiceProcessing();
     })
-    .on(RoomEvent.Disconnected, () => {
+    .on(RoomEvent.Disconnected, (reason) => {
       if (room !== nextRoom) return;
-      cleanup();
+      handleRoomLost(nextRoom, reason);
     });
 
-  try {
-    await nextRoom.connect(grant.url, grant.token);
-  } catch (error) {
-    await nextRoom.disconnect().catch(ignoreFailure);
-    void nextPlayback.close().catch(ignoreFailure);
+  return nextRoom;
+}
 
-    if (previousRoom) {
-      store.set(voiceSessionAtom, previousSession);
-      syncParticipants();
-    } else {
-      store.set(voiceSessionAtom, INITIAL_VOICE_SESSION);
-    }
-
-    throw error;
-  }
-
+async function enterRoom(
+  nextRoom: Room,
+  join: PendingJoin,
+  roomId: string,
+): Promise<boolean> {
+  const previousRoom = room;
+  pendingJoin = null;
   room = nextRoom;
   if (previousRoom) releaseRoomResources();
-  playbackContext = nextPlayback;
-  appliedProcessing = processing;
+  playbackContext = join.playback;
+  appliedProcessing = join.processing;
+  attachPresentTracks(nextRoom);
   if (previousRoom) await previousRoom.disconnect().catch(ignoreFailure);
+  if (room !== nextRoom) return false;
 
-  let micIssue: IVoiceSessionState["micIssue"] = "none";
+  const settings = store.get(settingsAtom);
+  pttEnabled = Boolean(settings.voicePtt && settings.voicePttBind);
+
+  let micIssue: VoiceMicIssue = "none";
   try {
-    await nextRoom.localParticipant.setMicrophoneEnabled(true);
+    await publishMicrophone(nextRoom);
   } catch (error) {
     micIssue = micIssueFromError(error);
     console.error("[Voice] Failed to enable microphone:", error);
   }
-  await applySavedOutputDevice(nextRoom);
+  if (room !== nextRoom) return false;
+  isMicReady = true;
+  applyIntentFlags(micIssue);
+  if (micIssue === "none") await applyMicState();
 
-  if (room !== nextRoom) return;
-  setSession({
-    state: "connected",
-    connectedAt: Date.now(),
-    micIssue,
-    isMicMuted: micIssue !== "none",
-  });
+  await applySavedDevices(nextRoom);
+  if (room !== nextRoom) return false;
+  setLiveSession({ state: "connected", connectedAt: Date.now() });
   playSound("voice-join");
   void api.voice.setSessionActive(true).catch(ignoreFailure);
   startLevelSampling();
   startQualityTracking(nextRoom);
   watchDevices(true);
 
-  const micTrack = nextRoom.localParticipant.getTrackPublication(
-    Track.Source.Microphone,
-  )?.track;
+  const micTrack = microphoneTrack();
   uiJournal.info("voice", "connected", {
-    room: voiceRoomKind(info.roomId),
+    room: voiceRoomKind(roomId),
     participants: nextRoom.remoteParticipants.size + 1,
     micIssue,
     capture: captureSettingsSummary(
@@ -909,11 +1169,13 @@ export async function voiceConnect(
         | Record<string, unknown>
         | undefined,
     ),
-    playbackSampleRate: nextPlayback.sampleRate,
+    playbackSampleRate: join.playback?.sampleRate,
   });
   await syncPtt();
+  await syncHotkeys();
   await syncVoiceProcessing();
   syncParticipants();
+  return room === nextRoom;
 }
 
 export async function voiceDisconnect() {
@@ -925,50 +1187,44 @@ export async function voiceDisconnect() {
 export async function voiceRetryMic() {
   if (!room) return;
 
-  setSession({ micIssue: "none", isMicMuted: false });
+  intent = { ...intent, micMuted: false };
+  applyIntentFlags("none");
   await applyMicState();
 
-  if (getSession().micIssue === "none") {
+  if (liveSession().micIssue === "none") {
     await syncVoiceProcessing();
   }
 }
 
 export async function voiceSetMicMuted(muted: boolean) {
-  if (!room) return;
+  if (!room && !pendingJoin) return;
   const { isMicMuted, isDeafened } = getSession();
-  if (isMicMuted !== muted && (muted || !isDeafened)) {
+  if (!muted && isDeafened) {
+    playSound("voice-undeafen");
+  } else if (isMicMuted !== muted) {
     playSound(muted ? "voice-mute" : "voice-unmute");
   }
-  if (getSession().isDeafened) {
-    micMutedBeforeDeafen = muted;
-
-    if (!muted) {
-      await voiceSetDeafened(false);
-      return;
-    }
-  }
-  setSession({ isMicMuted: muted });
-  await applyMicState();
+  await applyIntent(withMicMuted(intent, muted));
 }
 
 export async function voiceSetDeafened(deafened: boolean) {
-  if (!room) return;
+  if (!room && !pendingJoin) return;
   if (getSession().isDeafened !== deafened) {
     playSound(deafened ? "voice-deafen" : "voice-undeafen");
   }
+  await applyIntent(withDeafened(intent, deafened));
+}
 
-  if (deafened) {
-    micMutedBeforeDeafen = getSession().isMicMuted;
-    setSession({ isDeafened: true, isMicMuted: true });
-  } else {
-    setSession({ isDeafened: false, isMicMuted: micMutedBeforeDeafen });
+async function applyIntent(next: VoiceIntent) {
+  const wasDeafened = intent.deafened;
+  const opensMic = !next.micMuted && !next.deafened;
+  intent = next;
+  applyIntentFlags(opensMic ? "none" : liveSession().micIssue);
+
+  if (next.deafened !== wasDeafened) {
+    for (const identity of audioTracks.keys()) applyTrackVolume(identity);
+    applyTrackSubscriptions();
   }
-
-  for (const identity of audioTracks.keys()) {
-    applyTrackVolume(identity);
-  }
-
-  applyTrackSubscriptions();
 
   await applyMicState();
 }
@@ -1012,6 +1268,15 @@ export function voiceSetParticipantMuted(identity: string, muted: boolean) {
   syncParticipants();
 }
 
+export function voiceSetBlocked(identities: ReadonlySet<string>) {
+  const changed = [...audioTracks.keys()].filter(
+    (identity) => identities.has(identity) !== blockedIdentities.has(identity),
+  );
+  blockedIdentities = identities;
+  for (const identity of changed) applyTrackVolume(identity);
+  syncParticipants();
+}
+
 export type VoiceDeviceListing = {
   devices: MediaDeviceInfo[];
   error: unknown;
@@ -1029,51 +1294,177 @@ export async function voiceGetDevices(
   }
 }
 
+const fallbackKinds = new Set<VoiceDeviceKind>();
+
+async function applyDevice(
+  target: Room,
+  kind: VoiceDeviceKind,
+  deviceId: string,
+) {
+  if (kind === "audioinput") {
+    const isSystem = isSystemDevice(deviceId);
+    await target.switchActiveDevice(
+      kind,
+      isSystem ? "default" : deviceId,
+      !isSystem,
+    );
+    return;
+  }
+
+  const sinkId = outputSinkId(deviceId);
+  if (sinkId) {
+    await target.switchActiveDevice(kind, sinkId);
+    return;
+  }
+
+  target.options.audioOutput = { ...target.options.audioOutput, deviceId: "" };
+  const context = playbackContext as
+    | (AudioContext & { setSinkId?: (sinkId: string) => Promise<void> })
+    | null;
+  await context?.setSinkId?.("");
+  await Promise.all(
+    [...audioTracks.values()].flat().map((track) => track.setSinkId("")),
+  );
+}
+
+async function listDevices(kind: VoiceDeviceKind): Promise<MediaDeviceInfo[]> {
+  const devices = await livekit?.Room.getLocalDevices(kind, false).catch(
+    ignoreFailure,
+  );
+  return (devices ?? []).filter((device) => device.deviceId);
+}
+
+async function applySavedDevices(target: Room) {
+  for (const kind of ["audioinput", "audiooutput"] as const) {
+    const savedId = voiceGetSavedDevice(kind);
+    if (isSystemDevice(savedId)) continue;
+
+    const devices = await listDevices(kind);
+    if (room !== target) return;
+    if (
+      devices.length > 0 &&
+      !devices.some((device) => device.deviceId === savedId)
+    ) {
+      fallbackKinds.add(kind);
+      continue;
+    }
+    if (kind === "audiooutput") {
+      await applyDevice(target, kind, savedId).catch(ignoreFailure);
+    }
+  }
+}
+
 export async function voiceSwitchDevice(
   kind: "audioinput" | "audiooutput",
   deviceId: string,
 ): Promise<{ ok: boolean; error: unknown }> {
-  if (room) {
+  const target = room;
+  if (target) {
     try {
-      await room.switchActiveDevice(kind, deviceId);
+      await applyDevice(target, kind, deviceId);
     } catch (error) {
       console.error("[Voice] Failed to switch device:", error);
+      const previousId = fallbackKinds.has(kind)
+        ? ""
+        : voiceGetSavedDevice(kind);
+      await applyDevice(target, kind, previousId).catch(ignoreFailure);
       return { ok: false, error };
     }
   }
 
-  voiceSaveDevice(kind, deviceId);
+  fallbackKinds.delete(kind);
+  voiceSaveDevice(
+    kind,
+    kind === "audiooutput" ? outputSinkId(deviceId) : deviceId,
+  );
+  if (
+    kind === "audioinput" &&
+    shouldRetryMic(intent, liveSession().micIssue, 1)
+  ) {
+    void voiceRetryMic();
+  }
   return { ok: true, error: null };
 }
 
 async function handleDeviceChange() {
-  if (!room) return;
+  const target = room;
+  if (!target) return;
 
   for (const kind of ["audioinput", "audiooutput"] as const) {
     const savedId = voiceGetSavedDevice(kind);
-    if (!savedId) continue;
+    const devices = await listDevices(kind);
+    if (room !== target) return;
 
-    const { devices, error } = await voiceGetDevices(kind);
-    if (error || devices.length === 0) continue;
-    if (devices.some((device) => device.deviceId === savedId)) continue;
+    const action = deviceChangeAction({
+      savedId,
+      availableIds: devices.map((device) => device.deviceId),
+      isFallback: fallbackKinds.has(kind),
+    });
 
-    voiceSaveDevice(kind, "");
-    await room.switchActiveDevice(kind, "default").catch(ignoreFailure);
-    toast.warning(
-      i18n.t(
-        kind === "audioinput"
-          ? "voice.inputDeviceGone"
-          : "voice.outputDeviceGone",
-      ),
-      {
-        description: i18n.t(
-          kind === "audioinput"
-            ? "voice.inputDeviceGoneHint"
-            : "voice.outputDeviceGoneHint",
-        ),
-      },
-    );
+    if (action === "restore") {
+      await restoreDevice(target, kind, savedId, devices);
+    } else if (action === "fallback") {
+      fallbackKinds.add(kind);
+      await applyDevice(target, kind, "").catch(ignoreFailure);
+      if (devices.length > 0) warnDeviceGone(kind);
+    } else if (
+      kind === "audiooutput" &&
+      (isSystemDevice(savedId) || fallbackKinds.has(kind))
+    ) {
+      await applyDevice(target, kind, "").catch(ignoreFailure);
+    }
+    if (room !== target) return;
+
+    if (
+      kind === "audioinput" &&
+      shouldRetryMic(intent, liveSession().micIssue, devices.length)
+    ) {
+      await voiceRetryMic();
+    }
   }
+}
+
+async function restoreDevice(
+  target: Room,
+  kind: VoiceDeviceKind,
+  savedId: string,
+  devices: MediaDeviceInfo[],
+) {
+  try {
+    await applyDevice(target, kind, savedId);
+  } catch (error) {
+    console.error("[Voice] Failed to return to the saved device:", error);
+    await applyDevice(target, kind, "").catch(ignoreFailure);
+    return;
+  }
+
+  fallbackKinds.delete(kind);
+  const device = devices.find((entry) => entry.deviceId === savedId);
+  toast.success(
+    i18n.t(
+      kind === "audioinput"
+        ? "voice.inputDeviceBack"
+        : "voice.outputDeviceBack",
+    ),
+    { subject: cleanDeviceLabel(device?.label ?? "") },
+  );
+}
+
+function warnDeviceGone(kind: VoiceDeviceKind) {
+  toast.warning(
+    i18n.t(
+      kind === "audioinput"
+        ? "voice.inputDeviceGone"
+        : "voice.outputDeviceGone",
+    ),
+    {
+      description: i18n.t(
+        kind === "audioinput"
+          ? "voice.inputDeviceGoneHint"
+          : "voice.outputDeviceGoneHint",
+      ),
+    },
+  );
 }
 
 let deviceChangeTimer: ReturnType<typeof setTimeout> | null = null;

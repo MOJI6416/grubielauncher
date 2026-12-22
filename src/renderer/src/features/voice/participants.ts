@@ -37,6 +37,38 @@ export function splitOverflow<T>(
   return { visible: items.slice(0, max), hidden: items.length - max };
 }
 
+export type RosterMode = "full" | "name" | "face";
+
+const ROSTER_CHIP_WIDTH = 120;
+const ROSTER_CHIP_GAP = 6;
+export const ROSTER_NAME_ROWS = 2;
+const ROSTER_FACE_WIDTH = 32;
+const ROSTER_FACE_GAP = 4;
+const ROSTER_MORE_WIDTH = 44;
+
+export function rosterLayout(
+  count: number,
+  width: number,
+): { mode: RosterMode; limit: number } {
+  const columns = Math.max(
+    1,
+    Math.floor(
+      (width + ROSTER_CHIP_GAP) / (ROSTER_CHIP_WIDTH + ROSTER_CHIP_GAP),
+    ),
+  );
+  if (count <= columns) return { mode: "full", limit: count };
+  if (count <= columns * ROSTER_NAME_ROWS) return { mode: "name", limit: count };
+
+  const step = ROSTER_FACE_WIDTH + ROSTER_FACE_GAP;
+  if (count * step - ROSTER_FACE_GAP <= width) {
+    return { mode: "face", limit: count };
+  }
+  return {
+    mode: "face",
+    limit: Math.max(1, Math.floor((width - ROSTER_MORE_WIDTH) / step)),
+  };
+}
+
 export function clampParticipantVolume(volume: number): number {
   if (!Number.isFinite(volume)) return DEFAULT_PARTICIPANT_VOLUME;
   return Math.min(MAX_PARTICIPANT_VOLUME, Math.max(0, volume));

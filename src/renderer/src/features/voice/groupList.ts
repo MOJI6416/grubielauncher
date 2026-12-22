@@ -1,8 +1,14 @@
 import type { IGroup } from "@/types/Voice";
+import type {
+  GroupPreview,
+  GroupPreviews,
+} from "@renderer/features/friends/groupSummary";
 
 export interface GroupListEntry {
   group: IGroup;
   unread: number;
+  mentions: number;
+  preview: GroupPreview | null;
   isMuted: boolean;
   isActiveRoom: boolean;
   voiceCount: number;
@@ -12,6 +18,8 @@ export interface GroupListEntry {
 export interface GroupListInput {
   activeRoomId?: string;
   unreads?: Record<string, number>;
+  mentions?: Record<string, number>;
+  previews?: GroupPreviews;
   mutedIds?: string[];
 }
 
@@ -36,6 +44,8 @@ export function buildGroupList(
     return {
       group,
       unread: unreads[group._id] ?? 0,
+      mentions: input.mentions?.[group._id] ?? 0,
+      preview: input.previews?.[group._id] ?? null,
       isMuted: muted.has(group._id),
       isActiveRoom:
         Boolean(input.activeRoomId) && input.activeRoomId === group._id,
@@ -53,6 +63,8 @@ export function buildGroupList(
     if (aVoice && a.voiceCount !== b.voiceCount) {
       return b.voiceCount - a.voiceCount;
     }
+
+    if (a.mentions > 0 !== b.mentions > 0) return a.mentions > 0 ? -1 : 1;
 
     const aUnread = a.unread > 0 && !a.isMuted;
     const bUnread = b.unread > 0 && !b.isMuted;

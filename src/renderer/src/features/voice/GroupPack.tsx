@@ -1,7 +1,15 @@
 import { useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
-import { Check, Download, Loader2, Package, Pencil, X } from "@/components/icons";
+import {
+  Check,
+  Download,
+  Loader2,
+  Package,
+  Pencil,
+  RotateCcw,
+  X,
+} from "@/components/icons";
 import { Hint } from "@renderer/components/Hint";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,7 +24,7 @@ import { versionsAtom } from "@renderer/stores/atoms";
 import { loadGroups } from "@renderer/features/friends/groups";
 import { openNewInstance } from "@renderer/features/instances/newInstance";
 import { showFailureToast } from "@renderer/utilities/failures";
-import { usePackManifest } from "@renderer/utilities/packShortCode";
+import { useGroupPack } from "./useGroupPack";
 import { countFeature } from "@renderer/features/usage/usage";
 
 const api = window.api;
@@ -33,7 +41,8 @@ export function GroupPack({
   const [isSaving, setSaving] = useState(false);
 
   const packCode = group.packCode || undefined;
-  const manifest = usePackManifest(packCode);
+  const { pack, reload } = useGroupPack(packCode);
+  const manifest = pack.status === "ready" ? pack.manifest : undefined;
   const installed = packCode
     ? versions.find((version) => version.version.shareCode === packCode)
     : undefined;
@@ -44,10 +53,16 @@ export function GroupPack({
 
   if (!packCode && !group.isOwner) return null;
 
+  const placeholder = {
+    loading: "",
+    failed: t("groups.pack.loadFailed"),
+    gone: t("friends.chatModpackGone"),
+    ready: t("groups.pack.none"),
+  };
+  const knownName = manifest?.conf.name || installed?.version.name;
   const name =
-    manifest?.conf.name ||
-    installed?.version.name ||
-    (manifest === undefined && packCode ? "" : t("groups.pack.none"));
+    knownName ||
+    (packCode ? placeholder[pack.status] : t("groups.pack.none"));
   const details = manifest
     ? [manifest.conf.loader?.name, manifest.conf.version?.id]
         .filter(Boolean)
@@ -85,7 +100,7 @@ export function GroupPack({
           <Hint content={name} variant="text" truncatedOnly>
             <span
               className={
-                packCode
+                knownName
                   ? "min-w-0 truncate text-[13px]"
                   : "min-w-0 truncate text-[13px] text-muted-foreground"
               }
@@ -108,6 +123,19 @@ export function GroupPack({
           <Check className="size-3.5" />
           {t("groups.pack.installed")}
         </span>
+      )}
+      {packCode && !installed && pack.status === "failed" && (
+        <Hint content={t("common.retry")}>
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            className="size-7 shrink-0"
+            onClick={reload}
+            aria-label={t("common.retry")}
+          >
+            <RotateCcw className="size-3.5" />
+          </Button>
+        </Hint>
       )}
       {packCode && !installed && manifest && (
         <Button

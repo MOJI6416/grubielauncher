@@ -26,7 +26,9 @@ import {
 } from "@renderer/utilities/packShare";
 import { Hint } from "@renderer/components/Hint";
 import { VoiceCallBar } from "@renderer/features/voice/VoiceCallBar";
+import { ChatSearchButton } from "./ChatSearch";
 import { ChatSurface, type SenderView } from "./ChatSurface";
+import { useChatSearch } from "./useChatSearch";
 import { useDirectChat } from "./useDirectChat";
 import { presenceDotColor } from "./presence";
 import { FriendMenuItems, type FriendMenuActions } from "./FriendMenuItems";
@@ -89,8 +91,15 @@ export function ConversationPanel({
     account,
     ownUserId,
     isConnected,
+    hasUnread: unreadAtOpen > 0,
     onTyping,
     onStopTyping,
+  });
+
+  const search = useChatSearch({
+    friendId: friend.user._id,
+    socket,
+    isConnected,
   });
 
   const resolveSender = useCallback(
@@ -181,6 +190,8 @@ export function ConversationPanel({
               </Button>
             </Hint>
 
+            <ChatSearchButton search={search} />
+
             <DropdownMenu>
               <Hint content={t("friends.friendActions")}>
                 <DropdownMenuTrigger asChild>
@@ -235,6 +246,7 @@ export function ConversationPanel({
       ownUserId,
       presence.kind,
       presenceText,
+      search,
       t,
       voiceRoomId,
     ],
@@ -290,6 +302,8 @@ export function ConversationPanel({
       onRetryModpack={chat.retryModpack}
       onRetry={chat.retry}
       onDiscard={chat.discard}
+      editor={chat.editor}
+      search={search}
     />
   );
 }

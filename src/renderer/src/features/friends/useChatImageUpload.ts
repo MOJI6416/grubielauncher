@@ -5,6 +5,11 @@ import { uploadChatImage } from "@renderer/utilities/chatUpload";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { uploadFailure } from "./uploadFailure";
 import { isChatImageFile } from "./chatAttachments";
+import {
+  readImageFileSize,
+  rememberImageSize,
+  withImageSize,
+} from "./chatImageSize";
 
 export function useChatImageUpload({
   accessToken,
@@ -32,6 +37,7 @@ export function useChatImageUpload({
 
       try {
         const safeName = (file.name || "image.png").trim() || "image.png";
+        const sizing = readImageFileSize(file);
         const url = await uploadChatImage({
           accessToken,
           file,
@@ -40,8 +46,10 @@ export function useChatImageUpload({
           onProgress: setProgress,
           signal: controller.signal,
         });
+        const size = await sizing;
+        if (size) rememberImageSize(url, size);
         setProgress(null);
-        return onUploaded(url);
+        return onUploaded(withImageSize(url, size));
       } catch (error) {
         setProgress(null);
         if (controller.signal.aborted) return false;

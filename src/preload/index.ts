@@ -69,6 +69,7 @@ import {
   IGroup,
   IVoiceTokenResponse,
   OverlayDisplay,
+  VoiceHotkey,
   VoiceOverlayState,
 } from "@/types/Voice";
 import { INews, INewsPage, ISponsoredNewsAd } from "@/types/News";
@@ -1005,6 +1006,10 @@ export interface IElectronAPI {
       bind: { type: "key" | "mouse"; code: number } | null,
     ) => Promise<boolean>;
     onOverlayAccept: (callback: () => void) => () => void;
+    setHotkeys: (
+      binds: Record<VoiceHotkey, { type: "key" | "mouse"; code: number } | null>,
+    ) => Promise<boolean>;
+    onHotkey: (callback: (action: VoiceHotkey) => void) => () => void;
     setSessionActive: (active: boolean) => Promise<void>;
     onPttDown: (callback: () => void) => () => void;
     onPttUp: (callback: () => void) => () => void;
@@ -2448,6 +2453,15 @@ export const api: IElectronAPI = {
       const listener = () => callback();
       ipcRenderer.on("overlay:accept", listener);
       return () => ipcRenderer.off("overlay:accept", listener);
+    },
+    setHotkeys: (
+      binds: Record<VoiceHotkey, { type: "key" | "mouse"; code: number } | null>,
+    ) => invoke("voice:setHotkeys", binds),
+    onHotkey: (callback: (action: VoiceHotkey) => void) => {
+      const listener = (_: Electron.IpcRendererEvent, action: VoiceHotkey) =>
+        callback(action);
+      ipcRenderer.on("voice:hotkey", listener);
+      return () => ipcRenderer.off("voice:hotkey", listener);
     },
     setSessionActive: (active: boolean) =>
       invoke("voice:setSessionActive", active),

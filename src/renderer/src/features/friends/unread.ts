@@ -5,6 +5,15 @@ export function bumpUnread(counts: UnreadCounts, id: string): UnreadCounts {
   return { ...counts, [id]: (counts[id] || 0) + 1 };
 }
 
+export function isRepeatedSeq(
+  lastSeq: number | null | undefined,
+  seq: number | undefined,
+): boolean {
+  return (
+    typeof lastSeq === "number" && typeof seq === "number" && seq <= lastSeq
+  );
+}
+
 export function clearUnread(counts: UnreadCounts, id: string): UnreadCounts {
   if (!id || !counts[id]) return counts;
   const next = { ...counts };

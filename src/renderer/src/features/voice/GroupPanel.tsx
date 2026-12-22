@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { toast } from "@renderer/utilities/toast";
 import {
   ArrowLeft,
-  Ban,
   BellOff,
   Copy,
   Crown,
@@ -15,7 +15,6 @@ import {
   MessageSquare,
   RotateCcw,
   UserPlus,
-  UserX,
 } from "@/components/icons";
 import {
   AccountHead,
@@ -29,7 +28,6 @@ import { Button } from "@/components/ui/button";
 import {
   ContextMenu,
   ContextMenuContent,
-  ContextMenuItem,
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
 import {
@@ -50,7 +48,6 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
@@ -60,18 +57,31 @@ import type { IGroup, IGroupUser } from "@/types/Voice";
 import {
   accountAtom,
   authDataAtom,
+  friendRequestsAtom,
   friendSocketAtom,
   friendsAtom,
   openGroupChatIdAtom,
+  voiceCallAtom,
+  voiceSessionMetaAtom,
 } from "@renderer/stores/atoms";
-import { loadGroups } from "@renderer/features/friends/groups";
+import { expectGroupLoss, loadGroups } from "@renderer/features/friends/groups";
+import { openFriendChat } from "@renderer/features/friends/ServerFriends";
+import { isDmRoomWith } from "@renderer/features/friends/voiceRoom";
+import {
+  requestVoiceCall,
+  voiceDialingAtom,
+} from "@renderer/features/voice/dialing";
 import {
   groupInitials,
   sortGroupMembers,
 } from "@renderer/features/voice/groupList";
 import {
   groupPermissions,
+  invitableFriends,
   memberActions,
+  memberContacts,
+  type MemberAction,
+  type MemberContact,
 } from "@renderer/features/voice/permissions";
 import {
   groupConfirmCopy,
@@ -79,13 +89,26 @@ import {
 } from "@renderer/features/voice/groupConfirmations";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
-import { showFailureToast } from "@renderer/utilities/failures";
+import {
+  consumeRecentFailure,
+  showFailureToast,
+} from "@renderer/utilities/failures";
+import { isMemberLimitFailure } from "@renderer/utilities/groupJoin";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { buildGroupInviteUrl } from "@renderer/utilities/packShare";
 import { GroupPack } from "./GroupPack";
+import { GroupMemberMenuItems } from "./GroupMemberMenu";
 import { GroupMenuItems, type GroupMenuIntent } from "./GroupMenuItems";
 import { VoiceJoinButton } from "./VoiceRooms";
+import {
+  askToBlock,
+  blockedIdsAtom,
+  canBlockAtom,
+  unblockUser,
+} from "@renderer/features/friends/blockedUsers";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
+import { countFeature } from "@renderer/features/usage/usage";
+import { navigate } from "@renderer/navigation/navigate";
 
 const api = window.api;
 const INVITE_TIMEOUT_MS = 15000;
@@ -119,10 +142,12 @@ function MemberRow({
   isSelf,
   isOnline,
   isInVoice,
+  isBlocked,
+  contacts,
   actions,
-  onTransfer,
-  onKick,
-  onBan,
+  isCallDisabled,
+  onContact,
+  onAction,
   t,
 }: {
   member: IGroupUser;
@@ -131,12 +156,23 @@ function MemberRow({
   isSelf: boolean;
   isOnline: boolean;
   isInVoice: boolean;
-  actions: ReturnType<typeof memberActions>;
-  onTransfer: () => void;
-  onKick: () => void;
-  onBan: () => void;
-  t: (key: string) => string;
+  isBlocked: boolean;
+  contacts: MemberContact[];
+  actions: MemberAction[];
+  isCallDisabled: boolean;
+  onContact: (contact: MemberContact) => void;
+  onAction: (action: MemberAction) => void;
+  t: TFunction;
 }) {
+  const menu = { contacts, actions, isCallDisabled, onContact, onAction, t };
+  const note = isBlocked
+    ? t("friends.block.badge")
+    : isInVoice
+      ? t("voice.inVoiceNow")
+      : isSelf
+        ? t("voice.you")
+        : "";
+
   const row = (
     <div className="group flex h-11 min-w-0 items-center gap-2 rounded-lg px-2 transition-colors hover:bg-row-hover has-[[data-state=open]]:bg-row-hover">
       <AccountHead
@@ -159,70 +195,40 @@ function MemberRow({
           </Hint>
           {isOwner && <Crown className="size-3 shrink-0 text-warning" />}
         </span>
-        {(isSelf || isInVoice) && (
-          <Hint
-            content={isInVoice ? t("voice.inVoiceNow") : t("voice.you")}
-            variant="text"
-            truncatedOnly
-          >
+        {note && (
+          <Hint content={note} variant="text" truncatedOnly>
             <span className="block truncate text-xs text-muted-foreground">
-              {isInVoice ? t("voice.inVoiceNow") : t("voice.you")}
+              {note}
             </span>
           </Hint>
         )}
       </span>
 
-      {actions.length > 0 && (
-        <DropdownMenu>
-          <Hint content={t("groups.memberActions")}>
-            <DropdownMenuTrigger asChild>
-              <Button
-                size="icon-sm"
-                variant="ghost"
-                className="size-7 shrink-0 text-muted-foreground opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 data-[state=open]:opacity-100"
-                aria-label={t("groups.memberActions")}
-              >
-                <EllipsisVertical className="size-3.5" />
-              </Button>
-            </DropdownMenuTrigger>
-          </Hint>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onSelect={onTransfer}>
-              <Crown />
-              {t("groups.transferOwner")}
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={onKick}>
-              <UserX />
-              {t("groups.kick")}
-            </DropdownMenuItem>
-            <DropdownMenuItem variant="destructive" onSelect={onBan}>
-              <Ban />
-              {t("groups.ban")}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      )}
+      <DropdownMenu>
+        <Hint content={t("groups.memberActions")}>
+          <DropdownMenuTrigger asChild>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              className="size-7 shrink-0 text-muted-foreground opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 data-[state=open]:opacity-100"
+              aria-label={t("groups.memberActions")}
+            >
+              <EllipsisVertical className="size-3.5" />
+            </Button>
+          </DropdownMenuTrigger>
+        </Hint>
+        <DropdownMenuContent align="end">
+          <GroupMemberMenuItems menu="dropdown" {...menu} />
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   );
-
-  if (actions.length === 0) return row;
 
   return (
     <ContextMenu>
       <ContextMenuTrigger asChild>{row}</ContextMenuTrigger>
       <ContextMenuContent>
-        <ContextMenuItem onSelect={onTransfer}>
-          <Crown />
-          {t("groups.transferOwner")}
-        </ContextMenuItem>
-        <ContextMenuItem onSelect={onKick}>
-          <UserX />
-          {t("groups.kick")}
-        </ContextMenuItem>
-        <ContextMenuItem variant="destructive" onSelect={onBan}>
-          <Ban />
-          {t("groups.ban")}
-        </ContextMenuItem>
+        <GroupMemberMenuItems menu="context" {...menu} />
       </ContextMenuContent>
     </ContextMenu>
   );
@@ -258,6 +264,12 @@ export function GroupPanel({
   const account = useAtomValue(accountAtom);
   const authData = useAtomValue(authDataAtom);
   const friends = useAtomValue(friendsAtom);
+  const friendRequests = useAtomValue(friendRequestsAtom);
+  const voiceCall = useAtomValue(voiceCallAtom);
+  const dialing = useAtomValue(voiceDialingAtom);
+  const voiceSession = useAtomValue(voiceSessionMetaAtom);
+  const blockedIds = useAtomValue(blockedIdsAtom);
+  const canBlock = useAtomValue(canBlockAtom);
   const socket = useAtomValue(friendSocketAtom);
   const setChatGroupId = useSetAtom(openGroupChatIdAtom);
   const { t } = useTranslation();
@@ -391,14 +403,49 @@ export function GroupPanel({
     [group.members, group.owner._id, onlineIds, selfId, voiceIdentities],
   );
 
-  const invitableFriends = useMemo(
-    () =>
-      friends.filter(
-        (friend) =>
-          !group.members.some((member) => member._id === friend.user._id),
-      ),
-    [friends, group.members],
+  const invitees = useMemo(
+    () => invitableFriends(friends, group),
+    [friends, group],
   );
+
+  const friendIds = useMemo(
+    () => new Set(friends.map((friend) => friend.user._id)),
+    [friends],
+  );
+  const requestedIds = useMemo(
+    () => new Set(friendRequests.map((request) => request.user._id)),
+    [friendRequests],
+  );
+
+  const handleContact = (contact: MemberContact, member: IGroupUser) => {
+    const memberId = member._id;
+    if (contact === "block") {
+      askToBlock({ id: memberId, nickname: member.nickname });
+      return;
+    }
+    if (contact === "unblock") {
+      unblockUser({ id: memberId, nickname: member.nickname });
+      return;
+    }
+    if (contact === "profile") {
+      navigate({ name: "profile", userId: memberId });
+      return;
+    }
+    if (contact === "message") {
+      openFriendChat(memberId);
+      return;
+    }
+    if (!socket?.connected) {
+      toast.warning(t("friends.toastErrors.offline"));
+      return;
+    }
+    if (contact === "call") {
+      if (requestVoiceCall(memberId)) countFeature("voice.call");
+      return;
+    }
+    countFeature("friends.add");
+    socket.emit("friendRequest", { friendId: memberId });
+  };
 
   const memberKeys = useMemo(
     () => new Set(group.members.map((member) => member._id)),
@@ -464,6 +511,7 @@ export function GroupPanel({
   const runConfirmed = async (kind: GroupConfirmKind, memberId: string) => {
     if (kind === "delete" || kind === "leave") {
       const isDelete = kind === "delete";
+      const forgetLoss = expectGroupLoss(group._id);
       const ok = await runAction(
         isDelete
           ? api.backend.groupDelete(accessToken, group._id)
@@ -471,7 +519,10 @@ export function GroupPanel({
         isDelete ? "backend:groupDelete" : "backend:groupLeave",
       );
 
-      if (!ok) return;
+      if (!ok) {
+        forgetLoss();
+        return;
+      }
       if (isActiveRoom) onLeaveVoice();
       onBack();
       return;
@@ -487,10 +538,25 @@ export function GroupPanel({
     }
 
     if (kind === "transfer") {
-      await runAction(
-        api.backend.groupTransferOwner(accessToken, group._id, memberId),
-        "backend:groupTransferOwner",
+      const channels = ["backend:groupTransferOwner"];
+      const transferred = await api.backend.groupTransferOwner(
+        accessToken,
+        group._id,
+        memberId,
       );
+      if (transferred) {
+        void loadGroups();
+        return;
+      }
+
+      const conflict = consumeRecentFailure({ channels, status: 409 });
+      if (isMemberLimitFailure(conflict?.message)) {
+        toast.warning(t("groups.memberLimitReached"), {
+          description: t("groups.memberLimitReachedHint"),
+        });
+        return;
+      }
+      showFailureToast(t("groups.actionError"), undefined, { channels });
       return;
     }
 
@@ -753,10 +819,28 @@ export function GroupPanel({
                   isSelf={member._id === selfId}
                   isOnline={onlineIds.has(member._id) || member._id === selfId}
                   isInVoice={voiceIdentities.includes(member._id)}
+                  isBlocked={blockedIds.has(member._id)}
+                  contacts={memberContacts({
+                    isSelf: member._id === selfId,
+                    isFriend: friendIds.has(member._id),
+                    hasRequest: requestedIds.has(member._id),
+                    canBlock,
+                    isBlocked: blockedIds.has(member._id),
+                  })}
                   actions={memberActions(group, member._id, selfId)}
-                  onTransfer={() => setConfirm({ kind: "transfer", member })}
-                  onKick={() => setConfirm({ kind: "kick", member })}
-                  onBan={() => setConfirm({ kind: "ban", member })}
+                  isCallDisabled={
+                    !onlineIds.has(member._id) ||
+                    voiceCall.status !== "idle" ||
+                    dialing !== null ||
+                    isDmRoomWith(voiceSession.roomId, selfId, member._id)
+                  }
+                  onContact={(contact) => handleContact(contact, member)}
+                  onAction={(action) =>
+                    setConfirm({
+                      kind: action === "transferOwner" ? "transfer" : action,
+                      member,
+                    })
+                  }
                   t={t}
                 />
               </RemovalItem>
@@ -878,7 +962,7 @@ export function GroupPanel({
           </DialogHeader>
 
           <DialogBody className="pb-5">
-            {invitableFriends.length === 0 ? (
+            {invitees.length === 0 ? (
               <Empty className="flex-none gap-2 p-4">
                 <EmptyHeader>
                   <EmptyMedia variant="icon">
@@ -891,7 +975,7 @@ export function GroupPanel({
               </Empty>
             ) : (
               <div className="-mx-2 flex flex-col gap-0.5">
-                {invitableFriends.map((friend) => {
+                {invitees.map((friend) => {
                   const inviteState = inviteStates[friend.user._id];
 
                   return (

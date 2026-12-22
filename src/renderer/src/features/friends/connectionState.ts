@@ -2,14 +2,34 @@ import type { Socket } from "socket.io-client";
 
 export type ConnectionSource = Pick<Socket, "on" | "off" | "connected">;
 
-export type PeopleLinkState = "online" | "connecting" | "signedOut";
+export type PeopleLinkState =
+  | "online"
+  | "connecting"
+  | "elsewhere"
+  | "signedOut";
+
+const REFUSED_RETRY_MS = 15_000;
+const REFUSED_RETRY_MAX_MS = 5 * 60_000;
+
+export function refusedRetryDelay(attempt: number): number {
+  return Math.min(
+    REFUSED_RETRY_MAX_MS,
+    REFUSED_RETRY_MS * 2 ** Math.max(0, attempt),
+  );
+}
+
+export function isReplacedElsewhere(reason: string): boolean {
+  return reason === "io server disconnect";
+}
 
 export function peopleLinkState(input: {
   hasSocket: boolean;
   isConnected: boolean;
+  isReplaced?: boolean;
 }): PeopleLinkState {
   if (!input.hasSocket) return "signedOut";
-  return input.isConnected ? "online" : "connecting";
+  if (input.isConnected) return "online";
+  return input.isReplaced ? "elsewhere" : "connecting";
 }
 
 export function bindConnectionState(

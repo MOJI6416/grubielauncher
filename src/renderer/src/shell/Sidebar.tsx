@@ -39,6 +39,7 @@ import {
   formatBadge,
   peopleBadgeCount,
 } from "@renderer/features/friends/peopleHub";
+import { groupMentionsAtom } from "@renderer/features/friends/groupUnreads";
 import { Hint } from "@renderer/components/Hint";
 import { preload, schedulePreload } from "@renderer/utilities/lazyPreload";
 import { canUseBackendFeature } from "@renderer/utilities/connectivity";
@@ -260,6 +261,7 @@ export function Sidebar({
   const groupInvites = useAtomValue(groupInvitesAtom);
   const groupUnreads = useAtomValue(groupUnreadsAtom);
   const mutedGroups = useAtomValue(mutedGroupsAtom);
+  const groupMentions = useAtomValue(groupMentionsAtom);
   const [isShareOpen, setIsShareOpen] = useAtom(isShareModalOpenAtom);
   const isFriendsConnected = useAtomValue(isFriendsConnectedAtom);
   const route = useAtomValue(currentRouteAtom);
@@ -312,12 +314,20 @@ export function Sidebar({
         unread: friendUnread,
         groupUnreads,
         mutedGroups,
+        groupMentions,
         incomingRequests: friendRequests.filter(
           (request) => request.type === "recipient",
         ).length,
         groupInvites: groupInvites.length,
       }),
-    [friendRequests, friendUnread, groupInvites, groupUnreads, mutedGroups],
+    [
+      friendRequests,
+      friendUnread,
+      groupInvites,
+      groupMentions,
+      groupUnreads,
+      mutedGroups,
+    ],
   );
 
   const peopleNotes = [

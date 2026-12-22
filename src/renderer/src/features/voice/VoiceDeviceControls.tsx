@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { splitFirstSentence, toast } from "@renderer/utilities/toast";
 import { useAtomValue } from "jotai";
@@ -11,7 +18,10 @@ import {
   Volume2,
 } from "@/components/icons";
 import { settingsAtom } from "@renderer/stores/atoms";
-import { applySavedAudioOutput } from "@renderer/utilities/voiceDevices";
+import {
+  applySavedAudioOutput,
+  subscribeSavedDevices,
+} from "@renderer/utilities/voiceDevices";
 import { Hint } from "@renderer/components/Hint";
 import { Button } from "@/components/ui/button";
 import {
@@ -92,6 +102,12 @@ function useDeviceList(kind: VoiceDeviceKind, fallbackLabel: string) {
   };
 }
 
+function useSavedDevice(kind: VoiceDeviceKind): string {
+  return useSyncExternalStore(subscribeSavedDevices, () =>
+    voiceGetSavedDevice(kind),
+  );
+}
+
 export function DeviceSelect({
   kind,
   label,
@@ -103,9 +119,10 @@ export function DeviceSelect({
 }) {
   const { t } = useTranslation();
   const { options, issue, isLoading, reload } = useDeviceList(kind, label);
-  const [saved, setSaved] = useState(() => voiceGetSavedDevice(kind));
+  const saved = useSavedDevice(kind);
+  const [picked, setPicked] = useState<string | null>(null);
 
-  const selection = resolveDeviceSelection(saved, options);
+  const selection = resolveDeviceSelection(picked ?? saved, options);
   const isBroken = issue !== "none";
   const placeholder = isBroken
     ? t(micIssueTitleKey(issue))
@@ -114,12 +131,11 @@ export function DeviceSelect({
       : t("voice.deviceNotFound");
 
   const pick = (value: string) => {
-    const previous = saved;
-    setSaved(value);
+    setPicked(value);
 
     void voiceSwitchDevice(kind, value).then((result) => {
+      setPicked((current) => (current === value ? null : current));
       if (result.ok) return;
-      setSaved(previous);
       const failure = micIssueFromError(result.error);
       toast.error(t("voice.deviceSwitchFailed"), {
         description: splitFirstSentence(t(micIssueHintKey(failure))).head,
@@ -230,6 +246,8 @@ export function MicLevelTest() {
   const [hearSelf, setHearSelf] = useState(false);
   const stopRef = useRef<(() => void) | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const inputId = useSavedDevice("audioinput");
+  const testedInputRef = useRef(inputId);
   const isMountedRef = useRef(true);
 
   useEffect(() => {
@@ -250,7 +268,7 @@ export function MicLevelTest() {
   const start = useCallback(async () => {
     if (stopRef.current) return;
 
-    const inputId = voiceGetSavedDevice("audioinput");
+    testedInputRef.current = inputId;
     setStarting(true);
 
     try {
@@ -311,9 +329,15 @@ export function MicLevelTest() {
     } finally {
       if (isMountedRef.current) setStarting(false);
     }
-  }, [t, settings.voiceAutoGain, settings.voiceEchoCancellation]);
+  }, [t, inputId, settings.voiceAutoGain, settings.voiceEchoCancellation]);
 
   useEffect(() => stop, [stop]);
+
+  useEffect(() => {
+    if (!isActive || testedInputRef.current === inputId) return;
+    stop();
+    void start();
+  }, [inputId, isActive, start, stop]);
 
   const gateDb = settings.voiceGate
     ? clampGateDb(settings.voiceGateThreshold)

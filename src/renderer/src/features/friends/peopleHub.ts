@@ -101,20 +101,33 @@ export interface PeopleBadgeInput {
   unread: UnreadCounts;
   groupUnreads: Record<string, number>;
   mutedGroups: string[];
+  groupMentions?: UnreadCounts;
   incomingRequests: number;
   groupInvites: number;
 }
 
-export function peopleBadgeCount(input: PeopleBadgeInput): number {
-  const muted = new Set(input.mutedGroups);
-  let groups = 0;
-  for (const [id, count] of Object.entries(input.groupUnreads)) {
-    if (!muted.has(id) && count > 0) groups += count;
+export function groupUnreadTotal(
+  groupUnreads: Record<string, number>,
+  mutedGroups: string[],
+  groupMentions: UnreadCounts = {},
+): number {
+  const muted = new Set(mutedGroups);
+  let total = 0;
+  for (const [id, count] of Object.entries(groupUnreads)) {
+    const counted = muted.has(id) ? (groupMentions[id] ?? 0) : count;
+    if (counted > 0) total += counted;
   }
+  return total;
+}
 
+export function peopleBadgeCount(input: PeopleBadgeInput): number {
   return (
     totalUnread(input.unread) +
-    groups +
+    groupUnreadTotal(
+      input.groupUnreads,
+      input.mutedGroups,
+      input.groupMentions,
+    ) +
     Math.max(0, input.incomingRequests) +
     Math.max(0, input.groupInvites)
   );

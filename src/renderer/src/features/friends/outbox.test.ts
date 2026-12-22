@@ -2,19 +2,34 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getDefaultStore } from "jotai";
 import type { Socket } from "socket.io-client";
 import type { IMessage } from "@/types/IMessage";
-import { selectedFriendAtom } from "@renderer/stores/atoms";
-import { forgetChatDrafts, readChatDraft, writeChatDraft } from "./chatDrafts";
+import {
+  openGroupChatIdAtom,
+  selectedFriendAtom,
+} from "@renderer/stores/atoms";
+import {
+  forgetChatDrafts,
+  groupDraftKey,
+  readChatDraft,
+  writeChatDraft,
+} from "./chatDrafts";
 import { clearOutgoing, outgoingRecipient } from "./outgoingSends";
 import {
   bindChatOutbox,
   confirmChatDraft,
+  DIRECT_FIRST_MS,
   flushChatDrafts,
+  flushGroupDrafts,
   forgetChatOutbox,
+  GROUP_ANSWER_TIMEOUT_MS,
+  GROUP_LIMIT_RETRIES,
+  GROUP_SEND_WINDOW_MS,
+  GROUP_SENDS_PER_WINDOW,
   hasPendingReconcile,
   hasPendingResend,
   PROBE_ATTEMPTS,
   PROBE_TIMEOUT_MS,
   RESEND_WINDOW_MS,
+  sendDelay,
 } from "./outbox";
 import type { ChatEntry } from "./chatEntries";
 
@@ -555,5 +570,220 @@ describe("hasPendingResend", () => {
     expect(hasPendingResend(at)).toBe(true);
     expect(hasPendingResend(at + RESEND_WINDOW_MS - 1)).toBe(true);
     expect(hasPendingResend(at + RESEND_WINDOW_MS)).toBe(false);
+  });
+});
+
+describe("sendDelay", () => {
+  it("lets a send through while the window has room", () => {
+    expect(sendDelay([], 1000, 2, 100)).toBe(0);
+    expect(sendDelay([990], 1000, 2, 100)).toBe(0);
+    expect(sendDelay([800, 850], 1000, 2, 100)).toBe(0);
+  });
+
+  it("waits until the oldest counted send leaves the window", () => {
+    expect(sendDelay([950, 990], 1000, 2, 100)).toBe(50);
+    expect(sendDelay([940, 950, 990], 1000, 2, 100)).toBe(50);
+  });
+});
+
+describe("group messages left unsent", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    forgetChatDrafts();
+    forgetChatOutbox();
+    clearOutgoing();
+    getDefaultStore().set(selectedFriendAtom, undefined);
+    getDefaultStore().set(openGroupChatIdAtom, null);
+  });
+
+  afterEach(() => {
+    forgetChatOutbox();
+    getDefaultStore().set(openGroupChatIdAtom, null);
+    vi.useRealTimers();
+  });
+
+  function store(groupId: string, ...ids: string[]) {
+    writeChatDraft("own", groupDraftKey(groupId), {
+      text: "",
+      unsent: ids.map((id) => entry(id, `text ${id}`)),
+      seen: [],
+    });
+  }
+
+  function groupSends(emitted: Array<{ event: string; payload: unknown }>) {
+    return emitted
+      .filter((item) => item.event === "sendGroupMessage")
+      .map((item) => {
+        const payload = item.payload as {
+          groupId: string;
+          clientMessageId: string;
+        };
+        return `${payload.groupId}/${payload.clientMessageId}`;
+      });
+  }
+
+  function connect() {
+    const fake = fakeSocket();
+    const unbind = bindChatOutbox(fake.socket, "own");
+    return {
+      ...fake,
+      unbind,
+      echo: (groupId: string, localId: string) =>
+        fake.listeners.get("groupMessage")?.({
+          groupId,
+          message: {
+            id: `srv-${localId}`,
+            sender: "own",
+            clientMessageId: localId,
+            message: { _type: "text", value: `text ${localId}` },
+            time: new Date(0),
+          },
+        } as never),
+      refuse: (groupId: string, localId: string, code: string) =>
+        fake.listeners.get("friendOperationError")?.({
+          operation: "sendGroupMessage",
+          groupId,
+          clientMessageId: localId,
+          code,
+        } as never),
+    };
+  }
+
+  it("sends them one by one after a connect and clears them on the echo", () => {
+    store("g1", "a", "b");
+    const { listeners, emitted, echo } = connect();
+
+    listeners.get("connect")?.(undefined as never);
+    expect(groupSends(emitted)).toEqual([]);
+
+    vi.advanceTimersByTime(DIRECT_FIRST_MS);
+    expect(groupSends(emitted)).toEqual(["g1/a"]);
+
+    echo("g1", "a");
+    expect(groupSends(emitted)).toEqual(["g1/a", "g1/b"]);
+    expect(
+      readChatDraft("own", groupDraftKey("g1")).unsent.map(
+        (item) => item.localId,
+      ),
+    ).toEqual(["b"]);
+
+    echo("g1", "b");
+    expect(readChatDraft("own", groupDraftKey("g1")).unsent).toEqual([]);
+  });
+
+  it("leaves the open group to its own chat", () => {
+    store("g1", "a");
+    store("g2", "b");
+    getDefaultStore().set(openGroupChatIdAtom, "g1");
+
+    const { socket, emitted } = connect();
+    flushGroupDrafts(socket, "own");
+
+    expect(groupSends(emitted)).toEqual(["g2/b"]);
+  });
+
+  it("waits for the direct chats to be reconciled first", () => {
+    writeChatDraft("own", "friend-1", {
+      text: "",
+      unsent: [entry("local-1", "first")],
+      seen: [],
+    });
+    store("g1", "a");
+
+    const { socket, emitted, listeners } = connect();
+    flushChatDrafts(socket, "own");
+    flushGroupDrafts(socket, "own");
+    vi.advanceTimersByTime(DIRECT_FIRST_MS);
+    expect(groupSends(emitted)).toEqual([]);
+
+    listeners.get("getMessages")?.({
+      friendId: "friend-1",
+      messages: [],
+    } as never);
+    vi.advanceTimersByTime(DIRECT_FIRST_MS);
+
+    expect(sent(emitted)).toEqual(["first"]);
+    expect(groupSends(emitted)).toEqual(["g1/a"]);
+  });
+
+  it("keeps under the server limit and carries on once the window has passed", () => {
+    const ids = Array.from(
+      { length: GROUP_SENDS_PER_WINDOW + 1 },
+      (_, index) => `m${index}`,
+    );
+    store("g1", ...ids);
+
+    const { socket, emitted, echo } = connect();
+    flushGroupDrafts(socket, "own");
+    for (const id of ids.slice(0, GROUP_SENDS_PER_WINDOW)) echo("g1", id);
+    expect(groupSends(emitted)).toHaveLength(GROUP_SENDS_PER_WINDOW);
+
+    vi.advanceTimersByTime(GROUP_SEND_WINDOW_MS);
+    expect(groupSends(emitted)).toHaveLength(ids.length);
+  });
+
+  it("tries the same message again after a rate limit, but not forever", () => {
+    store("g1", "a");
+    const { socket, emitted, refuse } = connect();
+    flushGroupDrafts(socket, "own");
+
+    for (let round = 0; round < GROUP_LIMIT_RETRIES + 2; round += 1) {
+      refuse("g1", "a", "rate_limited");
+      vi.advanceTimersByTime(GROUP_SEND_WINDOW_MS);
+    }
+
+    expect(groupSends(emitted)).toHaveLength(GROUP_LIMIT_RETRIES + 1);
+    expect(readChatDraft("own", groupDraftKey("g1")).unsent).toHaveLength(1);
+  });
+
+  it("drops what can no longer be delivered to a group the player left", () => {
+    writeChatDraft("own", groupDraftKey("g1"), {
+      text: "typed",
+      unsent: [entry("a", "text a"), entry("b", "text b")],
+      seen: [],
+    });
+    store("g2", "c");
+
+    const { socket, emitted, refuse } = connect();
+    flushGroupDrafts(socket, "own");
+    refuse("g1", "a", "not_member");
+
+    expect(readChatDraft("own", groupDraftKey("g1"))).toMatchObject({
+      text: "typed",
+      unsent: [],
+    });
+    expect(groupSends(emitted)).toEqual(["g1/a", "g2/c"]);
+  });
+
+  it("skips a message the server calls invalid and keeps it in the chat", () => {
+    store("g1", "a", "b");
+    const { socket, emitted, refuse } = connect();
+    flushGroupDrafts(socket, "own");
+    refuse("g1", "a", "invalid_message");
+
+    expect(groupSends(emitted)).toEqual(["g1/a", "g1/b"]);
+    expect(readChatDraft("own", groupDraftKey("g1")).unsent).toHaveLength(2);
+  });
+
+  it("moves on to the next group when no answer comes", () => {
+    store("g1", "a", "b");
+    store("g2", "c");
+    const { socket, emitted } = connect();
+    flushGroupDrafts(socket, "own");
+
+    vi.advanceTimersByTime(GROUP_ANSWER_TIMEOUT_MS);
+
+    expect(groupSends(emitted)).toEqual(["g1/a", "g2/c"]);
+    expect(readChatDraft("own", groupDraftKey("g1")).unsent).toHaveLength(2);
+  });
+
+  it("stops when the link drops", () => {
+    store("g1", "a", "b");
+    const { emitted, listeners } = connect();
+    listeners.get("connect")?.(undefined as never);
+    listeners.get("disconnect")?.(undefined as never);
+
+    vi.advanceTimersByTime(GROUP_ANSWER_TIMEOUT_MS);
+    expect(groupSends(emitted)).toEqual([]);
   });
 });

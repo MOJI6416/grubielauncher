@@ -167,6 +167,19 @@ describe("peopleBadgeCount", () => {
     ).toBe(9);
   });
 
+  it("counts mentions of a muted group and nothing else from it", () => {
+    expect(
+      peopleBadgeCount({
+        unread: {},
+        groupUnreads: { loud: 3, quiet: 7, silent: 5 },
+        mutedGroups: ["quiet", "silent"],
+        groupMentions: { loud: 1, quiet: 2 },
+        incomingRequests: 0,
+        groupInvites: 0,
+      }),
+    ).toBe(5);
+  });
+
   it("caps the label at 99+", () => {
     expect(formatBadge(5)).toBe("5");
     expect(formatBadge(100)).toBe("99+");

@@ -133,3 +133,22 @@ export function micIssueHintKey(issue: VoiceMicIssue): string {
       return "";
   }
 }
+
+export type VoiceDropKind =
+  | "none"
+  | "network"
+  | "duplicate"
+  | "removed"
+  | "closed";
+
+const DROP_KINDS: Record<number, VoiceDropKind> = {
+  1: "none",
+  2: "duplicate",
+  4: "removed",
+  5: "closed",
+  10: "closed",
+};
+
+export function voiceDropKind(reason: number | undefined): VoiceDropKind {
+  return reason === undefined ? "network" : (DROP_KINDS[reason] ?? "network");
+}

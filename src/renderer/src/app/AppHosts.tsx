@@ -3,6 +3,7 @@ import { LauncherImportOffer } from "@renderer/features/launcherImport/LauncherI
 import { WebLoginPrompt } from "@renderer/components/Modals/WebLoginPrompt";
 import { AchievementsHost } from "./hosts/AchievementsHost";
 import { PackSessionsHost } from "./hosts/PackSessionsHost";
+import { BlockedUsersHost } from "./hosts/BlockedUsersHost";
 import { BootstrapHost } from "./hosts/BootstrapHost";
 import { ConnectivityHost } from "./hosts/ConnectivityHost";
 import { ConsoleHost } from "./hosts/ConsoleHost";
@@ -12,6 +13,7 @@ import { FileDropHost } from "./hosts/FileDropHost";
 import { UiSoundHost } from "./hosts/UiSoundHost";
 import { FriendsEventsHost } from "./hosts/FriendsEventsHost";
 import { FriendsSocketHost } from "./hosts/FriendsSocketHost";
+import { FriendWatchHost } from "./hosts/FriendWatchHost";
 import { GameInviteHost } from "./hosts/GameInviteHost";
 import { InstallHost } from "./hosts/InstallHost";
 import { LaunchHost } from "./hosts/LaunchHost";
@@ -71,6 +73,8 @@ export function AppHosts() {
       <PresenceHost />
       <FriendsSocketHost />
       <FriendsEventsHost />
+      <BlockedUsersHost />
+      <FriendWatchHost />
       <VoiceCallHost />
       <VoiceOverlayHost />
       <CompanionHost />

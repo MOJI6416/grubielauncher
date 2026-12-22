@@ -23,6 +23,7 @@ import {
 import { SettingRow, SettingsGroup } from "./SettingsPrimitives";
 import { DiscordActivityPreview } from "./DiscordActivityPreview";
 import type { SettingsEntryId } from "./catalog";
+import { BlockedPlayersGroup } from "./BlockedPlayersGroup";
 
 const api = window.api;
 
@@ -310,6 +311,8 @@ export function PrivacySection({
           )}
         </SettingsGroup>
       )}
+
+      {visible("blockedPlayers") && <BlockedPlayersGroup />}
 
       {visible("allowedPaths") && (
         <SettingsGroup

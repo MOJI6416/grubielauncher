@@ -10,6 +10,7 @@ import type { IMessage } from "@/types/IMessage";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
 import { createReadMarker } from "./readMarker";
 import { useChatImageUpload } from "./useChatImageUpload";
+import { useMessageEdit } from "./useMessageEdit";
 import {
   applyReactions,
   appendEntry,
@@ -28,8 +29,11 @@ import {
   applyHistoryPage,
   CHAT_PAGE_SIZE,
   historyFailure,
+  keepsOlderPages,
   knownMessageIds,
+  NEWEST_PAGE_CURSOR,
 } from "./chatPaging";
+import { openingEntries, writeChatCache } from "./chatCache";
 import { hasPendingReconcile, hasPendingResend } from "./outbox";
 import { lastReadOwnKey, mergeReadSeq } from "./readReceipt";
 import { countFeature, countMessage } from "@renderer/features/usage/usage";
@@ -79,6 +83,7 @@ export interface DirectChatOptions {
   account?: ILocalAccount;
   ownUserId?: string;
   isConnected: boolean;
+  hasUnread?: boolean;
   onTyping?: (friendId: string) => void;
   onStopTyping?: (friendId: string) => void;
 }
@@ -89,14 +94,17 @@ export function useDirectChat({
   account,
   ownUserId,
   isConnected,
+  hasUnread = false,
   onTyping,
   onStopTyping,
 }: DirectChatOptions) {
   const { t } = useTranslation();
   const tRef = useLatestRef(t);
 
-  const [entries, setEntries] = useState<ChatEntry[]>([]);
-  const [isLoadingHistory, setIsLoadingHistory] = useState(false);
+  const [entries, setEntries] = useState<ChatEntry[]>(() =>
+    openingEntries(ownUserId, friendId, hasUnread),
+  );
+  const [isLoadingHistory, setIsLoadingHistory] = useState(Boolean(friendId));
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const [hasMoreHistory, setHasMoreHistory] = useState(false);
   const [historyError, setHistoryError] = useState<string | null>(null);
@@ -124,6 +132,10 @@ export function useDirectChat({
   const resentUnsentRef = useRef(new Set<string>());
   const seenIdsRef = useRef<ReadonlySet<string>>(new Set());
   const removedIdsRef = useRef(new Set<string>());
+  const knownAtRequestRef = useRef<ReadonlySet<string>>(new Set());
+  const openingIdsRef = useRef<ReadonlySet<string>>(new Set());
+  const isLoadedRef = useRef(false);
+  const hasUnreadRef = useLatestRef(hasUnread);
   const reloadHistoryRef = useRef<(() => void) | null>(null);
   const onTypingRef = useLatestRef(onTyping);
   const onStopTypingRef = useLatestRef(onStopTyping);
@@ -188,10 +200,13 @@ export function useDirectChat({
 
   useEffect(() => {
     const draft = readChatDraft(ownUserId, friendId);
+    const opening = openingEntries(ownUserId, friendId, hasUnreadRef.current);
 
     seenIdsRef.current = new Set(draft.seen);
     removedIdsRef.current = new Set();
-    setEntries(draft.unsent);
+    setEntries(opening);
+    openingIdsRef.current = knownMessageIds(opening);
+    isLoadedRef.current = false;
     setMessageText(draft.text);
     setReplyMessage(null);
     setModpacks(new Map());
@@ -215,6 +230,7 @@ export function useDirectChat({
         unsent: unsentEntries(entriesRef.current),
         seen: [...knownMessageIds(entriesRef.current)],
       });
+      writeChatCache(ownUserId, friendId, entriesRef.current);
     };
   }, [friendId, ownUserId]);
 
@@ -244,10 +260,18 @@ export function useDirectChat({
     const requestHistory = () => {
       olderRequestRef.current = false;
       historyRequestRef.current = true;
+      knownAtRequestRef.current = new Set([
+        ...openingIdsRef.current,
+        ...knownMessageIds(entriesRef.current),
+      ]);
       setIsLoadingEarlier(false);
       setHistoryError(null);
       setIsLoadingHistory(true);
-      socket.emit("getMessages", { friendId, limit: CHAT_PAGE_SIZE });
+      socket.emit("getMessages", {
+        friendId,
+        before: NEWEST_PAGE_CURSOR,
+        limit: CHAT_PAGE_SIZE,
+      });
     };
 
     reloadHistoryRef.current = requestHistory;
@@ -263,6 +287,12 @@ export function useDirectChat({
 
       const requestedOlder = olderRequestRef.current;
       olderRequestRef.current = false;
+      const keepOlder = isLoadedRef.current;
+      const keepsOlder =
+        !requestedOlder &&
+        keepOlder &&
+        keepsOlderPages(entriesRef.current, data);
+      isLoadedRef.current = true;
 
       setEntries((prev) => {
         const merged = applyHistoryPage(prev, data, {
@@ -270,12 +300,16 @@ export function useDirectChat({
           cursor: cursorRef.current,
           seen: seenIdsRef.current,
           removed: removedIdsRef.current,
+          known: knownAtRequestRef.current,
+          keepOlder,
         });
         cursorRef.current = merged.cursor;
         return merged.entries;
       });
 
-      setHasMoreHistory(data.hasMore === true);
+      setHasMoreHistory((current) =>
+        keepsOlder ? current : data.hasMore === true,
+      );
       setIsLoadingEarlier(false);
       setHistoryError(null);
 
@@ -460,7 +494,7 @@ export function useDirectChat({
     reloadHistoryRef.current?.();
   }, []);
 
-  const loadEarlier = useCallback(() => {
+  const loadEarlier = useCallback((limit = CHAT_PAGE_SIZE) => {
     const id = friendIdRef.current;
     const cursor = cursorRef.current;
     if (!socket || !id || cursor === null) return false;
@@ -471,7 +505,7 @@ export function useDirectChat({
     socket.emit("getMessages", {
       friendId: id,
       before: cursor,
-      limit: CHAT_PAGE_SIZE,
+      limit,
     });
     return true;
   }, [socket]);
@@ -725,6 +759,13 @@ export function useDirectChat({
     [armOperationTimer, socket, warnOffline],
   );
 
+  const editor = useMessageEdit({
+    friendId,
+    socket,
+    setEntries,
+    setReplyMessage,
+  });
+
   const readReceiptKey = useMemo(
     () => lastReadOwnKey(entries, ownUserId, peerReadSeq),
     [entries, ownUserId, peerReadSeq],
@@ -756,5 +797,6 @@ export function useDirectChat({
     cancelImageUpload,
     deleteMessage,
     toggleReaction,
+    editor,
   };
 }

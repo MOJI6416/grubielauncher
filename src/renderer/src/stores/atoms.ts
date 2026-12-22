@@ -143,36 +143,7 @@ export const voiceSessionMetaAtom = selectAtom(
 export const groupsAtom = atom<IGroup[]>([]);
 export const groupsLoadFailedAtom = atom(false);
 export const groupInvitesAtom = atom<IGroupInvite[]>([]);
-const GROUP_UNREADS_STORAGE_KEY = "groups.unreads";
-
-function loadGroupUnreads(): Record<string, number> {
-  try {
-    const raw = localStorage.getItem(GROUP_UNREADS_STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : {};
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      return {};
-    }
-    return Object.fromEntries(
-      Object.entries(parsed).filter(
-        (entry): entry is [string, number] =>
-          typeof entry[1] === "number" && entry[1] > 0,
-      ),
-    );
-  } catch {
-    return {};
-  }
-}
-
-export function saveGroupUnreads(unreads: Record<string, number>) {
-  try {
-    localStorage.setItem(GROUP_UNREADS_STORAGE_KEY, JSON.stringify(unreads));
-  } catch {
-    return;
-  }
-}
-
-export const groupUnreadsAtom =
-  atom<Record<string, number>>(loadGroupUnreads());
+export const groupUnreadsAtom = atom<Record<string, number>>({});
 export const openGroupChatIdAtom = atom<string | null>(null);
 export const voiceCallAtom = atom<IVoiceCallState>(INITIAL_VOICE_CALL);
 

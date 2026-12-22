@@ -63,10 +63,9 @@ import {
 import { openNewInstance } from "@renderer/features/instances/newInstance";
 import { canCurrentAccountManageShare } from "@renderer/utilities/shareAccount";
 import { refreshActiveFriendShares } from "@renderer/utilities/friendShares";
-import { reportGroupJoinFailure } from "@renderer/utilities/groupJoin";
+import { joinGroupByCode } from "@renderer/utilities/groupJoin";
 import {
   groupsSettledForAtom,
-  loadGroups,
 } from "@renderer/features/friends/groups";
 import { showFailureToast } from "@renderer/utilities/failures";
 import {
@@ -89,9 +88,23 @@ import {
   addFriendOpenAtom,
   type AddFriendFormProps,
 } from "@renderer/features/friends/AddFriend";
+import {
+  requestVoiceCall,
+  voiceDialingAtom,
+} from "@renderer/features/voice/dialing";
 import { GroupsOverview } from "@renderer/features/voice/GroupsOverview";
 import { buildGroupList } from "@renderer/features/voice/groupList";
 import { peopleLinkState } from "@renderer/features/friends/connectionState";
+import { readFriendDrafts } from "@renderer/features/friends/friendDrafts";
+import {
+  pinnedFriendsAtom,
+  saveFriendMarks,
+  toggleMark,
+  watchedFriendsAtom,
+} from "@renderer/features/friends/friendMarks";
+import { groupMentionsAtom } from "@renderer/features/friends/groupUnreads";
+import { groupUnreadTotal } from "@renderer/features/friends/peopleHub";
+import { isFriendsLinkReplacedAtom } from "@renderer/features/friends/unreadStore";
 import {
   buildFriendList,
   type FriendFilter,
@@ -114,7 +127,10 @@ import { useGameInvite } from "@renderer/features/friends/useGameInvite";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import type { MsFriend, MsFriendsError } from "@/shared/msFriends";
 import { useMsFriends } from "@renderer/features/friends/useMsFriends";
-import { listMsFriends } from "@renderer/features/friends/msFriendsModel";
+import {
+  listMsFriends,
+  msLoadError,
+} from "@renderer/features/friends/msFriendsModel";
 import { shareGuestLinksAtom } from "@renderer/features/share/guestLinks";
 import { openPlayTogether } from "@renderer/features/share/togetherRoute";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
@@ -147,13 +163,16 @@ export function PeopleScreen({
   const redact = useRedact();
 
   const route = useAtomValue(currentRouteAtom);
-  const account = useAtomValue(accountAtom);
-  const accounts = useAtomValue(accountsAtom);
+  const [account, setAccount] = useAtom(accountAtom);
+  const [accounts, setAccounts] = useAtom(accountsAtom);
   const authData = useAtomValue(authDataAtom);
   const versions = useAtomValue(versionsAtom);
   const isRunning = useAtomValue(isRunningAtom);
   const socket = useAtomValue(friendSocketAtom);
   const isConnected = useAtomValue(isFriendsConnectedAtom);
+  const [isReplaced, setIsReplaced] = useAtom(isFriendsLinkReplacedAtom);
+  const [pinnedFriends, setPinnedFriends] = useAtom(pinnedFriendsAtom);
+  const [watchedFriends, setWatchedFriends] = useAtom(watchedFriendsAtom);
   const activeShares = useAtomValue(activeFriendSharesAtom);
   const ownPresence = useAtomValue(ownPresenceAtom);
   const shareState = useAtomValue(shareStateAtom);
@@ -166,8 +185,10 @@ export function PeopleScreen({
   const groupsLoadFailed = useAtomValue(groupsLoadFailedAtom);
   const groupInvites = useAtomValue(groupInvitesAtom);
   const groupUnreads = useAtomValue(groupUnreadsAtom);
+  const groupMentions = useAtomValue(groupMentionsAtom);
   const mutedGroups = useAtomValue(mutedGroupsAtom);
   const voiceCall = useAtomValue(voiceCallAtom);
+  const dialing = useAtomValue(voiceDialingAtom);
   const voiceSession = useAtomValue(voiceSessionMetaAtom);
 
   const [localFriends, setLocalFriends] = useAtom(localFriendsAtom);
@@ -266,6 +287,13 @@ export function PeopleScreen({
     [localFriends],
   );
 
+  const pinnedIds = useMemo(() => new Set(pinnedFriends), [pinnedFriends]);
+
+  const drafts = useMemo(
+    () => readFriendDrafts(authData?.sub),
+    [authData?.sub, isConnected, previews, routePeerId],
+  );
+
   const list = useMemo(
     () =>
       buildFriendList({
@@ -275,6 +303,9 @@ export function PeopleScreen({
         muted: mutedIds,
         previews,
         typing: typingIds,
+        pinned: pinnedIds,
+        drafts,
+        activeId: routePeerId,
         query,
         filter: prefs.filter,
         sort: prefs.sort,
@@ -286,6 +317,9 @@ export function PeopleScreen({
       mutedIds,
       previews,
       typingIds,
+      pinnedIds,
+      drafts,
+      routePeerId,
       query,
       prefs.filter,
       prefs.sort,
@@ -301,11 +335,12 @@ export function PeopleScreen({
         muted: mutedIds,
         previews,
         typing: typingIds,
+        pinned: pinnedIds,
         query: "",
         filter: "all",
         sort: "activity",
       }),
-    [friends, sharesByHost, unread, mutedIds, previews, typingIds],
+    [friends, sharesByHost, unread, mutedIds, previews, typingIds, pinnedIds],
   );
 
   const entryById = useMemo(
@@ -443,6 +478,13 @@ export function PeopleScreen({
         );
         if (!saved) throw new Error("accounts:save returned false");
 
+        setAccounts(nextAccounts);
+        setAccount((current) =>
+          current && isSameAccount(current, account)
+            ? { ...current, friends: next }
+            : current,
+        );
+
         return true;
       } catch (error) {
         setLocalFriends(previous);
@@ -452,7 +494,15 @@ export function PeopleScreen({
         return false;
       }
     },
-    [account, accounts, localFriends, setLocalFriends, t],
+    [
+      account,
+      accounts,
+      localFriends,
+      setAccount,
+      setAccounts,
+      setLocalFriends,
+      t,
+    ],
   );
 
   const handleInvite = useCallback(
@@ -460,7 +510,7 @@ export function PeopleScreen({
       if (!entryById.has(friendId)) return;
       gameInvite.invite(friendId);
     },
-    [entryById, gameInvite],
+    [entryById, gameInvite.invite],
   );
 
   const handleJoin = useCallback(
@@ -491,11 +541,10 @@ export function PeopleScreen({
 
   const handleStartCall = useCallback(
     (friendId: string) => {
-      if (!socket || warnIfOffline()) return;
-      countFeature("voice.call");
-      socket.emit("voiceCallRequest", { recipientId: friendId });
+      if (warnIfOffline()) return;
+      if (requestVoiceCall(friendId)) countFeature("voice.call");
     },
-    [socket, warnIfOffline],
+    [warnIfOffline],
   );
 
   const handleViewProfile = useCallback((userId: string) => {
@@ -516,6 +565,39 @@ export function PeopleScreen({
     },
     [localFriends, saveLocalFriends, t],
   );
+
+  const handleTogglePin = useCallback(
+    (friendId: string) => {
+      const next = toggleMark(pinnedFriends, friendId);
+      setPinnedFriends(next);
+      saveFriendMarks("pinned", accountKey, next);
+    },
+    [accountKey, pinnedFriends, setPinnedFriends],
+  );
+
+  const isWatched = useCallback(
+    (friendId: string) => watchedFriends.includes(friendId),
+    [watchedFriends],
+  );
+
+  const handleToggleWatch = useCallback(
+    (friendId: string) => {
+      const next = toggleMark(watchedFriends, friendId);
+      setWatchedFriends(next);
+      saveFriendMarks("watched", accountKey, next);
+
+      if (!next.includes(friendId)) return;
+      toast.success(t("friends.watchSaved"), {
+        subject: entryById.get(friendId)?.friend.user.nickname,
+      });
+    },
+    [accountKey, entryById, setWatchedFriends, t, watchedFriends],
+  );
+
+  const handleReconnect = useCallback(() => {
+    setIsReplaced(false);
+    socket?.connect();
+  }, [setIsReplaced, socket]);
 
   const handleCopyNickname = useCallback(
     async (friendId: string) => {
@@ -596,19 +678,9 @@ export function PeopleScreen({
 
   const handleAcceptChatGroupInvite = useCallback(
     async (code: string) => {
-      const token = account?.accessToken;
-      if (!token) return;
-
-      const joined = await api.backend.groupJoinByCode(token, code);
-      if (!joined || typeof joined === "string") {
-        reportGroupJoinFailure(joined ?? null, t);
-        return;
-      }
-
-      void loadGroups();
-      toast.success(t("groups.joined"), { subject: joined.name });
+      await joinGroupByCode(code, t);
     },
-    [account?.accessToken, t],
+    [t],
   );
 
   const updatePrefs = useCallback(
@@ -642,6 +714,7 @@ export function PeopleScreen({
   const linkState = peopleLinkState({
     hasSocket: Boolean(socket),
     isConnected,
+    isReplaced,
   });
 
   const msVisible = useMemo(
@@ -658,7 +731,11 @@ export function PeopleScreen({
   const requestsBadge =
     incoming.length + groupInvites.length + msIncomingCount;
 
-  const tabs = peopleTabs(t, requestsBadge);
+  const tabs = peopleTabs(t, {
+    friends: realtime.unreadTotal,
+    groups: groupUnreadTotal(groupUnreads, mutedGroups, groupMentions),
+    requests: requestsBadge,
+  });
 
   const addFriendProps: AddFriendFormProps = {
     lookupValue,
@@ -694,25 +771,50 @@ export function PeopleScreen({
 
   const isFriendsLoading = realtime.isInitialLoading && friends.length === 0;
   const isListVisible =
-    friends.length > 0 || realtime.isInitialLoading || msVisible.length > 0;
+    friends.length > 0 ||
+    realtime.isInitialLoading ||
+    (msFriends.snapshot?.friends.length ?? 0) > 0;
 
-  const menuActions: FriendMenuActions = {
-    onInvite: handleInvite,
-    onStartCall: handleStartCall,
-    onInviteToVoice:
-      voiceSession.state === "connected" ? handleInviteToVoice : undefined,
-    onViewProfile: handleViewProfile,
-    onToggleMute: (id) => void handleToggleMute(id),
-    onCopyNickname: handleCopyNickname,
-    onRemove: setRemoveTargetId,
-  };
+  const isCallBusy = voiceCall.status !== "idle" || dialing !== null;
+  const isInGroupVoice =
+    voiceSession.state === "connected" &&
+    groups.some((group) => group._id === voiceSession.roomId);
+
+  const menuActions = useMemo<FriendMenuActions>(
+    () => ({
+      onInvite: handleInvite,
+      onStartCall: handleStartCall,
+      onInviteToVoice: isInGroupVoice ? handleInviteToVoice : undefined,
+      onViewProfile: handleViewProfile,
+      onToggleMute: (id) => void handleToggleMute(id),
+      onTogglePin: handleTogglePin,
+      onToggleWatch: handleToggleWatch,
+      isWatched,
+      onCopyNickname: handleCopyNickname,
+      onRemove: setRemoveTargetId,
+    }),
+    [
+      handleCopyNickname,
+      handleInvite,
+      handleInviteToVoice,
+      handleStartCall,
+      handleToggleMute,
+      handleTogglePin,
+      handleToggleWatch,
+      handleViewProfile,
+      isInGroupVoice,
+      isWatched,
+    ],
+  );
 
   const linkLabel =
     linkState === "online"
       ? t("friends.online")
       : linkState === "connecting"
         ? t("friends.connecting")
-        : t("friends.sessionLost");
+        : linkState === "elsewhere"
+          ? t("friends.signedInElsewhere")
+          : t("friends.sessionLost");
 
   const hasNoGroups =
     groups.length === 0 &&
@@ -733,12 +835,17 @@ export function PeopleScreen({
                     "size-1.5 shrink-0 rounded-full",
                     linkState === "online"
                       ? "bg-success"
-                      : linkState === "connecting"
-                        ? "bg-warning"
-                        : "bg-destructive",
+                      : linkState === "signedOut"
+                        ? "bg-destructive"
+                        : "bg-warning",
                   )}
                 />
                 {linkLabel}
+                {linkState === "elsewhere" && (
+                  <Button size="xs" variant="outline" onClick={handleReconnect}>
+                    {t("friends.connectHere")}
+                  </Button>
+                )}
               </span>
             }
             actions={
@@ -764,6 +871,11 @@ export function PeopleScreen({
             </Suspense>
           ) : section === "requests" ? (
             <RequestsPanel
+              isLoading={realtime.isInitialLoading}
+              isSignedOut={linkState === "signedOut"}
+              listError={realtime.listError}
+              onReload={realtime.reloadFriends}
+              onSignIn={() => navigate({ name: "accounts" })}
               groupInvites={groupInvites}
               incoming={incoming}
               pendingRequestIds={realtime.pendingRequestIds}
@@ -804,6 +916,7 @@ export function PeopleScreen({
               {chatGroup ? (
                 <Suspense fallback={<ChatSkeleton variant="group" />}>
                   <LazyGroupChat
+                    key={chatGroup._id}
                     group={chatGroup}
                     onPlayModpack={handlePlayModpack}
                     onClose={() => setOpenGroupChatId(null)}
@@ -824,7 +937,7 @@ export function PeopleScreen({
                   isLoading={isFriendsLoading}
                   activeFriendId={routePeerId}
                   isGameRunning={isRunning}
-                  isCallBusy={voiceCall.status !== "idle"}
+                  isCallBusy={isCallBusy}
                   ownUserId={authData?.sub}
                   voiceRoomId={
                     voiceSession.state !== "disconnected"
@@ -838,6 +951,11 @@ export function PeopleScreen({
                   onJoin={handleJoin}
                   {...menuActions}
                   msFriends={msVisible}
+                  msError={
+                    query || prefs.filter !== "all"
+                      ? undefined
+                      : msLoadError(msFriends.snapshot, msFriends.error)
+                  }
                   guestLinks={guestLinks}
                   onCopyMsNickname={(name) => void copyWithFeedback(name)}
                   onRemoveMsFriend={setMsRemoveTarget}
@@ -853,7 +971,7 @@ export function PeopleScreen({
                   account={account ?? undefined}
                   ownUserId={authData?.sub}
                   isConnected={isConnected}
-                  isCallBusy={voiceCall.status !== "idle"}
+                  isCallBusy={isCallBusy}
                   voiceRoomId={
                     voiceSession.state !== "disconnected"
                       ? voiceSession.roomId

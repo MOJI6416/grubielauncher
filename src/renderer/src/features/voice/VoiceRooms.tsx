@@ -13,14 +13,16 @@ import { showFailureToast } from "@renderer/utilities/failures";
 import { voiceConnect, voiceDisconnect } from "@renderer/utilities/voiceClient";
 import { voiceJoinErrorKey } from "./errors";
 import { groupInitials, type GroupListEntry } from "./groupList";
+import type { VoiceIntent } from "./micIntent";
 import { splitOverflow } from "./participants";
 
 const api = window.api;
 const MAX_FACES = 5;
 
 export async function joinGroupVoice(
-  group: IGroup,
+  group: Pick<IGroup, "_id" | "name" | "isOwner">,
   t: TFunction,
+  intent?: VoiceIntent,
 ): Promise<boolean> {
   const accessToken = getDefaultStore().get(accountAtom)?.accessToken;
   if (!accessToken) return false;
@@ -34,12 +36,12 @@ export async function joinGroupVoice(
       });
       return false;
     }
-    await voiceConnect(grant, {
+    return await voiceConnect(grant, {
       roomId: group._id,
       roomName: group.name,
       isRoomOwner: group.isOwner,
+      intent,
     });
-    return true;
   } catch (error) {
     showFailureToast(t(voiceJoinErrorKey(error)), error, {
       subject: group.name,

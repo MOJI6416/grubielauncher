@@ -8,7 +8,9 @@ import type { ILocalAccount } from "@/types/Account";
 import type { IModpack } from "@/types/Backend";
 import type { IMessage } from "@/types/IMessage";
 import { useLatestRef } from "@renderer/utilities/useLatestRef";
+import { createReadMarker } from "@renderer/features/friends/readMarker";
 import { useChatImageUpload } from "@renderer/features/friends/useChatImageUpload";
+import { useMessageEdit } from "@renderer/features/friends/useMessageEdit";
 import {
   appendEntry,
   applyReactions,
@@ -25,8 +27,14 @@ import {
   applyHistoryPage,
   CHAT_PAGE_SIZE,
   historyFailure,
+  keepsOlderPages,
   knownMessageIds,
+  NEWEST_PAGE_CURSOR,
 } from "@renderer/features/friends/chatPaging";
+import {
+  openingEntries,
+  writeChatCache,
+} from "@renderer/features/friends/chatCache";
 import {
   groupDraftKey,
   readChatDraft,
@@ -58,6 +66,7 @@ export interface GroupChatOptions {
   account?: ILocalAccount;
   ownUserId?: string;
   isConnected: boolean;
+  hasUnread?: boolean;
 }
 
 export function useGroupChat({
@@ -66,11 +75,14 @@ export function useGroupChat({
   account,
   ownUserId,
   isConnected,
+  hasUnread = false,
 }: GroupChatOptions) {
   const { t } = useTranslation();
   const tRef = useLatestRef(t);
 
-  const [entries, setEntries] = useState<ChatEntry[]>([]);
+  const [entries, setEntries] = useState<ChatEntry[]>(() =>
+    openingEntries(ownUserId, groupDraftKey(groupId), hasUnread),
+  );
   const [isLoadingHistory, setIsLoadingHistory] = useState(true);
   const [isLoadingEarlier, setIsLoadingEarlier] = useState(false);
   const [hasMoreHistory, setHasMoreHistory] = useState(false);
@@ -97,6 +109,11 @@ export function useGroupChat({
   const resentUnsentRef = useRef(new Set<string>());
   const reloadHistoryRef = useRef<(() => void) | null>(null);
   const seenIdsRef = useRef<ReadonlySet<string>>(new Set());
+  const removedIdsRef = useRef(new Set<string>());
+  const knownAtRequestRef = useRef<ReadonlySet<string>>(new Set());
+  const openingIdsRef = useRef<ReadonlySet<string>>(new Set());
+  const isLoadedRef = useRef(false);
+  const hasUnreadRef = useLatestRef(hasUnread);
   const storedDraftRef = useRef("");
 
   const clearTimer = useCallback((localId: string) => {
@@ -159,9 +176,13 @@ export function useGroupChat({
 
   useEffect(() => {
     const draft = readChatDraft(ownUserId, groupDraftKey(groupId));
+    const opening = openingEntries(ownUserId, groupDraftKey(groupId), hasUnreadRef.current);
 
     seenIdsRef.current = new Set(draft.seen);
-    setEntries(draft.unsent);
+    removedIdsRef.current = new Set();
+    setEntries(opening);
+    openingIdsRef.current = knownMessageIds(opening);
+    isLoadedRef.current = false;
     setMessageText(draft.text);
     setReplyMessage(null);
     setModpacks(new Map());
@@ -184,6 +205,7 @@ export function useGroupChat({
         unsent: unsentEntries(entriesRef.current),
         seen: [...knownMessageIds(entriesRef.current)],
       });
+      writeChatCache(ownUserId, groupDraftKey(groupId), entriesRef.current);
     };
   }, [groupId, ownUserId, entriesRef, messageTextRef]);
 
@@ -204,13 +226,25 @@ export function useGroupChat({
   useEffect(() => {
     if (!socket || !groupId) return;
 
+    const readMarker = createReadMarker(() =>
+      socket.emit("markGroupMessagesRead", { groupId }),
+    );
+
     const requestHistory = () => {
       olderRequestRef.current = false;
       historyRequestRef.current = true;
+      knownAtRequestRef.current = new Set([
+        ...openingIdsRef.current,
+        ...knownMessageIds(entriesRef.current),
+      ]);
       setIsLoadingEarlier(false);
       setHistoryError(null);
       setIsLoadingHistory(true);
-      socket.emit("getGroupMessages", { groupId, limit: CHAT_PAGE_SIZE });
+      socket.emit("getGroupMessages", {
+        groupId,
+        before: NEWEST_PAGE_CURSOR,
+        limit: CHAT_PAGE_SIZE,
+      });
     };
 
     reloadHistoryRef.current = requestHistory;
@@ -225,24 +259,36 @@ export function useGroupChat({
 
       const requestedOlder = olderRequestRef.current;
       olderRequestRef.current = false;
+      const keepOlder = isLoadedRef.current;
+      const keepsOlder =
+        !requestedOlder &&
+        keepOlder &&
+        keepsOlderPages(entriesRef.current, data);
+      isLoadedRef.current = true;
 
       setEntries((prev) => {
         const merged = applyHistoryPage(prev, data, {
           requestedOlder,
           cursor: cursorRef.current,
           seen: seenIdsRef.current,
+          removed: removedIdsRef.current,
+          known: knownAtRequestRef.current,
+          keepOlder,
         });
         cursorRef.current = merged.cursor;
         return merged.entries;
       });
 
-      setHasMoreHistory(data.hasMore === true);
+      setHasMoreHistory((current) =>
+        keepsOlder ? current : data.hasMore === true,
+      );
       setIsLoadingEarlier(false);
       setHistoryError(null);
 
       if (requestedOlder) return;
       historyRequestRef.current = false;
       setIsLoadingHistory(false);
+      readMarker.mark();
     };
 
     const handleMessage = (data: { groupId: string; message: IMessage }) => {
@@ -270,11 +316,14 @@ export function useGroupChat({
       }
 
       setEntries((prev) => resolveEcho(prev, data.message, own));
+
+      if (data.message.sender !== own) readMarker.mark();
     };
 
     const handleDeleted = (data: { groupId: string; messageId: string }) => {
       if (data.groupId !== groupIdRef.current) return;
       clearOperationTimer(`delete:${data.messageId}`);
+      if (data.messageId) removedIdsRef.current.add(data.messageId);
       setEntries((prev) => removeMessage(prev, data.messageId));
       setReplyMessage((current) =>
         current?.id === data.messageId ? null : current,
@@ -362,11 +411,13 @@ export function useGroupChat({
     socket.on("groupMessageReaction", handleReaction);
     socket.on("friendOperationError", handleOperationError);
     socket.on("connect", requestHistory);
+    window.addEventListener("focus", readMarker.flush);
 
     if (socket.connected) requestHistory();
     else setIsLoadingHistory(true);
 
     return () => {
+      window.removeEventListener("focus", readMarker.flush);
       socket.off("groupMessages", handleMessages);
       socket.off("groupMessage", handleMessage);
       socket.off("groupMessageDeleted", handleDeleted);
@@ -418,19 +469,20 @@ export function useGroupChat({
     reloadHistoryRef.current?.();
   }, []);
 
-  const loadEarlier = useCallback(() => {
+  const loadEarlier = useCallback((limit = CHAT_PAGE_SIZE) => {
     const id = groupIdRef.current;
     const cursor = cursorRef.current;
-    if (!socket || !id || cursor === null) return;
-    if (olderRequestRef.current) return;
+    if (!socket || !id || cursor === null) return false;
+    if (olderRequestRef.current) return false;
 
     olderRequestRef.current = true;
     setIsLoadingEarlier(true);
     socket.emit("getGroupMessages", {
       groupId: id,
       before: cursor,
-      limit: CHAT_PAGE_SIZE,
+      limit,
     });
+    return true;
   }, [socket, groupIdRef]);
 
   useEffect(() => {
@@ -633,6 +685,12 @@ export function useGroupChat({
     [armOperationTimer, socket, warnOffline, groupIdRef],
   );
 
+  const editor = useMessageEdit({
+    groupId,
+    socket,
+    setEntries,
+    setReplyMessage,
+  });
 
   return {
     entries,
@@ -659,5 +717,6 @@ export function useGroupChat({
     cancelImageUpload,
     deleteMessage,
     toggleReaction,
+    editor,
   };
 }

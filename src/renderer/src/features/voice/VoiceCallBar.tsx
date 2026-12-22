@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import { toast } from "@renderer/utilities/toast";
@@ -10,6 +10,8 @@ import {
   Mic,
   MicOff,
   PhoneOff,
+  RotateCw,
+  Settings,
   Settings2,
   UserPlus,
 } from "@/components/icons";
@@ -42,6 +44,8 @@ import {
 import {
   isAloneInRoom,
   pingableMembers,
+  ROSTER_NAME_ROWS,
+  rosterLayout,
   sortVoiceParticipants,
   splitOverflow,
 } from "@renderer/features/voice/participants";
@@ -65,12 +69,12 @@ import { VoiceParticipantChip } from "./VoiceParticipantChip";
 import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { buildGroupInviteUrl } from "@renderer/utilities/packShare";
 import { formatClock } from "@renderer/utilities/duration";
+import { useElementWidth } from "@renderer/utilities/useElementWidth";
 
 const api = window.api;
 const PING_COOLDOWN_MS = 60_000;
 const LEVEL_BARS = 4;
-const FULL_CHIP_LIMIT = 3;
-const COMPACT_CHIP_LIMIT = 8;
+const WIDE_BAR_WIDTH = 960;
 
 function QualityBars({ rank }: { rank: number }) {
   return (
@@ -115,6 +119,32 @@ function LevelMeter({ level }: { level: number }) {
   );
 }
 
+function BarAction({
+  label,
+  icon,
+  isWide,
+  onClick,
+}: {
+  label: string;
+  icon: ReactNode;
+  isWide: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <Hint content={isWide ? undefined : label}>
+      <Button
+        size={isWide ? "xs" : "icon-xs"}
+        variant="outline"
+        className="shrink-0"
+        onClick={onClick}
+        aria-label={label}
+      >
+        {isWide ? label : icon}
+      </Button>
+    </Hint>
+  );
+}
+
 export function VoiceCallBar({ className }: { className?: string }) {
   const session = useAtomValue(voiceSessionAtom);
   const account = useAtomValue(accountAtom);
@@ -130,6 +160,10 @@ export function VoiceCallBar({ className }: { className?: string }) {
     identity: string;
     name: string;
   } | null>(null);
+
+  const bar = useElementWidth();
+  const middle = useElementWidth();
+  const isWide = bar.width >= WIDE_BAR_WIDTH;
 
   const isLive = isVoiceLive(session.state);
 
@@ -178,12 +212,15 @@ export function VoiceCallBar({ className }: { className?: string }) {
 
   const micState = micButtonState(session);
   const alone = isAloneInRoom(participants);
-  const isCompactRoster = participants.length > FULL_CHIP_LIMIT;
-  const roster = splitOverflow(
-    participants,
-    isCompactRoster ? COMPACT_CHIP_LIMIT : FULL_CHIP_LIMIT,
-  );
+  const layout = rosterLayout(participants.length, middle.width);
+  const roster = splitOverflow(participants, layout.limit);
   const micIssueTitle = micIssueTitleKey(session.micIssue);
+  const micActionLabel =
+    micState === "broken"
+      ? t("voice.micRetry")
+      : session.isMicMuted
+        ? t("voice.unmute")
+        : t("voice.mute");
   const hasMicSettings = api.platform === "win32" || api.platform === "darwin";
 
   const handleCopyInvite = async () => {
@@ -281,12 +318,18 @@ export function VoiceCallBar({ className }: { className?: string }) {
 
   return (
     <section
+      ref={bar.ref}
       className={cn(
         "flex h-[72px] shrink-0 items-stretch gap-3 overflow-hidden border-b border-border px-3 py-2",
         className,
       )}
     >
-      <div className="flex w-[188px] shrink-0 flex-col justify-center gap-1">
+      <div
+        className={cn(
+          "flex shrink-0 flex-col justify-center gap-1",
+          isWide ? "w-[188px]" : "w-36",
+        )}
+      >
         <div className="flex min-w-0 items-center gap-2">
           <Headphones
             className={cn(
@@ -309,7 +352,7 @@ export function VoiceCallBar({ className }: { className?: string }) {
           >
             <span className="truncate">{t(voiceStatusKey(session.state))}</span>
           </Hint>
-          {isLive && session.connectedAt > 0 && (
+          {session.state === "connected" && session.connectedAt > 0 && (
             <>
               <span className="text-faint">·</span>
               <span className="shrink-0 text-faint tabular-nums">
@@ -349,10 +392,12 @@ export function VoiceCallBar({ className }: { className?: string }) {
 
       <span className="w-px shrink-0 bg-border" />
 
-      <div className="flex min-w-0 flex-1 items-center">
+      <div ref={middle.ref} className="flex min-w-0 flex-1 items-center">
         {micIssueTitle ? (
-          <div className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg bg-warning/10 px-2.5 py-2">
-            <AlertTriangle className="size-4 shrink-0 text-warning" />
+          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg bg-warning/10 px-2 py-1">
+            {isWide && (
+              <AlertTriangle className="size-4 shrink-0 text-warning" />
+            )}
             <div className="min-w-0 flex-1">
               <Hint content={t(micIssueTitle)} variant="text" truncatedOnly>
                 <p className="truncate text-xs font-medium">
@@ -364,41 +409,38 @@ export function VoiceCallBar({ className }: { className?: string }) {
                 variant="text"
                 truncatedOnly
               >
-                <p className="truncate text-xs text-muted-foreground">
+                <p className="line-clamp-2 text-xs leading-4 text-muted-foreground">
                   {t(micIssueHintKey(session.micIssue))}
                 </p>
               </Hint>
             </div>
             {session.micIssue === "denied" && hasMicSettings && (
-              <Button
-                size="sm"
-                variant="outline"
-                className="h-7 shrink-0"
+              <BarAction
+                label={t("voice.micOpenSettings")}
+                icon={<Settings />}
+                isWide={isWide}
                 onClick={() => void api.os.openPrivacySettings("microphone")}
-              >
-                {t("voice.micOpenSettings")}
-              </Button>
+              />
             )}
-            <Button
-              size="sm"
-              variant="outline"
-              className="h-7 shrink-0"
+            <BarAction
+              label={t("voice.micRetry")}
+              icon={<RotateCw />}
+              isWide={isWide}
               onClick={() => void voiceRetryMic()}
-            >
-              {t("voice.micRetry")}
-            </Button>
+            />
           </div>
         ) : alone ? (
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
-            {participants.map((participant) => (
-              <VoiceParticipantChip
-                key={participant.identity}
-                participant={participant}
-                face={participantFace(participant)}
-                canKick={false}
-                onKick={() => undefined}
-              />
-            ))}
+            {isWide &&
+              participants.map((participant) => (
+                <VoiceParticipantChip
+                  key={participant.identity}
+                  participant={participant}
+                  face={participantFace(participant)}
+                  canKick={false}
+                  onKick={() => undefined}
+                />
+              ))}
             <div className="min-w-0 flex-1">
               <Hint
                 content={t("voice.aloneTitle")}
@@ -418,7 +460,7 @@ export function VoiceCallBar({ className }: { className?: string }) {
                 variant="text"
                 truncatedOnly
               >
-                <p className="truncate text-xs text-faint">
+                <p className="line-clamp-2 text-xs leading-4 text-faint">
                   {roomKind === "direct"
                     ? t("voice.aloneDirectHint")
                     : t("voice.aloneHint")}
@@ -440,7 +482,21 @@ export function VoiceCallBar({ className }: { className?: string }) {
             )}
           </div>
         ) : (
-          <div className="flex h-full min-w-0 flex-1 items-center gap-1.5 overflow-x-auto overflow-y-hidden">
+          <div
+            className={cn(
+              "min-w-0 flex-1",
+              layout.mode === "full" && "flex items-center gap-1.5",
+              layout.mode === "name" && "grid gap-x-1.5 gap-y-1",
+              layout.mode === "face" && "flex items-center gap-1",
+            )}
+            style={
+              layout.mode === "name"
+                ? {
+                    gridTemplateColumns: `repeat(${Math.ceil(layout.limit / ROSTER_NAME_ROWS)}, minmax(0, 1fr))`,
+                  }
+                : undefined
+            }
+          >
             {roster.visible.map((participant) => (
               <VoiceParticipantChip
                 key={participant.identity}
@@ -451,7 +507,7 @@ export function VoiceCallBar({ className }: { className?: string }) {
                   participant.identity,
                   selfId,
                 )}
-                compact={isCompactRoster}
+                mode={layout.mode}
                 onKick={() =>
                   setKickTarget({
                     identity: participant.identity,
@@ -518,9 +574,7 @@ export function VoiceCallBar({ className }: { className?: string }) {
               micState === "live" || micState === "ptt-active" ? localLevel : 0
             }
           />
-          <Hint
-            content={session.isMicMuted ? t("voice.unmute") : t("voice.mute")}
-          >
+          <Hint content={micActionLabel}>
             <Button
               size="icon"
               variant={
@@ -533,10 +587,12 @@ export function VoiceCallBar({ className }: { className?: string }) {
                 micState === "ptt-active" && "ring-2 ring-success",
                 micState === "broken" && "border-warning text-warning",
               )}
-              onClick={() => void voiceSetMicMuted(!session.isMicMuted)}
-              aria-label={
-                session.isMicMuted ? t("voice.unmute") : t("voice.mute")
+              onClick={() =>
+                micState === "broken"
+                  ? void voiceRetryMic()
+                  : void voiceSetMicMuted(!session.isMicMuted)
               }
+              aria-label={micActionLabel}
             >
               {session.isMicMuted ? (
                 <MicOff className="size-4" />
@@ -591,15 +647,18 @@ export function VoiceCallBar({ className }: { className?: string }) {
           </PopoverContent>
         </Popover>
 
-        <Button
-          size="sm"
-          variant="destructive"
-          className="h-8 shrink-0"
-          onClick={() => void voiceDisconnect()}
-        >
-          <PhoneOff className="size-3.5" />
-          {t("voice.disconnect")}
-        </Button>
+        <Hint content={isWide ? undefined : t("voice.disconnect")}>
+          <Button
+            size={isWide ? "sm" : "icon-sm"}
+            variant="destructive"
+            className={cn("shrink-0", !isWide && "w-10")}
+            onClick={() => void voiceDisconnect()}
+            aria-label={t("voice.disconnect")}
+          >
+            <PhoneOff className={isWide ? "size-3.5" : "size-4"} />
+            {isWide && t("voice.disconnect")}
+          </Button>
+        </Hint>
       </div>
 
       {kickTarget && (

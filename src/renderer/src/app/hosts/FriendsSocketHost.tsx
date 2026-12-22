@@ -3,13 +3,21 @@ import { getDefaultStore, useAtomValue, useSetAtom } from "jotai";
 import { io } from "socket.io-client";
 import { IFriend, IFriendRequest } from "@/types/IFriend";
 import { accountIdentity } from "@renderer/features/accounts/identity";
-import { bindConnectionState } from "@renderer/features/friends/connectionState";
+import {
+  bindConnectionState,
+  isReplacedElsewhere,
+  refusedRetryDelay,
+} from "@renderer/features/friends/connectionState";
 import {
   checkFriendShares,
   resetFriendShareWatch,
 } from "@renderer/features/friends/friendShareWatch";
 import { resetFriendsState } from "@renderer/features/friends/resetFriendsState";
 import { loadGroups } from "@renderer/features/friends/groups";
+import {
+  isFriendsLinkReplacedAtom,
+  isFriendsListKnownAtom,
+} from "@renderer/features/friends/unreadStore";
 import {
   bindChatOutbox,
   flushChatDrafts,
@@ -99,7 +107,33 @@ export function FriendsSocketHost() {
     );
     const unbindOutbox = bindChatOutbox(socketIo, ad.sub);
 
-    socketIo.on("connect_error", refreshSession);
+    let refusedAttempts = 0;
+    let refusedTimer: ReturnType<typeof setTimeout> | undefined;
+    const handleConnectError = () => {
+      const isRefused = !socketIo.active;
+      if (isRefused) sessionRefreshRequested = false;
+      refreshSession();
+      if (!isRefused) return;
+
+      clearTimeout(refusedTimer);
+      refusedTimer = setTimeout(
+        () => socketIo.connect(),
+        refusedRetryDelay(refusedAttempts),
+      );
+      refusedAttempts += 1;
+    };
+    const handleLinkUp = () => {
+      refusedAttempts = 0;
+      clearTimeout(refusedTimer);
+      store.set(isFriendsLinkReplacedAtom, false);
+    };
+    const handleLinkLost = (reason: string) =>
+      store.set(isFriendsLinkReplacedAtom, isReplacedElsewhere(reason));
+
+    store.set(isFriendsLinkReplacedAtom, false);
+    socketIo.on("connect_error", handleConnectError);
+    socketIo.on("connect", handleLinkUp);
+    socketIo.on("disconnect", handleLinkLost);
 
     setFriendSocket(socketIo);
     setLocalFriends(acc.friends || []);
@@ -115,8 +149,10 @@ export function FriendsSocketHost() {
       socketIo.emit("getGroupInvites");
       void loadGroups();
     };
-    const handleFriendsList = (data: { friends: IFriend[] }) =>
+    const handleFriendsList = (data: { friends: IFriend[] }) => {
       setFriends(Array.isArray(data?.friends) ? data.friends : []);
+      store.set(isFriendsListKnownAtom, true);
+    };
     const handleFriendRequests = (data: { requests: IFriendRequest[] }) =>
       setFriendRequests(Array.isArray(data?.requests) ? data.requests : []);
     const sendQueuedMessages = () =>
@@ -138,7 +174,10 @@ export function FriendsSocketHost() {
       clearInterval(shareWatchInterval);
       unbindConnectionState();
       unbindOutbox();
-      socketIo.off("connect_error", refreshSession);
+      clearTimeout(refusedTimer);
+      socketIo.off("connect_error", handleConnectError);
+      socketIo.off("connect", handleLinkUp);
+      socketIo.off("disconnect", handleLinkLost);
       socketIo.off("connect", handleSharePresence);
       socketIo.off("connect", announcePresence);
       socketIo.off("connect", requestFriends);
