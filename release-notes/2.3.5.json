@@ -1,0 +1,193 @@
+{
+  "version": "2.3.5",
+  "isMilestone": true,
+  "links": [
+    "wardrobe",
+    "wardrobe",
+    "setting:mascot",
+    "setting:sounds",
+    "people/friends",
+    "profile",
+    null
+  ],
+  "en": {
+    "subtitle": "Live 3D skins with a photo studio, Grubie the mascot, sounds for the whole launcher, and reworked chats and calls.",
+    "highlights": [
+      "Added live 3D skins: in the wardrobe they dance, do tricks and hold items, with 48 new moves, armor, scenes and your own poses.",
+      "Added “Photo studio” and “Paint the skin”: take a photo or an animation of your skin with friends, and draw right on the model.",
+      "Added Grubie, the stone golem mascot: he lives on empty screens, carries blocks during installs and stars in 20 chat stickers. He can be hidden in settings.",
+      "Added sounds for the whole launcher, from buttons to launches, installs and calls: a Minecraft or Grubie set and a separate switch for each group.",
+      "Improved chats, groups and calls: @ mentions, message search and editing, drafts, player blocking, and call hotkeys that also work over the game.",
+      "Added “Skins” and “Themes” to the profile: they show what you and other players have published.",
+      "Improved the picture editor, dragging and the connection check: flips, any angle and backgrounds, a visible drop spot in every list, and a live map of the servers."
+    ],
+    "fixes": [
+      "Closing the launcher during a game on Windows no longer closes the game without asking.",
+      "A modpack no longer loses its configs when its install is minimized, and leaving the “Modpack” tab no longer spoils an update.",
+      "“Delete orphaned libraries” no longer removes files that Forge and NeoForge need, and a broken file from one source is now downloaded from the next.",
+      "Launcher settings no longer reset after a single read error, and theme edits no longer disappear when you search in settings.",
+      "Backups of large worlds can be restored again, and backups of deleted worlds are now listed under “Deleted worlds”.",
+      "Friends see that you are in a game again after a short network drop, and the game no longer starts while a world backup is being restored or chunks are being deleted."
+    ]
+  },
+  "ru": {
+    "subtitle": "Живые 3D-скины с фотостудией, маскот Груби, звуки всего лаунчера и обновлённые чаты и звонки.",
+    "highlights": [
+      "Добавлены живые 3D-скины: в гардеробе они танцуют, делают трюки и держат предметы. Есть 48 новых движений, броня, сцены и свои позы.",
+      "Добавлены «Фотостудия» и «Раскраска скина»: снимайте скин вместе с друзьями на фото или анимацию и рисуйте прямо на модели.",
+      "Добавлен маскот Груби, каменный голем: он живёт на пустых экранах, носит блоки во время установки и снялся в 20 стикерах для чатов. Его можно скрыть в настройках.",
+      "Добавлены звуки всего лаунчера, от кнопок до запуска, установки и звонков: набор Minecraft или Grubie и отдельный выключатель для каждой группы.",
+      "Улучшены чаты, группы и звонки: упоминания через @, поиск и правка сообщений, черновики, блокировка игроков и горячие клавиши звонка, которые работают и поверх игры.",
+      "Добавлены «Скины» и «Темы» в профиль: там видно, что опубликовали вы и другие игроки.",
+      "Улучшены редактор картинок, перетаскивание и проверка соединения: отражение, любой угол и фон, видимое место вставки в каждом списке и живая карта серверов."
+    ],
+    "fixes": [
+      "Закрытие лаунчера во время игры на Windows больше не закрывает игру без вопроса.",
+      "Модпак больше не теряет конфиги, если свернуть его установку, а уход со вкладки «Модпак» больше не портит обновление.",
+      "«Удалить осиротевшие библиотеки» больше не удаляет файлы, нужные Forge и NeoForge, а битый файл с одного источника теперь скачивается со следующего.",
+      "Настройки лаунчера больше не сбрасываются из-за одной ошибки чтения, а правки темы не пропадают при поиске в настройках.",
+      "Копии больших миров снова восстанавливаются, а копии удалённых миров теперь собраны в разделе «Удалённые миры».",
+      "Друзья снова видят, что вы в игре, после короткого обрыва сети, а игра больше не запускается, пока восстанавливается копия мира или удаляются чанки."
+    ]
+  },
+  "uk": {
+    "subtitle": "Живі 3D-скіни з фотостудією, маскот Грубі, звуки всього лаунчера та оновлені чати й дзвінки.",
+    "highlights": [
+      "Додано живі 3D-скіни: у гардеробі вони танцюють, роблять трюки й тримають предмети. Є 48 нових рухів, броня, сцени та власні пози.",
+      "Додано «Фотостудію» та «Розфарбування скіна»: знімайте скін разом із друзями на фото чи анімацію та малюйте просто на моделі.",
+      "Додано маскота Грубі, кам’яного голема: він живе на порожніх екранах, носить блоки під час встановлення та знявся у 20 стікерах для чатів. Його можна сховати в налаштуваннях.",
+      "Додано звуки всього лаунчера, від кнопок до запуску, встановлення та дзвінків: набір Minecraft або Grubie й окремий вимикач для кожної групи.",
+      "Покращено чати, групи та дзвінки: згадки через @, пошук і редагування повідомлень, чернетки, блокування гравців і гарячі клавіші дзвінка, які працюють і поверх гри.",
+      "Додано «Скіни» й «Теми» до профілю: там видно, що опублікували ви та інші гравці.",
+      "Покращено редактор картинок, перетягування та перевірку з’єднання: віддзеркалення, будь-який кут і фон, видиме місце вставки в кожному списку та жива карта серверів."
+    ],
+    "fixes": [
+      "Закриття лаунчера під час гри на Windows більше не закриває гру без запитання.",
+      "Модпак більше не втрачає конфіги, якщо згорнути його встановлення, а вихід із вкладки «Модпак» більше не псує оновлення.",
+      "«Видалити осиротілі бібліотеки» більше не видаляє файли, потрібні Forge і NeoForge, а пошкоджений файл з одного джерела тепер завантажується з наступного.",
+      "Налаштування лаунчера більше не скидаються через одну помилку читання, а зміни теми не зникають під час пошуку в налаштуваннях.",
+      "Копії великих світів знову відновлюються, а копії видалених світів тепер зібрано в розділі «Видалені світи».",
+      "Друзі знову бачать, що ви в грі, після короткого обриву мережі, а гра більше не запускається, поки відновлюється копія світу чи видаляються чанки."
+    ]
+  },
+  "de": {
+    "subtitle": "Lebendige 3D-Skins mit Fotostudio, das Maskottchen Grubie, Töne für den ganzen Launcher und überarbeitete Chats und Anrufe.",
+    "highlights": [
+      "Neu: lebendige 3D-Skins. In der Garderobe tanzen sie, machen Tricks und halten Items – mit 48 neuen Bewegungen, Rüstung, Szenen und eigenen Posen.",
+      "Neu: „Fotostudio“ und „Skin bemalen“. Nehmen Sie Ihren Skin mit Freunden als Foto oder Animation auf und malen Sie direkt auf dem Modell.",
+      "Neu: Maskottchen Grubie, ein Steingolem. Er wohnt auf leeren Seiten, trägt bei Installationen Blöcke und ist auf 20 Chat-Stickern zu sehen. In den Einstellungen lässt er sich ausblenden.",
+      "Neu: Töne für den ganzen Launcher, von Schaltflächen bis zu Spielstart, Installation und Anrufen – als Klangset Minecraft oder Grubie, mit einem Schalter für jede Gruppe.",
+      "Chats, Gruppen und Anrufe können jetzt mehr: Erwähnungen mit @, Nachrichten suchen und bearbeiten, Entwürfe, Spieler blockieren und Tastenkürzel im Gespräch, die auch im Spiel wirken.",
+      "Neu: „Skins“ und „Designs“ im Profil zeigen, was Sie und andere Spieler veröffentlicht haben.",
+      "Bildeditor, Ziehen und Verbindungsprüfung sind jetzt besser: Spiegeln, freier Winkel und Hintergrund, eine sichtbare Ablagestelle in jeder Liste und eine Live-Karte der Server."
+    ],
+    "fixes": [
+      "Wird der Launcher unter Windows während des Spielens geschlossen, schließt sich das Spiel nicht mehr ohne Nachfrage.",
+      "Ein Modpack verliert seine Konfigurationen nicht mehr, wenn die Installation minimiert wird, und das Verlassen des Tabs „Modpack“ stört ein Update nicht mehr.",
+      "„Verwaiste Bibliotheken löschen“ entfernt keine Dateien mehr, die Forge und NeoForge brauchen, und eine defekte Datei wird jetzt von der nächsten Quelle geladen.",
+      "Die Launcher-Einstellungen werden nach einem einzelnen Lesefehler nicht mehr zurückgesetzt, und Änderungen am Design gehen bei der Suche in den Einstellungen nicht mehr verloren.",
+      "Backups großer Welten lassen sich wieder wiederherstellen, und Backups gelöschter Welten stehen jetzt unter „Gelöschte Welten“.",
+      "Freunde sehen nach einer kurzen Netzunterbrechung wieder, dass Sie im Spiel sind, und das Spiel startet nicht mehr, während ein Welt-Backup wiederhergestellt wird oder Chunks gelöscht werden."
+    ]
+  },
+  "es": {
+    "subtitle": "Skins 3D con vida y estudio de fotos, la mascota Grubie, sonidos en todo el launcher y chats y llamadas renovados.",
+    "highlights": [
+      "Se agregaron skins 3D con vida: en el guardarropa bailan, hacen trucos y sostienen objetos, con 48 movimientos nuevos, armaduras, escenas y poses propias.",
+      "Se agregaron «Estudio de fotos» y «Pintar la skin»: tome una foto o una animación de su skin con amigos y dibuje directamente sobre el modelo.",
+      "Se agregó la mascota Grubie, un gólem de piedra: vive en las pantallas vacías, carga bloques durante las instalaciones y aparece en 20 stickers del chat. Se puede ocultar en la configuración.",
+      "Se agregaron sonidos en todo el launcher, desde los botones hasta el inicio, las instalaciones y las llamadas: conjunto Minecraft o Grubie y un interruptor para cada grupo.",
+      "Se mejoraron los chats, los grupos y las llamadas: menciones con @, búsqueda y edición de mensajes, borradores, bloqueo de jugadores y atajos de la llamada que también funcionan sobre el juego.",
+      "Se agregaron «Skins» y «Temas» al perfil: muestran lo que han publicado usted y otros jugadores.",
+      "Se mejoraron el editor de imágenes, el arrastre y la comprobación de la conexión: volteo, cualquier ángulo y fondo, un lugar visible para soltar en cada lista y un mapa en vivo de los servidores."
+    ],
+    "fixes": [
+      "Cerrar el launcher durante una partida en Windows ya no cierra el juego sin preguntar.",
+      "Un modpack ya no pierde sus configuraciones al minimizar la instalación, y salir de la pestaña «Modpack» ya no arruina una actualización.",
+      "«Eliminar bibliotecas huérfanas» ya no borra archivos que Forge y NeoForge necesitan, y un archivo dañado de una fuente ahora se descarga de la siguiente.",
+      "La configuración del launcher ya no se restablece por un solo error de lectura, y los cambios de un tema ya no desaparecen al buscar en la configuración.",
+      "Las copias de mundos grandes se pueden restaurar de nuevo, y las copias de mundos eliminados ahora están en «Mundos eliminados».",
+      "Los amigos vuelven a ver que usted está en el juego tras un corte breve de la red, y el juego ya no se inicia mientras se restaura una copia de un mundo o se eliminan chunks."
+    ]
+  },
+  "fr": {
+    "subtitle": "Skins 3D animés avec studio photo, la mascotte Grubie, des sons dans tout le launcher, et des discussions et appels repensés.",
+    "highlights": [
+      "Ajout de skins 3D animés : dans la garde-robe, ils dansent, font des figures et tiennent des objets, avec 48 nouveaux mouvements, des armures, des décors et vos propres poses.",
+      "Ajout de « Studio photo » et « Peindre le skin » : prenez une photo ou une animation de votre skin avec vos amis et dessinez directement sur le modèle.",
+      "Ajout de la mascotte Grubie, un golem de pierre : il vit sur les écrans vides, porte des blocs pendant les installations et figure sur 20 stickers de discussion. Il peut être masqué dans les paramètres.",
+      "Ajout de sons dans tout le launcher, des boutons au lancement, aux installations et aux appels : jeu de sons Minecraft ou Grubie et un interrupteur pour chaque groupe.",
+      "Discussions, groupes et appels améliorés : mentions avec @, recherche et modification des messages, brouillons, blocage de joueurs et raccourcis d’appel qui marchent aussi par-dessus le jeu.",
+      "Ajout de « Skins » et « Thèmes » dans le profil : ils montrent ce que vous et les autres joueurs avez publié.",
+      "Éditeur d’images, glisser-déposer et vérification de la connexion améliorés : miroir, angle libre et arrière-plan, emplacement de dépôt visible dans chaque liste et carte des serveurs en direct."
+    ],
+    "fixes": [
+      "Fermer le launcher pendant une partie sous Windows ne ferme plus le jeu sans demander.",
+      "Un modpack ne perd plus ses configs quand son installation est réduite, et quitter l’onglet « Modpack » n’abîme plus une mise à jour.",
+      "« Supprimer les bibliothèques orphelines » n’efface plus les fichiers dont Forge et NeoForge ont besoin, et un fichier abîmé d’une source est désormais téléchargé depuis la suivante.",
+      "Les paramètres du launcher ne sont plus réinitialisés après une seule erreur de lecture, et les modifications d’un thème ne disparaissent plus lors d’une recherche dans les paramètres.",
+      "Les sauvegardes de grands mondes peuvent de nouveau être restaurées, et celles des mondes supprimés se trouvent désormais dans « Mondes supprimés ».",
+      "Vos amis voient de nouveau que vous êtes en jeu après une brève coupure du réseau, et le jeu ne démarre plus pendant la restauration d’un monde ou la suppression de chunks."
+    ]
+  },
+  "pl": {
+    "subtitle": "Żywe skiny 3D ze studiem zdjęć, maskotka Grubie, dźwięki w całym launcherze oraz odświeżone czaty i rozmowy.",
+    "highlights": [
+      "Dodano żywe skiny 3D: w garderobie tańczą, robią sztuczki i trzymają przedmioty. Jest 48 nowych ruchów, zbroja, scenerie i własne pozy.",
+      "Dodano „Studio zdjęć” i „Malowanie skina”: można zrobić zdjęcie lub animację skina ze znajomymi i rysować prosto na modelu.",
+      "Dodano maskotkę Grubie, kamiennego golema: mieszka na pustych ekranach, nosi bloki podczas instalacji i występuje na 20 naklejkach na czacie. Można go ukryć w ustawieniach.",
+      "Dodano dźwięki w całym launcherze, od przycisków po uruchamianie, instalacje i rozmowy: zestaw Minecraft lub Grubie i osobny przełącznik dla każdej grupy.",
+      "Ulepszono czaty, grupy i rozmowy: wzmianki przez @, wyszukiwanie i edycja wiadomości, szkice, blokowanie graczy i skróty klawiszowe rozmowy, które działają też w trakcie gry.",
+      "Dodano „Skiny” i „Motywy” w profilu: widać tam, co opublikował właściciel profilu i inni gracze.",
+      "Ulepszono edytor obrazów, przeciąganie i sprawdzanie połączenia: odbicie, dowolny kąt i tło, widoczne miejsce upuszczenia na każdej liście i mapa serwerów na żywo."
+    ],
+    "fixes": [
+      "Zamknięcie launchera podczas gry w systemie Windows nie zamyka już gry bez pytania.",
+      "Modpack nie traci już konfiguracji po zminimalizowaniu instalacji, a wyjście z karty „Modpack” nie psuje już aktualizacji.",
+      "„Usuń osierocone biblioteki” nie usuwa już plików potrzebnych Forge i NeoForge, a uszkodzony plik z jednego źródła jest teraz pobierany z następnego.",
+      "Ustawienia launchera nie resetują się już po jednym błędzie odczytu, a zmiany motywu nie znikają podczas wyszukiwania w ustawieniach.",
+      "Kopie dużych światów znów można przywrócić, a kopie usuniętych światów są teraz w sekcji „Usunięte światy”.",
+      "Znajomi znów widzą, że trwa gra, po krótkiej przerwie w sieci, a gra nie uruchamia się już w trakcie przywracania kopii świata lub usuwania chunków."
+    ]
+  },
+  "pt": {
+    "subtitle": "Skins 3D com vida e estúdio de fotos, o mascote Grubie, sons em todo o launcher e conversas e chamadas renovadas.",
+    "highlights": [
+      "Adicionadas skins 3D com vida: no guarda-roupa elas dançam, fazem truques e seguram itens, com 48 movimentos novos, armaduras, cenários e poses próprias.",
+      "Adicionados “Estúdio de fotos” e “Pintar a skin”: tire uma foto ou faça uma animação da sua skin com amigos e desenhe direto no modelo.",
+      "Adicionado o mascote Grubie, um golem de pedra: ele vive nas telas vazias, carrega blocos durante as instalações e aparece em 20 figurinhas do chat. Dá para ocultá-lo nas configurações.",
+      "Adicionados sons em todo o launcher, dos botões ao início do jogo, às instalações e às chamadas: conjunto Minecraft ou Grubie e um botão de ligar para cada grupo.",
+      "Melhorados os chats, grupos e chamadas: menções com @, busca e edição de mensagens, rascunhos, bloqueio de jogadores e atalhos da chamada que também funcionam sobre o jogo.",
+      "Adicionados “Skins” e “Temas” ao perfil: eles mostram o que você e outros jogadores publicaram.",
+      "Melhorados o editor de imagens, o arrastar e a verificação de conexão: espelhamento, qualquer ângulo e fundo, um lugar visível para soltar em cada lista e um mapa ao vivo dos servidores."
+    ],
+    "fixes": [
+      "Fechar o launcher durante uma partida no Windows não fecha mais o jogo sem perguntar.",
+      "Um modpack não perde mais as configs quando a instalação é minimizada, e sair da aba “Modpack” não estraga mais uma atualização.",
+      "“Excluir bibliotecas órfãs” não apaga mais arquivos de que o Forge e o NeoForge precisam, e um arquivo corrompido de uma fonte agora é baixado da próxima.",
+      "As configurações do launcher não são mais redefinidas por um único erro de leitura, e as mudanças de um tema não somem mais ao buscar nas configurações.",
+      "Os backups de mundos grandes podem ser restaurados de novo, e os backups de mundos excluídos agora ficam em “Mundos excluídos”.",
+      "Os amigos voltam a ver que você está no jogo após uma queda curta da rede, e o jogo não inicia mais enquanto um backup de mundo é restaurado ou chunks são excluídos."
+    ]
+  },
+  "tr": {
+    "subtitle": "Fotoğraf stüdyolu canlı 3D skinler, maskot Grubie, tüm başlatıcıda sesler ve yenilenen sohbetler ile görüşmeler.",
+    "highlights": [
+      "Canlı 3D skinler eklendi: gardıropta dans ediyor, numaralar yapıyor ve eşya tutuyorlar. 48 yeni hareket, zırhlar, sahneler ve kendi pozlarınız var.",
+      "“Fotoğraf stüdyosu” ve “Skini boyama” eklendi: skininizin arkadaşlarınızla fotoğrafını veya animasyonunu çekin ve doğrudan modelin üzerine çizin.",
+      "Taş golem maskot Grubie eklendi: boş ekranlarda yaşıyor, kurulum sırasında blok taşıyor ve 20 sohbet çıkartmasında yer alıyor. Ayarlardan gizlenebilir.",
+      "Düğmelerden başlatmaya, kurulumlara ve görüşmelere kadar tüm başlatıcıya sesler eklendi: Minecraft veya Grubie ses seti ve her grup için ayrı bir anahtar var.",
+      "Sohbetler, gruplar ve görüşmeler geliştirildi: @ ile bahsetme, mesaj arama ve düzenleme, taslaklar, oyuncu engelleme ve oyunun üzerinde de çalışan görüşme kısayolları.",
+      "Profile “Skinler” ve “Temalar” eklendi: sizin ve diğer oyuncuların yayımladıklarını gösteriyor.",
+      "Resim düzenleyici, sürükleme ve bağlantı kontrolü geliştirildi: çevirme, istenen açı ve arka plan, her listede görünür bırakma yeri ve sunucuların canlı haritası."
+    ],
+    "fixes": [
+      "Windows’ta oyun sırasında başlatıcıyı kapatmak artık oyunu sormadan kapatmıyor.",
+      "Kurulumu simge durumuna küçültülen mod paketi artık yapılandırmalarını kaybetmiyor, “Mod paketi” sekmesinden çıkmak da güncellemeyi bozmuyor.",
+      "“Sahipsiz kütüphaneleri sil” artık Forge ve NeoForge’un ihtiyaç duyduğu dosyaları silmiyor, bir kaynaktan bozuk gelen dosya da artık sonraki kaynaktan indiriliyor.",
+      "Başlatıcı ayarları artık tek bir okuma hatası yüzünden sıfırlanmıyor, tema değişiklikleri de ayarlarda arama yapınca kaybolmuyor.",
+      "Büyük dünyaların yedekleri yeniden geri yüklenebiliyor, silinen dünyaların yedekleri de artık “Silinen dünyalar” altında duruyor.",
+      "Kısa bir ağ kesintisinden sonra arkadaşlarınız oyunda olduğunuzu yeniden görüyor, dünya yedeği geri yüklenirken veya yığınlar silinirken de oyun artık başlamıyor."
+    ]
+  }
+}

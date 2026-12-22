@@ -1,6 +1,6 @@
 {
   "name": "grubie-launcher",
-  "version": "2.3.4",
+  "version": "2.3.5",
   "description": "Nextgen Minecraft Launcher",
   "main": "./out/main/index.js",
   "author": "MOJI",
