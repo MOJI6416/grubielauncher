@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import minecraftFontUrl from "skinview3d/assets/minecraft.woff2";
 import { ISkinData } from "@/types/Skin";
 import {
   Dialog,
@@ -8,34 +7,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { PhotoStudio } from "@renderer/features/skins/SkinDialogs";
 import { SkinStage } from "@renderer/features/skins/SkinStage";
-import { Skeleton } from "@/components/ui/skeleton";
+import type { StudioStart } from "@renderer/features/skins/studioStart";
 import { Hint } from "@renderer/components/Hint";
-import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
-
-let minecraftFontPromise: Promise<void> | null = null;
-
-function ensureMinecraftFont(): Promise<void> {
-  if (typeof document === "undefined" || !("fonts" in document)) {
-    return Promise.resolve();
-  }
-
-  if (!minecraftFontPromise) {
-    const face = new FontFace(
-      "Minecraft",
-      `url(${minecraftFontUrl}) format("woff2")`,
-    );
-    document.fonts.add(face);
-    minecraftFontPromise = face
-      .load()
-      .then(() => undefined)
-      .catch(ignoreFailure);
-  }
-
-  return minecraftFontPromise;
-}
-
-void ensureMinecraftFont();
 
 export function SkinView({
   skinData,
@@ -47,25 +22,9 @@ export function SkinView({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
-  const [isFontReady, setIsFontReady] = useState(
-    () =>
-      typeof document !== "undefined" &&
-      "fonts" in document &&
-      document.fonts.check("16px Minecraft"),
-  );
+  const [photoStart, setPhotoStart] = useState<StudioStart | null>(null);
 
-  useEffect(() => {
-    if (isFontReady) return;
-
-    let cancelled = false;
-    void ensureMinecraftFont().finally(() => {
-      if (!cancelled) setIsFontReady(true);
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [isFontReady]);
+  if (photoStart) return <PhotoStudio start={photoStart} onClose={onClose} />;
 
   return (
     <Dialog
@@ -87,17 +46,14 @@ export function SkinView({
           </Hint>
         </DialogHeader>
 
-        {isFontReady ? (
-          <SkinStage
-            className="h-[420px]"
-            skinUrl={skinData.skin}
-            capeUrl={skinData.cape}
-            nickname={nickname}
-            minHeight={360}
-          />
-        ) : (
-          <Skeleton className="h-[420px] rounded-xl" />
-        )}
+        <SkinStage
+          className="h-[420px]"
+          skinUrl={skinData.skin}
+          capeUrl={skinData.cape}
+          nickname={nickname}
+          minHeight={360}
+          onPhoto={setPhotoStart}
+        />
       </DialogContent>
     </Dialog>
   );

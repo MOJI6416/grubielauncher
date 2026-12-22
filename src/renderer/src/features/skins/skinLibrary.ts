@@ -194,13 +194,47 @@ export function findCape(
   return capes.find((cape) => cape.id === capeId) ?? null;
 }
 
-export function exportFileName(name: string, hash: string): string {
-  const cleaned = name
+function fileSafe(name: string): string {
+  return name
     .trim()
     .replace(/[\\/:*?"<>|]+/g, "-")
     .replace(/\s+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 40);
+}
+
+const PAINTED_SUFFIX = /-paint(-[0-9a-f]{6})?$/;
+
+export function paintedName(name: string): string {
+  const cleaned = fileSafe(name);
+  const base =
+    cleaned && !isGeneratedSkinName(cleaned)
+      ? cleaned.replace(PAINTED_SUFFIX, "").slice(0, 32)
+      : "skin";
+
+  return `${base}-paint`;
+}
+
+export function photoFileName(
+  names: string[],
+  taken: Date,
+  extension: string,
+): string {
+  const people = names.map(fileSafe).filter(Boolean).slice(0, 5).join("-");
+  const digits = (value: number) => String(value).padStart(2, "0");
+  const day = [taken.getFullYear(), taken.getMonth() + 1, taken.getDate()]
+    .map(digits)
+    .join("-");
+  const time = [taken.getHours(), taken.getMinutes(), taken.getSeconds()]
+    .map(digits)
+    .join("");
+  const stamp = `${day}-${time}`;
+
+  return `${(people || "skin").slice(0, 60)}-${stamp}.${extension}`;
+}
+
+export function exportFileName(name: string, hash: string): string {
+  const cleaned = fileSafe(name);
 
   const base = cleaned && !isGeneratedSkinName(cleaned) ? cleaned : hash.slice(0, 12);
 
