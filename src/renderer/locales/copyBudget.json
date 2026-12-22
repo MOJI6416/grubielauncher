@@ -12,7 +12,7 @@
     "multiSentence": 0
   },
   "achievements": {
-    "chars": 5352,
+    "chars": 5332,
     "explanatory": 124,
     "long": 0,
     "multiSentence": 0
@@ -557,8 +557,14 @@
     "long": 0,
     "multiSentence": 0
   },
+  "skin3d": {
+    "chars": 1383,
+    "explanatory": 5,
+    "long": 0,
+    "multiSentence": 4
+  },
   "skinStage": {
-    "chars": 299,
+    "chars": 298,
     "explanatory": 0,
     "long": 0,
     "multiSentence": 0
@@ -714,9 +720,9 @@
     "multiSentence": 4
   },
   "_total": {
-    "chars": 167106,
-    "explanatory": 770,
+    "chars": 168468,
+    "explanatory": 775,
     "long": 1,
-    "multiSentence": 43
+    "multiSentence": 47
   }
 }

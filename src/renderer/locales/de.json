@@ -6037,7 +6037,6 @@
     "cancelTask": "Abbrechen"
   },
   "skinStage": {
-    "animation": "Animation",
     "animations": {
       "none": "Keine Animation",
       "idle": "Stehen",
@@ -6045,7 +6044,8 @@
       "run": "Laufen",
       "fly": "Fliegen",
       "wave": "Winken",
-      "crouch": "Schleichen"
+      "crouch": "Schleichen",
+      "dance": "Tanzen"
     },
     "autoRotate": "Automatisch drehen",
     "outerLayer": "Zweite Ebene",
@@ -6058,6 +6058,160 @@
     "unavailable": {
       "webgl": "3D-Vorschau nicht verfügbar: Die Grafikkarte oder ihr Treiber unterstützt WebGL nicht",
       "error": "Die 3D-Vorschau ist nicht gestartet – der Skin wird von vorne gezeigt"
+    }
+  },
+  "skin3d": {
+    "view": "Skin-Ansicht",
+    "scene": "Szene",
+    "time": "Tageszeit",
+    "noGame": "Kein Spiel installiert",
+    "noGameHint": "Gegenstände, Rüstung und Blöcke stammen aus Ihrem Spiel. Installieren Sie eine Version.",
+    "gear": {
+      "title": "Items und Rüstung",
+      "right": "Rechte Hand",
+      "left": "Linke Hand",
+      "empty": "Nichts",
+      "armor": "Rüstung",
+      "pieces": "Rüstungsteile",
+      "enchanted": "Verzauberungsglanz"
+    },
+    "items": {
+      "netherite_sword": "Netheritschwert",
+      "diamond_sword": "Diamantschwert",
+      "netherite_axe": "Netheritaxt",
+      "diamond_axe": "Diamantaxt",
+      "diamond_pickaxe": "Diamantspitzhacke",
+      "bow": "Bogen",
+      "fishing_rod": "Angel",
+      "torch": "Fackel",
+      "shield": "Schild",
+      "golden_apple": "Goldener Apfel",
+      "totem": "Totem der Unsterblichkeit"
+    },
+    "armor": {
+      "netherite": "Netherit",
+      "diamond": "Diamant",
+      "gold": "Gold",
+      "iron": "Eisen",
+      "chainmail": "Kettenrüstung",
+      "leather": "Leder"
+    },
+    "pieces": {
+      "helmet": "Helm",
+      "chest": "Harnisch",
+      "legs": "Beinschutz",
+      "boots": "Stiefel"
+    },
+    "motion": {
+      "title": "Bewegungen und Posen",
+      "moves": "Bewegungen",
+      "poses": "Posen",
+      "saved": "Gespeicherte Posen",
+      "own": "Eigene Pose einstellen",
+      "ownShort": "Eigene Pose"
+    },
+    "poses": {
+      "sit": "Sitzen",
+      "victory": "Sieg",
+      "bow": "Verbeugung",
+      "dance": "Im Tanz",
+      "zombie": "Wie ein Zombie",
+      "salute": "Salutieren"
+    },
+    "scenes": {
+      "none": "Keine Szene",
+      "grass": "Grasblock",
+      "nether": "Nether",
+      "end": "Das Ende"
+    },
+    "times": {
+      "day": "Tag",
+      "night": "Nacht"
+    },
+    "outer": {
+      "volume": "Räumlich",
+      "flat": "Flach",
+      "hidden": "Ausgeblendet"
+    },
+    "pose": {
+      "mirror": "Beide Seiten bewegen",
+      "reset": "Gerade hinstellen",
+      "save": "Pose speichern",
+      "name": "Name der Pose",
+      "saveFailed": "Pose nicht gespeichert",
+      "tooMany": "Bis zu {{count}} Posen möglich. Löschen Sie einige.",
+      "saved": "Pose gespeichert",
+      "delete": "„{{name}}“ löschen",
+      "done": "Fertig",
+      "hint": "Ziehen Sie an Arm, Bein, Kopf oder Körper"
+    },
+    "compare": {
+      "title": "Vorher und nachher",
+      "before": "Vorher",
+      "after": "Nachher"
+    },
+    "photo": {
+      "open": "Skin-Foto",
+      "title": "Fotostudio",
+      "description": "Kamera mit der Maus drehen, mit dem Mausrad zoomen.",
+      "people": "Wer ist im Bild",
+      "addFriend": "Freund",
+      "noFriends": "Alle Freunde sind schon im Bild oder die Liste ist leer",
+      "remove": "{{name}} entfernen",
+      "unnamed": "Skin",
+      "names": "Namen über den Köpfen",
+      "background": "Hintergrund",
+      "backgrounds": {
+        "none": "Kein",
+        "color": "Farbe",
+        "scene": "Szene"
+      },
+      "pickColor": "Farbe wählen",
+      "transparent": "transparenter Hintergrund",
+      "shot": "Aufnahme",
+      "kinds": {
+        "photo": "Foto",
+        "clip": "Animation"
+      },
+      "format": "Bildformat",
+      "formats": {
+        "square": "1:1",
+        "tall": "3:4",
+        "wide": "16:9"
+      },
+      "size": "Größe in Pixeln",
+      "turning": "Um sich selbst drehen",
+      "saved": "Aufnahme gespeichert",
+      "saveFailed": "Aufnahme nicht gespeichert",
+      "sendFailed": "Aufnahme nicht gesendet"
+    },
+    "paint": {
+      "open": "Skin bemalen",
+      "title": "Skin bemalen",
+      "hint": "Malen Sie direkt auf dem Modell. Zum Drehen daneben ziehen.",
+      "redo": "Wiederholen",
+      "tool": "Werkzeug",
+      "tools": {
+        "brush": "Pinsel",
+        "eraser": "Radierer",
+        "fill": "Füllen",
+        "picker": "Pipette"
+      },
+      "mirror": "Auf beiden Seiten malen",
+      "size": "Pinselgröße",
+      "layer": "Ebene",
+      "layers": {
+        "body": "Körper",
+        "outer": "Zweite Ebene"
+      },
+      "color": "Farbe",
+      "skinColors": "Farben des Skins",
+      "basicColors": "Grundfarben",
+      "save": "Neu speichern",
+      "saveFailed": "Skin nicht gespeichert",
+      "leaveQuestion": "Die Zeichnung ist nicht gespeichert. Beenden?",
+      "stay": "Bleiben",
+      "leave": "Beenden"
     }
   },
   "home": {

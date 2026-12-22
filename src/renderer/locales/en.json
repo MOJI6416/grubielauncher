@@ -6037,7 +6037,6 @@
     "cancelTask": "Stop"
   },
   "skinStage": {
-    "animation": "Animation",
     "animations": {
       "none": "No animation",
       "idle": "Idle",
@@ -6045,7 +6044,8 @@
       "run": "Run",
       "fly": "Fly",
       "wave": "Wave",
-      "crouch": "Sneak"
+      "crouch": "Sneak",
+      "dance": "Dance"
     },
     "autoRotate": "Auto-rotate",
     "outerLayer": "Second layer",
@@ -6058,6 +6058,160 @@
     "unavailable": {
       "webgl": "3D preview unavailable: the graphics card or its driver does not support WebGL",
       "error": "The 3D preview did not start — the skin is shown from the front"
+    }
+  },
+  "skin3d": {
+    "view": "Skin view",
+    "scene": "Scene",
+    "time": "Time of day",
+    "noGame": "No game installed",
+    "noGameHint": "Items, armor and blocks come from your game. Install any version.",
+    "gear": {
+      "title": "Items and armor",
+      "right": "Right hand",
+      "left": "Left hand",
+      "empty": "Nothing",
+      "armor": "Armor",
+      "pieces": "Armor pieces",
+      "enchanted": "Enchantment glint"
+    },
+    "items": {
+      "netherite_sword": "Netherite sword",
+      "diamond_sword": "Diamond sword",
+      "netherite_axe": "Netherite axe",
+      "diamond_axe": "Diamond axe",
+      "diamond_pickaxe": "Diamond pickaxe",
+      "bow": "Bow",
+      "fishing_rod": "Fishing rod",
+      "torch": "Torch",
+      "shield": "Shield",
+      "golden_apple": "Golden apple",
+      "totem": "Totem of undying"
+    },
+    "armor": {
+      "netherite": "Netherite",
+      "diamond": "Diamond",
+      "gold": "Golden",
+      "iron": "Iron",
+      "chainmail": "Chainmail",
+      "leather": "Leather"
+    },
+    "pieces": {
+      "helmet": "Helmet",
+      "chest": "Chestplate",
+      "legs": "Leggings",
+      "boots": "Boots"
+    },
+    "motion": {
+      "title": "Moves and poses",
+      "moves": "Moves",
+      "poses": "Poses",
+      "saved": "Saved poses",
+      "own": "Make your own pose",
+      "ownShort": "Own pose"
+    },
+    "poses": {
+      "sit": "Sitting",
+      "victory": "Victory",
+      "bow": "Bow",
+      "dance": "Dancing",
+      "zombie": "Like a zombie",
+      "salute": "Salute"
+    },
+    "scenes": {
+      "none": "No scene",
+      "grass": "Grass block",
+      "nether": "The Nether",
+      "end": "The End"
+    },
+    "times": {
+      "day": "Day",
+      "night": "Night"
+    },
+    "outer": {
+      "volume": "Volumetric",
+      "flat": "Flat",
+      "hidden": "Hidden"
+    },
+    "pose": {
+      "mirror": "Move both sides",
+      "reset": "Stand straight",
+      "save": "Save the pose",
+      "name": "Pose name",
+      "saveFailed": "The pose was not saved",
+      "tooMany": "You can keep up to {{count}} poses. Delete some.",
+      "saved": "Pose saved",
+      "delete": "Delete “{{name}}”",
+      "done": "Done",
+      "hint": "Drag an arm, a leg, the head or the body"
+    },
+    "compare": {
+      "title": "Before and after",
+      "before": "Before",
+      "after": "After"
+    },
+    "photo": {
+      "open": "Skin photo",
+      "title": "Photo studio",
+      "description": "Turn the camera with the mouse, zoom with the wheel.",
+      "people": "Who is in the photo",
+      "addFriend": "Friend",
+      "noFriends": "All friends are in the photo or the list is empty",
+      "remove": "Remove {{name}}",
+      "unnamed": "Skin",
+      "names": "Nicknames above heads",
+      "background": "Background",
+      "backgrounds": {
+        "none": "None",
+        "color": "Color",
+        "scene": "Scene"
+      },
+      "pickColor": "Pick a color",
+      "transparent": "transparent background",
+      "shot": "Shot",
+      "kinds": {
+        "photo": "Photo",
+        "clip": "Animation"
+      },
+      "format": "Frame shape",
+      "formats": {
+        "square": "1:1",
+        "tall": "3:4",
+        "wide": "16:9"
+      },
+      "size": "Size in pixels",
+      "turning": "Spin in place",
+      "saved": "Shot saved",
+      "saveFailed": "The shot was not saved",
+      "sendFailed": "The shot was not sent"
+    },
+    "paint": {
+      "open": "Paint the skin",
+      "title": "Paint the skin",
+      "hint": "Draw right on the model. Drag beside it to turn it.",
+      "redo": "Redo",
+      "tool": "Tool",
+      "tools": {
+        "brush": "Brush",
+        "eraser": "Eraser",
+        "fill": "Fill",
+        "picker": "Color picker"
+      },
+      "mirror": "Draw on both sides",
+      "size": "Brush size",
+      "layer": "Layer",
+      "layers": {
+        "body": "Body",
+        "outer": "Second layer"
+      },
+      "color": "Color",
+      "skinColors": "Skin colors",
+      "basicColors": "Basic colors",
+      "save": "Save as new",
+      "saveFailed": "The skin was not saved",
+      "leaveQuestion": "The drawing is not saved. Leave?",
+      "stay": "Stay",
+      "leave": "Leave"
     }
   },
   "home": {
