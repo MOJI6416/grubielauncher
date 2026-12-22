@@ -234,3 +234,62 @@ describe("a sync that stops half way", () => {
     expect(await modsOnDisk()).toEqual(["new.jar"]);
   });
 });
+
+describe("a published cover", () => {
+  async function watchCovers(version: any) {
+    const { getDefaultStore } = await import("jotai");
+    const { selectedVersionAtom, versionsAtom } = await import(
+      "@renderer/stores/atoms"
+    );
+    const { selectedCoverAtom } = await import(
+      "@renderer/features/instances/atoms"
+    );
+    const store = getDefaultStore();
+    store.set(versionsAtom, [version]);
+    store.set(selectedVersionAtom, version);
+
+    const listed: string[][] = [];
+    const selected: string[] = [];
+    store.sub(versionsAtom, () =>
+      listed.push(store.get(versionsAtom).map((item) => item.version.image)),
+    );
+    store.sub(selectedCoverAtom, () =>
+      selected.push(store.get(selectedCoverAtom)),
+    );
+    return { listed, selected };
+  }
+
+  function withCover() {
+    const pack = publishedModpack();
+    pack.conf.image = "https://x/cover.png";
+    return pack;
+  }
+
+  beforeEach(() => {
+    checkBehaviour = async () => {};
+    vi.stubGlobal("fetch", async () => new Response("png"));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("reaches every list once the instance is saved", async () => {
+    const { syncShare } = await import("./version");
+    const version = makeVersion();
+    const { listed, selected } = await watchCovers(version);
+
+    await syncShare(version, [], {} as any, "token", withCover());
+
+    expect(listed).toEqual([["https://x/cover.png"]]);
+    expect(selected).toEqual(["https://x/cover.png"]);
+  });
+
+  it("is not announced when the instance could not be saved", async () => {
+    const { syncShare } = await import("./version");
+    const version = { ...makeVersion(), save: async () => false };
+    const { listed } = await watchCovers(version);
+
+    await expect(
+      syncShare(version, [], {} as any, "token", withCover()),
+    ).rejects.toThrow("did not save");
+    expect(listed).toEqual([]);
+  });
+});

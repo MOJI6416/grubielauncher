@@ -42,6 +42,7 @@ import {
   shouldReportStaleLocalShareFiles,
 } from "./shareSyncPure";
 import { ownerRecordFor } from "./versionPure";
+import { announceSavedInstance } from "@renderer/features/instances/instanceRevision";
 import { loaderChangeErrorKey } from "@renderer/features/instances/loaderUpdate";
 export {
   isOwner,
@@ -234,6 +235,8 @@ export async function syncShare(
   if (!(await version.save())) {
     throw new Error("share sync did not save the instance config");
   }
+
+  announceSavedInstance();
 
   if (!serversWritten) {
     throw new Error("share sync did not write servers.dat");
