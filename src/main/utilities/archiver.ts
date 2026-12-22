@@ -1,39 +1,27 @@
+import { promises as fsp } from "fs";
 import fs from "fs-extra";
-import { close, open, read } from "fs";
 import path from "path";
-import { Readable, Transform } from "stream";
-import { pipeline } from "stream/promises";
-import yauzl from "yauzl";
-import type {
-  Entry,
-  Options as ZipOptions,
-  ZipFile,
-  ZipFileOptions,
-} from "yauzl";
-import { inflateRawSync } from "zlib";
 import { getSafeExtractPath } from "./archivePaths";
 import { detachHardLink } from "./contentStore";
+import { writeFully } from "./zipFormat";
+import {
+  hasMismatchedSizes,
+  openZipBuffer,
+  openZipFile,
+  type ZipReader,
+  type ZipRecord,
+} from "./zipReader";
 import { writeZipArchive } from "./zipWriter";
 
 export { getSafeExtractPath };
 
 const MAX_ARCHIVE_BYTES = 512 * 1024 * 1024;
-const MAX_ARCHIVE_ENTRIES = 100_000;
+const DIRECTORY_LIMITS = { maxEntries: 100_000 };
 const MAX_ENTRY_BYTES = 256 * 1024 * 1024;
 const MAX_TOTAL_UNCOMPRESSED_BYTES = 4 * 1024 * 1024 * 1024;
 const MAX_COMPRESSION_RATIO = 200;
 const MIN_RATIO_CHECK_BYTES = 4 * 1024 * 1024;
 const EXTRACT_CONCURRENCY = 8;
-const READ_AHEAD_BYTES = 64 * 1024;
-const STREAM_CHUNK_BYTES = 512 * 1024;
-const INLINE_ENTRY_BYTES = 1024 * 1024;
-
-const ZIP_OPTIONS: ZipOptions = {
-  lazyEntries: true,
-  autoClose: false,
-  decodeStrings: false,
-  validateEntrySizes: true,
-};
 
 export interface ArchiveLimits {
   maxArchiveBytes?: number;
@@ -62,11 +50,6 @@ export type ExtractProgressListener = (
   totalBytes: number,
 ) => void;
 
-interface ZipDirectoryRecord {
-  entry: Entry;
-  info: ZipEntryInfo;
-}
-
 interface DirectoryLimits {
   maxEntryBytes: number;
   maxTotalUncompressedBytes: number;
@@ -88,103 +71,8 @@ export interface ZipArchive {
 
 const entrySources = new WeakMap<
   ZipArchiveEntry,
-  { zipFile: ZipFile; entry: Entry }
+  { reader: ZipReader; record: ZipRecord }
 >();
-
-class RangeReader extends yauzl.RandomAccessReader {
-  private window: Buffer;
-  private windowStart = 0;
-
-  constructor(
-    private readonly fd: number | null,
-    private readonly size: number,
-    data?: Buffer,
-  ) {
-    super();
-    this.window = data ?? Buffer.alloc(0);
-  }
-
-  private cached(start: number, end: number): Buffer | null {
-    const offset = start - this.windowStart;
-    if (offset < 0 || end - this.windowStart > this.window.length) return null;
-    return this.window.subarray(offset, end - this.windowStart);
-  }
-
-  read(
-    buffer: Buffer,
-    offset: number,
-    length: number,
-    position: number,
-    callback: (error: Error | null, bytesRead?: number) => void,
-  ): void {
-    const hit = this.cached(position, position + length);
-    if (hit || this.fd === null) {
-      process.nextTick(callback, null, hit ? hit.copy(buffer, offset) : 0);
-      return;
-    }
-
-    const chunk = Buffer.allocUnsafe(
-      Math.max(length, Math.min(READ_AHEAD_BYTES, this.size - position)),
-    );
-    read(this.fd, chunk, 0, chunk.length, position, (error, bytesRead) => {
-      if (error) {
-        callback(error);
-        return;
-      }
-      this.window = chunk.subarray(0, bytesRead);
-      this.windowStart = position;
-      callback(null, this.window.copy(buffer, offset, 0, length));
-    });
-  }
-
-  _readStreamForRange(start: number, end: number): Readable {
-    const hit = this.cached(start, end);
-    if (hit || this.fd === null) {
-      return Readable.from(hit ? [hit] : [], { objectMode: false });
-    }
-
-    const fd = this.fd;
-    let position = start;
-    return new Readable({
-      highWaterMark: READ_AHEAD_BYTES,
-      read() {
-        const length = Math.min(STREAM_CHUNK_BYTES, end - position);
-        if (length <= 0) {
-          this.push(null);
-          return;
-        }
-        const chunk = Buffer.allocUnsafe(length);
-        read(fd, chunk, 0, length, position, (error, bytesRead) => {
-          if (error) {
-            this.destroy(error);
-            return;
-          }
-          if (bytesRead === 0) {
-            this.push(null);
-            return;
-          }
-          position += bytesRead;
-          this.push(chunk.subarray(0, bytesRead));
-          if (position >= end) this.push(null);
-        });
-      },
-    });
-  }
-
-  close(callback: (error: Error | null) => void): void {
-    if (this.fd === null) process.nextTick(callback, null);
-    else close(this.fd, callback);
-  }
-}
-
-function fromReader(reader: RangeReader, size: number): Promise<ZipFile> {
-  return new Promise((resolve, reject) =>
-    yauzl.fromRandomAccessReader(reader, size, ZIP_OPTIONS, (error, zipFile) => {
-      if (error || !zipFile) reject(error ?? new Error("Cannot open zip archive"));
-      else resolve(zipFile);
-    }),
-  );
-}
 
 function assertEntrySizes(
   name: string,
@@ -216,51 +104,46 @@ async function assertArchiveFile(zipPath: string, maxArchiveBytes: number) {
   }
 }
 
-async function openZipFile(zipPath: string): Promise<ZipFile> {
-  const fd = await new Promise<number>((resolve, reject) =>
-    open(zipPath, "r", (error, value) => (error ? reject(error) : resolve(value))),
-  );
-
+async function openChecked(
+  opening: Promise<ZipReader>,
+  limits: DirectoryLimits,
+): Promise<ZipReader> {
+  const reader = await opening;
   try {
-    const { size } = await fs.fstat(fd);
-    return await fromReader(new RangeReader(fd, size), size);
+    assertDirectory(reader.records, limits);
+    return reader;
   } catch (error) {
-    close(fd, () => {});
+    await reader.close();
     throw error;
   }
 }
 
-async function toArchive(
-  zipFile: ZipFile,
-  limits: DirectoryLimits,
-): Promise<ZipArchive> {
-  let records: ZipDirectoryRecord[];
-  try {
-    records = await readZipDirectory(zipFile, limits);
-  } catch (error) {
-    zipFile.close();
-    throw error;
-  }
-
+function toArchive(reader: ZipReader): ZipArchive {
   const entries: ZipArchiveEntry[] = [];
   const byName = new Map<string, ZipArchiveEntry>();
+  const bySlashedName = new Map<string, ZipArchiveEntry>();
 
-  for (const { entry, info } of records) {
-    const item: ZipArchiveEntry = {
-      entryName: info.name,
-      isDirectory: info.isDirectory,
-      size: info.size,
-      compressedSize: info.compressedSize,
-    };
-    entrySources.set(item, { zipFile, entry });
-    entries.push(item);
-    if (!byName.has(item.entryName)) byName.set(item.entryName, item);
+  const createEntry = (record: ZipRecord, name: string, isDirectory: boolean) => {
+    const { size, compressedSize } = record;
+    const entry = { entryName: name, isDirectory, size, compressedSize };
+    entrySources.set(entry, { reader, record });
+    return entry;
+  };
+
+  for (const record of reader.records) {
+    const entry = createEntry(record, record.name, record.isDirectory);
+    entries.push(entry);
+    byName.set(entry.entryName, entry);
+    if (record.isDirectory && record.size > 0) {
+      const name = record.name.slice(0, -1);
+      bySlashedName.set(name, createEntry(record, name, false));
+    }
   }
 
   return {
     getEntries: () => entries,
-    getEntry: (name) => byName.get(name) ?? null,
-    close: () => zipFile.close(),
+    getEntry: (name) => byName.get(name) ?? bySlashedName.get(name) ?? null,
+    close: () => void reader.close().catch(() => undefined),
   };
 }
 
@@ -278,7 +161,8 @@ export async function openArchive(
   limits?: ArchiveLimits,
 ): Promise<ZipArchive> {
   await assertArchiveFile(zipPath, limits?.maxArchiveBytes ?? MAX_ARCHIVE_BYTES);
-  return toArchive(await openZipFile(zipPath), archiveLimits(limits));
+  const opening = openZipFile(zipPath, DIRECTORY_LIMITS);
+  return toArchive(await openChecked(opening, archiveLimits(limits)));
 }
 
 export async function openArchiveBuffer(
@@ -289,11 +173,8 @@ export async function openArchiveBuffer(
     throw new Error("Zip archive exceeds compressed size limit");
   }
 
-  const zipFile = await fromReader(
-    new RangeReader(null, data.length, data),
-    data.length,
-  );
-  return toArchive(zipFile, archiveLimits(limits));
+  const opening = openZipBuffer(data, DIRECTORY_LIMITS);
+  return toArchive(await openChecked(opening, archiveLimits(limits)));
 }
 
 export async function withArchive<T>(
@@ -320,35 +201,7 @@ export async function readEntryData(entry: ZipArchiveEntry): Promise<Buffer> {
 
   const source = entrySources.get(entry);
   if (!source) throw new Error(`Unknown zip entry: "${entry.entryName}"`);
-  if (source.entry.isEncrypted()) {
-    throw new Error("Encrypted zip entries are not supported");
-  }
-
-  const method = source.entry.compressionMethod;
-  const inline = entry.size <= INLINE_ENTRY_BYTES && (method === 0 || method === 8);
-  const stream = await openEntryStream(source.zipFile, source.entry, inline);
-  const raw = await collectStream(stream, inline ? entry.compressedSize : entry.size);
-  const data =
-    inline && method === 8
-      ? inflateRawSync(raw, { maxOutputLength: Math.max(1, entry.size) })
-      : raw;
-
-  if (data.length !== entry.size) {
-    throw new Error(`Invalid decompressed zip entry size: "${entry.entryName}"`);
-  }
-  return data;
-}
-
-async function collectStream(stream: Readable, size: number): Promise<Buffer> {
-  const chunks: Buffer[] = [];
-  let length = 0;
-  for await (const chunk of stream) {
-    const part = chunk as Buffer;
-    length += part.length;
-    if (length > size) break;
-    chunks.push(part);
-  }
-  return chunks.length === 1 ? chunks[0] : Buffer.concat(chunks, Math.min(length, size));
+  return source.reader.read(source.record);
 }
 
 export async function readArchiveEntry(
@@ -366,62 +219,6 @@ export async function readArchiveEntry(
   );
 }
 
-function readNextEntry(zipFile: ZipFile): Promise<Entry | null> {
-  return new Promise((resolve, reject) => {
-    const detach = () => {
-      zipFile.off("entry", onEntry);
-      zipFile.off("end", onEnd);
-      zipFile.off("error", onError);
-    };
-    const onEntry = (entry: Entry) => {
-      detach();
-      resolve(entry);
-    };
-    const onEnd = () => {
-      detach();
-      resolve(null);
-    };
-    const onError = (error: Error) => {
-      detach();
-      reject(error);
-    };
-
-    zipFile.on("entry", onEntry);
-    zipFile.on("end", onEnd);
-    zipFile.on("error", onError);
-    zipFile.readEntry();
-  });
-}
-
-function openEntryStream(
-  zipFile: ZipFile,
-  entry: Entry,
-  raw = false,
-): Promise<Readable> {
-  const options = (raw ? { decodeFileData: false } : {}) as ZipFileOptions;
-  return new Promise((resolve, reject) => {
-    zipFile.openReadStream(entry, options, (error, stream) => {
-      if (error || !stream) {
-        reject(error ?? new Error(`Cannot read zip entry: ${entry.fileName}`));
-      } else {
-        resolve(stream);
-      }
-    });
-  });
-}
-
-function toEntryInfo(entry: Entry): ZipEntryInfo {
-  const rawName = entry.fileName as unknown as Buffer;
-  const lastByte = rawName[rawName.length - 1];
-
-  return {
-    name: rawName.toString("utf8").split("\\").join("/"),
-    isDirectory: lastByte === 47 || lastByte === 92,
-    size: entry.uncompressedSize,
-    compressedSize: entry.compressedSize,
-  };
-}
-
 function streamLimits(limits: StreamArchiveLimits): DirectoryLimits {
   return {
     maxEntryBytes: limits.maxTotalUncompressedBytes,
@@ -429,60 +226,85 @@ function streamLimits(limits: StreamArchiveLimits): DirectoryLimits {
   };
 }
 
-async function readZipDirectory(
-  zipFile: ZipFile,
+function assertDirectory(
+  records: readonly ZipRecord[],
   limits: DirectoryLimits,
-): Promise<ZipDirectoryRecord[]> {
-  if (zipFile.entryCount > MAX_ARCHIVE_ENTRIES) {
-    throw new Error("Zip archive contains too many entries");
-  }
-
-  const records: ZipDirectoryRecord[] = [];
+): void {
   let totalSize = 0;
 
-  for (
-    let entry = await readNextEntry(zipFile);
-    entry;
-    entry = await readNextEntry(zipFile)
-  ) {
-    if (entry.isEncrypted() && !limits.allowEncrypted) {
-      throw new Error("Encrypted zip entries are not supported");
-    }
-
-    const info = toEntryInfo(entry);
-
-    if (!info.isDirectory) {
-      assertEntrySizes(
-        info.name,
-        info.size,
-        info.compressedSize,
-        limits.maxEntryBytes,
-      );
-      totalSize += info.size;
-      if (totalSize > limits.maxTotalUncompressedBytes) {
-        throw new Error("Zip archive exceeds uncompressed size limit");
+  for (const record of records) {
+    const { name, size, compressedSize } = record;
+    if (!limits.allowEncrypted) {
+      if (record.isEncrypted) {
+        throw new Error("Encrypted zip entries are not supported");
+      }
+      if (hasMismatchedSizes(record)) {
+        throw new Error(`Invalid stored zip entry size: "${name}"`);
       }
     }
+    if (record.isDirectory) continue;
 
-    records.push({ entry, info });
+    assertEntrySizes(name, size, compressedSize, limits.maxEntryBytes);
+    totalSize += size;
+    if (totalSize > limits.maxTotalUncompressedBytes) {
+      throw new Error("Zip archive exceeds uncompressed size limit");
+    }
   }
+}
 
-  return records;
+async function openStreamed(
+  zipPath: string,
+  limits: StreamArchiveLimits,
+): Promise<ZipReader> {
+  await assertArchiveFile(zipPath, limits.maxArchiveBytes);
+  return openChecked(
+    openZipFile(zipPath, DIRECTORY_LIMITS),
+    streamLimits(limits),
+  );
 }
 
 export async function listZipEntries(
   zipPath: string,
   limits: StreamArchiveLimits,
 ): Promise<ZipEntryInfo[]> {
-  await assertArchiveFile(zipPath, limits.maxArchiveBytes);
-  const zipFile = await openZipFile(zipPath);
+  const reader = await openStreamed(zipPath, limits);
+  await reader.close();
+  return reader.records.map(({ name, isDirectory, size, compressedSize }) => ({
+    name,
+    isDirectory,
+    size,
+    compressedSize,
+  }));
+}
 
+async function extractRecord(
+  reader: ZipReader,
+  record: ZipRecord,
+  target: string,
+  onBytes?: (bytes: number) => void,
+): Promise<void> {
+  const options = { verifiesChecksum: true };
+
+  if (reader.isWhole(record)) {
+    const data = await reader.read(record, options);
+    await detachHardLink(target);
+    await fs.writeFile(target, data);
+    onBytes?.(data.length);
+    return;
+  }
+
+  await detachHardLink(target);
+  const handle = await fsp.open(target, "w");
   try {
-    return (await readZipDirectory(zipFile, streamLimits(limits))).map(
-      (record) => record.info,
-    );
+    let position = 0;
+    const append = async (chunk: Buffer) => {
+      await writeFully(handle, chunk, position);
+      position += chunk.length;
+      onBytes?.(chunk.length);
+    };
+    await reader.transfer(record, append, options);
   } finally {
-    zipFile.close();
+    await handle.close();
   }
 }
 
@@ -492,90 +314,65 @@ export async function extractZipEntries(
   limits: StreamArchiveLimits,
   onProgress?: ExtractProgressListener,
 ): Promise<number> {
-  await assertArchiveFile(zipPath, limits.maxArchiveBytes);
-  const zipFile = await openZipFile(zipPath);
+  const reader = await openStreamed(zipPath, limits);
 
   try {
     const directories = new Set<string>();
-    const targets = new Set<string>();
-    const jobs: { entry: Entry; target: string; size: number }[] = [];
+    const jobs = new Map<string, ZipRecord>();
     let resolved = 0;
+    let totalBytes = 0;
 
-    for (const { entry, info } of await readZipDirectory(zipFile, streamLimits(limits))) {
-      const target = resolveTargetPath(info.name);
+    for (const record of reader.records) {
+      const target = resolveTargetPath(record.name);
       if (target === null) continue;
 
       resolved++;
 
-      if (info.isDirectory) {
+      if (record.isDirectory) {
         directories.add(target);
         continue;
       }
 
-      if (targets.has(target)) {
-        throw new Error(`Duplicate zip entry target: "${info.name}"`);
+      if (jobs.has(target)) {
+        throw new Error(`Duplicate zip entry target: "${record.name}"`);
       }
 
-      targets.add(target);
       directories.add(path.dirname(target));
-      jobs.push({ entry, target, size: info.size });
+      jobs.set(target, record);
+      totalBytes += record.size;
     }
 
     for (const directory of directories) {
       await fs.ensureDir(directory);
     }
 
-    const totalBytes = jobs.reduce((sum, job) => sum + job.size, 0);
     let processedBytes = 0;
-    let nextJob = 0;
-    let failed = false;
-
     onProgress?.(0, totalBytes);
-
-    const countBytes = (listener: ExtractProgressListener) =>
-      new Transform({
-        transform(chunk: Buffer, _encoding, callback) {
-          processedBytes += chunk.length;
-          listener(processedBytes, totalBytes);
-          callback(null, chunk);
-        },
-      });
-
-    const worker = async () => {
-      while (!failed && nextJob < jobs.length) {
-        const job = jobs[nextJob++];
-
-        try {
-          const source = await openEntryStream(zipFile, job.entry);
-          await detachHardLink(job.target);
-          const destination = fs.createWriteStream(job.target);
-
-          if (onProgress) {
-            await pipeline(source, countBytes(onProgress), destination);
-          } else {
-            await pipeline(source, destination);
-          }
-        } catch (error) {
-          failed = true;
-          throw error;
+    const countBytes = onProgress
+      ? (bytes: number) => {
+          processedBytes += bytes;
+          onProgress(processedBytes, totalBytes);
         }
+      : undefined;
+
+    const queue = jobs.entries();
+    const failures: unknown[] = [];
+    const worker = async () => {
+      for (const [target, record] of queue) {
+        if (failures.length > 0) return;
+        await extractRecord(reader, record, target, countBytes).catch((error) =>
+          failures.push(error),
+        );
       }
     };
 
-    await Promise.all(
-      Array.from({ length: Math.min(EXTRACT_CONCURRENCY, jobs.length) }, worker),
-    );
+    await Promise.all(Array.from({ length: EXTRACT_CONCURRENCY }, worker));
+    if (failures.length > 0) throw failures[0];
 
     return resolved;
   } finally {
-    zipFile.close();
+    await reader.close();
   }
-}
-
-async function streamToBuffer(stream: Readable): Promise<Buffer> {
-  const chunks: Buffer[] = [];
-  for await (const chunk of stream) chunks.push(chunk as Buffer);
-  return Buffer.concat(chunks);
 }
 
 export async function readZipEntries(
@@ -583,23 +380,23 @@ export async function readZipEntries(
   names: ReadonlySet<string>,
   limits: StreamArchiveLimits,
 ): Promise<Map<string, Buffer>> {
-  await assertArchiveFile(zipPath, limits.maxArchiveBytes);
-  const zipFile = await openZipFile(zipPath);
+  const reader = await openStreamed(zipPath, limits);
 
   try {
-    const found = new Map<string, Buffer>();
-    for (const { entry, info } of await readZipDirectory(zipFile, streamLimits(limits))) {
-      if (info.isDirectory || !names.has(info.name) || found.has(info.name)) {
-        continue;
+    const wanted = new Map<string, ZipRecord>();
+    for (const record of reader.records) {
+      if (!record.isDirectory && names.has(record.name)) {
+        wanted.set(record.name, record);
       }
-      found.set(
-        info.name,
-        await streamToBuffer(await openEntryStream(zipFile, entry)),
-      );
+    }
+
+    const found = new Map<string, Buffer>();
+    for (const [name, record] of wanted) {
+      found.set(name, await reader.read(record));
     }
     return found;
   } finally {
-    zipFile.close();
+    await reader.close();
   }
 }
 
