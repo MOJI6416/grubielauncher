@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import type { StickerItem } from "./catalog";
 import { loadLottie, loadStickerData, stickerPoster } from "./stickerData";
 import { isMotionReduced } from "@/lib/motionPreference";
+import { GrubieSticker } from "./GrubieSticker";
 
 const EMOJI_FONT =
   '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
@@ -21,19 +22,29 @@ function prefersReducedMotion() {
   return isMotionReduced();
 }
 
-function StickerViewComponent({
-  sticker,
-  size,
-  mode = "preview",
-  playOnAppear = false,
-  className,
-}: {
+export interface StickerViewProps {
   sticker: StickerItem;
   size: number;
   mode?: StickerMode;
   playOnAppear?: boolean;
   className?: string;
-}) {
+}
+
+function StickerViewComponent(props: StickerViewProps) {
+  return props.sticker.clip ? (
+    <GrubieSticker {...props} clip={props.sticker.clip} />
+  ) : (
+    <LottieSticker {...props} />
+  );
+}
+
+function LottieSticker({
+  sticker,
+  size,
+  mode = "preview",
+  playOnAppear = false,
+  className,
+}: StickerViewProps) {
   const rootRef = useRef<HTMLSpanElement | null>(null);
   const hostRef = useRef<HTMLSpanElement | null>(null);
   const animationRef = useRef<AnimationItem | null>(null);

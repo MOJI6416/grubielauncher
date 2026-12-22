@@ -23,7 +23,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
@@ -56,6 +55,7 @@ import {
   type DayMetric,
 } from "./packAnalytics";
 import { usePackAnalytics } from "./usePackAuthor";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const LEVEL_BAR: Record<CrashLevel, string> = {
   ok: "bg-success/70",
@@ -386,9 +386,10 @@ export function PackAnalyticsView({ code }: { code: string }) {
   return (
     <Empty className="min-h-0 flex-1 rounded-xl bg-surface-2">
       <EmptyHeader>
-        <EmptyMedia variant="icon">
-          {isFailed ? <TriangleAlert /> : <Users />}
-        </EmptyMedia>
+        <GrubieMedia
+          icon={isFailed ? TriangleAlert : Users}
+          mood={isFailed ? "broken" : "think"}
+        />
         <EmptyTitle>
           {t(
             isFailed

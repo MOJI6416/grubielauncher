@@ -321,6 +321,24 @@ export function InterfaceSection({
           />
         )}
 
+        {visible("mascot") && (
+          <SettingRow
+            entry="mascot"
+            htmlFor="settings-mascot"
+            title={t("settings.interface.mascot")}
+            query={query}
+            changed={isChanged("mascot")}
+            onReset={() => reset("mascot")}
+            control={
+              <Switch
+                id="settings-mascot"
+                checked={settings.mascot}
+                onCheckedChange={(value) => commit({ mascot: value })}
+              />
+            }
+          />
+        )}
+
         {visible("sounds") && (
           <SettingRow
             entry="sounds"

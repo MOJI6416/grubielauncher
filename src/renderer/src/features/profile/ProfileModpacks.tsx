@@ -31,7 +31,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
 } from "@/components/ui/empty";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
 import { formatNumber } from "@renderer/utilities/numbers";
@@ -48,6 +47,8 @@ import { formatDay, formatRelative } from "@renderer/utilities/date";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
 import { Hint } from "@renderer/components/Hint";
 import { Panel } from "@renderer/components/layout/Panel";
+import type { GrubieProps } from "@renderer/features/grubie/GrubieCanvas";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 import { useOwnModpacks } from "./useProfileData";
 import { packShareCode, publishedShareCodes } from "./ownPacks";
 import { PublishingHints } from "./ProfileHints";
@@ -202,11 +203,13 @@ export function ProfileModpacks({ user }: { user: IUser }) {
             ) : !isBackendOnline ? (
               <PacksEmpty
                 icon={AlertTriangle}
+                mood="offline"
                 text={t("app.backendUnavailable")}
               />
             ) : modpacks.isError ? (
               <PacksEmpty
                 icon={AlertTriangle}
+                mood="broken"
                 text={t("ownModpacks.loadError")}
                 action={
                   <Button
@@ -219,7 +222,11 @@ export function ProfileModpacks({ user }: { user: IUser }) {
                 }
               />
             ) : list.length === 0 ? (
-              <PacksEmpty icon={Boxes} text={t("ownModpacks.noModpacks")} />
+              <PacksEmpty
+                icon={Boxes}
+                mood="build"
+                text={t("ownModpacks.noModpacks")}
+              />
             ) : (
               <div className="grid gap-1.5">
                 <RemovalList sourceKeys={listKeys}>
@@ -370,20 +377,20 @@ function UnpublishedPanel({
 }
 
 function PacksEmpty({
-  icon: Icon,
+  icon,
+  mood,
   text,
   action,
 }: {
   icon: typeof Boxes;
+  mood: GrubieProps["mood"];
   text: string;
   action?: React.ReactNode;
 }) {
   return (
     <Empty className="h-44 flex-none px-8">
       <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <Icon />
-        </EmptyMedia>
+        <GrubieMedia icon={icon} mood={mood} size={1} />
         <EmptyDescription>{text}</EmptyDescription>
       </EmptyHeader>
       {action && <EmptyContent>{action}</EmptyContent>}

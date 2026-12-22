@@ -706,6 +706,7 @@
       "nature": "Naturaleza y comida"
     },
     "stickerPacks": {
+      "grubie": "Grubie",
       "noto": "Emoji animados"
     },
     "stickerCredit": "Noto Emoji Animation © Google",
@@ -2065,6 +2066,7 @@
         "graphite": "Grafito"
       },
       "seasonalDecor": "Decoración festiva",
+      "mascot": "Mascota Grubie",
       "gamepad": "Control con mando",
       "gamepadDescription": "El stick o la cruceta mueven el foco, A pulsa, B vuelve atrás y ☰ juega la instancia",
       "bigMode": "Modo grande",
@@ -2264,6 +2266,10 @@
       "seasonalDecor": {
         "title": "Decoración festiva",
         "keywords": "halloween festivo temporada evento tema decoración calabaza murciélagos año nuevo navidad ventana launcher"
+      },
+      "mascot": {
+        "title": "Mascota Grubie",
+        "keywords": "grubie mascota gólem personaje animación pantallas vacías"
       },
       "sidebarCollapsed": {
         "title": "Barra lateral contraída",

@@ -13,6 +13,8 @@ import { Hint, HintProvider } from "./components/Hint";
 import { applyWindowAppearance } from "./features/theme/windowAppearance";
 import { formatBytes } from "./utilities/file";
 import { describeUpdateError } from "./features/appUpdate/updateError";
+import type { ClipName } from "./features/grubie/engine/clips";
+import { WindowGrubie } from "./features/grubie/WindowGrubie";
 
 const api = window.api;
 
@@ -31,6 +33,15 @@ interface UpdaterProgress {
   total: number;
 }
 
+const UPDATER_MOOD: Record<UpdaterStatus, ClipName> = {
+  checking: "search",
+  available: "carry",
+  downloading: "carry",
+  downloaded: "idle",
+  "not-available": "idle",
+  error: "broken",
+};
+
 const emptyProgress: UpdaterProgress = {
   percent: 0,
   bytesPerSecond: 0,
@@ -47,6 +58,7 @@ const App = () => {
   const [version, setVersion] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [progress, setProgress] = useState<UpdaterProgress>(emptyProgress);
+  const [mascot, setMascot] = useState<boolean | null>(null);
   const realEventRef = useRef(false);
 
   const { t } = useTranslation();
@@ -62,9 +74,10 @@ const App = () => {
   }, []);
 
   useEffect(() => {
-    void applyWindowAppearance().then((lang) =>
-      lang ? changeAppLanguage(lang) : undefined,
-    );
+    void applyWindowAppearance().then((appearance) => {
+      setMascot(appearance?.mascot ?? false);
+      if (appearance) void changeAppLanguage(appearance.lang);
+    });
   }, []);
 
   useEffect(() => {
@@ -167,14 +180,26 @@ const App = () => {
   return (
     <div className="flex h-screen items-center justify-center text-foreground">
       <div className="h-full w-full rounded-xl border border-border bg-card p-5 text-center">
-        <img
-          width={48}
-          height={48}
-          src={icon}
-          draggable={false}
-          alt="Grubie Launcher"
-          className="mx-auto size-12 rounded-xl"
-        />
+        <div className="flex h-12 items-end justify-center">
+          {mascot === true && (
+            <WindowGrubie
+              size={1}
+              mood={UPDATER_MOOD[status]}
+              reaction={status === "downloaded" ? "cheer" : null}
+              progress={percent / 100}
+            />
+          )}
+          {mascot === false && (
+            <img
+              width={48}
+              height={48}
+              src={icon}
+              draggable={false}
+              alt="Grubie Launcher"
+              className="size-12 rounded-xl"
+            />
+          )}
+        </div>
 
         <div className="mt-4 flex min-h-10 items-center justify-center gap-2">
           {status === "checking" && (

@@ -18,7 +18,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
@@ -34,6 +33,7 @@ import { formatBadge, friendPlaces, type FriendPlace } from "./peopleHub";
 import { joinBlockReason } from "./presence";
 import { FriendHeads } from "./ServerFriends";
 import { PeopleStartSkeleton } from "./FriendsSkeleton";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 interface PeopleStartPanelProps {
   entries: FriendEntry[];
@@ -145,9 +145,7 @@ export function PeopleStartPanel({
     return (
       <Empty className={EMPTY}>
         <EmptyHeader>
-          <EmptyMedia variant="icon" className="text-warning">
-            <PlugZap />
-          </EmptyMedia>
+          <GrubieMedia icon={PlugZap} mood="offline" />
           <EmptyTitle>{t("friends.sessionLost")}</EmptyTitle>
           <EmptyDescription>{t("friends.sessionLostHint")}</EmptyDescription>
         </EmptyHeader>
@@ -164,9 +162,7 @@ export function PeopleStartPanel({
     return (
       <Empty className={EMPTY}>
         <EmptyHeader>
-          <EmptyMedia variant="icon" className="text-warning">
-            <CircleAlert />
-          </EmptyMedia>
+          <GrubieMedia icon={CircleAlert} mood="broken" />
           <EmptyTitle>{t("friends.listLoadError")}</EmptyTitle>
           <EmptyDescription>{reasonOf(listError)}</EmptyDescription>
         </EmptyHeader>
@@ -203,9 +199,7 @@ export function PeopleStartPanel({
       <Panel className="flex-1" action={requestsLink}>
         <Empty className="h-full">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Users />
-            </EmptyMedia>
+            <GrubieMedia icon={Users} mood="campfire" />
             <EmptyTitle>{t("friends.noFriends")}</EmptyTitle>
             <EmptyDescription>{t("friends.noFriendsHint")}</EmptyDescription>
           </EmptyHeader>
@@ -229,9 +223,7 @@ export function PeopleStartPanel({
       {!hasActivity ? (
         <Empty className={EMPTY}>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Users />
-            </EmptyMedia>
+            <GrubieMedia icon={Users} mood="fish" />
             <EmptyTitle>{t("friends.hub.quietTitle")}</EmptyTitle>
             <EmptyDescription>{t("friends.hub.quietHint")}</EmptyDescription>
           </EmptyHeader>

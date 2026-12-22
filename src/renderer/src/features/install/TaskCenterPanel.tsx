@@ -69,9 +69,10 @@ import {
 import {
   Empty,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
+import { GrubieTrack } from "@renderer/features/grubie/GrubieTrack";
 
 const STAGE_LOG_VISIBLE = 5;
 const STAGE_ROW_HEIGHT = 28;
@@ -217,6 +218,21 @@ function ActiveTask() {
           {progress.isIndeterminate ? "…" : `${percent}%`}
         </span>
       </div>
+
+      <GrubieTrack
+        className="-mb-3"
+        percent={progress.isIndeterminate ? null : percent}
+        mood={
+          isDone
+            ? "idle"
+            : isPaused
+              ? "sit"
+              : progress.operation === "integrity"
+                ? "search"
+                : "carry"
+        }
+        reaction={isDone ? "cheer" : null}
+      />
 
       <Progress
         value={progress.isIndeterminate ? 100 : percent}
@@ -558,9 +574,7 @@ function TasksEmpty() {
   return (
     <Empty className="px-6 py-10">
       <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <HardDriveDownload />
-        </EmptyMedia>
+        <GrubieMedia icon={HardDriveDownload} mood="sleep" />
         <EmptyTitle>{t("taskCenter.empty")}</EmptyTitle>
       </EmptyHeader>
     </Empty>

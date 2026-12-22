@@ -26,7 +26,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { IGameLogDiagnosis, IGameLogFile } from "@/types/GameLog";
@@ -62,6 +61,7 @@ import { showFailureToast } from "@renderer/utilities/failures";
 import { countFeature } from "@renderer/features/usage/usage";
 import { navigate } from "@renderer/navigation/navigate";
 import { instanceKey } from "@renderer/features/instances/selectors";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 const LIVE_FILE_POLL_MS = 4000;
@@ -427,9 +427,7 @@ export function LogsPanel({
     return (
       <Empty className="h-full rounded-xl bg-surface-2">
         <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <ScrollText />
-          </EmptyMedia>
+          <GrubieMedia icon={ScrollText} mood="read" />
           <EmptyTitle>{t("logs.emptyTitle")}</EmptyTitle>
           <EmptyDescription>{t("logs.emptyHint")}</EmptyDescription>
         </EmptyHeader>

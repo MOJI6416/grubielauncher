@@ -13,7 +13,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
@@ -33,6 +32,7 @@ import { showMilestoneInFeed } from "@renderer/features/whatsNew/milestone";
 import { useCurrentRelease } from "@renderer/features/whatsNew/useCurrentRelease";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { PageHeader } from "@renderer/components/layout/PageHeader";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 export function NewsScreen() {
   const { t } = useTranslation();
@@ -94,9 +94,7 @@ export function NewsScreen() {
   const body = !isNetwork ? (
     <Empty className="surface-lit h-full rounded-xl bg-surface-2">
       <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <CloudOff />
-        </EmptyMedia>
+        <GrubieMedia icon={CloudOff} mood="offline" />
         <EmptyTitle>{t("news.offlineTitle")}</EmptyTitle>
         <EmptyDescription>{t("news.offlineHint")}</EmptyDescription>
       </EmptyHeader>
@@ -106,9 +104,7 @@ export function NewsScreen() {
   ) : !cards.length ? (
     <Empty className="surface-lit h-full rounded-xl bg-surface-2">
       <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <Newspaper />
-        </EmptyMedia>
+        <GrubieMedia icon={Newspaper} mood={hasError ? "offline" : "mail"} />
         <EmptyTitle>
           {hasError ? t("news.loadFailed") : t("news.empty")}
         </EmptyTitle>

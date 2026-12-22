@@ -204,7 +204,7 @@
     "multiSentence": 0
   },
   "friends": {
-    "chars": 8341,
+    "chars": 8346,
     "explanatory": 30,
     "long": 0,
     "multiSentence": 0
@@ -528,7 +528,7 @@
     "multiSentence": 0
   },
   "settings": {
-    "chars": 11657,
+    "chars": 11681,
     "explanatory": 44,
     "long": 0,
     "multiSentence": 0
@@ -720,7 +720,7 @@
     "multiSentence": 4
   },
   "_total": {
-    "chars": 170178,
+    "chars": 170207,
     "explanatory": 783,
     "long": 1,
     "multiSentence": 47

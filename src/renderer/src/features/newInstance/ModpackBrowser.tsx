@@ -64,7 +64,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -75,6 +74,7 @@ import { InstanceCover } from "@renderer/features/instances/InstanceCover";
 import { KeyValue } from "@renderer/components/layout/KeyValue";
 import { usePackContents } from "./usePackContents";
 import { SearchField } from "@renderer/components/SearchField";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const api = window.api;
 
@@ -431,13 +431,10 @@ export function ModpackBrowser({
             ) : items.length === 0 ? (
               <Empty className="h-full px-8">
                 <EmptyHeader>
-                  <EmptyMedia variant="icon">
-                    {catalog.error || offlineReason ? (
-                      <CircleAlert className="text-destructive" />
-                    ) : (
-                      <Search />
-                    )}
-                  </EmptyMedia>
+                  <GrubieMedia
+                    icon={catalog.error || offlineReason ? CircleAlert : Search}
+                    mood={catalog.error || offlineReason ? "offline" : "search"}
+                  />
                   <EmptyTitle>
                     {offlineReason
                       ? t("shell.offline.internet")
@@ -592,9 +589,7 @@ export function ModpackBrowser({
           ) : !detail.project ? (
             <Empty className="h-full px-6">
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <Package />
-                </EmptyMedia>
+                <GrubieMedia icon={Package} mood="sit" />
                 <EmptyDescription>
                   {t("newInstance.pickModpackHint")}
                 </EmptyDescription>
@@ -637,9 +632,7 @@ export function ModpackBrowser({
                 contents.status === "failed" ? (
                   <Empty className="min-h-0 flex-1 gap-2 px-6">
                     <EmptyHeader>
-                      <EmptyMedia variant="icon">
-                        <CircleAlert className="text-destructive" />
-                      </EmptyMedia>
+                      <GrubieMedia icon={CircleAlert} mood="offline" size={1} />
                       <EmptyDescription>
                         {t("packContent.failed", {
                           site: providerName(detail.project.provider),

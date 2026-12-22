@@ -14,7 +14,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Hint } from "@renderer/components/Hint";
@@ -27,6 +26,7 @@ import { instanceUpdatesAtom } from "@renderer/features/instances/updateCheck";
 import { instanceKey } from "@renderer/features/instances/selectors";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
 import { AgentSuggestionId, pickSuggestions } from "./suggestions";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const SUGGESTION_ICON: Record<AgentSuggestionId, typeof Bug> = {
   crashNamed: Bug,
@@ -76,9 +76,7 @@ export function AgentEmptyState({
   return (
     <Empty className="min-h-0 gap-3 px-8">
       <EmptyHeader className="max-w-md">
-        <EmptyMedia variant="icon">
-          <Sparkles />
-        </EmptyMedia>
+        <GrubieMedia icon={Sparkles} mood="idle" greeting="wave" />
         <EmptyTitle className="text-base">{t("agent.emptyTitle")}</EmptyTitle>
         <EmptyDescription className="text-xs leading-5">
           {t("agent.emptyHint")}

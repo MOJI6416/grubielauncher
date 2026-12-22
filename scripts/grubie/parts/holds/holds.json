@@ -1,0 +1,659 @@
+{
+  "hold-hammer-1": {
+    "file": "hold-hammer-1.png",
+    "w": 17,
+    "h": 36,
+    "pivot": [
+      11,
+      27
+    ]
+  },
+  "hold-hammer-2": {
+    "file": "hold-hammer-2.png",
+    "w": 25,
+    "h": 32,
+    "pivot": [
+      6,
+      24
+    ]
+  },
+  "hold-hammer-3": {
+    "file": "hold-hammer-3.png",
+    "w": 34,
+    "h": 23,
+    "pivot": [
+      7,
+      17
+    ]
+  },
+  "hold-hammer-4": {
+    "file": "hold-hammer-4.png",
+    "w": 35,
+    "h": 13,
+    "pivot": [
+      8,
+      6
+    ]
+  },
+  "hold-hammer-5": {
+    "file": "hold-hammer-5.png",
+    "w": 36,
+    "h": 18,
+    "pivot": [
+      8,
+      12
+    ]
+  },
+  "hold-magnifier-center": {
+    "file": "hold-magnifier-center.png",
+    "w": 32,
+    "h": 30,
+    "pivot": [
+      24,
+      23
+    ]
+  },
+  "hold-magnifier-left": {
+    "file": "hold-magnifier-left.png",
+    "w": 32,
+    "h": 30,
+    "pivot": [
+      24,
+      23
+    ]
+  },
+  "hold-magnifier-right": {
+    "file": "hold-magnifier-right.png",
+    "w": 32,
+    "h": 30,
+    "pivot": [
+      24,
+      23
+    ]
+  },
+  "hold-magnifier-blink": {
+    "file": "hold-magnifier-blink.png",
+    "w": 32,
+    "h": 30,
+    "pivot": [
+      24,
+      23
+    ]
+  },
+  "easel-1": {
+    "file": "easel-1.png",
+    "w": 20,
+    "h": 34,
+    "pivot": [
+      10,
+      33
+    ]
+  },
+  "easel-2": {
+    "file": "easel-2.png",
+    "w": 20,
+    "h": 34,
+    "pivot": [
+      10,
+      33
+    ]
+  },
+  "easel-3": {
+    "file": "easel-3.png",
+    "w": 20,
+    "h": 34,
+    "pivot": [
+      10,
+      33
+    ]
+  },
+  "hold-brush-1": {
+    "file": "hold-brush-1.png",
+    "w": 22,
+    "h": 11,
+    "pivot": [
+      8,
+      5
+    ]
+  },
+  "hold-brush-2": {
+    "file": "hold-brush-2.png",
+    "w": 23,
+    "h": 11,
+    "pivot": [
+      8,
+      5
+    ]
+  },
+  "hold-brush-3": {
+    "file": "hold-brush-3.png",
+    "w": 23,
+    "h": 11,
+    "pivot": [
+      8,
+      5
+    ]
+  },
+  "hold-flag-1": {
+    "file": "hold-flag-1.png",
+    "w": 25,
+    "h": 33,
+    "pivot": [
+      6,
+      24
+    ]
+  },
+  "hold-flag-2": {
+    "file": "hold-flag-2.png",
+    "w": 25,
+    "h": 33,
+    "pivot": [
+      6,
+      24
+    ]
+  },
+  "hold-flag-3": {
+    "file": "hold-flag-3.png",
+    "w": 25,
+    "h": 33,
+    "pivot": [
+      6,
+      24
+    ]
+  },
+  "hold-flag-4": {
+    "file": "hold-flag-4.png",
+    "w": 25,
+    "h": 33,
+    "pivot": [
+      6,
+      24
+    ]
+  },
+  "pond-1": {
+    "file": "pond-1.png",
+    "w": 22,
+    "h": 7,
+    "pivot": [
+      11,
+      6
+    ]
+  },
+  "pond-2": {
+    "file": "pond-2.png",
+    "w": 22,
+    "h": 7,
+    "pivot": [
+      11,
+      6
+    ]
+  },
+  "hold-rod-1": {
+    "file": "hold-rod-1.png",
+    "w": 31,
+    "h": 35,
+    "pivot": [
+      6,
+      27
+    ]
+  },
+  "hold-rod-2": {
+    "file": "hold-rod-2.png",
+    "w": 31,
+    "h": 31,
+    "pivot": [
+      6,
+      23
+    ]
+  },
+  "hold-rod-3": {
+    "file": "hold-rod-3.png",
+    "w": 30,
+    "h": 35,
+    "pivot": [
+      6,
+      26
+    ]
+  },
+  "hold-letter-1": {
+    "file": "hold-letter-1.png",
+    "w": 24,
+    "h": 16,
+    "pivot": [
+      6,
+      10
+    ]
+  },
+  "hold-letter-2": {
+    "file": "hold-letter-2.png",
+    "w": 24,
+    "h": 19,
+    "pivot": [
+      6,
+      13
+    ]
+  },
+  "hold-phone": {
+    "file": "hold-phone.png",
+    "w": 14,
+    "h": 21,
+    "pivot": [
+      8,
+      15
+    ]
+  },
+  "hold-plug-1": {
+    "file": "hold-plug-1.png",
+    "w": 28,
+    "h": 33,
+    "pivot": [
+      8,
+      14
+    ]
+  },
+  "hold-plug-2": {
+    "file": "hold-plug-2.png",
+    "w": 28,
+    "h": 33,
+    "pivot": [
+      8,
+      14
+    ]
+  },
+  "hold-stick-1": {
+    "file": "hold-stick-1.png",
+    "w": 28,
+    "h": 24,
+    "pivot": [
+      6,
+      18
+    ]
+  },
+  "hold-stick-2": {
+    "file": "hold-stick-2.png",
+    "w": 28,
+    "h": 22,
+    "pivot": [
+      6,
+      16
+    ]
+  },
+  "hold-stick-3": {
+    "file": "hold-stick-3.png",
+    "w": 29,
+    "h": 29,
+    "pivot": [
+      6,
+      23
+    ]
+  },
+  "hold-arm-1": {
+    "file": "hold-arm-1.png",
+    "w": 26,
+    "h": 33,
+    "pivot": [
+      13,
+      23
+    ]
+  },
+  "hold-arm-2": {
+    "file": "hold-arm-2.png",
+    "w": 21,
+    "h": 34,
+    "pivot": [
+      6,
+      24
+    ]
+  },
+  "hand-chin": {
+    "file": "hand-chin.png",
+    "w": 12,
+    "h": 16,
+    "pivot": [
+      5,
+      8
+    ]
+  },
+  "hand-scratch-1": {
+    "file": "hand-scratch-1.png",
+    "w": 20,
+    "h": 17,
+    "pivot": [
+      6,
+      5
+    ]
+  },
+  "hand-scratch-2": {
+    "file": "hand-scratch-2.png",
+    "w": 20,
+    "h": 16,
+    "pivot": [
+      6,
+      5
+    ]
+  },
+  "hand-up": {
+    "file": "hand-up.png",
+    "w": 19,
+    "h": 22,
+    "pivot": [
+      13,
+      11
+    ]
+  },
+  "hand-cover": {
+    "file": "hand-cover.png",
+    "w": 19,
+    "h": 14,
+    "pivot": [
+      8,
+      4
+    ]
+  },
+  "peek-ledge": {
+    "file": "peek-ledge.png",
+    "w": 57,
+    "h": 9,
+    "pivot": [
+      28,
+      8
+    ]
+  },
+  "hand-ledge-l": {
+    "file": "hand-ledge-l.png",
+    "w": 13,
+    "h": 9,
+    "pivot": [
+      6,
+      4
+    ]
+  },
+  "hand-ledge-r": {
+    "file": "hand-ledge-r.png",
+    "w": 13,
+    "h": 9,
+    "pivot": [
+      6,
+      4
+    ]
+  },
+  "hold-book-1": {
+    "file": "hold-book-1.png",
+    "w": 38,
+    "h": 18,
+    "pivot": [
+      19,
+      12
+    ]
+  },
+  "hold-book-2": {
+    "file": "hold-book-2.png",
+    "w": 38,
+    "h": 24,
+    "pivot": [
+      19,
+      18
+    ]
+  },
+  "hold-book-3": {
+    "file": "hold-book-3.png",
+    "w": 38,
+    "h": 22,
+    "pivot": [
+      19,
+      16
+    ]
+  },
+  "hold-camera-1": {
+    "file": "hold-camera-1.png",
+    "w": 36,
+    "h": 18,
+    "pivot": [
+      18,
+      12
+    ]
+  },
+  "hold-camera-2": {
+    "file": "hold-camera-2.png",
+    "w": 36,
+    "h": 19,
+    "pivot": [
+      18,
+      13
+    ]
+  },
+  "hold-gamepad-1": {
+    "file": "hold-gamepad-1.png",
+    "w": 36,
+    "h": 13,
+    "pivot": [
+      18,
+      7
+    ]
+  },
+  "hold-gamepad-2": {
+    "file": "hold-gamepad-2.png",
+    "w": 36,
+    "h": 13,
+    "pivot": [
+      18,
+      7
+    ]
+  },
+  "hold-gamepad-3": {
+    "file": "hold-gamepad-3.png",
+    "w": 36,
+    "h": 13,
+    "pivot": [
+      18,
+      7
+    ]
+  },
+  "hold-gift-1": {
+    "file": "hold-gift-1.png",
+    "w": 31,
+    "h": 20,
+    "pivot": [
+      15,
+      16
+    ]
+  },
+  "hold-gift-2": {
+    "file": "hold-gift-2.png",
+    "w": 31,
+    "h": 22,
+    "pivot": [
+      15,
+      18
+    ]
+  },
+  "hold-heart-1": {
+    "file": "hold-heart-1.png",
+    "w": 36,
+    "h": 20,
+    "pivot": [
+      18,
+      16
+    ]
+  },
+  "hold-heart-2": {
+    "file": "hold-heart-2.png",
+    "w": 36,
+    "h": 21,
+    "pivot": [
+      18,
+      16
+    ]
+  },
+  "hold-mug-1": {
+    "file": "hold-mug-1.png",
+    "w": 30,
+    "h": 15,
+    "pivot": [
+      15,
+      9
+    ]
+  },
+  "hold-mug-2": {
+    "file": "hold-mug-2.png",
+    "w": 30,
+    "h": 15,
+    "pivot": [
+      15,
+      9
+    ]
+  },
+  "hold-block": {
+    "file": "hold-block.png",
+    "w": 31,
+    "h": 19,
+    "pivot": [
+      15,
+      15
+    ]
+  },
+  "arm-up-l": {
+    "file": "arm-up-l.png",
+    "w": 20,
+    "h": 17,
+    "pivot": [
+      6,
+      6
+    ]
+  },
+  "arm-up-r": {
+    "file": "arm-up-r.png",
+    "w": 20,
+    "h": 17,
+    "pivot": [
+      13,
+      6
+    ]
+  },
+  "arms-crossed": {
+    "file": "arms-crossed.png",
+    "w": 30,
+    "h": 14,
+    "pivot": [
+      15,
+      7
+    ]
+  },
+  "eye-star": {
+    "file": "eye-star.png",
+    "w": 7,
+    "h": 8,
+    "pivot": [
+      3,
+      4
+    ]
+  },
+  "zed-a": {
+    "file": "zed-a.png",
+    "w": 4,
+    "h": 4,
+    "pivot": [
+      2,
+      2
+    ]
+  },
+  "zed-b": {
+    "file": "zed-b.png",
+    "w": 6,
+    "h": 6,
+    "pivot": [
+      3,
+      3
+    ]
+  },
+  "zed-c": {
+    "file": "zed-c.png",
+    "w": 8,
+    "h": 8,
+    "pivot": [
+      4,
+      4
+    ]
+  },
+  "arm-wave-1": {
+    "file": "arm-wave-1.png",
+    "w": 22,
+    "h": 14,
+    "pivot": [
+      15,
+      6
+    ]
+  },
+  "arm-wave-2": {
+    "file": "arm-wave-2.png",
+    "w": 20,
+    "h": 17,
+    "pivot": [
+      13,
+      6
+    ]
+  },
+  "arm-wave-3": {
+    "file": "arm-wave-3.png",
+    "w": 18,
+    "h": 19,
+    "pivot": [
+      11,
+      6
+    ]
+  },
+  "arm-talk-1": {
+    "file": "arm-talk-1.png",
+    "w": 21,
+    "h": 13,
+    "pivot": [
+      13,
+      8
+    ]
+  },
+  "arm-talk-2": {
+    "file": "arm-talk-2.png",
+    "w": 20,
+    "h": 10,
+    "pivot": [
+      13,
+      5
+    ]
+  },
+  "hold-trophy-1": {
+    "file": "hold-trophy-1.png",
+    "w": 24,
+    "h": 31,
+    "pivot": [
+      14,
+      21
+    ]
+  },
+  "hold-trophy-2": {
+    "file": "hold-trophy-2.png",
+    "w": 24,
+    "h": 31,
+    "pivot": [
+      14,
+      21
+    ]
+  },
+  "scarf-wool": {
+    "file": "scarf-wool.png",
+    "w": 30,
+    "h": 13,
+    "pivot": [
+      17,
+      3
+    ]
+  },
+  "hold-mug-3": {
+    "file": "hold-mug-3.png",
+    "w": 30,
+    "h": 15,
+    "pivot": [
+      15,
+      9
+    ]
+  }
+}

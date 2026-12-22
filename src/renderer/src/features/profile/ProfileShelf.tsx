@@ -8,9 +8,10 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
 } from "@/components/ui/empty";
 import { Panel } from "@renderer/components/layout/Panel";
+import type { GrubieProps } from "@renderer/features/grubie/GrubieCanvas";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 import { networkAtom } from "@renderer/stores/atoms";
 import { formatNumber } from "@renderer/utilities/numbers";
 
@@ -69,10 +70,15 @@ export function ProfileShelf({
         {isLoading ? (
           skeleton
         ) : isHidden ? (
-          <ShelfNote icon={EyeOff} text={t("profile.publicProfileHidden")} />
+          <ShelfNote
+            icon={EyeOff}
+            mood="refuse"
+            text={t("profile.publicProfileHidden")}
+          />
         ) : !isBackendOnline || isError ? (
           <ShelfNote
             icon={AlertTriangle}
+            mood={isBackendOnline ? "broken" : "offline"}
             text={isBackendOnline ? errorText : t("app.backendUnavailable")}
             action={
               isBackendOnline && onRetry ? (
@@ -83,7 +89,12 @@ export function ProfileShelf({
             }
           />
         ) : isEmpty ? (
-          <ShelfNote icon={icon} text={emptyText} action={emptyAction} />
+          <ShelfNote
+            icon={icon}
+            mood="sit"
+            text={emptyText}
+            action={emptyAction}
+          />
         ) : (
           children
         )}
@@ -93,20 +104,20 @@ export function ProfileShelf({
 }
 
 function ShelfNote({
-  icon: Icon,
+  icon,
+  mood,
   text,
   action,
 }: {
   icon: IconComponent;
+  mood: GrubieProps["mood"];
   text: string;
   action?: ReactNode;
 }) {
   return (
     <Empty className="h-44 flex-none px-8">
       <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <Icon />
-        </EmptyMedia>
+        <GrubieMedia icon={icon} mood={mood} size={1} />
         <EmptyDescription>{text}</EmptyDescription>
       </EmptyHeader>
       {action && <EmptyContent>{action}</EmptyContent>}

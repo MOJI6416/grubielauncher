@@ -14,7 +14,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
@@ -56,6 +55,7 @@ import { ignoreFailure } from "@renderer/utilities/ignoreFailure";
 import { SortMenu } from "@renderer/components/SortMenu";
 import { useEntranceWave } from "@renderer/utilities/useEntranceWave";
 import { SearchField } from "@renderer/components/SearchField";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const LOAD_MORE_THRESHOLD = 180;
 const api = window.api;
@@ -106,6 +106,9 @@ export function CommunityBrowser({
     hasError: catalog.error,
     filters,
   });
+
+  const isQuiet =
+    emptyState.action === "none" || emptyState.action === "resetFilters";
 
   const resetFilters = () => {
     setRawQuery("");
@@ -234,14 +237,10 @@ export function CommunityBrowser({
           ) : catalog.items.length === 0 ? (
             <Empty className="h-full px-8">
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  {emptyState.action === "none" ||
-                  emptyState.action === "resetFilters" ? (
-                    <Users />
-                  ) : (
-                    <CircleAlert className="text-destructive" />
-                  )}
-                </EmptyMedia>
+                <GrubieMedia
+                  icon={isQuiet ? Users : CircleAlert}
+                  mood={isQuiet ? "search" : "offline"}
+                />
                 <EmptyTitle>{t(emptyState.titleKey)}</EmptyTitle>
                 <EmptyDescription className="max-w-72 text-xs">
                   {t(emptyState.hintKey)}

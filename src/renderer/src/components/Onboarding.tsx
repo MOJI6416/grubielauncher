@@ -31,6 +31,7 @@ import { PathRows, PathText } from "@renderer/features/dataLocation/PathRows";
 import { DriveChoices } from "@renderer/features/dataLocation/DriveChoices";
 import { LOW_SPACE_BYTES } from "@renderer/features/dataLocation/drives";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
+import { Grubie } from "@renderer/features/grubie/Grubie";
 
 type AwayStep = "account" | "version";
 
@@ -195,6 +196,10 @@ export function Onboarding() {
           mainRef.current?.focus();
         }}
       >
+        <Grubie
+          greeting={hasAccount ? "cheer" : "land"}
+          className="absolute bottom-full left-5 -mb-1"
+        />
         <DialogHeader className="pr-12">
           <DialogTitle>
             {plan

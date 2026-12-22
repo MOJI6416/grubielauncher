@@ -6,9 +6,9 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 export function ServerCreateEmpty({
   blockedReason,
@@ -24,9 +24,7 @@ export function ServerCreateEmpty({
   return (
     <Empty className="h-full rounded-xl bg-surface-2">
       <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <ServerCog />
-        </EmptyMedia>
+        <GrubieMedia icon={ServerCog} mood="build" />
         <EmptyTitle>{t("versions.serverEmpty.title")}</EmptyTitle>
         <EmptyDescription className="max-w-md">
           {t("versions.serverEmpty.hint")}

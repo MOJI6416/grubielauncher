@@ -706,6 +706,7 @@
       "nature": "Nature et nourriture"
     },
     "stickerPacks": {
+      "grubie": "Grubie",
       "noto": "Emoji animés"
     },
     "stickerCredit": "Noto Emoji Animation © Google",
@@ -2065,6 +2066,7 @@
         "graphite": "Graphite"
       },
       "seasonalDecor": "Décorations de fête",
+      "mascot": "Mascotte Grubie",
       "gamepad": "Contrôle à la manette",
       "gamepadDescription": "Le stick ou la croix déplacent le focus, A appuie, B revient en arrière, ☰ lance l’instance",
       "bigMode": "Mode grand écran",
@@ -2264,6 +2266,10 @@
       "seasonalDecor": {
         "title": "Décorations de fête",
         "keywords": "halloween fête saison événement thème décorations citrouille chauves-souris nouvel an noël fenêtre launcher pour"
+      },
+      "mascot": {
+        "title": "Mascotte Grubie",
+        "keywords": "grubie mascotte golem personnage animation écrans vides"
       },
       "sidebarCollapsed": {
         "title": "Barre latérale réduite",

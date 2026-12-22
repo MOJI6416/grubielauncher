@@ -13,7 +13,6 @@ import {
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { RemovalItem, RemovalList } from "@renderer/components/RemovalCollapse";
@@ -27,6 +26,7 @@ import { PlatformIcon } from "./PlatformIcon";
 import type { MsFriend } from "@/shared/msFriends";
 import { MsRequestRow } from "./MsRequests";
 import { keepPendingIds } from "./pendingIds";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 const ANSWER_TIMEOUT_MS = 15000;
 
@@ -343,9 +343,7 @@ export function RequestsPanel({
     return (
       <Empty className="surface-lit min-h-0 flex-1 rounded-xl bg-surface-2">
         <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <Inbox />
-          </EmptyMedia>
+          <GrubieMedia icon={Inbox} mood="mail" />
           <EmptyTitle>{t("friends.noRequests")}</EmptyTitle>
           <EmptyDescription>{t("friends.noRequestsHint")}</EmptyDescription>
         </EmptyHeader>

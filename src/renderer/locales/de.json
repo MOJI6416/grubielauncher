@@ -705,6 +705,7 @@
       "nature": "Natur und Essen"
     },
     "stickerPacks": {
+      "grubie": "Grubie",
       "noto": "Animierte Emoji"
     },
     "stickerCredit": "Noto Emoji Animation © Google",
@@ -2041,6 +2042,7 @@
         "graphite": "Graphit"
       },
       "seasonalDecor": "Festtagsdekoration",
+      "mascot": "Maskottchen Grubie",
       "gamepad": "Steuerung mit Gamepad",
       "gamepadDescription": "Stick oder Steuerkreuz bewegen den Fokus, A drückt, B geht zurück, ☰ startet die Instanz",
       "bigMode": "Großer Modus",
@@ -2240,6 +2242,10 @@
       "seasonalDecor": {
         "title": "Festtagsdekoration",
         "keywords": "halloween feiertag saison event thema dekoration kürbis fledermäuse neujahr weihnachten dekorationen launcher-fenster"
+      },
+      "mascot": {
+        "title": "Maskottchen Grubie",
+        "keywords": "grubie maskottchen golem figur animation leere bildschirme"
       },
       "sidebarCollapsed": {
         "title": "Eingeklappte Seitenleiste",

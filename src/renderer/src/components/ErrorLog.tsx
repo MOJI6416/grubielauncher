@@ -22,7 +22,6 @@ import {
   Empty,
   EmptyDescription,
   EmptyHeader,
-  EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
 import { formatRelative } from "@renderer/utilities/date";
@@ -34,6 +33,7 @@ import { copyWithFeedback } from "@renderer/utilities/copyFeedback";
 import { showUndoToast } from "@renderer/utilities/undoToast";
 import { navigate } from "@renderer/navigation/navigate";
 import { useRedact } from "@renderer/features/streamer/streamerMode";
+import { GrubieMedia } from "@renderer/features/grubie/GrubieMedia";
 
 export function ErrorLogActions() {
   const [errorLog, setErrorLog] = useAtom(errorLogAtom);
@@ -102,9 +102,7 @@ export function ErrorLogView() {
     return (
       <Empty className="surface-lit rounded-xl bg-surface-2 py-10">
         <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <BellOff />
-          </EmptyMedia>
+          <GrubieMedia icon={BellOff} mood="sleep" />
           <EmptyTitle>{t("errorLog.empty")}</EmptyTitle>
           <EmptyDescription>{t("errorLog.description")}</EmptyDescription>
         </EmptyHeader>
