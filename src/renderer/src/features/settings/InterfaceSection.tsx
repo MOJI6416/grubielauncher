@@ -1,6 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import ReactCountryFlag from "react-country-flag";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import {
@@ -34,6 +33,7 @@ import {
 import { formatUiScale, UI_SCALES, type UiScaleOption } from "@/shared/uiScale";
 import { SettingRow, SettingsGroup } from "./SettingsPrimitives";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
+import { CountryFlag } from "@renderer/components/CountryFlag";
 import { Hint } from "@renderer/components/Hint";
 import type { SettingsEntryId } from "./catalog";
 import {
@@ -170,7 +170,7 @@ export function InterfaceSection({
                   <SelectValue>
                     {selected && (
                       <span className="flex min-w-0 items-center gap-2">
-                        <ReactCountryFlag svg countryCode={selected.country} />
+                        <CountryFlag country={selected.country} />
                         <Hint
                           content={selected.label}
                           variant="text"
@@ -186,7 +186,7 @@ export function InterfaceSection({
                   {LANGUAGES.map((item) => (
                     <SelectItem key={item.code} value={item.code}>
                       <span className="flex items-center gap-2">
-                        <ReactCountryFlag svg countryCode={item.country} />
+                        <CountryFlag country={item.country} />
                         {item.label}
                       </span>
                     </SelectItem>

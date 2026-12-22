@@ -18,7 +18,22 @@ import {
   type UpdateChannel,
 } from "@/shared/updateChannel";
 
-export const LANGUAGES = [
+export type LanguageCountry =
+  | "BR"
+  | "DE"
+  | "FR"
+  | "GB"
+  | "MX"
+  | "PL"
+  | "RU"
+  | "TR"
+  | "UA";
+
+export const LANGUAGES: {
+  code: string;
+  label: string;
+  country: LanguageCountry;
+}[] = [
   { code: "en", label: "English", country: "GB" },
   { code: "ru", label: "Русский", country: "RU" },
   { code: "uk", label: "Українська", country: "UA" },
