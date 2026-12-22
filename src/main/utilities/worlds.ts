@@ -19,7 +19,7 @@ import {
   toUUID,
 } from "./other";
 import { IAuth, ILocalAccount } from "@/types/Account";
-import { jwtDecode } from "jwt-decode";
+import { readUnverifiedJwtPayload } from "@/shared/jwtPayload";
 import { deserialize } from "./nbt/read";
 import { patchNbtString, readNbtString } from "./nbt/patch";
 import { WORLD_SOURCE_FILE, parseWorldSource } from "@/shared/worldSource";
@@ -54,7 +54,7 @@ export function getAccountUuids(account: ILocalAccount): string[] {
     account.accessToken.trim()
   ) {
     try {
-      const decode = jwtDecode<IAuth>(account.accessToken);
+      const decode = readUnverifiedJwtPayload<IAuth>(account.accessToken);
       const rawUuid: string | undefined = decode?.auth?.uuid || decode?.uuid;
 
       if (typeof rawUuid === "string" && rawUuid) {

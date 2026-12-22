@@ -1,10 +1,12 @@
-import { jwtDecode } from "jwt-decode";
+import { readUnverifiedJwtPayload } from "./jwtPayload";
 
 export function sessionNickname(token: string | undefined): string | null {
   if (!token) return null;
 
   try {
-    const nickname = jwtDecode<{ nickname?: unknown }>(token).nickname;
+    const nickname = readUnverifiedJwtPayload<{ nickname?: unknown }>(
+      token,
+    ).nickname;
     return typeof nickname === "string" && nickname.trim() !== ""
       ? nickname
       : null;

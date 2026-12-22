@@ -1,5 +1,5 @@
 import { AccountType, IAccountConf, ILocalAccount } from "@/types/Account";
-import { jwtDecode } from "jwt-decode";
+import { readUnverifiedJwtPayload } from "@/shared/jwtPayload";
 import fs from "fs-extra";
 import path from "path";
 import { writeJsonAtomic } from "./atomicJson";
@@ -13,7 +13,7 @@ import {
 function decodeSubject(token?: string): string | null {
   if (!token) return null;
   try {
-    const sub = jwtDecode<{ sub?: string }>(token).sub;
+    const sub = readUnverifiedJwtPayload<{ sub?: string }>(token).sub;
     return typeof sub === "string" && sub.trim() !== "" ? sub : null;
   } catch {
     return null;
@@ -23,8 +23,9 @@ function decodeSubject(token?: string): string | null {
 function decodeLegacyRefreshToken(token?: string): string | undefined {
   if (!token) return undefined;
   try {
-    const value = jwtDecode<{ auth?: { refreshToken?: unknown } }>(token).auth
-      ?.refreshToken;
+    const value = readUnverifiedJwtPayload<{
+      auth?: { refreshToken?: unknown };
+    }>(token).auth?.refreshToken;
     return typeof value === "string" && value.trim() !== ""
       ? value
       : undefined;

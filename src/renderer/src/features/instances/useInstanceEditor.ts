@@ -63,6 +63,7 @@ import { createDesktopShortcut } from "./instanceActions";
 import { getInstanceActionFlags } from "./instanceActionFlags";
 import { isForeignPublication } from "./deleteGates";
 import {
+  announceSavedInstance,
   bumpInstanceDataRevision,
   useInstanceDataRevision,
 } from "./instanceRevision";
@@ -535,7 +536,7 @@ export function useInstanceEditor({
       }
     }
 
-    bumpInstanceDataRevision();
+    announceSavedInstance();
     setSavedRevision((value) => value + 1);
 
     if (!isConfWriteFailed && !hasLogoFailure) {

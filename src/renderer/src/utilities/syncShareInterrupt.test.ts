@@ -234,3 +234,127 @@ describe("a sync that stops half way", () => {
     expect(await modsOnDisk()).toEqual(["new.jar"]);
   });
 });
+
+describe("a published cover", () => {
+  async function watchCovers(version: any) {
+    const { getDefaultStore } = await import("jotai");
+    const { selectedVersionAtom, versionsAtom } = await import(
+      "@renderer/stores/atoms"
+    );
+    const { selectedCoverAtom } = await import(
+      "@renderer/features/instances/atoms"
+    );
+    const store = getDefaultStore();
+    store.set(versionsAtom, [version]);
+    store.set(selectedVersionAtom, version);
+
+    const listed: string[][] = [];
+    const selected: string[] = [];
+    store.sub(versionsAtom, () =>
+      listed.push(store.get(versionsAtom).map((item) => item.version.image)),
+    );
+    store.sub(selectedCoverAtom, () =>
+      selected.push(store.get(selectedCoverAtom)),
+    );
+    return { listed, selected };
+  }
+
+  function withCover() {
+    const pack = publishedModpack();
+    pack.conf.image = "https://x/cover.png";
+    return pack;
+  }
+
+  beforeEach(() => {
+    checkBehaviour = async () => {};
+    vi.stubGlobal("fetch", async () => new Response("png"));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("reaches every list once the instance is saved", async () => {
+    const { syncShare } = await import("./version");
+    const version = makeVersion();
+    const { listed, selected } = await watchCovers(version);
+
+    await syncShare(version, [], {} as any, "token", withCover());
+
+    expect(listed).toEqual([["https://x/cover.png"]]);
+    expect(selected).toEqual(["https://x/cover.png"]);
+  });
+
+  it("is not announced when the instance could not be saved", async () => {
+    const { syncShare } = await import("./version");
+    const version = { ...makeVersion(), save: async () => false };
+    const { listed } = await watchCovers(version);
+
+    await expect(
+      syncShare(version, [], {} as any, "token", withCover()),
+    ).rejects.toThrow("did not save");
+    expect(listed).toEqual([]);
+  });
+});
+
+describe("the update mark", () => {
+  async function markAsBehind(version: any, selected = version) {
+    const { getDefaultStore } = await import("jotai");
+    const { selectedVersionAtom } = await import("@renderer/stores/atoms");
+    const { instanceDiffenceAtom } = await import(
+      "@renderer/features/instances/atoms"
+    );
+    const updates = await import("@renderer/features/instances/updateCheck");
+    const { instanceKey } = await import(
+      "@renderer/features/instances/selectors"
+    );
+    const store = getDefaultStore();
+    const key = instanceKey(version);
+    store.set(selectedVersionAtom, selected);
+    store.set(instanceDiffenceAtom, "old");
+    updates.recordModpackComparison(key, version.version, publishedModpack());
+
+    const read = () => ({
+      screen: store.get(instanceDiffenceAtom),
+      list: store.get(updates.instanceUpdatesAtom)[key],
+      details: key in store.get(updates.instanceUpdateSummariesAtom),
+    });
+    expect(read()).toEqual({ screen: "old", list: "behind", details: true });
+    return read;
+  }
+
+  beforeEach(() => {
+    checkBehaviour = async () => {};
+  });
+
+  it("goes away from the screen and the list once the update is in", async () => {
+    const { syncShare } = await import("./version");
+    const version = makeVersion();
+    const read = await markAsBehind(version);
+
+    await syncShare(version, [], {} as any, "token", publishedModpack());
+
+    expect(read()).toEqual({ screen: "sync", list: "sync", details: false });
+  });
+
+  it("stays on the screen of another instance", async () => {
+    const { syncShare } = await import("./version");
+    const version = makeVersion();
+    const other = { ...makeVersion(), versionPath: `${instancePath}-other` };
+    const read = await markAsBehind(version, other);
+
+    await syncShare(version, [], {} as any, "token", publishedModpack());
+
+    expect(read()).toEqual({ screen: "old", list: "sync", details: false });
+  });
+
+  it("stays when the servers were not written", async () => {
+    const { syncShare } = await import("./version");
+    window.api.servers.compare = async () => false;
+    window.api.servers.write = async () => false;
+    const version = makeVersion();
+    const read = await markAsBehind(version);
+
+    await expect(
+      syncShare(version, [], {} as any, "token", publishedModpack()),
+    ).rejects.toThrow("did not write servers.dat");
+    expect(read()).toEqual({ screen: "old", list: "behind", details: true });
+  });
+});

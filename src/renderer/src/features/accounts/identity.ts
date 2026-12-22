@@ -1,4 +1,4 @@
-import { jwtDecode } from "jwt-decode";
+import { readUnverifiedJwtPayload } from "@/shared/jwtPayload";
 import type { IAuth, ILocalAccount } from "@/types/Account";
 
 export type AccountLike = Pick<ILocalAccount, "type" | "nickname"> & {
@@ -33,7 +33,7 @@ export function decodeAccountToken(token?: string): IAuth | null {
 
   let payload: unknown;
   try {
-    payload = jwtDecode(token);
+    payload = readUnverifiedJwtPayload(token);
   } catch {
     payload = null;
   }

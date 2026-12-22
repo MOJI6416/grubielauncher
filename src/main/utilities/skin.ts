@@ -5,7 +5,7 @@ import { Backend } from '../services/Backend'
 import fs from 'fs'
 import { PNG } from 'pngjs'
 import { blit } from './skinRender'
-import { jwtDecode } from 'jwt-decode'
+import { readUnverifiedJwtPayload } from '@/shared/jwtPayload'
 import type { IAuth } from '@/types/Account'
 
 export const MAX_SKIN_FILE_BYTES = 512 * 1024
@@ -150,7 +150,7 @@ export async function getYggdrasilTextures(
 
   let auth: IAuth
   try {
-    auth = jwtDecode<IAuth>(accessToken)
+    auth = readUnverifiedJwtPayload<IAuth>(accessToken)
   } catch {
     return null
   }

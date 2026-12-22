@@ -115,6 +115,7 @@ export const ICON_MAP = {
   Flag: "flag-01",
   Flame: "flame",
   FlipHorizontal: "flip-horizontal",
+  FlipVertical: "flip-vertical",
   Folder: "folder-01",
   FolderArchive: "folder-archive",
   FolderInput: "folder-import",

@@ -3,6 +3,7 @@ import { useAtomValue } from "jotai";
 import { selectedVersionAtom } from "@renderer/stores/atoms";
 import { resolveLocalImage } from "@renderer/utilities/localMedia";
 import { pickArtTint } from "./artTint";
+import { selectedCoverAtom } from "./atoms";
 import { LOADERS } from "@/types/Loader";
 
 const SAMPLE_SIZE = 24;
@@ -46,7 +47,7 @@ function sampleTint(source: string): Promise<string | null> {
 
 export function AmbientTint() {
   const selected = useAtomValue(selectedVersionAtom);
-  const source = resolveLocalImage(selected?.version.image);
+  const source = resolveLocalImage(useAtomValue(selectedCoverAtom));
   const loader = selected?.version.loader.name ?? "";
   const [tint, setTint] = useState<string | null>(null);
 

@@ -1,5 +1,5 @@
 import axios, { AxiosError } from 'axios'
-import { jwtDecode } from 'jwt-decode'
+import { readUnverifiedJwtPayload } from '@/shared/jwtPayload'
 import type { IAuth } from '@/types/Account'
 import {
   MS_PRESENCE_STATUSES,
@@ -19,7 +19,7 @@ const MAX_ENTRIES = 1000
 
 export function minecraftTokenOf(accountJwt: string, nowMs = Date.now()): string | null {
   try {
-    const auth = jwtDecode<IAuth>(accountJwt).auth
+    const auth = readUnverifiedJwtPayload<IAuth>(accountJwt).auth
     if (!auth?.accessToken || auth.accessToken === '0') return null
     if (auth.expiresAt && auth.expiresAt <= nowMs) return null
     return auth.accessToken

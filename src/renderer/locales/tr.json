@@ -6410,7 +6410,27 @@
     "rotateRight": "Sağa döndür",
     "cropFailed": "Görsel hazırlanamadı",
     "loadFailed": "Görsel dosyası okunamadı",
-    "cropFailedHint": "Başka bir resim seçin"
+    "cropFailedHint": "Başka bir resim seçin",
+    "preview": "Önizleme",
+    "flipHorizontal": "Yatay çevir",
+    "flipVertical": "Dikey çevir",
+    "redo": "Yinele",
+    "angle": "Döndürme",
+    "fitWhole": "Tamamını sığdır",
+    "fill": "Çerçeveyi doldur",
+    "background": {
+      "title": "Arka plan",
+      "none": "Yok",
+      "color": "Renk",
+      "blur": "Bulanık",
+      "hidden": "Görünmüyor: resim çerçeveyi kaplıyor"
+    },
+    "pixelated": "Net pikseller",
+    "pixelatedHint": "Yumuşatma yok, piksel çizimler için",
+    "fromScreenshots": "Ekran görüntülerinden",
+    "sourceHint": "Ctrl+V veya dosyayı bırakın",
+    "drop": "Resmi bırakın",
+    "pasteEmpty": "Panoda resim yok"
   },
   "newInstance": {
     "sources": {

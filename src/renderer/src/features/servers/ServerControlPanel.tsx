@@ -1060,6 +1060,12 @@ export function ServerControlPanel({ onDelete }: { onDelete: () => void }) {
           image={cropImage}
           onClose={() => setIsCropping(false)}
           size={{ height: 64, width: 64 }}
+          instanceFolder={version?.versionPath}
+          preview={{
+            kind: "server",
+            name: version?.version.name ?? "",
+            motd: settings?.motd ?? "",
+          }}
           changeImageBlob={changeLogo}
         />
       )}

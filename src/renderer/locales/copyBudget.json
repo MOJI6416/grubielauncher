@@ -240,8 +240,8 @@
     "multiSentence": 0
   },
   "imageCropper": {
-    "chars": 144,
-    "explanatory": 1,
+    "chars": 431,
+    "explanatory": 3,
     "long": 0,
     "multiSentence": 0
   },
@@ -522,7 +522,7 @@
     "multiSentence": 0
   },
   "servers": {
-    "chars": 2427,
+    "chars": 2471,
     "explanatory": 7,
     "long": 0,
     "multiSentence": 0
@@ -714,8 +714,8 @@
     "multiSentence": 4
   },
   "_total": {
-    "chars": 167042,
-    "explanatory": 770,
+    "chars": 167373,
+    "explanatory": 772,
     "long": 1,
     "multiSentence": 43
   }

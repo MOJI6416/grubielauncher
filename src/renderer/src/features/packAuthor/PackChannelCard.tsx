@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Copy, Megaphone, Pencil, Play, Server } from "@/components/icons";
-import { FaDiscord } from "react-icons/fa";
+import {
+  Copy,
+  DiscordLogo,
+  Megaphone,
+  Pencil,
+  Play,
+  Server,
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -167,7 +173,7 @@ export function PackChannelCard({
                 variant="outline"
                 onClick={() => openDiscord(channel.discord ?? "")}
               >
-                <FaDiscord />
+                <DiscordLogo />
                 {t("packAuthor.channel.openDiscord")}
               </Button>
             )}

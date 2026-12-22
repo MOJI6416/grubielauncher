@@ -8,7 +8,6 @@ import {
 import { useTranslation } from "react-i18next";
 import { useAtom, useAtomValue } from "jotai";
 import { toast } from "@renderer/utilities/toast";
-import { FaDiscord, FaTelegram } from "react-icons/fa";
 import {
   BadgeCheck,
   BellOff,
@@ -17,7 +16,9 @@ import {
   Loader2,
   Lock,
   ChevronRight,
+  DiscordLogo,
   Plug,
+  TelegramLogo,
   TriangleAlert,
   Unlink,
 } from "@/components/icons";
@@ -362,7 +363,7 @@ export function ProfileConnections({
   }[] = [
     {
       key: "discord",
-      icon: <FaDiscord className="size-4" />,
+      icon: <DiscordLogo className="size-4" />,
       name: "Discord",
       benefit: t("connections.discordBenefit"),
       handle: discordId
@@ -376,7 +377,7 @@ export function ProfileConnections({
     },
     {
       key: "telegram",
-      icon: <FaTelegram className="size-4" />,
+      icon: <TelegramLogo className="size-4" />,
       name: "Telegram",
       benefit: t("connections.telegramBenefit"),
       handle: telegram
@@ -405,7 +406,7 @@ export function ProfileConnections({
         onClick={() => openExternal(`https://discord.com/users/${discordId}`)}
         className="flex h-9 w-full min-w-0 items-center gap-2 rounded-lg px-2.5 text-sm text-muted-foreground transition-colors hover:bg-row-hover hover:text-foreground"
       >
-        <FaDiscord className="size-4 shrink-0" />
+        <DiscordLogo className="size-4 shrink-0" />
         <Hint
           content={discordUsername || "Discord"}
           variant="text"

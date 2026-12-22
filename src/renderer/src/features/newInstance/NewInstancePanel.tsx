@@ -1618,6 +1618,12 @@ export function NewInstancePanel({
             title={t("common.editingLogo")}
             image={cropSource}
             size={{ width: 256, height: 256 }}
+            preview={{
+              kind: "instance",
+              name: state.name,
+              loader: state.loader,
+              version: state.minecraftVersion?.id,
+            }}
             onClose={() => setCropSource("")}
             changeImage={async (url: string) => {
               dispatch({

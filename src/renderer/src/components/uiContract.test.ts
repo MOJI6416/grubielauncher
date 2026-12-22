@@ -257,19 +257,13 @@ describe("ui contract", () => {
     expect(misplaced).toEqual([]);
   });
 
-  it("takes icons only from @/components/icons, brand logos aside", () => {
-    const brands = new Set(["FaDiscord", "FaTelegram", "SiCurseforge", "SiModrinth"]);
+  it("takes icons and brand logos only from @/components/icons", () => {
     const foreign: string[] = [];
     for (const file of [...sourceFiles(RENDERER), ...sourceFiles(UI)]) {
       const text = readFileSync(file, "utf8");
       const where = relative(LAUNCHER, file).replaceAll("\\", "/");
-      if (/from\s+["'](lucide-react|@phosphor-icons\/[^"']+|@tabler\/icons-react|@hugeicons\/[^"']+|@iconify\/react)["']/.test(text)) {
+      if (/from\s+["'](lucide-react|react-icons(\/[^"']+)?|@phosphor-icons\/[^"']+|@tabler\/icons-react|@hugeicons\/[^"']+|@iconify\/react)["']/.test(text)) {
         foreign.push(where);
-      }
-      for (const match of text.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']react-icons\/[^"']+["']/g)) {
-        for (const name of match[1].split(",").map((part) => part.trim()).filter(Boolean)) {
-          if (!brands.has(name)) foreign.push(`${where}: ${name}`);
-        }
       }
     }
     expect(foreign).toEqual([]);
