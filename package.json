@@ -68,7 +68,6 @@
     "fs-extra": "^11.3.0",
     "html-react-parser": "^5.2.5",
     "jotai": "^2.12.5",
-    "jwt-decode": "^4.0.0",
     "livekit-client": "^2.20.0",
     "lottie-web": "^5.13.0",
     "marked": "^15.0.12",

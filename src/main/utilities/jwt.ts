@@ -1,6 +1,6 @@
 import { IAuth } from '@/types/Account'
 import { IRefreshTokenResponse } from '@/types/Auth'
-import { jwtDecode } from 'jwt-decode'
+import { readUnverifiedJwtPayload } from '@/shared/jwtPayload'
 import {
   refreshDiscordToken,
   refreshElyByToken,
@@ -13,7 +13,7 @@ import { withSessionNickname } from '@/shared/sessionNickname'
 
 function isTokenExpired(token: string) {
   try {
-    const decoded = jwtDecode<IAuth>(token)
+    const decoded = readUnverifiedJwtPayload<IAuth>(token)
     const currentTime = Date.now() / 1000
 
     const exp = (decoded as any)?.exp
@@ -35,7 +35,7 @@ export function getTokenSubject(token?: string) {
   if (!token) return null
 
   try {
-    return jwtDecode<IAuth>(token).sub || null
+    return readUnverifiedJwtPayload<IAuth>(token).sub || null
   } catch {
     return null
   }
@@ -45,7 +45,7 @@ export function getTokenAuthServer(token?: string): string | null {
   if (!token) return null
 
   try {
-    const server = jwtDecode<IAuth>(token).auth?.server
+    const server = readUnverifiedJwtPayload<IAuth>(token).auth?.server
     return typeof server === 'string' && server ? server : null
   } catch {
     return null

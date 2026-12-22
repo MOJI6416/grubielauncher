@@ -70,7 +70,7 @@ import {
 } from "./hostControls";
 import fs from "fs-extra";
 import axios from "axios";
-import { jwtDecode } from "jwt-decode";
+import { readUnverifiedJwtPayload } from "@/shared/jwtPayload";
 import path from "path";
 import net from "net";
 import { listTcpConnections } from "../utilities/tcpConnections";
@@ -1393,7 +1393,7 @@ export class LanShareService extends EventEmitter {
 
   private decodeTokenExpiration(token: string): number {
     try {
-      const decoded = jwtDecode<{ exp?: number }>(token);
+      const decoded = readUnverifiedJwtPayload<{ exp?: number }>(token);
       if (!decoded?.exp) return 0;
       return decoded.exp * 1000;
     } catch {
@@ -1454,9 +1454,10 @@ export class LanShareService extends EventEmitter {
   private getHostUuidSet(token: string): Set<string> {
     const uuids = new Set<string>();
     try {
-      const decoded = jwtDecode<{ uuid?: string; auth?: { uuid?: string } }>(
-        token,
-      );
+      const decoded = readUnverifiedJwtPayload<{
+        uuid?: string;
+        auth?: { uuid?: string };
+      }>(token);
       for (const uuid of [decoded?.uuid, decoded?.auth?.uuid]) {
         if (uuid) uuids.add(uuid.replace(/-/g, "").toLowerCase());
       }

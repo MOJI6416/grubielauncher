@@ -1,5 +1,5 @@
 import { getDefaultStore } from "jotai";
-import { jwtDecode } from "jwt-decode";
+import { readUnverifiedJwtPayload } from "@/shared/jwtPayload";
 import { toast } from "@renderer/utilities/toast";
 import i18n from "@renderer/i18n";
 import { IAuth } from "@/types/Account";
@@ -216,7 +216,7 @@ export async function runGame(params: RunGameParams): Promise<void> {
       }
 
       if (refreshed.refreshed && account.accessToken) {
-        runtimeAuthData = jwtDecode<IAuth>(account.accessToken);
+        runtimeAuthData = readUnverifiedJwtPayload<IAuth>(account.accessToken);
       }
     }
 

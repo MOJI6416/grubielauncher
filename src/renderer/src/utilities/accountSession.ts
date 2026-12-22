@@ -1,7 +1,7 @@
 import { accountIdentity } from "@renderer/features/accounts/identity";
 import { IAuth, ILocalAccount } from "@/types/Account";
 import { IRefreshTokenResponse } from "@/types/Auth";
-import { jwtDecode } from "jwt-decode";
+import { readUnverifiedJwtPayload } from "@/shared/jwtPayload";
 import {
   classifyRefreshFailure,
   type RefreshFailureKind,
@@ -84,7 +84,7 @@ function decodeAuthData(token?: string): IAuth | null {
   if (!token) return null;
 
   try {
-    return jwtDecode<IAuth>(token);
+    return readUnverifiedJwtPayload<IAuth>(token);
   } catch {
     return null;
   }
