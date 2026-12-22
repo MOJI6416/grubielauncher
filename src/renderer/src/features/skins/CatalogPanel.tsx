@@ -42,7 +42,6 @@ import { SortMenu } from "@renderer/components/SortMenu";
 import { AuthorLink } from "@renderer/features/profile/AuthorLink";
 import { showFailureToast } from "@renderer/utilities/failures";
 import { formatDay } from "@renderer/utilities/date";
-import { SkinHead } from "./SkinHead";
 import { SkinStage } from "./SkinStage";
 import {
   availableCatalogSources,
@@ -69,6 +68,8 @@ import {
   toCatalogParams,
 } from "./catalogQuery";
 import { useEntranceWave } from "@renderer/utilities/useEntranceWave";
+import { CatalogPreview } from "./CatalogPreview";
+import { catalogStatus } from "./catalogStatus";
 import { LiveSkin } from "./LiveSkin";
 import { PhotoStudio } from "./SkinDialogs";
 import type { StudioStart } from "./studioStart";
@@ -78,41 +79,6 @@ import { formatCompactNumber, formatNumber } from "@renderer/utilities/numbers";
 
 const api = window.api;
 const PAGE_SIZE = 60;
-
-const STATUS_META = {
-  pending: { key: "manageSkins.statusPending", tone: "text-muted-foreground" },
-  rejected: { key: "manageSkins.statusRejected", tone: "text-destructive" },
-  approved: { key: "manageSkins.statusApproved", tone: "text-success" },
-} as const;
-
-function statusMeta(status?: ICatalogSkin["status"]) {
-  return STATUS_META[status ?? "approved"] ?? STATUS_META.approved;
-}
-
-function CatalogPreview({ item, size }: { item: ICatalogSkin; size: number }) {
-  const source =
-    item.previewUrl ?? (item.type === "cape" ? item.capeUrl : null);
-
-  if (source) {
-    return (
-      <img
-        src={source}
-        alt=""
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-contain [image-rendering:pixelated]"
-      />
-    );
-  }
-
-  return (
-    <SkinHead
-      url={item.skinUrl}
-      size={Math.min(48, size)}
-      alt={item.name}
-      className="relative"
-    />
-  );
-}
 
 function CatalogAttribution({ item }: { item: ICatalogSkin }) {
   const { t } = useTranslation();
@@ -234,10 +200,10 @@ function CatalogTile({
             variant="secondary"
             className={cn(
               "absolute top-1 right-1 rounded-lg bg-surface-3",
-              statusMeta(item.status).tone,
+              catalogStatus(item.status).tone,
             )}
           >
-            {t(statusMeta(item.status).key)}
+            {t(catalogStatus(item.status).key)}
           </Badge>
         ) : null}
       </button>

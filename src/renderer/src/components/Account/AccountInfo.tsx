@@ -30,9 +30,21 @@ import {
 import { ProfileLeaderboard } from "@renderer/features/profile/ProfileLeaderboard";
 import { ProfileModpacks } from "@renderer/features/profile/ProfileModpacks";
 import { ProfilePublicModpacks } from "@renderer/features/profile/ProfilePublicModpacks";
+import type { ShelfSource } from "@renderer/features/profile/ProfileShelf";
 import {
+  ProfileOwnSkins,
+  ProfilePublicSkins,
+} from "@renderer/features/profile/ProfileSkins";
+import {
+  ProfileOwnThemes,
+  ProfilePublicThemes,
+} from "@renderer/features/profile/ProfileThemes";
+import {
+  knowsThemes,
   profileModpacks,
   profileRank,
+  profileSkins,
+  profileThemes,
 } from "@renderer/features/profile/publicProfile";
 import { ownAchievementTotals } from "@renderer/features/profile/achievementRows";
 import { pointsForAchievements } from "@renderer/utilities/achievements";
@@ -43,7 +55,9 @@ import {
   useWorldStats,
 } from "@renderer/features/profile/useProfileData";
 import {
+  PROFILE_TAB_LABEL,
   ProfileSection,
+  profileTabs,
   resolveProfileSection,
 } from "@renderer/features/profile/sections";
 
@@ -53,21 +67,6 @@ const loadSkinView = () =>
   import("../SkinView").then((module) => ({ default: module.SkinView }));
 
 const LazySkinView = lazyWithPreload(loadSkinView);
-
-const OWNER_TABS: ProfileSection[] = [
-  null,
-  "achievements",
-  "leaderboard",
-  "modpacks",
-];
-const GUEST_TABS: ProfileSection[] = [null, "modpacks"];
-
-const TAB_LABEL: Record<string, string> = {
-  overview: "profile.tabs.overview",
-  achievements: "profile.tabs.achievements",
-  leaderboard: "profile.tabs.leaderboard",
-  modpacks: "profile.tabs.modpacks",
-};
 
 export default function AccountInfo({
   user,
@@ -135,6 +134,14 @@ export default function AccountInfo({
   );
   const publicPacks = useMemo(
     () => profileModpacks(publicProfile.data, user._id),
+    [publicProfile.data, user._id],
+  );
+  const publicSkins = useMemo(
+    () => profileSkins(publicProfile.data, user._id),
+    [publicProfile.data, user._id],
+  );
+  const publicThemes = useMemo(
+    () => profileThemes(publicProfile.data, user._id),
     [publicProfile.data, user._id],
   );
   const rank = useMemo(
@@ -220,9 +227,15 @@ export default function AccountInfo({
     user.uuid,
   ]);
 
-  const isPublicPacksPending =
-    publicProfile.isPending && publicProfile.fetchStatus !== "idle";
-  const tabs = isOwner ? OWNER_TABS : GUEST_TABS;
+  const publicSource: ShelfSource = {
+    isLoading: publicProfile.isPending && publicProfile.fetchStatus !== "idle",
+    isError: publicProfile.isError || !publicProfile.data,
+    isHidden: isPublicProfileHiddenError(publicProfile.error),
+    onRetry: () => void publicProfile.refetch(),
+  };
+  const tabs = profileTabs(isOwner).filter(
+    (tab) => tab !== "themes" || isOwner || knowsThemes(publicProfile.data),
+  );
   const visibleSection = tabs.includes(activeSection) ? activeSection : null;
   const unlockedCount = rows.filter((row) => row.unlocked).length;
 
@@ -277,7 +290,7 @@ export default function AccountInfo({
                       key={tab ?? "overview"}
                       value={tab ?? "overview"}
                     >
-                      {t(TAB_LABEL[tab ?? "overview"])}
+                      {t(PROFILE_TAB_LABEL[tab ?? "overview"])}
                     </TabsTrigger>
                   ))}
                 </TabsList>
@@ -311,10 +324,27 @@ export default function AccountInfo({
                   <ProfilePublicModpacks
                     nickname={user.nickname}
                     packs={publicPacks}
-                    isLoading={isPublicPacksPending}
-                    isError={publicProfile.isError || !publicProfile.data}
-                    isHidden={isPublicProfileHiddenError(publicProfile.error)}
-                    onRetry={() => void publicProfile.refetch()}
+                    source={publicSource}
+                  />
+                )
+              ) : visibleSection === "skins" ? (
+                isOwner ? (
+                  <ProfileOwnSkins />
+                ) : (
+                  <ProfilePublicSkins
+                    nickname={user.nickname}
+                    items={publicSkins}
+                    source={publicSource}
+                  />
+                )
+              ) : visibleSection === "themes" ? (
+                isOwner ? (
+                  <ProfileOwnThemes />
+                ) : (
+                  <ProfilePublicThemes
+                    nickname={user.nickname}
+                    items={publicThemes}
+                    source={publicSource}
                   />
                 )
               ) : (

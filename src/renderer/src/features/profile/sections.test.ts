@@ -11,11 +11,13 @@ describe("parseProfileSection", () => {
     expect(parseProfileSection("achievements")).toBe("achievements");
     expect(parseProfileSection("leaderboard")).toBe("leaderboard");
     expect(parseProfileSection("modpacks")).toBe("modpacks");
+    expect(parseProfileSection("skins")).toBe("skins");
+    expect(parseProfileSection("themes")).toBe("themes");
   });
 
   it("treats the base profile tab and junk as no section", () => {
     expect(parseProfileSection("profile")).toBeNull();
-    expect(parseProfileSection("skins")).toBeNull();
+    expect(parseProfileSection("wardrobe")).toBeNull();
     expect(parseProfileSection(undefined)).toBeNull();
     expect(parseProfileSection("../etc")).toBeNull();
   });
@@ -31,8 +33,10 @@ describe("resolveProfileSection", () => {
     expect(resolveProfileSection("leaderboard", false)).toBeNull();
   });
 
-  it("opens the published packs of a stranger", () => {
+  it("opens everything a stranger published", () => {
     expect(resolveProfileSection("modpacks", false)).toBe("modpacks");
+    expect(resolveProfileSection("skins", false)).toBe("skins");
+    expect(resolveProfileSection("themes", false)).toBe("themes");
   });
 
   it("keeps every section for the owner", () => {
@@ -49,11 +53,13 @@ describe("profileTabs", () => {
       "achievements",
       "leaderboard",
       "modpacks",
+      "skins",
+      "themes",
     ]);
   });
 
-  it("shows a stranger only the overview and published packs", () => {
-    expect(profileTabs(false)).toEqual([null, "modpacks"]);
+  it("shows a stranger the overview and what the player published", () => {
+    expect(profileTabs(false)).toEqual([null, "modpacks", "skins", "themes"]);
   });
 
   it("only offers sections a visitor can resolve", () => {

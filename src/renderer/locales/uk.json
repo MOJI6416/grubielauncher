@@ -6477,7 +6477,9 @@
       "overview": "Огляд",
       "achievements": "Досягнення",
       "leaderboard": "Рейтинг",
-      "modpacks": "Збірки"
+      "modpacks": "Збірки",
+      "skins": "Скіни",
+      "themes": "Теми"
     },
     "categories": "За категоріями",
     "openAccounts": "Відкрити акаунти",
@@ -6497,7 +6499,18 @@
     },
     "copyUuid": "Скопіювати UUID · {{uuid}}",
     "shareHiddenOwn": "Профіль приховано — увімкніть «Публічний профіль» у приватності",
-    "shareHidden": "Гравець приховав профіль"
+    "shareHidden": "Гравець приховав профіль",
+    "publicSkins": "Скіни гравця {{nickname}}",
+    "publicSkinsEmpty": "Гравець ще не опублікував жодного скіна",
+    "publicSkinsError": "Не вдалося завантажити скіни цього гравця",
+    "publicThemes": "Теми гравця {{nickname}}",
+    "publicThemesEmpty": "Гравець ще не опублікував жодної теми",
+    "publicThemesError": "Не вдалося завантажити теми цього гравця",
+    "ownSkins": "Мої скіни в каталозі",
+    "ownSkinsEmpty": "Ви ще не публікували скіни",
+    "ownThemes": "Мої теми в галереї",
+    "ownThemesEmpty": "Ви ще не публікували теми",
+    "ownShelfError": "Не вдалося завантажити ваші публікації"
   },
   "tagsInput": {
     "placeholder": "Додайте тег…",

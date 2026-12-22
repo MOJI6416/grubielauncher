@@ -6372,7 +6372,9 @@
       "overview": "Overview",
       "achievements": "Achievements",
       "leaderboard": "Leaderboard",
-      "modpacks": "Modpacks"
+      "modpacks": "Modpacks",
+      "skins": "Skins",
+      "themes": "Themes"
     },
     "categories": "By category",
     "openAccounts": "Open accounts",
@@ -6392,7 +6394,18 @@
     },
     "copyUuid": "Copy UUID · {{uuid}}",
     "shareHiddenOwn": "Your profile is hidden — turn on “Public profile” in privacy",
-    "shareHidden": "This player hid the profile"
+    "shareHidden": "This player hid the profile",
+    "publicSkins": "Skins published by {{nickname}}",
+    "publicSkinsEmpty": "This player has not published a skin yet",
+    "publicSkinsError": "Could not load this player's skins",
+    "publicThemes": "Themes published by {{nickname}}",
+    "publicThemesEmpty": "This player has not published a theme yet",
+    "publicThemesError": "Could not load this player's themes",
+    "ownSkins": "My skins in the catalog",
+    "ownSkinsEmpty": "You have not published a skin yet",
+    "ownThemes": "My themes in the gallery",
+    "ownThemesEmpty": "You have not published a theme yet",
+    "ownShelfError": "Could not load your publications"
   },
   "tagsInput": {
     "placeholder": "Add a tag…",

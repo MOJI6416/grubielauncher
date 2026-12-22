@@ -2,6 +2,7 @@ import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { LocalErrorBoundary } from "@renderer/components/LocalErrorBoundary";
 import { lazyWithPreload } from "@renderer/utilities/lazyPreload";
+import type { SkinViewer } from "./engine/viewer";
 
 const LazySkinCanvas = lazyWithPreload(() => import("./SkinCanvas"));
 
@@ -13,6 +14,8 @@ export function LiveSkin({
   capeUrl,
   model = "auto",
   headOnly = false,
+  spin = true,
+  facing = 0,
   className,
   children,
 }: {
@@ -21,15 +24,22 @@ export function LiveSkin({
   capeUrl?: string | null;
   model?: "classic" | "slim" | "auto";
   headOnly?: boolean;
+  spin?: boolean;
+  facing?: number;
   className?: string;
   children: ReactNode;
 }) {
   const [shown, setShown] = useState(false);
+  const [viewer, setViewer] = useState<SkinViewer | null>(null);
   const isLive = active && Boolean(skinUrl);
 
   useEffect(() => {
     if (!isLive) setShown(false);
   }, [isLive]);
+
+  useEffect(() => {
+    if (viewer && !viewer.isDisposed) viewer.turnTo(spin ? null : facing);
+  }, [viewer, spin, facing]);
 
   return (
     <span className={cn("relative flex", className)}>
@@ -57,13 +67,15 @@ export function LiveSkin({
                 model={model}
                 headOnly={headOnly}
                 animation={headOnly ? "none" : "idle"}
-                autoRotate
+                autoRotate={spin}
                 autoRotateSpeed={SPIN_SPEED}
+                facing={facing}
                 interactive={false}
                 width={48}
                 height={24}
                 fillContainer
                 fallback={null}
+                onReady={setViewer}
                 onSkinShown={() => setShown(true)}
               />
             </Suspense>

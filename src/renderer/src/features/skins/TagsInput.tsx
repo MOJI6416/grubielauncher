@@ -10,9 +10,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { Hint } from "@renderer/components/Hint";
 import {
-  RESERVED_TAGS,
   canAddTag,
   filterSuggestions,
+  isReservedTag,
   normalizeTag,
 } from "./tags";
 
@@ -80,7 +80,7 @@ export function TagsInput({
 
   const showPopover = open && canAdd && !disabled;
 
-  const note = RESERVED_TAGS.has(typed)
+  const note = isReservedTag(typed)
     ? t("tagsInput.reserved")
     : typed && value.includes(typed)
       ? t("tagsInput.alreadyAdded")

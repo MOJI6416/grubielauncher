@@ -1,21 +1,20 @@
-export type ProfileSection = "achievements" | "leaderboard" | "modpacks" | null;
+import type { ProfileTab } from "@renderer/navigation/routes";
 
-const SECTIONS: Exclude<ProfileSection, null>[] = [
+export type ProfileSection = ProfileTab | null;
+
+const SECTIONS: ProfileTab[] = [
   "achievements",
   "leaderboard",
   "modpacks",
+  "skins",
+  "themes",
 ];
 
-const OWNER_ONLY: Exclude<ProfileSection, null>[] = [
-  "achievements",
-  "leaderboard",
-];
+const OWNER_ONLY: ProfileTab[] = ["achievements", "leaderboard"];
 
 export function parseProfileSection(value: string | undefined): ProfileSection {
   if (!value) return null;
-  return SECTIONS.includes(value as Exclude<ProfileSection, null>)
-    ? (value as ProfileSection)
-    : null;
+  return SECTIONS.includes(value as ProfileTab) ? (value as ProfileTab) : null;
 }
 
 export function resolveProfileSection(
@@ -27,20 +26,20 @@ export function resolveProfileSection(
   return value;
 }
 
-const OWNER_TABS: ProfileSection[] = [
-  null,
-  "achievements",
-  "leaderboard",
-  "modpacks",
-];
+const OWNER_TABS: ProfileSection[] = [null, ...SECTIONS];
 
-const GUEST_TABS: ProfileSection[] = [null, "modpacks"];
+const GUEST_TABS: ProfileSection[] = [
+  null,
+  ...SECTIONS.filter((section) => !OWNER_ONLY.includes(section)),
+];
 
 export const PROFILE_TAB_LABEL: Record<string, string> = {
   overview: "profile.tabs.overview",
   achievements: "profile.tabs.achievements",
   leaderboard: "profile.tabs.leaderboard",
   modpacks: "profile.tabs.modpacks",
+  skins: "profile.tabs.skins",
+  themes: "profile.tabs.themes",
 };
 
 export function profileTabs(isOwner: boolean): ProfileSection[] {

@@ -25,8 +25,19 @@ const SCREENS: Partial<Record<string, Route>> = {
   wardrobe: { name: "wardrobe" },
 };
 
-const PROFILE_TABS: ProfileTab[] = ["achievements", "leaderboard", "modpacks"];
-const PEOPLE_SECTIONS: PeopleSection[] = ["friends", "groups", "requests", "together"];
+const PROFILE_TABS: ProfileTab[] = [
+  "achievements",
+  "leaderboard",
+  "modpacks",
+  "skins",
+  "themes",
+];
+const PEOPLE_SECTIONS: PeopleSection[] = [
+  "friends",
+  "groups",
+  "requests",
+  "together",
+];
 const INSTANCE_TABS: InstanceTab[] = [
   "overview",
   "modpack",

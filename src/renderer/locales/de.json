@@ -6372,7 +6372,9 @@
       "overview": "Übersicht",
       "achievements": "Erfolge",
       "leaderboard": "Bestenliste",
-      "modpacks": "Modpacks"
+      "modpacks": "Modpacks",
+      "skins": "Skins",
+      "themes": "Designs"
     },
     "categories": "Nach Kategorie",
     "openAccounts": "Konten öffnen",
@@ -6392,7 +6394,18 @@
     },
     "copyUuid": "UUID kopieren · {{uuid}}",
     "shareHiddenOwn": "Ihr Profil ist verborgen – aktivieren Sie „Öffentliches Profil“ in der Privatsphäre",
-    "shareHidden": "Der Spieler hat das Profil verborgen"
+    "shareHidden": "Der Spieler hat das Profil verborgen",
+    "publicSkins": "Von {{nickname}} veröffentlichte Skins",
+    "publicSkinsEmpty": "Dieser Spieler hat noch keinen Skin veröffentlicht",
+    "publicSkinsError": "Die Skins dieses Spielers konnten nicht geladen werden",
+    "publicThemes": "Von {{nickname}} veröffentlichte Designs",
+    "publicThemesEmpty": "Dieser Spieler hat noch kein Design veröffentlicht",
+    "publicThemesError": "Die Designs dieses Spielers konnten nicht geladen werden",
+    "ownSkins": "Meine Skins im Katalog",
+    "ownSkinsEmpty": "Sie haben noch keinen Skin veröffentlicht",
+    "ownThemes": "Meine Designs in der Galerie",
+    "ownThemesEmpty": "Sie haben noch kein Design veröffentlicht",
+    "ownShelfError": "Ihre Veröffentlichungen konnten nicht geladen werden"
   },
   "tagsInput": {
     "placeholder": "Tag hinzufügen…",

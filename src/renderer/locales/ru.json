@@ -6477,7 +6477,9 @@
       "overview": "Обзор",
       "achievements": "Достижения",
       "leaderboard": "Рейтинг",
-      "modpacks": "Сборки"
+      "modpacks": "Сборки",
+      "skins": "Скины",
+      "themes": "Темы"
     },
     "categories": "По категориям",
     "openAccounts": "Открыть аккаунты",
@@ -6497,7 +6499,18 @@
     },
     "copyUuid": "Скопировать UUID · {{uuid}}",
     "shareHiddenOwn": "Профиль скрыт — включите «Публичный профиль» в приватности",
-    "shareHidden": "Игрок скрыл профиль"
+    "shareHidden": "Игрок скрыл профиль",
+    "publicSkins": "Скины игрока {{nickname}}",
+    "publicSkinsEmpty": "Игрок ещё не опубликовал ни одного скина",
+    "publicSkinsError": "Не удалось загрузить скины этого игрока",
+    "publicThemes": "Темы игрока {{nickname}}",
+    "publicThemesEmpty": "Игрок ещё не опубликовал ни одной темы",
+    "publicThemesError": "Не удалось загрузить темы этого игрока",
+    "ownSkins": "Мои скины в каталоге",
+    "ownSkinsEmpty": "Вы ещё не публиковали скины",
+    "ownThemes": "Мои темы в галерее",
+    "ownThemesEmpty": "Вы ещё не публиковали темы",
+    "ownShelfError": "Не удалось загрузить ваши публикации"
   },
   "tagsInput": {
     "placeholder": "Добавьте тег…",

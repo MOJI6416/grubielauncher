@@ -1,5 +1,10 @@
 import type { IModpackCard } from "@/types/Backend";
 import type { IPublicProfile } from "@/types/Profile";
+import type { ICatalogSkin } from "@/types/SkinManager";
+import {
+  normalizeGalleryTheme,
+  type GalleryTheme,
+} from "@/shared/themeGallery";
 
 export function isSameProfile(
   profile: IPublicProfile | null | undefined,
@@ -16,6 +21,36 @@ export function profileModpacks(
 
   const items = profile?.modpacks;
   return Array.isArray(items) ? items.filter((item) => Boolean(item?.id)) : [];
+}
+
+export function profileSkins(
+  profile: IPublicProfile | null | undefined,
+  userId: string | undefined,
+): ICatalogSkin[] {
+  if (!isSameProfile(profile, userId)) return [];
+
+  const items = profile?.skins;
+  return Array.isArray(items) ? items.filter((item) => Boolean(item?.id)) : [];
+}
+
+export function profileThemes(
+  profile: IPublicProfile | null | undefined,
+  userId: string | undefined,
+): GalleryTheme[] {
+  if (!isSameProfile(profile, userId)) return [];
+
+  const items: unknown = profile?.themes;
+  return Array.isArray(items)
+    ? items
+        .map(normalizeGalleryTheme)
+        .filter((item): item is GalleryTheme => item !== null)
+    : [];
+}
+
+export function knowsThemes(
+  profile: IPublicProfile | null | undefined,
+): boolean {
+  return !profile || Array.isArray(profile.themes);
 }
 
 export function profileRank(

@@ -6499,7 +6499,9 @@
       "overview": "Przegląd",
       "achievements": "Osiągnięcia",
       "leaderboard": "Ranking",
-      "modpacks": "Modpacki"
+      "modpacks": "Modpacki",
+      "skins": "Skiny",
+      "themes": "Motywy"
     },
     "categories": "Według kategorii",
     "openAccounts": "Otwórz konta",
@@ -6519,7 +6521,18 @@
     },
     "copyUuid": "Kopiuj UUID · {{uuid}}",
     "shareHiddenOwn": "Profil jest ukryty – włącz „Profil publiczny” w prywatności",
-    "shareHidden": "Gracz ukrył profil"
+    "shareHidden": "Gracz ukrył profil",
+    "publicSkins": "Skiny opublikowane przez {{nickname}}",
+    "publicSkinsEmpty": "Ten gracz nie opublikował jeszcze żadnego skina",
+    "publicSkinsError": "Nie udało się wczytać skinów tego gracza",
+    "publicThemes": "Motywy opublikowane przez {{nickname}}",
+    "publicThemesEmpty": "Ten gracz nie opublikował jeszcze żadnego motywu",
+    "publicThemesError": "Nie udało się wczytać motywów tego gracza",
+    "ownSkins": "Moje skiny w katalogu",
+    "ownSkinsEmpty": "Nie masz jeszcze opublikowanych skinów",
+    "ownThemes": "Moje motywy w galerii",
+    "ownThemesEmpty": "Nie masz jeszcze opublikowanych motywów",
+    "ownShelfError": "Nie udało się wczytać Twoich publikacji"
   },
   "tagsInput": {
     "placeholder": "Dodaj tag…",

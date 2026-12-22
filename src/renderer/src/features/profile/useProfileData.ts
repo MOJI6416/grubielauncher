@@ -156,6 +156,44 @@ export function usePublicProfile(
   });
 }
 
+export function useOwnSkins() {
+  const account = useAtomValue(accountAtom);
+  const isBackendOnline = useAtomValue(networkAtom);
+  const key = account ? accountIdentity(account) : null;
+
+  return useQuery({
+    queryKey: ["profile", "own-skins", key],
+    enabled: isBackendOnline && account?.type !== "plain",
+    staleTime: 30 * 1000,
+    retry: false,
+    queryFn: async () => {
+      const { account: fresh } = await ensureFreshAccount();
+      const list = await api.skins.community.mine(fresh.accessToken || "");
+      if (!list) throw new Error("own skins load failed");
+      return list.items;
+    },
+  });
+}
+
+export function useOwnThemes() {
+  const account = useAtomValue(accountAtom);
+  const isBackendOnline = useAtomValue(networkAtom);
+  const key = account ? accountIdentity(account) : null;
+
+  return useQuery({
+    queryKey: ["profile", "own-themes", key],
+    enabled: isBackendOnline && account?.type !== "plain",
+    staleTime: 30 * 1000,
+    retry: false,
+    queryFn: async () => {
+      const { account: fresh } = await ensureFreshAccount();
+      const list = await api.theme.mine(fresh.accessToken || "");
+      if (!list) throw new Error("own themes load failed");
+      return list;
+    },
+  });
+}
+
 export function useOwnModpacks(enabled: boolean) {
   const account = useAtomValue(accountAtom);
   const isBackendOnline = useAtomValue(networkAtom);

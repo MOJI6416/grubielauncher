@@ -1,5 +1,6 @@
 import { IModpackCard } from "./Backend";
 import { ICatalogSkin } from "./SkinManager";
+import type { GalleryTheme } from "../shared/themeGallery";
 
 export interface IPublicProfileSocials {
   discord?: { id: string; username: string | null } | null;
@@ -22,4 +23,5 @@ export interface IPublicProfile {
   socials: IPublicProfileSocials;
   modpacks: IModpackCard[];
   skins: ICatalogSkin[];
+  themes?: GalleryTheme[];
 }

@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { IPublicProfile } from "@/types/Profile";
-import { isSameProfile, profileModpacks, profileRank } from "./publicProfile";
+import {
+  isSameProfile,
+  knowsThemes,
+  profileModpacks,
+  profileRank,
+  profileSkins,
+  profileThemes,
+} from "./publicProfile";
 
 function profile(overrides: Partial<IPublicProfile> = {}): IPublicProfile {
   return {
@@ -64,5 +71,53 @@ describe("profileRank", () => {
   it("is null when the player is not ranked or is another account", () => {
     expect(profileRank(profile({ rank: null }), "aaa")).toBeNull();
     expect(profileRank(profile(), "bbb")).toBeNull();
+  });
+});
+
+describe("profileSkins", () => {
+  it("lists what the profile's owner published", () => {
+    const skins = [{ id: "a" }, { id: "" }, { id: "b" }];
+
+    expect(
+      profileSkins({ id: "me", skins } as never, "me").map((skin) => skin.id),
+    ).toEqual(["a", "b"]);
+  });
+
+  it("never shows another player's skins", () => {
+    expect(
+      profileSkins({ id: "other", skins: [{ id: "a" }] } as never, "me"),
+    ).toEqual([]);
+  });
+});
+
+describe("profileThemes", () => {
+  const theme = {
+    id: "64f0000000000000000000aa",
+    name: "Dusk",
+    mode: "dark",
+    colors: {
+      background: "#140d12",
+      surface: "#22161e",
+      foreground: "#f6eef2",
+      accent: null,
+    },
+    downloads: 3,
+  };
+
+  it("keeps readable themes and drops broken ones", () => {
+    const themes = [theme, { id: "x" }, null];
+
+    expect(
+      profileThemes({ id: "me", themes } as never, "me").map(
+        (item) => item.name,
+      ),
+    ).toEqual(["Dusk"]);
+  });
+
+  it("tells a server without themes from a player without themes", () => {
+    expect(knowsThemes(null)).toBe(true);
+    expect(knowsThemes({ id: "me", themes: [] } as never)).toBe(true);
+    expect(knowsThemes({ id: "me" } as never)).toBe(false);
+    expect(profileThemes({ id: "me" } as never, "me")).toEqual([]);
   });
 });

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { canAddTag, filterSuggestions, normalizeTag } from "./tags";
+import {
+  canAddTag,
+  filterSuggestions,
+  isReservedTag,
+  normalizeTag,
+} from "./tags";
 
 describe("normalizeTag", () => {
   it("lowercases, drops punctuation and collapses spaces", () => {
@@ -30,6 +35,7 @@ describe("canAddTag", () => {
 
   it("refuses a reserved tag", () => {
     expect(canAddTag("Official", [], 8)).toBe(false);
+    expect(canAddTag("NameMC", [], 8)).toBe(false);
   });
 
   it("refuses a duplicate after normalization", () => {
@@ -45,10 +51,27 @@ describe("canAddTag", () => {
   });
 });
 
+describe("isReservedTag", () => {
+  it("sees through case, spaces and hyphens", () => {
+    for (const tag of ["namemc", "NameMC", "name-mc", "Name MC", "name_mc"]) {
+      expect(isReservedTag(tag)).toBe(true);
+    }
+  });
+
+  it("leaves tags that only resemble a reserved one", () => {
+    expect(isReservedTag("name")).toBe(false);
+    expect(isReservedTag("namemc style")).toBe(false);
+  });
+});
+
 describe("filterSuggestions", () => {
   it("hides already selected and reserved tags and honours the limit", () => {
     expect(
-      filterSuggestions(["soft", "official", "cute", "y2k"], ["soft"], 2),
+      filterSuggestions(
+        ["soft", "official", "namemc", "cute", "y2k"],
+        ["soft"],
+        2,
+      ),
     ).toEqual(["cute", "y2k"]);
   });
 });

@@ -10,8 +10,10 @@ import {
   LayoutGrid,
   Package,
   PackageCheck,
+  Palette,
   Plug,
   Server,
+  Shirt,
   Star,
   Target,
   Trophy,
@@ -25,13 +27,14 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import { HelpHint } from "@renderer/components/layout/HelpHint";
 import { PageHeader } from "@renderer/components/layout/PageHeader";
-import { Panel } from "@renderer/components/layout/Panel";
+import { Panel, PanelTitle } from "@renderer/components/layout/Panel";
 import { SegmentedSkeleton } from "@renderer/components/SegmentedSkeleton";
 import {
   CATEGORY_ICON,
   CATEGORY_ORDER,
   DIFFICULTY_ORDER,
 } from "@renderer/utilities/achievements";
+import { GalleryCardSkeleton } from "@renderer/features/theme/GalleryCard";
 import { InstallHints, PublishingHints } from "./ProfileHints";
 import {
   PROFILE_TAB_LABEL,
@@ -46,7 +49,13 @@ const CARD_WIDTHS = ["w-2/5", "w-1/2", "w-1/3", "w-3/5"];
 const BOARD_WIDTHS = ["w-24", "w-16", "w-20", "w-28", "w-14"];
 const MODPACK_WIDTHS = ["w-40", "w-28", "w-36"];
 const PACK_WIDTHS = ["w-36", "w-28", "w-44", "w-32"];
+const SKIN_WIDTHS = ["w-16", "w-12", "w-20", "w-14"];
 const ACHIEVEMENT_STATUSES = ["all", "unlocked", "locked"];
+
+export const SKIN_SHELF_GRID =
+  "grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2";
+export const THEME_SHELF_GRID =
+  "grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-2";
 
 function IconSlot({ className }: { className?: string }) {
   return (
@@ -680,25 +689,86 @@ export function PackCardsSkeleton() {
   );
 }
 
-export function ProfilePublicModpacksSkeleton() {
+export function SkinCardsSkeleton() {
+  return (
+    <div aria-busy className={SKIN_SHELF_GRID}>
+      {Array.from({ length: 10 }, (_, index) => (
+        <div
+          key={index}
+          className="surface-lit flex min-w-0 flex-col items-center gap-1.5 rounded-xl bg-surface-1 p-2"
+        >
+          <div className="flex h-32 w-full items-center justify-center">
+            <Skeleton className="h-28 w-14 rounded-lg" />
+          </div>
+          <div className="flex h-4 items-center">
+            <Skeleton
+              className={cn(
+                "h-2.5 rounded",
+                SKIN_WIDTHS[index % SKIN_WIDTHS.length],
+              )}
+            />
+          </div>
+          <div className="flex h-4 items-center">
+            <Skeleton className="h-2.5 w-8 rounded" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function ThemeCardsSkeleton() {
+  return (
+    <div aria-busy className={THEME_SHELF_GRID}>
+      {Array.from({ length: 6 }, (_, index) => (
+        <GalleryCardSkeleton key={index} />
+      ))}
+    </div>
+  );
+}
+
+function ShelfPanelSkeleton({
+  icon: Icon,
+  title,
+  children,
+}: {
+  icon: IconComponent;
+  title?: string;
+  children: ReactNode;
+}) {
   const { t } = useTranslation();
 
   return (
-    <div aria-busy className="flex h-full min-h-0 flex-col gap-3">
-      <section className="surface-lit flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2">
-        <header className="flex h-10 shrink-0 items-center gap-2 px-4">
-          <Boxes className="size-4 shrink-0 text-muted-foreground" />
+    <section
+      aria-busy
+      className="surface-lit flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl bg-surface-2"
+    >
+      <header className="flex h-10 shrink-0 items-center gap-2 px-4">
+        <Icon className="size-4 shrink-0 text-muted-foreground" />
+        {title ? (
+          <PanelTitle>{title}</PanelTitle>
+        ) : (
           <Skeleton className="h-3.5 w-44 rounded" />
-          <span className="ml-auto shrink-0 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
-            {t("ownModpacks.totalDownloads", { value: "—" })}
-          </span>
-        </header>
-        <div className="flex min-h-0 flex-1 flex-col px-4 pb-4">
-          <div className="-mr-1 min-h-0 flex-1 overflow-hidden pr-1">
-            <PackCardsSkeleton />
-          </div>
+        )}
+        <span className="ml-auto shrink-0 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+          {t("ownModpacks.totalDownloads", { value: "—" })}
+        </span>
+      </header>
+      <div className="flex min-h-0 flex-1 flex-col px-4 pb-4">
+        <div className="-mr-1 min-h-0 flex-1 overflow-hidden pr-1">
+          {children}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
+
+export function ProfilePublicModpacksSkeleton() {
+  return (
+    <div aria-busy className="flex h-full min-h-0 flex-col gap-3">
+      <ShelfPanelSkeleton icon={Boxes}>
+        <PackCardsSkeleton />
+      </ShelfPanelSkeleton>
 
       <InstallHints />
     </div>
@@ -712,6 +782,8 @@ export function ProfileSectionSkeleton({
   section: ProfileSection;
   isOwner: boolean;
 }) {
+  const { t } = useTranslation();
+
   if (section === "achievements") {
     return <ProfileAchievementsSkeleton isOwner={isOwner} />;
   }
@@ -721,6 +793,26 @@ export function ProfileSectionSkeleton({
       <ProfileModpacksSkeleton />
     ) : (
       <ProfilePublicModpacksSkeleton />
+    );
+  }
+  if (section === "skins") {
+    return (
+      <ShelfPanelSkeleton
+        icon={Shirt}
+        title={isOwner ? t("profile.ownSkins") : undefined}
+      >
+        <SkinCardsSkeleton />
+      </ShelfPanelSkeleton>
+    );
+  }
+  if (section === "themes") {
+    return (
+      <ShelfPanelSkeleton
+        icon={Palette}
+        title={isOwner ? t("profile.ownThemes") : undefined}
+      >
+        <ThemeCardsSkeleton />
+      </ShelfPanelSkeleton>
     );
   }
   return <ProfileOverviewSkeleton isOwner={isOwner} />;

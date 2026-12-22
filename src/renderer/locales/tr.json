@@ -6372,7 +6372,9 @@
       "overview": "Genel bakış",
       "achievements": "Başarımlar",
       "leaderboard": "Sıralama",
-      "modpacks": "Mod paketleri"
+      "modpacks": "Mod paketleri",
+      "skins": "Skinler",
+      "themes": "Temalar"
     },
     "categories": "Kategoriye göre",
     "openAccounts": "Hesapları aç",
@@ -6392,7 +6394,18 @@
     },
     "copyUuid": "UUID’yi kopyala · {{uuid}}",
     "shareHiddenOwn": "Profiliniz gizli; gizlilik bölümünde “Herkese açık profil”i açın",
-    "shareHidden": "Oyuncu profilini gizledi"
+    "shareHidden": "Oyuncu profilini gizledi",
+    "publicSkins": "{{nickname}} tarafından yayımlanan skinler",
+    "publicSkinsEmpty": "Bu oyuncu henüz skin yayımlamadı",
+    "publicSkinsError": "Bu oyuncunun skinleri yüklenemedi",
+    "publicThemes": "{{nickname}} tarafından yayımlanan temalar",
+    "publicThemesEmpty": "Bu oyuncu henüz tema yayımlamadı",
+    "publicThemesError": "Bu oyuncunun temaları yüklenemedi",
+    "ownSkins": "Katalogdaki skinlerim",
+    "ownSkinsEmpty": "Henüz skin yayımlamadınız",
+    "ownThemes": "Galerideki temalarım",
+    "ownThemesEmpty": "Henüz tema yayımlamadınız",
+    "ownShelfError": "Yayınlarınız yüklenemedi"
   },
   "tagsInput": {
     "placeholder": "Etiket ekle…",

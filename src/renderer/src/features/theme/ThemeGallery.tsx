@@ -2,8 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useAtom, useAtomValue } from "jotai";
 import { useTranslation } from "react-i18next";
 import {
-  Check,
-  Download,
   Loader2,
   Palette,
   RefreshCw,
@@ -14,7 +12,6 @@ import {
 } from "@/components/icons";
 import { toast } from "@renderer/utilities/toast";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Empty,
   EmptyDescription,
@@ -22,8 +19,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { cn } from "@/lib/utils";
-import type { ThemeDefinition, ThemeMode } from "@/shared/themes";
+import type { ThemeMode } from "@/shared/themes";
 import { classifyError } from "@/shared/errors";
 import {
   GALLERY_PAGE_SIZE,
@@ -34,7 +30,6 @@ import {
 import { Hint } from "@renderer/components/Hint";
 import { Panel } from "@renderer/components/layout/Panel";
 import { Confirmation } from "@renderer/components/Modals/Confirmation";
-import { AuthorLink } from "@renderer/features/profile/AuthorLink";
 import { accountAtom } from "@renderer/stores/atoms";
 import {
   consumeRecentFailure,
@@ -42,10 +37,15 @@ import {
   showFailureToast,
 } from "@renderer/utilities/failures";
 import { showErrorToast } from "@renderer/utilities/errorToast";
-import { formatCompactNumber } from "@renderer/utilities/numbers";
 import { SegmentedControl } from "@renderer/components/SegmentedControl";
 import { SortMenu } from "@renderer/components/SortMenu";
-import { ThemeTraits } from "./ThemeCard";
+import {
+  GalleryCard,
+  GalleryCardSkeleton,
+  asDefinition,
+  useGalleryInstall,
+} from "./GalleryCard";
+import { PublicationStatus } from "./PublicationStatus";
 import { ThemeMiniature } from "./ThemeMiniature";
 import {
   galleryFocusAtom,
@@ -57,118 +57,6 @@ import { SearchField } from "@renderer/components/SearchField";
 const api = window.api;
 
 type ModeFilter = "all" | ThemeMode;
-
-function asDefinition(item: GalleryTheme): ThemeDefinition {
-  return {
-    id: item.id,
-    name: item.name,
-    mode: item.mode,
-    colors: item.colors,
-    backdrop: item.backdrop
-      ? {
-          path: "",
-          dim: item.backdrop.dim,
-          blur: item.backdrop.blur,
-          panelOpacity: item.backdrop.panelOpacity,
-          fit: item.backdrop.fit,
-          focusX: item.backdrop.focusX,
-          focusY: item.backdrop.focusY,
-        }
-      : null,
-  };
-}
-
-function GalleryCard({
-  item,
-  accent,
-  state,
-  installing,
-  onInstall,
-}: {
-  item: GalleryTheme;
-  accent: string;
-  state: "new" | "installed" | "active";
-  installing: boolean;
-  onInstall: () => void;
-}) {
-  const { t } = useTranslation();
-
-  return (
-    <div
-      className={cn(
-        "surface-lit flex flex-col gap-2 rounded-xl p-1.5",
-        state === "active" ? "bg-row-selected" : "bg-surface-3/60",
-      )}
-    >
-      <ThemeMiniature
-        theme={asDefinition(item)}
-        accent={accent}
-        imageUrl={item.backdrop?.thumbUrl}
-        className="rounded-lg ring-1 ring-border/60"
-      />
-      <div className="min-w-0 px-1">
-        <Hint content={item.name} variant="text" truncatedOnly>
-          <div className="truncate text-sm font-medium text-foreground">
-            {item.name || t("theme.gallery.untitled")}
-          </div>
-        </Hint>
-        <div className="flex items-center gap-1.5 text-xs text-faint">
-          {item.authorId && item.authorName ? (
-            <AuthorLink
-              author={{
-                id: item.authorId,
-                nickname: item.authorName,
-                publicProfile: item.authorPublicProfile,
-              }}
-              headClassName="rounded-[3px]"
-            />
-          ) : (
-            <Hint content={item.authorName ?? ""} variant="text" truncatedOnly>
-              <span className="truncate">{item.authorName ?? t("theme.gallery.unknownAuthor")}</span>
-            </Hint>
-          )}
-          <span className="inline-flex shrink-0 items-center gap-0.5 tabular-nums">
-            <Download className="size-3" />
-            {formatCompactNumber(item.downloads) ?? "0"}
-          </span>
-          <ThemeTraits theme={item} />
-        </div>
-      </div>
-      <Button
-        variant="secondary"
-        size="sm"
-        disabled={installing || state === "active"}
-        aria-busy={installing || undefined}
-        onClick={onInstall}
-      >
-        {installing ? (
-          <>
-            <Loader2 className="animate-spin" />
-            {t("theme.gallery.installing")}
-          </>
-        ) : state === "active" ? (
-          <>
-            <Check />
-            {t("theme.gallery.active")}
-          </>
-        ) : state === "installed" ? (
-          t("theme.gallery.apply")
-        ) : (
-          <>
-            <Download />
-            {t("theme.gallery.install")}
-          </>
-        )}
-      </Button>
-    </div>
-  );
-}
-
-const STATUS_TONE: Record<PublishedTheme["status"], string> = {
-  approved: "bg-success",
-  pending: "bg-warning",
-  rejected: "bg-destructive",
-};
 
 function failureReason(channel: string): string | null {
   const info = consumeRecentFailure({ channels: [channel] });
@@ -267,10 +155,7 @@ function MyPublications({ token }: { token: string }) {
                 <span className="max-w-60 truncate text-xs text-faint">{item.rejectionReason}</span>
               </Hint>
             )}
-            <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
-              <span aria-hidden className={cn("size-1.5 rounded-full", STATUS_TONE[item.status])} />
-              {t(`theme.gallery.status.${item.status}`)}
-            </span>
+            <PublicationStatus status={item.status} />
             <Hint content={`${t("theme.gallery.unpublish")} · ${item.name}`}>
               <Button
                 variant="ghost"
@@ -394,15 +279,7 @@ function FocusedTheme({
   );
 }
 
-export function ThemeGallery({
-  accent,
-  activeId,
-  userThemes,
-}: {
-  accent: string;
-  activeId: string;
-  userThemes: ThemeDefinition[];
-}) {
+export function ThemeGallery({ accent }: { accent: string }) {
   const { t } = useTranslation();
   const account = useAtomValue(accountAtom);
   const [focus, setFocus] = useAtom(galleryFocusAtom);
@@ -415,7 +292,7 @@ export function ThemeGallery({
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [installing, setInstalling] = useState<ReadonlySet<string>>(new Set());
+  const { installing, install, stateOf } = useGalleryInstall();
   const request = useRef(0);
 
   useEffect(() => {
@@ -457,22 +334,6 @@ export function ThemeGallery({
   useEffect(() => {
     void load(1);
   }, [load]);
-
-  const install = async (item: GalleryTheme) => {
-    setInstalling((current) => new Set(current).add(item.id));
-    await installGalleryTheme(item);
-    setInstalling((current) => {
-      const next = new Set(current);
-      next.delete(item.id);
-      return next;
-    });
-  };
-
-  const stateOf = (item: GalleryTheme): "new" | "installed" | "active" => {
-    const local = userThemes.find((theme) => theme.galleryId === item.id);
-    if (!local) return "new";
-    return local.id === activeId ? "active" : "installed";
-  };
 
   const hasMore = items.length < total;
   const filtered = !!search || mode !== "all";
@@ -524,17 +385,7 @@ export function ThemeGallery({
       ) : status === "loading" && items.length === 0 ? (
         <div aria-busy className="grid grid-cols-4 gap-2">
           {Array.from({ length: 8 }, (_, index) => (
-            <div
-              key={index}
-              className="surface-lit flex flex-col gap-2 rounded-xl bg-surface-3/60 p-1.5"
-            >
-              <Skeleton className="aspect-video w-full rounded-lg" />
-              <div className="flex flex-col gap-1.5 px-1 py-0.5">
-                <Skeleton className="h-3 w-3/5 rounded" />
-                <Skeleton className="h-2.5 w-2/5 rounded" />
-              </div>
-              <Skeleton className="h-8 w-full rounded-lg" />
-            </div>
+            <GalleryCardSkeleton key={index} />
           ))}
         </div>
       ) : items.length === 0 ? (

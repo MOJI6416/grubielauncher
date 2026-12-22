@@ -6433,7 +6433,9 @@
       "overview": "Resumen",
       "achievements": "Logros",
       "leaderboard": "Clasificación",
-      "modpacks": "Modpacks"
+      "modpacks": "Modpacks",
+      "skins": "Skins",
+      "themes": "Temas"
     },
     "categories": "Por categoría",
     "openAccounts": "Abrir cuentas",
@@ -6453,7 +6455,18 @@
     },
     "copyUuid": "Copiar UUID · {{uuid}}",
     "shareHiddenOwn": "Su perfil está oculto: active «Perfil público» en privacidad",
-    "shareHidden": "El jugador ocultó su perfil"
+    "shareHidden": "El jugador ocultó su perfil",
+    "publicSkins": "Skins publicadas por {{nickname}}",
+    "publicSkinsEmpty": "Este jugador todavía no publicó ninguna skin",
+    "publicSkinsError": "No se pudieron cargar las skins de este jugador",
+    "publicThemes": "Temas publicados por {{nickname}}",
+    "publicThemesEmpty": "Este jugador todavía no publicó ningún tema",
+    "publicThemesError": "No se pudieron cargar los temas de este jugador",
+    "ownSkins": "Mis skins en el catálogo",
+    "ownSkinsEmpty": "Todavía no publicó ninguna skin",
+    "ownThemes": "Mis temas en la galería",
+    "ownThemesEmpty": "Todavía no publicó ningún tema",
+    "ownShelfError": "No se pudieron cargar sus publicaciones"
   },
   "tagsInput": {
     "placeholder": "Agregar una etiqueta…",

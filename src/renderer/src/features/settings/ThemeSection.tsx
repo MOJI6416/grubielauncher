@@ -311,7 +311,7 @@ export function ThemeSection({
             title={t("theme.gallery.tab")}
             onBack={() => leaveSubView("appearance")}
           />
-          <ThemeGallery accent={accent} activeId={active.id} userThemes={userThemes} />
+          <ThemeGallery accent={accent} />
         </div>
       )}
 

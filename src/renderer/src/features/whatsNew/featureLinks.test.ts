@@ -41,7 +41,7 @@ describe("parseFeatureLink", () => {
 
   it("refuses anything that is not a place in the launcher", () => {
     expect(parseFeatureLink("https://example.com", ME)).toBeNull();
-    expect(parseFeatureLink("profile/skins", ME)).toBeNull();
+    expect(parseFeatureLink("profile/wardrobe", ME)).toBeNull();
     expect(parseFeatureLink("people/Kituk", ME)).toBeNull();
     expect(parseFeatureLink("", ME)).toBeNull();
     expect(parseFeatureLink(null, ME)).toBeNull();

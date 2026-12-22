@@ -12,7 +12,12 @@ export type InstanceTab =
   | "logs"
   | "bisect";
 
-export type ProfileTab = "achievements" | "leaderboard" | "modpacks";
+export type ProfileTab =
+  | "achievements"
+  | "leaderboard"
+  | "modpacks"
+  | "skins"
+  | "themes";
 
 export type PeopleSection = "friends" | "groups" | "requests" | "together";
 
@@ -45,7 +50,9 @@ export type RouteName = Route["name"];
 export function routeKey(route: Route): string {
   switch (route.name) {
     case "instance":
-      return route.tab ? `instance:${route.id}:${route.tab}` : `instance:${route.id}`;
+      return route.tab
+        ? `instance:${route.id}:${route.tab}`
+        : `instance:${route.id}`;
     case "chunks":
       return `chunks:${route.id}:${route.world}`;
     case "instance-new":

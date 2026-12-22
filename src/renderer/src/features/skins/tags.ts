@@ -1,4 +1,4 @@
-export const RESERVED_TAGS = new Set(["official"]);
+const RESERVED_TAGS = new Set(["official", "namemc"]);
 
 export const TAG_MAX_LENGTH = 24;
 
@@ -11,6 +11,10 @@ export function normalizeTag(raw: string): string {
     .slice(0, TAG_MAX_LENGTH);
 }
 
+export function isReservedTag(raw: string): boolean {
+  return RESERVED_TAGS.has(normalizeTag(raw).replace(/[ -]/g, ""));
+}
+
 export function canAddTag(
   raw: string,
   selected: string[],
@@ -20,7 +24,7 @@ export function canAddTag(
 
   return (
     tag.length > 0 &&
-    !RESERVED_TAGS.has(tag) &&
+    !isReservedTag(tag) &&
     !selected.includes(tag) &&
     selected.length < max
   );
@@ -34,6 +38,6 @@ export function filterSuggestions(
   const taken = new Set(selected);
 
   return suggestions
-    .filter((entry) => !taken.has(entry) && !RESERVED_TAGS.has(entry))
+    .filter((entry) => !taken.has(entry) && !isReservedTag(entry))
     .slice(0, limit);
 }
