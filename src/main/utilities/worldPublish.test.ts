@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { deserialize } from "./nbt/read";
+import { nbt, writeNbt, type NbtTag } from "./nbt/write";
 import { readTestZip } from "./testZip";
 import fs from "fs-extra";
 import os from "os";
@@ -281,6 +282,30 @@ describe("sanitizeLevelDat", () => {
   it("keeps a world without a Player compound byte-identical", async () => {
     const original = buildLevelDat(false);
     expect(await sanitizeLevelDat(original)).toEqual(original);
+  });
+
+  it("drops the UUID that names the player's file since 26.1", async () => {
+    const level = (children: Record<string, NbtTag>) =>
+      writeNbt({
+        Data: nbt.compound({
+          LevelName: nbt.string(WORLD_FOLDER),
+          ...children,
+          Time: nbt.long(128),
+        }),
+      });
+    const uuid = nbt.ints([-616751661, 1180840486, -1799367252, 1]);
+    const player = nbt.compound({ XpLevel: nbt.int(42) });
+    const clean = level({});
+
+    expect(await sanitizeLevelDat(level({ singleplayer_uuid: uuid }))).toEqual(
+      clean,
+    );
+    expect(
+      await sanitizeLevelDat(level({ singleplayer_uuid: uuid, Player: player })),
+    ).toEqual(clean);
+    expect(
+      await sanitizeLevelDat(level({ Player: player, singleplayer_uuid: uuid })),
+    ).toEqual(clean);
   });
 
   it("returns unreadable data unchanged", async () => {

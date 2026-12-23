@@ -54,4 +54,23 @@ describe("world path predicates", () => {
       false,
     );
   });
+
+  it("knows the players folder worlds have since 26.1", () => {
+    expect(isPrivateWorldPath("saves/My World/players")).toBe(true);
+    expect(isPrivateWorldPath("saves/My World/players/data/a.dat")).toBe(true);
+    expect(isPrivateWorldPath("saves/My World/players/stats/a.json")).toBe(true);
+    expect(isPrivateWorldPath("saves\\My World\\players\\data\\a.dat")).toBe(
+      true,
+    );
+  });
+
+  it("only looks for players at the root of a world", () => {
+    expect(
+      isPrivateWorldPath("saves/My World/datapacks/a/data/a/players/b.json"),
+    ).toBe(false);
+    expect(isPrivateWorldPath("saves/My World/data/players/a.dat")).toBe(false);
+    expect(isPrivateWorldPath("saves/players")).toBe(false);
+    expect(isPrivateWorldPath("saves/players/region/r.0.0.mca")).toBe(false);
+    expect(isPrivateWorldPath("config/players/a.json")).toBe(false);
+  });
 });

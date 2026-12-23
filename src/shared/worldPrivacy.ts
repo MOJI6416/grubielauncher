@@ -6,6 +6,7 @@ export const WORLD_PRIVATE_DIRECTORIES = [
   "playerdata",
   "stats",
   "advancements",
+  "players",
 ] as const;
 
 export const WORLD_PRIVATE_FILES = ["session.lock"] as const;

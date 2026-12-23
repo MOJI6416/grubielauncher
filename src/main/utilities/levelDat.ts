@@ -120,6 +120,10 @@ function findChild(
   }
 }
 
+// The player inside level.dat: a whole compound before 26.1, the UUID of a file
+// in `players/data` since. Without either the game starts a fresh player.
+const PLAYER_TAGS = ["Player", "singleplayer_uuid"] as const;
+
 export function removeLevelDatPlayer(decompressed: Buffer): Buffer | null {
   try {
     assertNbt(decompressed.length >= 3);
@@ -133,13 +137,17 @@ export function removeLevelDatPlayer(decompressed: Buffer): Buffer | null {
     const data = findChild(decompressed, rootPayload, "Data");
     if (!data || data.type !== TAG_COMPOUND) return null;
 
-    const player = findChild(decompressed, data.payloadStart, "Player");
-    if (!player) return null;
+    let kept = decompressed;
+    for (const name of PLAYER_TAGS) {
+      const player = findChild(kept, data.payloadStart, name);
+      if (!player) continue;
+      kept = Buffer.concat([
+        kept.subarray(0, player.start),
+        kept.subarray(player.end),
+      ]);
+    }
 
-    return Buffer.concat([
-      decompressed.subarray(0, player.start),
-      decompressed.subarray(player.end),
-    ]);
+    return kept === decompressed ? null : kept;
   } catch {
     return null;
   }
